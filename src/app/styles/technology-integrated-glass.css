@@ -1,0 +1,345 @@
+/* One continuous command deck: a persistent city, one glass workspace and readable data. */
+.app-shell.theme-technology {
+  --tech-glass-quiet: rgb(2 9 18 / 24%);
+  --tech-glass-page: rgb(2 10 20 / 31%);
+  --tech-glass-control: rgb(2 11 22 / 52%);
+  --tech-glass-strong: rgb(2 10 19 / 72%);
+  --tech-glass-reading: rgb(2 9 17 / 88%);
+}
+
+.theme-technology .main-content {
+  background-image:
+    linear-gradient(90deg, rgb(0 3 9 / 48%) 0%, rgb(1 5 12 / 23%) 34%, rgb(1 5 12 / 12%) 66%, rgb(0 3 9 / 37%) 100%),
+    linear-gradient(180deg, rgb(0 4 10 / 36%) 0%, rgb(0 4 10 / 7%) 45%, rgb(0 3 8 / 43%) 100%),
+    url('../../assets/technology-command-deck.png');
+}
+
+.theme-technology .main-content::after {
+  background:
+    linear-gradient(90deg, rgb(255 77 166 / 7%), transparent 22%, transparent 76%, rgb(56 216 255 / 7%)),
+    linear-gradient(180deg, transparent 0 66%, rgb(255 184 77 / 2.5%) 100%);
+  box-shadow: inset 22px 0 48px rgb(255 77 166 / 3%), inset -22px 0 48px rgb(56 216 255 / 4%);
+}
+
+.theme-technology .sidebar {
+  background:
+    linear-gradient(180deg, rgb(1 6 13 / 76%) 0%, rgb(2 7 15 / 69%) 54%, rgb(10 3 13 / 74%) 100%),
+    url('../../assets/technology-command-deck.png') 5% center / auto 100% no-repeat;
+  backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow: 8px 0 30px rgb(0 0 0 / 43%), inset -1px 0 rgb(255 77 166 / 14%);
+}
+
+.theme-technology .system-bar {
+  background: rgb(1 7 15 / 72%);
+  backdrop-filter: blur(15px) saturate(1.16);
+  box-shadow: 0 7px 22px rgb(0 0 0 / 38%), inset 0 -1px rgb(255 77 166 / 10%);
+}
+
+.theme-technology .nav-button {
+  background: rgb(3 13 25 / 28%);
+}
+
+.theme-technology .nav-button:hover {
+  background: rgb(8 28 46 / 58%);
+}
+
+.theme-technology .nav-button.is-active {
+  background: linear-gradient(90deg, rgb(7 48 70 / 72%), rgb(16 18 40 / 54%) 68%, rgb(53 7 37 / 50%));
+}
+
+.theme-technology .sidebar-status {
+  background: rgb(2 9 17 / 42%);
+  backdrop-filter: blur(8px);
+}
+
+.theme-technology .page-header {
+  min-height: 84px;
+  margin-bottom: 10px;
+  background:
+    linear-gradient(100deg, rgb(3 14 28 / 52%) 0%, rgb(7 18 33 / 32%) 58%, rgb(31 6 29 / 30%) 100%) !important;
+  border-color: rgb(56 216 255 / 34%);
+  box-shadow:
+    inset 0 0 30px rgb(56 216 255 / 2.5%),
+    inset -60px 0 76px rgb(255 77 166 / 3%),
+    0 10px 24px rgb(0 0 0 / 18%);
+  backdrop-filter: blur(5px) saturate(1.08);
+}
+
+.theme-technology .page-header::before {
+  opacity: 0.74;
+}
+
+.theme-technology .page-header > div:first-child::after {
+  opacity: 0.48;
+}
+
+.theme-technology :is(
+  .content-section,
+  .table-section,
+  .tower-toolbar,
+  .monster-controls,
+  .comparison-controls,
+  .backup-safety-band,
+  .warehouse-status-band,
+  .monster-summary,
+  .tower-comparison-module,
+  .announcement-audit,
+  .inspection-explanation
+) {
+  background: var(--tech-glass-page) !important;
+  border-color: rgb(56 216 255 / 25%) !important;
+  box-shadow:
+    inset 2px 0 rgb(255 77 166 / 22%),
+    inset -1px 0 rgb(56 216 255 / 16%),
+    0 10px 25px rgb(0 0 0 / 16%);
+  backdrop-filter: blur(7px) saturate(1.08);
+}
+
+.theme-technology .table-section {
+  background: rgb(2 9 18 / 24%) !important;
+  backdrop-filter: blur(5px) saturate(1.05);
+}
+
+.theme-technology .section-heading {
+  background: rgb(3 18 32 / 42%) !important;
+  border-bottom-color: rgb(56 216 255 / 27%) !important;
+  box-shadow: inset 3px 0 rgb(255 184 77 / 72%);
+}
+
+.theme-technology .tower-toolbar {
+  margin: 10px 0 0;
+  padding: 14px;
+  border-bottom: 0;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  background: rgb(2 10 20 / 28%) !important;
+}
+
+.theme-technology .tower-toolbar ~ .table-section {
+  margin-top: 0;
+  border-top-color: rgb(56 216 255 / 13%) !important;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.theme-technology .tower-page .table-section {
+  background: transparent !important;
+  box-shadow: inset 1px 0 rgb(56 216 255 / 21%), inset -1px 0 rgb(255 77 166 / 16%);
+  backdrop-filter: none;
+}
+
+.theme-technology :is(
+  .recent-map-list,
+  .maps-library-table,
+  .archived-maps-table,
+  .inspection-table,
+  .comparison-table-wrap,
+  .monster-table-scroll,
+  .pet-wave-scroll
+) {
+  background: rgb(2 9 18 / 18%) !important;
+  border-color: rgb(56 216 255 / 20%) !important;
+  backdrop-filter: blur(4px);
+}
+
+.theme-technology .table-scroll {
+  background: transparent !important;
+  border-color: rgb(56 216 255 / 16%) !important;
+}
+
+.theme-technology table {
+  background: transparent !important;
+}
+
+.theme-technology th {
+  color: #c3f3ff;
+  background: rgb(3 18 32 / 66%) !important;
+  border-bottom-color: rgb(56 216 255 / 38%) !important;
+  backdrop-filter: blur(10px);
+}
+
+.theme-technology tbody tr,
+.theme-technology tbody tr:nth-child(even) {
+  background: rgb(2 9 17 / 5%) !important;
+}
+
+.theme-technology tbody tr:nth-child(even) td {
+  background: rgb(7 8 22 / 8%) !important;
+}
+
+.theme-technology tbody td {
+  background: transparent !important;
+  border-bottom-color: rgb(56 216 255 / 13%) !important;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 92%);
+}
+
+.theme-technology tbody tr:hover,
+.theme-technology tbody tr:hover td {
+  background: rgb(10 35 55 / 56%) !important;
+  box-shadow: inset 3px 0 var(--tech-magenta);
+}
+
+.theme-technology .metric-card,
+.theme-technology .metric-card:nth-child(2),
+.theme-technology .metric-card:nth-child(3) {
+  background: rgb(2 11 22 / 43%) !important;
+  box-shadow:
+    inset 0 -2px color-mix(in srgb, var(--metric-accent) 55%, transparent),
+    0 9px 24px rgb(0 0 0 / 18%);
+  backdrop-filter: blur(7px);
+}
+
+.theme-technology .project-intro-band {
+  background: rgb(2 10 20 / 38%) !important;
+  box-shadow: inset 3px 0 rgb(255 77 166 / 67%), inset -2px 0 rgb(56 216 255 / 55%);
+}
+
+.theme-technology .technology-home-command-deck {
+  margin-bottom: 10px;
+  background:
+    linear-gradient(90deg, rgb(1 8 17 / 57%) 0%, rgb(4 15 29 / 31%) 48%, rgb(18 5 25 / 37%) 100%) !important;
+  border-color: rgb(56 216 255 / 37%);
+  box-shadow: inset 4px 0 rgb(255 77 166 / 72%), inset -2px 0 rgb(56 216 255 / 66%), 0 12px 28px rgb(0 0 0 / 21%);
+  backdrop-filter: blur(5px) saturate(1.08);
+}
+
+.theme-technology .technology-home-telemetry {
+  background: rgb(2 10 19 / 42%);
+  border-color: rgb(56 216 255 / 23%);
+  backdrop-filter: blur(7px);
+}
+
+.theme-technology .home-snake-game {
+  background: linear-gradient(90deg, rgb(2 9 18 / 48%), rgb(3 10 20 / 27%));
+  border-color: rgb(56 216 255 / 32%);
+  box-shadow: inset 3px 0 rgb(255 184 77 / 64%), inset -2px 0 rgb(255 77 166 / 55%);
+  backdrop-filter: blur(5px);
+}
+
+.theme-technology .home-snake-hud,
+.theme-technology .home-snake-stage,
+.theme-technology .home-snake-controls {
+  background: rgb(2 9 18 / 42%);
+  border-color: rgb(56 216 255 / 23%);
+  backdrop-filter: blur(6px);
+}
+
+.theme-technology .comparison-page .comparison-controls {
+  margin-bottom: 0;
+  background: rgb(2 10 20 / 42%) !important;
+  border-color: rgb(56 216 255 / 31%) !important;
+  box-shadow: inset 3px 0 rgb(255 77 166 / 69%), inset -2px 0 rgb(255 184 77 / 57%);
+}
+
+.theme-technology :is(
+  .actual-comparison-title,
+  .comparison-view-tabs,
+  .comparison-change-navigator,
+  .comparison-summary,
+  .comparison-filter-bar,
+  .comparison-version-pair
+) {
+  background: rgb(2 10 20 / 34%) !important;
+  border-color: rgb(56 216 255 / 22%) !important;
+  backdrop-filter: blur(6px);
+}
+
+.theme-technology .comparison-change-navigator {
+  box-shadow: inset 2px 0 rgb(56 216 255 / 58%), inset -2px 0 rgb(255 77 166 / 52%);
+}
+
+.theme-technology .tower-comparison-module,
+.theme-technology .announcement-audit {
+  background: rgb(2 9 18 / 43%) !important;
+  backdrop-filter: blur(8px);
+}
+
+.theme-technology .monster-controls {
+  margin-bottom: 0;
+}
+
+.theme-technology :is(.monster-summary, .monster-filters, .monster-rule-band) {
+  background: rgb(2 10 20 / 38%) !important;
+  border-color: rgb(56 216 255 / 23%) !important;
+  backdrop-filter: blur(7px);
+}
+
+.theme-technology :is(.monster-tab-control, .comparison-view-tabs, .segmented-control) {
+  background: rgb(2 11 21 / 38%) !important;
+}
+
+.theme-technology :is(.monster-tab-control button, .comparison-view-tabs button, .segmented-control label) {
+  background: rgb(3 18 31 / 38%) !important;
+}
+
+.theme-technology .pet-wave-heading {
+  background: linear-gradient(90deg, rgb(5 39 58 / 68%), rgb(2 17 29 / 44%)) !important;
+}
+
+.theme-technology .pet-monster-card,
+.theme-technology .monster-random-skill-list > article {
+  background: rgb(2 12 23 / 49%) !important;
+  border-color: rgb(56 216 255 / 28%) !important;
+  backdrop-filter: blur(7px);
+}
+
+.theme-technology .monster-random-skill-list > article.needs-review {
+  background: rgb(27 21 10 / 55%) !important;
+  border-color: rgb(255 184 77 / 44%) !important;
+}
+
+.theme-technology :is(
+  .classified-tower-card,
+  .classified-tower-controls,
+  .classified-tower-summary,
+  .classified-interactions article
+) {
+  background: rgb(2 10 20 / 42%) !important;
+  border-color: rgb(56 216 255 / 24%) !important;
+  backdrop-filter: blur(7px);
+}
+
+.theme-technology :is(input, select, textarea),
+.theme-technology .tower-toolbar :is(input, select) {
+  background: rgb(2 10 19 / 72%);
+  backdrop-filter: blur(10px);
+}
+
+.theme-technology :is(.empty-state, .page-error) {
+  background: rgb(2 9 18 / 48%);
+  backdrop-filter: blur(7px);
+}
+
+/* Dialogs and long-form skill text remain intentionally stronger than page glass. */
+.theme-technology .dialog-panel:not(.player-profile-dialog),
+html[data-theme='technology'] .player-profile-dialog {
+  background: rgb(2 9 18 / 91%) !important;
+  backdrop-filter: blur(17px) saturate(1.1);
+}
+
+html[data-theme='technology'] .player-profile-dialog :is(
+  .profile-stat-grid > div,
+  .skill-fact-grid > div,
+  .player-skill-section,
+  .five-element-panel,
+  .skill-description,
+  .skill-full-description
+) {
+  background: rgb(3 14 26 / 78%) !important;
+}
+
+html[data-theme='technology'] .player-profile-dialog :is(
+  .profile-description,
+  .skill-description,
+  .skill-full-description
+) {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 72%);
+}
+
+@media (max-width: 920px) {
+  .theme-technology .page-header {
+    min-height: 76px;
+  }
+
+  .theme-technology .tower-toolbar {
+    margin-top: 8px;
+  }
+}
