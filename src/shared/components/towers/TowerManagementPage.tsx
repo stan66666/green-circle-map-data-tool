@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Eye, Search } from 'lucide-react';
+import { Eye, Search, Shield, Swords } from 'lucide-react';
 
 import type { MapRecord } from '@/modules/maps/types/map.js';
 import type {
@@ -50,6 +50,8 @@ function displayTowerName(name: string, categoryLabel: '成长塔' | '英雄塔'
 }
 
 export function TowerManagementPage(props: TowerManagementPageProps) {
+  const isHero = props.categoryLabel === '英雄塔';
+  const CatalogIcon = isHero ? Swords : Shield;
   const [search, setSearch] = useState('');
   const [mapId, setMapId] = useState(props.initialMapId ?? '');
   const [detailTower, setDetailTower] = useState<TowerDisplayRecord | null>(null);
@@ -67,20 +69,23 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
   async function reload(next = query) { await props.onLoad(next); }
 
   return (
-    <section className="page tower-page">
+    <section className={`page tower-page ${isHero ? 'tower-page-hero' : 'tower-page-growth'}`}>
       <header className="page-header"><div><p className="page-kicker">独立数据表</p><h1>{props.categoryLabel}管理</h1></div></header>
       <div className="tower-toolbar">
-        <label className="search-control"><Search size={16} /><span className="sr-only">搜索</span><input aria-label={`搜索${props.categoryLabel}`} value={search} onChange={(event) => { const value = event.target.value; setSearch(value); void reload({ ...query, search: value || undefined }); }} placeholder="输入塔名称" /></label>
+        <label className="search-control"><Search size={16} /><span>塔名检索</span><input aria-label={`搜索${props.categoryLabel}`} value={search} onChange={(event) => { const value = event.target.value; setSearch(value); void reload({ ...query, search: value || undefined }); }} placeholder={`输入${props.categoryLabel}名称`} /></label>
         <label><span>地图版本</span><select value={mapId} onChange={(event) => { setMapId(event.target.value); void reload({ ...query, mapId: event.target.value || undefined }); }}><option value="">全部地图</option>{props.maps.map((map) => <option key={map.id} value={map.id}>{map.name} {map.version}</option>)}</select></label>
       </div>
       {props.error && <div className="page-error" role="alert">{props.error}</div>}
       <section className="table-section tower-catalog-section" aria-busy={props.loading}>
         <header className="tower-catalog-summary">
-          <div>
-            <small>{props.categoryLabel === '英雄塔' ? 'HERO ARCHIVE' : 'GROWTH ARCHIVE'}</small>
-            <strong>{props.categoryLabel}目录</strong>
+          <div className="tower-catalog-heading">
+            <span className="tower-catalog-heading-icon" aria-hidden="true"><CatalogIcon size={18} /></span>
+            <div>
+              <small>{isHero ? 'HERO ARCHIVE' : 'GROWTH ARCHIVE'}</small>
+              <strong>{props.categoryLabel}目录</strong>
+            </div>
           </div>
-          <span><b>{props.towers.length}</b> 座</span>
+          <span className="tower-catalog-count"><b>{props.towers.length}</b> 座</span>
         </header>
         <div className="tower-catalog-grid" role="list" aria-label={`${props.categoryLabel}目录`}>
           {props.towers.map((tower, index) => {
