@@ -25,21 +25,6 @@ describe('预加载桥接', () => {
       category: 'hero',
       towerId: 'hero-a',
     });
-    await api.battleRecords.create({
-      mapId: 'map-1',
-      playedAt: '2026-07-14T01:00:00.000Z',
-      difficulty: 'unknown',
-      result: 'unfinished',
-      playerCount: null,
-      durationSeconds: null,
-      notes: '',
-      towerDataStatus: 'not_recorded',
-      growthTowers: [],
-      heroTowers: [],
-    });
-    await api.battleRecords.listActiveMaps();
-    await api.battleRecords.listGrowthTowersByMap('map-1');
-    await api.battleRecords.listHeroTowersByMap('map-1');
     await api.mapArtifacts.listStatuses();
     await api.mapArtifacts.parse('map-1');
     await api.comparison.listMaps();
@@ -67,10 +52,6 @@ describe('预加载桥接', () => {
       ipcChannels.growthTowersList,
       ipcChannels.heroTowersList,
       ipcChannels.towerPlayerProfilesGet,
-      ipcChannels.battleRecordsCreate,
-      ipcChannels.battleRecordsListActiveMaps,
-      ipcChannels.battleRecordsListGrowthTowersByMap,
-      ipcChannels.battleRecordsListHeroTowersByMap,
       ipcChannels.mapArtifactsListStatuses,
       ipcChannels.mapArtifactsParse,
       ipcChannels.comparisonListMaps,
@@ -90,18 +71,11 @@ describe('预加载桥接', () => {
       'growthTowers',
       'heroTowers',
       'towerPlayerProfiles',
-      'battleRecords',
       'mapArtifacts',
       'comparison',
       'monsters',
       'classifiedTowers',
       'backup',
-    ]);
-    expect(Object.keys(api.battleRecords)).toEqual([
-      'create',
-      'listActiveMaps',
-      'listGrowthTowersByMap',
-      'listHeroTowersByMap',
     ]);
     expect(Object.keys(api.monsters)).toEqual(['listMaps', 'getMapData']);
     expect(Object.keys(api.classifiedTowers)).toEqual(['listMaps', 'getMapData']);

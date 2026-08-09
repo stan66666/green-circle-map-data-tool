@@ -1,4 +1,4 @@
-import type { SafeIpcResult } from '../../modules/battle-records/types/battle-record-client.js';
+import type { SafeIpcResult } from '../../shared/types/safe-ipc.js';
 import {
   ClassifiedTowerServiceError,
 } from '../../modules/classified-towers/services/classified-tower-service.js';
@@ -85,4 +85,3 @@ export function registerClassifiedTowersIpc({ ipc, service, log }: Dependencies)
     safely('classifiedTowers.getMapData', () => service.getMapData(mapId(value)), log),
   );
 }
-

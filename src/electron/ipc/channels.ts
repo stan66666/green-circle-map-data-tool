@@ -21,11 +21,6 @@ export const ipcChannels = {
   heroTowersUpdate: 'hero-towers:update',
   heroTowersDelete: 'hero-towers:delete',
   towerPlayerProfilesGet: 'tower-player-profiles:get',
-  battleRecordsCreate: 'battle-records:create',
-  battleRecordsListActiveMaps: 'battle-records:list-active-maps',
-  battleRecordsListGrowthTowersByMap:
-    'battle-records:list-growth-towers-by-map',
-  battleRecordsListHeroTowersByMap: 'battle-records:list-hero-towers-by-map',
   mapArtifactsListStatuses: 'map-artifacts:list-statuses',
   mapArtifactsParse: 'map-artifacts:parse',
   comparisonListMaps: 'comparison:list-maps',

@@ -1,4 +1,4 @@
-import type { SafeIpcResult } from '../../modules/battle-records/types/battle-record-client.js';
+import type { SafeIpcResult } from '../../shared/types/safe-ipc.js';
 import type {
   ComparableMapOption,
   ComparisonRequest,

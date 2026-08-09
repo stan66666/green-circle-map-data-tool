@@ -13,7 +13,7 @@ export function createWindowOptions(preloadPath: string): BrowserWindowConstruct
     autoHideMenuBar: true,
     webPreferences: {
       preload: preloadPath,
-      backgroundThrottling: false,
+      backgroundThrottling: true,
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

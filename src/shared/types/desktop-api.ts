@@ -14,14 +14,7 @@ import type {
   HeroTowerInput,
   HeroTowerQuery,
 } from '../../modules/hero-towers/types/hero-tower.js';
-import type {
-  BattleRecordCreateInput,
-  BattleRecordCreateResult,
-  BattleRecordGrowthTowerOption,
-  BattleRecordHeroTowerOption,
-  BattleRecordMapOption,
-} from '../../modules/battle-records/types/battle-record.js';
-import type { SafeIpcResult } from '../../modules/battle-records/types/battle-record-client.js';
+import type { SafeIpcResult } from './safe-ipc.js';
 import type {
   TowerPlayerProfile,
   TowerPlayerProfileRequest,
@@ -76,18 +69,6 @@ export interface DesktopApi {
   };
   towerPlayerProfiles: {
     get: (input: TowerPlayerProfileRequest) => Promise<TowerPlayerProfile | null>;
-  };
-  battleRecords: {
-    create: (
-      input: BattleRecordCreateInput,
-    ) => Promise<SafeIpcResult<BattleRecordCreateResult>>;
-    listActiveMaps: () => Promise<SafeIpcResult<BattleRecordMapOption[]>>;
-    listGrowthTowersByMap: (
-      mapId: string,
-    ) => Promise<SafeIpcResult<BattleRecordGrowthTowerOption[]>>;
-    listHeroTowersByMap: (
-      mapId: string,
-    ) => Promise<SafeIpcResult<BattleRecordHeroTowerOption[]>>;
   };
   mapArtifacts: {
     listStatuses: () => Promise<SafeIpcResult<MapParseSummary[]>>;

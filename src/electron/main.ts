@@ -18,10 +18,6 @@ import { GrowthTowerRepository } from '../modules/growth-towers/repository/growt
 import { GrowthTowerService } from '../modules/growth-towers/services/growth-tower-service.js';
 import { HeroTowerRepository } from '../modules/hero-towers/repository/hero-tower-repository.js';
 import { HeroTowerService } from '../modules/hero-towers/services/hero-tower-service.js';
-import { BattleRecordRepository } from '../modules/battle-records/repository/battle-record-repository.js';
-import { BattleRecordGrowthTowerRepository } from '../modules/battle-records/repository/battle-record-growth-tower-repository.js';
-import { BattleRecordHeroTowerRepository } from '../modules/battle-records/repository/battle-record-hero-tower-repository.js';
-import { BattleRecordService } from '../modules/battle-records/services/battle-record-service.js';
 import { TowerPlayerProfileReader } from '../modules/tower-player-profiles/services/tower-player-profile-reader.js';
 import { MapArtifactService } from '../modules/maps/services/map-artifact-service.js';
 import { PythonMapArtifactRunner } from '../modules/maps/services/map-artifact-runner.js';
@@ -31,7 +27,6 @@ import { ComparisonService } from '../modules/comparison/services/comparison-ser
 import { MonsterDataService } from '../modules/monsters/services/monster-data-service.js';
 import { ClassifiedTowerService } from '../modules/classified-towers/services/classified-tower-service.js';
 import { BackupService } from '../modules/backup/services/backup-service.js';
-import { registerBattleRecordIpc } from './ipc/battle-records-ipc.js';
 import { registerComparisonIpc } from './ipc/comparison-ipc.js';
 import { registerGrowthTowerIpc } from './ipc/growth-towers-ipc.js';
 import { registerHeroTowerIpc } from './ipc/hero-towers-ipc.js';
@@ -267,18 +262,6 @@ app.whenReady().then(async () => {
       createId: randomUUID,
       now: () => new Date().toISOString(),
     });
-    const battleRecordService = new BattleRecordService({
-      battleRecords: new BattleRecordRepository(database),
-      growthUsages: new BattleRecordGrowthTowerRepository(database),
-      heroUsages: new BattleRecordHeroTowerRepository(database),
-      maps: repository,
-      growthTowers: growthTowerRepository,
-      heroTowers: heroTowerRepository,
-      createId: randomUUID,
-      now: () => new Date().toISOString(),
-      log: (entry) => console.error('[battle-record-service]', entry),
-    });
-
     registerMapIpc({
       ipc: ipcMain,
       mapService,
@@ -333,11 +316,6 @@ app.whenReady().then(async () => {
       ipc: ipcMain,
       reader: new TowerPlayerProfileReader(repository),
       log: (entry) => console.error('[tower-player-profiles]', entry),
-    });
-    registerBattleRecordIpc({
-      ipc: ipcMain,
-      service: battleRecordService,
-      log: (entry) => console.error('[battle-record-ipc]', entry),
     });
     await createMainWindow(screenshotRequest);
     if (screenshotRequest && mainWindow) {

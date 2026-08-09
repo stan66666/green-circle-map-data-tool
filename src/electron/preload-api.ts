@@ -64,26 +64,6 @@ export function createDesktopApi(invoke: IpcInvoke): DesktopApi {
           DesktopApi['towerPlayerProfiles']['get']
         >,
     },
-    battleRecords: {
-      create: (input) =>
-        invoke(ipcChannels.battleRecordsCreate, input) as ReturnType<
-          DesktopApi['battleRecords']['create']
-        >,
-      listActiveMaps: () =>
-        invoke(ipcChannels.battleRecordsListActiveMaps) as ReturnType<
-          DesktopApi['battleRecords']['listActiveMaps']
-        >,
-      listGrowthTowersByMap: (mapId) =>
-        invoke(
-          ipcChannels.battleRecordsListGrowthTowersByMap,
-          mapId,
-        ) as ReturnType<DesktopApi['battleRecords']['listGrowthTowersByMap']>,
-      listHeroTowersByMap: (mapId) =>
-        invoke(
-          ipcChannels.battleRecordsListHeroTowersByMap,
-          mapId,
-        ) as ReturnType<DesktopApi['battleRecords']['listHeroTowersByMap']>,
-    },
     mapArtifacts: {
       listStatuses: () =>
         invoke(ipcChannels.mapArtifactsListStatuses) as ReturnType<

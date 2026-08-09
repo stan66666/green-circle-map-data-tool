@@ -177,14 +177,35 @@ export function TechnologyParticleField() {
       animationFrame = window.requestAnimationFrame(animate);
     };
 
+    const stopAnimation = () => {
+      if (!animationFrame) return;
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+    };
+
+    const startAnimation = () => {
+      if (reducedMotion || document.hidden || animationFrame) return;
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopAnimation();
+        return;
+      }
+      startAnimation();
+    };
+
     resize();
     if (reducedMotion) draw(0, false);
-    else animationFrame = window.requestAnimationFrame(animate);
+    else startAnimation();
     window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       window.removeEventListener('resize', resize);
-      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      stopAnimation();
     };
   }, []);
 

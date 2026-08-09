@@ -61,6 +61,22 @@ npm.cmd run screenshot -- --capture-route=comparison --capture-output=docs/scree
 npm.cmd start
 ```
 
+## 安全清理
+
+默认命令只生成预览和日志，不删除文件：
+
+```powershell
+npm.cmd run cleanup:preview
+```
+
+确认预览后，才可显式执行：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/cleanup-project-artifacts.ps1 -Execute
+```
+
+脚本只处理可重新生成的临时产物和过期分享包，默认保留最新两个分享版本。`app_data`、`data`、`docs`、`maps_inbox`、`src` 和 `tools` 始终受保护，执行记录保存到 `app_data/logs/`。
+
 ## 数据位置
 
 - 开发数据库：`app_data/database/green-circle.db`

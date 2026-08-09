@@ -68,12 +68,6 @@ function installApi(overrides?: Partial<DesktopApi['maps']>) {
     towerPlayerProfiles: {
       get: vi.fn(async () => null),
     },
-    battleRecords: {
-      create: vi.fn(async () => ({ ok: true as const, data: { id: 'battle-1' } })),
-      listActiveMaps: vi.fn(async () => ({ ok: true as const, data: [] })),
-      listGrowthTowersByMap: vi.fn(async () => ({ ok: true as const, data: [] })),
-      listHeroTowersByMap: vi.fn(async () => ({ ok: true as const, data: [] })),
-    },
     mapArtifacts: {
       listStatuses: vi.fn(async () => ({ ok: true as const, data: [] })),
       parse: vi.fn(),

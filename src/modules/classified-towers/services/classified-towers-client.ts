@@ -1,4 +1,4 @@
-import type { SafeIpcResult } from '@/modules/battle-records/types/battle-record-client.js';
+import type { SafeIpcResult } from '@/shared/types/safe-ipc.js';
 import type {
   ClassifiedTowerDataView,
   ClassifiedTowerMapOption,
@@ -19,4 +19,3 @@ export const classifiedTowersClient: ClassifiedTowersClient = {
   getMapData: async (mapId) =>
     unwrap(await window.desktopApi.classifiedTowers.getMapData(mapId)),
 };
-

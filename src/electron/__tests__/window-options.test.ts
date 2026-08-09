@@ -9,7 +9,7 @@ describe('Electron 窗口安全配置', () => {
       frame: false,
     });
     expect(options.webPreferences).toMatchObject({
-      backgroundThrottling: false,
+      backgroundThrottling: true,
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

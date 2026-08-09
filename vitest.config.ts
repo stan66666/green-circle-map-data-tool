@@ -13,6 +13,7 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    maxWorkers: 4,
     globals: true,
     setupFiles: [path.join(rootDirectory, 'src/test/setup.ts')],
     coverage: {
