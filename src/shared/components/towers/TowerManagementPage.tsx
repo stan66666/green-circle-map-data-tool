@@ -43,11 +43,6 @@ interface TowerManagementPageProps {
   loadPlayerProfile: (input: TowerPlayerProfileRequest) => Promise<TowerPlayerProfile | null>;
 }
 
-function attackRangeText(tower: TowerDisplayRecord): string {
-  if (tower.attackMin === null || tower.attackMax === null) return '未填写';
-  return `${tower.attackMin} - ${tower.attackMax}`;
-}
-
 function displayTowerName(name: string, categoryLabel: '成长塔' | '英雄塔'): string {
   return categoryLabel === '成长塔'
     ? name.replace(/\s*(?:1\s*级|一级)$/u, '').trim()
@@ -79,11 +74,46 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
         <label><span>地图版本</span><select value={mapId} onChange={(event) => { setMapId(event.target.value); void reload({ ...query, mapId: event.target.value || undefined }); }}><option value="">全部地图</option>{props.maps.map((map) => <option key={map.id} value={map.id}>{map.name} {map.version}</option>)}</select></label>
       </div>
       {props.error && <div className="page-error" role="alert">{props.error}</div>}
-      <section className="table-section" aria-busy={props.loading}>
-        <div className="table-scroll"><table className="tower-table tower-catalog-table"><colgroup><col className="tower-catalog-name-column" /><col className="tower-catalog-version-column" /><col className="tower-catalog-action-column" /></colgroup><thead><tr><th>{props.categoryLabel === '英雄塔' ? '英雄名' : '成长塔名'}</th><th>地图版本</th><th className="tower-catalog-action">技能</th></tr></thead><tbody>{props.towers.map((tower) => {
-          const displayName = displayTowerName(tower.name, props.categoryLabel);
-          return <tr key={tower.id}><td className="primary-cell"><div className="tower-name-cell"><span>{displayName}</span></div></td><td className="tower-catalog-version">{tower.mapVersion}</td><td className="tower-catalog-action"><button className="button button-secondary tower-profile-button" type="button" aria-label={`查看中文技能 ${displayName}`} title={tower.mapHash ? undefined : '地图资料正在加载'} disabled={!tower.mapHash} onClick={() => setDetailTower(tower)}><Eye size={15} />查看中文技能</button></td></tr>;
-        })}</tbody></table></div>
+      <section className="table-section tower-catalog-section" aria-busy={props.loading}>
+        <header className="tower-catalog-summary">
+          <div>
+            <small>{props.categoryLabel === '英雄塔' ? 'HERO ARCHIVE' : 'GROWTH ARCHIVE'}</small>
+            <strong>{props.categoryLabel}目录</strong>
+          </div>
+          <span><b>{props.towers.length}</b> 座</span>
+        </header>
+        <div className="tower-catalog-grid" role="list" aria-label={`${props.categoryLabel}目录`}>
+          {props.towers.map((tower, index) => {
+            const displayName = displayTowerName(tower.name, props.categoryLabel);
+            return (
+              <article
+                className="tower-catalog-card"
+                key={tower.id}
+                role="listitem"
+                aria-label={`${displayName} ${tower.mapVersion}`}
+              >
+                <span className="tower-catalog-sequence" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div className="tower-catalog-identity">
+                  <strong className="tower-catalog-name">{displayName}</strong>
+                  <span className="tower-catalog-version">{tower.mapVersion}</span>
+                </div>
+                <button
+                  className="button button-secondary tower-profile-button"
+                  type="button"
+                  aria-label={`查看中文技能 ${displayName}`}
+                  title={tower.mapHash ? `查看${displayName}中文技能` : '地图资料正在加载'}
+                  disabled={!tower.mapHash}
+                  onClick={() => setDetailTower(tower)}
+                >
+                  <Eye size={15} aria-hidden="true" />
+                  <span>技能</span>
+                </button>
+              </article>
+            );
+          })}
+        </div>
         {!props.loading && !props.towers.length && <div className="empty-state"><strong>暂无{props.categoryLabel}</strong><span>当前筛选条件下没有记录。</span></div>}
       </section>
       {detailTower && <TowerPlayerProfileDialog categoryLabel={props.categoryLabel} category={props.categoryLabel === '英雄塔' ? 'hero' : 'growth'} tower={detailTower} loadProfile={props.loadPlayerProfile} onClose={() => setDetailTower(null)} />}

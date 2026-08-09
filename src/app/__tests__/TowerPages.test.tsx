@@ -151,17 +151,14 @@ describe('成长塔与英雄塔页面', () => {
     await user.click(screen.getByRole('button', { name: '成长塔管理' }));
 
     expect(
-      await screen.findByText('风行塔', { selector: '.tower-name-cell > span' }),
+      await screen.findByText('风行塔', { selector: '.tower-catalog-name' }),
     ).toBeInTheDocument();
-    expect(screen.queryByText('风行塔1级', { selector: '.tower-name-cell > span' })).not.toBeInTheDocument();
-    expect(screen.getByRole('columnheader', { name: '成长塔名' })).toBeInTheDocument();
-    expect(screen.getByRole('columnheader', { name: '地图版本' })).toBeInTheDocument();
-    expect(screen.getByRole('columnheader', { name: '技能' })).toBeInTheDocument();
-    const towerRow = screen.getByRole('row', { name: /风行塔 1\.0 查看中文技能/ });
-    const towerCells = within(towerRow).getAllByRole('cell');
-    expect(towerCells[0]).toHaveTextContent('风行塔');
-    expect(towerCells[1]).toHaveTextContent('1.0');
-    expect(towerCells[2]).toHaveTextContent('查看中文技能');
+    expect(screen.queryByText('风行塔1级', { selector: '.tower-catalog-name' })).not.toBeInTheDocument();
+    expect(screen.getByText('成长塔目录')).toBeInTheDocument();
+    const towerCard = screen.getByRole('listitem', { name: '风行塔 1.0' });
+    expect(within(towerCard).getByText('风行塔')).toBeInTheDocument();
+    expect(within(towerCard).getByText('1.0')).toBeInTheDocument();
+    expect(within(towerCard).getByText('技能')).toBeInTheDocument();
     expect(screen.queryByRole('columnheader', { name: '攻击' })).not.toBeInTheDocument();
     expect(screen.queryByRole('combobox', { name: '排序' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /升序|降序/ })).not.toBeInTheDocument();
@@ -203,9 +200,9 @@ describe('成长塔与英雄塔页面', () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole('button', { name: '英雄塔管理' }));
-    expect(await screen.findByRole('columnheader', { name: '英雄名' })).toBeInTheDocument();
+    expect(await screen.findByText('英雄塔目录')).toBeInTheDocument();
     expect(
-      await screen.findByText(heroTower.heroName, { selector: '.tower-name-cell > span' }),
+      await screen.findByText(heroTower.heroName, { selector: '.tower-catalog-name' }),
     ).toBeInTheDocument();
     await user.click(
       screen.getByRole('button', { name: `查看中文技能 ${heroTower.heroName}` }),
