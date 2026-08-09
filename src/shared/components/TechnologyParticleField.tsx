@@ -31,7 +31,7 @@ function createParticles(width: number, height: number): Particle[] {
     alpha: 0.2 + random() * 0.46,
     phase: random() * Math.PI * 2,
     color: index % 11 === 0 ? 'amber' : index % 5 === 0 ? 'magenta' : 'cyan',
-    }));
+  }));
 }
 
 export function TechnologyParticleField() {
@@ -54,6 +54,11 @@ export function TechnologyParticleField() {
     let height = 0;
     let particles: Particle[] = [];
     let animationFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let targetPointerX = 0;
+    let targetPointerY = 0;
+    const shell = canvas.closest<HTMLElement>('.app-shell');
 
     const resize = () => {
       const bounds = canvas.getBoundingClientRect();
@@ -66,9 +71,39 @@ export function TechnologyParticleField() {
       particles = createParticles(width, height);
     };
 
+    const drawPerspectiveGrid = (time: number) => {
+      const horizonY = height * 0.64;
+      const vanishingX = width * 0.52 + pointerX * 24;
+      const drift = (time * 0.009) % 34;
+
+      context.save();
+      context.strokeStyle = 'rgba(56, 216, 255, 0.075)';
+      context.lineWidth = 0.7;
+      for (let index = -9; index <= 9; index += 1) {
+        context.beginPath();
+        context.moveTo(vanishingX, horizonY);
+        context.lineTo(vanishingX + index * width * 0.13, height + 36);
+        context.stroke();
+      }
+
+      for (let index = 0; index < 9; index += 1) {
+        const progress = (index * 34 + drift) / 306;
+        const eased = progress * progress;
+        const y = horizonY + eased * (height - horizonY + 52);
+        context.beginPath();
+        context.strokeStyle = index % 4 === 0
+          ? 'rgba(255, 77, 166, 0.105)'
+          : 'rgba(56, 216, 255, 0.07)';
+        context.moveTo(0, y);
+        context.lineTo(width, y);
+        context.stroke();
+      }
+      context.restore();
+    };
+
     const drawHudLayer = (time: number) => {
-      const primaryX = width * 0.79;
-      const primaryY = height * 0.31;
+      const primaryX = width * 0.79 + pointerX * 18;
+      const primaryY = height * 0.31 + pointerY * 12;
       const rotation = time * 0.00008;
 
       context.save();
@@ -94,6 +129,14 @@ export function TechnologyParticleField() {
       context.lineTo(230, 0);
       context.moveTo(0, -230);
       context.lineTo(0, 230);
+      context.stroke();
+
+      context.rotate(-rotation * 2.6);
+      context.beginPath();
+      context.strokeStyle = 'rgba(255, 77, 166, 0.2)';
+      context.lineWidth = 1.1;
+      context.moveTo(0, 0);
+      context.lineTo(198, 0);
       context.stroke();
       context.restore();
 
@@ -131,6 +174,9 @@ export function TechnologyParticleField() {
 
     const draw = (time: number, move: boolean) => {
       context.clearRect(0, 0, width, height);
+      pointerX += (targetPointerX - pointerX) * 0.035;
+      pointerY += (targetPointerY - pointerY) * 0.035;
+      drawPerspectiveGrid(time);
       drawHudLayer(time);
 
       for (let index = 0; index < particles.length; index += 1) {
@@ -205,15 +251,35 @@ export function TechnologyParticleField() {
       startAnimation();
     };
 
+    const handlePointerMove = (event: PointerEvent) => {
+      targetPointerX = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+      targetPointerY = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+      shell?.style.setProperty('--tech-parallax-x', `${targetPointerX * 12}px`);
+      shell?.style.setProperty('--tech-parallax-y', `${targetPointerY * 8}px`);
+    };
+
+    const resetPointer = () => {
+      targetPointerX = 0;
+      targetPointerY = 0;
+      shell?.style.setProperty('--tech-parallax-x', '0px');
+      shell?.style.setProperty('--tech-parallax-y', '0px');
+    };
+
     resize();
     if (reducedMotion) draw(0, false);
     else startAnimation();
     window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('blur', resetPointer);
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('blur', resetPointer);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
+      shell?.style.removeProperty('--tech-parallax-x');
+      shell?.style.removeProperty('--tech-parallax-y');
       stopAnimation();
     };
   }, []);

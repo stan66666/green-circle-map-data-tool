@@ -5,7 +5,7 @@ import { appRoutes, type RouteId } from '@/app/routes.js';
 import { useMapsStore } from '@/modules/maps/store/maps-store.js';
 import { formatMapModifiedAt } from '@/modules/maps/utils/map-display.js';
 import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
-import { TechnologyParticleField } from './TechnologyParticleField.js';
+import { TechnologyCommandLayer } from './TechnologyCommandLayer.js';
 
 interface AppShellProps {
   activeRoute: RouteId;
@@ -120,20 +120,11 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
         </header>
         <main className="main-content">
           {theme === 'technology' && (
-            <>
-              <TechnologyParticleField />
-              <div className="technology-global-hud" aria-hidden="true">
-                <span className="technology-hud-corner technology-hud-corner-top" />
-                <span className="technology-hud-corner technology-hud-corner-bottom" />
-                <span className="technology-hud-axis" />
-                <span className="technology-hud-reticle"><i /></span>
-                <div className="technology-hud-readout">
-                  <small>ACTIVE SECTOR</small>
-                  <strong>{activeRoute.replaceAll('-', ' / ').toUpperCase()}</strong>
-                  <span>{String(summary?.mapCount ?? 0).padStart(2, '0')} ARCHIVE NODES</span>
-                </div>
-              </div>
-            </>
+            <TechnologyCommandLayer
+              activeRoute={activeRoute}
+              latestVersion={latestMap?.version ?? null}
+              mapCount={summary?.mapCount ?? 0}
+            />
           )}
           {children}
         </main>

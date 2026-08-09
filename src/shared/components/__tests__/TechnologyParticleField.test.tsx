@@ -86,4 +86,27 @@ describe('TechnologyParticleField', () => {
     view.unmount();
     expect(cancelAnimationFrame).toHaveBeenCalledWith(2);
   });
+
+  it('鼠标移动时写入视差变量，卸载后清理', () => {
+    const view = render(
+      <div className="app-shell">
+        <TechnologyParticleField />
+      </div>,
+    );
+    const shell = view.container.querySelector<HTMLElement>('.app-shell');
+
+    act(() => {
+      window.dispatchEvent(new MouseEvent('pointermove', {
+        clientX: window.innerWidth,
+        clientY: 0,
+      }));
+    });
+
+    expect(shell?.style.getPropertyValue('--tech-parallax-x')).toBe('12px');
+    expect(shell?.style.getPropertyValue('--tech-parallax-y')).toBe('-8px');
+
+    view.unmount();
+    expect(shell?.style.getPropertyValue('--tech-parallax-x')).toBe('');
+    expect(shell?.style.getPropertyValue('--tech-parallax-y')).toBe('');
+  });
 });

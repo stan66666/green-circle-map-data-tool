@@ -30,7 +30,7 @@ html[data-theme='technology'] #root,
   background-image:
     linear-gradient(90deg, rgb(1 4 10 / 78%) 0%, rgb(1 5 12 / 57%) 36%, rgb(1 5 12 / 42%) 64%, rgb(1 4 10 / 66%) 100%),
     linear-gradient(180deg, rgb(1 5 12 / 72%) 0%, rgb(1 5 12 / 26%) 38%, rgb(1 4 9 / 72%) 100%),
-    url('../../assets/technology-night-city.png');
+    url('../../assets/technology-command-deck.png');
   background-attachment: fixed;
   background-position: center, center, center;
   background-size: cover;
@@ -67,7 +67,7 @@ html[data-theme='technology'] #root,
 .theme-technology .sidebar {
   background:
     linear-gradient(180deg, rgb(1 6 13 / 98%) 0%, rgb(2 6 14 / 96%) 52%, rgb(10 3 13 / 97%) 100%),
-    url('../../assets/technology-night-city.png') 8% center / auto 100% no-repeat;
+    url('../../assets/technology-command-deck.png') 8% center / auto 100% no-repeat;
   border-right: 1px solid rgb(56 216 255 / 53%);
   box-shadow: 8px 0 34px rgb(0 0 0 / 62%), inset -1px 0 rgb(255 77 166 / 16%);
 }
@@ -541,7 +541,7 @@ html[data-theme='technology'] #root,
 .theme-technology .home-snake-game {
   background:
     linear-gradient(90deg, rgb(2 9 18 / 92%), rgb(3 10 20 / 74%)),
-    url('../../assets/technology-night-city.png') center 64% / cover no-repeat;
+    url('../../assets/technology-command-deck.png') center 64% / cover no-repeat;
   border-color: rgb(56 216 255 / 44%);
   box-shadow: inset 4px 0 var(--tech-amber), inset -2px 0 var(--tech-magenta), 0 20px 44px rgb(0 0 0 / 40%);
 }
@@ -646,7 +646,7 @@ html[data-theme='technology'] #root,
 html[data-theme='technology'] .dialog-backdrop:has(.player-profile-dialog) {
   background:
     linear-gradient(rgb(0 3 9 / 79%), rgb(0 3 9 / 88%)),
-    url('../../assets/technology-night-city.png') center / cover no-repeat;
+    url('../../assets/technology-command-deck.png') center / cover no-repeat;
   backdrop-filter: blur(7px) saturate(1.1);
 }
 
@@ -740,6 +740,659 @@ html[data-theme='technology'] .player-profile-dialog .skill-level-switch button.
   box-shadow: inset 3px 0 var(--tech-magenta), inset 0 -2px var(--tech-amber);
 }
 
+/* Command-deck upgrade: perspective, orbital telemetry and stronger structural language. */
+.theme-technology .main-content {
+  background-position:
+    center,
+    center,
+    calc(50% + var(--tech-parallax-x, 0px)) calc(50% + var(--tech-parallax-y, 0px));
+  transition: background-position 180ms ease-out;
+}
+
+.theme-technology .main-content::before {
+  background-image:
+    linear-gradient(rgb(56 216 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(56 216 255 / 5%) 1px, transparent 1px),
+    linear-gradient(rgb(255 77 166 / 3.5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 77 166 / 3.5%) 1px, transparent 1px),
+    repeating-linear-gradient(112deg, transparent 0 84px, rgb(255 184 77 / 3%) 84px 85px, transparent 85px 168px);
+  background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px, auto;
+  opacity: 0.76;
+}
+
+.technology-command-orbit {
+  position: absolute;
+  top: 7%;
+  right: 3.8%;
+  width: 272px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.48;
+  filter: drop-shadow(0 0 18px rgb(56 216 255 / 20%));
+  transform: translate(var(--tech-parallax-x, 0), var(--tech-parallax-y, 0));
+  transition: transform 180ms ease-out;
+}
+
+.technology-command-orbit::before,
+.technology-command-orbit::after {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+}
+
+.technology-command-orbit::before {
+  inset: 50% -34px auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tech-cyan), transparent 45%, var(--tech-magenta), transparent);
+  box-shadow: 0 0 13px rgb(56 216 255 / 55%);
+}
+
+.technology-command-orbit::after {
+  inset: -34px 50% -34px auto;
+  width: 1px;
+  background: linear-gradient(transparent, var(--tech-amber), transparent 32%, var(--tech-cyan), transparent);
+}
+
+.technology-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.technology-orbit-ring-outer {
+  inset: 0;
+  border: 1px dashed rgb(56 216 255 / 62%);
+  box-shadow: inset 0 0 32px rgb(56 216 255 / 5%);
+  animation: command-orbit-clockwise 24s linear infinite;
+}
+
+.technology-orbit-ring-middle {
+  inset: 34px;
+  border-top: 2px solid var(--tech-magenta);
+  border-right: 1px solid rgb(56 216 255 / 70%);
+  border-bottom: 2px solid rgb(255 184 77 / 76%);
+  border-left: 1px solid transparent;
+  box-shadow: 0 0 22px rgb(255 77 166 / 16%);
+  animation: command-orbit-counter 11s linear infinite;
+}
+
+.technology-orbit-ring-inner {
+  inset: 76px;
+  background:
+    radial-gradient(circle, rgb(56 216 255 / 24%) 0 7%, transparent 8% 33%, rgb(255 77 166 / 13%) 34% 37%, transparent 38%),
+    conic-gradient(from 45deg, transparent, rgb(56 216 255 / 48%), transparent 18%, transparent 43%, rgb(255 184 77 / 42%), transparent 58%);
+  border: 1px solid rgb(56 216 255 / 48%);
+  animation: command-core-pulse 3.4s ease-in-out infinite;
+}
+
+.technology-command-orbit > strong,
+.technology-command-orbit > small {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  font-family: Consolas, "Microsoft YaHei UI", sans-serif;
+  letter-spacing: 0;
+  transform: translateX(-50%);
+}
+
+.technology-command-orbit > strong {
+  top: calc(50% - 13px);
+  color: #effcff;
+  font-size: 13px;
+  text-shadow: 0 0 13px var(--tech-cyan);
+}
+
+.technology-command-orbit > small {
+  top: calc(50% + 7px);
+  color: var(--tech-amber);
+  font-size: 7px;
+}
+
+.technology-orbit-beacon {
+  position: absolute;
+  z-index: 3;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #020811;
+  border-radius: 50%;
+}
+
+.technology-orbit-beacon-cyan {
+  top: 27px;
+  left: 53px;
+  background: var(--tech-cyan);
+  box-shadow: 0 0 16px var(--tech-cyan);
+}
+
+.technology-orbit-beacon-magenta {
+  right: 22px;
+  bottom: 82px;
+  background: var(--tech-magenta);
+  box-shadow: 0 0 16px var(--tech-magenta);
+}
+
+.technology-orbit-beacon-amber {
+  bottom: 12px;
+  left: 116px;
+  background: var(--tech-amber);
+  box-shadow: 0 0 16px var(--tech-amber);
+}
+
+.technology-data-conduits {
+  position: absolute;
+  inset: 0;
+}
+
+.technology-data-conduits span {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--conduit-color), transparent);
+  opacity: 0.46;
+  overflow: visible;
+}
+
+.technology-data-conduits span::after {
+  position: absolute;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  content: '';
+  background: var(--conduit-color);
+  box-shadow: 0 0 13px var(--conduit-color);
+  animation: command-conduit-node 5.8s linear infinite;
+}
+
+.technology-data-conduits span:nth-child(1) {
+  --conduit-color: var(--tech-cyan);
+  top: 18%;
+  left: 4%;
+  width: 43%;
+}
+
+.technology-data-conduits span:nth-child(2) {
+  --conduit-color: var(--tech-magenta);
+  top: 44%;
+  right: 3%;
+  width: 34%;
+}
+
+.technology-data-conduits span:nth-child(2)::after {
+  animation-delay: -2.1s;
+}
+
+.technology-data-conduits span:nth-child(3) {
+  --conduit-color: var(--tech-amber);
+  bottom: 20%;
+  left: 11%;
+  width: 29%;
+}
+
+.technology-data-conduits span:nth-child(3)::after {
+  animation-delay: -3.7s;
+}
+
+.technology-data-conduits span:nth-child(4) {
+  --conduit-color: var(--tech-cyan);
+  right: 14%;
+  bottom: 8%;
+  width: 38%;
+}
+
+.technology-data-conduits span:nth-child(4)::after {
+  animation-delay: -1.2s;
+}
+
+.technology-telemetry-rail {
+  position: absolute;
+  top: 23%;
+  right: 13px;
+  display: grid;
+  gap: 12px;
+  width: 46px;
+  padding: 12px 8px;
+  background: rgb(2 9 17 / 52%);
+  border-block: 1px solid rgb(56 216 255 / 28%);
+}
+
+.technology-telemetry-rail span {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+  gap: 4px;
+}
+
+.technology-telemetry-rail b {
+  color: #8db6ca;
+  font: 7px/1 Consolas, monospace;
+}
+
+.technology-telemetry-rail i {
+  height: 3px;
+  background: var(--tech-cyan);
+  box-shadow: 0 0 8px rgb(56 216 255 / 72%);
+  transform-origin: left;
+  animation: command-telemetry-load 2.8s ease-in-out infinite alternate;
+}
+
+.technology-telemetry-rail span:nth-child(2) i {
+  width: 72%;
+  background: var(--tech-magenta);
+  box-shadow: 0 0 8px rgb(255 77 166 / 72%);
+  animation-delay: -1.4s;
+}
+
+.technology-telemetry-rail span:nth-child(3) i {
+  width: 86%;
+  background: var(--tech-amber);
+  box-shadow: 0 0 8px rgb(255 184 77 / 72%);
+  animation-delay: -0.8s;
+}
+
+.technology-telemetry-rail span:nth-child(4) i {
+  width: 56%;
+  animation-delay: -2.2s;
+}
+
+.technology-signal-ticker {
+  position: absolute;
+  right: 226px;
+  bottom: 27px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 294px;
+  padding: 7px 12px;
+  color: #8db6ca;
+  background: rgb(2 9 17 / 68%);
+  border-top: 1px solid rgb(255 77 166 / 31%);
+  border-bottom: 1px solid rgb(56 216 255 / 28%);
+  font: 8px/1 Consolas, monospace;
+}
+
+.technology-signal-ticker i {
+  width: 4px;
+  height: 4px;
+  background: var(--tech-magenta);
+  box-shadow: 0 0 9px var(--tech-magenta);
+  transform: rotate(45deg);
+}
+
+.technology-signal-ticker b {
+  color: #ffe0a3;
+}
+
+.theme-technology .page-header {
+  min-height: 98px;
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+
+.theme-technology .page-header > div:first-child::after {
+  position: absolute;
+  top: 18px;
+  right: 82px;
+  width: 54px;
+  height: 54px;
+  content: '';
+  background:
+    radial-gradient(circle, var(--tech-cyan) 0 3px, transparent 4px 12px, rgb(255 77 166 / 46%) 13px 14px, transparent 15px),
+    conic-gradient(from 20deg, var(--tech-cyan), transparent 14%, transparent 37%, var(--tech-magenta) 38% 43%, transparent 44% 72%, var(--tech-amber) 73% 78%, transparent 79%);
+  border: 1px dashed rgb(56 216 255 / 46%);
+  border-radius: 50%;
+  opacity: 0.68;
+  animation: command-orbit-clockwise 12s linear infinite;
+}
+
+.theme-technology :is(
+  .content-section,
+  .table-section,
+  .tower-toolbar,
+  .monster-controls,
+  .comparison-controls,
+  .backup-safety-band,
+  .warehouse-status-band,
+  .monster-summary
+) {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.theme-technology .nav-button.is-active::before {
+  position: absolute;
+  top: 50%;
+  right: -17px;
+  width: 17px;
+  height: 1px;
+  content: '';
+  background: var(--tech-cyan);
+  box-shadow: 0 0 10px var(--tech-cyan);
+}
+
+.theme-technology :is(.button-primary, .tower-profile-button) {
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+  background-image: linear-gradient(110deg, transparent 0 34%, rgb(56 216 255 / 11%) 44%, rgb(255 77 166 / 12%) 51%, transparent 62%);
+  background-position: 160% 0;
+  background-size: 260% 100%;
+  transition: background-position 320ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.theme-technology :is(.button-primary, .tower-profile-button):hover:not(:disabled) {
+  background-position: 0 0;
+}
+
+.theme-technology .metric-card {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.theme-technology .metric-card:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.technology-home-command-deck {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px minmax(260px, 1fr) minmax(350px, 0.95fr);
+  min-height: 218px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  color: var(--tech-text);
+  background:
+    linear-gradient(90deg, rgb(1 8 17 / 93%) 0%, rgb(4 15 29 / 79%) 48%, rgb(18 5 25 / 82%) 100%),
+    url('../../assets/technology-command-deck.png') center 58% / cover no-repeat;
+  border: 1px solid rgb(56 216 255 / 52%);
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  box-shadow: inset 4px 0 var(--tech-magenta), inset -3px 0 var(--tech-cyan), 0 20px 46px rgb(0 0 0 / 46%);
+}
+
+.technology-home-command-deck::before,
+.technology-home-command-deck::after {
+  position: absolute;
+  z-index: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.technology-home-command-deck::before {
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 42%, rgb(56 216 255 / 7%) 42% 42.2%, transparent 42.2%),
+    linear-gradient(180deg, transparent 0 76%, rgb(255 77 166 / 9%) 76% 76.5%, transparent 76.5%);
+}
+
+.technology-home-command-deck::after {
+  top: 0;
+  bottom: 0;
+  width: 130px;
+  background: linear-gradient(90deg, transparent, rgb(56 216 255 / 8%), transparent);
+  animation: command-deck-scan 6.8s linear infinite;
+}
+
+.technology-home-reactor,
+.technology-home-command-copy,
+.technology-home-telemetry {
+  position: relative;
+  z-index: 1;
+}
+
+.technology-home-reactor {
+  align-self: center;
+  justify-self: center;
+  width: 162px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 24px rgb(56 216 255 / 22%));
+}
+
+.technology-home-reactor::before,
+.technology-home-reactor::after {
+  position: absolute;
+  content: '';
+}
+
+.technology-home-reactor::before {
+  inset: 50% -22px auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tech-cyan), transparent 46%, var(--tech-magenta), transparent);
+}
+
+.technology-home-reactor::after {
+  inset: -22px 50% -22px auto;
+  width: 1px;
+  background: linear-gradient(transparent, var(--tech-amber), transparent 38%, var(--tech-cyan), transparent);
+}
+
+.technology-home-reactor-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.reactor-ring-outer {
+  inset: 0;
+  border: 1px dashed var(--tech-cyan);
+  animation: command-orbit-clockwise 16s linear infinite;
+}
+
+.reactor-ring-middle {
+  inset: 19px;
+  border-top: 3px solid var(--tech-magenta);
+  border-right: 1px solid transparent;
+  border-bottom: 3px solid var(--tech-amber);
+  border-left: 1px solid var(--tech-cyan);
+  box-shadow: 0 0 24px rgb(255 77 166 / 18%);
+  animation: command-orbit-counter 8s linear infinite;
+}
+
+.reactor-ring-inner {
+  inset: 42px;
+  background: radial-gradient(circle, rgb(56 216 255 / 25%), rgb(4 16 30 / 92%) 56%, transparent 57%);
+  border: 1px solid rgb(56 216 255 / 58%);
+  box-shadow: inset 0 0 26px rgb(56 216 255 / 16%);
+  animation: command-core-pulse 3s ease-in-out infinite;
+}
+
+.technology-home-reactor-sweep {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--tech-cyan), transparent);
+  box-shadow: 0 0 12px var(--tech-cyan);
+  transform-origin: left;
+  animation: command-orbit-clockwise 4.2s linear infinite;
+}
+
+.technology-home-reactor-core {
+  position: absolute;
+  inset: 58px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: #061827;
+  border: 1px solid var(--tech-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgb(56 216 255 / 52%), inset 0 0 16px rgb(255 77 166 / 13%);
+}
+
+.reactor-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.reactor-node-cyan {
+  top: 10px;
+  left: 37px;
+  background: var(--tech-cyan);
+  box-shadow: 0 0 13px var(--tech-cyan);
+}
+
+.reactor-node-magenta {
+  right: 3px;
+  bottom: 50px;
+  background: var(--tech-magenta);
+  box-shadow: 0 0 13px var(--tech-magenta);
+}
+
+.reactor-node-amber {
+  bottom: 3px;
+  left: 67px;
+  background: var(--tech-amber);
+  box-shadow: 0 0 13px var(--tech-amber);
+}
+
+.technology-home-command-copy {
+  align-self: center;
+  padding: 24px 28px 24px 8px;
+}
+
+.technology-home-command-copy small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--tech-amber);
+  font: 10px/1.2 Consolas, "Microsoft YaHei UI", sans-serif;
+}
+
+.technology-home-command-copy small svg {
+  color: var(--tech-magenta);
+}
+
+.technology-home-command-copy h2 {
+  margin: 13px 0 7px;
+  color: #f4fbff;
+  font-size: clamp(22px, 2.2vw, 31px);
+  letter-spacing: 0;
+  text-shadow: 0 0 18px rgb(56 216 255 / 32%), 0 0 34px rgb(255 77 166 / 11%);
+}
+
+.technology-home-command-copy p {
+  max-width: 520px;
+  margin: 0;
+  color: #a9c8d6;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.technology-home-signal {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  height: 31px;
+  margin-top: 18px;
+}
+
+.technology-home-signal i {
+  width: 7px;
+  height: 9px;
+  background: var(--tech-cyan);
+  box-shadow: 0 0 8px rgb(56 216 255 / 48%);
+  animation: command-signal-bars 1.8s ease-in-out infinite alternate;
+}
+
+.technology-home-signal i:nth-child(3n) {
+  height: 19px;
+  background: var(--tech-magenta);
+  box-shadow: 0 0 8px rgb(255 77 166 / 48%);
+  animation-delay: -0.7s;
+}
+
+.technology-home-signal i:nth-child(5n) {
+  height: 25px;
+  background: var(--tech-amber);
+  box-shadow: 0 0 8px rgb(255 184 77 / 48%);
+  animation-delay: -1.2s;
+}
+
+.technology-home-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-self: stretch;
+  margin: 20px 26px 20px 0;
+  background: rgb(2 10 19 / 68%);
+  border: 1px solid rgb(56 216 255 / 31%);
+  backdrop-filter: blur(8px);
+}
+
+.technology-home-telemetry > div {
+  display: flex;
+  min-width: 0;
+  padding: 19px 13px;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid rgb(56 216 255 / 21%);
+}
+
+.technology-home-telemetry > div:first-child {
+  border-left: 3px solid var(--tech-magenta);
+}
+
+.technology-home-telemetry > div:last-child {
+  box-shadow: inset 0 -2px var(--tech-amber);
+}
+
+.technology-home-telemetry dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8eb9cc;
+  font-size: 11px;
+}
+
+.technology-home-telemetry dt svg {
+  color: var(--tech-cyan);
+}
+
+.technology-home-telemetry dd {
+  margin: 11px 0 7px;
+  overflow: hidden;
+  color: #f4fbff;
+  font: 700 21px/1 Consolas, "Microsoft YaHei UI", sans-serif;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 15px rgb(56 216 255 / 28%);
+  white-space: nowrap;
+}
+
+.technology-home-telemetry small {
+  color: var(--tech-amber);
+  font: 8px/1 Consolas, monospace;
+}
+
+@keyframes command-orbit-clockwise {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes command-orbit-counter {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes command-core-pulse {
+  0%, 100% { opacity: 0.62; filter: brightness(0.82); }
+  50% { opacity: 1; filter: brightness(1.3); }
+}
+
+@keyframes command-conduit-node {
+  from { left: 0; opacity: 0; }
+  12%, 88% { opacity: 1; }
+  to { left: 100%; opacity: 0; }
+}
+
+@keyframes command-telemetry-load {
+  from { transform: scaleX(0.35); opacity: 0.45; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes command-deck-scan {
+  from { left: -150px; }
+  to { left: calc(100% + 20px); }
+}
+
+@keyframes command-signal-bars {
+  from { transform: scaleY(0.38); opacity: 0.45; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
 .theme-technology ::-webkit-scrollbar-thumb {
   background: linear-gradient(var(--tech-cyan), var(--tech-magenta));
   border-color: #020812;
@@ -747,8 +1400,50 @@ html[data-theme='technology'] .player-profile-dialog .skill-level-switch button.
 
 @media (prefers-reduced-motion: reduce) {
   .theme-technology .main-content::after,
-  .theme-technology .sidebar::after {
+  .theme-technology .sidebar::after,
+  .technology-orbit-ring,
+  .technology-home-reactor-ring,
+  .technology-home-reactor-sweep,
+  .technology-data-conduits span::after,
+  .technology-telemetry-rail i,
+  .technology-home-command-deck::after,
+  .technology-home-signal i,
+  .theme-technology .page-header > div:first-child::after {
     animation: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .technology-home-command-deck {
+    grid-template-columns: 184px minmax(230px, 1fr) 320px;
+  }
+
+  .technology-home-reactor {
+    width: 138px;
+  }
+
+  .technology-home-reactor-core {
+    inset: 48px;
+  }
+
+  .technology-home-telemetry {
+    margin-right: 18px;
+  }
+}
+
+@media (max-width: 920px) {
+  .technology-home-command-deck {
+    grid-template-columns: 160px 1fr;
+  }
+
+  .technology-home-telemetry {
+    grid-column: 1 / -1;
+    min-height: 96px;
+    margin: 0 18px 18px;
+  }
+
+  .technology-command-orbit {
+    opacity: 0.26;
   }
 }
 

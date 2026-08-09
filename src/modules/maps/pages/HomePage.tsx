@@ -1,12 +1,17 @@
 import { Feather, Map, NotebookText, Shield, Swords } from 'lucide-react';
 
+import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
+
 import { HomeThemePlayground } from '../components/HomeThemePlayground.js';
+import { TechnologyHomeCommandDeck } from '../components/TechnologyHomeCommandDeck.js';
 import { useMapsStore } from '../store/maps-store.js';
 
 export function HomePage() {
   const summary = useMapsStore((state) => state.summary);
   const loading = useMapsStore((state) => state.loading);
   const error = useMapsStore((state) => state.error);
+  const theme = useInterfaceSettingsStore((state) => state.theme);
+  const latestMap = summary?.recentMaps[0];
 
   const metrics = [
     { label: '地图总数', value: summary?.mapCount ?? 0, icon: Map, tone: 'green', code: 'MAP' },
@@ -24,6 +29,15 @@ export function HomePage() {
       </header>
 
       {error && <div className="page-error" role="alert">{error}</div>}
+
+      {theme === 'technology' && (
+        <TechnologyHomeCommandDeck
+          growthTowerCount={summary?.growthTowerCount ?? 0}
+          heroTowerCount={summary?.heroTowerCount ?? 0}
+          latestVersion={latestMap?.version ?? null}
+          mapCount={summary?.mapCount ?? 0}
+        />
+      )}
 
       <dl className="metric-grid" aria-busy={loading}>
         {metrics.map((metric) => {
