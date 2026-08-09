@@ -1,0 +1,284 @@
+import type { ComparisonClient } from '../services/comparison-client.js';
+import type { ComparableMapOption, MapComparisonReport } from '../types/comparison.js';
+import { createComparisonStore } from '../store/comparison-store.js';
+
+const readyMaps: ComparableMapOption[] = [
+  { mapId: 'new', mapName: '新地图', version: '2.0', fileModifiedAt: '2026-07-13T08:07:48.000Z', isLatest: true, status: 'ready', parsedAt: null },
+  { mapId: 'old', mapName: '旧地图', version: '1.0', fileModifiedAt: '2026-07-02T06:46:50.000Z', isLatest: false, status: 'ready', parsedAt: null },
+];
+
+const report: MapComparisonReport = {
+  baselineLabel: '旧地图 1.0',
+  currentLabel: '新地图 2.0',
+  summary: { total: 2, added: 0, removed: 0, modified: 1, uncertain: 0, unchanged: 1 },
+  towers: [
+    { towerName: '水魔', category: '英雄塔', status: 'modified', changes: [] },
+    { towerName: '剑圣', category: '成长塔', status: 'unchanged', changes: [] },
+  ],
+  monsterSummary: { baselineTotal: 2, currentTotal: 2, comparable: 2, added: 0, removed: 0, modified: 1, unchanged: 1 },
+  monsters: [
+    {
+      key: 'monster-1',
+      monsterName: '弓箭手',
+      appearsInWaves: [20],
+      dataScopes: ['波次怪物'],
+      status: 'modified',
+      changes: [{ field: '攻击方式一攻击力', oldValue: '2-2', newValue: '3000-3000' }],
+    },
+    {
+      key: 'monster-2',
+      monsterName: '强盗',
+      appearsInWaves: [1],
+      dataScopes: ['波次怪物'],
+      status: 'unchanged',
+      changes: [],
+    },
+  ],
+  classifiedTowerSummary: { total: 0, added: 0, removed: 0, modified: 0, uncertain: 0, unchanged: 0, coverageOnly: 0 },
+  classifiedTowers: [],
+  announcementAudit: {
+    noticeFound: false,
+    title: null,
+    rawText: '',
+    isLikelyAdjacentVersion: true,
+    checks: [],
+    unannouncedTowerNames: ['英雄一'],
+    unannouncedMonsterNames: ['怪物一'],
+    actualComparisonPreserved: true,
+  },
+};
+
+function harness(overrides: Partial<ComparisonClient> = {}) {
+  const client: ComparisonClient = {
+    listMaps: vi.fn(async () => readyMaps),
+    parseMap: vi.fn(async () => undefined),
+    compare: vi.fn(async () => report),
+    ...overrides,
+  };
+  return { client, store: createComparisonStore({ client }) };
+}
+
+describe('地图对比 Store', () => {
+  it('初始化后按修改时间自动选择最新版本和它的前一版本', async () => {
+    const { store } = harness();
+    await store.getState().initialize();
+
+    expect(store.getState()).toMatchObject({
+      maps: readyMaps,
+      baselineMapId: 'old',
+      currentMapId: 'new',
+      loading: false,
+      error: null,
+    });
+  });
+
+  it('first friend map compares against the internal baseline without selecting it as current', async () => {
+    const baseline: ComparableMapOption = {
+      mapId: 'baseline',
+      mapName: '内置数据基座',
+      version: 'V8.7.6',
+      fileModifiedAt: '2026-08-01T00:00:00.000Z',
+      isLatest: false,
+      isInternalBaseline: true,
+      status: 'ready',
+      parsedAt: null,
+    };
+    const friendMap: ComparableMapOption = {
+      ...readyMaps[0],
+      mapId: 'friend-map',
+      version: 'V8.7.7',
+    };
+    const { store } = harness({
+      listMaps: vi.fn(async () => [friendMap, baseline]),
+    });
+
+    await store.getState().initialize();
+
+    expect(store.getState()).toMatchObject({
+      currentMapId: 'friend-map',
+      baselineMapId: 'baseline',
+    });
+  });
+
+  it('最新一张地图已移除时默认选择下一张显示中的地图并保留历史基线', async () => {
+    const archivedNewest: ComparableMapOption = {
+      ...readyMaps[0],
+      mapId: 'archived-newest',
+      mapName: '已移除的新版本',
+      isLatest: false,
+      isArchived: true,
+    };
+    const activeCurrent: ComparableMapOption = {
+      ...readyMaps[0],
+      mapId: 'active-current',
+      mapName: '当前显示版本',
+      isLatest: true,
+    };
+    const { store } = harness({
+      listMaps: vi.fn(async () => [archivedNewest, activeCurrent, readyMaps[1]]),
+    });
+
+    await store.getState().initialize();
+
+    expect(store.getState()).toMatchObject({
+      currentMapId: 'active-current',
+      baselineMapId: 'old',
+    });
+    expect(store.getState().maps[0]).toMatchObject({
+      mapId: 'archived-newest',
+      isArchived: true,
+    });
+  });
+
+  it('解析地图后刷新状态且不改变用户选择', async () => {
+    const updated = readyMaps.map((map) => ({ ...map }));
+    const listMaps = vi
+      .fn<ComparisonClient['listMaps']>()
+      .mockResolvedValueOnce([
+        readyMaps[0],
+        { ...readyMaps[1], status: 'not_parsed' },
+      ])
+      .mockResolvedValueOnce(updated);
+    const { client, store } = harness({ listMaps });
+    await store.getState().initialize();
+    store.getState().selectBaseline('old');
+    store.getState().selectCurrent('new');
+
+    await store.getState().parseMap('new');
+
+    expect(client.parseMap).toHaveBeenCalledWith('new');
+    expect(store.getState()).toMatchObject({
+      maps: updated,
+      baselineMapId: 'old',
+      currentMapId: 'new',
+      parsingMapId: null,
+    });
+  });
+
+  it('完成对比并按分类和只看变化筛选塔模块', async () => {
+    const { client, store } = harness();
+    await store.getState().initialize();
+    store.getState().selectBaseline('old');
+    store.getState().selectCurrent('new');
+
+    await store.getState().compare();
+    store.getState().setCategoryFilter('英雄塔');
+    store.getState().setChangedOnly(true);
+
+    expect(client.compare).toHaveBeenCalledWith({
+      baselineMapId: 'old',
+      currentMapId: 'new',
+    });
+    expect(store.getState().visibleTowers()).toEqual([report.towers[0]]);
+  });
+
+  it('默认隐藏无变化塔并在查看全部时仍将变化塔排在前面', async () => {
+    const unchanged = report.towers[1];
+    const modified = report.towers[0];
+    const reorderedReport: MapComparisonReport = {
+      ...report,
+      towers: [unchanged, modified],
+    };
+    const { store } = harness({
+      compare: vi.fn(async () => reorderedReport),
+    });
+    await store.getState().initialize();
+    await store.getState().compare();
+
+    expect(store.getState().changedOnly).toBe(true);
+    expect(store.getState().visibleTowers()).toEqual([modified]);
+
+    store.getState().setChangedOnly(false);
+    expect(store.getState().visibleTowers()).toEqual([modified, unchanged]);
+  });
+
+  it('怪物视图只按生命、护甲和攻击力变化筛选', async () => {
+    const { store } = harness();
+    await store.getState().initialize();
+    await store.getState().compare();
+
+    store.getState().setViewMode('monsters');
+    expect(store.getState().viewMode).toBe('monsters');
+    expect(store.getState().visibleMonsters()).toEqual([report.monsters[0]]);
+
+    store.getState().setChangedOnly(false);
+    expect(store.getState().visibleMonsters()).toEqual(report.monsters);
+  });
+
+  it('分类塔视图按五类和变化状态筛选', async () => {
+    const classifiedReport: MapComparisonReport = {
+      ...report,
+      classifiedTowerSummary: {
+        total: 2,
+        added: 0,
+        removed: 0,
+        modified: 1,
+        uncertain: 0,
+        unchanged: 1,
+        coverageOnly: 0,
+      },
+      classifiedTowers: [
+        {
+          categoryId: 'original',
+          categoryLabel: '原始塔',
+          towerName: '群攻塔',
+          subgroup: '主分类',
+          status: 'modified',
+          changes: [
+            {
+              subjectName: '塔本体 · 1级',
+              field: '攻击',
+              oldValue: '100',
+              newValue: '130',
+              kind: 'modified',
+              direction: 'buff',
+            },
+          ],
+        },
+        {
+          categoryId: 'support',
+          categoryLabel: '辅助塔',
+          towerName: '萨满塔',
+          subgroup: '辅助塔',
+          status: 'unchanged',
+          changes: [],
+        },
+      ],
+    };
+    const { store } = harness({ compare: vi.fn(async () => classifiedReport) });
+    await store.getState().initialize();
+    await store.getState().compare();
+
+    store.getState().setViewMode('classified');
+    expect(store.getState().visibleClassifiedTowers()).toEqual([
+      classifiedReport.classifiedTowers[0],
+    ]);
+
+    store.getState().setClassifiedCategoryFilter('support');
+    expect(store.getState().visibleClassifiedTowers()).toEqual([]);
+    store.getState().setChangedOnly(false);
+    expect(store.getState().visibleClassifiedTowers()).toEqual([
+      classifiedReport.classifiedTowers[1],
+    ]);
+  });
+
+  it('对比失败保留两张地图选择并显示准确错误', async () => {
+    const { store } = harness({
+      compare: vi.fn(async () => {
+        throw new Error('地图解析数据尚不完整');
+      }),
+    });
+    await store.getState().initialize();
+    store.getState().selectBaseline('old');
+    store.getState().selectCurrent('new');
+
+    await store.getState().compare();
+
+    expect(store.getState()).toMatchObject({
+      baselineMapId: 'old',
+      currentMapId: 'new',
+      error: '地图解析数据尚不完整',
+      report: null,
+    });
+  });
+});

@@ -1,0 +1,498 @@
+import type {
+  ActualMapEvidenceDocument,
+  ActualSkillEvidence,
+  ActualTowerEvidence,
+  InternalPlayerProfileDocument,
+  MapArtifactCompleteness,
+  MapArtifactManifest,
+} from '../types/map-artifact.js';
+import type {
+  ComparisonChangeKind,
+  PlayerFieldChange,
+  PlayerTowerCategory,
+  PlayerTowerComparison,
+  TowerComparisonReport,
+  TowerComparisonStatus,
+} from '../types/comparison.js';
+import { classifyChangeDirection } from '../utils/change-magnitude.js';
+import { deduplicateComparisonChanges } from '../utils/comparison-change-deduplication.js';
+
+const UNKNOWN = '未找到';
+const UNCERTAIN = '当前无法确认';
+
+interface BuildComparisonInput {
+  baselineLabel: string;
+  currentLabel: string;
+  baselineManifest: MapArtifactManifest;
+  currentManifest: MapArtifactManifest;
+  baselineProfiles: InternalPlayerProfileDocument;
+  currentProfiles: InternalPlayerProfileDocument;
+  baselineEvidence: ActualMapEvidenceDocument;
+  currentEvidence: ActualMapEvidenceDocument;
+}
+
+function cleanText(value: unknown): string {
+  if (value === null || value === undefined) return UNKNOWN;
+  const text = String(value)
+    .replace(/\|c[0-9a-fA-F]{8}/g, '')
+    .replace(/\|[rRnN]/g, ' ')
+    .replace(/\r?\n/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text || UNKNOWN;
+}
+
+function playerSkillName(value: unknown): string {
+  const cleanOne = (item: string) =>
+    item
+      .replace(/\[\*\d+\]/gu, '')
+      .replace(/\s*-\s*\[(?:等级\s*(?:\d+|Max)|Max|关闭)\]\s*$/iu, '')
+      .replace(/\s*[（(]?等级\s*\d+[）)]?\s*$/u, '')
+      .replace(/^\[([^\]]+)\]$/u, '$1')
+      .trim();
+  const parts = cleanText(value)
+    .split(/[,，]/u)
+    .map(cleanOne)
+    .filter(Boolean);
+  if (parts.length > 1 && parts.every((part) => part === parts[0])) return parts[0];
+  if (parts.length > 1) {
+    const variantBases = parts.map((part) =>
+      part.replace(/【[^】]+】.*$/u, '').replace(/[（(][A-Za-z][）)]$/u, '').trim(),
+    );
+    if (variantBases[0] && variantBases.every((part) => part === variantBases[0])) {
+      return variantBases[0];
+    }
+  }
+  return cleanOne(parts.join('、'));
+}
+
+function normalized(value: unknown): string {
+  return cleanText(value).replace(/\s+/g, ' ').trim();
+}
+
+function isUnknown(value: string): boolean {
+  return value === UNKNOWN;
+}
+
+function rawFieldName(key: string): string {
+  const semantic = key.includes(':') ? key.slice(key.lastIndexOf(':') + 1) : key;
+  return semantic.startsWith('value.') ? semantic.slice('value.'.length) : semantic;
+}
+
+const UNIT_FIELD_LABELS: Record<string, string> = {
+  name: '名称',
+  cost: '费用',
+  life: '生命',
+  armor: '护甲',
+  attack: '攻击',
+  attack_type: '攻击类型',
+  attack_interval: '攻击间隔',
+  attack_range: '范围',
+  weapon_type: '攻击方式',
+  movement: '移动速度',
+  description: '游戏内说明',
+  targets: '攻击目标',
+};
+
+function playerTargetLabel(value: string | undefined): string {
+  if (!value) return '';
+  const targets = new Set(value.toLowerCase().split(',').map((item) => item.trim()));
+  const enemy = targets.has('enemy') || targets.has('enemies');
+  const ground = targets.has('ground');
+  const air = targets.has('air');
+  const structure = targets.has('structure');
+  if (enemy && ground && air) return '地面和空中敌人';
+  if (enemy && ground) return '地面敌人';
+  if (enemy && air) return '空中敌人';
+  if (structure && targets.size === 1) return '建筑';
+  const labels = [
+    ground ? '地面单位' : '',
+    air ? '空中单位' : '',
+    enemy ? '敌人' : '',
+    structure ? '建筑' : '',
+    targets.has('item') ? '物品' : '',
+    targets.has('ward') ? '守卫' : '',
+  ].filter(Boolean);
+  return [...new Set(labels)].join('、');
+}
+
+function playerWeaponMode(value: string | undefined): string {
+  const normalizedValue = value?.trim().toLowerCase() ?? '';
+  if (normalizedValue === 'msplash' || normalizedValue === 'artillery') return '范围攻击';
+  if (normalizedValue === 'missile' || normalizedValue === 'instant') return '单体攻击';
+  if (normalizedValue === 'aline') return '直线攻击';
+  return '攻击';
+}
+
+function formDisplayName(rawName: string): string {
+  if (/(?:max|满级|最高|最终)/iu.test(rawName)) return '满级';
+  return rawName;
+}
+
+function unitFieldLabel(key: string, fields: Record<string, string>): string | null {
+  const form = key.match(/^unit\.form:([^:]+):(.+)$/);
+  const baseWeapon = key.match(/^unit\.weapon:([^:]+):(.+)$/);
+  if (!form && !baseWeapon) return null;
+
+  const identity = form?.[1] ?? '';
+  const remainder = form?.[2] ?? baseWeapon?.[2] ?? '';
+  const parts = remainder.split(':');
+  const metric = parts.at(-1) ?? '';
+  const formName = form
+    ? formDisplayName(cleanText(fields[`unit.form:${identity}:name`] ?? '升级形态'))
+    : '';
+  const label = UNIT_FIELD_LABELS[metric] ?? '实际数值';
+  const targetKey = key.slice(0, key.lastIndexOf(':') + 1) + 'targets';
+  if (parts[0] !== 'weapon') return `${formName}${label}`;
+
+  const weaponTypeKey = key.slice(0, key.lastIndexOf(':') + 1) + 'weapon_type';
+  const mode = playerWeaponMode(fields[weaponTypeKey]);
+  const metricLabels: Record<string, string> = {
+    attack: '伤害',
+    attack_type: '类型',
+    attack_interval: '间隔',
+    attack_range: '范围',
+    weapon_type: '方式',
+    targets: '目标',
+  };
+  const target = playerTargetLabel(fields[targetKey]);
+  const targetSuffix = target && metric === 'targets' ? `（${target}）` : '';
+  return `${formName}${mode}${metricLabels[metric] ?? label}${targetSuffix}`;
+}
+
+function fieldLabel(
+  key: string,
+  fields: Record<string, string> = {},
+  category?: PlayerTowerCategory,
+): string {
+  const unitLabel = unitFieldLabel(key, fields);
+  if (unitLabel) return unitLabel;
+  const semantic = key.includes(':') ? key.slice(key.lastIndexOf(':') + 1) : key;
+  const raw = rawFieldName(key);
+  if (key === 'script.fingerprint') return '实际计算规则';
+  if (semantic === 'name' || key === 'tower.name') return key === 'tower.name' ? '塔名称' : '技能名称';
+  if (semantic === 'description' || key === 'tower.description') return key === 'tower.description' ? '塔说明' : '游戏内中文说明';
+  if (key === 'tower.type') return '类型';
+  if (key === 'tower.level' || /^levels?$/i.test(raw) || /^reqLevel/i.test(raw)) return '等级';
+  if (key === 'tower.cost') return '费用';
+  const basePrefix = category === '成长塔' && key.startsWith('unit.') ? '1级' : '';
+  if (key === 'unit.life') return `${basePrefix}生命`;
+  if (key === 'unit.armor') return `${basePrefix}护甲`;
+  if (key === 'unit.attack') return `${basePrefix}攻击`;
+  if (key === 'unit.attack_type') return `${basePrefix}攻击类型`;
+  if (key === 'unit.attack_interval') return `${basePrefix}攻击间隔`;
+  if (key === 'unit.attack_range' || /^Rng/i.test(raw) || /^Area/i.test(raw)) return `${basePrefix}范围`;
+  if (key === 'unit.weapon_type') return `${basePrefix}攻击方式`;
+  if (key === 'unit.movement') return `${basePrefix}移动方式`;
+  if (/^Cool/i.test(raw)) return '冷却';
+  if (/^damage$/i.test(raw)) return '实际伤害';
+  if (/^probability$/i.test(raw)) return '概率';
+  if (/^trigger$/i.test(raw)) return '触发条件';
+  if (/^effect$/i.test(raw)) return '实际效果';
+  if (/^(Cost|Mana)/i.test(raw)) return '魔法消耗';
+  if (/^(Dur|HeroDur|Cast)/i.test(raw)) return '持续时间';
+  if (/^targs/i.test(raw)) return '作用目标';
+  if (/^(Buff|Effect|Efct|UnitID)/i.test(raw)) return '关联效果';
+  return '实际数值';
+}
+
+function translateTargets(value: string): string {
+  const replacements: Array<[RegExp, string]> = [
+    [/\benemies?\b/gi, '敌人'],
+    [/\ball(?:y|ies)\b/gi, '友军'],
+    [/\bground\b/gi, '地面单位'],
+    [/\bair\b/gi, '空中单位'],
+    [/\bstructure\b/gi, '建筑'],
+    [/\btree\b/gi, '树木'],
+    [/\bbridge\b/gi, '桥梁'],
+  ];
+  return replacements.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), value);
+}
+
+function playerValue(key: string, value: unknown, side: 'old' | 'new'): string {
+  if (key === 'script.fingerprint') {
+    return side === 'old' ? '旧版本计算规则' : '实际计算规则已改变';
+  }
+  const label = fieldLabel(key);
+  if (label === '关联效果') {
+    return side === 'old' ? '原有关联效果' : '关联效果已改变';
+  }
+  const raw = rawFieldName(key);
+  if (raw === 'weapon_type') {
+    const text = cleanText(value);
+    return isUnknown(text) ? UNKNOWN : playerWeaponMode(text);
+  }
+  if (raw === 'targets') return playerTargetLabel(cleanText(value)) || UNKNOWN;
+  let text = translateTargets(cleanText(value));
+  text = text.replace(/\b[A-Za-z][A-Za-z0-9]{3}\b/g, '').replace(/\s+/g, ' ').trim();
+  if (/\b(?:function|call|set|return|if|then|endif|GetUnit|SetUnit|UnitDamage)\b/i.test(text)) {
+    return side === 'old' ? '旧版本实际规则' : '实际规则已改变';
+  }
+  return text || (side === 'old' ? '原有值' : '新值已改变');
+}
+
+function statusChange(
+  scope: '塔' | '技能',
+  skillName: string | null,
+  kind: ComparisonChangeKind,
+  oldValue: string,
+  newValue: string,
+): PlayerFieldChange {
+  return {
+    scope,
+    skillName,
+    field: scope === '塔' ? '塔状态' : '技能状态',
+    oldValue,
+    newValue,
+    kind,
+    direction: 'neutral',
+    note: null,
+  };
+}
+
+function growthComparisonFields(fields: Record<string, string>): Record<string, string> {
+  const formNames = Object.entries(fields)
+    .map(([key, value]) => ({ match: key.match(/^unit\.form:([^:]+):name$/u), value }))
+    .filter((item): item is { match: RegExpMatchArray; value: string } => Boolean(item.match));
+  const maxForms = new Set(
+    formNames
+      .filter((item) => /(?:max|满级|最高|最终)/iu.test(item.value))
+      .map((item) => item.match[1]),
+  );
+  if (maxForms.size === 0) return fields;
+  return Object.fromEntries(
+    Object.entries(fields).filter(([key]) => {
+      const form = key.match(/^unit\.form:([^:]+):/u);
+      return !form || maxForms.has(form[1]);
+    }),
+  );
+}
+
+function compareFieldMaps(
+  oldFields: Record<string, string>,
+  newFields: Record<string, string>,
+  scope: '塔' | '技能',
+  skillName: string | null,
+  completeness: MapArtifactCompleteness,
+  category?: PlayerTowerCategory,
+): PlayerFieldChange[] {
+  const keys = [...new Set([...Object.keys(oldFields), ...Object.keys(newFields)])].sort();
+  const rawChangedKeys = keys.filter(
+    (key) => normalized(oldFields[key]) !== normalized(newFields[key]),
+  );
+  const specificFields = new Set(['damage', 'probability', 'trigger', 'effect']);
+  const changedKeys = rawChangedKeys.filter((key) => {
+    const match = key.match(/^ability:([^:]+):description$/u);
+    if (!match) return true;
+    return !rawChangedKeys.some((candidate) => {
+      const nested = candidate.match(/^ability:([^:]+):(.+)$/u);
+      return nested?.[1] === match[1] && specificFields.has(rawFieldName(candidate));
+    });
+  });
+  const hasSpecificSkillChange = scope === '技能' && changedKeys.some((key) => key !== 'script.fingerprint');
+  const changes: PlayerFieldChange[] = [];
+  const seen = new Set<string>();
+  const labelFields = { ...oldFields, ...newFields };
+
+  for (const key of changedKeys) {
+    if (key === 'script.fingerprint' && hasSpecificSkillChange) continue;
+    if (oldFields[key] === undefined || newFields[key] === undefined) continue;
+    const oldValue = playerValue(key, oldFields[key], 'old');
+    const rawNew = playerValue(key, newFields[key], 'new');
+    const evidenceComplete = scope === '塔' ? completeness.towerInventory : completeness.skillValues;
+    const becameUnknown = !isUnknown(oldValue) && isUnknown(rawNew);
+    const kind: ComparisonChangeKind = becameUnknown && !evidenceComplete ? 'uncertain' : 'modified';
+    const newValue = kind === 'uncertain' ? UNCERTAIN : rawNew;
+    const label = fieldLabel(key, labelFields, category);
+    const marker = `${label}\u0000${oldValue}\u0000${newValue}\u0000${kind}`;
+    if (seen.has(marker)) continue;
+    seen.add(marker);
+    const nestedAbility = key.match(/^ability:([^:]+):/u)?.[1];
+    const nestedName = nestedAbility
+      ? playerSkillName(labelFields[`ability:${nestedAbility}:name`] ?? skillName)
+      : skillName;
+    changes.push({
+      scope,
+      skillName: nestedName,
+      field: label,
+      oldValue,
+      newValue,
+      kind,
+      direction: kind === 'modified'
+        ? classifyChangeDirection(oldValue, newValue, label)
+        : 'neutral',
+      note: isUnknown(oldValue) && !isUnknown(newValue) ? '新版本补充了可确认数据' : null,
+    });
+  }
+  return changes;
+}
+
+function skillIdentity(skill: ActualSkillEvidence): string {
+  return skill.skill_key.trim();
+}
+
+function topLevelAbilityIds(skills: ActualSkillEvidence[]): Set<string> {
+  const result = new Set<string>();
+  for (const skill of skills) {
+    for (const key of Object.keys(skill.fields)) {
+      const abilityId = key.match(/^ability:([^:]+):/u)?.[1];
+      if (abilityId) result.add(abilityId);
+    }
+  }
+  return result;
+}
+
+function omitDuplicatedRelatedAbilities(
+  fields: Record<string, string>,
+  topLevelIds: Set<string>,
+): Record<string, string> {
+  return Object.fromEntries(Object.entries(fields).filter(([key]) => {
+    const relatedAbilityId = key.match(/^related_unit:[^:]+:ability:([^:]+):/u)?.[1];
+    return !relatedAbilityId || !topLevelIds.has(relatedAbilityId);
+  }));
+}
+
+function compareSkills(
+  baseline: ActualTowerEvidence,
+  current: ActualTowerEvidence,
+  completeness: MapArtifactCompleteness,
+): PlayerFieldChange[] {
+  const oldSkills = new Map(baseline.skills.map((skill) => [skillIdentity(skill), skill]));
+  const newSkills = new Map(current.skills.map((skill) => [skillIdentity(skill), skill]));
+  const identities = [...new Set([...oldSkills.keys(), ...newSkills.keys()])].sort();
+  const duplicatedRelatedAbilityIds = topLevelAbilityIds([
+    ...baseline.skills,
+    ...current.skills,
+  ]);
+  const changes: PlayerFieldChange[] = [];
+
+  for (const identity of identities) {
+    const oldSkill = oldSkills.get(identity);
+    const newSkill = newSkills.get(identity);
+    if (!oldSkill && newSkill) {
+      changes.push(statusChange('技能', playerSkillName(newSkill.name), 'added', UNKNOWN, '新增'));
+      continue;
+    }
+    if (oldSkill && !newSkill) {
+      const confirmed = completeness.skillText && completeness.skillValues;
+      changes.push(statusChange('技能', playerSkillName(oldSkill.name), confirmed ? 'removed' : 'uncertain', '存在', confirmed ? '已删除' : UNCERTAIN));
+      continue;
+    }
+    if (!oldSkill || !newSkill) continue;
+    changes.push(
+      ...compareFieldMaps(
+        omitDuplicatedRelatedAbilities(oldSkill.fields, duplicatedRelatedAbilityIds),
+        omitDuplicatedRelatedAbilities(newSkill.fields, duplicatedRelatedAbilityIds),
+        '技能',
+        playerSkillName(newSkill.name || oldSkill.name),
+        completeness,
+      ),
+    );
+  }
+  return changes;
+}
+
+function moduleStatus(changes: PlayerFieldChange[]): TowerComparisonStatus {
+  if (changes.some((change) => change.kind === 'uncertain')) return 'uncertain';
+  return changes.length > 0 ? 'modified' : 'unchanged';
+}
+
+function deduplicateTowerChanges(changes: PlayerFieldChange[]): PlayerFieldChange[] {
+  return deduplicateComparisonChanges(
+    changes,
+    (change) => [change.scope, change.skillName ?? '', change.kind].join('\u0000'),
+  );
+}
+
+function compareCategory(
+  baselineRows: ActualTowerEvidence[],
+  currentRows: ActualTowerEvidence[],
+  category: PlayerTowerCategory,
+  completeness: MapArtifactCompleteness,
+): PlayerTowerComparison[] {
+  const baseline = new Map(baselineRows.map((tower) => [tower.tower_key, tower]));
+  const current = new Map(currentRows.map((tower) => [tower.tower_key, tower]));
+  const identities = [...new Set([...baseline.keys(), ...current.keys()])].sort();
+
+  return identities.map((identity) => {
+    const oldTower = baseline.get(identity);
+    const newTower = current.get(identity);
+    if (!oldTower && newTower) {
+      const changes = deduplicateTowerChanges([
+        statusChange('塔', null, 'added', UNKNOWN, '新增'),
+        ...newTower.skills.map((skill) => statusChange('技能', playerSkillName(skill.name), 'added', UNKNOWN, '新增')),
+      ]);
+      return {
+        towerName: cleanText(newTower.tower_name),
+        category,
+        status: 'added',
+        changes,
+      };
+    }
+    if (oldTower && !newTower) {
+      const confirmed = completeness.towerInventory;
+      return {
+        towerName: cleanText(oldTower.tower_name),
+        category,
+        status: confirmed ? 'removed' : 'uncertain',
+        changes: [statusChange('塔', null, confirmed ? 'removed' : 'uncertain', '存在', confirmed ? '已删除' : UNCERTAIN)],
+      };
+    }
+    if (!oldTower || !newTower) throw new Error('塔比较状态无效');
+
+    const oldTowerFields = category === '成长塔'
+      ? growthComparisonFields(oldTower.fields)
+      : oldTower.fields;
+    const newTowerFields = category === '成长塔'
+      ? growthComparisonFields(newTower.fields)
+      : newTower.fields;
+    const changes = compareFieldMaps(
+      oldTowerFields,
+      newTowerFields,
+      '塔',
+      null,
+      completeness,
+      category,
+    );
+    changes.push(...compareSkills(oldTower, newTower, completeness));
+    const deduplicatedChanges = deduplicateTowerChanges(changes);
+    return {
+      towerName: cleanText(newTower.tower_name || oldTower.tower_name),
+      category,
+      status: moduleStatus(deduplicatedChanges),
+      changes: deduplicatedChanges,
+    };
+  });
+}
+
+export function buildTowerComparisonReport(input: BuildComparisonInput): TowerComparisonReport {
+  void input.baselineProfiles;
+  void input.currentProfiles;
+  const towers = [
+    ...compareCategory(
+      input.baselineEvidence.hero_towers,
+      input.currentEvidence.hero_towers,
+      '英雄塔',
+      input.currentManifest.completeness,
+    ),
+    ...compareCategory(
+      input.baselineEvidence.growth_towers,
+      input.currentEvidence.growth_towers,
+      '成长塔',
+      input.currentManifest.completeness,
+    ),
+  ];
+  return {
+    baselineLabel: cleanText(input.baselineLabel),
+    currentLabel: cleanText(input.currentLabel),
+    summary: {
+      total: towers.length,
+      added: towers.filter((tower) => tower.status === 'added').length,
+      removed: towers.filter((tower) => tower.status === 'removed').length,
+      modified: towers.filter((tower) => tower.status === 'modified').length,
+      uncertain: towers.filter((tower) => tower.status === 'uncertain').length,
+      unchanged: towers.filter((tower) => tower.status === 'unchanged').length,
+    },
+    towers,
+  };
+}

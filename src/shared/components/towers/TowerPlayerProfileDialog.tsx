@@ -1,0 +1,445 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { AlertTriangle, RefreshCw, X } from 'lucide-react';
+
+import type {
+  TowerPlayerCategory,
+  TowerPlayerProfile,
+  TowerPlayerProfileRequest,
+  TowerPlayerSkill,
+} from '@/modules/tower-player-profiles/types/tower-player-profile.js';
+import {
+  compactSkillDescriptionLines,
+  compactSkillDescriptionText,
+  splitHighlightedSkillNumbers,
+} from '@/shared/utils/compact-skill-description.js';
+
+interface TowerIdentityForProfile {
+  name: string;
+  mapName: string;
+  mapVersion: string;
+  mapHash: string;
+  internalId: string | null;
+  legacyId: string | null;
+}
+
+interface TowerPlayerProfileDialogProps {
+  categoryLabel: '成长塔' | '英雄塔';
+  category: TowerPlayerCategory;
+  tower: TowerIdentityForProfile;
+  loadProfile: (input: TowerPlayerProfileRequest) => Promise<TowerPlayerProfile | null>;
+  onClose: () => void;
+}
+
+function Fact({ label, value }: { label: string; value: string }) {
+  return <div><dt>{label}</dt><dd>{value}</dd></div>;
+}
+
+function HighlightedSkillText({ value }: { value: string }) {
+  return splitHighlightedSkillNumbers(value).map((part, index) => part.highlighted
+    ? <mark className="skill-value-highlight" key={index}>{part.text}</mark>
+    : <span key={index}>{part.text}</span>);
+}
+
+function isUsefulFact(value: string): boolean {
+  return Boolean(
+    value
+    && value !== '未找到'
+    && value !== '按游戏内说明执行'
+    && !value.startsWith('未找到可单独确认'),
+  );
+}
+
+function displayTextKey(value: string): string {
+  return value
+    .normalize('NFKC')
+    .replace(/\s+/gu, '')
+    .replace(/[。；;]+$/gu, '');
+}
+
+function skillDisplayLines(skill: TowerPlayerSkill): string[] {
+  return compactSkillDescriptionLines(skill.descriptions, skill.summaryLines);
+}
+
+function numberedSkill(value: string): { base: string; index: number } | null {
+  const match = /^(.+)\[(\d+)\]$/u.exec(value.trim());
+  if (!match?.[1] || !match[2]) return null;
+  return { base: match[1].trim(), index: Number(match[2]) };
+}
+
+function compactNumberedHeroSkills(skills: TowerPlayerSkill[]): TowerPlayerSkill[] {
+  const groups = new Map<string, Array<{ skill: TowerPlayerSkill; index: number }>>();
+  for (const skill of skills) {
+    const numbered = numberedSkill(skill.name);
+    if (!numbered) continue;
+    const group = groups.get(numbered.base) ?? [];
+    group.push({ skill, index: numbered.index });
+    groups.set(numbered.base, group);
+  }
+
+  const replacements = new Map<string, TowerPlayerSkill[]>();
+  for (const [base, group] of groups) {
+    if (group.length < 2) continue;
+    const seenLines = new Set<string>();
+    const retained: Array<{ skill: TowerPlayerSkill; indexes: number[]; signature: string }> = [];
+    for (const item of [...group].sort((left, right) => left.index - right.index)) {
+      const lines = skillDisplayLines(item.skill);
+      const signature = lines.map(displayTextKey).sort().join('\u0001');
+      const duplicate = retained.find((candidate) => candidate.signature === signature);
+      if (duplicate) {
+        duplicate.indexes.push(item.index);
+        duplicate.skill = {
+          ...duplicate.skill,
+          relatedNames: [...new Set([
+            ...duplicate.skill.relatedNames,
+            ...item.skill.relatedNames,
+          ])],
+        };
+        continue;
+      }
+
+      const uniqueLines = lines.filter((line) => !seenLines.has(displayTextKey(line)));
+      lines.forEach((line) => seenLines.add(displayTextKey(line)));
+      retained.push({
+        indexes: [item.index],
+        signature,
+        skill: {
+          ...item.skill,
+          descriptions: uniqueLines.length > 0 ? uniqueLines : lines,
+          summaryLines: uniqueLines.length > 0 ? uniqueLines : lines,
+        },
+      });
+    }
+    replacements.set(base, retained.map(({ skill, indexes }) => ({
+      ...skill,
+      name: `${base}[${indexes.sort((left, right) => left - right).join('、')}]`,
+    })));
+  }
+
+  const emitted = new Set<string>();
+  const result: TowerPlayerSkill[] = [];
+  for (const skill of skills) {
+    const numbered = numberedSkill(skill.name);
+    const replacement = numbered ? replacements.get(numbered.base) : undefined;
+    if (!numbered || !replacement) {
+      result.push(skill);
+      continue;
+    }
+    if (emitted.has(numbered.base)) continue;
+    emitted.add(numbered.base);
+    result.push(...replacement);
+  }
+  return result;
+}
+
+function compactFactRows(
+  rows: string[][],
+  knownDescriptionKeys: Set<string>,
+): string[][] {
+  return rows
+    .map(([label, value]) => [label ?? '', compactSkillDescriptionText(value ?? '')])
+    .filter(([, value]) => {
+      if (!value) return false;
+      const clauses = compactSkillDescriptionLines([value], []);
+      return clauses.length === 0
+        || !clauses.every((clause) => knownDescriptionKeys.has(displayTextKey(clause)));
+    });
+}
+
+const FIVE_ELEMENTS = ['金', '木', '水', '火', '土'] as const;
+type FiveElement = (typeof FIVE_ELEMENTS)[number];
+
+interface FiveElementSummary {
+  sharedLines: string[];
+  effects: Record<FiveElement, string[]>;
+}
+
+function parseFiveElementSummary(lines: string[]): FiveElementSummary | null {
+  const effects = Object.fromEntries(
+    FIVE_ELEMENTS.map((element) => [element, [] as string[]]),
+  ) as Record<FiveElement, string[]>;
+  const sharedLines: string[] = [];
+  for (const line of lines) {
+    const match = /^([金木水火土])｜(.+)$/u.exec(line);
+    if (!match) {
+      sharedLines.push(line);
+      continue;
+    }
+    effects[match[1] as FiveElement].push(match[2].trim());
+  }
+  return FIVE_ELEMENTS.every((element) => effects[element].length > 0)
+    ? { sharedLines, effects }
+    : null;
+}
+
+function FiveElementSkillSummary({ summary }: { summary: FiveElementSummary }) {
+  const [selectedElement, setSelectedElement] = useState<FiveElement>('金');
+  return (
+    <div className="five-element-summary">
+      {summary.sharedLines.map((line, index) => (
+        <p className="five-element-upgrade" key={index}>{line}</p>
+      ))}
+      <div className="five-element-switch" role="group" aria-label="五行属性选择">
+        {FIVE_ELEMENTS.map((element) => (
+          <button
+            className={element === selectedElement ? 'is-active' : ''}
+            data-element={element}
+            type="button"
+            key={element}
+            aria-label={`查看${element}属性`}
+            aria-pressed={element === selectedElement}
+            onClick={() => setSelectedElement(element)}
+          >
+            {element}
+          </button>
+        ))}
+      </div>
+      <section
+        className="five-element-panel"
+        data-element={selectedElement}
+        aria-label={`${selectedElement}属性效果`}
+      >
+        <h5>{selectedElement}属性</h5>
+        <ul>
+          {summary.effects[selectedElement].map((effect, index) => (
+            <li key={index}>{effect}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function PlayerSkillSection({
+  skill,
+  category,
+  index,
+  profileDescriptionKeys,
+}: {
+  skill: TowerPlayerSkill;
+  category: TowerPlayerCategory;
+  index: number;
+  profileDescriptionKeys: Set<string>;
+}) {
+  const levelOptions = category === 'growth' ? skill.levels : [];
+  const [selectedLevelKey, setSelectedLevelKey] = useState(levelOptions[0]?.key ?? '');
+  const selectedLevel = levelOptions.find((level) => level.key === selectedLevelKey)
+    ?? levelOptions[0];
+  const descriptions = selectedLevel?.descriptions ?? skill.descriptions;
+  const sourceSummaryLines = category === 'growth'
+    ? (selectedLevel?.summaryLines.length ? selectedLevel.summaryLines : skill.summaryLines)
+    : skill.summaryLines;
+  const displayLines = compactSkillDescriptionLines(descriptions, sourceSummaryLines);
+  const fiveElementSummary = category === 'growth'
+    ? parseFiveElementSummary(sourceSummaryLines)
+    : null;
+  const facts = selectedLevel ?? skill;
+  const descriptionKeys = category === 'hero'
+    ? profileDescriptionKeys
+    : new Set(displayLines.map(displayTextKey));
+  const factRows = compactFactRows([
+    ['效果', facts.effect],
+    ['伤害', facts.damage],
+    ['伤害类型', facts.damageType],
+    ['冷却', facts.cooldown],
+    ['范围', facts.range],
+    ['概率', facts.probability],
+    ['触发', facts.trigger],
+  ].filter((row) => category !== 'growth' || isUsefulFact(row[1] ?? '')), descriptionKeys);
+
+  return (
+    <section className="player-skill-section" key={`${skill.name}-${index}`}>
+      <div className="player-skill-heading">
+        <h4>{skill.name}</h4>
+        {levelOptions.length > 8 && (
+          <label className="skill-level-select">
+            <span>技能等级</span>
+            <select
+              aria-label={`${skill.name}技能等级`}
+              value={selectedLevel?.key ?? ''}
+              onChange={(event) => setSelectedLevelKey(event.target.value)}
+            >
+              {levelOptions.map((level) => (
+                <option value={level.key} key={level.key}>{level.label}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {levelOptions.length > 1 && levelOptions.length <= 8 && (
+          <div className="skill-level-switch" role="group" aria-label={`${skill.name}技能等级`}>
+            {levelOptions.map((level) => (
+              <button
+                className={level.key === selectedLevel?.key ? 'is-active' : ''}
+                type="button"
+                key={level.key}
+                aria-label={`查看${skill.name}${level.label}数据`}
+                aria-pressed={level.key === selectedLevel?.key}
+                onClick={() => setSelectedLevelKey(level.key)}
+              >
+                {level.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      {skill.relatedNames.length > 0 && (
+        <p className="skill-related"><strong>关联技能或状态：</strong>{skill.relatedNames.join('、')}</p>
+      )}
+      <div className="skill-description">
+        <strong>{category === 'growth' ? '技能效果' : '游戏内说明'}</strong>
+        {fiveElementSummary
+          ? <FiveElementSkillSummary summary={fiveElementSummary} />
+          : displayLines.length > 0
+          ? (
+              <ul className="skill-summary-list">
+                {displayLines.map((description, descriptionIndex) => (
+                  <li key={descriptionIndex}><HighlightedSkillText value={description} /></li>
+                ))}
+              </ul>
+            )
+          : <p>未找到</p>}
+      </div>
+      {!fiveElementSummary && factRows.length > 0 && (
+        <dl className="skill-fact-grid skill-fact-grid-compact">
+          {factRows.map(([label, value]) => <Fact key={label} label={label} value={value} />)}
+        </dl>
+      )}
+    </section>
+  );
+}
+
+export function TowerPlayerProfileDialog({
+  categoryLabel,
+  category,
+  tower,
+  loadProfile,
+  onClose,
+}: TowerPlayerProfileDialogProps) {
+  const [profile, setProfile] = useState<TowerPlayerProfile | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    const towerId = tower.internalId ?? tower.legacyId;
+    if (!tower.mapHash || !towerId) {
+      setProfile(null);
+      setError('这座塔暂时没有可匹配的中文资料。');
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await loadProfile({ mapHash: tower.mapHash, category, towerId });
+      setProfile(result);
+      if (!result) setError('当前地图版本尚未生成这座塔的中文资料。');
+    } catch {
+      setProfile(null);
+      setError('中文塔资料读取失败，请重试。');
+    } finally {
+      setLoading(false);
+    }
+  }, [category, loadProfile, tower.internalId, tower.legacyId, tower.mapHash]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const displaySkills = useMemo(
+    () => profile
+      ? category === 'hero'
+        ? compactNumberedHeroSkills(profile.skills)
+        : profile.skills
+      : [],
+    [category, profile],
+  );
+  const profileDescriptionKeys = useMemo(
+    () => new Set(displaySkills.flatMap(skillDisplayLines).map(displayTextKey)),
+    [displaySkills],
+  );
+
+  return createPortal(
+    <div className="dialog-backdrop" role="presentation">
+      <section
+        className="dialog-panel player-profile-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${categoryLabel}详情`}
+      >
+        <header className="dialog-header player-profile-header">
+          <div>
+            <p>{tower.mapName} {tower.mapVersion}</p>
+            <h2>{profile?.towerName ?? (category === 'growth' ? tower.name.replace(/\s*(?:1\s*级|一级)$/u, '') : tower.name)}</h2>
+          </div>
+          <button className="icon-button" type="button" aria-label="关闭详情" onClick={onClose}>
+            <X size={18} />
+          </button>
+        </header>
+
+        <div className="player-profile-body" aria-busy={loading}>
+          {loading && <div className="profile-loading">正在读取中文塔资料...</div>}
+          {!loading && error && (
+            <div className="profile-error" role="alert">
+              <AlertTriangle size={18} />
+              <span>{error}</span>
+              <button className="button button-secondary" type="button" onClick={() => void load()}>
+                <RefreshCw size={15} />重试
+              </button>
+            </div>
+          )}
+
+          {!loading && profile && (
+            <>
+              {profile.directOnly && (
+                <div className="profile-evidence-note">
+                  <AlertTriangle size={18} />
+                  <span>{profile.directOnlyNote}</span>
+                </div>
+              )}
+
+              <section className="profile-overview" aria-labelledby="tower-overview-title">
+                <h3 id="tower-overview-title">塔本体</h3>
+                <dl className="profile-stat-grid">
+                  <Fact label="类型" value={profile.stats.type} />
+                  <Fact label="等级" value={profile.stats.level} />
+                  <Fact label="建造费用" value={profile.stats.cost} />
+                  <Fact label="生命值" value={profile.stats.life} />
+                  <Fact label="护甲" value={profile.stats.armor} />
+                  <Fact label="基础攻击" value={profile.stats.attack} />
+                  <Fact label="攻击类型" value={profile.stats.attackType} />
+                  <Fact label="攻击间隔" value={profile.stats.attackInterval} />
+                  <Fact label="射程" value={profile.stats.range} />
+                </dl>
+                <div className="profile-description">
+                  <strong>游戏内说明</strong>
+                  <p>{compactSkillDescriptionText(profile.stats.description)}</p>
+                </div>
+              </section>
+
+              <section className="profile-skills" aria-labelledby="tower-skills-title">
+                <div className="profile-section-heading">
+                  <h3 id="tower-skills-title">技能</h3>
+                  <span>{displaySkills.length} 项</span>
+                </div>
+                {displaySkills.map((skill, index) => (
+                  <PlayerSkillSection
+                    skill={skill}
+                    category={category}
+                    index={index}
+                    profileDescriptionKeys={profileDescriptionKeys}
+                    key={`${skill.name}-${index}`}
+                  />
+                ))}
+              </section>
+            </>
+          )}
+        </div>
+
+        <footer className="dialog-actions">
+          <button className="button button-primary" type="button" onClick={onClose}>关闭</button>
+        </footer>
+      </section>
+    </div>,
+    document.body,
+  );
+}

@@ -1,0 +1,92 @@
+import {
+  buildChangeMagnitude,
+  classifyChangeDirection,
+} from '../change-magnitude.js';
+
+describe('中文变化幅度', () => {
+  it('计算简单伤害提升值和百分比', () => {
+    expect(buildChangeMagnitude('100', '120', '实际伤害')).toEqual([
+      '提升 20（20%）',
+    ]);
+  });
+
+  it('攻击间隔增加时显示延长而不是加强', () => {
+    expect(buildChangeMagnitude('0.8', '1.2', '攻击间隔')).toEqual([
+      '延长 0.4（50%）',
+    ]);
+  });
+
+  it('概率变化使用百分点并保留相对变化', () => {
+    expect(buildChangeMagnitude('15%', '20%', '概率')).toEqual([
+      '提升 5 个百分点（33.3%）',
+    ]);
+  });
+
+  it('相同文字结构中的多处数字变化逐项计算并去重', () => {
+    expect(
+      buildChangeMagnitude(
+        '每攻击8次造成50伤害，每攻击8次造成250伤害。',
+        '每攻击6次造成200伤害，每攻击6次造成800伤害。',
+        '游戏内中文说明',
+      ),
+    ).toEqual([
+      '减少 2（25%）',
+      '增加 150（300%）',
+      '增加 550（220%）',
+    ]);
+  });
+
+  it('文字结构不同或数值无法安全对应时不计算', () => {
+    expect(
+      buildChangeMagnitude(
+        '攻击时获得水元素保护。',
+        '攻击时获得强化水元素保护。',
+        '技能描述',
+      ),
+    ).toEqual([]);
+    expect(buildChangeMagnitude('未知', '120', '实际伤害')).toEqual([]);
+  });
+
+  it('旧值为零时只显示差值不计算无意义百分比', () => {
+    expect(buildChangeMagnitude('0', '20', '实际伤害')).toEqual([
+      '提升 20',
+    ]);
+  });
+
+  it('根据实际字段判断加强和削弱方向', () => {
+    expect(classifyChangeDirection('100', '120', '攻击')).toBe('buff');
+    expect(classifyChangeDirection('0.8', '1.2', '攻击间隔')).toBe('nerf');
+    expect(classifyChangeDirection('0.8', '0.6', '攻击间隔')).toBe('buff');
+    expect(classifyChangeDirection('500', '400', '范围')).toBe('nerf');
+  });
+
+  it('中文说明中的触发次数和伤害可合并判断方向', () => {
+    expect(
+      classifyChangeDirection(
+        '每攻击8次造成50伤害。',
+        '每攻击6次造成200伤害。',
+        '游戏内中文说明',
+      ),
+    ).toBe('buff');
+  });
+
+  it('同一项同时有加强和削弱时保留混合结论', () => {
+    expect(
+      classifyChangeDirection(
+        '造成100伤害，攻击间隔0.8秒。',
+        '造成120伤害，攻击间隔1秒。',
+        '游戏内中文说明',
+      ),
+    ).toBe('mixed');
+  });
+
+  it('不能从实际数值证明方向时不武断判定', () => {
+    expect(
+      classifyChangeDirection(
+        '攻击时获得水元素保护。',
+        '攻击时获得强化水元素保护。',
+        '游戏内中文说明',
+      ),
+    ).toBe('neutral');
+  });
+});

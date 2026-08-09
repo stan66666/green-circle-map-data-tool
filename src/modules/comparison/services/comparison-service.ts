@@ -1,0 +1,473 @@
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+
+import type { MapDeletionScope, MapRecord } from '@/modules/maps/types/map.js';
+import { ClassifiedTowerService } from '@/modules/classified-towers/services/classified-tower-service.js';
+import type {
+  ActualMapEvidenceDocument,
+  ActualTowerEvidence,
+  InternalPlayerProfileDocument,
+  MapArtifactManifest,
+  TowerDatabaseIndexDocument,
+  TowerDatabaseIndexEntry,
+  TowerDatabaseModuleDocument,
+  UpdateAnnouncementDocument,
+} from '../types/map-artifact.js';
+import type {
+  ComparableMapOption,
+  ComparisonRequest,
+  MapComparisonReport,
+} from '../types/comparison.js';
+import { buildMonsterComparisonReport } from './monster-comparison-service.js';
+import { buildTowerComparisonReport } from './tower-comparison-service.js';
+import { buildAnnouncementAudit } from './announcement-audit-service.js';
+import { buildClassifiedTowerComparisonReport } from './classified-tower-comparison-service.js';
+
+interface FreshMonsterRepositoryDocument {
+  schemaVersion: 1 | 2 | 3 | 4 | 5 | 6;
+  mapSha256: string;
+  generatedFrom: 'fresh_map_unpack';
+  waves: unknown[];
+}
+
+interface ComparisonRepository {
+  listMaps(scope?: MapDeletionScope): MapRecord[];
+  getByIds(
+    ids: string[],
+    scope?: MapDeletionScope,
+  ): Map<string, MapRecord>;
+}
+
+interface ComparisonServiceDependencies {
+  repository: ComparisonRepository;
+  expectedParserVersion?: string;
+  expectedProfileSchemaVersion?: number;
+}
+
+export class ComparisonDataError extends Error {
+  readonly code = 'COMPARISON_DATA_NOT_READY';
+  readonly safeMessage: string;
+
+  constructor(
+    readonly mapId: string,
+    readonly mapVersion: string,
+    internalMessage: string,
+  ) {
+    super(internalMessage);
+    this.safeMessage = `地图 ${mapVersion} 的解析数据不完整，请重新解析后再对比`;
+  }
+}
+
+async function readJson(filePath: string): Promise<unknown> {
+  try {
+    return JSON.parse(await readFile(filePath, 'utf8')) as unknown;
+  } catch {
+    return null;
+  }
+}
+
+function asManifest(value: unknown): MapArtifactManifest | null {
+  if (!value || typeof value !== 'object') return null;
+  const manifest = value as Partial<MapArtifactManifest>;
+  if (
+    typeof manifest.mapId !== 'string' ||
+    typeof manifest.mapSha256 !== 'string' ||
+    (manifest.status !== 'ready' && manifest.status !== 'needs_review') ||
+    !manifest.counts ||
+    !manifest.completeness
+  ) {
+    return null;
+  }
+  return manifest as MapArtifactManifest;
+}
+
+function asProfiles(value: unknown): InternalPlayerProfileDocument | null {
+  if (!value || typeof value !== 'object') return null;
+  const profiles = value as Partial<InternalPlayerProfileDocument>;
+  if (
+    typeof profiles.map_sha256 !== 'string' ||
+    !Array.isArray(profiles.hero_towers) ||
+    !Array.isArray(profiles.growth_towers)
+  ) {
+    return null;
+  }
+  return profiles as InternalPlayerProfileDocument;
+}
+
+function asTowerDatabaseIndex(value: unknown): TowerDatabaseIndexDocument | null {
+  if (!value || typeof value !== 'object') return null;
+  const index = value as Partial<TowerDatabaseIndexDocument>;
+  if (
+    index.schema_version !== 2 ||
+    typeof index.map_sha256 !== 'string' ||
+    !Array.isArray(index.hero_towers) ||
+    !Array.isArray(index.growth_towers)
+  ) return null;
+  return index as TowerDatabaseIndexDocument;
+}
+
+function asTowerDatabaseModule(value: unknown): TowerDatabaseModuleDocument | null {
+  if (!value || typeof value !== 'object') return null;
+  const module = value as Partial<TowerDatabaseModuleDocument>;
+  if (
+    module.schema_version !== 2 ||
+    typeof module.map_sha256 !== 'string' ||
+    (module.category !== 'hero' && module.category !== 'growth') ||
+    !module.tower ||
+    typeof module.tower.tower_id !== 'string' ||
+    !Array.isArray(module.skills) ||
+    module.skills.some(
+      (skill) =>
+        !skill ||
+        typeof skill !== 'object' ||
+        typeof skill.skill_id !== 'string' ||
+        typeof skill.name !== 'string' ||
+        !skill.comparison_fields ||
+        typeof skill.comparison_fields !== 'object',
+    )
+  ) return null;
+  return module as TowerDatabaseModuleDocument;
+}
+
+function asMonsterRepository(value: unknown): FreshMonsterRepositoryDocument | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const repository = value as Partial<FreshMonsterRepositoryDocument>;
+  if (
+    (repository.schemaVersion !== 1 &&
+      repository.schemaVersion !== 2 &&
+      repository.schemaVersion !== 3 &&
+      repository.schemaVersion !== 4 &&
+      repository.schemaVersion !== 5 &&
+      repository.schemaVersion !== 6) ||
+    typeof repository.mapSha256 !== 'string' ||
+    repository.generatedFrom !== 'fresh_map_unpack' ||
+    !Array.isArray(repository.waves)
+  ) {
+    return null;
+  }
+  return repository as FreshMonsterRepositoryDocument;
+}
+
+function asAnnouncement(value: unknown): UpdateAnnouncementDocument | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const announcement = value as Partial<UpdateAnnouncementDocument>;
+  if (
+    announcement.schemaVersion !== 1 ||
+    typeof announcement.mapSha256 !== 'string' ||
+    announcement.sourceFile !== 'war3map.w3i' ||
+    announcement.sourceField !== 'loadingScreenText' ||
+    typeof announcement.sourceFileSha256 !== 'string' ||
+    typeof announcement.w3iFormatVersion !== 'number' ||
+    typeof announcement.noticeFound !== 'boolean' ||
+    !Array.isArray(announcement.entries) ||
+    announcement.entries.some(
+      (entry) =>
+        !entry ||
+        typeof entry !== 'object' ||
+        !Number.isInteger(entry.index) ||
+        typeof entry.text !== 'string' ||
+        entry.text.trim().length === 0,
+    )
+  ) {
+    return null;
+  }
+  return announcement as UpdateAnnouncementDocument;
+}
+
+function isLikelyAdjacentVersion(
+  maps: MapRecord[],
+  baselineMapId: string,
+  currentMapId: string,
+): boolean {
+  const chronological = maps
+    .filter((map) => map.fileModifiedAt !== null)
+    .sort((left, right) =>
+      left.fileModifiedAt!.localeCompare(right.fileModifiedAt!),
+    );
+  const currentIndex = chronological.findIndex((map) => map.id === currentMapId);
+  return currentIndex > 0 && chronological[currentIndex - 1]?.id === baselineMapId;
+}
+
+function artifactPath(map: MapRecord, ...segments: string[]): string {
+  return path.join(map.dataDirectory, 'artifacts', ...segments);
+}
+
+export class ComparisonService {
+  constructor(private readonly dependencies: ComparisonServiceDependencies) {}
+
+  async listComparableMaps(): Promise<ComparableMapOption[]> {
+    const maps = [
+      ...this.dependencies.repository.listMaps('withArchived'),
+    ].filter((map) => (map.dataRole ?? 'user') !== 'bundled_history')
+      .sort((left, right) => {
+      if (!left.fileModifiedAt) return right.fileModifiedAt ? 1 : 0;
+      if (!right.fileModifiedAt) return -1;
+      return right.fileModifiedAt.localeCompare(left.fileModifiedAt);
+    });
+    const latestActiveMapId = maps.find(
+      (map) => map.deletedAt === null && (map.dataRole ?? 'user') === 'user',
+    )?.id ?? null;
+    return Promise.all(
+      maps.map(async (map) => {
+        const manifest = asManifest(
+          await readJson(artifactPath(map, 'manifest.json')),
+        );
+        const matches =
+          manifest?.mapId === map.id && manifest.mapSha256 === map.fileHash;
+        let status: ComparableMapOption['status'] = 'not_parsed';
+        let parsedAt: string | null = null;
+        if (matches && manifest.status === 'needs_review') {
+          status = 'needs_review';
+          parsedAt = manifest.parsedAt;
+        } else if (matches) {
+          try {
+            await this.assertMapReadyForComparison(map);
+            status = 'ready';
+            parsedAt = manifest.parsedAt;
+          } catch {
+            status = 'not_parsed';
+          }
+        }
+        return {
+          mapId: map.id,
+          mapName: map.dataRole === 'baseline' ? '内置数据基座' : map.name,
+          version: map.version,
+          fileModifiedAt: map.fileModifiedAt,
+          isLatest: map.id === latestActiveMapId && map.fileModifiedAt !== null,
+          isArchived: map.deletedAt !== null,
+          status,
+          parsedAt,
+          isInternalBaseline: map.dataRole === 'baseline',
+        };
+      }),
+    );
+  }
+
+  async assertMapReadyForComparison(map: MapRecord): Promise<void> {
+    try {
+      await this.readReadyArtifact(map);
+      await new ClassifiedTowerService(this.dependencies.repository)
+        .getComparableMapData(map.id);
+    } catch (error) {
+      if (error instanceof ComparisonDataError) throw error;
+      throw new ComparisonDataError(
+        map.id,
+        map.version || map.name,
+        error instanceof Error ? error.message : String(error),
+      );
+    }
+  }
+
+  async compare(input: ComparisonRequest): Promise<MapComparisonReport> {
+    if (input.baselineMapId === input.currentMapId) {
+      throw new Error('请选择两张不同的地图进行对比');
+    }
+    const maps = this.dependencies.repository.getByIds(
+      [input.baselineMapId, input.currentMapId],
+      'withArchived',
+    );
+    const baselineMap = maps.get(input.baselineMapId);
+    const currentMap = maps.get(input.currentMapId);
+    if (!baselineMap || !currentMap) {
+      throw new Error('选择的地图不存在');
+    }
+
+    await Promise.all([
+      this.assertMapReadyForComparison(baselineMap),
+      this.assertMapReadyForComparison(currentMap),
+    ]);
+    const baselineArtifact = await this.readReadyArtifact(baselineMap);
+    const currentArtifact = await this.readReadyArtifact(currentMap);
+    const towerReport = buildTowerComparisonReport({
+      baselineLabel: `${baselineMap.name} ${baselineMap.version}`.trim(),
+      currentLabel: `${currentMap.name} ${currentMap.version}`.trim(),
+      baselineManifest: baselineArtifact.manifest,
+      currentManifest: currentArtifact.manifest,
+      baselineProfiles: baselineArtifact.profiles,
+      currentProfiles: currentArtifact.profiles,
+      baselineEvidence: baselineArtifact.evidence,
+      currentEvidence: currentArtifact.evidence,
+    });
+    const monsterReport = buildMonsterComparisonReport(
+      baselineArtifact.monsters,
+      currentArtifact.monsters,
+    );
+    const classifiedTowerService = new ClassifiedTowerService(
+      this.dependencies.repository,
+    );
+    const [baselineClassifiedTowers, currentClassifiedTowers] = await Promise.all([
+      classifiedTowerService.getComparableMapData(baselineMap.id),
+      classifiedTowerService.getComparableMapData(currentMap.id),
+    ]);
+    const classifiedTowerReport = buildClassifiedTowerComparisonReport(
+      baselineClassifiedTowers,
+      currentClassifiedTowers,
+    );
+    const announcementAudit = buildAnnouncementAudit({
+      announcement: currentArtifact.announcement,
+      baselineAnnouncement: baselineArtifact.announcement,
+      towerReport,
+      monsterReport,
+      isLikelyAdjacentVersion: isLikelyAdjacentVersion(
+        this.dependencies.repository.listMaps('withArchived')
+          .filter((map) => (map.dataRole ?? 'user') !== 'bundled_history'),
+        baselineMap.id,
+        currentMap.id,
+      ),
+    });
+    return {
+      ...towerReport,
+      monsterSummary: monsterReport.summary,
+      monsters: monsterReport.monsters,
+      classifiedTowerSummary: classifiedTowerReport.summary,
+      classifiedTowers: classifiedTowerReport.towers,
+      announcementAudit,
+    };
+  }
+
+  private async readReadyArtifact(map: MapRecord): Promise<{
+    manifest: MapArtifactManifest;
+    profiles: InternalPlayerProfileDocument;
+    evidence: ActualMapEvidenceDocument;
+    monsters: FreshMonsterRepositoryDocument;
+    announcement: UpdateAnnouncementDocument | null;
+  }> {
+    const manifest = asManifest(
+      await readJson(artifactPath(map, 'manifest.json')),
+    );
+    const profiles = asProfiles(
+      await readJson(
+        artifactPath(map, 'player_profiles', 'player_profiles.json'),
+      ),
+    );
+    const evidence = await this.readTowerDatabase(map);
+    const monsters = asMonsterRepository(
+      await readJson(
+        artifactPath(map, 'monsters', 'monster_repository.json'),
+      ),
+    );
+    const announcementValue = await readJson(
+      artifactPath(map, 'announcements', 'update_announcement.json'),
+    );
+    const announcement = asAnnouncement(announcementValue);
+    if (!manifest || !profiles || !monsters) {
+      throw new ComparisonDataError(
+        map.id,
+        map.version || map.name,
+        '地图尚未完成解析，不能进行正式对比',
+      );
+    }
+    if (
+      (this.dependencies.expectedParserVersion !== undefined
+        && manifest.parserVersion !== this.dependencies.expectedParserVersion)
+      || (this.dependencies.expectedProfileSchemaVersion !== undefined
+        && manifest.profileSchemaVersion !== this.dependencies.expectedProfileSchemaVersion)
+    ) {
+      throw new ComparisonDataError(
+        map.id,
+        map.version || map.name,
+        '解析工件版本已过期，请重新解析地图',
+      );
+    }
+    if (!evidence) {
+      throw new ComparisonDataError(
+        map.id,
+        map.version || map.name,
+        '塔数据仓库缺失或校验失败，不能进行正式对比',
+      );
+    }
+    if (
+      manifest.mapId !== map.id ||
+      manifest.mapSha256 !== map.fileHash ||
+      profiles.map_sha256 !== map.fileHash ||
+      evidence.map_sha256 !== map.fileHash ||
+      monsters.mapSha256 !== map.fileHash ||
+      (announcement !== null && announcement.mapSha256 !== map.fileHash)
+    ) {
+      throw new ComparisonDataError(
+        map.id,
+        map.version || map.name,
+        '解析工件与登记地图不一致',
+      );
+    }
+    if (manifest.status !== 'ready') {
+      throw new ComparisonDataError(
+        map.id,
+        map.version || map.name,
+        '地图解析数据尚不完整，暂时不能进行正式对比',
+      );
+    }
+    return { manifest, profiles, evidence, monsters, announcement };
+  }
+
+  private async readTowerDatabase(
+    map: MapRecord,
+  ): Promise<ActualMapEvidenceDocument | null> {
+    const databaseRoot = artifactPath(map, 'tower_database');
+    const index = asTowerDatabaseIndex(
+      await readJson(path.join(databaseRoot, 'index.json')),
+    );
+    if (!index || index.map_sha256 !== map.fileHash) return null;
+
+    const loadCategory = async (
+      entries: TowerDatabaseIndexEntry[],
+      category: 'hero' | 'growth',
+    ) => {
+      const towers: ActualTowerEvidence[] = [];
+      const root = path.resolve(databaseRoot);
+      for (const entry of entries) {
+        if (
+          typeof entry.tower_id !== 'string' ||
+          typeof entry.path !== 'string' ||
+          typeof entry.sha256 !== 'string'
+        ) return null;
+        const modulePath = path.resolve(databaseRoot, entry.path);
+        if (!modulePath.startsWith(`${root}${path.sep}`)) return null;
+        let serialized: string;
+        try {
+          serialized = await readFile(modulePath, 'utf8');
+        } catch {
+          return null;
+        }
+        const digest = createHash('sha256').update(serialized).digest('hex');
+        if (digest !== entry.sha256) return null;
+        let parsed: unknown;
+        try {
+          parsed = JSON.parse(serialized) as unknown;
+        } catch {
+          return null;
+        }
+        const module = asTowerDatabaseModule(parsed);
+        if (
+          !module ||
+          module.map_sha256 !== map.fileHash ||
+          module.category !== category ||
+          module.tower.tower_id !== entry.tower_id
+        ) return null;
+        towers.push({
+          tower_key: module.tower.tower_id,
+          tower_name: module.tower.tower_name,
+          fields: module.tower.actual_fields ?? {},
+          skills: module.skills.map((skill) => ({
+            skill_key: skill.skill_id,
+            name: skill.name,
+            fields: skill.comparison_fields,
+            sources: skill.sources,
+          })),
+        });
+      }
+      return towers;
+    };
+
+    const heroTowers = await loadCategory(index.hero_towers, 'hero');
+    const growthTowers = await loadCategory(index.growth_towers, 'growth');
+    if (!heroTowers || !growthTowers) return null;
+    return {
+      schema_version: 1,
+      map_sha256: index.map_sha256,
+      hero_towers: heroTowers,
+      growth_towers: growthTowers,
+    };
+  }
+}

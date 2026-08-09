@@ -1,0 +1,345 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+import type { DesktopApi } from '@/shared/types/desktop-api.js';
+import type { TowerPlayerProfile } from '@/modules/tower-player-profiles/types/tower-player-profile.js';
+import { App } from '../App.js';
+
+const mapRecord = {
+  id: 'map-1',
+  seriesId: 'series-1',
+  name: '绿色循环圈外传',
+  version: '1.0',
+  filePath: 'C:\\maps\\green.w3x',
+  fileHash: 'hash-map-1',
+  fileSize: 100,
+  dataDirectory: 'C:\\app_data\\maps\\map-1',
+  createdAt: '2026-07-11T10:00:00.000Z',
+  updatedAt: '2026-07-11T10:00:00.000Z',
+  notes: '',
+};
+
+const growthTower = {
+  id: 'growth-1', mapId: 'map-1', mapName: mapRecord.name, mapVersion: '1.0',
+  internalId: 'n041', legacyId: null, identityKey: 'internal:n041', towerName: '风行塔1级',
+  towerType: 'growth', level: 1, attack: 90, attackMin: 80, attackMax: 100,
+  attackSpeed: 1.2, attackInterval: 1.6, range: 1000,
+  sourceFile: 'growth_towers/growth_towers.json', needsManualReview: true,
+  skillData: { skills: [] }, cost: 1000, tags: ['远程'],
+  createdAt: mapRecord.createdAt, updatedAt: mapRecord.updatedAt,
+};
+
+const heroTower = {
+  id: 'hero-1', mapId: 'map-1', mapName: mapRecord.name, mapVersion: '1.0',
+  internalId: 'h08O', legacyId: null, identityKey: 'internal:h08O', heroName: '地狱火',
+  heroType: 'hero', level: 1, attack: 9, attackMin: 8, attackMax: 10,
+  attackSpeed: 1.1, attackInterval: 1.4, range: 700,
+  sourceFile: 'hero_towers/hero_towers.json', needsManualReview: true,
+  skillData: { skills: [] }, cost: 1500, tags: ['召唤'],
+  createdAt: mapRecord.createdAt, updatedAt: mapRecord.updatedAt,
+};
+
+const growthProfile: TowerPlayerProfile = {
+  towerName: '风行塔', towerType: '成长塔', directOnly: false, directOnlyNote: '',
+  stats: {
+    type: '成长塔', level: '1', cost: '1000 金币', life: '1400', armor: '5',
+    attack: '80 至 100', attackType: '穿刺', attackInterval: '1.6 秒', range: '1000',
+    description: '可以成长的远程塔',
+  },
+  skills: [{
+    name: '疯狂箭', relatedNames: [], summaryLines: ['攻击时射出疯狂箭'],
+    descriptions: ['攻击时射出疯狂箭'],
+    effect: '按游戏内说明执行', damage: '造成敏捷相关伤害', damageType: '穿刺伤害',
+    cooldown: '未找到', range: '1000', probability: '未找到', trigger: '攻击时',
+    levels: [
+      {
+        key: 'A001:1级', label: '1级', summaryLines: ['射出1支疯狂箭'],
+        descriptions: ['攻击时射出1支疯狂箭'], effect: '按游戏内说明执行',
+        damage: '造成100点穿刺伤害', damageType: '穿刺伤害', cooldown: '未找到',
+        range: '1000', probability: '未找到', trigger: '攻击时',
+      },
+      {
+        key: 'A001:满级', label: '满级', summaryLines: ['射出5支疯狂箭'],
+        descriptions: ['攻击时射出5支疯狂箭'], effect: '按游戏内说明执行',
+        damage: '造成500点穿刺伤害', damageType: '穿刺伤害', cooldown: '未找到',
+        range: '1000', probability: '未找到', trigger: '攻击时',
+      },
+    ],
+  }],
+};
+
+const heroProfile: TowerPlayerProfile = {
+  towerName: '地狱火', towerType: '英雄塔', directOnly: true,
+  directOnlyNote: '当前地图没有找到能够稳定归到这座塔的完整英雄技能面板。',
+  stats: {
+    type: '英雄塔', level: '1', cost: '1500 金币', life: '80808', armor: '5',
+    attack: '8 至 10', attackType: '普通', attackInterval: '1.4 秒', range: '700',
+    description: '可召唤额外地狱火战士',
+  },
+  skills: [{
+    name: '回收', relatedNames: [], summaryLines: ['返还建造这个塔用掉的100%金币'],
+    descriptions: ['返还建造这个塔用掉的100%金币'],
+    effect: '按游戏内说明执行', damage: '未找到可单独确认的实际伤害公式',
+    damageType: '未找到', cooldown: '未找到', range: '未找到', probability: '未找到',
+    trigger: '未找到', levels: [],
+  }],
+};
+
+const fiveElementProfile: TowerPlayerProfile = {
+  ...growthProfile,
+  towerName: '五行塔',
+  skills: [{
+    ...growthProfile.skills[0],
+    name: '切换五行',
+    summaryLines: [
+      '升级：200魔法 + 3木材',
+      '金｜攻击光环 增加60%攻击力',
+      '金｜五行塔 增加80点基础攻击力',
+      '木｜五行塔 增加120点基础攻击力',
+      '木｜减速光环 减少敌人10%移动速度',
+      '水｜减速光环 减少敌人50%移动速度',
+      '水｜加速光环 增加建筑30%攻击速度',
+      '火｜加速光环 增加建筑10%攻击速度',
+      '火｜减防光环 减少敌人20点护甲',
+      '土｜减防光环 减少敌人18点护甲',
+      '土｜攻击光环 增加建筑30%攻击力',
+    ],
+    levels: [],
+  }],
+};
+
+function installTowerApi(
+  profile: TowerPlayerProfile = growthProfile,
+  selectedHeroProfile: TowerPlayerProfile = heroProfile,
+) {
+  const growthCreate = vi.fn(async () => growthTower);
+  const growthDelete = vi.fn(async () => undefined);
+  const heroCreate = vi.fn(async () => heroTower);
+  const profileGet = vi.fn(async (input: { category: 'hero' | 'growth' }) =>
+    input.category === 'hero' ? selectedHeroProfile : profile,
+  );
+  const api = {
+    dashboard: { getSummary: vi.fn(async () => ({ mapCount: 1, growthTowerCount: 1, heroTowerCount: 1, battleRecordCount: 0, recentMaps: [mapRecord] })) },
+    maps: {
+      list: vi.fn(async () => [mapRecord]),
+      listData: vi.fn(async () => [mapRecord]),
+      listArchived: vi.fn(async () => []),
+      chooseAndPrepare: vi.fn(async () => null),
+      confirm: vi.fn(async () => mapRecord),
+      archive: vi.fn(),
+      restore: vi.fn(),
+    },
+    growthTowers: {
+      list: vi.fn(async () => [growthTower]), get: vi.fn(async () => growthTower),
+      create: growthCreate, update: vi.fn(async () => growthTower), delete: growthDelete,
+    },
+    heroTowers: {
+      list: vi.fn(async () => [heroTower]), get: vi.fn(async () => heroTower),
+      create: heroCreate, update: vi.fn(async () => heroTower), delete: vi.fn(async () => undefined),
+    },
+    towerPlayerProfiles: { get: profileGet },
+  };
+  window.desktopApi = api as unknown as DesktopApi;
+  return { api, growthCreate, growthDelete, heroCreate, profileGet };
+}
+
+describe('成长塔与英雄塔页面', () => {
+  it('成长塔支持只读精简列表和详情', async () => {
+    const { api } = installTowerApi();
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '成长塔管理' }));
+
+    expect(
+      await screen.findByText('风行塔', { selector: '.tower-name-cell > span' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('风行塔1级', { selector: '.tower-name-cell > span' })).not.toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: '成长塔名' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: '地图版本' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: '技能' })).toBeInTheDocument();
+    const towerRow = screen.getByRole('row', { name: /风行塔 1\.0 查看中文技能/ });
+    const towerCells = within(towerRow).getAllByRole('cell');
+    expect(towerCells[0]).toHaveTextContent('风行塔');
+    expect(towerCells[1]).toHaveTextContent('1.0');
+    expect(towerCells[2]).toHaveTextContent('查看中文技能');
+    expect(screen.queryByRole('columnheader', { name: '攻击' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: '排序' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /升序|降序/ })).not.toBeInTheDocument();
+    expect(api.growthTowers.list).toHaveBeenCalledWith({
+      mapId: 'map-1',
+      sortBy: 'updatedAt',
+      sortDirection: 'desc',
+    });
+    expect(screen.queryByRole('columnheader', { name: '内部 ID' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: '核对' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('cell', { name: 'n041' })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: '查看中文技能 风行塔' }),
+    ).toBeVisible();
+    await user.click(
+      screen.getByRole('button', { name: '查看中文技能 风行塔' }),
+    );
+    const details = await screen.findByRole('dialog', { name: '成长塔详情' });
+    expect(details.parentElement?.parentElement).toBe(document.body);
+    expect(await within(details).findByRole('heading', { name: '疯狂箭' })).toBeInTheDocument();
+    expect(within(details).getByText('1.6 秒')).toBeInTheDocument();
+    expect(within(details).getByRole('heading', { name: '风行塔' })).toBeInTheDocument();
+    expect(within(details).getByText('造成100点穿刺伤害')).toBeInTheDocument();
+    await user.click(within(details).getByRole('button', { name: '查看疯狂箭满级数据' }));
+    expect(within(details).getByText('造成500点穿刺伤害')).toBeInTheDocument();
+    expect(within(details).queryByText('n041')).not.toBeInTheDocument();
+    expect(within(details).queryByText('来源文件')).not.toBeInTheDocument();
+    expect(within(details).queryByText('人工核对')).not.toBeInTheDocument();
+    expect(within(details).queryByText('技能数据')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '关闭' }));
+
+    expect(screen.queryByRole('button', { name: '新增成长塔' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '删除 风行塔' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '编辑 风行塔' })).not.toBeInTheDocument();
+  });
+
+  it('英雄塔页面调用独立英雄塔接口', async () => {
+    const { profileGet } = installTowerApi();
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '英雄塔管理' }));
+    expect(await screen.findByRole('columnheader', { name: '英雄名' })).toBeInTheDocument();
+    expect(
+      await screen.findByText(heroTower.heroName, { selector: '.tower-name-cell > span' }),
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole('button', { name: `查看中文技能 ${heroTower.heroName}` }),
+    );
+    const details = await screen.findByRole('dialog', { name: '英雄塔详情' });
+    expect(await within(details).findByText(heroProfile.directOnlyNote)).toBeInTheDocument();
+    expect(within(details).getByRole('heading', { name: '回收' })).toBeInTheDocument();
+    expect(profileGet).toHaveBeenCalledWith({
+      mapHash: mapRecord.fileHash,
+      category: 'hero',
+      towerId: 'h08O',
+    });
+    await user.click(within(details).getByRole('button', { name: '关闭' }));
+
+    expect(screen.queryByRole('button', { name: '新增英雄塔' })).not.toBeInTheDocument();
+  });
+
+  it('英雄技能把重复档位压成首末数值并保留原始档案不变', async () => {
+    const upgradeDescription = Array.from({ length: 29 }, (_, index) => {
+      const level = index + 1;
+      const strength = level <= 9 ? 3 : level <= 19 ? 4 : 5;
+      return `${index ? '---' : ''}消耗${strength}点力量+${level * 100}金币 增加${level * 20}点释魂最大攻击力。`;
+    }).join('；');
+    const absorbSentence = '消耗1点力量 对怪物释魂后需要点击此吸收技能才能吸收该攻击力，否则可以重新释魂获得新的释魂攻击力。';
+    const compactHero: TowerPlayerProfile = {
+      ...heroProfile,
+      skills: [
+        {
+          ...heroProfile.skills[0],
+          name: '强化最大攻击力',
+          descriptions: [`${upgradeDescription}；已升级至最大值`],
+          summaryLines: ['消耗3点力量+100金币 增加20点释魂最大攻击力'],
+        },
+        {
+          ...heroProfile.skills[0],
+          name: '吸收',
+          descriptions: [`${absorbSentence}；---${absorbSentence}；---${absorbSentence}`],
+          summaryLines: [absorbSentence],
+        },
+      ],
+    };
+    installTowerApi(growthProfile, compactHero);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '英雄塔管理' }));
+    await user.click(await screen.findByRole('button', { name: '查看中文技能 地狱火' }));
+    const details = await screen.findByRole('dialog', { name: '英雄塔详情' });
+
+    expect(details).toHaveTextContent('消耗3→5点力量+100→2900金币 增加20→580点释魂最大攻击力');
+    expect(details).toHaveTextContent(absorbSentence.slice(0, -1));
+    expect(details.textContent?.match(/否则可以重新释魂获得新的释魂攻击力/g)).toHaveLength(1);
+    expect(within(details).getAllByText(/3→5|100→2900|20→580/).length).toBeGreaterThan(0);
+    expect(compactHero.skills[0]?.descriptions[0]).toBe(`${upgradeDescription}；已升级至最大值`);
+  });
+
+  it('塔本体说明中的重复数值档位同样压成一行', async () => {
+    const repeatedBody: TowerPlayerProfile = {
+      ...growthProfile,
+      stats: {
+        ...growthProfile.stats,
+        description: '增加10%攻击力；增加20%攻击力；增加30%攻击力',
+      },
+    };
+    installTowerApi(repeatedBody);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '成长塔管理' }));
+    await user.click(await screen.findByRole('button', { name: '查看中文技能 风行塔' }));
+    const details = await screen.findByRole('dialog', { name: '成长塔详情' });
+
+    expect(details).toHaveTextContent('增加10%→30%攻击力');
+    expect(details.textContent?.match(/增加\d+%攻击力/g) ?? []).toHaveLength(0);
+    expect(repeatedBody.stats.description).toBe('增加10%攻击力；增加20%攻击力；增加30%攻击力');
+  });
+
+  it('编号天赋合并相同内容，后续天赋只显示新增说明', async () => {
+    const sharedTalentLines = ['增加20%力量伤害', '增加12%攻击伤害', '增加30%攻击速度'];
+    const talentProfile: TowerPlayerProfile = {
+      ...heroProfile,
+      skills: [
+        {
+          ...heroProfile.skills[0],
+          name: '天赋[3]',
+          descriptions: ['第三档独有技能说明', ...sharedTalentLines],
+          summaryLines: [],
+          damage: sharedTalentLines.join('；'),
+        },
+        {
+          ...heroProfile.skills[0],
+          name: '天赋[1]',
+          descriptions: sharedTalentLines,
+          summaryLines: [],
+          damage: sharedTalentLines.join('；'),
+        },
+        {
+          ...heroProfile.skills[0],
+          name: '天赋[2]',
+          descriptions: sharedTalentLines,
+          summaryLines: [],
+          damage: sharedTalentLines.join('；'),
+        },
+      ],
+    };
+    installTowerApi(growthProfile, talentProfile);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '英雄塔管理' }));
+    await user.click(await screen.findByRole('button', { name: '查看中文技能 地狱火' }));
+    const details = await screen.findByRole('dialog', { name: '英雄塔详情' });
+
+    expect(within(details).getByRole('heading', { name: '天赋[1、2]' })).toBeInTheDocument();
+    expect(within(details).getByRole('heading', { name: '天赋[3]' })).toBeInTheDocument();
+    expect(within(details).queryByRole('heading', { name: '天赋[2]' })).not.toBeInTheDocument();
+    expect(details.textContent?.match(/增加20%力量伤害/g)).toHaveLength(1);
+    expect(details.textContent?.match(/第三档独有技能说明/g)).toHaveLength(1);
+    expect(talentProfile.skills[0]?.descriptions).toEqual(['第三档独有技能说明', ...sharedTalentLines]);
+  });
+
+  it('五行塔按金木水火土单独切换显示', async () => {
+    installTowerApi(fiveElementProfile);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '成长塔管理' }));
+    await user.click(
+      await screen.findByRole('button', { name: '查看中文技能 风行塔' }),
+    );
+    const details = await screen.findByRole('dialog', { name: '成长塔详情' });
+
+    expect(within(details).getByRole('group', { name: '五行属性选择' })).toBeInTheDocument();
+    expect(within(details).getByText('攻击光环 增加60%攻击力')).toBeInTheDocument();
+    expect(within(details).queryByText('加速光环 增加建筑10%攻击速度')).not.toBeInTheDocument();
+
+    await user.click(within(details).getByRole('button', { name: '查看火属性' }));
+    expect(within(details).getByText('加速光环 增加建筑10%攻击速度')).toBeInTheDocument();
+    expect(within(details).queryByText('攻击光环 增加60%攻击力')).not.toBeInTheDocument();
+  });
+});

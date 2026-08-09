@@ -1,0 +1,5032 @@
+{
+  "generatedAt": "2026-08-09T12:29:59.539Z",
+  "database": {
+    "path": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\app_data\\database\\green-circle.db",
+    "sha256Before": "4b3cd0c89f40624ec424a88c9faebdebeb12c25c173f32a57eb8ff5580cd74a8",
+    "sha256After": "4b3cd0c89f40624ec424a88c9faebdebeb12c25c173f32a57eb8ff5580cd74a8",
+    "integrityCheck": "ok",
+    "foreignKeyIssues": 0
+  },
+  "summary": {
+    "mapVersionCount": 15,
+    "pairCount": 105,
+    "adjacentPairCount": 14,
+    "failureCount": 0,
+    "warningCount": 0
+  },
+  "versions": [
+    {
+      "version": "V8.2.4",
+      "mapId": "b47f4674-19ce-44df-9579-f77b41bcd284",
+      "mapName": "qcloud_20174595",
+      "mapSha256": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 31,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 250,
+        "monsters": 198,
+        "waves": 48,
+        "announcementEntries": 7
+      },
+      "artifactFingerprint": "0f2c95ed10a4c4f1f98fcec6f52200e1a2bbc1b46c225d8567d7d441a522ca25"
+    },
+    {
+      "version": "V8.2.9",
+      "mapId": "a8b28dcf-8d49-4986-bc8d-5fb002209a40",
+      "mapName": "qcloud_20176138",
+      "mapSha256": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 31,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 250,
+        "monsters": 199,
+        "waves": 48,
+        "announcementEntries": 7
+      },
+      "artifactFingerprint": "34c10f0b99cf225018e0fa556579b571b849357275afc5b1b6d5f5bb45e99ad6"
+    },
+    {
+      "version": "V8.5.4",
+      "mapId": "847a516b-74db-4e06-aa1b-33840baf5ba7",
+      "mapName": "qcloud_20186736",
+      "mapSha256": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 267,
+        "monsters": 204,
+        "waves": 48,
+        "announcementEntries": 6
+      },
+      "artifactFingerprint": "9fd2ec986f115f40f8ce6029a4dc2740db7d1af6cff1dfd043cf8c4c7bccbb40"
+    },
+    {
+      "version": "V8.5.8",
+      "mapId": "5c1106ee-7347-4d6e-9039-4995922bea10",
+      "mapName": "qcloud_20188313",
+      "mapSha256": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 204,
+        "waves": 48,
+        "announcementEntries": 6
+      },
+      "artifactFingerprint": "415dc53c02d0dc7fc8336b7246df261802dcfa187788224e596229fb6ed09354"
+    },
+    {
+      "version": "V8.6.5",
+      "mapId": "d29d68a2-4248-4041-8c66-6a906e6b343f",
+      "mapName": "qcloud_20190293",
+      "mapSha256": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 5
+      },
+      "artifactFingerprint": "534ca9314f9866a61b7f1af79bc8e177d619675b180b4d32305483f4fa18fa4d"
+    },
+    {
+      "version": "V8.7.0",
+      "mapId": "b01e5ffc-31bb-4574-aea1-57d2776b2275",
+      "mapName": "qcloud_20191837",
+      "mapSha256": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 7
+      },
+      "artifactFingerprint": "393c8033075242fa47a1b580feaaf8ad2f7668d65c7eb79ce75b90f0cbf65c67"
+    },
+    {
+      "version": "V8.7.1",
+      "mapId": "44034ea2-1d28-4bf0-9da3-549072827188",
+      "mapName": "qcloud_20191880",
+      "mapSha256": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 7
+      },
+      "artifactFingerprint": "5a608c38e635c125845ffe846b0abdaf559c267b48847160ed32ce0a85dd4131"
+    },
+    {
+      "version": "V8.7.2",
+      "mapId": "4b71b5ae-da9d-40d9-90ce-9452ca29eb35",
+      "mapName": "qcloud_20192511",
+      "mapSha256": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 5
+      },
+      "artifactFingerprint": "65f662231be60ef52a2d115fc326a740af17758ff29983a72a4ea0ddb06e8fdf"
+    },
+    {
+      "version": "V8.7.3",
+      "mapId": "f8db1bb5-a01e-40f2-8011-caa3d08c56d4",
+      "mapName": "qcloud_20192538",
+      "mapSha256": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 5
+      },
+      "artifactFingerprint": "b274f65614a66b4d91f76c3c9340fb83131e51173b5ad7b506b714f7accf49e1"
+    },
+    {
+      "version": "V8.7.4",
+      "mapId": "c302b47d-5734-4c55-997c-06a7efd5d3f9",
+      "mapName": "qcloud_20192821",
+      "mapSha256": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 5
+      },
+      "artifactFingerprint": "ecfe9f141327898dde463f123c523981f110c03d0f98b4d231f8eb568293a2c2"
+    },
+    {
+      "version": "V8.7.5",
+      "mapId": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "mapName": "qcloud_20192932",
+      "mapSha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 5
+      },
+      "artifactFingerprint": "9a3696525ba6f9fe0a61cda354b8db29ee8cf08ae6b2fe8317448fdeb4feb796"
+    },
+    {
+      "version": "V8.7.6",
+      "mapId": "f7e1a768-b1c3-4223-aee6-56e1a5bf92b8",
+      "mapName": "qcloud_20193602",
+      "mapSha256": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 4
+      },
+      "artifactFingerprint": "a2fbd7353c2bf7ec13177e50be5d8c3e94df0e813e5bbd121db6f925d0ba8544"
+    },
+    {
+      "version": "V8.7.7",
+      "mapId": "f209a262-4f72-4c9b-b7f4-75af2a9c8036",
+      "mapName": "qcloud_20193610",
+      "mapSha256": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 4
+      },
+      "artifactFingerprint": "3501668c0652cd742bac6d62b13588d8998a60a5a809118742273081cd67f918"
+    },
+    {
+      "version": "V8.7.8",
+      "mapId": "819987a4-bede-4d98-b56d-75c2f149c7f0",
+      "mapName": "qcloud_20193660",
+      "mapSha256": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 5
+      },
+      "artifactFingerprint": "eb67c49a69926e806cbeca12fc387bff1c6728376968cf312322ed1b4ec59ffb"
+    },
+    {
+      "version": "V8.7.9",
+      "mapId": "5af54bd3-b387-4ed6-982d-5cc1d3e5d355",
+      "mapName": "qcloud_20193720",
+      "mapSha256": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+      "parserVersion": "28",
+      "profileSchemaVersion": 4,
+      "counts": {
+        "heroTowers": 34,
+        "growthTowers": 17,
+        "classifiedTowers": 51,
+        "skills": 268,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 4
+      },
+      "artifactFingerprint": "ba3a9eb9685ea4ea522cbe460152c75dc07fd48ef63947940a2b7137616296c2"
+    }
+  ],
+  "adjacentPairs": [
+    {
+      "pair": "V8.2.4 → V8.2.9",
+      "adjacent": true,
+      "towers": {
+        "total": 48,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 2,
+        "uncertain": 0,
+        "unchanged": 49,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 199,
+        "comparable": 198,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 198
+      },
+      "monsterAdded": [
+        "大豪猪"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.5.4",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 18,
+        "uncertain": 0,
+        "unchanged": 30
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 204,
+        "comparable": 199,
+        "added": 5,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 155
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.5.8",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 204,
+        "comparable": 204,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.6.5",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 6,
+        "uncertain": 0,
+        "unchanged": 45
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 204
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.0",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 6,
+        "uncertain": 0,
+        "unchanged": 45
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.0 → V8.7.1",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.1 → V8.7.2",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.2 → V8.7.3",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.3 → V8.7.4",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.4 → V8.7.5",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.5 → V8.7.6",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.6 → V8.7.7",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.7 → V8.7.8",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.8 → V8.7.9",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    }
+  ],
+  "allPairs": [
+    {
+      "pair": "V8.2.4 → V8.2.9",
+      "adjacent": true,
+      "towers": {
+        "total": 48,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 2,
+        "uncertain": 0,
+        "unchanged": 49,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 199,
+        "comparable": 198,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 198
+      },
+      "monsterAdded": [
+        "大豪猪"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.5.4",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 19,
+        "uncertain": 0,
+        "unchanged": 29
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 204,
+        "comparable": 198,
+        "added": 6,
+        "removed": 0,
+        "modified": 43,
+        "unchanged": 155
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.5.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 21,
+        "uncertain": 0,
+        "unchanged": 27
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 204,
+        "comparable": 198,
+        "added": 6,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.6.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 24,
+        "uncertain": 0,
+        "unchanged": 24
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.7.0",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 26,
+        "uncertain": 0,
+        "unchanged": 22
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.7.1",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 26,
+        "uncertain": 0,
+        "unchanged": 22
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.7.2",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 27,
+        "uncertain": 0,
+        "unchanged": 21
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 13,
+        "uncertain": 0,
+        "unchanged": 38,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.7.3",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 27,
+        "uncertain": 0,
+        "unchanged": 21
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 13,
+        "uncertain": 0,
+        "unchanged": 38,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.7.4",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 27,
+        "uncertain": 0,
+        "unchanged": 21
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 13,
+        "uncertain": 0,
+        "unchanged": 38,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.7.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 27,
+        "uncertain": 0,
+        "unchanged": 21
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 13,
+        "uncertain": 0,
+        "unchanged": 38,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.7.6",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 30,
+        "uncertain": 0,
+        "unchanged": 18
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 14,
+        "uncertain": 0,
+        "unchanged": 37,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 30,
+        "uncertain": 0,
+        "unchanged": 18
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 14,
+        "uncertain": 0,
+        "unchanged": 37,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 30,
+        "uncertain": 0,
+        "unchanged": 18
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 14,
+        "uncertain": 0,
+        "unchanged": 37,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.4 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 30,
+        "uncertain": 0,
+        "unchanged": 18
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 14,
+        "uncertain": 0,
+        "unchanged": 37,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 198,
+        "currentTotal": 207,
+        "comparable": 198,
+        "added": 9,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "大豪猪",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.5.4",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 18,
+        "uncertain": 0,
+        "unchanged": 30
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 204,
+        "comparable": 199,
+        "added": 5,
+        "removed": 0,
+        "modified": 44,
+        "unchanged": 155
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.5.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 20,
+        "uncertain": 0,
+        "unchanged": 28
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 204,
+        "comparable": 199,
+        "added": 5,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.6.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 23,
+        "uncertain": 0,
+        "unchanged": 25
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 6,
+        "uncertain": 0,
+        "unchanged": 45,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.7.0",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 25,
+        "uncertain": 0,
+        "unchanged": 23
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 7,
+        "uncertain": 0,
+        "unchanged": 44,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.7.1",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 25,
+        "uncertain": 0,
+        "unchanged": 23
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 7,
+        "uncertain": 0,
+        "unchanged": 44,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.7.2",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 26,
+        "uncertain": 0,
+        "unchanged": 22
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 11,
+        "uncertain": 0,
+        "unchanged": 40,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.7.3",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 26,
+        "uncertain": 0,
+        "unchanged": 22
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 11,
+        "uncertain": 0,
+        "unchanged": 40,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.7.4",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 26,
+        "uncertain": 0,
+        "unchanged": 22
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 11,
+        "uncertain": 0,
+        "unchanged": 40,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.7.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 26,
+        "uncertain": 0,
+        "unchanged": 22
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 11,
+        "uncertain": 0,
+        "unchanged": 40,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.7.6",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 29,
+        "uncertain": 0,
+        "unchanged": 19
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 12,
+        "uncertain": 0,
+        "unchanged": 39,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 29,
+        "uncertain": 0,
+        "unchanged": 19
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 12,
+        "uncertain": 0,
+        "unchanged": 39,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 29,
+        "uncertain": 0,
+        "unchanged": 19
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 12,
+        "uncertain": 0,
+        "unchanged": 39,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.2.9 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 3,
+        "removed": 0,
+        "modified": 29,
+        "uncertain": 0,
+        "unchanged": 19
+      },
+      "towerAdded": [
+        "英雄塔·凤凰",
+        "英雄塔·月之女神",
+        "英雄塔·巨人"
+      ],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 12,
+        "uncertain": 0,
+        "unchanged": 39,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 199,
+        "currentTotal": 207,
+        "comparable": 199,
+        "added": 8,
+        "removed": 0,
+        "modified": 45,
+        "unchanged": 154
+      },
+      "monsterAdded": [
+        "飞蛇之王",
+        "巨型树人",
+        "金色的骑士",
+        "致命的掘地者",
+        "巨型人形鸟",
+        "强盗领主",
+        "地狱火",
+        "两栖重击者"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.5.8",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 204,
+        "comparable": 204,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.6.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 12,
+        "uncertain": 0,
+        "unchanged": 39
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.7.0",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 14,
+        "uncertain": 0,
+        "unchanged": 37
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 2,
+        "unchanged": 202
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.7.1",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 14,
+        "uncertain": 0,
+        "unchanged": 37
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 2,
+        "unchanged": 202
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.7.2",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 15,
+        "uncertain": 0,
+        "unchanged": 36
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 2,
+        "unchanged": 202
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.7.3",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 15,
+        "uncertain": 0,
+        "unchanged": 36
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 2,
+        "unchanged": 202
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.7.4",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 15,
+        "uncertain": 0,
+        "unchanged": 36
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 2,
+        "unchanged": 202
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.7.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 15,
+        "uncertain": 0,
+        "unchanged": 36
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 2,
+        "unchanged": 202
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.7.6",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 18,
+        "uncertain": 0,
+        "unchanged": 33
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 2,
+        "unchanged": 202
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 18,
+        "uncertain": 0,
+        "unchanged": 33
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 2,
+        "unchanged": 202
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 18,
+        "uncertain": 0,
+        "unchanged": 33
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 2,
+        "unchanged": 202
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.4 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 18,
+        "uncertain": 0,
+        "unchanged": 33
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 2,
+        "unchanged": 202
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.6.5",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 6,
+        "uncertain": 0,
+        "unchanged": 45
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 204
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.7.0",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.7.1",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.7.2",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 10,
+        "uncertain": 0,
+        "unchanged": 41
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.7.3",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 10,
+        "uncertain": 0,
+        "unchanged": 41
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.7.4",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 10,
+        "uncertain": 0,
+        "unchanged": 41
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.7.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 10,
+        "uncertain": 0,
+        "unchanged": 41
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 8,
+        "uncertain": 0,
+        "unchanged": 43,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.7.6",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 13,
+        "uncertain": 0,
+        "unchanged": 38
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 13,
+        "uncertain": 0,
+        "unchanged": 38
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 13,
+        "uncertain": 0,
+        "unchanged": 38
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.5.8 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 13,
+        "uncertain": 0,
+        "unchanged": 38
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 9,
+        "uncertain": 0,
+        "unchanged": 42,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 204,
+        "currentTotal": 207,
+        "comparable": 204,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 203
+      },
+      "monsterAdded": [
+        "金色的骑士",
+        "强盗领主",
+        "地狱火"
+      ],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.0",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 6,
+        "uncertain": 0,
+        "unchanged": 45
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.1",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 6,
+        "uncertain": 0,
+        "unchanged": 45
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.2",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 7,
+        "uncertain": 0,
+        "unchanged": 44
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.3",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 7,
+        "uncertain": 0,
+        "unchanged": 44
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.4",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 7,
+        "uncertain": 0,
+        "unchanged": 44
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 7,
+        "uncertain": 0,
+        "unchanged": 44
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.6",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 10,
+        "uncertain": 0,
+        "unchanged": 41
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 6,
+        "uncertain": 0,
+        "unchanged": 45,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 10,
+        "uncertain": 0,
+        "unchanged": 41
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 6,
+        "uncertain": 0,
+        "unchanged": 45,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 10,
+        "uncertain": 0,
+        "unchanged": 41
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 6,
+        "uncertain": 0,
+        "unchanged": 45,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.6.5 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 10,
+        "uncertain": 0,
+        "unchanged": 41
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 6,
+        "uncertain": 0,
+        "unchanged": 45,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 206
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.0 → V8.7.1",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.0 → V8.7.2",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.0 → V8.7.3",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.0 → V8.7.4",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.0 → V8.7.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.0 → V8.7.6",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.0 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.0 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.0 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.1 → V8.7.2",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.1 → V8.7.3",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.1 → V8.7.4",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.1 → V8.7.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.1 → V8.7.6",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.1 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.1 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.1 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 5,
+        "uncertain": 0,
+        "unchanged": 46,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.2 → V8.7.3",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.2 → V8.7.4",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.2 → V8.7.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.2 → V8.7.6",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.2 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.2 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.2 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.3 → V8.7.4",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.3 → V8.7.5",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.3 → V8.7.6",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.3 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.3 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.3 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 4,
+        "uncertain": 0,
+        "unchanged": 47
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.4 → V8.7.5",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.4 → V8.7.6",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.4 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.4 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.4 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.5 → V8.7.6",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.5 → V8.7.7",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.5 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.5 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 3,
+        "uncertain": 0,
+        "unchanged": 48
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.6 → V8.7.7",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.6 → V8.7.8",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.6 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "uncertain": 0,
+        "unchanged": 50
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.7 → V8.7.8",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.7 → V8.7.9",
+      "adjacent": false,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    },
+    {
+      "pair": "V8.7.8 → V8.7.9",
+      "adjacent": true,
+      "towers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51
+      },
+      "towerAdded": [],
+      "towerRemoved": [],
+      "classifiedTowers": {
+        "total": 51,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "unchanged": 51,
+        "coverageOnly": 0
+      },
+      "classifiedTowerAdded": [],
+      "classifiedTowerRemoved": [],
+      "monsters": {
+        "baselineTotal": 207,
+        "currentTotal": 207,
+        "comparable": 207,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 207
+      },
+      "monsterAdded": [],
+      "monsterRemoved": []
+    }
+  ],
+  "strongBanditCheck": {
+    "pair": "V8.5.8 → V8.6.5",
+    "addedMonsters": [
+      "金色的骑士",
+      "强盗领主",
+      "地狱火"
+    ],
+    "passed": true
+  },
+  "issues": []
+}

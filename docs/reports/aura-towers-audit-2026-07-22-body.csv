@@ -1,0 +1,13 @@
+﻿classification,tower_name,level,unit_id,attack_min,attack_max,attack,attack_type,attack_interval,range,audit_status,needs_manual_review,notes,source_refs
+光环塔,减速光环,1级,h01W,8,10,8-10,普通,1,700,PASS,False,按地图单位武器数据直接计算。,"Units__UnitWeapons.slk:10694,10698,10699,10700,10704,10706,10708；Units__CampaignUnitStrings.txt:2787,2790,2791"
+光环塔,减速光环,满级,h01U,8,10,8-10,普通,1,700,PASS,False,按地图单位武器数据直接计算。,"Units__UnitWeapons.slk:10652,10656,10657,10658,10662,10664,10666；Units__CampaignUnitStrings.txt:2752,2755"
+光环塔,攻击光环,1级,h00I,8,10,8-10,普通,1,700,PASS,False,按地图单位武器数据直接计算。,"Units__UnitWeapons.slk:9430,9434,9435,9436,9440,9442,9444；Units__CampaignUnitStrings.txt:1962,1965,1966"
+光环塔,攻击光环,满级,h00P,8,10,8-10,普通,1,700,PASS,False,按地图单位武器数据直接计算。,"Units__UnitWeapons.slk:9608,9612,9613,9614,9618,9620,9622；Units__CampaignUnitStrings.txt:2080,2083"
+光环塔,减防光环,1级,h00G,8,10,8-10,普通,1,700,PASS,False,按地图单位武器数据直接计算。,"Units__UnitWeapons.slk:9388,9392,9393,9394,9398,9400,9402；Units__CampaignUnitStrings.txt:1925,1928,1929"
+光环塔,减防光环,满级,h01X,8,10,8-10,普通,1,700,PASS,False,按地图单位武器数据直接计算。,"Units__UnitWeapons.slk:10715,10719,10720,10721,10725,10727,10729；Units__CampaignUnitStrings.txt:2805,2808"
+光环塔,加速光环,1级,h01V,8,10,8-10,普通,1,700,PASS,False,按地图单位武器数据直接计算。,"Units__UnitWeapons.slk:10673,10677,10678,10679,10683,10685,10687；Units__CampaignUnitStrings.txt:2769,2772,2773"
+光环塔,加速光环,满级,h010,8,10,8-10,普通,1,700,PASS,False,按地图单位武器数据直接计算。,"Units__UnitWeapons.slk:9875,9879,9880,9881,9885,9887,9889；Units__CampaignUnitStrings.txt:2258,2261"
+光环塔,神力塔,本体（技能等级不改变本体）,n00L,,,未完整找到,穿刺,0.8,800,WARNING,True,自定义单位数据保存了基础加值15、1个伤害骰、穿刺类型、0.8秒间隔和800范围，但没有显式保存骰面数，无法还原完整攻击上下限。,"Units__UnitWeapons.slk:16605,16608,16609,16610,16613,16615；Units__CampaignUnitStrings.txt:6508,6512"
+光环塔,火速塔,本体（技能等级不改变本体）,n01B,,,未完整找到,穿刺,0.8,800,WARNING,True,自定义单位数据保存了基础加值15、1个伤害骰、穿刺类型、0.8秒间隔和800范围，但没有显式保存骰面数，无法还原完整攻击上下限。,"Units__UnitWeapons.slk:17078,17081,17082,17083,17086,17088；Units__CampaignUnitStrings.txt:6832,6836"
+光环塔,冰封塔,本体（技能等级不改变本体）,n02A,,,未完整找到,穿刺,0.8,800,WARNING,True,自定义单位数据保存了基础加值15、1个伤害骰、穿刺类型、0.8秒间隔和800范围，但没有显式保存骰面数，无法还原完整攻击上下限。,"Units__UnitWeapons.slk:17776,17778,17779,17780,17783,17785；Units__CampaignUnitStrings.txt:7269,7273"
+光环塔,恐惧塔,本体（技能等级不改变本体）,n029,,,未完整找到,穿刺,0.8,800,WARNING,True,自定义单位数据保存了基础加值15、1个伤害骰、穿刺类型、0.8秒间隔和800范围，但没有显式保存骰面数，无法还原完整攻击上下限。,"Units__UnitWeapons.slk:17758,17761,17762,17763,17766,17768；Units__CampaignUnitStrings.txt:7255,7259"

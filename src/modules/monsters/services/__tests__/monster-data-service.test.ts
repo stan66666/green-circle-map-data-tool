@@ -1,0 +1,96 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { tmpdir } from 'node:os';
+import { mkdtemp, rm } from 'node:fs/promises';
+
+import type { MapRecord } from '@/modules/maps/types/map.js';
+import { MonsterDataService } from '../monster-data-service.js';
+
+function mapRecord(dataDirectory: string): MapRecord {
+  return {
+    id: 'map-1', seriesId: 'series-1', name: '测试地图', version: '1',
+    filePath: 'C:\\maps\\test.w3x', repositoryFilePath: 'C:\\repo\\test.w3x',
+    fileHash: 'a'.repeat(64), fileSize: 1, fileModifiedAt: '2026-07-15T08:00:00.000Z',
+    dataDirectory, createdAt: '2026-07-15T08:00:00.000Z', updatedAt: '2026-07-15T08:00:00.000Z',
+    notes: '', deletedAt: null,
+  };
+}
+
+function repositoryDocument() {
+  const monster = {
+    monsterId: 'n08Q', name: '蝙蝠', level: '1', health: '16', armorValue: '0', armorType: '物理', moveSpeed: '200',
+    isSpecialMonster: true,
+    basicAttackAudit: { status: 'wandering', label: '逛街', wanderingChance: 100, manualConfirmed: true, source: 'manual_confirmation' },
+    attackForms: [{ slot: 1, label: '攻击方式一', damage: '10-11', attackType: '普通', interval: '1.3', range: '100', targetText: '地面', weaponType: '近战', enabledState: '首次驯化后启用', isDisplayed: true, needsManualReview: false, notes: '' }],
+    petAttackVariants: [{ label: '固定宝宝攻击方案', chanceText: '每局固定获得', attackForms: [{ slot: 1, label: '攻击方式一', damage: '10-11', attackType: '普通', interval: '1.3', range: '100', targetText: '地面', weaponType: '近战', enabledState: '首次驯化后启用', isDisplayed: true, needsManualReview: false, notes: '' }], notes: '首次驯化后启用。' }],
+    retainedAbilities: [{ abilityId: 'A001', name: '硬化皮肤', description: '减少受到的伤害。', actualEffectText: '每次受到攻击最多减少12点伤害。', tooltipNote: '游戏内原说明可能保留旧数值。', relationText: '与醉酒云雾联动。', levelCount: 1, cooldownText: '', rangeText: '', areaText: '', durationText: '', targetText: '自身', scriptDamageEffects: [], needsManualReview: false }],
+    captureEligibility: { eligible: true, reason: '满足条件' }, needsManualReview: false, notes: '', sourceLine: 123,
+  };
+  const rule = {
+    abilityId: 'A0MN', name: '驯化野兽', tooltip: '中文说明', boundTowerNames: ['兽王塔'], maximumTargetLevel: 12, maximumPets: 3,
+    randomSkillPool: [{ name: '咆哮', chanceText: '1/18', description: '提高攻击力。', abilities: [], needsManualReview: false }],
+    randomTalents: [{ name: '一级加攻天赋', effect: '攻击力增加8000', chanceText: '概率随训兽等级变化', needsManualReview: false }],
+    commonTraits: ['无敌'], captureCostText: '消耗魔法', upkeepText: '每2秒消耗魔法', growthText: '可训练到5级', statScalingText: '随训兽等级提高', controlText: '每2秒下达攻击命令', attackChoiceText: '首次驯化确定攻击方案',
+    baseAttackNote: '基础攻击按怪物单位数据列出。', needsManualReview: false, sourceLine: 456,
+  };
+  return {
+    schemaVersion: 6, mapSha256: 'a'.repeat(64), generatedFrom: 'fresh_map_unpack',
+    waves: [{ waveNumber: 1, label: '第1波', isBoss: false, scenario: 1, sourceLine: 100, candidates: [{ ...monster, appearance: 'main' }] }],
+    beastmasterPets: [{ ...monster, appearsInWaves: [1], skillCastTiming: { castPoint: '0.3', castBackswing: '0.51' } }],
+    fumoPets: [{ ...monster, appearsInWaves: [1], skillCastTiming: { castPoint: '', castBackswing: '0.51' } }],
+    captureRules: { beastmaster: rule, fumo: { ...rule, name: '感化魔兽', abilityId: 'A0NF' } },
+    audit: { waveNumbers: [1], waveScenarioCount: 1, waveMonsterRecordCount: 1, uniqueMonsterCount: 1, beastmasterPetCount: 1, fumoPetCount: 1, multiAttackMonsterCount: 0, petWithRetainedAbilityCount: 1, retainedAbilityBindingCount: 1, randomizedPetAttackVariantCount: 0 },
+  };
+}
+
+describe('怪物数据服务', () => {
+  let root = '';
+
+  beforeEach(async () => {
+    root = await mkdtemp(path.join(tmpdir(), 'green-circle-monsters-'));
+    const directory = path.join(root, 'artifacts', 'monsters');
+    await mkdir(directory, { recursive: true });
+    await writeFile(path.join(directory, 'monster_repository.json'), JSON.stringify(repositoryDocument()), 'utf8');
+  });
+
+  afterEach(async () => rm(root, { recursive: true, force: true }));
+
+  it('只向页面返回中文玩家字段，不泄露原始编号和来源行', async () => {
+    const map = mapRecord(root);
+    const service = new MonsterDataService({
+      listMaps: () => [map],
+      getByIds: () => new Map([[map.id, map]]),
+    });
+
+    const options = await service.listMaps();
+    const view = await service.getMapData(map.id);
+    const serialized = JSON.stringify(view);
+
+    expect(options[0]).toMatchObject({ status: 'ready', waveCount: 1, monsterCount: 1 });
+    expect(view.waves[0]?.monsters[0]).toMatchObject({ name: '蝙蝠', appearance: '主怪', capturable: true, isSpecialMonster: true });
+    expect(view.beastmasterPets[0]?.isSpecialMonster).toBe(true);
+    expect(view.waves[0]?.monsters[0]?.petBasicAttack).toEqual({ status: 'wandering', label: '逛街' });
+    expect(view.beastmasterPets[0]?.petBasicAttack).toEqual({ status: 'wandering', label: '逛街' });
+    expect(view.beastmasterPets[0]?.attackForms[0]?.attackType).toBe('普通');
+    expect(view.beastmasterPets[0]?.retainedAbilities[0]?.name).toBe('硬化皮肤');
+    expect(view.beastmasterPets[0]?.retainedAbilities[0]?.actualEffectText).toBe('每次受到攻击最多减少12点伤害。');
+    expect(view.beastmasterPets[0]?.retainedAbilities[0]?.tooltipNote).toBe('游戏内原说明可能保留旧数值。');
+    expect(view.beastmasterPets[0]?.retainedAbilities[0]?.relationText).toBe('与醉酒云雾联动。');
+    expect(view.beastmasterPets[0]?.skillCastTiming).toEqual({ castPoint: '0.3', castBackswing: '0.51' });
+    expect(view.fumoPets[0]?.skillCastTiming).toEqual({ castPoint: '', castBackswing: '0.51' });
+    expect(view.beastmasterPets[0]?.petAttackVariants[0]?.attackForms[0]?.targetText).toBe('地面');
+    for (const forbidden of ['n08Q', 'A0MN', 'A0NF', 'sourceLine', 'monsterId', 'targets', 'manualConfirmed', 'manual_confirmation']) {
+      expect(serialized).not.toContain(forbidden);
+    }
+  });
+
+  it('地图哈希不一致时拒绝把其他版本怪物数据交给页面', async () => {
+    const map = { ...mapRecord(root), fileHash: 'b'.repeat(64) };
+    const service = new MonsterDataService({
+      listMaps: () => [map],
+      getByIds: () => new Map([[map.id, map]]),
+    });
+
+    await expect(service.getMapData(map.id)).rejects.toMatchObject({ code: 'MONSTER_DATA_INVALID' });
+  });
+});

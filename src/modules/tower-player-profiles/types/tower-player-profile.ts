@@ -1,0 +1,58 @@
+export type TowerPlayerCategory = 'hero' | 'growth';
+
+export interface TowerPlayerProfileRequest {
+  mapHash: string;
+  category: TowerPlayerCategory;
+  towerId: string;
+}
+
+export interface TowerPlayerStats {
+  type: string;
+  level: string;
+  cost: string;
+  life: string;
+  armor: string;
+  attack: string;
+  attackType: string;
+  attackInterval: string;
+  range: string;
+  description: string;
+}
+
+export interface TowerPlayerSkill {
+  name: string;
+  relatedNames: string[];
+  summaryLines: string[];
+  descriptions: string[];
+  effect: string;
+  damage: string;
+  damageType: string;
+  cooldown: string;
+  range: string;
+  probability: string;
+  trigger: string;
+  levels: TowerPlayerSkillLevel[];
+}
+
+export interface TowerPlayerSkillLevel {
+  key: string;
+  label: string;
+  summaryLines: string[];
+  descriptions: string[];
+  effect: string;
+  damage: string;
+  damageType: string;
+  cooldown: string;
+  range: string;
+  probability: string;
+  trigger: string;
+}
+
+export interface TowerPlayerProfile {
+  towerName: string;
+  towerType: string;
+  directOnly: boolean;
+  directOnlyNote: string;
+  stats: TowerPlayerStats;
+  skills: TowerPlayerSkill[];
+}

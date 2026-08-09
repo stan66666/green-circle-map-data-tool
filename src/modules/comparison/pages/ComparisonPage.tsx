@@ -1,0 +1,1010 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowDown,
+  ArrowLeftRight,
+  ChevronLeft,
+  ChevronRight,
+  CircleCheck,
+  CircleHelp,
+  ClipboardCheck,
+  Play,
+  RefreshCw,
+  SearchCheck,
+  TriangleAlert,
+} from 'lucide-react';
+import { useStore } from 'zustand';
+
+import { comparisonStore } from '../store/comparison-store.js';
+import type {
+  ClassifiedTowerComparisonCategoryId,
+  ClassifiedTowerFieldChange,
+  ComparableMapOption,
+  MonsterFieldChange,
+  PlayerFieldChange,
+  PlayerChangeDirection,
+  TowerComparisonStatus,
+  AnnouncementAudit,
+  AnnouncementCheckStatus,
+} from '../types/comparison.js';
+import { buildNewValueSegments } from '../utils/text-diff.js';
+import {
+  buildChangeMagnitude,
+  classifyChangeDirection,
+} from '../utils/change-magnitude.js';
+import { buildMapDisplayLabel } from '@/modules/maps/utils/map-display.js';
+
+function statusText(map: ComparableMapOption | undefined): string {
+  if (!map) return '未选择';
+  if (map.status === 'ready') return '解析完成';
+  if (map.status === 'needs_review') return '数据需要确认';
+  return '尚未解析';
+}
+
+function changeStatusText(
+  status: TowerComparisonStatus,
+  changes: Array<{ direction: PlayerChangeDirection }> = [],
+): string {
+  const labels: Record<TowerComparisonStatus, string> = {
+    added: '新增',
+    removed: '删除',
+    modified: '修改',
+    uncertain: '当前无法确认',
+    unchanged: '无变化',
+  };
+  if (status === 'modified') {
+    const directions = new Set(
+      changes
+        .map((change) => change.direction)
+        .filter((direction) => direction !== 'neutral'),
+    );
+    if (directions.has('mixed') || (directions.has('buff') && directions.has('nerf'))) {
+      return '有加强也有削弱';
+    }
+    if (directions.has('buff')) return '加强';
+    if (directions.has('nerf')) return '削弱';
+    return '内容有变化';
+  }
+  return labels[status];
+}
+
+function monsterStatusText(status: 'added' | 'removed' | 'modified' | 'unchanged'): string {
+  return {
+    added: '新增',
+    removed: '删除',
+    modified: '修改',
+    unchanged: '无变化',
+  }[status];
+}
+
+type DisplayChange =
+  | PlayerFieldChange
+  | MonsterFieldChange
+  | ClassifiedTowerFieldChange;
+
+function changeKind(change: DisplayChange): PlayerFieldChange['kind'] {
+  return 'kind' in change && change.kind ? change.kind : 'modified';
+}
+
+function isConfirmedChange(change: DisplayChange): boolean {
+  return changeKind(change) !== 'uncertain';
+}
+
+function changeDirection(change: DisplayChange): PlayerChangeDirection {
+  if ('direction' in change) return change.direction;
+  return classifyChangeDirection(change.oldValue, change.newValue, change.field);
+}
+
+function directionText(direction: PlayerChangeDirection): string | null {
+  if (direction === 'buff') return '加强';
+  if (direction === 'nerf') return '削弱';
+  if (direction === 'mixed') return '有加强也有削弱';
+  return null;
+}
+
+function NewComparisonValue({ change }: { change: DisplayChange }) {
+  if (!isConfirmedChange(change)) {
+    return <span className="comparison-uncertain-value">{change.newValue}</span>;
+  }
+
+  return (
+    <span className="comparison-new-value">
+      {buildNewValueSegments(change.oldValue, change.newValue).map((segment, index) => (
+        <span
+          className={segment.changed ? 'comparison-new-fragment' : undefined}
+          key={`${segment.changed ? 'changed' : 'same'}:${index}`}
+        >
+          {segment.text}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function ChangeMagnitude({ change }: { change: DisplayChange }) {
+  const kind = changeKind(change);
+  if (kind === 'added') return <span className="comparison-magnitude-state">新增</span>;
+  if (kind === 'removed') return <span className="comparison-magnitude-state">删除</span>;
+  if (kind === 'uncertain') {
+    return <span className="comparison-magnitude-uncertain">当前无法确认</span>;
+  }
+  const magnitudes = buildChangeMagnitude(
+    change.oldValue,
+    change.newValue,
+    change.field,
+  );
+  const direction = changeDirection(change);
+  const label = directionText(direction);
+  if (magnitudes.length === 0 && !label) {
+    return <span className="comparison-magnitude-text">内容有变化</span>;
+  }
+  return (
+    <div className="comparison-magnitude-list">
+      {label && (
+        <strong className={`comparison-direction comparison-direction-${direction}`}>
+          {label}
+        </strong>
+      )}
+      {magnitudes.map((magnitude) => <span key={magnitude}>{magnitude}</span>)}
+    </div>
+  );
+}
+
+function announcementStatusText(status: AnnouncementCheckStatus): string {
+  if (status === 'matched') return '公告提及，且找到实际改动';
+  if (status === 'carried_over') return '旧版已经写过，属于沿用公告';
+  if (status === 'mentioned_no_change') {
+    return '公告提及，但所选版本未发现对应实际改动';
+  }
+  return '暂未关联到具体塔或怪物';
+}
+
+type AnnouncementTargetKind = 'tower' | 'monster';
+
+type ComparisonTargetKind = AnnouncementTargetKind | 'classified';
+type ChangeNavigationScope =
+  | 'all'
+  | 'buff'
+  | 'nerf'
+  | 'structural'
+  | 'content'
+  | 'monsters';
+
+interface ChangeNavigationTarget {
+  key: string;
+  kind: ComparisonTargetKind;
+  name: string;
+  scopes: ChangeNavigationScope[];
+}
+
+function towerTargetKey(category: string, name: string): string {
+  return `tower:${category}:${name}`;
+}
+
+function classifiedTargetKey(categoryId: string, subgroup: string, name: string): string {
+  return `classified:${categoryId}:${subgroup}:${name}`;
+}
+
+function monsterTargetKey(key: string): string {
+  return `monster:${key}`;
+}
+
+function changeScopes(
+  status: TowerComparisonStatus,
+  changes: Array<{ direction?: PlayerChangeDirection }>,
+): ChangeNavigationScope[] {
+  const scopes = new Set<ChangeNavigationScope>(['all']);
+  const directions = new Set(changes.map((change) => change.direction));
+
+  if (status === 'added' || status === 'removed') scopes.add('structural');
+  if (directions.has('buff') || directions.has('mixed')) scopes.add('buff');
+  if (directions.has('nerf') || directions.has('mixed')) scopes.add('nerf');
+  if (
+    status === 'uncertain' ||
+    directions.has('neutral') ||
+    (status === 'modified' && !scopes.has('buff') && !scopes.has('nerf'))
+  ) {
+    scopes.add('content');
+  }
+
+  return [...scopes];
+}
+
+interface AnnouncementAuditPanelProps {
+  audit: AnnouncementAudit;
+  onNavigateToChange(kind: AnnouncementTargetKind, name: string): void;
+}
+
+function AnnouncementAuditPanel({ audit, onNavigateToChange }: AnnouncementAuditPanelProps) {
+  const hasUnannouncedChanges =
+    audit.unannouncedTowerNames.length > 0 ||
+    audit.unannouncedMonsterNames.length > 0;
+  const hasMatchedActualChanges = audit.checks.some(
+    (check) => check.actualChanges.length > 0,
+  );
+
+  return (
+    <section className="announcement-audit" aria-label="公告核对结果">
+      <header className="announcement-audit-header">
+        <div>
+          <ClipboardCheck size={20} aria-hidden="true" />
+          <h2>公告核对</h2>
+        </div>
+        <p>公告只作查找线索，地图里的全部实际改动仍会继续对比。</p>
+      </header>
+
+      {!audit.isLikelyAdjacentVersion && (
+        <p className="announcement-adjacent-warning">
+          <TriangleAlert size={16} aria-hidden="true" />
+          当前不是相邻版本，公告内容可能无法完全对应这次跨度。
+        </p>
+      )}
+
+      {!audit.noticeFound ? (
+        <p className="announcement-empty">这张新地图没有找到正式更新公告。</p>
+      ) : audit.checks.length === 0 ? (
+        <p className="announcement-empty">找到了更新公告，但没有可逐条核对的编号内容。</p>
+      ) : (
+        <ol className="announcement-check-list">
+          {audit.checks.map((check) => (
+            <li className={`announcement-check announcement-check-${check.status}`} key={`${check.index}:${check.text}`}>
+              <div className="announcement-check-main">
+                <span className="announcement-check-index">{check.index}</span>
+                <div>
+                  <strong>{check.text}</strong>
+                  <span className="announcement-check-status">
+                    {check.status === 'matched' ? (
+                      <CircleCheck size={15} aria-hidden="true" />
+                    ) : (
+                      <CircleHelp size={15} aria-hidden="true" />
+                    )}
+                    {announcementStatusText(check.status)}
+                  </span>
+                </div>
+              </div>
+              {check.actualChanges.length > 0 && (
+                <div className="announcement-actual-changes">
+                  {check.actualChanges.map((change, index) => (
+                    <div key={`${change.entityType}:${change.entityName}:${change.field}:${index}`}>
+                      <span>
+                        {change.entityName}
+                        {change.skillName ? ` · ${change.skillName}` : ''}
+                        {` · ${change.field}`}
+                      </span>
+                      <strong>{`${change.oldValue} → ${change.newValue}`}</strong>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
+
+      <div className={`unannounced-changes${hasUnannouncedChanges ? ' has-changes' : ''}`}>
+        <h3>公告未提及的实际改动</h3>
+        {hasUnannouncedChanges ? (
+          <div>
+            {audit.unannouncedTowerNames.map((name) => (
+              <button
+                type="button"
+                key={`tower:${name}`}
+                aria-label={`查看${name}的具体改动`}
+                title={`查看${name}的具体改动`}
+                onClick={() => onNavigateToChange('tower', name)}
+              >
+                {name}
+                <ArrowDown size={13} aria-hidden="true" />
+              </button>
+            ))}
+            {audit.unannouncedMonsterNames.map((name) => (
+              <button
+                type="button"
+                key={`monster:${name}`}
+                aria-label={`查看${name}的具体改动`}
+                title={`查看${name}的具体改动`}
+                onClick={() => onNavigateToChange('monster', name)}
+              >
+                {name}
+                <ArrowDown size={13} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        ) : hasMatchedActualChanges ? (
+          <p>本次确认的实际改动均已在公告中提及。</p>
+        ) : (
+          <p>本次没有确认到实际改动。</p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function ComparisonPage() {
+  const state = useStore(comparisonStore);
+  const [highlightedTargetKey, setHighlightedTargetKey] = useState<string | null>(null);
+  const [selectedTargetKey, setSelectedTargetKey] = useState<string | null>(null);
+  const [navigationScope, setNavigationScope] = useState<ChangeNavigationScope>('all');
+  const comparisonTargetRefs = useRef(new Map<string, HTMLElement>());
+
+  useEffect(() => {
+    void comparisonStore.getState().initialize();
+    return () => comparisonStore.getState().reset();
+  }, []);
+
+  const navigationTargets = useMemo<ChangeNavigationTarget[]>(() => {
+    if (!state.report) return [];
+
+    const towerTargets = state.report.towers
+      .filter((tower) => tower.status !== 'unchanged')
+      .map((tower) => ({
+        key: towerTargetKey(tower.category, tower.towerName),
+        kind: 'tower' as const,
+        name: tower.towerName,
+        scopes: changeScopes(tower.status, tower.changes),
+      }));
+    const classifiedTargets = state.report.classifiedTowers
+      .filter((tower) => tower.status !== 'unchanged')
+      .map((tower) => ({
+        key: classifiedTargetKey(tower.categoryId, tower.subgroup, tower.towerName),
+        kind: 'classified' as const,
+        name: tower.towerName,
+        scopes: changeScopes(tower.status, tower.changes),
+      }));
+    const monsterTargets = state.report.monsters
+      .filter((monster) => monster.status !== 'unchanged')
+      .map((monster) => ({
+        key: monsterTargetKey(monster.key),
+        kind: 'monster' as const,
+        name: monster.monsterName,
+        scopes: [
+          'all',
+          'monsters',
+          monster.status === 'added' || monster.status === 'removed'
+            ? 'structural'
+            : 'content',
+        ] as ChangeNavigationScope[],
+      }));
+
+    return [...towerTargets, ...classifiedTargets, ...monsterTargets];
+  }, [state.report]);
+
+  const scopedNavigationTargets = useMemo(
+    () => navigationTargets.filter((target) => target.scopes.includes(navigationScope)),
+    [navigationScope, navigationTargets],
+  );
+
+  useEffect(() => {
+    if (!highlightedTargetKey) return;
+    const target = comparisonTargetRefs.current.get(highlightedTargetKey);
+    if (!target) return;
+
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.focus({ preventScroll: true });
+    const timer = window.setTimeout(() => setHighlightedTargetKey(null), 2_200);
+    return () => window.clearTimeout(timer);
+  }, [
+    highlightedTargetKey,
+    state.viewMode,
+    state.categoryFilter,
+    state.classifiedCategoryFilter,
+  ]);
+
+  function navigateToTarget(target: ChangeNavigationTarget) {
+    if (target.kind === 'tower') {
+      state.setCategoryFilter('全部');
+      state.setViewMode('towers');
+    } else if (target.kind === 'classified') {
+      state.setClassifiedCategoryFilter('全部');
+      state.setViewMode('classified');
+    } else {
+      state.setViewMode('monsters');
+    }
+    setSelectedTargetKey(target.key);
+    setHighlightedTargetKey(target.key);
+  }
+
+  function navigateToAnnouncementChange(kind: AnnouncementTargetKind, name: string) {
+    const target = navigationTargets.find(
+      (candidate) => candidate.kind === kind && candidate.name === name,
+    );
+    if (target) navigateToTarget(target);
+  }
+
+  function registerComparisonTarget(key: string, element: HTMLElement | null) {
+    if (element) comparisonTargetRefs.current.set(key, element);
+    else comparisonTargetRefs.current.delete(key);
+  }
+
+  function selectNavigationScope(scope: ChangeNavigationScope) {
+    setNavigationScope(scope);
+    const firstTarget = navigationTargets.find((target) => target.scopes.includes(scope));
+    if (firstTarget) navigateToTarget(firstTarget);
+  }
+
+  function navigateByOffset(offset: -1 | 1) {
+    if (scopedNavigationTargets.length === 0) return;
+    const currentIndex = scopedNavigationTargets.findIndex(
+      (target) => target.key === selectedTargetKey,
+    );
+    const fallbackIndex = offset === 1 ? -1 : 0;
+    const nextIndex =
+      (Math.max(currentIndex, fallbackIndex) + offset + scopedNavigationTargets.length) %
+      scopedNavigationTargets.length;
+    navigateToTarget(scopedNavigationTargets[nextIndex]);
+  }
+
+  const baseline = state.maps.find((map) => map.mapId === state.baselineMapId);
+  const current = state.maps.find((map) => map.mapId === state.currentMapId);
+  const baselineOptions = state.maps.filter((map) => map.mapId !== state.currentMapId);
+  const currentOptions = state.maps.filter((map) => !map.isInternalBaseline);
+  const canCompare =
+    baseline?.status === 'ready' &&
+    current?.status === 'ready' &&
+    baseline.mapId !== current.mapId &&
+    !state.comparing;
+  const towers = state.visibleTowers();
+  const monsters = state.visibleMonsters();
+  const classifiedTowers = state.visibleClassifiedTowers();
+  const confirmedTowerCount = state.report?.towers.filter((tower) =>
+    tower.changes.some(isConfirmedChange),
+  ).length ?? 0;
+  const confirmedChangeCount = state.report?.towers.reduce(
+    (total, tower) =>
+      total + tower.changes.filter(isConfirmedChange).length,
+    0,
+  ) ?? 0;
+  const reviewTowerCount = state.report?.towers.filter((tower) =>
+    tower.changes.some((change) => change.kind === 'uncertain'),
+  ).length ?? 0;
+  const monsterChangeCount = state.report?.monsters.reduce(
+    (total, monster) => total + monster.changes.length,
+    0,
+  ) ?? 0;
+  const classifiedTowerChangeCount = state.report?.classifiedTowers.reduce(
+    (total, tower) => total + tower.changes.length,
+    0,
+  ) ?? 0;
+  const oldValueHeading = `旧值 · ${baseline?.version || '旧版本'}`;
+  const newValueHeading = `新值 · ${current?.version || '新版本'}`;
+
+  return (
+    <section className="page comparison-page">
+      <header className="page-header">
+        <div>
+          <p className="page-kicker">地图版本变化</p>
+          <h1>地图数据对比</h1>
+        </div>
+      </header>
+
+      {state.error && <div className="page-error" role="alert">{state.error}</div>}
+
+      <section className="comparison-controls" aria-busy={state.loading}>
+        <div className="comparison-map-field">
+          <label htmlFor="baseline-map">旧地图</label>
+          <select
+            id="baseline-map"
+            value={state.baselineMapId}
+            onChange={(event) => state.selectBaseline(event.target.value)}
+          >
+            <option value="">请选择旧地图</option>
+            {baselineOptions.map((map) => (
+              <option key={map.mapId} value={map.mapId}>
+                {map.isInternalBaseline ? `内置数据基座 · ${map.version}` : buildMapDisplayLabel({
+                  mapName: map.mapName,
+                  version: map.version,
+                  fileModifiedAt: map.fileModifiedAt,
+                  isLatest: map.isLatest,
+                })}{map.isArchived ? ' · 历史保留' : ''}
+              </option>
+            ))}
+          </select>
+          <span className={`parse-status parse-status-${baseline?.status ?? 'empty'}`}>
+            {statusText(baseline)}{baseline?.isArchived ? ' · 历史保留' : ''}
+          </span>
+          {baseline && baseline.status !== 'ready' && (
+            <button
+              className="button button-secondary"
+              type="button"
+              disabled={state.parsingMapId !== null}
+              onClick={() => void state.parseMap(baseline.mapId)}
+            >
+              <RefreshCw size={16} className={state.parsingMapId === baseline.mapId ? 'spin' : ''} />
+              解析旧地图
+            </button>
+          )}
+        </div>
+
+        <ArrowLeftRight className="comparison-direction" aria-hidden="true" />
+
+        <div className="comparison-map-field">
+          <label htmlFor="current-map">新地图</label>
+          <select
+            id="current-map"
+            value={state.currentMapId}
+            onChange={(event) => state.selectCurrent(event.target.value)}
+          >
+            <option value="">请选择新地图</option>
+            {currentOptions.map((map) => (
+              <option key={map.mapId} value={map.mapId}>
+                {buildMapDisplayLabel({
+                  mapName: map.mapName,
+                  version: map.version,
+                  fileModifiedAt: map.fileModifiedAt,
+                  isLatest: map.isLatest,
+                })}{map.isArchived ? ' · 历史保留' : ''}
+              </option>
+            ))}
+          </select>
+          <span className={`parse-status parse-status-${current?.status ?? 'empty'}`}>
+            {statusText(current)}{current?.isArchived ? ' · 历史保留' : ''}
+          </span>
+          {current && current.status !== 'ready' && (
+            <button
+              className="button button-secondary"
+              type="button"
+              disabled={state.parsingMapId !== null}
+              onClick={() => void state.parseMap(current.mapId)}
+            >
+              <RefreshCw size={16} className={state.parsingMapId === current.mapId ? 'spin' : ''} />
+              解析新地图
+            </button>
+          )}
+        </div>
+
+        <button
+          className="button button-primary comparison-run"
+          type="button"
+          disabled={!canCompare}
+          onClick={() => void state.compare()}
+        >
+          <Play size={16} />
+          {state.comparing ? '正在对比' : '开始对比'}
+        </button>
+      </section>
+
+      {state.report && (
+        <>
+          <AnnouncementAuditPanel
+            audit={state.report.announcementAudit}
+            onNavigateToChange={navigateToAnnouncementChange}
+          />
+          <section className="actual-comparison-title">
+            <SearchCheck size={20} aria-hidden="true" />
+            <div>
+              <h2>地图真实全量对比</h2>
+              <p>以下结果直接来自两张地图的实际数据，不受更新公告限制。</p>
+            </div>
+          </section>
+          <p className="comparison-version-pair" aria-label="当前对比版本">
+            {`${state.report.baselineLabel} → ${state.report.currentLabel}`}
+          </p>
+          <section className="comparison-view-tabs" aria-label="对比数据类型">
+            <button
+              type="button"
+              className={state.viewMode === 'classified' ? 'is-active' : ''}
+              aria-pressed={state.viewMode === 'classified'}
+              onClick={() => state.setViewMode('classified')}
+            >
+              分类塔
+            </button>
+            <button
+              type="button"
+              className={state.viewMode === 'towers' ? 'is-active' : ''}
+              aria-pressed={state.viewMode === 'towers'}
+              onClick={() => state.setViewMode('towers')}
+            >
+              塔数据
+            </button>
+            <button
+              type="button"
+              className={state.viewMode === 'monsters' ? 'is-active' : ''}
+              aria-pressed={state.viewMode === 'monsters'}
+              onClick={() => state.setViewMode('monsters')}
+            >
+              怪物数据
+            </button>
+          </section>
+          <section className="comparison-change-navigator" aria-label="变化快速导航">
+            <div className="comparison-change-scope-list">
+              {([
+                ['all', '全部', '查看全部变化'],
+                ['buff', '加强', '只看加强'],
+                ['nerf', '削弱', '只看削弱'],
+                ['structural', '新增/删除', '只看新增或删除'],
+                ['content', '内容变化', '只看内容变化'],
+                ['monsters', '怪物', '只看怪物变化'],
+              ] as const).map(([scope, label, accessibleLabel]) => {
+                const count = navigationTargets.filter((target) =>
+                  target.scopes.includes(scope),
+                ).length;
+                return (
+                  <button
+                    type="button"
+                    key={scope}
+                    className={navigationScope === scope ? 'is-active' : ''}
+                    aria-pressed={navigationScope === scope}
+                    aria-label={`${accessibleLabel}，共${count}项`}
+                    disabled={count === 0}
+                    onClick={() => selectNavigationScope(scope)}
+                  >
+                    <span>{label}{' '}</span>
+                    <strong>{count}</strong>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="comparison-change-stepper">
+              <span>
+                {scopedNavigationTargets.length === 0
+                  ? '当前类型没有变化'
+                  : selectedTargetKey && scopedNavigationTargets.some(
+                    (target) => target.key === selectedTargetKey,
+                  )
+                    ? `${scopedNavigationTargets.findIndex(
+                      (target) => target.key === selectedTargetKey,
+                    ) + 1} / ${scopedNavigationTargets.length} · ${
+                      scopedNavigationTargets.find(
+                        (target) => target.key === selectedTargetKey,
+                      )?.name ?? ''
+                    }`
+                    : `共 ${scopedNavigationTargets.length} 个变化对象`}
+              </span>
+              <button
+                type="button"
+                aria-label="上一处变化"
+                title="上一处变化"
+                disabled={scopedNavigationTargets.length === 0}
+                onClick={() => navigateByOffset(-1)}
+              >
+                <ChevronLeft size={17} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="下一处变化"
+                title="下一处变化"
+                disabled={scopedNavigationTargets.length === 0}
+                onClick={() => navigateByOffset(1)}
+              >
+                <ChevronRight size={17} aria-hidden="true" />
+              </button>
+            </div>
+          </section>
+          {state.viewMode === 'towers' ? (
+            <>
+          <section className="comparison-overview" aria-label="本次对比结果">
+            <p className="comparison-overview-main">
+              {`本次对比确认 ${confirmedTowerCount} 座塔有变化，共 ${confirmedChangeCount} 项具体改动`}
+            </p>
+            {reviewTowerCount > 0 && (
+              <p className="comparison-overview-review">
+                {`另有 ${reviewTowerCount} 座塔需要确认`}
+              </p>
+            )}
+          </section>
+          <section className="comparison-summary" aria-label="变化摘要">
+            <span>塔总数 <strong>{state.report.summary.total}</strong></span>
+            <span>新增 <strong>{state.report.summary.added}</strong></span>
+            <span>删除 <strong>{state.report.summary.removed}</strong></span>
+            <span>修改 <strong>{state.report.summary.modified}</strong></span>
+            <span>当前无法确认 <strong>{state.report.summary.uncertain}</strong></span>
+            <span>无变化 <strong>{state.report.summary.unchanged}</strong></span>
+          </section>
+
+          <section className="comparison-filters" aria-label="对比筛选">
+            {(['全部', '英雄塔', '成长塔'] as const).map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                className={state.categoryFilter === filter ? 'is-active' : ''}
+                onClick={() => state.setCategoryFilter(filter)}
+              >
+                {filter}
+              </button>
+            ))}
+            <label>
+              <input
+                type="checkbox"
+                checked={state.changedOnly}
+                onChange={(event) => state.setChangedOnly(event.target.checked)}
+              />
+              只看有变化
+            </label>
+          </section>
+
+          <section className="tower-comparison-list" aria-label="逐塔变化">
+            {towers.map((tower) => (
+              <article
+                className={`tower-comparison-module tower-status-${tower.status}${
+                  tower.changes.some(isConfirmedChange) ? ' is-confirmed-change' : ''
+                }${highlightedTargetKey === towerTargetKey(tower.category, tower.towerName)
+                  ? ' is-announcement-target'
+                  : ''}`}
+                key={`${tower.category}:${tower.towerName}`}
+                ref={(element) => registerComparisonTarget(
+                  towerTargetKey(tower.category, tower.towerName),
+                  element,
+                )}
+                tabIndex={-1}
+              >
+                <header>
+                  <div>
+                    <span>{tower.category}</span>
+                    <h2>{tower.towerName}</h2>
+                  </div>
+                  <div className="tower-change-status">
+                    <strong>{changeStatusText(tower.status, tower.changes)}</strong>
+                    {tower.changes.length > 0 && (
+                      <span>{tower.changes.length} 项变化</span>
+                    )}
+                  </div>
+                </header>
+                {tower.changes.length === 0 ? (
+                  <p className="tower-unchanged">本版本未发现变化</p>
+                ) : (
+                  <div className="comparison-table-wrap">
+                    <table className="comparison-table">
+                      <thead>
+                        <tr>
+                          <th>技能</th>
+                          <th>变化内容</th>
+                          <th>{oldValueHeading}</th>
+                          <th>{newValueHeading}</th>
+                          <th>变化幅度</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {tower.changes.map((change, index) => (
+                          <tr
+                            className={isConfirmedChange(change) ? 'confirmed-change-row' : 'uncertain-change-row'}
+                            key={`${change.field}:${change.skillName ?? 'tower'}:${index}`}
+                          >
+                            <td>{change.skillName ?? '塔本体'}</td>
+                            <td className={isConfirmedChange(change) ? 'comparison-change-field' : undefined}>
+                              {change.field}
+                              {change.note && <small>{change.note}</small>}
+                            </td>
+                            <td>
+                              {isConfirmedChange(change) ? (
+                                <span className="comparison-old-value">{change.oldValue}</span>
+                              ) : (
+                                <span className="comparison-uncertain-old-value">{change.oldValue}</span>
+                              )}
+                            </td>
+                            <td><NewComparisonValue change={change} /></td>
+                            <td><ChangeMagnitude change={change} /></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </article>
+            ))}
+            {towers.length === 0 && (
+              <div className="empty-state compact">
+                <strong>当前筛选下没有塔</strong>
+              </div>
+            )}
+          </section>
+            </>
+          ) : state.viewMode === 'classified' ? (
+            <>
+              <section className="comparison-overview" aria-label="分类塔对比结果">
+                <p className="comparison-overview-main">
+                  {`本次对比确认 ${state.report.classifiedTowerSummary.modified + state.report.classifiedTowerSummary.added + state.report.classifiedTowerSummary.removed} 座分类塔有变化，共 ${classifiedTowerChangeCount} 项实际改动`}
+                </p>
+                <p className="comparison-overview-review">
+                  本体按1级和满级分别比较，技能按实际字段逐项比较
+                </p>
+                {state.report.classifiedTowerSummary.coverageOnly > 0 && (
+                  <p className="comparison-overview-review">
+                    {`另有 ${state.report.classifiedTowerSummary.coverageOnly} 个项目只在一边的数据快照中出现，未计入地图更新`}
+                  </p>
+                )}
+              </section>
+
+              <section className="comparison-summary classified-comparison-summary" aria-label="分类塔变化摘要">
+                <span>两版均有 <strong>{state.report.classifiedTowerSummary.total}</strong></span>
+                <span>新增 <strong>{state.report.classifiedTowerSummary.added}</strong></span>
+                <span>删除 <strong>{state.report.classifiedTowerSummary.removed}</strong></span>
+                <span>实际修改 <strong>{state.report.classifiedTowerSummary.modified}</strong></span>
+                <span>单边快照未计入 <strong>{state.report.classifiedTowerSummary.coverageOnly}</strong></span>
+                <span>无变化 <strong>{state.report.classifiedTowerSummary.unchanged}</strong></span>
+              </section>
+
+              <section className="comparison-filters" aria-label="分类塔对比筛选">
+                {([
+                  ['全部', '全部'],
+                  ['original', '原始塔'],
+                  ['alternative', '另类塔'],
+                  ['aura', '光环塔'],
+                  ['divine', '神塔'],
+                  ['support', '辅助塔'],
+                  ['unclassified', '待归类'],
+                ] as const).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={state.classifiedCategoryFilter === id ? 'is-active' : ''}
+                    onClick={() =>
+                      state.setClassifiedCategoryFilter(
+                        id as '全部' | ClassifiedTowerComparisonCategoryId,
+                      )
+                    }
+                  >
+                    {label}
+                  </button>
+                ))}
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={state.changedOnly}
+                    onChange={(event) => state.setChangedOnly(event.target.checked)}
+                  />
+                  只看有变化
+                </label>
+              </section>
+
+              <section className="tower-comparison-list classified-comparison-list" aria-label="逐个分类塔变化">
+                {classifiedTowers.map((tower) => (
+                  <article
+                    className={`tower-comparison-module classified-comparison-module tower-status-${tower.status}${
+                      tower.changes.length > 0 ? ' is-confirmed-change' : ''
+                    }${highlightedTargetKey === classifiedTargetKey(
+                      tower.categoryId,
+                      tower.subgroup,
+                      tower.towerName,
+                    ) ? ' is-announcement-target' : ''}`}
+                    key={`${tower.categoryId}:${tower.subgroup}:${tower.towerName}`}
+                    ref={(element) => registerComparisonTarget(
+                      classifiedTargetKey(tower.categoryId, tower.subgroup, tower.towerName),
+                      element,
+                    )}
+                    tabIndex={-1}
+                  >
+                    <header>
+                      <div>
+                        <span>{`${tower.categoryLabel} · ${tower.subgroup}`}</span>
+                        <h2>{tower.towerName}</h2>
+                      </div>
+                      <div className="tower-change-status">
+                        <strong>{changeStatusText(tower.status, tower.changes)}</strong>
+                        {tower.changes.length > 0 && <span>{tower.changes.length} 项变化</span>}
+                      </div>
+                    </header>
+                    {tower.changes.length === 0 ? (
+                      <p className="tower-unchanged">本版本未发现变化</p>
+                    ) : (
+                      <div className="comparison-table-wrap">
+                        <table className="comparison-table classified-comparison-table">
+                          <thead>
+                            <tr>
+                              <th>项目</th>
+                              <th>变化内容</th>
+                              <th>{oldValueHeading}</th>
+                              <th>{newValueHeading}</th>
+                              <th>变化幅度</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {tower.changes.map((change, index) => (
+                              <tr className="confirmed-change-row" key={`${change.subjectName}:${change.field}:${index}`}>
+                                <td>{change.subjectName}</td>
+                                <td className="comparison-change-field">{change.field}</td>
+                                <td><span className="comparison-old-value">{change.oldValue}</span></td>
+                                <td><NewComparisonValue change={change} /></td>
+                                <td><ChangeMagnitude change={change} /></td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </article>
+                ))}
+                {classifiedTowers.length === 0 && (
+                  <div className="empty-state compact">
+                    <strong>当前分类没有实际变化</strong>
+                  </div>
+                )}
+              </section>
+            </>
+          ) : (
+            <>
+              <section className="comparison-overview" aria-label="怪物对比结果">
+                <p className="comparison-overview-main">
+                  {`本次对比发现 ${state.report.monsterSummary.added + state.report.monsterSummary.removed + state.report.monsterSummary.modified} 种怪物有变化，共 ${monsterChangeCount} 项差异`}
+                </p>
+              </section>
+
+              <section className="comparison-summary monster-comparison-summary" aria-label="怪物变化摘要">
+                <span>旧版怪物 <strong>{state.report.monsterSummary.baselineTotal}</strong></span>
+                <span>新版怪物 <strong>{state.report.monsterSummary.currentTotal}</strong></span>
+                <span>共同怪物 <strong>{state.report.monsterSummary.comparable}</strong></span>
+                <span>新增 <strong>{state.report.monsterSummary.added}</strong></span>
+                <span>删除 <strong>{state.report.monsterSummary.removed}</strong></span>
+                <span>数值变化 <strong>{state.report.monsterSummary.modified}</strong></span>
+                <span>无变化 <strong>{state.report.monsterSummary.unchanged}</strong></span>
+              </section>
+
+              <section className="comparison-filters" aria-label="怪物对比筛选">
+                <span className="comparison-scope-note">显示新增、删除，以及生命、护甲和攻击力变化</span>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={state.changedOnly}
+                    onChange={(event) => state.setChangedOnly(event.target.checked)}
+                  />
+                  只看有变化
+                </label>
+              </section>
+
+              <section className="tower-comparison-list" aria-label="逐个怪物变化">
+                {monsters.map((monster) => (
+                  <article
+                    className={`tower-comparison-module tower-status-${monster.status}${
+                      monster.status !== 'unchanged' ? ' is-confirmed-change' : ''
+                    }${highlightedTargetKey === monsterTargetKey(monster.key)
+                      ? ' is-announcement-target'
+                      : ''}`}
+                    key={monster.key}
+                    ref={(element) => registerComparisonTarget(monsterTargetKey(monster.key), element)}
+                    tabIndex={-1}
+                  >
+                    <header>
+                      <div>
+                        <span>
+                          {`${monster.dataScopes.join('、')} · ${monster.appearsInWaves.length > 0
+                            ? monster.appearsInWaves.map((wave) => `第${wave}波`).join('、')
+                            : '出现波次未找到'}`}
+                        </span>
+                        <h2>{monster.monsterName}</h2>
+                      </div>
+                      <div className="tower-change-status">
+                        <strong>{monsterStatusText(monster.status)}</strong>
+                        {monster.changes.length > 0 && (
+                          <span>{monster.changes.length} 项变化</span>
+                        )}
+                      </div>
+                    </header>
+                    {monster.changes.length === 0 ? (
+                      <p className="tower-unchanged">生命、护甲和攻击力均未发现变化</p>
+                    ) : (
+                      <div className="comparison-table-wrap">
+                        <table className="comparison-table monster-comparison-table">
+                          <thead>
+                            <tr>
+                              <th>变化内容</th>
+                              <th>{oldValueHeading}</th>
+                              <th>{newValueHeading}</th>
+                              <th>变化幅度</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {monster.changes.map((change, index) => (
+                              <tr className="confirmed-change-row" key={`${change.field}:${index}`}>
+                                <td className="comparison-change-field">{change.field}</td>
+                                <td><span className="comparison-old-value">{change.oldValue}</span></td>
+                                <td><NewComparisonValue change={change} /></td>
+                                <td><ChangeMagnitude change={change} /></td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </article>
+                ))}
+                {monsters.length === 0 && (
+                  <div className="empty-state compact">
+                    <strong>所选两个版本没有怪物新增、删除或数值变化</strong>
+                  </div>
+                )}
+              </section>
+            </>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

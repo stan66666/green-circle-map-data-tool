@@ -1,0 +1,550 @@
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULE_PATH = ROOT / "tools" / "build_monster_repository.py"
+
+
+def load_builder():
+    spec = importlib.util.spec_from_file_location("build_monster_repository", MODULE_PATH)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+class BuildMonsterRepositoryTests(unittest.TestCase):
+    def setUp(self):
+        self.builder = load_builder()
+
+    def test_approved_special_monsters_use_stable_unit_identities(self):
+        self.assertEqual(
+            self.builder.SPECIAL_MONSTER_IDS,
+            {
+                "n090",
+                "h09H",
+                "o005",
+                "n094",
+                "nenp",
+                "nalb",
+                "n091",
+                "n09H",
+                "earc",
+                "n09J",
+                "n07Y",
+                "n083",
+                "n07J",
+                "n08P",
+            },
+        )
+
+    def test_extracts_every_main_variant_extra_unit_and_dynamic_selector(self):
+        script = """
+function pickSpecial takes nothing returns nothing
+if GetRandomInt(1,2)==1 then
+set Uj=$6E303752
+else
+set Uj=$6E303753
+endif
+endfunction
+function initSpecial takes nothing returns nothing
+set VQ=CreateTrigger()
+call TriggerAddAction(VQ,function pickSpecial)
+endfunction
+function waveOne takes nothing returns nothing
+if GetRandomInt(1,2)==1 then
+set Uj=$6E303851
+else
+set Uj=$6E62616E
+endif
+call CreateNUnitsAtLoc(1,$6E646D75,Player(11),Somewhere,bj_UNIT_FACING)
+call CreateNUnitsAtLoc(1,$6E646D75,Player(11),Somewhere,bj_UNIT_FACING)
+call DisplayTextToForce(GetPlayersAll(),"第一波开始")
+endfunction
+function waveTwo takes nothing returns nothing
+set DB=2
+call EnableTrigger(VQ)
+call DisplayTextToForce(GetPlayersAll(),"第二波开始")
+endfunction
+""".strip()
+
+        waves = self.builder.extract_wave_candidates(script)
+
+        self.assertEqual([wave["waveNumber"] for wave in waves], [1, 2])
+        first = waves[0]["candidates"]
+        self.assertEqual(
+            [(item["unitId"], item["appearance"]) for item in first],
+            [("n08Q", "random_main"), ("nban", "random_main"), ("ndmu", "extra")],
+        )
+        second = waves[1]["candidates"]
+        self.assertEqual(
+            [(item["unitId"], item["appearance"]) for item in second],
+            [("n07R", "random_main"), ("n07S", "random_main")],
+        )
+
+    def test_new_monster_rawcode_in_future_wave_is_collected_without_known_list(self):
+        script = """
+function futureWave takes nothing returns nothing
+set DB=31
+set Uj=$6E4E4557
+call DisplayTextToForce(GetPlayersAll(),"第三十一波开始")
+endfunction
+""".strip()
+
+        waves = self.builder.extract_wave_candidates(script)
+
+        self.assertEqual(len(waves), 1)
+        self.assertEqual(waves[0]["waveNumber"], 31)
+        self.assertEqual(waves[0]["candidates"][0]["unitId"], "nNEW")
+
+    def test_attack_forms_preserve_visible_and_hidden_configurations(self):
+        weapon = {
+            "weapsOn": "1",
+            "atkType1": "normal",
+            "dmgplus1": "9",
+            "dice1": "1",
+            "sides1": "3",
+            "cool1": "1.2",
+            "rangeN1": "100",
+            "weapTp1": "normal",
+            "targs1": "enemies,ground,air",
+            "showUI1": "1",
+            "atkType2": "magic",
+            "dmgplus2": "19",
+            "dice2": "1",
+            "sides2": "1",
+            "cool2": "2",
+            "rangeN2": "500",
+            "showUI2": "0",
+        }
+
+        forms = self.builder.build_attack_forms(weapon)
+
+        self.assertEqual(len(forms), 2)
+        self.assertEqual(forms[0]["attackType"], "普通")
+        self.assertEqual(forms[0]["damage"], "10-12")
+        self.assertTrue(forms[0]["isDisplayed"])
+        self.assertEqual(forms[0]["targetText"], "敌人、地面、空中")
+        self.assertEqual(forms[0]["weaponType"], "近战")
+        self.assertEqual(forms[0]["enabledState"], "原始状态已启用")
+        self.assertEqual(forms[1]["attackType"], "魔法")
+        self.assertFalse(forms[1]["isDisplayed"])
+        self.assertTrue(forms[1]["needsManualReview"])
+
+    def test_capture_eligibility_uses_map_level_hero_and_exclusion_rules(self):
+        eligible = self.builder.capture_eligibility(
+            "n08Q", {"level": "12", "Primary": "_"}
+        )
+        high_level = self.builder.capture_eligibility(
+            "n08Q", {"level": "13", "Primary": "_"}
+        )
+        hero = self.builder.capture_eligibility(
+            "Ntin", {"level": "10", "Primary": "INT"}
+        )
+        excluded = self.builder.capture_eligibility(
+            "Udre", {"level": "10", "Primary": "_"}
+        )
+
+        self.assertTrue(eligible["eligible"])
+        self.assertFalse(high_level["eligible"])
+        self.assertEqual(high_level["reason"], "等级超过12级")
+        self.assertFalse(hero["eligible"])
+        self.assertEqual(hero["reason"], "英雄单位不能驯化")
+        self.assertFalse(excluded["eligible"])
+        self.assertEqual(excluded["reason"], "地图脚本明确排除")
+
+    def test_pet_attack_variants_follow_first_capture_weapon_choices(self):
+        forms = [
+            {"slot": 1, "label": "攻击方式一", "attackType": "普通"},
+            {"slot": 2, "label": "攻击方式二", "attackType": "混乱"},
+        ]
+        upgrades = {
+            "R015": {"effect1": "renw", "base1": "1"},
+            "R017": {"effect1": "renw", "base1": "2"},
+            "R01F": {"effect1": "renw", "base1": "1"},
+        }
+
+        variants = self.builder.build_pet_attack_variants(
+            {"upgrades": "R015,R017"},
+            forms,
+            upgrades,
+            [("R015", "R017")],
+            ["R01F"],
+        )
+
+        self.assertEqual(len(variants), 2)
+        self.assertEqual(variants[0]["attackForms"][0]["attackType"], "普通")
+        self.assertEqual(variants[1]["attackForms"][0]["attackType"], "混乱")
+        self.assertEqual(variants[0]["chanceText"], "二选一，概率各50%")
+
+    def test_attack_template_without_an_enabled_weapon_is_wandering(self):
+        audit = self.builder.build_pet_basic_attack_audit(
+            {"upgrades": "Rhar"},
+            [
+                {
+                    "slot": 1,
+                    "targets": "ground,structure,debris,air,item,ward",
+                    "enabledState": "地图未直接标明",
+                }
+            ],
+            {},
+            [],
+            [],
+            "even",
+        )
+
+        self.assertEqual(audit["status"], "wandering")
+        self.assertEqual(audit["wanderingChance"], 100)
+        self.assertTrue(audit["manualConfirmed"])
+
+    def test_random_air_only_branch_is_chance_wandering(self):
+        audit = self.builder.build_pet_basic_attack_audit(
+            {"upgrades": "R014,R01G"},
+            [
+                {"slot": 1, "targets": "enemies,ground,air", "enabledState": "地图未直接标明"},
+                {"slot": 2, "targets": "air", "enabledState": "地图未直接标明"},
+            ],
+            {
+                "R014": {"effect1": "renw", "base1": "2"},
+                "R01G": {"effect1": "renw", "base1": "1"},
+            },
+            [("R014", "R01G")],
+            [],
+            "ufro",
+        )
+
+        self.assertEqual(audit["status"], "chance_wandering")
+        self.assertEqual(audit["wanderingChance"], 50)
+        self.assertTrue(audit["manualConfirmed"])
+
+    def test_original_ground_attack_keeps_attacking_when_random_extra_slot_is_empty(self):
+        audit = self.builder.build_pet_basic_attack_audit(
+            {"upgrades": "R019,R01D"},
+            [
+                {"slot": 1, "targets": "ground,enemies,air", "enabledState": "原始状态已启用"},
+            ],
+            {
+                "R019": {"effect1": "renw", "base1": "2"},
+                "R01D": {"effect1": "renw", "base1": "1"},
+            },
+            [("R019", "R01D")],
+            [],
+            "n09I",
+        )
+
+        self.assertEqual(audit["status"], "attacks")
+        self.assertEqual(audit["wanderingChance"], 0)
+
+    def test_manual_capture_confirmation_keeps_missing_level_pets(self):
+        for unit_id in ("nder", "e004", "enec", "nalb"):
+            result = self.builder.capture_eligibility(unit_id, {"Primary": "_"})
+            self.assertTrue(result["eligible"])
+            self.assertEqual(result["source"], "manual_confirmation")
+
+    def test_pet_record_adds_skill_cast_timing_without_changing_wave_record(self):
+        monster = {
+            "monsterId": "n08Q",
+            "name": "蝙蝠",
+            "attackForms": [],
+        }
+
+        pet = self.builder._pet_record(
+            monster,
+            "beastmaster",
+            {"n08Q": {"castpt": "0.30", "castbsw": "0.51"}},
+        )
+
+        self.assertEqual(
+            pet["skillCastTiming"],
+            {"castPoint": "0.3", "castBackswing": "0.51"},
+        )
+        self.assertEqual(pet["role"], "beastmaster")
+        self.assertNotIn("skillCastTiming", monster)
+        self.assertNotIn("role", monster)
+
+    def test_pet_record_preserves_missing_cast_timing_as_empty(self):
+        pet = self.builder._pet_record(
+            {"monsterId": "n08Q", "name": "蝙蝠"},
+            "fumo",
+            {},
+        )
+
+        self.assertEqual(
+            pet["skillCastTiming"],
+            {"castPoint": "", "castBackswing": ""},
+        )
+
+    def test_ability_detail_keeps_chinese_text_values_and_script_damage(self):
+        detail = self.builder._ability_detail(
+            "A001",
+            {
+                "A001": {
+                    "levels": "2",
+                    "Cool1": "3",
+                    "Cool2": "2",
+                    "Rng1": "600",
+                    "Rng2": "700",
+                    "Area1": "200",
+                    "Area2": "300",
+                    "targs1": "enemies,ground",
+                    "targs2": "enemies,ground",
+                }
+            },
+            {"A001": {"Tip": "火球", "Ubertip": "造成地图记录的火焰伤害。"}},
+            script_damage_effects=[
+                {
+                    "formula": "随从等级 × 主塔智力",
+                    "attackType": "混乱",
+                    "damageType": "普通伤害",
+                    "condition": "技能命中时",
+                }
+            ],
+        )
+
+        self.assertEqual(detail["name"], "火球")
+        self.assertEqual(detail["cooldownText"], "1级 3秒；2级 2秒")
+        self.assertEqual(detail["rangeText"], "1级 600；2级 700")
+        self.assertEqual(detail["targetText"], "敌人、地面")
+        self.assertEqual(detail["scriptDamageEffects"][0]["attackType"], "混乱")
+
+    def test_w3a_level_five_values_are_merged_before_ability_summary(self):
+        merged = self.builder._merge_ability_rows(
+            {
+                "A0PG": {
+                    "alias": "A0PG",
+                    "code": "AUdd",
+                    "levels": "5",
+                    "DataA1": "0.07",
+                    "DataA2": "0.10",
+                    "DataA3": "0.13",
+                    "DataA4": "0.16",
+                    "Cool1": "10",
+                    "Cool2": "8",
+                    "Cool3": "7",
+                    "Cool4": "6",
+                }
+            },
+            {"AUdd": {"DataB1": "1"}},
+            {
+                "A0PG": {
+                    "Udd1": [{"level": "5", "value": "0.19"}],
+                    "acdn": [{"level": "5", "value": "5"}],
+                }
+            },
+        )
+
+        self.assertEqual(merged["A0PG"]["DataA5"], "0.19")
+        self.assertEqual(merged["A0PG"]["Cool5"], "5")
+        self.assertEqual(merged["A0PG"]["DataB1"], "1")
+
+    def test_death_and_decay_actual_effect_uses_map_percent_values(self):
+        detail = self.builder._ability_detail(
+            "A0PG",
+            {
+                "A0PG": {
+                    "code": "AUdd",
+                    "levels": "5",
+                    "DataA1": "0.07",
+                    "DataA2": "0.10",
+                    "DataA3": "0.13",
+                    "DataA4": "0.16",
+                    "DataA5": "0.19",
+                    "Dur1": "1",
+                    "Dur2": "1",
+                    "Dur3": "1",
+                    "Dur4": "1",
+                    "Dur5": "1",
+                }
+            },
+            {
+                "A0PG": {
+                    "Tip": "死亡凋零",
+                    "Ubertip": "对范围内敌人造成800点伤害。",
+                }
+            },
+        )
+
+        self.assertIn("最大生命值的7%/10%/13%/16%/19%魔法伤害", detail["actualEffectText"])
+        self.assertIn("7%/10%/13%/16%/19%", detail["actualEffectText"])
+        self.assertIn("最大生命值", detail["actualEffectText"])
+        self.assertNotIn("损失", detail["actualEffectText"])
+        self.assertNotIn("魔法百分比伤害：", detail["actualEffectText"])
+        self.assertNotIn("800", detail["actualEffectText"])
+        self.assertEqual(detail["description"], "对范围内敌人造成800点伤害。")
+
+    def test_unverified_actual_effect_is_left_empty_instead_of_inventing_text(self):
+        detail = self.builder._ability_detail(
+            "A001",
+            {"A001": {"code": "unknown", "levels": "1"}},
+            {"A001": {"Tip": "地图技能", "Ubertip": "游戏内原说明。"}},
+        )
+
+        self.assertEqual(detail["description"], "游戏内原说明。")
+        self.assertEqual(detail["actualEffectText"], "")
+        self.assertTrue(detail["needsManualReview"])
+
+    def test_unmodified_storm_bolt_damage_is_inherited_from_base_ability(self):
+        merged = self.builder._merge_ability_rows(
+            {
+                "A0R7": {
+                    "alias": "A0R7",
+                    "code": "AHtb",
+                    "levels": "3",
+                    "Dur1": "5",
+                    "Dur2": "10",
+                    "Dur3": "15",
+                    "Cool3": "8",
+                }
+            },
+            {
+                "AHtb": {
+                    "DataA1": "100",
+                    "DataA2": "225",
+                    "DataA3": "350",
+                    "Cool1": "9",
+                    "Cool2": "9",
+                    "Cool3": "9",
+                }
+            },
+            {},
+        )
+
+        detail = self.builder._ability_detail(
+            "A0R7",
+            merged,
+            {"A0R7": {"Tip": "风暴之锤", "Ubertip": "旧说明"}},
+        )
+
+        self.assertIn("100/225/350", detail["actualEffectText"])
+        self.assertNotIn("下方", detail["actualEffectText"])
+        self.assertEqual(detail["cooldownText"], "1级 9秒；2级 9秒；3级 8秒")
+
+    def test_missing_intermediate_custom_level_is_not_filled_from_previous_level(self):
+        merged = self.builder._merge_ability_rows(
+            {
+                "A01K": {
+                    "alias": "A01K",
+                    "code": "Asta",
+                    "levels": "3",
+                    "DataA1": "1",
+                    "DataA2": "0.5",
+                }
+            },
+            {"Asta": {"DataA1": "10"}},
+            {},
+        )
+
+        self.assertEqual(merged["A01K"]["DataA1"], "1")
+        self.assertEqual(merged["A01K"]["DataA2"], "0.5")
+        self.assertNotIn("DataA3", merged["A01K"])
+
+    def test_fumo_formula_names_the_first_pet_growth_value(self):
+        formula = self.builder._translate_damage_formula(
+            "I2R(GetUnitUserData(IZ)*GetHeroInt(Ua,false))/4.",
+            "Ua",
+            ["IZ", "Ib", "Ia"],
+            "fumo",
+        )
+
+        self.assertEqual(formula, "第一只伏魔宝宝的成长值 × 主塔智力 ÷ 4")
+
+    def test_random_skill_pool_follows_the_map_roll_variable_name(self):
+        action = {
+            "lines": [
+                "function OldCaptureAction takes nothing returns nothing",
+                "local integer IQ=GetRandomInt(1,2)",
+                "if IQ==1 then",
+                "call UnitAddAbilityBJ($41303031,GetSpellTargetUnit())",
+                'call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,5.,"该随从拥有技能：技能一")',
+                "else",
+                "if IQ==2 then",
+                "call UnitAddAbilityBJ($41303032,GetSpellTargetUnit())",
+                'call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,5.,"该随从拥有技能：技能二")',
+                "endif",
+                "endif",
+                "endfunction",
+            ]
+        }
+
+        pool = self.builder._random_skill_pool(
+            "beastmaster",
+            action,
+            {
+                "A001": {"code": "AIat", "levels": "1", "DataA1": "10"},
+                "A002": {"code": "AIat", "levels": "1", "DataA1": "20"},
+            },
+            {
+                "A001": {"Tip": "技能一", "Ubertip": "技能一说明"},
+                "A002": {"Tip": "技能二", "Ubertip": "技能二说明"},
+            },
+            {},
+        )
+
+        self.assertEqual([item["name"] for item in pool], ["技能一", "技能二"])
+        self.assertEqual([item["chanceText"] for item in pool], ["2种结果等概率随机，每种1/2"] * 2)
+
+    def test_script_damage_types_are_expressed_by_armor_handling(self):
+        self.assertEqual(
+            self.builder.SCRIPT_DAMAGE_TYPE_ZH["DAMAGE_TYPE_ENHANCED"],
+            "无视护甲",
+        )
+        self.assertEqual(
+            self.builder.SCRIPT_DAMAGE_TYPE_ZH["DAMAGE_TYPE_NORMAL"],
+            "不无视护甲",
+        )
+
+    def test_drunken_haze_skill_family_keeps_player_facing_relation(self):
+        haze = self.builder._ability_detail(
+            "A0U7",
+            {"A0U7": {"code": "ANdh", "levels": "1"}},
+            {"A0U7": {"Tip": "醉酒云雾", "Ubertip": "给目标施加醉酒云雾。"}},
+        )
+        breath = self.builder._ability_detail(
+            "A0MT",
+            {"A0MT": {"code": "ANbf", "levels": "1"}},
+            {"A0MT": {"Tip": "火焰吐息", "Ubertip": "对目标呼出火焰。"}},
+        )
+        storm = self.builder._ability_detail(
+            "A0R7",
+            {"A0R7": {"code": "AHtb", "levels": "1"}},
+            {"A0R7": {"Tip": "风暴之锤", "Ubertip": "投掷魔法锤。"}},
+            script_damage_effects=[
+                {
+                    "formula": "随从等级 × 20",
+                    "attackType": "英雄",
+                    "damageType": "无视护甲",
+                    "condition": "目标带有醉酒云雾时追加",
+                }
+            ],
+        )
+
+        self.assertIn("风暴之锤、火焰吐息和霜冻新星", haze["relationText"])
+        self.assertIn("醉酒云雾", breath["relationText"])
+        self.assertIn("额外触发一段伤害", storm["relationText"])
+
+    def test_upgrade_choices_are_extracted_as_five_independent_pairs(self):
+        action = {
+            "lines": [
+                "if GetRandomInt(1,2)==1 then",
+                "call SetPlayerTechResearchedSwap($52303135,1,GetTriggerPlayer())",
+                "else",
+                "call SetPlayerTechResearchedSwap($52303137,1,GetTriggerPlayer())",
+                "endif",
+                "if GetRandomInt(1,2)==1 then",
+                "call SetPlayerTechResearchedSwap($52303136,1,GetTriggerPlayer())",
+                "else",
+                "call SetPlayerTechResearchedSwap($52303141,1,GetTriggerPlayer())",
+                "endif",
+            ]
+        }
+
+        self.assertEqual(
+            self.builder._upgrade_choice_pairs(action),
+            [("R015", "R017"), ("R016", "R01A")],
+        )
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,1834 @@
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from copy import deepcopy
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from typing import Any
+
+
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+import analyze_w3x as analyzer
+from import_map_version import parse_w3a_ability_mods
+
+
+SCHEMA_VERSION = 6
+CAPTURE_ABILITY_IDS = {
+    "beastmaster": "A0MN",
+    "fumo": "A0NF",
+}
+CAPTURE_EXCLUDED_UNIT_IDS = {"Udea", "Udre"}
+MANUAL_CAPTURE_CONFIRMATIONS = {"nder", "e004", "enec", "nalb"}
+MANUAL_BASIC_ATTACK_CONFIRMATIONS = {
+    "even": "wandering",
+    "u00K": "chance_wandering",
+    "ufro": "chance_wandering",
+    "nder": "wandering",
+    "e004": "wandering",
+    "enec": "wandering",
+    "nalb": "attacks",
+}
+SPECIAL_MONSTER_IDS = {
+    "n090",  # 大蜘蛛
+    "h09H",  # 金色的骑士
+    "o005",  # 强壮的巨魔
+    "n094",  # 邪恶的堕落树人
+    "nenp",  # 毒性树人
+    "nalb",  # 灵魂飞龙
+    "n091",  # 巨大的蛇女
+    "n09H",  # 致命的掘地者
+    "earc",  # 弓箭手
+    "n09J",  # 约24000攻击的强盗领主
+    "n07Y",  # 极速闪避精灵龙
+    "n083",  # 敏捷的狂暴守卫
+    "n07J",  # 黄色幼龙
+    "n08P",  # 邪恶的胖子
+}
+RAW_LITERAL_RE = re.compile(r"\$[0-9A-Fa-f]{8}")
+SET_RAWCODE_RE = re.compile(r"set\s+([A-Za-z][A-Za-z0-9_]*)=(\$[0-9A-Fa-f]{8})")
+DIRECT_CREATE_RE = re.compile(
+    r"CreateNUnitsAtLoc(?:FacingLocBJ)?\([^,]+,(\$[0-9A-Fa-f]{8}),Player\(11\)"
+)
+WAVE_START_RE = re.compile(
+    r"第[一二三四五六七八九十]+波开始|(?:BOSS|Boss|boss)波开始|熊猫Boss波开始"
+)
+TARGET_TYPE_ZH = {
+    "air": "空中",
+    "debris": "残骸",
+    "enemy": "敌人",
+    "enemies": "敌人",
+    "friend": "友军",
+    "ground": "地面",
+    "invulnerable": "无敌单位",
+    "item": "物品",
+    "neutral": "中立单位",
+    "nonhero": "非英雄",
+    "organic": "有机单位",
+    "self": "自身",
+    "structure": "建筑",
+    "ward": "守卫",
+}
+WEAPON_TYPE_ZH = {
+    "aline": "直线溅射",
+    "artillery": "炮火",
+    "instant": "瞬发",
+    "mbounce": "弹射",
+    "missile": "投射物",
+    "msplash": "范围投射物",
+    "normal": "近战",
+}
+SCRIPT_ATTACK_TYPE_ZH = {
+    "ATTACK_TYPE_CHAOS": "混乱",
+    "ATTACK_TYPE_HERO": "英雄",
+    "ATTACK_TYPE_MELEE": "普通",
+    "ATTACK_TYPE_PIERCE": "穿刺",
+    "ATTACK_TYPE_SIEGE": "攻城",
+}
+SCRIPT_DAMAGE_TYPE_ZH = {
+    "DAMAGE_TYPE_ENHANCED": "无视护甲",
+    "DAMAGE_TYPE_NORMAL": "不无视护甲",
+}
+HERO_STAT_ZH = {"Int": "智力", "Agi": "敏捷", "Str": "力量"}
+COMMON_TRAIT_TEXT = {
+    "Aloc": "无法被玩家直接选中",
+    "Avul": "无敌",
+}
+PET_TALENT_NAMES = {
+    "A0N0": "一级加速天赋",
+    "A0MZ": "二级加速天赋",
+    "A0MX": "一级加攻天赋",
+    "A0MY": "二级加攻天赋",
+}
+
+# Warcraft III base values that the map's custom abilities inherit when a field is
+# not overridden. These rows were checked against Units\AbilityData.slk from the
+# local War3Patch.mpq used by this map. Keep only fields needed by the pet pool.
+BASE_ABILITY_DEFAULTS: dict[str, dict[str, str]] = {
+    "ANrf": {
+        "DataE1": "5",
+        "DataE2": "10",
+        "DataE3": "15",
+        "DataE4": "15",
+    },
+    "AOws": {
+        "DataA1": "25",
+        "DataA2": "50",
+        "DataA3": "75",
+        "DataA4": "75",
+    },
+    "AHtc": {
+        "DataA1": "60",
+        "DataA2": "100",
+        "DataA3": "140",
+        "DataA4": "150",
+        "DataB1": "0",
+        "DataB2": "0",
+        "DataB3": "0",
+        "DataB4": "0",
+    },
+    "AUdd": {"DataB1": "1"},
+    "AUfn": {
+        "DataA1": "50",
+        "DataA2": "100",
+        "DataA3": "150",
+        "DataA4": "150",
+        "DataB1": "100",
+        "DataB2": "100",
+        "DataB3": "100",
+        "DataB4": "100",
+    },
+    "AIcb": {"DataA1": "5"},
+    "AHtb": {
+        "DataA1": "100",
+        "DataA2": "225",
+        "DataA3": "350",
+        "Cool1": "9",
+        "Cool2": "9",
+        "Cool3": "9",
+    },
+    "ANtm": {"DataB1": "0"},
+    "ANdh": {
+        "DataA1": "0",
+        "DataA2": "0",
+        "DataA3": "0",
+        "DataA4": "0",
+        "DataD1": "0",
+        "DataD2": "0",
+        "DataD3": "0",
+        "DataD4": "0",
+    },
+}
+
+W3A_FIELD_PREFIX = {
+    "acdn": "Cool",
+    "aran": "Rng",
+    "aare": "Area",
+    "adur": "Dur",
+    "ahdu": "HeroDur",
+    "Roa1": "DataA",
+    "Hbz1": "DataA",
+    "Hbz2": "DataB",
+    "Hbz3": "DataC",
+    "Hbz4": "DataD",
+    "Hbz5": "DataE",
+    "Hbz6": "DataF",
+    "Wrs1": "DataA",
+    "Htc1": "DataA",
+    "Htc2": "DataB",
+    "Htc3": "DataC",
+    "Htc4": "DataD",
+    "Udd1": "DataA",
+    "Udd2": "DataB",
+    "Ucs1": "DataA",
+    "Ucs2": "DataB",
+    "Ucs3": "DataC",
+    "Ucs4": "DataD",
+    "Ocl1": "DataA",
+    "Ocl2": "DataB",
+    "Ocl3": "DataC",
+    "Ufn1": "DataA",
+    "Ufn2": "DataB",
+    "Sta1": "DataA",
+    "Sta2": "DataB",
+    "Sta3": "DataC",
+    "Sta4": "DataD",
+    "Idic": "DataA",
+    "Iarp": "DataB",
+    "Iob5": "DataE",
+    "Hbh1": "DataA",
+    "Hbh2": "DataB",
+    "Hbh3": "DataC",
+    "Hbh4": "DataD",
+    "Ocr1": "DataA",
+    "Ocr2": "DataB",
+    "Ocr3": "DataC",
+    "Ocr4": "DataD",
+    "Htb1": "DataA",
+    "Ntm1": "DataA",
+    "Ntm2": "DataB",
+    "Ntm3": "DataC",
+    "Ntm4": "DataD",
+    "Nsi1": "DataA",
+    "Nsi2": "DataB",
+    "Nsi3": "DataC",
+    "Nsi4": "DataD",
+    "Nbf5": "DataE",
+}
+
+
+def write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(value, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def rawcode_literal(rawcode: str) -> str:
+    return f"${int.from_bytes(rawcode.encode('latin1'), 'big'):08X}"
+
+
+def _function_blocks(script_text: str) -> list[dict[str, Any]]:
+    blocks: list[dict[str, Any]] = []
+    for start_line, end_line, lines in analyzer.find_function_blocks(script_text):
+        name_match = re.match(r"function\s+(\w+)\s+", lines[0])
+        if not name_match:
+            continue
+        blocks.append(
+            {
+                "name": name_match.group(1),
+                "startLine": start_line,
+                "endLine": end_line,
+                "lines": lines,
+            }
+        )
+    return blocks
+
+
+def _trigger_actions(blocks: list[dict[str, Any]]) -> dict[str, str]:
+    actions: dict[str, str] = {}
+    for block in blocks:
+        joined = "\n".join(block["lines"])
+        for trigger in re.findall(r"set\s+(\w+)=CreateTrigger\(\)", joined):
+            match = re.search(
+                rf"TriggerAddAction\({re.escape(trigger)},function\s+(\w+)\)",
+                joined,
+            )
+            if match:
+                actions[trigger] = match.group(1)
+    return actions
+
+
+def _line_candidates(
+    block: dict[str, Any], pattern: re.Pattern[str]
+) -> list[tuple[str, int]]:
+    result: list[tuple[str, int]] = []
+    for offset, line in enumerate(block["lines"]):
+        for match in pattern.finditer(line):
+            literal = match.group(2) if pattern is SET_RAWCODE_RE else match.group(1)
+            result.append(
+                (analyzer.rawcode_from_int_literal(literal), block["startLine"] + offset)
+            )
+    return result
+
+
+def extract_wave_candidates(script_text: str) -> list[dict[str, Any]]:
+    """从当前地图脚本直接提取每波所有可能主怪和同波额外怪。"""
+
+    blocks = _function_blocks(script_text)
+    by_name = {block["name"]: block for block in blocks}
+    trigger_actions = _trigger_actions(blocks)
+    scenarios_by_wave: dict[int, int] = {}
+    waves: list[dict[str, Any]] = []
+
+    for block in blocks:
+        display_lines = [line for line in block["lines"] if WAVE_START_RE.search(line)]
+        if not display_lines:
+            continue
+        joined = "\n".join(block["lines"])
+        explicit_wave = next(
+            (
+                analyzer.parse_chinese_wave_number(line)
+                for line in display_lines
+                if analyzer.parse_chinese_wave_number(line) is not None
+            ),
+            None,
+        )
+        boss_line = next(
+            (
+                line
+                for line in display_lines
+                if "BOSS波开始" in line
+                or "Boss波开始" in line
+                or "boss波开始" in line
+            ),
+            "",
+        )
+        db_match = re.search(r"set\s+DB=(\d+)", joined)
+        wave_number = explicit_wave or (int(db_match.group(1)) if db_match else None)
+        if wave_number is None:
+            continue
+
+        scenario = scenarios_by_wave.get(wave_number, 0) + 1
+        scenarios_by_wave[wave_number] = scenario
+        is_boss = bool(boss_line)
+        is_final_boss = any("熊猫" in line for line in display_lines)
+
+        main_candidates = _line_candidates(block, SET_RAWCODE_RE)
+        # 第30波一类特殊波次通过启用的定时触发器动态选择主怪，需追到其动作函数。
+        for trigger in re.findall(r"EnableTrigger\((\w+)\)", joined):
+            action_name = trigger_actions.get(trigger)
+            action_block = by_name.get(action_name or "")
+            if action_block:
+                main_candidates.extend(_line_candidates(action_block, SET_RAWCODE_RE))
+
+        extra_candidates = _line_candidates(block, DIRECT_CREATE_RE)
+        unique_main: list[tuple[str, int]] = []
+        seen_main: set[str] = set()
+        for unit_id, line in main_candidates:
+            if unit_id not in seen_main:
+                seen_main.add(unit_id)
+                unique_main.append((unit_id, line))
+        unique_extra: list[tuple[str, int]] = []
+        seen_extra: set[str] = set()
+        for unit_id, line in extra_candidates:
+            if unit_id not in seen_extra:
+                seen_extra.add(unit_id)
+                unique_extra.append((unit_id, line))
+
+        main_kind = "random_main" if len(unique_main) > 1 else "main"
+        candidates = [
+            {
+                "unitId": unit_id,
+                "appearance": main_kind,
+                "sourceLine": line,
+            }
+            for unit_id, line in unique_main
+        ]
+        extra_kind = "boss_unit" if is_boss and not unique_main else "extra"
+        candidates.extend(
+            {
+                "unitId": unit_id,
+                "appearance": extra_kind,
+                "sourceLine": line,
+            }
+            for unit_id, line in unique_extra
+        )
+        waves.append(
+            {
+                "waveNumber": wave_number,
+                "label": (
+                    f"第{wave_number}波熊猫Boss"
+                    if is_final_boss
+                    else f"第{wave_number}波Boss"
+                    if is_boss
+                    else f"第{wave_number}波"
+                ),
+                "isBoss": is_boss,
+                "scenario": scenario,
+                "sourceLine": block["startLine"],
+                "candidates": candidates,
+            }
+        )
+
+    return sorted(waves, key=lambda row: (row["waveNumber"], row["scenario"]))
+
+
+def _has_attack_data(weapon: dict[str, str], slot: int) -> bool:
+    # SLK 会给未启用的第二攻击栏留下默认攻击类型，不能仅凭 atkType 判为真实攻击。
+    return any(
+        weapon.get(f"{field}{slot}", "") != ""
+        for field in (
+            "dmgplus",
+            "dice",
+            "sides",
+            "cool",
+            "rangeN",
+            "weapTp",
+            "targs",
+        )
+    )
+
+
+def _is_displayed_attack(weapon: dict[str, str], slot: int) -> bool:
+    value = weapon.get(f"showUI{slot}", "")
+    if value == "":
+        return True
+    try:
+        return float(value) > 0
+    except ValueError:
+        return value.strip().lower() not in {"false", "no"}
+
+
+def _target_text(value: str) -> str:
+    targets = [item.strip() for item in value.split(",") if item.strip() and item != "_"]
+    return "、".join(TARGET_TYPE_ZH.get(item, item) for item in targets)
+
+
+def _attack_enabled_state(weapon: dict[str, str], slot: int) -> str:
+    value = weapon.get("weapsOn", "")
+    if value == "":
+        return "地图未直接标明"
+    try:
+        enabled = int(float(value)) & (1 if slot == 1 else 2)
+    except ValueError:
+        return "地图未直接标明"
+    return "原始状态已启用" if enabled else "原始状态未启用"
+
+
+def build_attack_forms(weapon: dict[str, str]) -> list[dict[str, Any]]:
+    forms: list[dict[str, Any]] = []
+    for slot in (1, 2):
+        if not _has_attack_data(weapon, slot):
+            continue
+        displayed = _is_displayed_attack(weapon, slot)
+        forms.append(
+            {
+                "slot": slot,
+                "label": f"攻击方式{'一' if slot == 1 else '二'}",
+                "damage": analyzer.calc_damage_range_for_slot(weapon, slot),
+                "attackType": analyzer.attack_type_text(weapon, slot),
+                "interval": analyzer.to_int_text(weapon.get(f"cool{slot}", "")),
+                "range": analyzer.to_int_text(weapon.get(f"rangeN{slot}", "")),
+                "targets": weapon.get(f"targs{slot}", ""),
+                "targetText": _target_text(weapon.get(f"targs{slot}", "")),
+                "weaponType": WEAPON_TYPE_ZH.get(
+                    weapon.get(f"weapTp{slot}", ""),
+                    weapon.get(f"weapTp{slot}", ""),
+                ),
+                "enabledState": _attack_enabled_state(weapon, slot),
+                "isDisplayed": displayed,
+                "needsManualReview": not displayed,
+                "notes": (
+                    "地图单位数据中存在该攻击配置，但界面显示标记为关闭，是否实际启用需要人工核对。"
+                    if not displayed
+                    else ""
+                ),
+            }
+        )
+    return forms
+
+
+def _clean_ability_name(value: str) -> str:
+    cleaned = analyzer.strip_war3_color(value)
+    cleaned = cleaned.split(",", 1)[0].strip()
+    return re.sub(r"^[\W\d_]+", "", cleaned, flags=re.UNICODE).strip()
+
+
+def _level_series(row: dict[str, str], prefix: str, suffix: str = "") -> str:
+    try:
+        level_count = max(1, int(float(row.get("levels", "1"))))
+    except ValueError:
+        level_count = 1
+    values = [
+        (level, analyzer.to_int_text(row.get(f"{prefix}{level}", "")))
+        for level in range(1, level_count + 1)
+        if row.get(f"{prefix}{level}", "") != ""
+    ]
+    if not values:
+        return ""
+    unique = {value for _, value in values}
+    if len(unique) == 1:
+        return f"{values[0][1]}{suffix}"
+    return "；".join(f"{level}级 {value}{suffix}" for level, value in values)
+
+
+def _passive_value_description(row: dict[str, str]) -> str:
+    code = row.get("code", "")
+    value = row.get("DataA1", "")
+    try:
+        number = float(value)
+    except ValueError:
+        return ""
+    if code == "AIas":
+        return f"攻击速度提高{analyzer.to_int_text(str(number * 100))}%"
+    if code == "AIat":
+        return f"攻击力增加{analyzer.to_int_text(value)}"
+    return ""
+
+
+def _merge_ability_rows(
+    ability_data: dict[str, dict[str, str]],
+    base_defaults: dict[str, dict[str, str]],
+    w3a_mods: dict[str, dict[str, list[dict[str, str]]]],
+) -> dict[str, dict[str, str]]:
+    merged_rows: dict[str, dict[str, str]] = {}
+    for ability_id, custom_row in ability_data.items():
+        base_code = custom_row.get("code", "")
+        row = deepcopy(base_defaults.get(base_code, {}))
+        row.update(custom_row)
+        for field, values in w3a_mods.get(ability_id, {}).items():
+            prefix = W3A_FIELD_PREFIX.get(field)
+            if not prefix:
+                continue
+            for item in values:
+                level = item.get("level", "")
+                value = item.get("value", "")
+                if level and value != "":
+                    row[f"{prefix}{level}"] = value
+
+        try:
+            level_count = int(float(row.get("levels", "1")))
+        except ValueError:
+            level_count = 1
+        # The optimized SLK stores levels 1-4, while level 5 changes live in W3A.
+        # Unchanged level-5 fields keep level 4. Do not fill holes in levels 1-4.
+        if level_count >= 5:
+            prefixes = {
+                match.group(1)
+                for key in row
+                for match in [re.fullmatch(r"(.+?)([1-4])", key)]
+                if match
+            }
+            for prefix in prefixes:
+                if f"{prefix}5" not in row and row.get(f"{prefix}4", "") not in {"", "-"}:
+                    row[f"{prefix}5"] = row[f"{prefix}4"]
+        merged_rows[ability_id] = row
+    return merged_rows
+
+
+def _ability_level_count(row: dict[str, str]) -> int:
+    try:
+        return max(1, int(float(row.get("levels", "1"))))
+    except ValueError:
+        return 1
+
+
+def _field_values(
+    row: dict[str, str],
+    prefix: str,
+    *,
+    missing_as_zero: bool = False,
+) -> list[str]:
+    values: list[str] = []
+    for level in range(1, _ability_level_count(row) + 1):
+        value = row.get(f"{prefix}{level}", "")
+        if value in {"", "-"}:
+            if not missing_as_zero:
+                continue
+            value = "0"
+        values.append(analyzer.to_int_text(value))
+    return values
+
+
+def _fraction_percent_values(row: dict[str, str], prefix: str) -> list[str]:
+    result: list[str] = []
+    for value in _field_values(row, prefix):
+        try:
+            result.append(analyzer.to_int_text(str(Decimal(value) * Decimal(100))))
+        except InvalidOperation:
+            result.append(value)
+    return result
+
+
+def _joined(values: list[str], suffix: str = "") -> str:
+    if values and len(set(values)) == 1:
+        return f"{values[0]}{suffix}"
+    return "/".join(f"{value}{suffix}" for value in values)
+
+
+def _actual_ability_effect_text(row: dict[str, str]) -> str:
+    code = row.get("code", "")
+    levels = _ability_level_count(row)
+    level_label = f"1至{levels}级" if levels > 1 else ""
+    data_a = _field_values(row, "DataA")
+    data_b = _field_values(row, "DataB")
+    data_c = _field_values(row, "DataC")
+    data_d = _field_values(row, "DataD")
+    data_e = _field_values(row, "DataE")
+    data_f = _field_values(row, "DataF")
+    durations = _field_values(row, "Dur")
+
+    if code == "Aroa" and data_a:
+        return f"提高周围友军攻击力，{level_label}分别为{_joined(_fraction_percent_values(row, 'DataA'), '%')}，持续{_joined(durations, '秒')}。"
+    if code == "ANrf" and data_b:
+        return (
+            f"每次施放{_joined(data_a, '波')}，每波{_joined(data_c, '枚火雨')}；"
+            f"{level_label}每枚伤害为{_joined(data_b)}，每秒持续伤害为{_joined(data_e)}，"
+            f"单波伤害上限为{_joined(data_f)}；建筑承受{_joined(_fraction_percent_values(row, 'DataD'), '%')}伤害。"
+        )
+    if code == "AOws" and data_a:
+        return (
+            f"{level_label}技能本体伤害为{_joined(data_a)}，眩晕普通单位{_joined(durations, '秒')}。"
+        )
+    if code == "AHtc" and data_a:
+        return (
+            f"{level_label}技能本体伤害为{_joined(data_a)}，降低移动速度"
+            f"{_joined(_fraction_percent_values(row, 'DataC'), '%')}，降低攻击速度"
+            f"{_joined(_fraction_percent_values(row, 'DataD'), '%')}，持续{_joined(durations, '秒')}。"
+        )
+    if code == "AUdd" and data_a:
+        return (
+            f"{level_label}每秒对范围内敌人造成其最大生命值的"
+            f"{_joined(_fraction_percent_values(row, 'DataA'), '%')}魔法伤害，"
+            f"持续{_joined(durations, '秒')}。"
+        )
+    if code == "AUcs" and data_a:
+        return (
+            f"{level_label}冲击波伤害为{_joined(data_a)}，单次施放总伤害上限为{_joined(data_b)}；"
+            f"最远距离{_joined(data_c)}，末端宽度{_joined(data_d)}。"
+        )
+    if code == "AHbz" and data_b:
+        return (
+            f"每次施放{_joined(data_a, '波')}，{level_label}每波落下{_joined(data_c, '块冰片')}，"
+            f"每块冰片伤害{_joined(data_b)}，单波伤害上限{_joined(data_f)}。"
+        )
+    if code == "AOcl" and data_a:
+        return (
+            f"{level_label}首个目标伤害为{_joined(data_a)}，最多命中{_joined(data_b, '个目标')}，"
+            f"每次跳跃衰减{_joined(_fraction_percent_values(row, 'DataC'), '%')}。"
+        )
+    if code == "AUfn" and data_a and data_b:
+        return (
+            f"{level_label}对主目标造成{_joined(data_b)}伤害，对附近敌人造成{_joined(data_a)}伤害，"
+            f"冰冻效果持续{_joined(durations, '秒')}。"
+        )
+    if code == "Asta" and data_b and data_c and data_d:
+        activation = _field_values(row, "DataA", missing_as_zero=True)
+        return (
+            f"{level_label}放置后{_joined(activation, '秒')}激活，检测范围{_joined(data_b)}，"
+            f"引爆范围{_joined(data_c)}，眩晕{_joined(data_d, '秒')}，陷阱存在{_joined(durations, '秒')}。"
+        )
+    if code == "AIcb" and data_b:
+        bonus = data_a[0] if data_a else "0"
+        return f"普通攻击额外增加{bonus}点伤害，并使目标护甲降低{data_b[0]}点，持续{durations[0] if durations else '未找到'}秒。"
+    if code == "AHbh" and data_a and data_c:
+        return f"{data_a[0]}%概率触发，额外造成{data_c[0]}点伤害并眩晕{durations[0] if durations else '未找到'}秒。"
+    if code == "AOcr" and data_a and data_b:
+        return f"{data_a[0]}%概率造成{data_b[0]}倍普通攻击伤害。"
+    if code == "AHtb" and data_a:
+        return (
+            f"{level_label}技能本体伤害为{_joined(data_a)}，眩晕{_joined(durations, '秒')}。"
+        )
+    if code == "ANtm" and data_a and data_c:
+        lumber_factor = data_b[0] if data_b else "0"
+        return f"立即消灭目标，获得目标赏金的{data_a[0]}倍金币和{lumber_factor}倍木材，最高作用于{data_c[0]}级单位。"
+    if code == "ANdh" and data_b and data_c and data_d:
+        attack_speed_values = _fraction_percent_values(row, "DataD")
+        attack_speed_text = (
+            f"，降低攻击速度{_joined(attack_speed_values, '%')}"
+            if any(value != "0" for value in attack_speed_values)
+            else ""
+        )
+        return (
+            f"{level_label}使目标有{_joined(_fraction_percent_values(row, 'DataB'), '%')}概率攻击落空，"
+            f"降低移动速度{_joined(_fraction_percent_values(row, 'DataC'), '%')}"
+            f"{attack_speed_text}，持续{_joined(durations, '秒')}。"
+        )
+    if code == "ANbf" and data_a and data_e:
+        return (
+            f"{level_label}初始伤害为{_joined(data_a)}；目标带有醉酒云雾时，"
+            f"每秒再受到{_joined(data_e)}伤害，持续{_joined(durations, '秒')}。"
+        )
+    passive = _passive_value_description(row)
+    return passive
+
+
+def _ability_detail(
+    ability_id: str,
+    ability_data: dict[str, dict[str, str]],
+    ability_txt: dict[str, dict[str, str]],
+    *,
+    preferred_name: str = "",
+    script_damage_effects: list[dict[str, str]] | None = None,
+) -> dict[str, Any]:
+    data = ability_data.get(ability_id, {})
+    strings = ability_txt.get(ability_id, {})
+    name = preferred_name or _clean_ability_name(strings.get("Tip", ""))
+    if not name:
+        name = _clean_ability_name(strings.get("Name", ""))
+    description = analyzer.strip_war3_color(strings.get("Ubertip", ""))
+    if not description:
+        description = _passive_value_description(data)
+    actual_effect = _actual_ability_effect_text(data)
+    try:
+        level_count = int(float(data.get("levels", "1")))
+    except ValueError:
+        level_count = 1
+    target_values = []
+    for level in range(1, max(level_count, 1) + 1):
+        value = _target_text(data.get(f"targs{level}", ""))
+        if value and value not in target_values:
+            target_values.append(value)
+    return {
+        "abilityId": ability_id,
+        "name": name or "中文名称未找到",
+        "description": description or "游戏内中文说明未找到",
+        "actualEffectText": actual_effect,
+        "tooltipNote": (
+            "游戏内原说明可能保留旧数值，已与地图实际参数分开显示。"
+            if actual_effect and description
+            else ""
+        ),
+        "relationText": _ability_relation_text(data, script_damage_effects or []),
+        "levelCount": level_count,
+        "cooldownText": _level_series(data, "Cool", "秒"),
+        "rangeText": _level_series(data, "Rng"),
+        "areaText": _level_series(data, "Area"),
+        "durationText": _level_series(data, "Dur", "秒"),
+        "targetText": "；".join(target_values),
+        "scriptDamageEffects": script_damage_effects or [],
+        "needsManualReview": not bool(name and description and actual_effect),
+        "sourceFile": (
+            "Warcraft base ability defaults / Units__AbilityData.slk / "
+            "war3map.w3a / war3map.j / Units__*AbilityStrings.txt"
+        ),
+    }
+
+
+def _ability_relation_text(
+    data: dict[str, str], script_damage_effects: list[dict[str, str]]
+) -> str:
+    base_code = data.get("code", "")
+    if base_code == "ANdh":
+        return (
+            "给目标施加醉酒云雾状态；风暴之锤、火焰吐息和霜冻新星"
+            "命中该状态时会触发额外伤害。"
+        )
+    if base_code == "ANbf":
+        return "命中带有醉酒云雾状态的目标时，会额外引燃目标并造成持续伤害。"
+    if any("醉酒云雾" in effect.get("condition", "") for effect in script_damage_effects):
+        return "命中带有醉酒云雾状态的目标时，会额外触发一段伤害。"
+    return ""
+
+
+def _split_jass_arguments(line: str, function_name: str) -> list[str]:
+    marker = f"{function_name}("
+    start = line.find(marker)
+    if start < 0:
+        return []
+    content = line[start + len(marker) :]
+    depth = 0
+    current: list[str] = []
+    result: list[str] = []
+    for character in content:
+        if character == "(" :
+            depth += 1
+        elif character == ")":
+            if depth == 0:
+                if current:
+                    result.append("".join(current).strip())
+                break
+            depth -= 1
+        if character == "," and depth == 0:
+            result.append("".join(current).strip())
+            current = []
+        else:
+            current.append(character)
+    return result
+
+
+def _translate_damage_formula(
+    expression: str,
+    source_variable: str,
+    pet_variables: list[str],
+    role: str,
+) -> str:
+    value = expression.replace("+0.+0.", "").replace("+0.", "")
+    pet_pattern = "|".join(re.escape(item) for item in pet_variables)
+    value = re.sub(
+        rf"I2R\(R2I\(GetUnitStateSwap\(UNIT_STATE_MANA,{re.escape(source_variable)}\)\)\*GetHero(Int|Agi|Str)\({re.escape(source_variable)},false\)\)",
+        lambda match: f"主塔当前魔法取整*主塔{HERO_STAT_ZH[match.group(1)]}",
+        value,
+    )
+    value = re.sub(
+        rf"I2R\(GetUnitUserData\(({pet_pattern})\)\*GetHero(Int|Agi|Str)\({re.escape(source_variable)},false\)\)",
+        lambda match: (
+            f"第一只伏魔宝宝的成长值*主塔{HERO_STAT_ZH[match.group(2)]}"
+            if role == "fumo"
+            else f"第一只宝宝的记录值*主塔{HERO_STAT_ZH[match.group(2)]}"
+        ),
+        value,
+    )
+    value = value.replace(
+        "I2R(GetUnitUserData(GetTriggerUnit()))",
+        "随从等级" if role == "beastmaster" else "随从成长值",
+    )
+    for index, variable in enumerate(pet_variables):
+        pet_value_text = (
+            "第一只伏魔宝宝的成长值"
+            if role == "fumo" and index == 0
+            else "第一只宝宝的记录值"
+            if index == 0
+            else "宝宝记录值"
+        )
+        value = value.replace(
+            f"I2R(GetUnitUserData({variable}))",
+            pet_value_text,
+        )
+        value = value.replace(
+            f"GetUnitUserData({variable})",
+            pet_value_text,
+        )
+    value = value.replace(
+        f"GetUnitStateSwap(UNIT_STATE_MANA,{source_variable})", "主塔当前魔法"
+    )
+    value = re.sub(
+        rf"GetHero(Int|Agi|Str)\({re.escape(source_variable)},false\)",
+        lambda match: f"主塔{HERO_STAT_ZH[match.group(1)]}",
+        value,
+    )
+    value = re.sub(
+        r"GetRandomReal\(([-\d.]+),([-\d.]+)\)",
+        lambda match: f"{analyzer.to_int_text(match.group(1))}至{analyzer.to_int_text(match.group(2))}随机值",
+        value,
+    )
+    for wrapper in ("I2R", "R2I"):
+        value = re.sub(rf"{wrapper}\(([^()]*)\)", r"\1", value)
+    if re.search(r"[A-Za-z_]\w*\(", value):
+        return "脚本存在额外伤害计算，公式需要人工核对"
+    value = value.replace("*", " × ").replace("/", " ÷ ")
+    value = re.sub(r"(?<=\d)\.0+(?=\D|$)", "", value)
+    value = re.sub(r"(?<=\d)\.(?=\s|$)", "", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def _branch_lines(lines: list[str], start_index: int) -> list[str]:
+    depth = 1
+    result: list[str] = []
+    for line in lines[start_index + 1 :]:
+        stripped = line.strip()
+        if stripped.startswith("if ") and stripped.endswith(" then"):
+            depth += 1
+        if stripped == "endif":
+            depth -= 1
+            if depth == 0:
+                break
+        result.append(line)
+    return result
+
+
+def _pet_spell_damage_effects(
+    role: str,
+    blocks: list[dict[str, Any]],
+    capture_action: dict[str, Any] | None,
+) -> dict[str, list[dict[str, str]]]:
+    if not capture_action:
+        return {}
+    pet_variables: list[str] = []
+    for line in capture_action["lines"]:
+        match = re.search(r"set\s+(\w+)=GetSpellTargetUnit\(\)", line)
+        if match and match.group(1) not in pet_variables:
+            pet_variables.append(match.group(1))
+    pet_variables = pet_variables[:3]
+    if not pet_variables:
+        return {}
+    condition = next(
+        (
+            block
+            for block in blocks
+            if "GetTriggerUnit()" in "\n".join(block["lines"])
+            and all(variable in "\n".join(block["lines"]) for variable in pet_variables)
+            and len(block["lines"]) <= 6
+        ),
+        None,
+    )
+    action = None
+    if condition:
+        for block in blocks:
+            joined = "\n".join(block["lines"])
+            if f"Condition(function {condition['name']})" not in joined:
+                continue
+            match = re.search(r"TriggerAddAction\(\w+,function\s+(\w+)\)", joined)
+            action = next(
+                (candidate for candidate in blocks if candidate["name"] == (match.group(1) if match else "")),
+                None,
+            )
+            if action:
+                break
+    if not action:
+        return {}
+    source_variable = ""
+    for line in action["lines"]:
+        args = _split_jass_arguments(line, "UnitDamagePointLoc")
+        if len(args) >= 7:
+            source_variable = args[0]
+            break
+    result: dict[str, list[dict[str, str]]] = {}
+    for index, line in enumerate(action["lines"]):
+        match = re.search(r"if GetSpellAbilityId\(\)==(\$[0-9A-Fa-f]{8}) then", line)
+        if not match:
+            continue
+        ability_id = analyzer.rawcode_from_int_literal(match.group(1))
+        nested_conditions: list[str] = []
+        effects: list[dict[str, str]] = []
+        for branch_line in _branch_lines(action["lines"], index):
+            stripped = branch_line.strip()
+            if stripped.startswith("if ") and stripped.endswith(" then"):
+                nested_conditions.append(stripped)
+            args = _split_jass_arguments(stripped, "UnitDamagePointLoc")
+            if len(args) >= 7:
+                effects.append(
+                    {
+                        "formula": _translate_damage_formula(
+                            args[4], source_variable, pet_variables, role
+                        ),
+                        "attackType": SCRIPT_ATTACK_TYPE_ZH.get(args[5], args[5]),
+                        "damageType": SCRIPT_DAMAGE_TYPE_ZH.get(args[6], args[6]),
+                        "condition": _damage_condition_text(nested_conditions),
+                    }
+                )
+            if stripped == "endif" and nested_conditions:
+                nested_conditions.pop()
+        if effects:
+            result[ability_id] = effects
+    return result
+
+
+def _damage_condition_text(nested_conditions: list[str]) -> str:
+    for condition in nested_conditions:
+        if "UnitHasBuffBJ" not in condition:
+            continue
+        if rawcode_literal("BNdh") in condition:
+            return "目标带有醉酒云雾时追加"
+        return "目标带有地图指定状态时追加"
+    return "技能命中时"
+
+
+def capture_eligibility(unit_id: str, balance: dict[str, str]) -> dict[str, Any]:
+    if unit_id in CAPTURE_EXCLUDED_UNIT_IDS:
+        return {"eligible": False, "reason": "地图脚本明确排除", "source": "map_data"}
+    primary = balance.get("Primary", "")
+    if primary not in {"", "_"}:
+        return {"eligible": False, "reason": "英雄单位不能驯化", "source": "map_data"}
+    try:
+        level = int(float(balance.get("level", "")))
+    except (TypeError, ValueError):
+        if unit_id in MANUAL_CAPTURE_CONFIRMATIONS:
+            return {
+                "eligible": True,
+                "reason": "玩家已确认可作为宝宝",
+                "source": "manual_confirmation",
+            }
+        return {
+            "eligible": False,
+            "reason": "未找到有效等级，需要人工核对",
+            "source": "needs_review",
+        }
+    if level > 12:
+        return {"eligible": False, "reason": "等级超过12级", "source": "map_data"}
+    return {
+        "eligible": True,
+        "reason": "满足地图脚本的等级和单位类型限制",
+        "source": "map_data",
+    }
+
+
+def _unit_ability_ids(unit_ability: dict[str, str]) -> list[str]:
+    return [
+        value.strip()
+        for value in unit_ability.get("abilList", "").split(",")
+        if value.strip() and value.strip() != "_"
+    ]
+
+
+def _upgrade_choice_pairs(action: dict[str, Any] | None) -> list[tuple[str, str]]:
+    if not action:
+        return []
+    result: list[tuple[str, str]] = []
+    lines = action["lines"]
+    for index, line in enumerate(lines):
+        if line.strip() != "if GetRandomInt(1,2)==1 then":
+            continue
+        literals = []
+        for branch_line in lines[index + 1 : index + 5]:
+            match = re.search(
+                r"SetPlayerTechResearchedSwap\((\$[0-9A-Fa-f]{8}),1,",
+                branch_line,
+            )
+            if match:
+                literals.append(match.group(1))
+        if len(literals) != 2:
+            continue
+        pair = tuple(analyzer.rawcode_from_int_literal(value) for value in literals)
+        if pair not in result:
+            result.append(pair)
+    return result
+
+
+def _fixed_weapon_upgrades(
+    action: dict[str, Any] | None,
+    upgrade_rows: dict[str, dict[str, str]],
+    choice_pairs: list[tuple[str, str]],
+) -> list[str]:
+    if not action:
+        return []
+    excluded = {item for pair in choice_pairs for item in pair}
+    result: list[str] = []
+    for literal in RAW_LITERAL_RE.findall("\n".join(action["lines"])):
+        upgrade_id = analyzer.rawcode_from_int_literal(literal)
+        row = upgrade_rows.get(upgrade_id, {})
+        if (
+            upgrade_id not in excluded
+            and row.get("effect1") == "renw"
+            and upgrade_id not in result
+        ):
+            result.append(upgrade_id)
+    return result
+
+
+def _weapon_upgrade_slot(
+    upgrade_id: str, upgrade_rows: dict[str, dict[str, str]]
+) -> int | None:
+    row = upgrade_rows.get(upgrade_id, {})
+    if row.get("effect1") != "renw":
+        return None
+    try:
+        value = int(float(row.get("base1", "")))
+    except ValueError:
+        return None
+    return value if value in {1, 2} else None
+
+
+def _original_enabled_slots(attack_forms: list[dict[str, Any]]) -> list[int]:
+    return [
+        int(form["slot"])
+        for form in attack_forms
+        if form.get("enabledState") == "原始状态已启用"
+    ]
+
+
+def _pet_weapon_branches(
+    balance: dict[str, str],
+    attack_forms: list[dict[str, Any]],
+    upgrade_rows: dict[str, dict[str, str]],
+    choice_pairs: list[tuple[str, str]],
+    fixed_upgrades: list[str],
+) -> list[list[dict[str, Any]]]:
+    linked = {
+        value.strip()
+        for value in balance.get("upgrades", "").split(",")
+        if value.strip()
+    }
+    by_slot = {int(form["slot"]): form for form in attack_forms}
+    original_slots = _original_enabled_slots(attack_forms)
+    fixed_slots = [
+        slot
+        for upgrade_id in fixed_upgrades
+        if upgrade_id in linked
+        for slot in [_weapon_upgrade_slot(upgrade_id, upgrade_rows)]
+        if slot is not None
+    ]
+    relevant_pair = next(
+        (pair for pair in choice_pairs if pair[0] in linked or pair[1] in linked),
+        None,
+    )
+    selected_upgrades: list[str | None] = (
+        list(relevant_pair) if relevant_pair else [None]
+    )
+    branches: list[list[dict[str, Any]]] = []
+    for selected_upgrade in selected_upgrades:
+        selected_slot = (
+            _weapon_upgrade_slot(selected_upgrade, upgrade_rows)
+            if selected_upgrade and selected_upgrade in linked
+            else None
+        )
+        slots = list(
+            dict.fromkeys(
+                original_slots
+                + fixed_slots
+                + ([selected_slot] if selected_slot is not None else [])
+            )
+        )
+        branches.append([deepcopy(by_slot[slot]) for slot in slots if slot in by_slot])
+    return branches
+
+
+def _branch_can_attack_ground(attack_forms: list[dict[str, Any]]) -> bool:
+    return any(
+        "ground"
+        in {
+            target.strip().lower()
+            for target in str(form.get("targets", "")).split(",")
+            if target.strip()
+        }
+        for form in attack_forms
+    )
+
+
+def build_pet_basic_attack_audit(
+    balance: dict[str, str],
+    attack_forms: list[dict[str, Any]],
+    upgrade_rows: dict[str, dict[str, str]],
+    choice_pairs: list[tuple[str, str]],
+    fixed_upgrades: list[str],
+    unit_id: str,
+) -> dict[str, Any]:
+    branches = _pet_weapon_branches(
+        balance,
+        attack_forms,
+        upgrade_rows,
+        choice_pairs,
+        fixed_upgrades,
+    )
+    ground_results = [_branch_can_attack_ground(branch) for branch in branches]
+    wandering_count = sum(not result for result in ground_results)
+    if wandering_count == 0:
+        calculated_status = "attacks"
+    elif wandering_count == len(ground_results):
+        calculated_status = "wandering"
+    else:
+        calculated_status = "chance_wandering"
+
+    confirmed_status = MANUAL_BASIC_ATTACK_CONFIRMATIONS.get(unit_id)
+    status = confirmed_status or calculated_status
+    if status == "attacks":
+        wandering_chance = 0
+        label = ""
+    elif status == "wandering":
+        wandering_chance = 100
+        label = "逛街"
+    else:
+        wandering_chance = round(100 * wandering_count / max(1, len(ground_results)))
+        if confirmed_status and calculated_status != "chance_wandering":
+            wandering_chance = 50
+        label = "概率逛街"
+
+    return {
+        "status": status,
+        "label": label,
+        "wanderingChance": wandering_chance,
+        "manualConfirmed": confirmed_status is not None,
+        "source": (
+            "manual_confirmation"
+            if confirmed_status is not None
+            else "map_attack_enable_chain"
+        ),
+        "branchCount": len(branches),
+        "groundAttackBranchCount": sum(ground_results),
+    }
+
+
+def build_pet_attack_variants(
+    balance: dict[str, str],
+    attack_forms: list[dict[str, Any]],
+    upgrade_rows: dict[str, dict[str, str]],
+    choice_pairs: list[tuple[str, str]],
+    fixed_upgrades: list[str],
+) -> list[dict[str, Any]]:
+    linked = {
+        value.strip()
+        for value in balance.get("upgrades", "").split(",")
+        if value.strip()
+    }
+    by_slot = {int(form["slot"]): form for form in attack_forms}
+    fixed_slots = [
+        slot
+        for upgrade_id in fixed_upgrades
+        if upgrade_id in linked
+        for slot in [_weapon_upgrade_slot(upgrade_id, upgrade_rows)]
+        if slot is not None
+    ]
+    variants: list[dict[str, Any]] = []
+    relevant_pair = next(
+        (pair for pair in choice_pairs if pair[0] in linked or pair[1] in linked),
+        None,
+    )
+    if relevant_pair:
+        for index, selected_upgrade in enumerate(relevant_pair, start=1):
+            selected_slot = (
+                _weapon_upgrade_slot(selected_upgrade, upgrade_rows)
+                if selected_upgrade in linked
+                else None
+            )
+            slots = list(dict.fromkeys(fixed_slots + ([selected_slot] if selected_slot else [])))
+            forms = [deepcopy(by_slot[slot]) for slot in slots if slot in by_slot]
+            variants.append(
+                {
+                    "label": f"首次驯化攻击方案{index}",
+                    "chanceText": "二选一，概率各50%",
+                    "attackForms": forms,
+                    "notes": (
+                        "该方案会启用对应的宝宝攻击方式。"
+                        if selected_slot is not None
+                        else "该方案没有为这只怪物额外启用攻击栏，保留原攻击状态。"
+                    ),
+                }
+            )
+    elif fixed_slots:
+        variants.append(
+            {
+                "label": "固定宝宝攻击方案",
+                "chanceText": "每局固定获得",
+                "attackForms": [deepcopy(by_slot[slot]) for slot in fixed_slots if slot in by_slot],
+                "notes": "首次成功驯化后启用。",
+            }
+        )
+    else:
+        variants.append(
+            {
+                "label": "保留怪物原攻击配置",
+                "chanceText": "不经过宝宝攻击方案切换",
+                "attackForms": deepcopy(attack_forms),
+                "notes": "地图没有为这只怪物绑定宝宝专用攻击启用升级。",
+            }
+        )
+    return variants
+
+
+def _pet_record(
+    row: dict[str, Any],
+    role: str,
+    weapon_rows: dict[str, dict[str, str]],
+) -> dict[str, Any]:
+    weapon = weapon_rows.get(row["monsterId"], {})
+    return {
+        **deepcopy(row),
+        "role": role,
+        "skillCastTiming": {
+            "castPoint": analyzer.to_int_text(weapon.get("castpt", "")),
+            "castBackswing": analyzer.to_int_text(weapon.get("castbsw", "")),
+        },
+    }
+
+
+def _unit_record(
+    unit_id: str,
+    ui_rows: dict[str, dict[str, str]],
+    balance_rows: dict[str, dict[str, str]],
+    weapon_rows: dict[str, dict[str, str]],
+    unit_abilities: dict[str, dict[str, str]],
+    ability_data: dict[str, dict[str, str]],
+    ability_txt: dict[str, dict[str, str]],
+    upgrade_rows: dict[str, dict[str, str]],
+    choice_pairs: list[tuple[str, str]],
+    fixed_upgrades: list[str],
+    txt_rows: dict[str, dict[str, str]],
+) -> dict[str, Any]:
+    ui = ui_rows.get(unit_id, {})
+    balance = balance_rows.get(unit_id, {})
+    weapon = weapon_rows.get(unit_id, {})
+    attack_forms = build_attack_forms(weapon)
+    retained_abilities = [
+        _ability_detail(ability_id, ability_data, ability_txt)
+        for ability_id in _unit_ability_ids(unit_abilities.get(unit_id, {}))
+    ]
+    name = analyzer.unit_display_name(unit_id, ui, txt_rows)
+    eligibility = capture_eligibility(unit_id, balance)
+    basic_attack_audit = build_pet_basic_attack_audit(
+        balance,
+        attack_forms,
+        upgrade_rows,
+        choice_pairs,
+        fixed_upgrades,
+        unit_id,
+    )
+    return {
+        "monsterId": unit_id,
+        "name": name,
+        "isSpecialMonster": unit_id in SPECIAL_MONSTER_IDS,
+        "level": analyzer.to_int_text(balance.get("level", "")),
+        "health": analyzer.to_int_text(balance.get("HP", "")),
+        "armorValue": analyzer.to_int_text(balance.get("def", "0")),
+        "armorType": analyzer.DEF_TYPE_ZH.get(
+            balance.get("defType", ""), balance.get("defType", "")
+        ),
+        "moveSpeed": analyzer.to_int_text(balance.get("spd", "")),
+        "attackForms": attack_forms,
+        "basicAttackAudit": basic_attack_audit,
+        "petAttackVariants": build_pet_attack_variants(
+            balance,
+            attack_forms,
+            upgrade_rows,
+            choice_pairs,
+            fixed_upgrades,
+        ),
+        "retainedAbilities": retained_abilities,
+        "captureEligibility": eligibility,
+        "needsManualReview": name == unit_id or not balance,
+        "notes": (
+            "未找到完整中文名称或单位属性。"
+            if name == unit_id or not balance
+            else ""
+        ),
+    }
+
+
+def _capture_action(
+    script_text: str, ability_id: str
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    blocks = _function_blocks(script_text)
+    by_name = {block["name"]: block for block in blocks}
+    literal = rawcode_literal(ability_id)
+    conditions = [
+        block
+        for block in blocks
+        if literal in "\n".join(block["lines"])
+        and "GetSpellAbilityId()" in "\n".join(block["lines"])
+    ]
+    for condition in conditions:
+        for block in blocks:
+            joined = "\n".join(block["lines"])
+            if f"Condition(function {condition['name']})" not in joined:
+                continue
+            match = re.search(
+                r"TriggerAddAction\(\w+,function\s+(\w+)\)", joined
+            )
+            action = by_name.get(match.group(1)) if match else None
+            action_text = "\n".join(action["lines"]) if action else ""
+            if action and "SetUnitOwner" in action_text:
+                return condition, action
+    return None, None
+
+
+def _random_skill_pool(
+    role: str,
+    action: dict[str, Any] | None,
+    ability_data: dict[str, dict[str, str]],
+    ability_txt: dict[str, dict[str, str]],
+    damage_effects: dict[str, list[dict[str, str]]],
+) -> list[dict[str, Any]]:
+    if not action:
+        return []
+    action_text = "\n".join(action["lines"])
+    roll_candidates: list[tuple[int, int, str]] = []
+    for match in re.finditer(
+        r"\b([A-Za-z_]\w*)\s*=\s*GetRandomInt\(\s*1\s*,\s*(\d+)\s*\)",
+        action_text,
+    ):
+        variable = match.group(1)
+        upper = int(match.group(2))
+        branch_count = len(
+            re.findall(
+                rf"\bif\s+{re.escape(variable)}\s*==\s*\d+\s+then\b",
+                action_text,
+            )
+        )
+        if branch_count:
+            roll_candidates.append((branch_count, upper, variable))
+    if not roll_candidates:
+        return []
+    _, declared_pool_size, roll_variable = max(
+        roll_candidates,
+        key=lambda item: (item[0] == item[1], item[0], item[1]),
+    )
+    index_pattern = re.compile(
+        rf"\bif\s+{re.escape(roll_variable)}\s*==\s*(\d+)\s+then\b"
+    )
+    entries: list[tuple[int, str, list[str]]] = []
+    current_index: int | None = None
+    granted: list[str] = []
+    for line in action["lines"]:
+        index_match = index_pattern.search(line)
+        if index_match:
+            current_index = int(index_match.group(1))
+            granted = []
+        ability_match = re.search(
+            r"UnitAddAbilityBJ\((\$[0-9A-Fa-f]{8}),GetSpellTargetUnit\(\)\)",
+            line,
+        )
+        if current_index is not None and ability_match:
+            ability_id = analyzer.rawcode_from_int_literal(ability_match.group(1))
+            if ability_id not in granted:
+                granted.append(ability_id)
+        name_match = re.search(r"该随从拥有技能：([^|\"\r\n]+)", line)
+        if current_index is not None and name_match:
+            entries.append((current_index, name_match.group(1).strip(), list(granted)))
+            current_index = None
+            granted = []
+    pool_size = declared_pool_size
+    result: list[dict[str, Any]] = []
+    for index, name, ability_ids in entries:
+        abilities = [
+            _ability_detail(
+                ability_id,
+                ability_data,
+                ability_txt,
+                preferred_name=name if len(ability_ids) == 1 else "",
+                script_damage_effects=damage_effects.get(ability_id, []),
+            )
+            for ability_id in ability_ids
+        ]
+        descriptions = [
+            item["description"]
+            for item in abilities
+            if item["description"] != "游戏内中文说明未找到"
+        ]
+        result.append(
+            {
+                "roll": index,
+                "name": name,
+                "chanceText": f"{pool_size}种结果等概率随机，每种1/{pool_size}",
+                "description": "；".join(descriptions) or "游戏内中文说明未找到",
+                "abilities": abilities,
+                "needsManualReview": not abilities or any(
+                    item["needsManualReview"] for item in abilities
+                ),
+            }
+        )
+    return result
+
+
+def _talent_chance_text(role: str, condition: str, nested: bool) -> str:
+    if role == "beastmaster" and "GetPlayerTechCountSimple" in condition:
+        return "概率随训兽等级变化"
+    match = re.search(r"GetRandomInt\((\d+),(\d+)\)==(\d+)", condition)
+    if not match:
+        return "概率条件需要人工核对"
+    lower, upper, expected = match.groups()
+    if lower.isdigit():
+        base = f"1/{int(upper) - int(lower) + 1}"
+        return f"前一种天赋未获得时再判定，{base}" if nested else base
+    return "概率条件需要人工核对"
+
+
+def _random_talents(
+    role: str,
+    action: dict[str, Any] | None,
+    ability_data: dict[str, dict[str, str]],
+) -> list[dict[str, Any]]:
+    if not action:
+        return []
+    result: list[dict[str, Any]] = []
+    lines = action["lines"]
+    seen: set[str] = set()
+    for index, line in enumerate(lines):
+        name_match = re.search(r"该随从拥有([12]级(?:加速|加攻)天赋)", line)
+        if not name_match:
+            continue
+        ability_id = ""
+        condition = ""
+        search_indexes: list[int] = []
+        for distance in range(1, 11):
+            if index - distance >= 0:
+                search_indexes.append(index - distance)
+            if distance <= 3 and index + distance < len(lines):
+                search_indexes.append(index + distance)
+        for nearby_index in search_indexes:
+            ability_match = re.search(
+                r"UnitAddAbilityBJ\((\$[0-9A-Fa-f]{8}),GetSpellTargetUnit\(\)\)",
+                lines[nearby_index],
+            )
+            if ability_match:
+                ability_id = analyzer.rawcode_from_int_literal(ability_match.group(1))
+                break
+        for previous in reversed(lines[max(0, index - 10) : index]):
+            if "GetRandomInt(" in previous and previous.strip().startswith("if "):
+                condition = previous
+                break
+        nested = (
+            (role == "beastmaster" and name_match.group(1).startswith("1级"))
+            or (role == "fumo" and name_match.group(1).startswith("2级"))
+        )
+        if not ability_id or ability_id in seen:
+            continue
+        seen.add(ability_id)
+        data = ability_data.get(ability_id, {})
+        result.append(
+            {
+                "name": name_match.group(1),
+                "effect": _passive_value_description(data) or "效果数值需要人工核对",
+                "chanceText": _talent_chance_text(role, condition, nested),
+                "needsManualReview": not bool(_passive_value_description(data)),
+            }
+        )
+    return result
+
+
+def _capture_rule(
+    role: str,
+    ability_id: str,
+    script_text: str,
+    ability_data: dict[str, dict[str, str]],
+    ability_txt: dict[str, dict[str, str]],
+    upgrade_rows: dict[str, dict[str, str]],
+    unit_abilities: dict[str, dict[str, str]],
+    ui_rows: dict[str, dict[str, str]],
+    unit_txt: dict[str, dict[str, str]],
+) -> dict[str, Any]:
+    condition, action = _capture_action(script_text, ability_id)
+    action_text = "\n".join(action["lines"]) if action else ""
+    blocks = _function_blocks(script_text)
+    damage_effects = _pet_spell_damage_effects(role, blocks, action)
+    random_skill_pool = _random_skill_pool(
+        role, action, ability_data, ability_txt, damage_effects
+    )
+    random_talents = _random_talents(role, action, ability_data)
+    choice_pairs = _upgrade_choice_pairs(action)
+    fixed_upgrades = _fixed_weapon_upgrades(action, upgrade_rows, choice_pairs)
+    bound_unit_ids = [
+        unit_id
+        for unit_id, row in unit_abilities.items()
+        if ability_id in [value.strip() for value in row.get("abilList", "").split(",")]
+    ]
+    bound_names = [
+        analyzer.unit_display_name(unit_id, ui_rows.get(unit_id, {}), unit_txt)
+        for unit_id in bound_unit_ids
+    ]
+    tooltip_row = ability_txt.get(ability_id, {})
+    tooltip = analyzer.strip_war3_color(tooltip_row.get("Ubertip", ""))
+    ownership_only = bool(
+        action
+        and "SetUnitOwner" in action_text
+        and "ReplaceUnit" not in action_text
+        and "CreateUnit" not in action_text
+    )
+    return {
+        "role": role,
+        "abilityId": ability_id,
+        "name": analyzer.strip_war3_color(tooltip_row.get("Tip", "")),
+        "tooltip": tooltip,
+        "boundTowerNames": bound_names,
+        "maximumTargetLevel": 12,
+        "maximumPets": 3,
+        "excludedMonsterIds": sorted(CAPTURE_EXCLUDED_UNIT_IDS),
+        "randomSkills": [item["name"] for item in random_skill_pool],
+        "randomSkillPool": random_skill_pool,
+        "randomTalents": random_talents,
+        "commonTraits": [COMMON_TRAIT_TEXT[ability] for ability in ("Aloc", "Avul")],
+        "captureCostText": (
+            "首次驯化按游戏说明消耗10点魔法；之后成功消耗80点魔法、失败消耗10点魔法。"
+            if role == "beastmaster"
+            else "成功感化消耗8点木材；失败按游戏说明消耗10点魔法。"
+        ),
+        "upkeepText": (
+            "每个随从每2秒消耗0.1点主塔魔法；魔法不足时三个随从都会收到停止命令。"
+            if role == "beastmaster"
+            else "未找到持续资源消耗；每2秒重新下达一次攻击命令。"
+        ),
+        "growthText": (
+            "随从初始为1级，可消耗14木材逐级训练，脚本最高训练到5级。"
+            if role == "beastmaster"
+            else "随从击杀敌人后成长值增加；每累计100点，随机技能尝试提升1级。"
+        ),
+        "statScalingText": (
+            "训兽等级同时参与驯化成功率与宝宝攻击升级。"
+            if role == "beastmaster"
+            else "每30点力量对应1级宝宝攻击升级；每20点敏捷对应1级宝宝攻速升级；部分技能伤害读取主塔智力、敏捷或魔法。"
+        ),
+        "controlText": "随从距离主塔超过2000时会被拉回；地图每2秒向随从下达攻击命令。",
+        "attackChoiceText": (
+            f"首次成功驯化时会初始化{len(choice_pairs)}组二选一攻击方案；同一玩家本局后续宝宝沿用该结果。"
+            if choice_pairs
+            else "未找到宝宝攻击方案初始化。"
+        ),
+        "attackChoicePairs": [list(pair) for pair in choice_pairs],
+        "fixedWeaponUpgrades": fixed_upgrades,
+        "ownershipOnly": ownership_only,
+        "baseAttackNote": (
+            "抓取后仍是原怪物单位，基础攻击方式按怪物单位数据列出；随机获得技能的伤害类型另行计算。"
+            if ownership_only
+            else "未能确认抓取后是否仍使用原怪物单位，需要人工核对。"
+        ),
+        "sourceLine": condition["startLine"] if condition else None,
+        "needsManualReview": not (
+            condition
+            and action
+            and tooltip
+            and bound_names
+            and random_skill_pool
+            and upgrade_rows
+        ),
+    }
+
+
+def _load_txt(raw_dir: Path, pattern: str) -> dict[str, dict[str, str]]:
+    return analyzer.merge_txt_sections(sorted(raw_dir.glob(pattern)))
+
+
+def build_monster_repository(
+    version_dir: Path,
+    map_sha256: str,
+    output_dir: Path | None = None,
+) -> dict[str, Any]:
+    version_dir = Path(version_dir)
+    raw_dir = version_dir / "raw"
+    output_dir = Path(output_dir) if output_dir else version_dir / "monster_database"
+    required = (
+        "war3map.j",
+        "Units__UnitUI.slk",
+        "Units__UnitBalance.slk",
+        "Units__UnitWeapons.slk",
+        "Units__UnitAbilities.slk",
+        "Units__AbilityData.slk",
+        "Units__UpgradeData.slk",
+    )
+    missing = [name for name in required if not (raw_dir / name).is_file()]
+    if missing:
+        raise FileNotFoundError(f"怪物解析缺少地图解包文件：{', '.join(missing)}")
+
+    script_text = (raw_dir / "war3map.j").read_text(
+        encoding="utf-8", errors="replace"
+    )
+    ui_rows = analyzer.parse_slk(raw_dir / "Units__UnitUI.slk")
+    balance_rows = analyzer.parse_slk(raw_dir / "Units__UnitBalance.slk")
+    weapon_rows = analyzer.parse_slk(raw_dir / "Units__UnitWeapons.slk")
+    unit_abilities = analyzer.parse_slk(raw_dir / "Units__UnitAbilities.slk")
+    ability_data = _merge_ability_rows(
+        analyzer.parse_slk(raw_dir / "Units__AbilityData.slk"),
+        BASE_ABILITY_DEFAULTS,
+        parse_w3a_ability_mods(analyzer, raw_dir),
+    )
+    upgrade_rows = analyzer.parse_slk(raw_dir / "Units__UpgradeData.slk")
+    unit_txt = _load_txt(raw_dir, "Units__*UnitStrings.txt")
+    ability_txt = _load_txt(raw_dir, "Units__*AbilityStrings.txt")
+
+    capture_rules = {
+        role: _capture_rule(
+            role,
+            ability_id,
+            script_text,
+            ability_data,
+            ability_txt,
+            upgrade_rows,
+            unit_abilities,
+            ui_rows,
+            unit_txt,
+        )
+        for role, ability_id in CAPTURE_ABILITY_IDS.items()
+    }
+    attack_choice_pairs = [
+        tuple(pair) for pair in capture_rules["beastmaster"]["attackChoicePairs"]
+    ]
+    fixed_weapon_upgrades = list(
+        capture_rules["beastmaster"]["fixedWeaponUpgrades"]
+    )
+
+    wave_scenarios = extract_wave_candidates(script_text)
+    unit_cache: dict[str, dict[str, Any]] = {}
+    wave_rows: list[dict[str, Any]] = []
+    wave_numbers: set[int] = set()
+    for scenario in wave_scenarios:
+        wave_numbers.add(scenario["waveNumber"])
+        monsters: list[dict[str, Any]] = []
+        for candidate in scenario["candidates"]:
+            unit_id = candidate["unitId"]
+            unit_cache.setdefault(
+                unit_id,
+                _unit_record(
+                    unit_id,
+                    ui_rows,
+                    balance_rows,
+                    weapon_rows,
+                    unit_abilities,
+                    ability_data,
+                    ability_txt,
+                    upgrade_rows,
+                    attack_choice_pairs,
+                    fixed_weapon_upgrades,
+                    unit_txt,
+                ),
+            )
+            monster = deepcopy(unit_cache[unit_id])
+            monster.update(candidate)
+            monsters.append(monster)
+        wave_rows.append({**scenario, "candidates": monsters})
+
+    appearances: dict[str, set[int]] = {}
+    appearance_order: dict[str, int] = {}
+    for scenario in wave_rows:
+        for monster in scenario["candidates"]:
+            appearances.setdefault(monster["monsterId"], set()).add(
+                scenario["waveNumber"]
+            )
+            appearance_order.setdefault(monster["monsterId"], len(appearance_order))
+    capturable = [
+        {
+            **deepcopy(unit_cache[unit_id]),
+            "appearsInWaves": sorted(waves),
+        }
+        for unit_id, waves in appearances.items()
+        if unit_cache[unit_id]["captureEligibility"]["eligible"]
+    ]
+    capturable.sort(
+        key=lambda row: (
+            row["appearsInWaves"][0],
+            appearance_order[row["monsterId"]],
+            row["name"],
+            row["monsterId"],
+        )
+    )
+    beastmaster_pets = [
+        _pet_record(row, "beastmaster", weapon_rows) for row in capturable
+    ]
+    fumo_pets = [_pet_record(row, "fumo", weapon_rows) for row in capturable]
+
+    max_wave = max(wave_numbers, default=0)
+    missing_waves = sorted(set(range(1, max_wave + 1)) - wave_numbers)
+    unknown_names = [
+        row["monsterId"] for row in unit_cache.values() if row["name"] == row["monsterId"]
+    ]
+    missing_balance = [
+        unit_id for unit_id in unit_cache if not balance_rows.get(unit_id)
+    ]
+    multi_attack = [
+        row["monsterId"]
+        for row in unit_cache.values()
+        if len(row["attackForms"]) > 1
+    ]
+    hidden_attack = [
+        row["monsterId"]
+        for row in unit_cache.values()
+        if any(not form["isDisplayed"] for form in row["attackForms"])
+    ]
+    retained_ability_links = sum(
+        len(row["retainedAbilities"]) for row in capturable
+    )
+    retained_ability_ids = {
+        ability["abilityId"]
+        for row in capturable
+        for ability in row["retainedAbilities"]
+    }
+    randomized_attack_variants = [
+        row["monsterId"]
+        for row in capturable
+        if len(row["petAttackVariants"]) > 1
+    ]
+    unresolved_abilities = [
+        ability["abilityId"]
+        for row in capturable
+        for ability in row["retainedAbilities"]
+        if ability["needsManualReview"]
+    ]
+    pet_cast_point_count = sum(
+        bool(row["skillCastTiming"]["castPoint"]) for row in beastmaster_pets
+    )
+    pet_cast_backswing_count = sum(
+        bool(row["skillCastTiming"]["castBackswing"]) for row in beastmaster_pets
+    )
+    pet_basic_attack_counts = {
+        status: sum(
+            row["basicAttackAudit"]["status"] == status for row in capturable
+        )
+        for status in ("attacks", "wandering", "chance_wandering")
+    }
+    audit = {
+        "waveNumbers": sorted(wave_numbers),
+        "missingWaveNumbers": missing_waves,
+        "waveScenarioCount": len(wave_rows),
+        "waveMonsterRecordCount": sum(
+            len(row["candidates"]) for row in wave_rows
+        ),
+        "uniqueMonsterCount": len(unit_cache),
+        "unknownNameMonsterIds": unknown_names,
+        "missingBalanceMonsterIds": missing_balance,
+        "multiAttackMonsterCount": len(multi_attack),
+        "hiddenAttackConfigurationCount": len(hidden_attack),
+        "petWithRetainedAbilityCount": sum(
+            bool(row["retainedAbilities"]) for row in capturable
+        ),
+        "retainedAbilityBindingCount": retained_ability_links,
+        "uniqueRetainedAbilityCount": len(retained_ability_ids),
+        "retainedAbilityNeedsReviewCount": len(set(unresolved_abilities)),
+        "petCastPointCount": pet_cast_point_count,
+        "petCastBackswingCount": pet_cast_backswing_count,
+        "petBasicAttackStatusCounts": pet_basic_attack_counts,
+        "petCastTimingCompleteCount": sum(
+            bool(row["skillCastTiming"]["castPoint"])
+            and bool(row["skillCastTiming"]["castBackswing"])
+            for row in beastmaster_pets
+        ),
+        "randomizedPetAttackVariantCount": len(randomized_attack_variants),
+        "randomizedPetAttackVariantMonsterIds": randomized_attack_variants,
+        "petListsSortedByFirstWave": all(
+            capturable[index]["appearsInWaves"][0]
+            <= capturable[index + 1]["appearsInWaves"][0]
+            for index in range(max(0, len(capturable) - 1))
+        ),
+        "beastmasterPetCount": len(beastmaster_pets),
+        "fumoPetCount": len(fumo_pets),
+        "beastmasterRandomSkillCount": len(
+            capture_rules["beastmaster"]["randomSkillPool"]
+        ),
+        "fumoRandomSkillCount": len(capture_rules["fumo"]["randomSkills"]),
+        "beastmasterRandomTalentCount": len(
+            capture_rules["beastmaster"]["randomTalents"]
+        ),
+        "fumoRandomTalentCount": len(capture_rules["fumo"]["randomTalents"]),
+        "upgradeDataLoaded": bool(upgrade_rows),
+        "allWaveNumbersPresent": not missing_waves and max_wave > 0,
+        "captureRulesLocated": all(
+            not rule["needsManualReview"] for rule in capture_rules.values()
+        ),
+        "generatedFromFreshUnpack": True,
+    }
+    repository = {
+        "schemaVersion": SCHEMA_VERSION,
+        "mapSha256": map_sha256,
+        "generatedFrom": "fresh_map_unpack",
+        "sourceFiles": list(required)
+        + (["war3map.w3a"] if (raw_dir / "war3map.w3a").is_file() else [])
+        + [path.name for path in sorted(raw_dir.glob("Units__*UnitStrings.txt"))]
+        + [path.name for path in sorted(raw_dir.glob("Units__*AbilityStrings.txt"))]
+        + [path.name for path in sorted(raw_dir.glob("Units__*UpgradeStrings.txt"))],
+        "waves": wave_rows,
+        "captureRules": capture_rules,
+        "beastmasterPets": beastmaster_pets,
+        "fumoPets": fumo_pets,
+        "audit": audit,
+    }
+    write_json(output_dir / "monster_repository.json", repository)
+    write_json(output_dir / "wave_monsters.json", wave_rows)
+    write_json(output_dir / "beastmaster_pets.json", beastmaster_pets)
+    write_json(output_dir / "fumo_pets.json", fumo_pets)
+    write_json(output_dir / "monster_audit.json", audit)
+    return audit
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="从地图解包文件重建怪物数据仓库")
+    parser.add_argument("version_dir", type=Path)
+    parser.add_argument("--map-sha256", required=True)
+    parser.add_argument("--output-dir", type=Path)
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    audit = build_monster_repository(
+        args.version_dir,
+        args.map_sha256,
+        args.output_dir,
+    )
+    print(json.dumps(audit, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

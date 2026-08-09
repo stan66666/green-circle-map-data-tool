@@ -1,0 +1,4473 @@
+{
+  "schema_version": 1,
+  "audit_type": "support_towers_linked_towers_and_abyss_synergy",
+  "classification": "辅助塔",
+  "map": {
+    "mapId": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+    "mapSha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+    "sourceFile": "qcloud_20192932.w3x",
+    "parsedAt": "2026-07-21T20:56:04+00:00",
+    "parserVersion": "20"
+  },
+  "scope": {
+    "support_towers": [
+      "萨满塔",
+      "缓速塔",
+      "兽人塔",
+      "驱逐塔",
+      "巫医塔",
+      "巫法塔",
+      "巫术塔",
+      "巫魔塔"
+    ],
+    "linked_towers": [
+      "冰霜塔",
+      "重击塔",
+      "腐蚀塔",
+      "暴击塔"
+    ],
+    "support_tower_count": 8,
+    "linked_tower_count": 4,
+    "body_record_count": 28,
+    "skill_record_count": 18,
+    "link_record_count": 7
+  },
+  "body_records": [
+    {
+      "group": "辅助塔",
+      "tower_name": "萨满塔",
+      "level": "单级",
+      "tower_id": "h00E",
+      "attack": "200-200",
+      "attack_type": "穿刺",
+      "attack_interval": "0.55",
+      "attack_range": "800",
+      "cost": "6000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 1880,
+            "Name": 1891,
+            "Ubertip": 1895
+          },
+          "tower_id": "h00E",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 9335,
+            "weapsOn": 9363,
+            "showUI1": 9355,
+            "atkType1": 9337,
+            "cool1": 9341,
+            "dice1": 9343,
+            "sides1": 9357,
+            "dmgplus1": 9345,
+            "rangeN1": 9351
+          },
+          "tower_id": "h00E",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 9734
+          },
+          "tower_id": "h00E",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "辅助塔",
+      "tower_name": "缓速塔",
+      "level": "单级",
+      "tower_id": "h00L",
+      "attack": "1000-1000",
+      "attack_type": "普通",
+      "attack_interval": "2",
+      "attack_range": "800",
+      "cost": "6000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 2001,
+            "Name": 2011,
+            "Ubertip": 2015
+          },
+          "tower_id": "h00L",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 9512,
+            "weapsOn": 9536,
+            "showUI1": 9529,
+            "atkType1": 9514,
+            "cool1": 9518,
+            "dice1": 9520,
+            "sides1": 9531,
+            "dmgplus1": 9521,
+            "rangeN1": 9525
+          },
+          "tower_id": "h00L",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 9881
+          },
+          "tower_id": "h00L",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "辅助塔",
+      "tower_name": "兽人塔",
+      "level": "单级",
+      "tower_id": "h00J",
+      "attack": "2000-2000",
+      "attack_type": "混乱",
+      "attack_interval": "0.6",
+      "attack_range": "1000",
+      "cost": "6000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 1968,
+            "Name": 1979,
+            "Ubertip": 1983
+          },
+          "tower_id": "h00J",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 9449,
+            "weapsOn": 9477,
+            "showUI1": 9469,
+            "atkType1": 9451,
+            "cool1": 9455,
+            "dice1": 9457,
+            "sides1": 9471,
+            "dmgplus1": 9459,
+            "rangeN1": 9465
+          },
+          "tower_id": "h00J",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 9839
+          },
+          "tower_id": "h00J",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "辅助塔",
+      "tower_name": "驱逐塔",
+      "level": "单级",
+      "tower_id": "h014",
+      "attack": "400-400",
+      "attack_type": "魔法",
+      "attack_interval": "0.2",
+      "attack_range": "500",
+      "cost": "6000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 2314,
+            "Name": 2324,
+            "Ubertip": 2328
+          },
+          "tower_id": "h014",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 9954,
+            "weapsOn": 9979,
+            "showUI1": 9972,
+            "atkType1": 9956,
+            "cool1": 9960,
+            "dice1": 9962,
+            "sides1": 9974,
+            "dmgplus1": 9963,
+            "rangeN1": 9968
+          },
+          "tower_id": "h014",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 10308
+          },
+          "tower_id": "h014",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "辅助塔",
+      "tower_name": "巫医塔",
+      "level": "单级",
+      "tower_id": "h042",
+      "attack": "300-300",
+      "attack_type": "穿刺",
+      "attack_interval": "0.5",
+      "attack_range": "500",
+      "cost": "8000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3995,
+            "Name": 4006,
+            "Ubertip": 4010
+          },
+          "tower_id": "h042",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 12596,
+            "weapsOn": 12624,
+            "showUI1": 12616,
+            "atkType1": 12598,
+            "cool1": 12602,
+            "dice1": 12604,
+            "sides1": 12618,
+            "dmgplus1": 12606,
+            "rangeN1": 12612
+          },
+          "tower_id": "h042",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12529
+          },
+          "tower_id": "h042",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "辅助塔",
+      "tower_name": "巫法塔",
+      "level": "单级",
+      "tower_id": "h00V",
+      "attack": "700-700",
+      "attack_type": "魔法",
+      "attack_interval": "1.2",
+      "attack_range": "500",
+      "cost": "8000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 2165,
+            "Name": 2176,
+            "Ubertip": 2180
+          },
+          "tower_id": "h00V",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 9741,
+            "weapsOn": 9769,
+            "showUI1": 9761,
+            "atkType1": 9743,
+            "cool1": 9747,
+            "dice1": 9749,
+            "sides1": 9763,
+            "dmgplus1": 9751,
+            "rangeN1": 9757
+          },
+          "tower_id": "h00V",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 10107
+          },
+          "tower_id": "h00V",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "辅助塔",
+      "tower_name": "巫术塔",
+      "level": "单级",
+      "tower_id": "h04S",
+      "attack": "2-2",
+      "attack_type": "混乱",
+      "attack_interval": "0.4",
+      "attack_range": "1000",
+      "cost": "8000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 4345,
+            "Name": 4356,
+            "Ubertip": 4360
+          },
+          "tower_id": "h04S",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 13226,
+            "weapsOn": 13254,
+            "showUI1": 13246,
+            "atkType1": 13228,
+            "cool1": 13232,
+            "dice1": 13234,
+            "sides1": 13248,
+            "dmgplus1": 13236,
+            "rangeN1": 13242
+          },
+          "tower_id": "h04S",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 13128
+          },
+          "tower_id": "h04S",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "辅助塔",
+      "tower_name": "巫魔塔",
+      "level": "单级",
+      "tower_id": "h03Y",
+      "attack": "90-90",
+      "attack_type": "混乱",
+      "attack_interval": "0.2",
+      "attack_range": "500",
+      "cost": "8000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3928,
+            "Name": 3939,
+            "Ubertip": 3943
+          },
+          "tower_id": "h03Y",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 12478,
+            "weapsOn": 12506,
+            "showUI1": 12498,
+            "atkType1": 12480,
+            "cool1": 12484,
+            "dice1": 12486,
+            "sides1": 12500,
+            "dmgplus1": 12488,
+            "rangeN1": 12494
+          },
+          "tower_id": "h03Y",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12444
+          },
+          "tower_id": "h03Y",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "冰霜塔",
+      "level": "1",
+      "tower_id": "h032",
+      "attack": "50-50",
+      "attack_type": "魔法",
+      "attack_interval": "0.6",
+      "attack_range": "1000",
+      "cost": "170",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3487,
+            "Name": 3498,
+            "Ubertip": 3501
+          },
+          "tower_id": "h032",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 11709,
+            "weapsOn": 11736,
+            "showUI1": 11728,
+            "atkType1": 11711,
+            "cool1": 11715,
+            "dice1": 11717,
+            "sides1": 11730,
+            "dmgplus1": 11719,
+            "rangeN1": 11724
+          },
+          "tower_id": "h032",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 11854
+          },
+          "tower_id": "h032",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "冰霜塔",
+      "level": "2",
+      "tower_id": "h034",
+      "attack": "120-120",
+      "attack_type": "魔法",
+      "attack_interval": "0.55",
+      "attack_range": "1000",
+      "cost": "830",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3504,
+            "Name": 3515,
+            "Ubertip": 3518
+          },
+          "tower_id": "h034",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 11739,
+            "weapsOn": 11766,
+            "showUI1": 11758,
+            "atkType1": 11741,
+            "cool1": 11745,
+            "dice1": 11747,
+            "sides1": 11760,
+            "dmgplus1": 11749,
+            "rangeN1": 11754
+          },
+          "tower_id": "h034",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 11875
+          },
+          "tower_id": "h034",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "冰霜塔",
+      "level": "3",
+      "tower_id": "h030",
+      "attack": "250-250",
+      "attack_type": "魔法",
+      "attack_interval": "0.5",
+      "attack_range": "1000",
+      "cost": "1600",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3470,
+            "Name": 3481,
+            "Ubertip": 3484
+          },
+          "tower_id": "h030",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 11679,
+            "weapsOn": 11706,
+            "showUI1": 11698,
+            "atkType1": 11681,
+            "cool1": 11685,
+            "dice1": 11687,
+            "sides1": 11700,
+            "dmgplus1": 11689,
+            "rangeN1": 11694
+          },
+          "tower_id": "h030",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 11833
+          },
+          "tower_id": "h030",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "冰霜塔",
+      "level": "MAX",
+      "tower_id": "h003",
+      "attack": "500-500",
+      "attack_type": "魔法",
+      "attack_interval": "0.4",
+      "attack_range": "1000",
+      "cost": "3400",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 1703,
+            "Name": 1714,
+            "Ubertip": 1717
+          },
+          "tower_id": "h003",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 9031,
+            "weapsOn": 9058,
+            "showUI1": 9050,
+            "atkType1": 9033,
+            "cool1": 9037,
+            "dice1": 9039,
+            "sides1": 9052,
+            "dmgplus1": 9041,
+            "rangeN1": 9046
+          },
+          "tower_id": "h003",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 9490
+          },
+          "tower_id": "h003",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "重击塔",
+      "level": "1",
+      "tower_id": "h03O",
+      "attack": "40-40",
+      "attack_type": "混乱",
+      "attack_interval": "0.6",
+      "attack_range": "800",
+      "cost": "170",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3776,
+            "Name": 3787,
+            "Ubertip": 3790
+          },
+          "tower_id": "h03O",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 12232,
+            "weapsOn": 12261,
+            "showUI1": 12253,
+            "atkType1": 12234,
+            "cool1": 12239,
+            "dice1": 12241,
+            "sides1": 12255,
+            "dmgplus1": 12243,
+            "rangeN1": 12249
+          },
+          "tower_id": "h03O",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12250
+          },
+          "tower_id": "h03O",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "重击塔",
+      "level": "2",
+      "tower_id": "h03N",
+      "attack": "180-180",
+      "attack_type": "混乱",
+      "attack_interval": "0.6",
+      "attack_range": "800",
+      "cost": "830",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3759,
+            "Name": 3770,
+            "Ubertip": 3773
+          },
+          "tower_id": "h03N",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 12200,
+            "weapsOn": 12229,
+            "showUI1": 12221,
+            "atkType1": 12202,
+            "cool1": 12207,
+            "dice1": 12209,
+            "sides1": 12223,
+            "dmgplus1": 12211,
+            "rangeN1": 12217
+          },
+          "tower_id": "h03N",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12229
+          },
+          "tower_id": "h03N",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "重击塔",
+      "level": "3",
+      "tower_id": "h03P",
+      "attack": "400-400",
+      "attack_type": "混乱",
+      "attack_interval": "0.6",
+      "attack_range": "800",
+      "cost": "1600",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3793,
+            "Name": 3804,
+            "Ubertip": 3807
+          },
+          "tower_id": "h03P",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 12264,
+            "weapsOn": 12293,
+            "showUI1": 12285,
+            "atkType1": 12266,
+            "cool1": 12271,
+            "dice1": 12273,
+            "sides1": 12287,
+            "dmgplus1": 12275,
+            "rangeN1": 12281
+          },
+          "tower_id": "h03P",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12271
+          },
+          "tower_id": "h03P",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "重击塔",
+      "level": "MAX",
+      "tower_id": "h002",
+      "attack": "1000-1000",
+      "attack_type": "混乱",
+      "attack_interval": "0.5",
+      "attack_range": "800",
+      "cost": "3400",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 1687,
+            "Name": 1698,
+            "Ubertip": 1701
+          },
+          "tower_id": "h002",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 8999,
+            "weapsOn": 9028,
+            "showUI1": 9020,
+            "atkType1": 9001,
+            "cool1": 9006,
+            "dice1": 9008,
+            "sides1": 9022,
+            "dmgplus1": 9010,
+            "rangeN1": 9016
+          },
+          "tower_id": "h002",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 9468
+          },
+          "tower_id": "h002",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "腐蚀塔",
+      "level": "1",
+      "tower_id": "h037",
+      "attack": "22-22",
+      "attack_type": "穿刺",
+      "attack_interval": "0.6",
+      "attack_range": "700",
+      "cost": "170",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3550,
+            "Name": 3561,
+            "Ubertip": 3564
+          },
+          "tower_id": "h037",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 11827,
+            "weapsOn": 11853,
+            "showUI1": 11846,
+            "atkType1": 11829,
+            "cool1": 11834,
+            "dice1": 11836,
+            "sides1": 11848,
+            "dmgplus1": 11837,
+            "rangeN1": 11842
+          },
+          "tower_id": "h037",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 11944
+          },
+          "tower_id": "h037",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "腐蚀塔",
+      "level": "2",
+      "tower_id": "h03A",
+      "attack": "115-115",
+      "attack_type": "穿刺",
+      "attack_interval": "0.57",
+      "attack_range": "700",
+      "cost": "830",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3595,
+            "Name": 3606,
+            "Ubertip": 3609
+          },
+          "tower_id": "h03A",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 11921,
+            "weapsOn": 11948,
+            "showUI1": 11941,
+            "atkType1": 11923,
+            "cool1": 11928,
+            "dice1": 11930,
+            "sides1": 11943,
+            "dmgplus1": 11931,
+            "rangeN1": 11937
+          },
+          "tower_id": "h03A",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12013
+          },
+          "tower_id": "h03A",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "腐蚀塔",
+      "level": "3",
+      "tower_id": "h03B",
+      "attack": "300-300",
+      "attack_type": "穿刺",
+      "attack_interval": "0.54",
+      "attack_range": "700",
+      "cost": "1600",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3612,
+            "Name": 3623,
+            "Ubertip": 3626
+          },
+          "tower_id": "h03B",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 11951,
+            "weapsOn": 11978,
+            "showUI1": 11971,
+            "atkType1": 11953,
+            "cool1": 11958,
+            "dice1": 11960,
+            "sides1": 11973,
+            "dmgplus1": 11961,
+            "rangeN1": 11967
+          },
+          "tower_id": "h03B",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12034
+          },
+          "tower_id": "h03B",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "腐蚀塔",
+      "level": "MAX",
+      "tower_id": "h000",
+      "attack": "720-720",
+      "attack_type": "穿刺",
+      "attack_interval": "0.5",
+      "attack_range": "700",
+      "cost": "3400",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 1654,
+            "Name": 1665,
+            "Ubertip": 1668
+          },
+          "tower_id": "h000",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 8938,
+            "weapsOn": 8964,
+            "showUI1": 8957,
+            "atkType1": 8940,
+            "cool1": 8945,
+            "dice1": 8947,
+            "sides1": 8959,
+            "dmgplus1": 8948,
+            "rangeN1": 8953
+          },
+          "tower_id": "h000",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 9425
+          },
+          "tower_id": "h000",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "暴击塔",
+      "level": "1",
+      "tower_id": "h03J",
+      "attack": "70-70",
+      "attack_type": "普通",
+      "attack_interval": "0.7",
+      "attack_range": "700",
+      "cost": "170",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3726,
+            "Name": 3736,
+            "Ubertip": 3739
+          },
+          "tower_id": "h03J",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 12149,
+            "weapsOn": 12176,
+            "showUI1": 12168,
+            "atkType1": 12151,
+            "cool1": 12155,
+            "dice1": 12157,
+            "sides1": 12170,
+            "dmgplus1": 12159,
+            "rangeN1": 12164
+          },
+          "tower_id": "h03J",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12186
+          },
+          "tower_id": "h03J",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "暴击塔",
+      "level": "2",
+      "tower_id": "h03G",
+      "attack": "270-270",
+      "attack_type": "普通",
+      "attack_interval": "0.7",
+      "attack_range": "700",
+      "cost": "830",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3695,
+            "Name": 3705,
+            "Ubertip": 3708
+          },
+          "tower_id": "h03G",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 12089,
+            "weapsOn": 12116,
+            "showUI1": 12108,
+            "atkType1": 12091,
+            "cool1": 12095,
+            "dice1": 12097,
+            "sides1": 12110,
+            "dmgplus1": 12099,
+            "rangeN1": 12104
+          },
+          "tower_id": "h03G",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12143
+          },
+          "tower_id": "h03G",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "暴击塔",
+      "level": "3",
+      "tower_id": "h03E",
+      "attack": "680-680",
+      "attack_type": "普通",
+      "attack_interval": "0.7",
+      "attack_range": "700",
+      "cost": "1600",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3662,
+            "Name": 3672,
+            "Ubertip": 3675
+          },
+          "tower_id": "h03E",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 12038,
+            "weapsOn": 12065,
+            "showUI1": 12057,
+            "atkType1": 12040,
+            "cool1": 12044,
+            "dice1": 12046,
+            "sides1": 12059,
+            "dmgplus1": 12048,
+            "rangeN1": 12053
+          },
+          "tower_id": "h03E",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12100
+          },
+          "tower_id": "h03E",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动塔",
+      "tower_name": "暴击塔",
+      "level": "MAX",
+      "tower_id": "h03H",
+      "attack": "1300-1300",
+      "attack_type": "普通",
+      "attack_interval": "0.7",
+      "attack_range": "700",
+      "cost": "3400",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3711,
+            "Name": 3721,
+            "Ubertip": 3724
+          },
+          "tower_id": "h03H",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 12119,
+            "weapsOn": 12146,
+            "showUI1": 12138,
+            "atkType1": 12121,
+            "cool1": 12125,
+            "dice1": 12127,
+            "sides1": 12140,
+            "dmgplus1": 12129,
+            "rangeN1": 12134
+          },
+          "tower_id": "h03H",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12164
+          },
+          "tower_id": "h03H",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动进化结果",
+      "tower_name": "小熊猫塔（风）",
+      "level": "进化",
+      "tower_id": "h039",
+      "attack": "900-900",
+      "attack_type": "魔法",
+      "attack_interval": "0.5",
+      "attack_range": "800",
+      "cost": "20000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3579,
+            "Name": 3590,
+            "Ubertip": 3593
+          },
+          "tower_id": "h039",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 11892,
+            "weapsOn": 11918,
+            "showUI1": 11910,
+            "atkType1": 11894,
+            "cool1": 11897,
+            "dice1": 11899,
+            "sides1": 11912,
+            "dmgplus1": 11901,
+            "rangeN1": 11906
+          },
+          "tower_id": "h039",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 11991
+          },
+          "tower_id": "h039",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动进化结果",
+      "tower_name": "巫师塔（暗黑）",
+      "level": "进化",
+      "tower_id": "h05H",
+      "attack": "5200-5200",
+      "attack_type": "混乱",
+      "attack_interval": "1.5",
+      "attack_range": "800",
+      "cost": "20000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 4584,
+            "Name": 4595,
+            "Ubertip": 4598
+          },
+          "tower_id": "h05H",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 13762,
+            "weapsOn": 13789,
+            "showUI1": 13781,
+            "atkType1": 13764,
+            "cool1": 13767,
+            "dice1": 13769,
+            "sides1": 13783,
+            "dmgplus1": 13771,
+            "rangeN1": 13777
+          },
+          "tower_id": "h05H",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 13608
+          },
+          "tower_id": "h05H",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动进化结果",
+      "tower_name": "小熊猫塔（火）",
+      "level": "进化",
+      "tower_id": "h03D",
+      "attack": "900-900",
+      "attack_type": "穿刺",
+      "attack_interval": "0.5",
+      "attack_range": "700",
+      "cost": "20000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 3646,
+            "Name": 3657,
+            "Ubertip": 3660
+          },
+          "tower_id": "h03D",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 12012,
+            "weapsOn": 12035,
+            "showUI1": 12028,
+            "atkType1": 12014,
+            "cool1": 12017,
+            "dice1": 12019,
+            "sides1": 12030,
+            "dmgplus1": 12020,
+            "rangeN1": 12024
+          },
+          "tower_id": "h03D",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 12078
+          },
+          "tower_id": "h03D",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "group": "联动进化结果",
+      "tower_name": "巫师塔（光明）",
+      "level": "进化",
+      "tower_id": "h05G",
+      "attack": "2500-2500",
+      "attack_type": "普通",
+      "attack_interval": "0.5",
+      "attack_range": "800",
+      "cost": "20000",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 4568,
+            "Name": 4579,
+            "Ubertip": 4582
+          },
+          "tower_id": "h05G",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 13731,
+            "weapsOn": 13759,
+            "showUI1": 13750,
+            "atkType1": 13733,
+            "cool1": 13736,
+            "dice1": 13738,
+            "sides1": 13752,
+            "dmgplus1": 13740,
+            "rangeN1": 13746
+          },
+          "tower_id": "h05G",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "goldcost": 13587
+          },
+          "tower_id": "h05G",
+          "evidence_type": "object_data"
+        }
+      ]
+    }
+  ],
+  "skill_records": [
+    {
+      "tower_name": "萨满塔",
+      "skill_name": "致命一击",
+      "scope": "基础",
+      "actual_effect": "每次普通攻击有25%概率造成3倍伤害。",
+      "ability_ids": [
+        "A009"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "游戏说明写30%，对象实际值为25%。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 103,
+            "Art": 104,
+            "Buttonpos": 105,
+            "Name": 106,
+            "ResearchArt": 107,
+            "Researchbuttonpos": 108,
+            "Researchhotkey": 109,
+            "Researchtip": 110,
+            "Researchubertip": 111,
+            "Tip": 112,
+            "Ubertip": 113
+          },
+          "ability_id": "A009",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2386,
+            "code": 2387,
+            "checkDep": 2388,
+            "DataA1": 2389,
+            "DataB1": 2390,
+            "levels": 2391,
+            "reqLevel": 2392,
+            "targs1": 2393,
+            "targs2": 2394,
+            "targs3": 2395,
+            "targs4": 2396
+          },
+          "ability_id": "A009",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1053
+          },
+          "tower_id": "h00E",
+          "ability_id": "A009",
+          "evidence_type": "binding"
+        }
+      ]
+    },
+    {
+      "tower_name": "萨满塔",
+      "skill_name": "嗜血术",
+      "scope": "基础 / MAX",
+      "actual_effect": "基础：友军攻击速度+40%，持续10秒，冷却4秒，施法距离400。MAX：+60%，持续13秒，冷却3秒，施法距离600。对象中两级还各有10%移动速度加成。",
+      "ability_ids": [
+        "A074"
+      ],
+      "status": "PASS",
+      "needs_manual_review": false,
+      "notes": "",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 2525,
+            "Art": 2526,
+            "Buttonpos": 2527,
+            "Hotkey": 2528,
+            "Name": 2529,
+            "Order": 2530,
+            "Orderoff": 2531,
+            "Orderon": 2532,
+            "Tip": 2533,
+            "Ubertip": 2534,
+            "Unart": 2535,
+            "UnButtonpos": 2536,
+            "Unhotkey": 2537,
+            "Untip": 2538,
+            "Unubertip": 2539
+          },
+          "ability_id": "A074",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 5884,
+            "code": 5885,
+            "BuffID1": 5886,
+            "BuffID2": 5887,
+            "Cool1": 5888,
+            "Cool2": 5889,
+            "DataA1": 5890,
+            "DataA2": 5891,
+            "DataC1": 5892,
+            "DataC2": 5893,
+            "Dur1": 5894,
+            "Dur2": 5895,
+            "HeroDur1": 5896,
+            "HeroDur2": 5897,
+            "levels": 5898,
+            "priority": 5899,
+            "Rng1": 5900,
+            "Rng2": 5901,
+            "targs1": 5902,
+            "targs2": 5903,
+            "targs3": 5904,
+            "targs4": 5905
+          },
+          "ability_id": "A074",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1053
+          },
+          "tower_id": "h00E",
+          "ability_id": "A074",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "51021-51024",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "缓速塔",
+      "skill_name": "缓速",
+      "scope": "基础 / MAX",
+      "actual_effect": "说明文本：基础减速30%持续2.2秒；MAX减速48%持续3.8秒，并在攻击时附加2000点魔法伤害。MAX的2000伤害和100%触发值能在对象中确认。",
+      "ability_ids": [
+        "A07G"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "减速比例和持续时间只在中文说明中找到；脚本确认会生成缓速区域，但没有找到可直接对应30%/48%的自定义数值。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 2634,
+            "Art": 2635,
+            "Buttonpos": 2636,
+            "Name": 2637,
+            "Order": 2638,
+            "ResearchArt": 2639,
+            "Researchbuttonpos": 2640,
+            "Researchhotkey": 2641,
+            "Researchtip": 2642,
+            "Researchubertip": 2643,
+            "Tip": 2644,
+            "Ubertip": 2645
+          },
+          "ability_id": "A07G",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 6038,
+            "code": 6039,
+            "BuffID1": 6040,
+            "BuffID2": 6041,
+            "checkDep": 6042,
+            "DataA2": 6043,
+            "DataC2": 6044,
+            "levels": 6045,
+            "reqLevel": 6046,
+            "targs1": 6047,
+            "targs2": 6048,
+            "targs3": 6049,
+            "targs4": 6050
+          },
+          "ability_id": "A07G",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1074
+          },
+          "tower_id": "h00L",
+          "ability_id": "A07G",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "19442-19456",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "51015-51018",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "兽人塔",
+      "skill_name": "重击",
+      "scope": "基础",
+      "actual_effect": "每次普通攻击有10%概率附加1000点伤害并眩晕1秒。",
+      "ability_ids": [
+        "A025"
+      ],
+      "status": "PASS",
+      "needs_manual_review": false,
+      "notes": "",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 807,
+            "Art": 808,
+            "Buttonpos": 809,
+            "Name": 810,
+            "Order": 811,
+            "ResearchArt": 812,
+            "Researchbuttonpos": 813,
+            "Researchhotkey": 814,
+            "Researchtip": 815,
+            "Researchubertip": 816,
+            "Tip": 817,
+            "Ubertip": 818
+          },
+          "ability_id": "A025",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3404,
+            "code": 3405,
+            "BuffID1": 3406,
+            "checkDep": 3407,
+            "DataA1": 3408,
+            "DataC1": 3409,
+            "Dur1": 3410,
+            "HeroDur1": 3411,
+            "levels": 3412,
+            "reqLevel": 3413,
+            "targs1": 3414,
+            "targs2": 3415,
+            "targs3": 3416,
+            "targs4": 3417
+          },
+          "ability_id": "A025",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1068
+          },
+          "tower_id": "h00J",
+          "ability_id": "A025",
+          "evidence_type": "binding"
+        }
+      ]
+    },
+    {
+      "tower_name": "兽人塔",
+      "skill_name": "咆哮",
+      "scope": "基础 / MAX",
+      "actual_effect": "基础：100范围友军攻击力+55%，持续10秒，冷却12秒。MAX：对象实际范围150，攻击力+85%，持续12秒，冷却12秒。",
+      "ability_ids": [
+        "A079"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "MAX中文说明仍写范围100，对象实际值为150。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 2569,
+            "Animnames": 2570,
+            "Art": 2571,
+            "Buttonpos": 2572,
+            "CasterArt": 2573,
+            "Hotkey": 2574,
+            "Name": 2575,
+            "Order": 2576,
+            "Tip": 2577,
+            "Ubertip": 2578
+          },
+          "ability_id": "A079",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 5954,
+            "code": 5955,
+            "Area1": 5956,
+            "Area2": 5957,
+            "BuffID1": 5958,
+            "BuffID2": 5959,
+            "Cool1": 5960,
+            "Cool2": 5961,
+            "DataA1": 5962,
+            "DataA2": 5963,
+            "Dur1": 5964,
+            "Dur2": 5965,
+            "HeroDur1": 5966,
+            "HeroDur2": 5967,
+            "levels": 5968,
+            "targs1": 5969,
+            "targs2": 5970,
+            "targs3": 5971,
+            "targs4": 5972
+          },
+          "ability_id": "A079",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1068
+          },
+          "tower_id": "h00J",
+          "ability_id": "A079",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "19426-19429",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "51008-51011",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "驱逐塔",
+      "skill_name": "驱逐",
+      "scope": "基础 / MAX",
+      "actual_effect": "基础：200范围敌人移动速度+50%，持续5秒，冷却2秒，说明称80%概率遣返。MAX：移动速度+200%，持续10秒，冷却0.5秒；每次攻击另对200范围造成300点混乱攻击类型伤害，说明称95%概率遣返。",
+      "ability_ids": [
+        "A07E"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "80%/95%遣返概率目前来自游戏中文说明；300点范围伤害由脚本确认。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 2605,
+            "Art": 2606,
+            "Buttonpos": 2607,
+            "Hotkey": 2608,
+            "Name": 2609,
+            "Order": 2610,
+            "ResearchArt": 2611,
+            "Tip": 2612,
+            "Ubertip": 2613
+          },
+          "ability_id": "A07E",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 6003,
+            "code": 6004,
+            "Area1": 6005,
+            "Area2": 6006,
+            "BuffID1": 6007,
+            "BuffID2": 6008,
+            "checkDep": 6009,
+            "Cool1": 6010,
+            "Cool2": 6011,
+            "DataC1": 6012,
+            "DataC2": 6013,
+            "Dur1": 6014,
+            "Dur2": 6015,
+            "HeroDur1": 6016,
+            "HeroDur2": 6017,
+            "levels": 6018,
+            "Rng1": 6019,
+            "Rng2": 6020,
+            "targs1": 6021,
+            "targs2": 6022,
+            "targs3": 6023,
+            "targs4": 6024
+          },
+          "ability_id": "A07E",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1131
+          },
+          "tower_id": "h014",
+          "ability_id": "A07E",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "19431-19436",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "51028-51031",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "巫医塔",
+      "skill_name": "治疗守卫",
+      "scope": "基础 / MAX / 巫妖MAX",
+      "actual_effect": "基础：守卫存在12秒，冷却12秒，施法距离600；守卫每0.5秒造成150点伤害，范围200。MAX：守卫存在9秒，冷却9秒；每0.33秒造成1000点伤害，范围300。巫妖MAX：同一MAX守卫存在6秒，冷却4.5秒，施法距离800。",
+      "ability_ids": [
+        "A0C1",
+        "A0C4",
+        "A0C7"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "中文说明把守卫伤害写成每秒300/3000；对象实际保存为150/0.5秒和1000/0.33秒。伤害类型未在对象中找到，不能只按说明写成魔法。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 3803,
+            "Art": 3804,
+            "Buttonpos": 3805,
+            "Hotkey": 3806,
+            "Name": 3807,
+            "Order": 3808,
+            "Tip": 3809,
+            "Ubertip": 3810
+          },
+          "ability_id": "A0C1",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 7902,
+            "code": 7903,
+            "BuffID1": 7904,
+            "BuffID2": 7905,
+            "BuffID3": 7906,
+            "checkDep": 7907,
+            "Cool1": 7908,
+            "Cool2": 7909,
+            "Cool3": 7910,
+            "Dur1": 7911,
+            "Dur2": 7912,
+            "Dur3": 7913,
+            "HeroDur1": 7914,
+            "HeroDur2": 7915,
+            "HeroDur3": 7916,
+            "levels": 7917,
+            "Rng1": 7918,
+            "Rng2": 7919,
+            "Rng3": 7920,
+            "targs1": 7921,
+            "targs2": 7922,
+            "targs3": 7923,
+            "targs4": 7924,
+            "UnitID1": 7925,
+            "UnitID2": 7926,
+            "UnitID3": 7927
+          },
+          "ability_id": "A0C1",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 3835,
+            "Art": 3836,
+            "Buttonpos": 3837,
+            "Name": 3838,
+            "Tip": 3839,
+            "Ubertip": 3840
+          },
+          "ability_id": "A0C4",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 7972,
+            "code": 7973,
+            "Area1": 7974,
+            "BuffID1": 7975,
+            "DataA1": 7976,
+            "Dur1": 7977,
+            "HeroDur1": 7978,
+            "levels": 7979,
+            "targs1": 7980,
+            "targs2": 7981,
+            "targs3": 7982,
+            "targs4": 7983
+          },
+          "ability_id": "A0C4",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 3852,
+            "Art": 3853,
+            "Buttonpos": 3854,
+            "Name": 3855,
+            "Tip": 3856,
+            "Ubertip": 3857
+          },
+          "ability_id": "A0C7",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 7999,
+            "code": 8000,
+            "Area1": 8001,
+            "BuffID1": 8002,
+            "DataA1": 8003,
+            "Dur1": 8004,
+            "HeroDur1": 8005,
+            "levels": 8006,
+            "targs1": 8007,
+            "targs2": 8008,
+            "targs3": 8009,
+            "targs4": 8010
+          },
+          "ability_id": "A0C7",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1431
+          },
+          "tower_id": "h042",
+          "ability_id": "A0C1",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 680
+          },
+          "tower_id": "ohwd",
+          "ability_id": "A0C4",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 2762
+          },
+          "tower_id": "o001",
+          "ability_id": "A0C7",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "19941-19942",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "51035-51038",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "23718-23749",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "巫法塔",
+      "skill_name": "静止陷阱",
+      "scope": "基础 / MAX / 巫妖MAX",
+      "actual_effect": "基础：激活延迟1秒，作用范围200，眩晕2秒，冷却4.5秒。MAX：延迟0.5秒，作用范围300，眩晕3秒，冷却3.5秒。巫妖MAX：对象作用范围300、眩晕4秒、冷却3.5秒；激活延迟字段未保存。",
+      "ability_ids": [
+        "A01K"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "巫妖MAX中文说明写范围350和0秒激活，对象范围为300且激活延迟字段缺失。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 586,
+            "Art": 587,
+            "Buttonpos": 588,
+            "Hotkey": 589,
+            "Name": 590,
+            "Order": 591,
+            "Tip": 592,
+            "Ubertip": 593
+          },
+          "ability_id": "A01K",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3070,
+            "code": 3071,
+            "BuffID1": 3072,
+            "BuffID2": 3073,
+            "BuffID3": 3074,
+            "checkDep": 3075,
+            "Cool1": 3076,
+            "Cool2": 3077,
+            "Cool3": 3078,
+            "DataA1": 3079,
+            "DataA2": 3080,
+            "DataB1": 3081,
+            "DataB2": 3082,
+            "DataB3": 3083,
+            "DataC1": 3084,
+            "DataC2": 3085,
+            "DataC3": 3086,
+            "DataD1": 3087,
+            "DataD2": 3088,
+            "DataD3": 3089,
+            "Dur1": 3090,
+            "Dur2": 3091,
+            "Dur3": 3092,
+            "HeroDur1": 3093,
+            "HeroDur2": 3094,
+            "HeroDur3": 3095,
+            "levels": 3096,
+            "Rng1": 3097,
+            "Rng2": 3098,
+            "Rng3": 3099,
+            "targs1": 3100,
+            "targs2": 3101,
+            "targs3": 3102,
+            "targs4": 3103,
+            "UnitID1": 3104,
+            "UnitID2": 3105,
+            "UnitID3": 3106
+          },
+          "ability_id": "A01K",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1104
+          },
+          "tower_id": "h00V",
+          "ability_id": "A01K",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "19946-19947",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "51041-51044",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "23684-23715",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "巫术塔",
+      "skill_name": "死亡凋零",
+      "scope": "基础 / MAX / 巫妖MAX",
+      "actual_effect": "基础对象：250范围，每秒消耗4%生命，持续字段0.01秒，冷却10秒。MAX：300范围，每秒7%，持续1秒，冷却10秒。巫妖MAX：350范围，每秒10%，持续1秒，冷却8秒。",
+      "ability_ids": [
+        "A0CH"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "中文说明写基础800点初始伤害、5%和冷却12秒，MAX/巫妖MAX写10000点初始伤害；未找到巫术塔本体执行这些固定初始伤害的脚本，不能当作已确认实际伤害。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 3952,
+            "Animnames": 3953,
+            "Art": 3954,
+            "Buttonpos": 3955,
+            "Hotkey": 3956,
+            "Name": 3957,
+            "Order": 3958,
+            "ResearchArt": 3959,
+            "Researchbuttonpos": 3960,
+            "Researchhotkey": 3961,
+            "Researchtip": 3962,
+            "Researchubertip": 3963,
+            "Tip": 3964,
+            "Ubertip": 3965
+          },
+          "ability_id": "A0CH",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 8136,
+            "code": 8137,
+            "Area1": 8138,
+            "Area2": 8139,
+            "Area3": 8140,
+            "Area4": 8141,
+            "BuffID1": 8142,
+            "BuffID2": 8143,
+            "BuffID3": 8144,
+            "BuffID4": 8145,
+            "checkDep": 8146,
+            "Cool1": 8147,
+            "Cool2": 8148,
+            "Cool3": 8149,
+            "Cool4": 8150,
+            "DataA1": 8151,
+            "DataA2": 8152,
+            "DataA3": 8153,
+            "DataA4": 8154,
+            "Dur1": 8155,
+            "Dur2": 8156,
+            "Dur3": 8157,
+            "Dur4": 8158,
+            "EfctID1": 8159,
+            "EfctID2": 8160,
+            "EfctID3": 8161,
+            "EfctID4": 8162,
+            "HeroDur1": 8163,
+            "HeroDur2": 8164,
+            "HeroDur3": 8165,
+            "HeroDur4": 8166,
+            "levels": 8167,
+            "reqLevel": 8168,
+            "Rng1": 8169,
+            "Rng2": 8170,
+            "Rng3": 8171,
+            "Rng4": 8172,
+            "targs1": 8173,
+            "targs2": 8174,
+            "targs3": 8175,
+            "targs4": 8176
+          },
+          "ability_id": "A0CH",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1503
+          },
+          "tower_id": "h04S",
+          "ability_id": "A0CH",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "20550-20553",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "51054-51057",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "23785-23817",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "巫魔塔",
+      "skill_name": "恐惧之眼",
+      "scope": "基础 / MAX / 巫妖MAX",
+      "actual_effect": "基础召唤眼存在4秒；眼的实际减甲为60、范围120、减甲持续4秒。MAX召唤眼存在3秒；眼的对象实际减甲为100、范围120、减甲持续10秒。巫妖MAX仍使用MAX眼，召唤冷却缩短到2秒。",
+      "ability_ids": [
+        "A0C3",
+        "A0C2",
+        "A08U"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "中文说明写MAX减甲持续3秒，但被召唤眼的实际减甲能力保存为10秒；需要游戏内人工确认实际持续。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 3821,
+            "Art": 3822,
+            "Buttonpos": 3823,
+            "Hotkey": 3824,
+            "Name": 3825,
+            "Order": 3826,
+            "ResearchArt": 3827,
+            "Researchbuttonpos": 3828,
+            "Researchhotkey": 3829,
+            "Researchtip": 3830,
+            "Researchubertip": 3831,
+            "Tip": 3832,
+            "Ubertip": 3833
+          },
+          "ability_id": "A0C3",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 7942,
+            "code": 7943,
+            "BuffID1": 7944,
+            "BuffID2": 7945,
+            "BuffID3": 7946,
+            "checkDep": 7947,
+            "Cool1": 7948,
+            "Cool2": 7949,
+            "Cool3": 7950,
+            "DataA1": 7951,
+            "DataA2": 7952,
+            "DataA3": 7953,
+            "Dur1": 7954,
+            "Dur2": 7955,
+            "Dur3": 7956,
+            "HeroDur1": 7957,
+            "HeroDur2": 7958,
+            "HeroDur3": 7959,
+            "levels": 7960,
+            "reqLevel": 7961,
+            "Rng1": 7962,
+            "Rng2": 7963,
+            "Rng3": 7964,
+            "targs1": 7965,
+            "targs2": 7966,
+            "targs3": 7967,
+            "targs4": 7968,
+            "UnitID1": 7969,
+            "UnitID2": 7970,
+            "UnitID3": 7971
+          },
+          "ability_id": "A0C3",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 3812,
+            "Art": 3813,
+            "Buttonpos": 3814,
+            "Hotkey": 3815,
+            "Name": 3816,
+            "Order": 3817,
+            "Tip": 3818,
+            "Ubertip": 3819
+          },
+          "ability_id": "A0C2",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 7928,
+            "code": 7929,
+            "Area1": 7930,
+            "BuffID1": 7931,
+            "checkDep": 7932,
+            "Cool1": 7933,
+            "DataB1": 7934,
+            "Dur1": 7935,
+            "HeroDur1": 7936,
+            "levels": 7937,
+            "targs1": 7938,
+            "targs2": 7939,
+            "targs3": 7940,
+            "targs4": 7941
+          },
+          "ability_id": "A0C2",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 3084,
+            "Art": 3085,
+            "Buttonpos": 3086,
+            "Hotkey": 3087,
+            "Name": 3088,
+            "Order": 3089,
+            "Tip": 3090,
+            "Ubertip": 3091
+          },
+          "ability_id": "A08U",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 6808,
+            "code": 6809,
+            "Area1": 6810,
+            "BuffID1": 6811,
+            "checkDep": 6812,
+            "Cool1": 6813,
+            "DataB1": 6814,
+            "Dur1": 6815,
+            "HeroDur1": 6816,
+            "levels": 6817,
+            "targs1": 6818,
+            "targs2": 6819,
+            "targs3": 6820,
+            "targs4": 6821
+          },
+          "ability_id": "A08U",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1419
+          },
+          "tower_id": "h03Y",
+          "ability_id": "A0C3",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1919
+          },
+          "tower_id": "n00O",
+          "ability_id": "A0C2",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 2108
+          },
+          "tower_id": "n02H",
+          "ability_id": "A08U",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "19951-19952",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "51047-51050",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "23752-23782",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "冰霜塔",
+      "skill_name": "减速之冰",
+      "scope": "1 / 2 / 3 / MAX",
+      "actual_effect": "四级实际同时降低移动速度和攻击速度：20%/26%/32%/65%；持续5/6/7/10秒。",
+      "ability_ids": [
+        "A003",
+        "A005",
+        "A008",
+        "A046"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "中文说明只写移动减速且四级都写5秒；对象中还降低攻击速度，持续时间为5/6/7/10秒。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 42,
+            "Art": 43,
+            "Buttonpos": 44,
+            "Name": 45,
+            "Tip": 46,
+            "Ubertip": 47
+          },
+          "ability_id": "A003",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2293,
+            "code": 2294,
+            "BuffID1": 2295,
+            "DataB1": 2296,
+            "DataC1": 2297,
+            "Dur1": 2298,
+            "HeroDur1": 2299,
+            "levels": 2300,
+            "targs1": 2301,
+            "targs2": 2302,
+            "targs3": 2303,
+            "targs4": 2304
+          },
+          "ability_id": "A003",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 63,
+            "Art": 64,
+            "Buttonpos": 65,
+            "Name": 66,
+            "Tip": 67,
+            "Ubertip": 68
+          },
+          "ability_id": "A005",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2320,
+            "code": 2321,
+            "BuffID1": 2322,
+            "DataB1": 2323,
+            "DataC1": 2324,
+            "Dur1": 2325,
+            "HeroDur1": 2326,
+            "levels": 2327,
+            "targs1": 2328,
+            "targs2": 2329,
+            "targs3": 2330,
+            "targs4": 2331
+          },
+          "ability_id": "A005",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 96,
+            "Art": 97,
+            "Buttonpos": 98,
+            "Name": 99,
+            "Tip": 100,
+            "Ubertip": 101
+          },
+          "ability_id": "A008",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2374,
+            "code": 2375,
+            "BuffID1": 2376,
+            "DataB1": 2377,
+            "DataC1": 2378,
+            "Dur1": 2379,
+            "HeroDur1": 2380,
+            "levels": 2381,
+            "targs1": 2382,
+            "targs2": 2383,
+            "targs3": 2384,
+            "targs4": 2385
+          },
+          "ability_id": "A008",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 1524,
+            "Art": 1525,
+            "Buttonpos": 1526,
+            "Name": 1527,
+            "Tip": 1528,
+            "Ubertip": 1529
+          },
+          "ability_id": "A046",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 4560,
+            "code": 4561,
+            "BuffID1": 4562,
+            "DataA1": 4563,
+            "DataB1": 4564,
+            "DataC1": 4565,
+            "Dur1": 4566,
+            "HeroDur1": 4567,
+            "levels": 4568,
+            "targs1": 4569,
+            "targs2": 4570,
+            "targs3": 4571,
+            "targs4": 4572
+          },
+          "ability_id": "A046",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1338
+          },
+          "tower_id": "h032",
+          "ability_id": "A003",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1341
+          },
+          "tower_id": "h034",
+          "ability_id": "A005",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1335
+          },
+          "tower_id": "h030",
+          "ability_id": "A008",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1020
+          },
+          "tower_id": "h003",
+          "ability_id": "A046",
+          "evidence_type": "binding"
+        }
+      ]
+    },
+    {
+      "tower_name": "重击塔",
+      "skill_name": "重击",
+      "scope": "1 / 2 / 3 / MAX",
+      "actual_effect": "四级实际概率10%/15%/20%/25%，附加伤害1000/2000/3000/5000，均眩晕1秒。",
+      "ability_ids": [
+        "A025",
+        "A026",
+        "A027",
+        "A02B"
+      ],
+      "status": "PASS",
+      "needs_manual_review": false,
+      "notes": "",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 807,
+            "Art": 808,
+            "Buttonpos": 809,
+            "Name": 810,
+            "Order": 811,
+            "ResearchArt": 812,
+            "Researchbuttonpos": 813,
+            "Researchhotkey": 814,
+            "Researchtip": 815,
+            "Researchubertip": 816,
+            "Tip": 817,
+            "Ubertip": 818
+          },
+          "ability_id": "A025",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3404,
+            "code": 3405,
+            "BuffID1": 3406,
+            "checkDep": 3407,
+            "DataA1": 3408,
+            "DataC1": 3409,
+            "Dur1": 3410,
+            "HeroDur1": 3411,
+            "levels": 3412,
+            "reqLevel": 3413,
+            "targs1": 3414,
+            "targs2": 3415,
+            "targs3": 3416,
+            "targs4": 3417
+          },
+          "ability_id": "A025",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 820,
+            "Art": 821,
+            "Buttonpos": 822,
+            "Name": 823,
+            "Order": 824,
+            "ResearchArt": 825,
+            "Researchbuttonpos": 826,
+            "Researchhotkey": 827,
+            "Researchtip": 828,
+            "Researchubertip": 829,
+            "Tip": 830,
+            "Ubertip": 831
+          },
+          "ability_id": "A026",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3418,
+            "code": 3419,
+            "BuffID1": 3420,
+            "checkDep": 3421,
+            "DataA1": 3422,
+            "DataC1": 3423,
+            "Dur1": 3424,
+            "HeroDur1": 3425,
+            "levels": 3426,
+            "reqLevel": 3427,
+            "targs1": 3428,
+            "targs2": 3429,
+            "targs3": 3430,
+            "targs4": 3431
+          },
+          "ability_id": "A026",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 833,
+            "Art": 834,
+            "Buttonpos": 835,
+            "Name": 836,
+            "Order": 837,
+            "ResearchArt": 838,
+            "Researchbuttonpos": 839,
+            "Researchhotkey": 840,
+            "Researchtip": 841,
+            "Researchubertip": 842,
+            "Tip": 843,
+            "Ubertip": 844
+          },
+          "ability_id": "A027",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3432,
+            "code": 3433,
+            "BuffID1": 3434,
+            "checkDep": 3435,
+            "DataA1": 3436,
+            "DataC1": 3437,
+            "Dur1": 3438,
+            "HeroDur1": 3439,
+            "levels": 3440,
+            "reqLevel": 3441,
+            "targs1": 3442,
+            "targs2": 3443,
+            "targs3": 3444,
+            "targs4": 3445
+          },
+          "ability_id": "A027",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 846,
+            "Art": 847,
+            "Buttonpos": 848,
+            "Name": 849,
+            "Order": 850,
+            "ResearchArt": 851,
+            "Researchbuttonpos": 852,
+            "Researchhotkey": 853,
+            "Researchtip": 854,
+            "Researchubertip": 855,
+            "Tip": 856,
+            "Ubertip": 857
+          },
+          "ability_id": "A02B",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3446,
+            "code": 3447,
+            "BuffID1": 3448,
+            "checkDep": 3449,
+            "DataA1": 3450,
+            "DataC1": 3451,
+            "Dur1": 3452,
+            "HeroDur1": 3453,
+            "levels": 3454,
+            "reqLevel": 3455,
+            "targs1": 3456,
+            "targs2": 3457,
+            "targs3": 3458,
+            "targs4": 3459
+          },
+          "ability_id": "A02B",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1392
+          },
+          "tower_id": "h03O",
+          "ability_id": "A025",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1389
+          },
+          "tower_id": "h03N",
+          "ability_id": "A026",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1395
+          },
+          "tower_id": "h03P",
+          "ability_id": "A027",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1017
+          },
+          "tower_id": "h002",
+          "ability_id": "A02B",
+          "evidence_type": "binding"
+        }
+      ]
+    },
+    {
+      "tower_name": "腐蚀塔",
+      "skill_name": "腐蚀攻击",
+      "scope": "1 / 2 / 3 / MAX",
+      "actual_effect": "四级每次攻击降低目标护甲10/20/50/100点，均持续5秒。",
+      "ability_ids": [
+        "A020",
+        "A01Y",
+        "A01Z",
+        "A023"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "塔本体说明写3至80点，与四个当前能力对象的10/20/50/100不一致；一级能力还有额外强化等级，未混入普通四级链。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 787,
+            "Art": 788,
+            "Missileart": 789,
+            "MissileHoming": 790,
+            "Name": 791,
+            "Specialattach": 792,
+            "Targetattach": 793,
+            "Tip": 794,
+            "Ubertip": 795
+          },
+          "ability_id": "A020",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3365,
+            "code": 3366,
+            "BuffID1": 3367,
+            "BuffID2": 3368,
+            "BuffID3": 3369,
+            "BuffID4": 3370,
+            "DataB1": 3371,
+            "DataB2": 3372,
+            "DataB3": 3373,
+            "DataB4": 3374,
+            "DataE1": 3375,
+            "DataE2": 3376,
+            "DataE3": 3377,
+            "DataE4": 3378,
+            "Dur1": 3379,
+            "Dur2": 3380,
+            "Dur3": 3381,
+            "Dur4": 3382,
+            "HeroDur1": 3383,
+            "HeroDur2": 3384,
+            "HeroDur3": 3385,
+            "HeroDur4": 3386,
+            "levels": 3387,
+            "targs1": 3388,
+            "targs2": 3389,
+            "targs3": 3390,
+            "targs4": 3391
+          },
+          "ability_id": "A020",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "war3map.w3a",
+          "source_line": null,
+          "ability_id": "A020",
+          "evidence_type": "binary_object_data",
+          "fields": {
+            "Iarp": [
+              {
+                "level": "5",
+                "value": "140"
+              },
+              {
+                "level": "6",
+                "value": "160"
+              }
+            ]
+          },
+          "notes": "二进制对象文件没有文本行号"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 767,
+            "Art": 768,
+            "Missileart": 769,
+            "MissileHoming": 770,
+            "Name": 771,
+            "Specialattach": 772,
+            "Targetattach": 773,
+            "Tip": 774,
+            "Ubertip": 775
+          },
+          "ability_id": "A01Y",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3341,
+            "code": 3342,
+            "BuffID1": 3343,
+            "DataB1": 3344,
+            "DataE1": 3345,
+            "Dur1": 3346,
+            "HeroDur1": 3347,
+            "levels": 3348,
+            "targs1": 3349,
+            "targs2": 3350,
+            "targs3": 3351,
+            "targs4": 3352
+          },
+          "ability_id": "A01Y",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 777,
+            "Art": 778,
+            "Missileart": 779,
+            "MissileHoming": 780,
+            "Name": 781,
+            "Specialattach": 782,
+            "Targetattach": 783,
+            "Tip": 784,
+            "Ubertip": 785
+          },
+          "ability_id": "A01Z",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3353,
+            "code": 3354,
+            "BuffID1": 3355,
+            "DataB1": 3356,
+            "DataE1": 3357,
+            "Dur1": 3358,
+            "HeroDur1": 3359,
+            "levels": 3360,
+            "targs1": 3361,
+            "targs2": 3362,
+            "targs3": 3363,
+            "targs4": 3364
+          },
+          "ability_id": "A01Z",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 797,
+            "Art": 798,
+            "Missileart": 799,
+            "MissileHoming": 800,
+            "Name": 801,
+            "Specialattach": 802,
+            "Targetattach": 803,
+            "Tip": 804,
+            "Ubertip": 805
+          },
+          "ability_id": "A023",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3392,
+            "code": 3393,
+            "BuffID1": 3394,
+            "DataB1": 3395,
+            "DataE1": 3396,
+            "Dur1": 3397,
+            "HeroDur1": 3398,
+            "levels": 3399,
+            "targs1": 3400,
+            "targs2": 3401,
+            "targs3": 3402,
+            "targs4": 3403
+          },
+          "ability_id": "A023",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1350
+          },
+          "tower_id": "h037",
+          "ability_id": "A020",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1359
+          },
+          "tower_id": "h03A",
+          "ability_id": "A01Y",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1362
+          },
+          "tower_id": "h03B",
+          "ability_id": "A01Z",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1011
+          },
+          "tower_id": "h000",
+          "ability_id": "A023",
+          "evidence_type": "binding"
+        }
+      ]
+    },
+    {
+      "tower_name": "暴击塔",
+      "skill_name": "致命一击",
+      "scope": "1 / 2 / 3 / MAX",
+      "actual_effect": "四级实际均为25%概率，分别造成3/5/7/10倍伤害。",
+      "ability_ids": [
+        "A009",
+        "A02C",
+        "A02D",
+        "A05Q"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "四级中文说明均写30%，对象实际均为25%。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 103,
+            "Art": 104,
+            "Buttonpos": 105,
+            "Name": 106,
+            "ResearchArt": 107,
+            "Researchbuttonpos": 108,
+            "Researchhotkey": 109,
+            "Researchtip": 110,
+            "Researchubertip": 111,
+            "Tip": 112,
+            "Ubertip": 113
+          },
+          "ability_id": "A009",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2386,
+            "code": 2387,
+            "checkDep": 2388,
+            "DataA1": 2389,
+            "DataB1": 2390,
+            "levels": 2391,
+            "reqLevel": 2392,
+            "targs1": 2393,
+            "targs2": 2394,
+            "targs3": 2395,
+            "targs4": 2396
+          },
+          "ability_id": "A009",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 859,
+            "Art": 860,
+            "Buttonpos": 861,
+            "Name": 862,
+            "ResearchArt": 863,
+            "Researchbuttonpos": 864,
+            "Researchhotkey": 865,
+            "Researchtip": 866,
+            "Researchubertip": 867,
+            "Tip": 868,
+            "Ubertip": 869
+          },
+          "ability_id": "A02C",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3460,
+            "code": 3461,
+            "checkDep": 3462,
+            "DataA1": 3463,
+            "DataB1": 3464,
+            "levels": 3465,
+            "reqLevel": 3466,
+            "targs1": 3467,
+            "targs2": 3468,
+            "targs3": 3469,
+            "targs4": 3470
+          },
+          "ability_id": "A02C",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 871,
+            "Art": 872,
+            "Buttonpos": 873,
+            "Name": 874,
+            "ResearchArt": 875,
+            "Researchbuttonpos": 876,
+            "Researchhotkey": 877,
+            "Researchtip": 878,
+            "Researchubertip": 879,
+            "Tip": 880,
+            "Ubertip": 881
+          },
+          "ability_id": "A02D",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3471,
+            "code": 3472,
+            "checkDep": 3473,
+            "DataA1": 3474,
+            "DataB1": 3475,
+            "levels": 3476,
+            "reqLevel": 3477,
+            "targs1": 3478,
+            "targs2": 3479,
+            "targs3": 3480,
+            "targs4": 3481
+          },
+          "ability_id": "A02D",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 2031,
+            "Art": 2032,
+            "Buttonpos": 2033,
+            "Name": 2034,
+            "ResearchArt": 2035,
+            "Researchbuttonpos": 2036,
+            "Researchhotkey": 2037,
+            "Researchtip": 2038,
+            "Researchubertip": 2039,
+            "Tip": 2040,
+            "Ubertip": 2041
+          },
+          "ability_id": "A05Q",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 5227,
+            "code": 5228,
+            "checkDep": 5229,
+            "DataA1": 5230,
+            "DataB1": 5231,
+            "levels": 5232,
+            "reqLevel": 5233,
+            "targs1": 5234,
+            "targs2": 5235,
+            "targs3": 5236,
+            "targs4": 5237
+          },
+          "ability_id": "A05Q",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1383
+          },
+          "tower_id": "h03J",
+          "ability_id": "A009",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1377
+          },
+          "tower_id": "h03G",
+          "ability_id": "A02C",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1371
+          },
+          "tower_id": "h03E",
+          "ability_id": "A02D",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1380
+          },
+          "tower_id": "h03H",
+          "ability_id": "A05Q",
+          "evidence_type": "binding"
+        }
+      ]
+    },
+    {
+      "tower_name": "小熊猫塔（风）",
+      "skill_name": "进化后技能组",
+      "scope": "进化",
+      "actual_effect": "减速之冰同时降低目标65%移动速度和攻击速度，持续10秒；致命一击为25%概率5倍伤害；嗜血术四级均增加120%攻击速度，持续2.5/3/3.5/4秒，冷却6/5.5/5/4.5秒，施法距离150。嗜血术可消耗5木材逐级强化。",
+      "ability_ids": [
+        "A046",
+        "A02C",
+        "A0GM",
+        "A0GR"
+      ],
+      "status": "PASS",
+      "needs_manual_review": false,
+      "notes": "",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 1524,
+            "Art": 1525,
+            "Buttonpos": 1526,
+            "Name": 1527,
+            "Tip": 1528,
+            "Ubertip": 1529
+          },
+          "ability_id": "A046",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 4560,
+            "code": 4561,
+            "BuffID1": 4562,
+            "DataA1": 4563,
+            "DataB1": 4564,
+            "DataC1": 4565,
+            "Dur1": 4566,
+            "HeroDur1": 4567,
+            "levels": 4568,
+            "targs1": 4569,
+            "targs2": 4570,
+            "targs3": 4571,
+            "targs4": 4572
+          },
+          "ability_id": "A046",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 859,
+            "Art": 860,
+            "Buttonpos": 861,
+            "Name": 862,
+            "ResearchArt": 863,
+            "Researchbuttonpos": 864,
+            "Researchhotkey": 865,
+            "Researchtip": 866,
+            "Researchubertip": 867,
+            "Tip": 868,
+            "Ubertip": 869
+          },
+          "ability_id": "A02C",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3460,
+            "code": 3461,
+            "checkDep": 3462,
+            "DataA1": 3463,
+            "DataB1": 3464,
+            "levels": 3465,
+            "reqLevel": 3466,
+            "targs1": 3467,
+            "targs2": 3468,
+            "targs3": 3469,
+            "targs4": 3470
+          },
+          "ability_id": "A02C",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 5552,
+            "Art": 5553,
+            "Buttonpos": 5554,
+            "Hotkey": 5555,
+            "Name": 5556,
+            "Order": 5557,
+            "Orderoff": 5558,
+            "Orderon": 5559,
+            "Tip": 5560,
+            "Ubertip": 5561,
+            "Unart": 5562,
+            "UnButtonpos": 5563,
+            "Unhotkey": 5564,
+            "Untip": 5565,
+            "Unubertip": 5566
+          },
+          "ability_id": "A0GM",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 10598,
+            "code": 10599,
+            "BuffID1": 10600,
+            "BuffID2": 10601,
+            "BuffID3": 10602,
+            "BuffID4": 10603,
+            "Cool1": 10604,
+            "Cool2": 10605,
+            "Cool3": 10606,
+            "Cool4": 10607,
+            "DataA1": 10608,
+            "DataA2": 10609,
+            "DataA3": 10610,
+            "DataA4": 10611,
+            "DataC1": 10612,
+            "DataC2": 10613,
+            "DataC3": 10614,
+            "DataC4": 10615,
+            "Dur1": 10616,
+            "Dur2": 10617,
+            "Dur3": 10618,
+            "Dur4": 10619,
+            "HeroDur1": 10620,
+            "HeroDur2": 10621,
+            "HeroDur3": 10622,
+            "HeroDur4": 10623,
+            "levels": 10624,
+            "priority": 10625,
+            "Rng1": 10626,
+            "Rng2": 10627,
+            "Rng3": 10628,
+            "Rng4": 10629,
+            "targs1": 10630,
+            "targs2": 10631,
+            "targs3": 10632,
+            "targs4": 10633
+          },
+          "ability_id": "A0GM",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 5621,
+            "Art": 5622,
+            "Buttonpos": 5623,
+            "Hotkey": 5624,
+            "Name": 5625,
+            "Order": 5626,
+            "ResearchArt": 5627,
+            "Researchbuttonpos": 5628,
+            "Researchhotkey": 5629,
+            "Researchtip": 5630,
+            "Researchubertip": 5631,
+            "Tip": 5632,
+            "Ubertip": 5633
+          },
+          "ability_id": "A0GR",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 10730,
+            "code": 10731,
+            "BuffID1": 10732,
+            "checkDep": 10733,
+            "Cool1": 10734,
+            "DataA1": 10735,
+            "Dur1": 10736,
+            "HeroDur1": 10737,
+            "levels": 10738,
+            "reqLevel": 10739,
+            "targs1": 10740,
+            "targs2": 10741,
+            "targs3": 10742,
+            "targs4": 10743,
+            "UnitID1": 10744
+          },
+          "ability_id": "A0GR",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1356
+          },
+          "tower_id": "h039",
+          "ability_id": "A046",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1356
+          },
+          "tower_id": "h039",
+          "ability_id": "A02C",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1356
+          },
+          "tower_id": "h039",
+          "ability_id": "A0GM",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1356
+          },
+          "tower_id": "h039",
+          "ability_id": "A0GR",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "25212-25240",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "25253-25291",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "小熊猫塔（火）",
+      "skill_name": "进化后技能组",
+      "scope": "进化",
+      "actual_effect": "攻击降低目标180点护甲，持续5秒；咆哮共八级，100范围友军攻击力依次增加100%/110%/120%/130%/140%/150%/160%/170%，持续6秒，冷却依次为9/8.5/8/7.5/7/6.5/6/5.5秒。",
+      "ability_ids": [
+        "A0OX",
+        "A0GN"
+      ],
+      "status": "PASS",
+      "needs_manual_review": false,
+      "notes": "",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 8713,
+            "Art": 8714,
+            "Missileart": 8715,
+            "MissileHoming": 8716,
+            "Name": 8717,
+            "Specialattach": 8718,
+            "Targetattach": 8719,
+            "Tip": 8720,
+            "Ubertip": 8721
+          },
+          "ability_id": "A0OX",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 15030,
+            "code": 15031,
+            "BuffID1": 15032,
+            "DataB1": 15033,
+            "DataE1": 15034,
+            "Dur1": 15035,
+            "HeroDur1": 15036,
+            "levels": 15037,
+            "targs1": 15038,
+            "targs2": 15039,
+            "targs3": 15040,
+            "targs4": 15041
+          },
+          "ability_id": "A0OX",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 5568,
+            "Animnames": 5569,
+            "Art": 5570,
+            "Buttonpos": 5571,
+            "CasterArt": 5572,
+            "Hotkey": 5573,
+            "Name": 5574,
+            "Order": 5575,
+            "Tip": 5576,
+            "Ubertip": 5577
+          },
+          "ability_id": "A0GN",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 10634,
+            "code": 10635,
+            "Area1": 10636,
+            "Area2": 10637,
+            "Area3": 10638,
+            "Area4": 10639,
+            "BuffID1": 10640,
+            "BuffID2": 10641,
+            "BuffID3": 10642,
+            "BuffID4": 10643,
+            "Cool1": 10644,
+            "Cool2": 10645,
+            "Cool3": 10646,
+            "Cool4": 10647,
+            "DataA1": 10648,
+            "DataA2": 10649,
+            "DataA3": 10650,
+            "DataA4": 10651,
+            "Dur1": 10652,
+            "Dur2": 10653,
+            "Dur3": 10654,
+            "Dur4": 10655,
+            "HeroDur1": 10656,
+            "HeroDur2": 10657,
+            "HeroDur3": 10658,
+            "HeroDur4": 10659,
+            "levels": 10660,
+            "targs1": 10661,
+            "targs2": 10662,
+            "targs3": 10663,
+            "targs4": 10664
+          },
+          "ability_id": "A0GN",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "war3map.w3a",
+          "source_line": null,
+          "ability_id": "A0GN",
+          "evidence_type": "binary_object_data",
+          "fields": {
+            "acdn": [
+              {
+                "level": "5",
+                "value": "7"
+              },
+              {
+                "level": "6",
+                "value": "6.5"
+              },
+              {
+                "level": "7",
+                "value": "6"
+              },
+              {
+                "level": "8",
+                "value": "5.5"
+              }
+            ],
+            "Roa1": [
+              {
+                "level": "5",
+                "value": "1.4"
+              },
+              {
+                "level": "6",
+                "value": "1.5"
+              },
+              {
+                "level": "7",
+                "value": "1.6"
+              },
+              {
+                "level": "8",
+                "value": "1.7"
+              }
+            ]
+          },
+          "notes": "二进制对象文件没有文本行号"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1368
+          },
+          "tower_id": "h03D",
+          "ability_id": "A0OX",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1368
+          },
+          "tower_id": "h03D",
+          "ability_id": "A0GN",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "25253-25291",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "巫师塔（暗黑）",
+      "skill_name": "进化后技能组",
+      "scope": "进化",
+      "actual_effect": "每次攻击附加5000点伤害并眩晕0.5秒，作用范围220。中文说明另写降低40%移动速度持续3秒。",
+      "ability_ids": [
+        "A0KA"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "5000点伤害、100%触发、0.5秒眩晕和220范围能在对象中确认；40%减速和3秒持续只在中文说明中找到。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 6913,
+            "Art": 6914,
+            "Buttonpos": 6915,
+            "Name": 6916,
+            "Order": 6917,
+            "ResearchArt": 6918,
+            "Researchbuttonpos": 6919,
+            "Researchhotkey": 6920,
+            "Researchtip": 6921,
+            "Researchubertip": 6922,
+            "Tip": 6923,
+            "Ubertip": 6924
+          },
+          "ability_id": "A0KA",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 12493,
+            "code": 12494,
+            "Area1": 12495,
+            "BuffID1": 12496,
+            "checkDep": 12497,
+            "DataA1": 12498,
+            "DataC1": 12499,
+            "Dur1": 12500,
+            "HeroDur1": 12501,
+            "levels": 12502,
+            "reqLevel": 12503,
+            "targs1": 12504,
+            "targs2": 12505,
+            "targs3": 12506,
+            "targs4": 12507
+          },
+          "ability_id": "A0KA",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1566
+          },
+          "tower_id": "h05H",
+          "ability_id": "A0KA",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "19442-19456",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "25313-25357",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "tower_name": "巫师塔（光明）",
+      "skill_name": "进化后技能组",
+      "scope": "进化",
+      "actual_effect": "高级驱逐使200范围敌人移动速度增加20%，持续15秒，冷却1秒；中文说明称95%概率遣返。",
+      "ability_ids": [
+        "A0KB"
+      ],
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "进化塔本体说明写“技能暴击伤害”，但单位没有绑定暴击能力，也未找到对应暴击脚本，不能写成已确认暴击。95%遣返概率目前也只在中文说明中找到。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 6926,
+            "Art": 6927,
+            "Buttonpos": 6928,
+            "Hotkey": 6929,
+            "Name": 6930,
+            "Order": 6931,
+            "ResearchArt": 6932,
+            "Tip": 6933,
+            "Ubertip": 6934
+          },
+          "ability_id": "A0KB",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 12508,
+            "code": 12509,
+            "Area1": 12510,
+            "BuffID1": 12511,
+            "checkDep": 12512,
+            "Cool1": 12513,
+            "DataC1": 12514,
+            "Dur1": 12515,
+            "HeroDur1": 12516,
+            "levels": 12517,
+            "Rng1": 12518,
+            "targs1": 12519,
+            "targs2": 12520,
+            "targs3": 12521,
+            "targs4": 12522
+          },
+          "ability_id": "A0KB",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1563
+          },
+          "tower_id": "h05G",
+          "ability_id": "A0KB",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "19431-19436",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "25313-25357",
+          "evidence_type": "script_logic"
+        }
+      ]
+    }
+  ],
+  "link_records": [
+    {
+      "link_name": "辅助塔MAX天赋",
+      "inputs": [
+        "任一辅助塔",
+        "25木材"
+      ],
+      "result": "对应技能进入MAX档",
+      "actual_effect": "同一个天赋入口作用于8座辅助塔，每座只能激活一次。萨满、缓速、兽人、驱逐分别把嗜血、缓速、咆哮、驱逐升到第2级；巫医、巫法、巫魔分别把守卫、陷阱、恐惧之眼升到第2级；巫术直接把死亡凋零设为第3级。",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 1852,
+            "Art": 1853,
+            "Buttonpos": 1854,
+            "Hotkey": 1855,
+            "LightningEffect": 1856,
+            "Name": 1857,
+            "Order": 1858,
+            "Tip": 1859,
+            "Ubertip": 1860
+          },
+          "ability_id": "A053",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 4996,
+            "code": 4997,
+            "Area1": 4998,
+            "BuffID1": 4999,
+            "checkDep": 5000,
+            "Cool1": 5001,
+            "DataB1": 5002,
+            "Dur1": 5003,
+            "HeroDur1": 5004,
+            "levels": 5005,
+            "Rng1": 5006,
+            "targs1": 5007,
+            "targs2": 5008,
+            "targs3": 5009,
+            "targs4": 5010
+          },
+          "ability_id": "A053",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "50941-51057",
+          "evidence_type": "script_logic"
+        }
+      ]
+    },
+    {
+      "link_name": "萨满塔 + 冰霜塔MAX",
+      "inputs": [
+        "萨满塔",
+        "冰霜塔MAX",
+        "8000金币"
+      ],
+      "result": "小熊猫塔（风）",
+      "actual_effect": "消耗冰霜塔MAX并把萨满塔替换为小熊猫塔（风）。新塔攻击900、魔法类型、间隔0.5秒、射程800；保留65%冰霜减速和25%五倍暴击，并获得四级嗜血术：友军攻速+120%，持续2.5至4秒，冷却6至4.5秒。",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "war3map.j",
+          "source_lines": "25253-25291",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 5658,
+            "Art": 5659,
+            "Buttonpos": 5660,
+            "Hotkey": 5661,
+            "Name": 5662,
+            "Order": 5663,
+            "ResearchArt": 5664,
+            "Researchbuttonpos": 5665,
+            "Researchhotkey": 5666,
+            "Researchtip": 5667,
+            "Researchubertip": 5668,
+            "SpecialArt": 5669,
+            "Tip": 5670,
+            "Ubertip": 5671
+          },
+          "ability_id": "A0GU",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 10773,
+            "code": 10774,
+            "BuffID1": 10775,
+            "checkDep": 10776,
+            "Cool1": 10777,
+            "Dur1": 10778,
+            "HeroDur1": 10779,
+            "levels": 10780,
+            "reqLevel": 10781,
+            "Rng1": 10782,
+            "targs1": 10783,
+            "targs2": 10784,
+            "targs3": 10785,
+            "targs4": 10786,
+            "UnitID1": 10787
+          },
+          "ability_id": "A0GU",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 5552,
+            "Art": 5553,
+            "Buttonpos": 5554,
+            "Hotkey": 5555,
+            "Name": 5556,
+            "Order": 5557,
+            "Orderoff": 5558,
+            "Orderon": 5559,
+            "Tip": 5560,
+            "Ubertip": 5561,
+            "Unart": 5562,
+            "UnButtonpos": 5563,
+            "Unhotkey": 5564,
+            "Untip": 5565,
+            "Unubertip": 5566
+          },
+          "ability_id": "A0GM",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 10598,
+            "code": 10599,
+            "BuffID1": 10600,
+            "BuffID2": 10601,
+            "BuffID3": 10602,
+            "BuffID4": 10603,
+            "Cool1": 10604,
+            "Cool2": 10605,
+            "Cool3": 10606,
+            "Cool4": 10607,
+            "DataA1": 10608,
+            "DataA2": 10609,
+            "DataA3": 10610,
+            "DataA4": 10611,
+            "DataC1": 10612,
+            "DataC2": 10613,
+            "DataC3": 10614,
+            "DataC4": 10615,
+            "Dur1": 10616,
+            "Dur2": 10617,
+            "Dur3": 10618,
+            "Dur4": 10619,
+            "HeroDur1": 10620,
+            "HeroDur2": 10621,
+            "HeroDur3": 10622,
+            "HeroDur4": 10623,
+            "levels": 10624,
+            "priority": 10625,
+            "Rng1": 10626,
+            "Rng2": 10627,
+            "Rng3": 10628,
+            "Rng4": 10629,
+            "targs1": 10630,
+            "targs2": 10631,
+            "targs3": 10632,
+            "targs4": 10633
+          },
+          "ability_id": "A0GM",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 5621,
+            "Art": 5622,
+            "Buttonpos": 5623,
+            "Hotkey": 5624,
+            "Name": 5625,
+            "Order": 5626,
+            "ResearchArt": 5627,
+            "Researchbuttonpos": 5628,
+            "Researchhotkey": 5629,
+            "Researchtip": 5630,
+            "Researchubertip": 5631,
+            "Tip": 5632,
+            "Ubertip": 5633
+          },
+          "ability_id": "A0GR",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 10730,
+            "code": 10731,
+            "BuffID1": 10732,
+            "checkDep": 10733,
+            "Cool1": 10734,
+            "DataA1": 10735,
+            "Dur1": 10736,
+            "HeroDur1": 10737,
+            "levels": 10738,
+            "reqLevel": 10739,
+            "targs1": 10740,
+            "targs2": 10741,
+            "targs3": 10742,
+            "targs4": 10743,
+            "UnitID1": 10744
+          },
+          "ability_id": "A0GR",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "link_name": "缓速塔 + 重击塔MAX",
+      "inputs": [
+        "缓速塔",
+        "重击塔MAX",
+        "8000金币"
+      ],
+      "result": "巫师塔（暗黑）",
+      "actual_effect": "消耗重击塔MAX并把缓速塔替换为巫师塔（暗黑）。新塔攻击5200、混乱类型、间隔1.5秒、射程800、溅射范围220；每次攻击附加5000点伤害并眩晕0.5秒。中文说明另写40%范围减速持续3秒，但减速值未在自定义对象中找到。",
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "5000点伤害、100%触发、0.5秒眩晕和220范围能在对象中确认；40%减速和3秒持续只在中文说明中找到。",
+      "sources": [
+        {
+          "source_file": "war3map.j",
+          "source_lines": "25313-25357",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 6870,
+            "Art": 6871,
+            "Buttonpos": 6872,
+            "Hotkey": 6873,
+            "Name": 6874,
+            "Order": 6875,
+            "ResearchArt": 6876,
+            "Researchbuttonpos": 6877,
+            "Researchhotkey": 6878,
+            "Researchtip": 6879,
+            "Researchubertip": 6880,
+            "SpecialArt": 6881,
+            "Tip": 6882,
+            "Ubertip": 6883
+          },
+          "ability_id": "A0K7",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 12449,
+            "code": 12450,
+            "BuffID1": 12451,
+            "checkDep": 12452,
+            "Cool1": 12453,
+            "Dur1": 12454,
+            "HeroDur1": 12455,
+            "levels": 12456,
+            "reqLevel": 12457,
+            "Rng1": 12458,
+            "targs1": 12459,
+            "targs2": 12460,
+            "targs3": 12461,
+            "targs4": 12462,
+            "UnitID1": 12463
+          },
+          "ability_id": "A0K7",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 6913,
+            "Art": 6914,
+            "Buttonpos": 6915,
+            "Name": 6916,
+            "Order": 6917,
+            "ResearchArt": 6918,
+            "Researchbuttonpos": 6919,
+            "Researchhotkey": 6920,
+            "Researchtip": 6921,
+            "Researchubertip": 6922,
+            "Tip": 6923,
+            "Ubertip": 6924
+          },
+          "ability_id": "A0KA",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 12493,
+            "code": 12494,
+            "Area1": 12495,
+            "BuffID1": 12496,
+            "checkDep": 12497,
+            "DataA1": 12498,
+            "DataC1": 12499,
+            "Dur1": 12500,
+            "HeroDur1": 12501,
+            "levels": 12502,
+            "reqLevel": 12503,
+            "targs1": 12504,
+            "targs2": 12505,
+            "targs3": 12506,
+            "targs4": 12507
+          },
+          "ability_id": "A0KA",
+          "evidence_type": "object_data"
+        }
+      ]
+    },
+    {
+      "link_name": "兽人塔 + 腐蚀塔MAX",
+      "inputs": [
+        "兽人塔",
+        "腐蚀塔MAX",
+        "8000金币"
+      ],
+      "result": "小熊猫塔（火）",
+      "actual_effect": "消耗腐蚀塔MAX并把兽人塔替换为小熊猫塔（火）。新塔攻击900、穿刺类型、间隔0.5秒、射程700；攻击降低180点护甲持续5秒，并获得八级咆哮：100范围友军攻击力+100%至+170%，持续6秒，冷却9至5.5秒。",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "war3map.j",
+          "source_lines": "25253-25291",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 5643,
+            "Art": 5644,
+            "Buttonpos": 5645,
+            "Hotkey": 5646,
+            "Name": 5647,
+            "Order": 5648,
+            "ResearchArt": 5649,
+            "Researchbuttonpos": 5650,
+            "Researchhotkey": 5651,
+            "Researchtip": 5652,
+            "Researchubertip": 5653,
+            "SpecialArt": 5654,
+            "Tip": 5655,
+            "Ubertip": 5656
+          },
+          "ability_id": "A0GT",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 10758,
+            "code": 10759,
+            "BuffID1": 10760,
+            "checkDep": 10761,
+            "Cool1": 10762,
+            "Dur1": 10763,
+            "HeroDur1": 10764,
+            "levels": 10765,
+            "reqLevel": 10766,
+            "Rng1": 10767,
+            "targs1": 10768,
+            "targs2": 10769,
+            "targs3": 10770,
+            "targs4": 10771,
+            "UnitID1": 10772
+          },
+          "ability_id": "A0GT",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 8713,
+            "Art": 8714,
+            "Missileart": 8715,
+            "MissileHoming": 8716,
+            "Name": 8717,
+            "Specialattach": 8718,
+            "Targetattach": 8719,
+            "Tip": 8720,
+            "Ubertip": 8721
+          },
+          "ability_id": "A0OX",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 15030,
+            "code": 15031,
+            "BuffID1": 15032,
+            "DataB1": 15033,
+            "DataE1": 15034,
+            "Dur1": 15035,
+            "HeroDur1": 15036,
+            "levels": 15037,
+            "targs1": 15038,
+            "targs2": 15039,
+            "targs3": 15040,
+            "targs4": 15041
+          },
+          "ability_id": "A0OX",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 5568,
+            "Animnames": 5569,
+            "Art": 5570,
+            "Buttonpos": 5571,
+            "CasterArt": 5572,
+            "Hotkey": 5573,
+            "Name": 5574,
+            "Order": 5575,
+            "Tip": 5576,
+            "Ubertip": 5577
+          },
+          "ability_id": "A0GN",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 10634,
+            "code": 10635,
+            "Area1": 10636,
+            "Area2": 10637,
+            "Area3": 10638,
+            "Area4": 10639,
+            "BuffID1": 10640,
+            "BuffID2": 10641,
+            "BuffID3": 10642,
+            "BuffID4": 10643,
+            "Cool1": 10644,
+            "Cool2": 10645,
+            "Cool3": 10646,
+            "Cool4": 10647,
+            "DataA1": 10648,
+            "DataA2": 10649,
+            "DataA3": 10650,
+            "DataA4": 10651,
+            "Dur1": 10652,
+            "Dur2": 10653,
+            "Dur3": 10654,
+            "Dur4": 10655,
+            "HeroDur1": 10656,
+            "HeroDur2": 10657,
+            "HeroDur3": 10658,
+            "HeroDur4": 10659,
+            "levels": 10660,
+            "targs1": 10661,
+            "targs2": 10662,
+            "targs3": 10663,
+            "targs4": 10664
+          },
+          "ability_id": "A0GN",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "war3map.w3a",
+          "source_line": null,
+          "ability_id": "A0GN",
+          "evidence_type": "binary_object_data",
+          "fields": {
+            "acdn": [
+              {
+                "level": "5",
+                "value": "7"
+              },
+              {
+                "level": "6",
+                "value": "6.5"
+              },
+              {
+                "level": "7",
+                "value": "6"
+              },
+              {
+                "level": "8",
+                "value": "5.5"
+              }
+            ],
+            "Roa1": [
+              {
+                "level": "5",
+                "value": "1.4"
+              },
+              {
+                "level": "6",
+                "value": "1.5"
+              },
+              {
+                "level": "7",
+                "value": "1.6"
+              },
+              {
+                "level": "8",
+                "value": "1.7"
+              }
+            ]
+          },
+          "notes": "二进制对象文件没有文本行号"
+        },
+        {
+          "source_file": "war3map.w3a",
+          "ability_id": "A0GN",
+          "evidence_type": "binary_object_data"
+        }
+      ]
+    },
+    {
+      "link_name": "驱逐塔 + 暴击塔MAX",
+      "inputs": [
+        "驱逐塔",
+        "暴击塔MAX",
+        "8000金币"
+      ],
+      "result": "巫师塔（光明）",
+      "actual_effect": "消耗暴击塔MAX并把驱逐塔替换为巫师塔（光明）。新塔攻击2500、普通类型、间隔0.5秒、射程800、溅射范围200；高级驱逐使200范围敌人移动速度+20%持续15秒，冷却1秒，中文说明称95%概率遣返。",
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "sources": [
+        {
+          "source_file": "war3map.j",
+          "source_lines": "25313-25357",
+          "evidence_type": "script_logic"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 6885,
+            "Art": 6886,
+            "Buttonpos": 6887,
+            "Hotkey": 6888,
+            "Name": 6889,
+            "Order": 6890,
+            "ResearchArt": 6891,
+            "Researchbuttonpos": 6892,
+            "Researchhotkey": 6893,
+            "Researchtip": 6894,
+            "Researchubertip": 6895,
+            "SpecialArt": 6896,
+            "Tip": 6897,
+            "Ubertip": 6898
+          },
+          "ability_id": "A0K8",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 12464,
+            "code": 12465,
+            "BuffID1": 12466,
+            "checkDep": 12467,
+            "Cool1": 12468,
+            "Dur1": 12469,
+            "HeroDur1": 12470,
+            "levels": 12471,
+            "reqLevel": 12472,
+            "Rng1": 12473,
+            "targs1": 12474,
+            "targs2": 12475,
+            "targs3": 12476,
+            "targs4": 12477,
+            "UnitID1": 12478
+          },
+          "ability_id": "A0K8",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 6926,
+            "Art": 6927,
+            "Buttonpos": 6928,
+            "Hotkey": 6929,
+            "Name": 6930,
+            "Order": 6931,
+            "ResearchArt": 6932,
+            "Tip": 6933,
+            "Ubertip": 6934
+          },
+          "ability_id": "A0KB",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 12508,
+            "code": 12509,
+            "Area1": 12510,
+            "BuffID1": 12511,
+            "checkDep": 12512,
+            "Cool1": 12513,
+            "DataC1": 12514,
+            "Dur1": 12515,
+            "HeroDur1": 12516,
+            "levels": 12517,
+            "Rng1": 12518,
+            "targs1": 12519,
+            "targs2": 12520,
+            "targs3": 12521,
+            "targs4": 12522
+          },
+          "ability_id": "A0KB",
+          "evidence_type": "object_data"
+        }
+      ],
+      "notes": "进化塔本体说明写“技能暴击伤害”，但新单位未绑定暴击能力，也未找到对应暴击脚本，不能写成已确认暴击。"
+    },
+    {
+      "link_name": "冰霜/重击/腐蚀/暴击 + 深渊塔",
+      "inputs": [
+        "四座联动塔任意等级",
+        "深渊塔"
+      ],
+      "result": "深渊咆哮范围伤害",
+      "actual_effect": "四座塔发起普通攻击时，只要玩家拥有深渊塔，脚本就对目标周围100范围造成“90 × 联动塔阶段值 × 深渊系数”伤害。联动塔1/2/3/MAX阶段值为1/2/3/4；深渊刚建成系数1，升级为2/3/MAX后系数4/6/8。腐蚀为穿刺、重击为混乱、冰霜为魔法、暴击为普通攻击类型。",
+      "status": "WARNING",
+      "needs_manual_review": true,
+      "sources": [
+        {
+          "source_file": "war3map.j",
+          "source_lines": "18692-18768",
+          "evidence_type": "script_damage"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "19398-19401",
+          "evidence_type": "trigger_registration"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "21573-21694",
+          "evidence_type": "stage_assignment"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "22028-22049",
+          "evidence_type": "construction_assignment"
+        }
+      ],
+      "notes": "塔本体旧说明写10%至18%概率、250至450范围；当前实际脚本没有这个随机门槛，范围固定100。暴击塔的Bingo条件组合还存在优先级风险，不能按说明直接写成30%秒杀，需游戏内核对。"
+    },
+    {
+      "link_name": "四座联动塔MAX天赋 + 深渊塔",
+      "inputs": [
+        "任一联动塔MAX",
+        "10木材",
+        "深渊塔"
+      ],
+      "result": "强化深渊联动",
+      "actual_effect": "激活后联动塔阶段值改为5；腐蚀、冰霜、重击额外获得50%攻击速度，暴击额外获得15%攻击速度。深渊联动伤害有20%概率改为无视护甲。深渊MAX时单次联动伤害为3600。",
+      "status": "PASS",
+      "needs_manual_review": false,
+      "sources": [
+        {
+          "source_file": "war3map.j",
+          "source_lines": "51499-51533",
+          "evidence_type": "talent_logic"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_lines": "18692-18740",
+          "evidence_type": "script_damage"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 37,
+    "warning": 16,
+    "fail": 0,
+    "manual_review": 16
+  }
+}

@@ -1,0 +1,192 @@
+import { useEffect, useRef } from 'react';
+
+interface Particle {
+  x: number;
+  y: number;
+  radius: number;
+  velocityX: number;
+  velocityY: number;
+  alpha: number;
+  phase: number;
+  amber: boolean;
+}
+
+function seededRandom(seed = 0x51a7c0de) {
+  let value = seed >>> 0;
+  return () => {
+    value = (value * 1_664_525 + 1_013_904_223) >>> 0;
+    return value / 0x1_0000_0000;
+  };
+}
+
+function createParticles(width: number, height: number): Particle[] {
+  const random = seededRandom();
+  const count = Math.max(46, Math.min(108, Math.round((width * height) / 13_500)));
+  return Array.from({ length: count }, (_, index) => ({
+    x: random() * width,
+    y: random() * height,
+    radius: 0.65 + random() * 1.25,
+    velocityX: (random() - 0.5) * 0.12,
+    velocityY: -0.035 - random() * 0.11,
+    alpha: 0.2 + random() * 0.46,
+    phase: random() * Math.PI * 2,
+    amber: index % 9 === 0,
+    }));
+}
+
+export function TechnologyParticleField() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let context: CanvasRenderingContext2D | null = null;
+    try {
+      context = canvas.getContext('2d');
+    } catch {
+      return;
+    }
+    if (!context) return;
+
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    let width = 0;
+    let height = 0;
+    let particles: Particle[] = [];
+    let animationFrame = 0;
+
+    const resize = () => {
+      const bounds = canvas.getBoundingClientRect();
+      width = Math.max(1, bounds.width || window.innerWidth);
+      height = Math.max(1, bounds.height || window.innerHeight);
+      const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      particles = createParticles(width, height);
+    };
+
+    const drawHudLayer = (time: number) => {
+      const primaryX = width * 0.79;
+      const primaryY = height * 0.31;
+      const rotation = time * 0.00008;
+
+      context.save();
+      context.translate(primaryX, primaryY);
+      context.rotate(rotation);
+      for (let ringIndex = 0; ringIndex < 3; ringIndex += 1) {
+        const radius = 88 + ringIndex * 42;
+        context.beginPath();
+        context.setLineDash(ringIndex === 1 ? [3, 10] : [18, 13]);
+        context.strokeStyle = ringIndex === 2
+          ? 'rgba(255, 173, 50, 0.13)'
+          : `rgba(56, 216, 255, ${0.18 - ringIndex * 0.035})`;
+        context.lineWidth = ringIndex === 0 ? 1.1 : 0.75;
+        context.arc(0, 0, radius, ringIndex * 0.72, Math.PI * (1.25 + ringIndex * 0.17));
+        context.stroke();
+      }
+      context.setLineDash([]);
+      context.beginPath();
+      context.strokeStyle = 'rgba(56, 216, 255, 0.12)';
+      context.moveTo(-230, 0);
+      context.lineTo(230, 0);
+      context.moveTo(0, -230);
+      context.lineTo(0, 230);
+      context.stroke();
+      context.restore();
+
+      const scanX = (time * 0.045) % (width + 240) - 120;
+      const scanGradient = context.createLinearGradient(scanX - 95, 0, scanX + 95, 0);
+      scanGradient.addColorStop(0, 'rgba(56, 216, 255, 0)');
+      scanGradient.addColorStop(0.5, 'rgba(56, 216, 255, 0.055)');
+      scanGradient.addColorStop(1, 'rgba(56, 216, 255, 0)');
+      context.fillStyle = scanGradient;
+      context.fillRect(scanX - 95, 0, 190, height);
+      context.fillStyle = 'rgba(137, 237, 255, 0.18)';
+      context.fillRect(scanX, 0, 0.7, height);
+
+      for (let streamIndex = 0; streamIndex < 5; streamIndex += 1) {
+        const speed = 0.035 + streamIndex * 0.008;
+        const x = (time * speed + streamIndex * 267) % (width + 300) - 150;
+        const y = height * (0.15 + streamIndex * 0.17);
+        const amber = streamIndex === 3;
+        const color = amber ? '255, 173, 50' : '56, 216, 255';
+        const trail = context.createLinearGradient(x - 120, y, x + 12, y);
+        trail.addColorStop(0, `rgba(${color}, 0)`);
+        trail.addColorStop(1, `rgba(${color}, 0.28)`);
+        context.fillStyle = trail;
+        context.fillRect(x - 120, y, 132, 1);
+        context.fillStyle = `rgba(${color}, 0.72)`;
+        context.shadowColor = `rgba(${color}, 0.8)`;
+        context.shadowBlur = 9;
+        context.fillRect(x + 8, y - 2, 4, 4);
+        context.shadowBlur = 0;
+      }
+    };
+
+    const draw = (time: number, move: boolean) => {
+      context.clearRect(0, 0, width, height);
+      drawHudLayer(time);
+
+      for (let index = 0; index < particles.length; index += 1) {
+        const particle = particles[index];
+        if (!particle) continue;
+        if (move) {
+          particle.x += particle.velocityX;
+          particle.y += particle.velocityY;
+          if (particle.y < -8) particle.y = height + 8;
+          if (particle.x < -8) particle.x = width + 8;
+          if (particle.x > width + 8) particle.x = -8;
+        }
+
+        const pulse = 0.62 + Math.sin(time * 0.00075 + particle.phase) * 0.38;
+        const alpha = particle.alpha * pulse;
+        const color = particle.amber ? '255, 173, 50' : '56, 216, 255';
+        context.beginPath();
+        context.fillStyle = `rgba(${color}, ${alpha})`;
+        context.shadowColor = `rgba(${color}, ${Math.min(alpha + 0.15, 0.8)})`;
+        context.shadowBlur = particle.amber ? 8 : 6;
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      context.shadowBlur = 0;
+      for (let leftIndex = 0; leftIndex < particles.length; leftIndex += 1) {
+        const left = particles[leftIndex];
+        if (!left) continue;
+        for (let rightIndex = leftIndex + 1; rightIndex < particles.length; rightIndex += 1) {
+          const right = particles[rightIndex];
+          if (!right) continue;
+          const deltaX = left.x - right.x;
+          const deltaY = left.y - right.y;
+          const distanceSquared = deltaX * deltaX + deltaY * deltaY;
+          if (distanceSquared > 9_600) continue;
+          const strength = (1 - distanceSquared / 9_600) * 0.075;
+          context.beginPath();
+          context.strokeStyle = `rgba(56, 216, 255, ${strength})`;
+          context.lineWidth = 0.55;
+          context.moveTo(left.x, left.y);
+          context.lineTo(right.x, right.y);
+          context.stroke();
+        }
+      }
+    };
+
+    const animate = (time: number) => {
+      draw(time, true);
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    resize();
+    if (reducedMotion) draw(0, false);
+    else animationFrame = window.requestAnimationFrame(animate);
+    window.addEventListener('resize', resize);
+
+    return () => {
+      window.removeEventListener('resize', resize);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
+  return <canvas className="technology-particle-field" ref={canvasRef} aria-hidden="true" />;
+}

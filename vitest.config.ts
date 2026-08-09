@@ -1,0 +1,22 @@
+import { defineConfig } from 'vitest/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const rootDirectory = path.dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig({
+  root: rootDirectory,
+  resolve: {
+    alias: {
+      '@': path.join(rootDirectory, 'src'),
+    },
+  },
+  test: {
+    environment: 'node',
+    globals: true,
+    setupFiles: [path.join(rootDirectory, 'src/test/setup.ts')],
+    coverage: {
+      reporter: ['text', 'html'],
+    },
+  },
+});

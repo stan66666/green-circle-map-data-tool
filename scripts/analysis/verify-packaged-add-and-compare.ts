@@ -1,0 +1,231 @@
+import { randomUUID } from 'node:crypto';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+
+import { openDatabase } from '../../src/database/connection/database.js';
+import { ClassifiedTowerService } from '../../src/modules/classified-towers/services/classified-tower-service.js';
+import { ComparisonService } from '../../src/modules/comparison/services/comparison-service.js';
+import { GrowthTowerRepository } from '../../src/modules/growth-towers/repository/growth-tower-repository.js';
+import { HeroTowerRepository } from '../../src/modules/hero-towers/repository/hero-tower-repository.js';
+import { MapRepository } from '../../src/modules/maps/repository/map-repository.js';
+import { MapArtifactService } from '../../src/modules/maps/services/map-artifact-service.js';
+import { PythonMapArtifactRunner } from '../../src/modules/maps/services/map-artifact-runner.js';
+import { refreshPackagedMapArtifacts } from '../../src/modules/maps/services/packaged-artifact-refresh-service.js';
+import { MapFileService } from '../../src/modules/maps/services/map-file-service.js';
+import { MapService } from '../../src/modules/maps/services/map-service.js';
+import { MapTowerCatalogSyncService } from '../../src/modules/maps/services/map-tower-catalog-sync-service.js';
+import { synchronizePackagedBaseline } from '../../src/modules/maps/services/packaged-map-role-service.js';
+
+async function findPackagedRoot(projectRoot: string): Promise<string> {
+  const configuredRoot = process.env.GREEN_CIRCLE_PACKAGED_ROOT;
+  if (configuredRoot) return path.resolve(configuredRoot);
+  const releaseRoot = path.join(projectRoot, '.packaging', 'release');
+  const candidates = await Promise.all(
+    (await readdir(releaseRoot))
+      .filter((name) => name.endsWith('Windows-x64'))
+      .map(async (name) => ({
+        name,
+        modifiedAt: (await stat(path.join(releaseRoot, name))).mtimeMs,
+      })),
+  );
+  const latest = candidates.sort((left, right) => right.modifiedAt - left.modifiedAt)[0];
+  if (!latest) throw new Error('没有找到打包版目录');
+  return path.join(releaseRoot, latest.name);
+}
+
+async function main(): Promise<void> {
+  const projectRoot = process.cwd();
+  const packagedRoot = await findPackagedRoot(projectRoot);
+  const seedRoot = path.join(packagedRoot, 'resources', 'seed-app-data');
+  const parserExecutable = path.join(packagedRoot, 'resources', 'parser', 'green-circle-parser.exe');
+  const externalMapPath = process.env.GREEN_CIRCLE_PACKAGE_VERIFY_MAP;
+  if (!externalMapPath) throw new Error('缺少朋友版真实添加验收地图');
+  const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), 'green-circle-packaged-compare-'));
+  const runtimeRoot = path.join(temporaryRoot, 'app_data');
+  const databasePath = path.join(runtimeRoot, 'database', 'green-circle.db');
+  const mapsRoot = path.join(runtimeRoot, 'maps');
+  const parserConfig = JSON.parse(
+    await readFile(path.join(projectRoot, 'config', 'map-parser.json'), 'utf8'),
+  ) as { parserVersion: string; profileSchemaVersion: number };
+  const bundledManifest = JSON.parse(
+    await readFile(path.join(seedRoot, 'bundled-maps.json'), 'utf8'),
+  ) as { baselineMapId: string; baselineHash: string; bundledMapIds: string[] };
+
+  try {
+    await cp(seedRoot, runtimeRoot, { recursive: true });
+    const baselineMapId = bundledManifest.baselineMapId;
+    const upgradeManifestPath = path.join(
+      runtimeRoot, 'maps', baselineMapId, 'artifacts', 'manifest.json',
+    );
+    const legacyManifest = JSON.parse(await readFile(upgradeManifestPath, 'utf8')) as {
+      parserVersion: string;
+    };
+    legacyManifest.parserVersion = 'legacy-test';
+    await writeFile(upgradeManifestPath, JSON.stringify(legacyManifest), 'utf8');
+    const refreshReport = await refreshPackagedMapArtifacts({
+      runtimeRoot,
+      seedRoot,
+      parserVersion: parserConfig.parserVersion,
+      profileSchemaVersion: parserConfig.profileSchemaVersion,
+    });
+    if (!refreshReport.refreshed.includes(baselineMapId) || refreshReport.failed.length > 0) {
+      throw new Error('朋友版旧解析缓存自动升级验收失败');
+    }
+
+    const legacyRuntimeRoot = path.join(temporaryRoot, 'legacy-app-data');
+    const legacyDatabasePath = path.join(legacyRuntimeRoot, 'database', 'green-circle.db');
+    const legacySourceDatabase = process.env.GREEN_CIRCLE_PACKAGE_LEGACY_DB ??
+      path.join(projectRoot, 'app_data', 'database', 'green-circle.db');
+    await mkdir(path.dirname(legacyDatabasePath), { recursive: true });
+    await cp(legacySourceDatabase, legacyDatabasePath);
+    const legacyDatabase = openDatabase(legacyDatabasePath);
+    let legacyUpgradeResult: { visibleMaps: number; internalMaps: number; duplicateReleased: boolean };
+    try {
+      const legacyRepository = new MapRepository(legacyDatabase);
+      await synchronizePackagedBaseline({
+        database: legacyDatabase,
+        repository: legacyRepository,
+        runtimeRoot: legacyRuntimeRoot,
+        seedRoot,
+      });
+      const legacyMapService = new MapService({
+        repository: legacyRepository,
+        inspectFile: (filePath) => new MapFileService(
+          path.join(legacyRuntimeRoot, 'maps'),
+        ).inspect(filePath),
+        createDataDirectory: async () => '',
+        storeMapFile: async () => '',
+        removeDataDirectory: async () => undefined,
+        createId: randomUUID,
+        now: () => new Date().toISOString(),
+      });
+      const legacyPreview = await legacyMapService.prepareMap(externalMapPath);
+      const duplicateReleased = legacyPreview.status !== 'duplicate' &&
+        legacyPreview.status !== 'archived-duplicate';
+      const remainingBundledHistory = legacyRepository.getByIds(
+        bundledManifest.bundledMapIds.filter((mapId) => mapId !== baselineMapId),
+        'withArchived',
+      ).size;
+      const internalMaps = legacyRepository.listInternalMaps().length;
+      const equivalentUserBaseline = legacyRepository.findByHash(
+        bundledManifest.baselineHash,
+      );
+      legacyUpgradeResult = {
+        visibleMaps: legacyRepository.listUserMaps().length,
+        internalMaps,
+        duplicateReleased,
+      };
+      if (
+        remainingBundledHistory !== 0 ||
+        internalMaps > 1 ||
+        (internalMaps === 0 && (equivalentUserBaseline?.dataRole ?? 'user') !== 'user') ||
+        !legacyUpgradeResult.duplicateReleased
+      ) throw new Error('旧朋友版历史地图清理或同哈希重新添加验收失败');
+    } finally {
+      legacyDatabase.close();
+    }
+
+    const database = openDatabase(databasePath);
+    try {
+      const repository = new MapRepository(database);
+      const baseline = repository.getById(baselineMapId, 'withArchived');
+      if (!baseline || baseline.dataRole !== 'baseline') {
+        throw new Error('朋友版内置数据基座身份错误');
+      }
+      repository.updateStoragePaths(
+        baseline.id,
+        path.join(mapsRoot, baseline.id),
+        null,
+      );
+      const fileService = new MapFileService(mapsRoot);
+      const mapService = new MapService({
+        repository,
+        inspectFile: (filePath) => fileService.inspect(filePath),
+        createDataDirectory: (mapId) => fileService.createDataDirectory(mapId),
+        storeMapFile: (mapId, file) => fileService.storeMapFile(mapId, file),
+        removeDataDirectory: (mapId) => fileService.removeDataDirectory(mapId),
+        createId: randomUUID,
+        now: () => new Date().toISOString(),
+      });
+      if (mapService.listMaps().length !== 0 || mapService.listDataMaps()[0]?.id !== baseline.id) {
+        throw new Error('朋友版初始地图库不是空库或数据基座不可读');
+      }
+
+      const preview = await mapService.prepareMap(externalMapPath);
+      const added = await mapService.confirmMap({
+        pendingId: preview.pendingId,
+        mode: preview.existingSeriesId ? 'new-version' : 'new-map',
+        version: preview.file.name,
+      });
+      const catalogSync = new MapTowerCatalogSyncService({
+        database,
+        maps: repository,
+        heroes: new HeroTowerRepository(database),
+        growth: new GrowthTowerRepository(database),
+        createId: randomUUID,
+        now: () => new Date().toISOString(),
+      });
+      const comparison = new ComparisonService({
+        repository,
+        expectedParserVersion: parserConfig.parserVersion,
+        expectedProfileSchemaVersion: parserConfig.profileSchemaVersion,
+      });
+      const artifactService = new MapArtifactService({
+        repository,
+        runner: new PythonMapArtifactRunner({ pythonExecutable: parserExecutable }),
+        parserVersion: parserConfig.parserVersion,
+        profileSchemaVersion: parserConfig.profileSchemaVersion,
+        log: (entry) => console.error('[artifact]', entry),
+        onArtifactReady: (map) => catalogSync.syncMap(map).then(() => undefined),
+        validateReadyArtifact: (map) => comparison.assertMapReadyForComparison(map),
+      });
+      const parseResult = await artifactService.ensureParsed(added.id, true);
+      const report = await comparison.compare({
+        baselineMapId: baseline.id,
+        currentMapId: added.id,
+      });
+      const options = await comparison.listComparableMaps();
+      const statuses = await artifactService.listStatuses();
+      const classified = await new ClassifiedTowerService(repository).getComparableMapData(added.id);
+      if (
+        mapService.listMaps().map((map) => map.id).join(',') !== added.id ||
+        options.filter((map) => map.isInternalBaseline).length !== 1 ||
+        options.filter((map) => !map.isInternalBaseline).length !== 1 ||
+        statuses.map((status) => status.mapId).join(',') !== added.id
+      ) throw new Error('朋友版基座与用户地图库隔离验收失败');
+
+      console.log(JSON.stringify({
+        temporaryRoot,
+        packagedRoot,
+        baselineVersion: baseline.version,
+        addedMapId: added.id,
+        addedMapHash: added.fileHash,
+        visibleUserMapCount: mapService.listMaps().length,
+        internalBaselineCount: options.filter((map) => map.isInternalBaseline).length,
+        parseStatus: parseResult.status,
+        parseCounts: parseResult.counts,
+        classifiedTowerCount: classified.summary.displayTowerCount,
+        comparisonSummary: report.summary,
+        monsterSummary: report.monsterSummary,
+        classifiedTowerSummary: report.classifiedTowerSummary,
+        packagedArtifactRefresh: refreshReport,
+        legacyUpgrade: legacyUpgradeResult,
+      }, null, 2));
+    } finally {
+      database.close();
+    }
+  } catch (error) {
+    console.error('[packaged-add-and-compare-failed]', JSON.stringify({
+      temporaryRoot,
+      message: error instanceof Error ? error.message : String(error),
+    }));
+    process.exitCode = 1;
+  } finally {
+    if (process.env.KEEP_PACKAGED_COMPARE_TEMP !== '1') {
+      await rm(temporaryRoot, { recursive: true, force: true });
+    }
+  }
+}
+
+await main();

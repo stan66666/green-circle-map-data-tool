@@ -1,0 +1,735 @@
+{
+  "schema_version": 1,
+  "audit_type": "original_tower_level_one_and_maximum_attack_data",
+  "classification": "原始塔",
+  "map": {
+    "mapId": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+    "mapSha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+    "sourceFile": "qcloud_20192932.w3x",
+    "parsedAt": "2026-07-21T20:56:04+00:00",
+    "parserVersion": "20"
+  },
+  "scope": {
+    "tower_count": 8,
+    "record_count": 16,
+    "fields": [
+      "攻击力",
+      "攻击类型",
+      "攻击间隔",
+      "攻击范围"
+    ],
+    "levels": [
+      "1级",
+      "满级"
+    ]
+  },
+  "tower_links": [
+    {
+      "tower_name": "群攻塔",
+      "level_one_unit_id": "h004",
+      "maximum_unit_id": "h00K",
+      "upgrade_source": {
+        "source_file": "Units__CampaignUnitStrings.txt",
+        "source_line": 1734
+      }
+    },
+    {
+      "tower_name": "毒塔",
+      "level_one_unit_id": "h00N",
+      "maximum_unit_id": "h01J",
+      "upgrade_source": {
+        "source_file": "Units__CampaignUnitStrings.txt",
+        "source_line": 2048
+      }
+    },
+    {
+      "tower_name": "混乱塔",
+      "level_one_unit_id": "h01O",
+      "maximum_unit_id": "h019",
+      "upgrade_source": {
+        "source_file": "Units__CampaignUnitStrings.txt",
+        "source_line": 2658
+      }
+    },
+    {
+      "tower_name": "破坏塔",
+      "level_one_unit_id": "h01P",
+      "maximum_unit_id": "h01T",
+      "upgrade_source": {
+        "source_file": "Units__CampaignUnitStrings.txt",
+        "source_line": 2675
+      }
+    },
+    {
+      "tower_name": "箭塔",
+      "level_one_unit_id": "n019",
+      "maximum_unit_id": "n01G",
+      "upgrade_source": {
+        "source_file": "Units__CampaignUnitStrings.txt",
+        "source_line": 6809
+      }
+    },
+    {
+      "tower_name": "闪电塔",
+      "level_one_unit_id": "n01C",
+      "maximum_unit_id": "n01J",
+      "upgrade_source": {
+        "source_file": "Units__CampaignUnitStrings.txt",
+        "source_line": 6850
+      }
+    },
+    {
+      "tower_name": "通灵塔",
+      "level_one_unit_id": "n01D",
+      "maximum_unit_id": "n01N",
+      "upgrade_source": {
+        "source_file": "Units__CampaignUnitStrings.txt",
+        "source_line": 6864
+      }
+    },
+    {
+      "tower_name": "牛头塔",
+      "level_one_unit_id": "n02B",
+      "maximum_unit_id": "n02E",
+      "upgrade_source": {
+        "source_file": "Units__CampaignUnitStrings.txt",
+        "source_line": 7287
+      }
+    }
+  ],
+  "records": [
+    {
+      "classification": "原始塔",
+      "tower_name": "群攻塔",
+      "level": "1级",
+      "unit_id": "h004",
+      "unit_name": "群攻塔1级",
+      "enabled_weapon_slot": 1,
+      "attack_min": 130,
+      "attack_max": 130,
+      "attack": "130",
+      "attack_type": "普通",
+      "attack_interval": "1.2",
+      "range": "900",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 9090,
+          "dmgplus1": 9071,
+          "dice1": 9069,
+          "sides1": 9083,
+          "atkType1": 9063,
+          "cool1": 9067,
+          "rangeN1": 9077
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 1730
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "群攻塔",
+      "level": "满级",
+      "unit_id": "h00K",
+      "unit_name": "群攻塔Max",
+      "enabled_weapon_slot": 1,
+      "attack_min": 3000,
+      "attack_max": 3000,
+      "attack": "3000",
+      "attack_type": "普通",
+      "attack_interval": "0.5",
+      "range": "900",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 9509,
+          "dmgplus1": 9490,
+          "dice1": 9488,
+          "sides1": 9502,
+          "atkType1": 9482,
+          "cool1": 9486,
+          "rangeN1": 9496
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 1996
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "毒塔",
+      "level": "1级",
+      "unit_id": "h00N",
+      "unit_name": "毒塔1级",
+      "enabled_weapon_slot": 1,
+      "attack_min": 60,
+      "attack_max": 60,
+      "attack": "60",
+      "attack_type": "穿刺",
+      "attack_interval": "0.2",
+      "range": "900",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 9583,
+          "dmgplus1": 9572,
+          "dice1": 9571,
+          "sides1": 9579,
+          "atkType1": 9567,
+          "cool1": 9570,
+          "rangeN1": 9575
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 2044
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "毒塔",
+      "level": "满级",
+      "unit_id": "h01J",
+      "unit_name": "毒塔Max",
+      "enabled_weapon_slot": 1,
+      "attack_min": 4000,
+      "attack_max": 4000,
+      "attack": "4000",
+      "attack_type": "穿刺",
+      "attack_interval": "0.2",
+      "range": "900",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 10369,
+          "dmgplus1": 10357,
+          "dice1": 10356,
+          "sides1": 10364,
+          "atkType1": 10353,
+          "cool1": 10355,
+          "rangeN1": 10360
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 2571
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "混乱塔",
+      "level": "1级",
+      "unit_id": "h01O",
+      "unit_name": "混乱塔1级",
+      "enabled_weapon_slot": 1,
+      "attack_min": 100,
+      "attack_max": 100,
+      "attack": "100",
+      "attack_type": "混乱",
+      "attack_interval": "0.48",
+      "range": "900",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 10512,
+          "dmgplus1": 10495,
+          "dice1": 10493,
+          "sides1": 10506,
+          "atkType1": 10487,
+          "cool1": 10491,
+          "rangeN1": 10500
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 2654
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "混乱塔",
+      "level": "满级",
+      "unit_id": "h019",
+      "unit_name": "混乱塔MAX",
+      "enabled_weapon_slot": 1,
+      "attack_min": 6400,
+      "attack_max": 6400,
+      "attack": "6400",
+      "attack_type": "混乱",
+      "attack_interval": "0.4",
+      "range": "900",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 10110,
+          "dmgplus1": 10093,
+          "dice1": 10091,
+          "sides1": 10104,
+          "atkType1": 10085,
+          "cool1": 10089,
+          "rangeN1": 10098
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 2403
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "破坏塔",
+      "level": "1级",
+      "unit_id": "h01P",
+      "unit_name": "破坏塔",
+      "enabled_weapon_slot": 1,
+      "attack_min": 140,
+      "attack_max": 140,
+      "attack": "140",
+      "attack_type": "魔法",
+      "attack_interval": "1.4",
+      "range": "1200",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 10541,
+          "dmgplus1": 10523,
+          "dice1": 10521,
+          "sides1": 10534,
+          "atkType1": 10517,
+          "cool1": 10519,
+          "rangeN1": 10528
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 2671
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "破坏塔",
+      "level": "满级",
+      "unit_id": "h01T",
+      "unit_name": "破坏塔 max",
+      "enabled_weapon_slot": 1,
+      "attack_min": 8000,
+      "attack_max": 8000,
+      "attack": "8000",
+      "attack_type": "魔法",
+      "attack_interval": "1",
+      "range": "1200",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 10647,
+          "dmgplus1": 10629,
+          "dice1": 10627,
+          "sides1": 10640,
+          "atkType1": 10623,
+          "cool1": 10625,
+          "rangeN1": 10634
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 2735
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "箭塔",
+      "level": "1级",
+      "unit_id": "n019",
+      "unit_name": "箭塔",
+      "enabled_weapon_slot": 1,
+      "attack_min": 160,
+      "attack_max": 160,
+      "attack": "160",
+      "attack_type": "穿刺",
+      "attack_interval": "1",
+      "range": "800",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 17056,
+          "dmgplus1": 17045,
+          "dice1": 17044,
+          "sides1": 17052,
+          "atkType1": 17040,
+          "cool1": 17043,
+          "rangeN1": 17048
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 6805
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "箭塔",
+      "level": "满级",
+      "unit_id": "n01G",
+      "unit_name": "箭塔MAX",
+      "enabled_weapon_slot": 1,
+      "attack_min": 8200,
+      "attack_max": 8200,
+      "attack": "8200",
+      "attack_type": "穿刺",
+      "attack_interval": "0.6",
+      "range": "800",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 17194,
+          "dmgplus1": 17183,
+          "dice1": 17182,
+          "sides1": 17190,
+          "atkType1": 17178,
+          "cool1": 17181,
+          "rangeN1": 17186
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 6902
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "闪电塔",
+      "level": "1级",
+      "unit_id": "n01C",
+      "unit_name": "闪电塔",
+      "enabled_weapon_slot": 1,
+      "attack_min": 120,
+      "attack_max": 120,
+      "attack": "120",
+      "attack_type": "魔法",
+      "attack_interval": "0.5",
+      "range": "900",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 17112,
+          "dmgplus1": 17101,
+          "dice1": 17100,
+          "sides1": 17108,
+          "atkType1": 17096,
+          "cool1": 17099,
+          "rangeN1": 17104
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 6846
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "闪电塔",
+      "level": "满级",
+      "unit_id": "n01J",
+      "unit_name": "闪电塔MAX",
+      "enabled_weapon_slot": 1,
+      "attack_min": 3000,
+      "attack_max": 3000,
+      "attack": "3000",
+      "attack_type": "魔法",
+      "attack_interval": "0.2",
+      "range": "900",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 17254,
+          "dmgplus1": 17243,
+          "dice1": 17242,
+          "sides1": 17250,
+          "atkType1": 17238,
+          "cool1": 17241,
+          "rangeN1": 17246
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 6943
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "通灵塔",
+      "level": "1级",
+      "unit_id": "n01D",
+      "unit_name": "通灵塔",
+      "enabled_weapon_slot": 1,
+      "attack_min": 60,
+      "attack_max": 60,
+      "attack": "60",
+      "attack_type": "普通",
+      "attack_interval": "1.1",
+      "range": "700",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 17134,
+          "dmgplus1": 17121,
+          "dice1": 17120,
+          "sides1": 17129,
+          "atkType1": 17116,
+          "cool1": 17119,
+          "rangeN1": 17125
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 6860
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "通灵塔",
+      "level": "满级",
+      "unit_id": "n01N",
+      "unit_name": "通灵塔MAX",
+      "enabled_weapon_slot": 1,
+      "attack_min": 5000,
+      "attack_max": 5000,
+      "attack": "5000",
+      "attack_type": "普通",
+      "attack_interval": "0.6",
+      "range": "700",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 17342,
+          "dmgplus1": 17329,
+          "dice1": 17328,
+          "sides1": 17337,
+          "atkType1": 17324,
+          "cool1": 17327,
+          "rangeN1": 17333
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 6998
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "牛头塔",
+      "level": "1级",
+      "unit_id": "n02B",
+      "unit_name": "牛头塔",
+      "enabled_weapon_slot": 1,
+      "attack_min": 200,
+      "attack_max": 200,
+      "attack": "200",
+      "attack_type": "混乱",
+      "attack_interval": "1.95",
+      "range": "500",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 17808,
+          "dmgplus1": 17797,
+          "dice1": 17796,
+          "sides1": 17804,
+          "atkType1": 17793,
+          "cool1": 17795,
+          "rangeN1": 17800
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 7283
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    },
+    {
+      "classification": "原始塔",
+      "tower_name": "牛头塔",
+      "level": "满级",
+      "unit_id": "n02E",
+      "unit_name": "牛头塔MAX",
+      "enabled_weapon_slot": 1,
+      "attack_min": 9500,
+      "attack_max": 9500,
+      "attack": "9500",
+      "attack_type": "混乱",
+      "attack_interval": "1.5",
+      "range": "500",
+      "source": {
+        "source_file": "Units__UnitWeapons.slk",
+        "source_lines": {
+          "weapsOn": 17868,
+          "dmgplus1": 17857,
+          "dice1": 17856,
+          "sides1": 17864,
+          "atkType1": 17852,
+          "cool1": 17855,
+          "rangeN1": 17860
+        },
+        "name_source_file": "Units__CampaignUnitStrings.txt",
+        "name_source_line": 7325
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "map_source_file": "qcloud_20192932.w3x",
+      "audit_status": "PASS",
+      "needs_manual_review": false
+    }
+  ],
+  "existing_profile_mismatches": [
+    {
+      "tower_name": "群攻塔",
+      "level": "1级",
+      "field": "攻击力",
+      "existing_profile_value": "90-111",
+      "raw_enabled_weapon_value": "130",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "群攻塔",
+      "level": "1级",
+      "field": "攻击类型",
+      "existing_profile_value": "攻城",
+      "raw_enabled_weapon_value": "普通",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "群攻塔",
+      "level": "1级",
+      "field": "攻击间隔",
+      "existing_profile_value": "2.5",
+      "raw_enabled_weapon_value": "1.2",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "群攻塔",
+      "level": "1级",
+      "field": "攻击范围",
+      "existing_profile_value": "800",
+      "raw_enabled_weapon_value": "900",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "混乱塔",
+      "level": "1级",
+      "field": "攻击力",
+      "existing_profile_value": "3-4",
+      "raw_enabled_weapon_value": "100",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "混乱塔",
+      "level": "1级",
+      "field": "攻击类型",
+      "existing_profile_value": "攻城",
+      "raw_enabled_weapon_value": "混乱",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "混乱塔",
+      "level": "1级",
+      "field": "攻击间隔",
+      "existing_profile_value": "1",
+      "raw_enabled_weapon_value": "0.48",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "混乱塔",
+      "level": "1级",
+      "field": "攻击范围",
+      "existing_profile_value": "800",
+      "raw_enabled_weapon_value": "900",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "破坏塔",
+      "level": "1级",
+      "field": "攻击力",
+      "existing_profile_value": "680-680",
+      "raw_enabled_weapon_value": "140",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "破坏塔",
+      "level": "1级",
+      "field": "攻击类型",
+      "existing_profile_value": "混乱",
+      "raw_enabled_weapon_value": "魔法",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "破坏塔",
+      "level": "1级",
+      "field": "攻击间隔",
+      "existing_profile_value": "0.5",
+      "raw_enabled_weapon_value": "1.4",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    },
+    {
+      "tower_name": "破坏塔",
+      "level": "1级",
+      "field": "攻击范围",
+      "existing_profile_value": "900",
+      "raw_enabled_weapon_value": "1200",
+      "reason": "旧档案未按 weapsOn 过滤未启用的第二攻击栏"
+    }
+  ],
+  "summary": {
+    "pass": 16,
+    "warning": 0,
+    "fail": 0,
+    "manual_review": 0,
+    "existing_profile_mismatch_count": 12
+  }
+}

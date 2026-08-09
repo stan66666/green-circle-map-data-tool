@@ -1,0 +1,213 @@
+import { describe, expect, it } from 'vitest';
+
+import type { TowerComparisonReport } from '../../types/comparison.js';
+import { buildAnnouncementAudit } from '../announcement-audit-service.js';
+
+const towerReport: TowerComparisonReport = {
+  baselineLabel: '旧地图',
+  currentLabel: '新地图',
+  summary: { total: 3, added: 0, removed: 0, modified: 3, uncertain: 0, unchanged: 0 },
+  towers: [
+    {
+      towerName: '月之女神',
+      category: '英雄塔',
+      status: 'modified',
+      changes: [
+        {
+          scope: '技能',
+          skillName: '精灵守卫',
+          field: '伤害',
+          oldValue: '智力×3',
+          newValue: '智力×智力＋攻击力×4',
+          kind: 'modified',
+          direction: 'neutral',
+          note: null,
+        },
+      ],
+    },
+    {
+      towerName: '图腾',
+      category: '英雄塔',
+      status: 'modified',
+      changes: [
+        {
+          scope: '技能',
+          skillName: '传送',
+          field: '触发概率',
+          oldValue: '技能等级×12%',
+          newValue: '技能等级×25%',
+          kind: 'modified',
+          direction: 'buff',
+          note: null,
+        },
+      ],
+    },
+    {
+      towerName: '剑圣塔1级',
+      category: '成长塔',
+      status: 'modified',
+      changes: [
+        {
+          scope: '塔',
+          skillName: null,
+          field: '基础攻击',
+          oldValue: '80-100',
+          newValue: '100-130',
+          kind: 'modified',
+          direction: 'buff',
+          note: null,
+        },
+      ],
+    },
+  ],
+};
+
+describe('announcement audit service', () => {
+  it('links vague announcement lines to the complete actual tower changes', () => {
+    const result = buildAnnouncementAudit({
+      announcement: {
+        schemaVersion: 1,
+        mapSha256: 'a'.repeat(64),
+        sourceFile: 'war3map.w3i',
+        sourceField: 'loadingScreenText',
+        sourceFileSha256: 'b'.repeat(64),
+        w3iFormatVersion: 25,
+        noticeFound: true,
+        title: '更新简介',
+        rawText: '【更新简介】\n1.月之女神加强\n2.图腾塔加强',
+        entries: [
+          { index: 1, text: '月之女神加强' },
+          { index: 2, text: '图腾塔加强' },
+        ],
+      },
+      towerReport,
+      monsterReport: { summary: { baselineTotal: 0, currentTotal: 0, comparable: 0, added: 0, removed: 0, modified: 0, unchanged: 0 }, monsters: [] },
+      isLikelyAdjacentVersion: true,
+    });
+
+    expect(result.checks[0]).toMatchObject({ status: 'matched', mentionedEntities: ['月之女神'] });
+    expect(result.checks[0].actualChanges[0]).toMatchObject({
+      entityName: '月之女神',
+      field: '伤害',
+      oldValue: '智力×3',
+      newValue: '智力×智力＋攻击力×4',
+    });
+    expect(result.unannouncedTowerNames).toEqual(['剑圣塔1级']);
+  });
+
+  it('keeps every actual change when the map has no announcement', () => {
+    const result = buildAnnouncementAudit({
+      announcement: null,
+      towerReport,
+      monsterReport: { summary: { baselineTotal: 0, currentTotal: 0, comparable: 0, added: 0, removed: 0, modified: 0, unchanged: 0 }, monsters: [] },
+      isLikelyAdjacentVersion: false,
+    });
+
+    expect(result.noticeFound).toBe(false);
+    expect(result.unannouncedTowerNames).toEqual(['月之女神', '图腾', '剑圣塔1级']);
+    expect(result.actualComparisonPreserved).toBe(true);
+  });
+
+  it('marks an unchanged line copied from the baseline announcement as carried over', () => {
+    const announcement = {
+      schemaVersion: 1 as const,
+      mapSha256: 'a'.repeat(64),
+      sourceFile: 'war3map.w3i' as const,
+      sourceField: 'loadingScreenText' as const,
+      sourceFileSha256: 'b'.repeat(64),
+      w3iFormatVersion: 25,
+      noticeFound: true,
+      title: '更新简介',
+      rawText: '1.月之女神加强',
+      entries: [{ index: 1, text: '月之女神加强' }],
+    };
+    const unchangedReport: TowerComparisonReport = {
+      baselineLabel: '旧地图',
+      currentLabel: '新地图',
+      summary: { total: 1, added: 0, removed: 0, modified: 0, uncertain: 0, unchanged: 1 },
+      towers: [{ towerName: '月之女神', category: '英雄塔', status: 'unchanged', changes: [] }],
+    };
+
+    const result = buildAnnouncementAudit({
+      announcement,
+      baselineAnnouncement: announcement,
+      towerReport: unchangedReport,
+      monsterReport: { summary: { baselineTotal: 0, currentTotal: 0, comparable: 0, added: 0, removed: 0, modified: 0, unchanged: 0 }, monsters: [] },
+      isLikelyAdjacentVersion: true,
+    });
+
+    expect(result.checks[0]?.status).toBe('carried_over');
+  });
+
+  it('公告中的相同或被完整包含的改动只展示一条', () => {
+    const duplicateReport: TowerComparisonReport = {
+      baselineLabel: '旧地图',
+      currentLabel: '新地图',
+      summary: { total: 1, added: 0, removed: 0, modified: 1, uncertain: 0, unchanged: 0 },
+      towers: [{
+        towerName: '猛犸',
+        category: '英雄塔',
+        status: 'modified',
+        changes: [
+          {
+            scope: '技能',
+            skillName: '雷霆',
+            field: '实际效果',
+            oldValue: '降低30%-60%移动速度；降低30%移动速度；造成100点伤害',
+            newValue: '降低30%-60%移动速度；降低4点护甲；降低30%移动速度；造成100点伤害',
+            kind: 'modified',
+            direction: 'neutral',
+            note: null,
+          },
+          {
+            scope: '技能',
+            skillName: '雷霆',
+            field: '实际效果',
+            oldValue: '降低30%移动速度；造成100点伤害',
+            newValue: '降低30%移动速度；降低4点护甲；造成100点伤害',
+            kind: 'modified',
+            direction: 'neutral',
+            note: null,
+          },
+          {
+            scope: '技能',
+            skillName: '雷霆',
+            field: '实际效果',
+            oldValue: '降低30%移动速度；造成100点伤害',
+            newValue: '降低30%移动速度；降低4点护甲；造成100点伤害',
+            kind: 'modified',
+            direction: 'neutral',
+            note: null,
+          },
+        ],
+      }],
+    };
+
+    const result = buildAnnouncementAudit({
+      announcement: {
+        schemaVersion: 1,
+        mapSha256: 'a'.repeat(64),
+        sourceFile: 'war3map.w3i',
+        sourceField: 'loadingScreenText',
+        sourceFileSha256: 'b'.repeat(64),
+        w3iFormatVersion: 25,
+        noticeFound: true,
+        title: '更新简介',
+        rawText: '1.猛犸加强',
+        entries: [{ index: 1, text: '猛犸加强' }],
+      },
+      towerReport: duplicateReport,
+      monsterReport: { summary: { baselineTotal: 0, currentTotal: 0, comparable: 0, added: 0, removed: 0, modified: 0, unchanged: 0 }, monsters: [] },
+      isLikelyAdjacentVersion: true,
+    });
+
+    expect(result.checks[0].actualChanges).toEqual([
+      expect.objectContaining({
+        entityName: '猛犸',
+        skillName: '雷霆',
+        oldValue: '无',
+        newValue: '降低4点护甲',
+      }),
+    ]);
+  });
+});

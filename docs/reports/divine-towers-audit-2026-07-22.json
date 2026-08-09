@@ -1,0 +1,1271 @@
+{
+  "schema_version": 1,
+  "classification": "神塔",
+  "map": {
+    "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+    "source_file": "qcloud_20192932.w3x",
+    "sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+    "parsed_at": "2026-07-21T20:56:04+00:00"
+  },
+  "scope": {
+    "tower_count": 6,
+    "has_levels": false,
+    "body_stats_included": false,
+    "effects_only": true
+  },
+  "summary": {
+    "pass": 0,
+    "warning": 6,
+    "fail": 0
+  },
+  "towers": [
+    {
+      "classification": "神塔",
+      "display_name": "圣灵塔",
+      "map_name": "圣灵塔",
+      "tower_id": "n08X",
+      "has_levels": false,
+      "skill_name": "潜伏圣灵",
+      "ability_ids": [
+        "A0TS",
+        "A0TR"
+      ],
+      "summary": "攻击使目标减速10秒。每隔至少3秒，可在本路出怪口召唤一个敌方圣灵，同一怪物阵营场上最多同时存在2个；圣灵20秒后自然死亡或被击杀。圣灵死亡时，对250范围内敌人造成20点技能伤害，并使其3秒内无法行动。",
+      "damage": "圣灵死亡时造成20点范围技能伤害",
+      "damage_type": "未找到可确认的伤害类型",
+      "cooldown": "召唤间隔至少3秒",
+      "range": "死亡效果范围250；攻击减速与塔的普通攻击目标一致",
+      "probability": "满足3秒间隔且该怪物阵营已有圣灵少于2个时触发",
+      "trigger": "圣灵塔发起普通攻击；已召唤圣灵死亡",
+      "restrictions": "召唤物属于被攻击怪物一方，持续20秒；不计入怪物数量",
+      "audit_status": "WARNING",
+      "confidence": "中",
+      "needs_manual_review": true,
+      "notes": "地图文字写“纠缠”，实际使用的是范围震地类控制对象；可以确认3秒无法行动，但不能仅凭当前对象把控制名称确定为纠缠。减速比例也未在自定义对象中找到。",
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 9584,
+            "animProps": 9585,
+            "Art": 9586,
+            "Buttonpos": 9587,
+            "Hotkey": 9588,
+            "Missileart": 9589,
+            "MissileHoming": 9590,
+            "Missilespeed": 9591,
+            "Name": 9592,
+            "Specialart": 9593,
+            "Tip": 9594,
+            "Ubertip": 9595
+          },
+          "tower_id": "n08X",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "unitAbilID": 2713,
+            "abilList": 2714,
+            "auto": 2715
+          },
+          "tower_id": "n08X",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 10601,
+            "Art": 10602,
+            "Buttonpos": 10603,
+            "Name": 10604,
+            "Tip": 10605,
+            "Ubertip": 10606
+          },
+          "ability_id": "A0TS",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 17581,
+            "code": 17582,
+            "BuffID1": 17583,
+            "checkDep": 17584,
+            "Dur1": 17585,
+            "HeroDur1": 17586,
+            "levels": 17587,
+            "targs1": 17588,
+            "targs2": 17589,
+            "targs3": 17590,
+            "targs4": 17591
+          },
+          "ability_id": "A0TS",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 10585,
+            "Animnames": 10586,
+            "Art": 10587,
+            "Buttonpos": 10588,
+            "CasterArt": 10589,
+            "Hotkey": 10590,
+            "Name": 10591,
+            "Order": 10592,
+            "ResearchArt": 10593,
+            "Researchbuttonpos": 10594,
+            "Researchhotkey": 10595,
+            "Researchtip": 10596,
+            "Researchubertip": 10597,
+            "Tip": 10598,
+            "Ubertip": 10599
+          },
+          "ability_id": "A0TR",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 17567,
+            "code": 17568,
+            "Area1": 17569,
+            "BuffID1": 17570,
+            "checkDep": 17571,
+            "DataA1": 17572,
+            "Dur1": 17573,
+            "HeroDur1": 17574,
+            "levels": 17575,
+            "reqLevel": 17576,
+            "targs1": 17577,
+            "targs2": 17578,
+            "targs3": 17579,
+            "targs4": 17580
+          },
+          "ability_id": "A0TR",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 5721,
+            "Art": 5722,
+            "Hotkey": 5723,
+            "Missileart": 5724,
+            "Missilespeed": 5725,
+            "Name": 5726,
+            "Specialart": 5727,
+            "Tip": 5728,
+            "Ubertip": 5729
+          },
+          "tower_id": "h08S",
+          "evidence_type": "helper_unit_text"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "unitAbilID": 1802,
+            "auto": 1803
+          },
+          "tower_id": "h08S",
+          "evidence_type": "helper_binding"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 15803,
+            "acquire": 15804,
+            "atkType1": 15805,
+            "atkType2": 15806,
+            "backSw1": 15807,
+            "castbsw": 15808,
+            "castpt": 15809,
+            "cool1": 15810,
+            "cool2": 15811,
+            "dice1": 15812,
+            "dmgplus1": 15813,
+            "dmgplus2": 15814,
+            "dmgpt1": 15815,
+            "Farea2": 15816,
+            "impactZ": 15817,
+            "launchZ": 15818,
+            "rangeN1": 15819,
+            "rangeN2": 15820,
+            "RngBuff1": 15821,
+            "showUI1": 15822,
+            "showUI2": 15823,
+            "sides1": 15824,
+            "splashTargs2": 15825,
+            "targCount1": 15826,
+            "targCount2": 15827,
+            "targs1": 15828,
+            "targs2": 15829,
+            "weapTp1": 15830,
+            "weapTp2": 15831,
+            "weapType1": 15832
+          },
+          "tower_id": "h08S",
+          "evidence_type": "helper_weapon_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "unitBalanceID": 15614,
+            "bldtm": 15615,
+            "bountyplus": 15616,
+            "defType": 15617,
+            "defUp": 15618,
+            "goldRep": 15619,
+            "HP": 15620,
+            "level": 15621,
+            "lumbercost": 15622,
+            "maxSpd": 15623,
+            "minSpd": 15624,
+            "nsight": 15625,
+            "preventPlace": 15626,
+            "Primary": 15627,
+            "regenType": 15628,
+            "reptm": 15629,
+            "requirePlace": 15630,
+            "sight": 15631,
+            "spd": 15632,
+            "stockMax": 15633,
+            "stockRegen": 15634,
+            "tilesets": 15635
+          },
+          "tower_id": "h08S",
+          "evidence_type": "helper_balance_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 5755,
+            "Art": 5756,
+            "Buttonpos": 5757,
+            "Hotkey": 5758,
+            "Missilearc": 5759,
+            "Missileart": 5760,
+            "MissileHoming": 5761,
+            "Missilespeed": 5762,
+            "Name": 5763,
+            "Tip": 5764,
+            "Ubertip": 5765
+          },
+          "tower_id": "h08V",
+          "evidence_type": "helper_unit_text"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "unitAbilID": 1810,
+            "abilList": 1811,
+            "auto": 1812
+          },
+          "tower_id": "h08V",
+          "evidence_type": "helper_binding"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 15875,
+            "acquire": 15876,
+            "atkType1": 15877,
+            "atkType2": 15878,
+            "backSw1": 15879,
+            "cool1": 15880,
+            "dice1": 15881,
+            "dmgplus1": 15882,
+            "dmgpt1": 15883,
+            "impactZ": 15884,
+            "launchY": 15885,
+            "launchZ": 15886,
+            "rangeN1": 15887,
+            "RngBuff1": 15888,
+            "showUI1": 15889,
+            "showUI2": 15890,
+            "sides1": 15891,
+            "targCount1": 15892,
+            "targCount2": 15893,
+            "targs1": 15894,
+            "weapTp1": 15895
+          },
+          "tower_id": "h08V",
+          "evidence_type": "helper_weapon_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "unitBalanceID": 15692,
+            "bldtm": 15693,
+            "bountydice": 15694,
+            "bountyplus": 15695,
+            "bountysides": 15696,
+            "defType": 15697,
+            "defUp": 15698,
+            "goldcost": 15699,
+            "goldRep": 15700,
+            "HP": 15701,
+            "level": 15702,
+            "lumbercost": 15703,
+            "lumberRep": 15704,
+            "mana0": 15705,
+            "manaN": 15706,
+            "nsight": 15707,
+            "preventPlace": 15708,
+            "Primary": 15709,
+            "regenHP": 15710,
+            "regenMana": 15711,
+            "regenType": 15712,
+            "reptm": 15713,
+            "repulse": 15714,
+            "requirePlace": 15715,
+            "sight": 15716,
+            "stockMax": 15717,
+            "stockRegen": 15718,
+            "stockStart": 15719,
+            "tilesets": 15720
+          },
+          "tower_id": "h08V",
+          "evidence_type": "helper_balance_data"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 24931,
+          "source_line_end": 24940,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 27581,
+          "source_line_end": 27643,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "神塔",
+      "display_name": "暗牧塔",
+      "map_name": "暗牧塔",
+      "tower_id": "n06I",
+      "has_levels": false,
+      "skill_name": "减速",
+      "ability_ids": [
+        "A0OH"
+      ],
+      "summary": "每次普通攻击都会尝试施放减速：目标移动速度和攻击速度均降低60%，持续6秒，技能冷却1秒、施法距离800。建造后前8次成功施放只减速；从第9次起，每次施放还会扣除目标当前生命的12%。",
+      "damage": "从第9次成功施放起，扣除目标当前生命的12%",
+      "damage_type": "直接改写生命比例，不按普通攻击伤害结算",
+      "cooldown": "1秒",
+      "range": "800",
+      "probability": "冷却就绪并成功施放时必定生效",
+      "trigger": "暗牧塔发起普通攻击时自动尝试施放",
+      "restrictions": "前8次成功施放不扣血；出售暗牧塔后计数归零",
+      "audit_status": "WARNING",
+      "confidence": "高",
+      "needs_manual_review": true,
+      "notes": "中文说明写成“当前最大生命的12%”，脚本实际把当前生命比例乘以88%，所以应理解为扣除当前生命的12%。另外，圣灵塔被移除时也会重置这项计数，疑似地图作者写错变量。",
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 8813,
+            "animProps": 8814,
+            "Art": 8815,
+            "Buttonpos": 8816,
+            "Hotkey": 8817,
+            "Missileart": 8818,
+            "MissileHoming": 8819,
+            "Missilespeed": 8820,
+            "Name": 8821,
+            "Specialart": 8822,
+            "Tip": 8823,
+            "Ubertip": 8824
+          },
+          "tower_id": "n06I",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "unitAbilID": 2506,
+            "abilList": 2507,
+            "auto": 2508
+          },
+          "tower_id": "n06I",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 8523,
+            "Art": 8524,
+            "Buttonpos": 8525,
+            "CasterArt": 8526,
+            "Hotkey": 8527,
+            "Name": 8528,
+            "Order": 8529,
+            "Orderoff": 8530,
+            "Orderon": 8531,
+            "Tip": 8532,
+            "Ubertip": 8533,
+            "Unart": 8534,
+            "UnButtonpos": 8535,
+            "Unhotkey": 8536,
+            "Untip": 8537,
+            "Unubertip": 8538
+          },
+          "ability_id": "A0OH",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 14776,
+            "code": 14777,
+            "BuffID1": 14778,
+            "checkDep": 14779,
+            "Cool1": 14780,
+            "DataA1": 14781,
+            "DataB1": 14782,
+            "Dur1": 14783,
+            "HeroDur1": 14784,
+            "levels": 14785,
+            "priority": 14786,
+            "Rng1": 14787,
+            "targs1": 14788,
+            "targs2": 14789,
+            "targs3": 14790,
+            "targs4": 14791
+          },
+          "ability_id": "A0OH",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 6940,
+          "source_line_end": 6949,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 20488,
+          "source_line_end": 20490,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 26202,
+          "source_line_end": 26218,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "神塔",
+      "display_name": "驱魔塔",
+      "map_name": "驱魔塔",
+      "tower_id": "n06F",
+      "has_levels": false,
+      "skill_name": "驱魔一击",
+      "ability_ids": [
+        "A0L7"
+      ],
+      "summary": "每次普通攻击都会尝试施放驱魔一击。第一次成功施放只使目标无法行动6秒；之后每次成功施放都会使目标无法行动6秒，并把目标送到一名仍在游戏中的玩家出怪点。",
+      "damage": "技能对象未设置直接伤害",
+      "damage_type": "不适用",
+      "cooldown": "对象数据为3秒；中文技能说明写10秒",
+      "range": "900",
+      "probability": "冷却就绪并成功施放时必定生效",
+      "trigger": "驱魔塔发起普通攻击时自动尝试施放",
+      "restrictions": "建成后的第一次成功施放不遣返目标",
+      "audit_status": "WARNING",
+      "confidence": "高",
+      "needs_manual_review": true,
+      "notes": "塔本体说明写控制3秒，技能对象和技能详细说明均为6秒；详细说明写冷却10秒，技能对象两级均为3秒。实际对象值支持6秒控制、3秒冷却，仍建议实机确认冷却。",
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 8782,
+            "animProps": 8783,
+            "Art": 8784,
+            "Buttonpos": 8785,
+            "Hotkey": 8786,
+            "Missileart": 8787,
+            "MissileHoming": 8788,
+            "Missilespeed": 8789,
+            "Name": 8790,
+            "Specialart": 8791,
+            "Tip": 8792,
+            "Ubertip": 8793
+          },
+          "tower_id": "n06F",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "unitAbilID": 2497,
+            "abilList": 2498,
+            "auto": 2499
+          },
+          "tower_id": "n06F",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 7292,
+            "Animnames": 7293,
+            "Art": 7294,
+            "Buttonpos": 7295,
+            "Hotkey": 7296,
+            "Missileart": 7297,
+            "MissileHoming": 7298,
+            "Missilespeed": 7299,
+            "Name": 7300,
+            "Order": 7301,
+            "ResearchArt": 7302,
+            "Researchhotkey": 7303,
+            "Researchtip": 7304,
+            "Researchubertip": 7305,
+            "Tip": 7306,
+            "Ubertip": 7307
+          },
+          "ability_id": "A0L7",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 13013,
+            "code": 13014,
+            "BuffID1": 13015,
+            "BuffID2": 13016,
+            "checkDep": 13017,
+            "Cool1": 13018,
+            "Cool2": 13019,
+            "Dur1": 13020,
+            "Dur2": 13021,
+            "HeroDur1": 13022,
+            "HeroDur2": 13023,
+            "levels": 13024,
+            "reqLevel": 13025,
+            "Rng1": 13026,
+            "Rng2": 13027,
+            "targs1": 13028,
+            "targs2": 13029,
+            "targs3": 13030,
+            "targs4": 13031
+          },
+          "ability_id": "A0L7",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 20493,
+          "source_line_end": 20494,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 25985,
+          "source_line_end": 26050,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "神塔",
+      "display_name": "海妖塔",
+      "map_name": "海妖塔",
+      "tower_id": "n084",
+      "has_levels": false,
+      "skill_name": "精准痛击",
+      "ability_ids": [
+        "A0RE"
+      ],
+      "summary": "攻击精英或无尽怪物时，额外造成200万伤害，触发间隔至少8秒。海妖塔击杀一个精英怪后，永久增加200点攻击力，最多累计100次。",
+      "damage": "200万额外伤害",
+      "damage_type": "无视护甲",
+      "cooldown": "全局触发间隔至少8秒",
+      "range": "随海妖塔普通攻击目标",
+      "probability": "满足目标类型与8秒间隔时触发",
+      "trigger": "海妖塔攻击精英或无尽怪物；海妖塔击杀精英怪",
+      "restrictions": "说明标明对龙、魔王和熊猫无效",
+      "audit_status": "WARNING",
+      "confidence": "中",
+      "needs_manual_review": true,
+      "notes": "中文“真实伤害”与项目统一的无视护甲分类一致。脚本的多个目标条件缺少整体括号，部分精英标记或指定怪物可能绕过海妖身份、怪物阵营和8秒间隔判断而误触发；必须实机核对。",
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 9354,
+            "animProps": 9355,
+            "Art": 9356,
+            "Buttonpos": 9357,
+            "Hotkey": 9358,
+            "Missileart": 9359,
+            "MissileHoming": 9360,
+            "Missilespeed": 9361,
+            "Name": 9362,
+            "Specialart": 9363,
+            "Tip": 9364,
+            "Ubertip": 9365
+          },
+          "tower_id": "n084",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "unitAbilID": 2655,
+            "abilList": 2656,
+            "auto": 2657
+          },
+          "tower_id": "n084",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 9781,
+            "Art": 9782,
+            "Buttonpos": 9783,
+            "Name": 9784,
+            "Tip": 9785,
+            "Ubertip": 9786
+          },
+          "ability_id": "A0RE",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 16395,
+            "code": 16396,
+            "levels": 16397,
+            "targs1": 16398,
+            "targs2": 16399,
+            "targs3": 16400,
+            "targs4": 16401
+          },
+          "ability_id": "A0RE",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 1008,
+            "base1": 1009,
+            "class": 1010,
+            "effect1": 1011,
+            "maxlevel": 1012,
+            "mod1": 1013,
+            "used": 1014
+          },
+          "upgrade_id": "R01L",
+          "evidence_type": "upgrade_data"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 24931,
+          "source_line_end": 24940,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 26071,
+          "source_line_end": 26099,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "神塔",
+      "display_name": "猎人塔",
+      "map_name": "猎人塔",
+      "tower_id": "h080",
+      "has_levels": false,
+      "skill_name": "捕猎",
+      "ability_ids": [
+        "A0RQ",
+        "A0N7",
+        "A0N4"
+      ],
+      "summary": "捕获一个12级或以下的非英雄怪物作为随从，施法距离900、冷却180秒。新捕获会删除上一个随从；随从转为玩家所有，变为无敌且不可直接选择，600秒后死亡。带精英标记的随从额外增加4000点攻击力和40%攻击速度。",
+      "damage": "技能本身不造成伤害；随从沿用该怪物自身攻击数据",
+      "damage_type": "随被捕怪物及其宝宝攻击方案决定",
+      "cooldown": "180秒",
+      "range": "900",
+      "probability": "合法目标且冷却就绪时捕获",
+      "trigger": "主动选择怪物施放捕猎",
+      "restrictions": "不能捕获英雄、超过12级的怪物和两种魔王；最多保留1个随从",
+      "audit_status": "WARNING",
+      "confidence": "高",
+      "needs_manual_review": true,
+      "notes": "首次成功捕获还会启用一组宝宝专用研究，并在五组攻击方案中分别二选一；具体哪种怪物启用哪一套攻击栏，必须继续按怪物自身研究绑定判断，不能统一写死。脚本没有发现清除怪物原有能力的步骤，因此中文“不会获得技能”不能解释成删除原有能力。",
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 5413,
+            "Art": 5414,
+            "BuildingSoundLabel": 5415,
+            "Buttonpos": 5416,
+            "Hotkey": 5417,
+            "LoopingSoundFadeIn": 5418,
+            "LoopingSoundFadeOut": 5419,
+            "Missilearc": 5420,
+            "Missileart": 5421,
+            "Missilespeed": 5422,
+            "Name": 5423,
+            "Specialart": 5424,
+            "Tip": 5425,
+            "Ubertip": 5426
+          },
+          "tower_id": "h080",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "unitAbilID": 1744,
+            "abilList": 1745,
+            "auto": 1746
+          },
+          "tower_id": "h080",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 9899,
+            "Animnames": 9900,
+            "Art": 9901,
+            "Buttonpos": 9902,
+            "Hotkey": 9903,
+            "Missileart": 9904,
+            "MissileHoming": 9905,
+            "Missilespeed": 9906,
+            "Name": 9907,
+            "Order": 9908,
+            "ResearchArt": 9909,
+            "Researchhotkey": 9910,
+            "Researchtip": 9911,
+            "Researchubertip": 9912,
+            "Tip": 9913,
+            "Ubertip": 9914
+          },
+          "ability_id": "A0RQ",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 16608,
+            "code": 16609,
+            "BuffID1": 16610,
+            "checkDep": 16611,
+            "Cool1": 16612,
+            "Dur1": 16613,
+            "HeroDur1": 16614,
+            "levels": 16615,
+            "reqLevel": 16616,
+            "Rng1": 16617,
+            "targs1": 16618,
+            "targs2": 16619,
+            "targs3": 16620,
+            "targs4": 16621
+          },
+          "ability_id": "A0RQ",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 8038,
+            "Art": 8039,
+            "Name": 8040
+          },
+          "ability_id": "A0N7",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 14100,
+            "code": 14101,
+            "DataA1": 14102,
+            "levels": 14103,
+            "targs1": 14104,
+            "targs2": 14105,
+            "targs3": 14106,
+            "targs4": 14107
+          },
+          "ability_id": "A0N7",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 8009,
+            "Art": 8010,
+            "Name": 8011
+          },
+          "ability_id": "A0N4",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 14063,
+            "code": 14064,
+            "DataA1": 14065,
+            "levels": 14066,
+            "targs1": 14067,
+            "targs2": 14068,
+            "targs3": 14069,
+            "targs4": 14070
+          },
+          "ability_id": "A0N4",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 840,
+            "class": 841,
+            "effect1": 842,
+            "maxlevel": 843,
+            "mod1": 844,
+            "mod2": 845,
+            "used": 846
+          },
+          "upgrade_id": "R00Z",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 963,
+            "base1": 964,
+            "class": 965,
+            "effect1": 966,
+            "maxlevel": 967,
+            "mod1": 968,
+            "mod2": 969,
+            "used": 970
+          },
+          "upgrade_id": "R01F",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 883,
+            "base1": 884,
+            "class": 885,
+            "effect1": 886,
+            "maxlevel": 887,
+            "mod1": 888,
+            "mod2": 889,
+            "used": 890
+          },
+          "upgrade_id": "R015",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 899,
+            "base1": 900,
+            "class": 901,
+            "effect1": 902,
+            "maxlevel": 903,
+            "mod1": 904,
+            "mod2": 905,
+            "used": 906
+          },
+          "upgrade_id": "R017",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 891,
+            "base1": 892,
+            "class": 893,
+            "effect1": 894,
+            "maxlevel": 895,
+            "mod1": 896,
+            "mod2": 897,
+            "used": 898
+          },
+          "upgrade_id": "R016",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 923,
+            "base1": 924,
+            "class": 925,
+            "effect1": 926,
+            "maxlevel": 927,
+            "mod1": 928,
+            "mod2": 929,
+            "used": 930
+          },
+          "upgrade_id": "R01A",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 907,
+            "base1": 908,
+            "class": 909,
+            "effect1": 910,
+            "maxlevel": 911,
+            "mod1": 912,
+            "mod2": 913,
+            "used": 914
+          },
+          "upgrade_id": "R018",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 955,
+            "base1": 956,
+            "class": 957,
+            "effect1": 958,
+            "maxlevel": 959,
+            "mod1": 960,
+            "mod2": 961,
+            "used": 962
+          },
+          "upgrade_id": "R01E",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 915,
+            "base1": 916,
+            "class": 917,
+            "effect1": 918,
+            "maxlevel": 919,
+            "mod1": 920,
+            "mod2": 921,
+            "used": 922
+          },
+          "upgrade_id": "R019",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 947,
+            "base1": 948,
+            "class": 949,
+            "effect1": 950,
+            "maxlevel": 951,
+            "mod1": 952,
+            "mod2": 953,
+            "used": 954
+          },
+          "upgrade_id": "R01D",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 875,
+            "base1": 876,
+            "class": 877,
+            "effect1": 878,
+            "maxlevel": 879,
+            "mod1": 880,
+            "mod2": 881,
+            "used": 882
+          },
+          "upgrade_id": "R014",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "Units__UpgradeData.slk",
+          "source_lines": {
+            "upgradeid": 971,
+            "base1": 972,
+            "class": 973,
+            "effect1": 974,
+            "maxlevel": 975,
+            "mod1": 976,
+            "mod2": 977,
+            "used": 978
+          },
+          "upgrade_id": "R01G",
+          "evidence_type": "captured_unit_upgrade_data"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 24931,
+          "source_line_end": 24940,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 6932,
+          "source_line_end": 6936,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 46557,
+          "source_line_end": 46617,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "神塔",
+      "display_name": "小鹿塔",
+      "map_name": "树妖塔",
+      "tower_id": "h05L",
+      "has_levels": false,
+      "skill_name": "纠缠",
+      "ability_ids": [
+        "A0L8",
+        "A0L9"
+      ],
+      "summary": "本体每次攻击都会使目标0.5秒不能移动。建成时同时生成一支额外弹道，弹道攻击间隔0.5秒、范围900；命中目标时降低200点护甲1秒，并永久减少20点基础护甲。",
+      "damage": "控制和减甲为主；额外弹道本体攻击为2点",
+      "damage_type": "额外弹道为穿刺攻击；技能不另加伤害",
+      "cooldown": "被动效果无技能冷却；额外弹道攻击间隔0.5秒",
+      "range": "本体攻击范围900；额外弹道范围900",
+      "probability": "本体纠缠为100%；额外弹道自行选择目标",
+      "trigger": "小鹿塔或额外弹道发起普通攻击",
+      "restrictions": "地图内部正式名称为树妖塔，小鹿塔作为玩家别名保存",
+      "audit_status": "WARNING",
+      "confidence": "高",
+      "needs_manual_review": true,
+      "notes": "中文把减甲描述成“随机1个额外弹道”，实际实现是建塔时生成一个独立的隐藏弹道单位。该单位自己的腐蚀说明仍写降低53点护甲5秒，但对象数据实际为降低200点护甲1秒。",
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 4617,
+            "Art": 4618,
+            "BuildingSoundLabel": 4619,
+            "Buttonpos": 4620,
+            "Hotkey": 4621,
+            "LoopingSoundFadeIn": 4622,
+            "LoopingSoundFadeOut": 4623,
+            "Missilearc": 4624,
+            "Missileart": 4625,
+            "MissileHoming": 4626,
+            "Missilespeed": 4627,
+            "Name": 4628,
+            "Specialart": 4629,
+            "Tip": 4630,
+            "Ubertip": 4631
+          },
+          "tower_id": "h05L",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "unitAbilID": 1571,
+            "abilList": 1572,
+            "auto": 1573
+          },
+          "tower_id": "h05L",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 7309,
+            "Art": 7310,
+            "Buttonpos": 7311,
+            "Name": 7312,
+            "Order": 7313,
+            "ResearchArt": 7314,
+            "Researchbuttonpos": 7315,
+            "Researchhotkey": 7316,
+            "Researchtip": 7317,
+            "Researchubertip": 7318,
+            "Tip": 7319,
+            "Ubertip": 7320
+          },
+          "ability_id": "A0L8",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 13032,
+            "code": 13033,
+            "BuffID1": 13034,
+            "checkDep": 13035,
+            "DataA1": 13036,
+            "Dur1": 13037,
+            "HeroDur1": 13038,
+            "levels": 13039,
+            "reqLevel": 13040,
+            "targs1": 13041,
+            "targs2": 13042,
+            "targs3": 13043,
+            "targs4": 13044
+          },
+          "ability_id": "A0L8",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 7322,
+            "Art": 7323,
+            "Missileart": 7324,
+            "MissileHoming": 7325,
+            "Name": 7326,
+            "Specialattach": 7327,
+            "Targetattach": 7328,
+            "Tip": 7329,
+            "Ubertip": 7330
+          },
+          "ability_id": "A0L9",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 13045,
+            "code": 13046,
+            "BuffID1": 13047,
+            "DataB1": 13048,
+            "DataE1": 13049,
+            "Dur1": 13050,
+            "HeroDur1": 13051,
+            "levels": 13052,
+            "targs1": 13053,
+            "targs2": 13054,
+            "targs3": 13055,
+            "targs4": 13056
+          },
+          "ability_id": "A0L9",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "section": 8803,
+            "Art": 8804,
+            "Hotkey": 8805,
+            "Missilearc": 8806,
+            "Missileart": 8807,
+            "Missilespeed": 8808,
+            "Name": 8809,
+            "Tip": 8810,
+            "Ubertip": 8811
+          },
+          "tower_id": "n06H",
+          "evidence_type": "helper_unit_text"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "unitAbilID": 2503,
+            "abilList": 2504,
+            "auto": 2505
+          },
+          "tower_id": "n06H",
+          "evidence_type": "helper_binding"
+        },
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "unitWeapID": 20737,
+            "acquire": 20738,
+            "atkType1": 20739,
+            "atkType2": 20740,
+            "cool1": 20741,
+            "dice1": 20742,
+            "dmgplus1": 20743,
+            "impactZ": 20744,
+            "launchZ": 20745,
+            "rangeN1": 20746,
+            "RngBuff1": 20747,
+            "showUI1": 20748,
+            "showUI2": 20749,
+            "sides1": 20750,
+            "targCount1": 20751,
+            "targCount2": 20752,
+            "targs1": 20753,
+            "weapsOn": 20754,
+            "weapTp1": 20755
+          },
+          "tower_id": "n06H",
+          "evidence_type": "helper_weapon_data"
+        },
+        {
+          "source_file": "Units__UnitBalance.slk",
+          "source_lines": {
+            "unitBalanceID": 21103,
+            "bldtm": 21104,
+            "bountydice": 21105,
+            "bountyplus": 21106,
+            "bountysides": 21107,
+            "def": 21108,
+            "defType": 21109,
+            "defUp": 21110,
+            "goldcost": 21111,
+            "goldRep": 21112,
+            "HP": 21113,
+            "level": 21114,
+            "lumbercost": 21115,
+            "lumberRep": 21116,
+            "nsight": 21117,
+            "preventPlace": 21118,
+            "Primary": 21119,
+            "regenHP": 21120,
+            "regenType": 21121,
+            "reptm": 21122,
+            "requirePlace": 21123,
+            "sight": 21124,
+            "stockMax": 21125,
+            "stockRegen": 21126,
+            "stockStart": 21127,
+            "tilesets": 21128
+          },
+          "tower_id": "n06H",
+          "evidence_type": "helper_balance_data"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 26100,
+          "source_line_end": 26144,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    }
+  ]
+}

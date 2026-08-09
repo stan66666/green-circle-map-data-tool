@@ -1,0 +1,2031 @@
+{
+  "schema_version": 1,
+  "audit_type": "aura_tower_body_and_skill_effects",
+  "classification": "光环塔",
+  "map": {
+    "mapId": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+    "mapSha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+    "sourceFile": "qcloud_20192932.w3x",
+    "parsedAt": "2026-07-21T20:56:04+00:00",
+    "parserVersion": "20"
+  },
+  "scope": {
+    "tower_count": 8,
+    "body_record_count": 12,
+    "skill_record_count": 8
+  },
+  "tower_links": [
+    {
+      "tower_name": "减速光环",
+      "base_unit_id": "h01W",
+      "maximum_unit_id": "h01U",
+      "upgrade_chain": [
+        "h01W",
+        "h01B",
+        "h02A",
+        "h02C",
+        "h02D",
+        "h01U"
+      ],
+      "skill_levelled_without_body_upgrade": false,
+      "upgrade_sources": [
+        {
+          "tower_id": "h01W",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2791
+        },
+        {
+          "tower_id": "h01B",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2442
+        },
+        {
+          "tower_id": "h02A",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 3033
+        },
+        {
+          "tower_id": "h02C",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 3069
+        },
+        {
+          "tower_id": "h02D",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 3087
+        }
+      ]
+    },
+    {
+      "tower_name": "攻击光环",
+      "base_unit_id": "h00I",
+      "maximum_unit_id": "h00P",
+      "upgrade_chain": [
+        "h00I",
+        "h02E",
+        "h012",
+        "h02B",
+        "h029",
+        "h00P"
+      ],
+      "skill_levelled_without_body_upgrade": false,
+      "upgrade_sources": [
+        {
+          "tower_id": "h00I",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 1966
+        },
+        {
+          "tower_id": "h02E",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 3105
+        },
+        {
+          "tower_id": "h012",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2297
+        },
+        {
+          "tower_id": "h02B",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 3051
+        },
+        {
+          "tower_id": "h029",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 3015
+        }
+      ]
+    },
+    {
+      "tower_name": "减防光环",
+      "base_unit_id": "h00G",
+      "maximum_unit_id": "h01X",
+      "upgrade_chain": [
+        "h00G",
+        "h026",
+        "h027",
+        "h01A",
+        "h028",
+        "h01X"
+      ],
+      "skill_levelled_without_body_upgrade": false,
+      "upgrade_sources": [
+        {
+          "tower_id": "h00G",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 1929
+        },
+        {
+          "tower_id": "h026",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2961
+        },
+        {
+          "tower_id": "h027",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2979
+        },
+        {
+          "tower_id": "h01A",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2424
+        },
+        {
+          "tower_id": "h028",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2997
+        }
+      ]
+    },
+    {
+      "tower_name": "加速光环",
+      "base_unit_id": "h01V",
+      "maximum_unit_id": "h010",
+      "upgrade_chain": [
+        "h01V",
+        "h00O",
+        "h011",
+        "h00Q",
+        "h02F",
+        "h010"
+      ],
+      "skill_levelled_without_body_upgrade": false,
+      "upgrade_sources": [
+        {
+          "tower_id": "h01V",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2773
+        },
+        {
+          "tower_id": "h00O",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2066
+        },
+        {
+          "tower_id": "h011",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2279
+        },
+        {
+          "tower_id": "h00Q",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 2101
+        },
+        {
+          "tower_id": "h02F",
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_line": 3123
+        }
+      ]
+    },
+    {
+      "tower_name": "神力塔",
+      "base_unit_id": "n00L",
+      "maximum_unit_id": null,
+      "upgrade_chain": [
+        "n00L"
+      ],
+      "skill_levelled_without_body_upgrade": true,
+      "upgrade_sources": []
+    },
+    {
+      "tower_name": "火速塔",
+      "base_unit_id": "n01B",
+      "maximum_unit_id": null,
+      "upgrade_chain": [
+        "n01B"
+      ],
+      "skill_levelled_without_body_upgrade": true,
+      "upgrade_sources": []
+    },
+    {
+      "tower_name": "冰封塔",
+      "base_unit_id": "n02A",
+      "maximum_unit_id": null,
+      "upgrade_chain": [
+        "n02A"
+      ],
+      "skill_levelled_without_body_upgrade": true,
+      "upgrade_sources": []
+    },
+    {
+      "tower_name": "恐惧塔",
+      "base_unit_id": "n029",
+      "maximum_unit_id": null,
+      "upgrade_chain": [
+        "n029"
+      ],
+      "skill_levelled_without_body_upgrade": true,
+      "upgrade_sources": []
+    }
+  ],
+  "body_records": [
+    {
+      "classification": "光环塔",
+      "tower_name": "减速光环",
+      "level": "1级",
+      "unit_id": "h01W",
+      "unit_name": "减速光环塔1级",
+      "attack_min": 8,
+      "attack_max": 10,
+      "attack": "8-10",
+      "attack_type": "普通",
+      "attack_interval": "1",
+      "range": "700",
+      "audit_status": "PASS",
+      "needs_manual_review": false,
+      "notes": "按地图单位武器数据直接计算。",
+      "raw_weapon_fields": {
+        "dmgplus1": "7",
+        "dice1": "1",
+        "sides1": "3",
+        "atkType1": "normal",
+        "cool1": "1.0",
+        "rangeN1": "700",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 10700,
+            "dice1": 10699,
+            "sides1": 10708,
+            "atkType1": 10694,
+            "cool1": 10698,
+            "rangeN1": 10704,
+            "showUI1": 10706
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 2787,
+            "Ubertip": 2790,
+            "Upgrade": 2791
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "减速光环",
+      "level": "满级",
+      "unit_id": "h01U",
+      "unit_name": "减速光环塔MAX",
+      "attack_min": 8,
+      "attack_max": 10,
+      "attack": "8-10",
+      "attack_type": "普通",
+      "attack_interval": "1",
+      "range": "700",
+      "audit_status": "PASS",
+      "needs_manual_review": false,
+      "notes": "按地图单位武器数据直接计算。",
+      "raw_weapon_fields": {
+        "dmgplus1": "7",
+        "dice1": "1",
+        "sides1": "3",
+        "atkType1": "normal",
+        "cool1": "1.0",
+        "rangeN1": "700",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 10658,
+            "dice1": 10657,
+            "sides1": 10666,
+            "atkType1": 10652,
+            "cool1": 10656,
+            "rangeN1": 10662,
+            "showUI1": 10664
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 2752,
+            "Ubertip": 2755
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "攻击光环",
+      "level": "1级",
+      "unit_id": "h00I",
+      "unit_name": "攻击光环塔1级",
+      "attack_min": 8,
+      "attack_max": 10,
+      "attack": "8-10",
+      "attack_type": "普通",
+      "attack_interval": "1",
+      "range": "700",
+      "audit_status": "PASS",
+      "needs_manual_review": false,
+      "notes": "按地图单位武器数据直接计算。",
+      "raw_weapon_fields": {
+        "dmgplus1": "7",
+        "dice1": "1",
+        "sides1": "3",
+        "atkType1": "normal",
+        "cool1": "1.0",
+        "rangeN1": "700",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 9436,
+            "dice1": 9435,
+            "sides1": 9444,
+            "atkType1": 9430,
+            "cool1": 9434,
+            "rangeN1": 9440,
+            "showUI1": 9442
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 1962,
+            "Ubertip": 1965,
+            "Upgrade": 1966
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "攻击光环",
+      "level": "满级",
+      "unit_id": "h00P",
+      "unit_name": "攻击光环塔MAX",
+      "attack_min": 8,
+      "attack_max": 10,
+      "attack": "8-10",
+      "attack_type": "普通",
+      "attack_interval": "1",
+      "range": "700",
+      "audit_status": "PASS",
+      "needs_manual_review": false,
+      "notes": "按地图单位武器数据直接计算。",
+      "raw_weapon_fields": {
+        "dmgplus1": "7",
+        "dice1": "1",
+        "sides1": "3",
+        "atkType1": "normal",
+        "cool1": "1.0",
+        "rangeN1": "700",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 9614,
+            "dice1": 9613,
+            "sides1": 9622,
+            "atkType1": 9608,
+            "cool1": 9612,
+            "rangeN1": 9618,
+            "showUI1": 9620
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 2080,
+            "Ubertip": 2083
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "减防光环",
+      "level": "1级",
+      "unit_id": "h00G",
+      "unit_name": "减防光环塔1级",
+      "attack_min": 8,
+      "attack_max": 10,
+      "attack": "8-10",
+      "attack_type": "普通",
+      "attack_interval": "1",
+      "range": "700",
+      "audit_status": "PASS",
+      "needs_manual_review": false,
+      "notes": "按地图单位武器数据直接计算。",
+      "raw_weapon_fields": {
+        "dmgplus1": "7",
+        "dice1": "1",
+        "sides1": "3",
+        "atkType1": "normal",
+        "cool1": "1.0",
+        "rangeN1": "700",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 9394,
+            "dice1": 9393,
+            "sides1": 9402,
+            "atkType1": 9388,
+            "cool1": 9392,
+            "rangeN1": 9398,
+            "showUI1": 9400
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 1925,
+            "Ubertip": 1928,
+            "Upgrade": 1929
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "减防光环",
+      "level": "满级",
+      "unit_id": "h01X",
+      "unit_name": "减防光环塔MAX",
+      "attack_min": 8,
+      "attack_max": 10,
+      "attack": "8-10",
+      "attack_type": "普通",
+      "attack_interval": "1",
+      "range": "700",
+      "audit_status": "PASS",
+      "needs_manual_review": false,
+      "notes": "按地图单位武器数据直接计算。",
+      "raw_weapon_fields": {
+        "dmgplus1": "7",
+        "dice1": "1",
+        "sides1": "3",
+        "atkType1": "normal",
+        "cool1": "1.0",
+        "rangeN1": "700",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 10721,
+            "dice1": 10720,
+            "sides1": 10729,
+            "atkType1": 10715,
+            "cool1": 10719,
+            "rangeN1": 10725,
+            "showUI1": 10727
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 2805,
+            "Ubertip": 2808
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "加速光环",
+      "level": "1级",
+      "unit_id": "h01V",
+      "unit_name": "加速光环塔1级",
+      "attack_min": 8,
+      "attack_max": 10,
+      "attack": "8-10",
+      "attack_type": "普通",
+      "attack_interval": "1",
+      "range": "700",
+      "audit_status": "PASS",
+      "needs_manual_review": false,
+      "notes": "按地图单位武器数据直接计算。",
+      "raw_weapon_fields": {
+        "dmgplus1": "7",
+        "dice1": "1",
+        "sides1": "3",
+        "atkType1": "normal",
+        "cool1": "1.0",
+        "rangeN1": "700",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 10679,
+            "dice1": 10678,
+            "sides1": 10687,
+            "atkType1": 10673,
+            "cool1": 10677,
+            "rangeN1": 10683,
+            "showUI1": 10685
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 2769,
+            "Ubertip": 2772,
+            "Upgrade": 2773
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "加速光环",
+      "level": "满级",
+      "unit_id": "h010",
+      "unit_name": "加速光环塔MAX",
+      "attack_min": 8,
+      "attack_max": 10,
+      "attack": "8-10",
+      "attack_type": "普通",
+      "attack_interval": "1",
+      "range": "700",
+      "audit_status": "PASS",
+      "needs_manual_review": false,
+      "notes": "按地图单位武器数据直接计算。",
+      "raw_weapon_fields": {
+        "dmgplus1": "7",
+        "dice1": "1",
+        "sides1": "3",
+        "atkType1": "normal",
+        "cool1": "1.0",
+        "rangeN1": "700",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 9881,
+            "dice1": 9880,
+            "sides1": 9889,
+            "atkType1": 9875,
+            "cool1": 9879,
+            "rangeN1": 9885,
+            "showUI1": 9887
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 2258,
+            "Ubertip": 2261
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "神力塔",
+      "level": "本体（技能等级不改变本体）",
+      "unit_id": "n00L",
+      "unit_name": "神力塔",
+      "attack_min": null,
+      "attack_max": null,
+      "attack": "未完整找到",
+      "attack_type": "穿刺",
+      "attack_interval": "0.8",
+      "range": "800",
+      "audit_status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "自定义单位数据保存了基础加值15、1个伤害骰、穿刺类型、0.8秒间隔和800范围，但没有显式保存骰面数，无法还原完整攻击上下限。",
+      "raw_weapon_fields": {
+        "dmgplus1": "15",
+        "dice1": "1",
+        "sides1": null,
+        "atkType1": "pierce",
+        "cool1": "0.8",
+        "rangeN1": "800",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 16610,
+            "dice1": 16609,
+            "atkType1": 16605,
+            "cool1": 16608,
+            "rangeN1": 16613,
+            "showUI1": 16615
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 6508,
+            "Ubertip": 6512
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "火速塔",
+      "level": "本体（技能等级不改变本体）",
+      "unit_id": "n01B",
+      "unit_name": "火速塔",
+      "attack_min": null,
+      "attack_max": null,
+      "attack": "未完整找到",
+      "attack_type": "穿刺",
+      "attack_interval": "0.8",
+      "range": "800",
+      "audit_status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "自定义单位数据保存了基础加值15、1个伤害骰、穿刺类型、0.8秒间隔和800范围，但没有显式保存骰面数，无法还原完整攻击上下限。",
+      "raw_weapon_fields": {
+        "dmgplus1": "15",
+        "dice1": "1",
+        "sides1": null,
+        "atkType1": "pierce",
+        "cool1": "0.8",
+        "rangeN1": "800",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 17083,
+            "dice1": 17082,
+            "atkType1": 17078,
+            "cool1": 17081,
+            "rangeN1": 17086,
+            "showUI1": 17088
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 6832,
+            "Ubertip": 6836
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "冰封塔",
+      "level": "本体（技能等级不改变本体）",
+      "unit_id": "n02A",
+      "unit_name": "冰封塔",
+      "attack_min": null,
+      "attack_max": null,
+      "attack": "未完整找到",
+      "attack_type": "穿刺",
+      "attack_interval": "0.8",
+      "range": "800",
+      "audit_status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "自定义单位数据保存了基础加值15、1个伤害骰、穿刺类型、0.8秒间隔和800范围，但没有显式保存骰面数，无法还原完整攻击上下限。",
+      "raw_weapon_fields": {
+        "dmgplus1": "15",
+        "dice1": "1",
+        "sides1": null,
+        "atkType1": "pierce",
+        "cool1": "0.8",
+        "rangeN1": "800",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 17780,
+            "dice1": 17779,
+            "atkType1": 17776,
+            "cool1": 17778,
+            "rangeN1": 17783,
+            "showUI1": 17785
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 7269,
+            "Ubertip": 7273
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "恐惧塔",
+      "level": "本体（技能等级不改变本体）",
+      "unit_id": "n029",
+      "unit_name": "恐惧塔",
+      "attack_min": null,
+      "attack_max": null,
+      "attack": "未完整找到",
+      "attack_type": "穿刺",
+      "attack_interval": "0.8",
+      "range": "800",
+      "audit_status": "WARNING",
+      "needs_manual_review": true,
+      "notes": "自定义单位数据保存了基础加值15、1个伤害骰、穿刺类型、0.8秒间隔和800范围，但没有显式保存骰面数，无法还原完整攻击上下限。",
+      "raw_weapon_fields": {
+        "dmgplus1": "15",
+        "dice1": "1",
+        "sides1": null,
+        "atkType1": "pierce",
+        "cool1": "0.8",
+        "rangeN1": "800",
+        "showUI1": "1",
+        "weapsOn": null
+      },
+      "map_id": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "map_sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "sources": [
+        {
+          "source_file": "Units__UnitWeapons.slk",
+          "source_lines": {
+            "dmgplus1": 17763,
+            "dice1": 17762,
+            "atkType1": 17758,
+            "cool1": 17761,
+            "rangeN1": 17766,
+            "showUI1": 17768
+          },
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignUnitStrings.txt",
+          "source_lines": {
+            "Name": 7255,
+            "Ubertip": 7259
+          },
+          "evidence_type": "game_text"
+        }
+      ]
+    }
+  ],
+  "skill_records": [
+    {
+      "classification": "光环塔",
+      "tower_name": "减速光环",
+      "skill_name": "减速光环",
+      "ability_ids": [
+        "A00R",
+        "A00V"
+      ],
+      "level_one": "降低600范围敌人10%移动速度。",
+      "maximum": "降低900范围敌人60%移动速度。",
+      "talents": "满级获得基础天赋后为70%，至尊天赋后为80%。",
+      "damage": "无直接伤害",
+      "damage_type": "不适用",
+      "cooldown": "被动光环，无冷却",
+      "range": "1级600；满级900",
+      "probability": "持续生效",
+      "trigger": "敌人进入光环范围",
+      "audit_status": "WARNING",
+      "confidence": "中",
+      "needs_manual_review": true,
+      "notes": "天赋档对象数据还会给敌人增加10%或15%攻击速度，中文说明没有写出；需要游戏内确认该副作用是否确实生效。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 257,
+            "Name": 260,
+            "Tip": 268,
+            "Ubertip": 269
+          },
+          "ability_id": "A00R",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2567,
+            "code": 2568,
+            "Area1": 2569,
+            "DataA1": 2576,
+            "DataB2": 2579,
+            "DataB3": 2580,
+            "levels": 2581
+          },
+          "ability_id": "A00R",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 292,
+            "Name": 295,
+            "Tip": 303,
+            "Ubertip": 304
+          },
+          "ability_id": "A00V",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2617,
+            "code": 2618,
+            "Area1": 2619,
+            "DataA1": 2626,
+            "DataA2": 2627,
+            "DataA3": 2628,
+            "DataB2": 2629,
+            "DataB3": 2630,
+            "levels": 2631
+          },
+          "ability_id": "A00V",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1215
+          },
+          "tower_id": "h01W",
+          "ability_id": "A00R",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1209
+          },
+          "tower_id": "h01U",
+          "ability_id": "A00V",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51601,
+          "source_line_end": 51713,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "攻击光环",
+      "skill_name": "攻击光环",
+      "ability_ids": [
+        "AEar",
+        "A007"
+      ],
+      "level_one": "增加1500范围内友方建筑20%攻击力。",
+      "maximum": "增加1500范围内友方建筑130%攻击力。",
+      "talents": "满级获得基础天赋后为142%，至尊天赋后为154%。",
+      "damage": "不直接造成伤害",
+      "damage_type": "随被增强塔",
+      "cooldown": "被动光环，无冷却",
+      "range": "1500",
+      "probability": "持续生效",
+      "trigger": "友方建筑进入光环范围",
+      "audit_status": "PASS",
+      "confidence": "高",
+      "needs_manual_review": false,
+      "notes": "1级没有天赋切换；两种天赋只由脚本施加到满级塔。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 11808,
+            "Name": 11811,
+            "Tip": 11817,
+            "Ubertip": 11818
+          },
+          "ability_id": "AEar",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 187,
+            "code": 188,
+            "Area1": 189,
+            "DataA1": 192,
+            "DataC1": 193,
+            "levels": 194
+          },
+          "ability_id": "AEar",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 83,
+            "Name": 87,
+            "Tip": 93,
+            "Ubertip": 94
+          },
+          "ability_id": "A007",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2353,
+            "code": 2354,
+            "Area1": 2355,
+            "DataA1": 2362,
+            "DataA2": 2363,
+            "DataA3": 2364,
+            "levels": 2368
+          },
+          "ability_id": "A007",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1065
+          },
+          "tower_id": "h00I",
+          "ability_id": "AEar",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1086
+          },
+          "tower_id": "h00P",
+          "ability_id": "A007",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51601,
+          "source_line_end": 51713,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "减防光环",
+      "skill_name": "减防光环",
+      "ability_ids": [
+        "A00S",
+        "A00W"
+      ],
+      "level_one": "降低800范围敌人10点护甲。",
+      "maximum": "降低1200范围敌人85点护甲。",
+      "talents": "满级获得基础天赋后降低105点，至尊天赋后降低125点。",
+      "damage": "无直接伤害",
+      "damage_type": "不适用",
+      "cooldown": "被动光环，无冷却",
+      "range": "1级800；满级1200",
+      "probability": "持续生效",
+      "trigger": "敌人进入光环范围",
+      "audit_status": "PASS",
+      "confidence": "高",
+      "needs_manual_review": false,
+      "notes": "对象数据与中文说明一致；两种天赋只由脚本施加到满级塔。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 271,
+            "Name": 274,
+            "Tip": 282,
+            "Ubertip": 283
+          },
+          "ability_id": "A00S",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2587,
+            "code": 2588,
+            "Area1": 2589,
+            "DataA1": 2596,
+            "DataA2": 2597,
+            "DataA3": 2598,
+            "levels": 2603
+          },
+          "ability_id": "A00S",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 306,
+            "Name": 309,
+            "Tip": 317,
+            "Ubertip": 318
+          },
+          "ability_id": "A00W",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2637,
+            "code": 2638,
+            "Area1": 2639,
+            "DataA1": 2646,
+            "DataA2": 2647,
+            "DataA3": 2648,
+            "levels": 2655
+          },
+          "ability_id": "A00W",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1059
+          },
+          "tower_id": "h00G",
+          "ability_id": "A00S",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1218
+          },
+          "tower_id": "h01X",
+          "ability_id": "A00W",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51601,
+          "source_line_end": 51713,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "加速光环",
+      "skill_name": "速度光环",
+      "ability_ids": [
+        "A01C",
+        "A01F"
+      ],
+      "level_one": "增加1500范围内友方建筑10%攻击速度。",
+      "maximum": "增加1500范围内友方建筑70%攻击速度。",
+      "talents": "满级获得基础天赋后为80%，至尊天赋后为90%。",
+      "damage": "不直接造成伤害",
+      "damage_type": "随被增强塔",
+      "cooldown": "被动光环，无冷却",
+      "range": "1500",
+      "probability": "持续生效",
+      "trigger": "友方建筑进入光环范围",
+      "audit_status": "WARNING",
+      "confidence": "中",
+      "needs_manual_review": true,
+      "notes": "对象数据同时填写了等额移动速度加成；对建筑没有移动效果，但可移动友军是否会受益需要游戏内确认。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 491,
+            "Name": 495,
+            "Tip": 501,
+            "Ubertip": 502
+          },
+          "ability_id": "A01C",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2907,
+            "code": 2908,
+            "Area1": 2909,
+            "DataA1": 2916,
+            "DataB1": 2919,
+            "levels": 2922
+          },
+          "ability_id": "A01C",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 530,
+            "Name": 534,
+            "Tip": 540,
+            "Ubertip": 541
+          },
+          "ability_id": "A01F",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 2970,
+            "code": 2971,
+            "Area1": 2972,
+            "DataA1": 2979,
+            "DataA2": 2980,
+            "DataA3": 2981,
+            "DataB1": 2982,
+            "levels": 2985
+          },
+          "ability_id": "A01F",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1212
+          },
+          "tower_id": "h01V",
+          "ability_id": "A01C",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1119
+          },
+          "tower_id": "h010",
+          "ability_id": "A01F",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51601,
+          "source_line_end": 51713,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "神力塔",
+      "skill_name": "神力",
+      "ability_ids": [
+        "A01I"
+      ],
+      "level_one": "目标友军增加260%攻击力，持续1.8秒，冷却5秒。",
+      "maximum": "常规满级增加480%攻击力，持续2秒，冷却3秒。",
+      "talents": "技能对象预留到12级；11、12级的攻击增幅和冷却仍为480%与3秒，持续时间没有独立高等级字段。",
+      "damage": "不直接造成伤害",
+      "damage_type": "随被增强单位",
+      "cooldown": "1级5秒；常规满级3秒",
+      "range": "施法距离150",
+      "probability": "选定目标后生效",
+      "trigger": "主动选择目标；技能支持右键开启自动施放",
+      "audit_status": "WARNING",
+      "confidence": "中",
+      "needs_manual_review": true,
+      "notes": "塔说明仍写300%与3.5秒，技能对象和技能详细说明实际为常规满级480%与3秒；额外11、12级持续时间需人工核对。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 569,
+            "Name": 574,
+            "Tip": 578,
+            "Ubertip": 579,
+            "Untip": 583,
+            "Unubertip": 584
+          },
+          "ability_id": "A01I",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 3033,
+            "code": 3034,
+            "Cool1": 3040,
+            "DataA1": 3044,
+            "Dur1": 3052,
+            "levels": 3060,
+            "Rng1": 3062
+          },
+          "ability_id": "A01I",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "war3map.w3a",
+          "source_line": null,
+          "ability_id": "A01I",
+          "evidence_type": "binary_object_data",
+          "notes": "二进制对象文件没有文本行号",
+          "fields": {
+            "acdn": [
+              {
+                "level": "5",
+                "value": "4.2"
+              },
+              {
+                "level": "6",
+                "value": "4"
+              },
+              {
+                "level": "7",
+                "value": "3.8"
+              },
+              {
+                "level": "8",
+                "value": "3.6"
+              },
+              {
+                "level": "9",
+                "value": "3.4"
+              },
+              {
+                "level": "10",
+                "value": "3"
+              },
+              {
+                "level": "11",
+                "value": "3"
+              },
+              {
+                "level": "12",
+                "value": "3"
+              }
+            ],
+            "Inf1": [
+              {
+                "level": "5",
+                "value": "3.4"
+              },
+              {
+                "level": "6",
+                "value": "3.6"
+              },
+              {
+                "level": "7",
+                "value": "3.8"
+              },
+              {
+                "level": "8",
+                "value": "4"
+              },
+              {
+                "level": "9",
+                "value": "4.2"
+              },
+              {
+                "level": "10",
+                "value": "4.8"
+              },
+              {
+                "level": "11",
+                "value": "4.8"
+              },
+              {
+                "level": "12",
+                "value": "4.8"
+              }
+            ]
+          }
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1913
+          },
+          "tower_id": "n00L",
+          "ability_id": "A01I",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51243,
+          "source_line_end": 51282,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51637,
+          "source_line_end": 51738,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "火速塔",
+      "skill_name": "火速",
+      "ability_ids": [
+        "A07Z"
+      ],
+      "level_one": "增加200范围友军170%攻击速度，持续2秒，冷却12秒。",
+      "maximum": "常规满级增加300范围友军280%攻击速度，持续3秒，冷却10秒。",
+      "talents": "对象等级12、13沿用常规满级的280%、3秒与10秒。",
+      "damage": "无直接伤害",
+      "damage_type": "不适用",
+      "cooldown": "1级12秒；常规满级10秒",
+      "range": "1级200；常规满级300",
+      "probability": "冷却就绪时自动施放",
+      "trigger": "地图每秒尝试一次自动施放，由技能冷却限制实际频率",
+      "audit_status": "PASS",
+      "confidence": "高",
+      "needs_manual_review": false,
+      "notes": "对象第1级是隐藏初始化档；第一次施法完成后转入玩家看到的1级，因此玩家1级对应对象第2级。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 2786,
+            "Name": 2791,
+            "Tip": 2794,
+            "Ubertip": 2795
+          },
+          "ability_id": "A07Z",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 6292,
+            "code": 6293,
+            "Area2": 6294,
+            "Cool2": 6303,
+            "DataD2": 6306,
+            "Dur2": 6310,
+            "levels": 6317
+          },
+          "ability_id": "A07Z",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "war3map.w3a",
+          "source_line": null,
+          "ability_id": "A07Z",
+          "evidence_type": "binary_object_data",
+          "notes": "二进制对象文件没有文本行号",
+          "fields": {
+            "acdn": [
+              {
+                "level": "5",
+                "value": "11.4"
+              },
+              {
+                "level": "6",
+                "value": "11.2"
+              },
+              {
+                "level": "7",
+                "value": "11"
+              },
+              {
+                "level": "8",
+                "value": "10.8"
+              },
+              {
+                "level": "9",
+                "value": "10.6"
+              },
+              {
+                "level": "10",
+                "value": "10.4"
+              },
+              {
+                "level": "11",
+                "value": "10"
+              },
+              {
+                "level": "12",
+                "value": "10"
+              },
+              {
+                "level": "13",
+                "value": "10"
+              }
+            ],
+            "Nsi4": [
+              {
+                "level": "5",
+                "value": "2"
+              },
+              {
+                "level": "6",
+                "value": "2.1"
+              },
+              {
+                "level": "7",
+                "value": "2.2"
+              },
+              {
+                "level": "8",
+                "value": "2.3"
+              },
+              {
+                "level": "9",
+                "value": "2.4"
+              },
+              {
+                "level": "10",
+                "value": "2.5"
+              },
+              {
+                "level": "11",
+                "value": "2.8"
+              },
+              {
+                "level": "12",
+                "value": "2.8"
+              },
+              {
+                "level": "13",
+                "value": "2.8"
+              }
+            ],
+            "adur": [
+              {
+                "level": "5",
+                "value": "2.3"
+              },
+              {
+                "level": "6",
+                "value": "2.4"
+              },
+              {
+                "level": "7",
+                "value": "2.5"
+              },
+              {
+                "level": "8",
+                "value": "2.6"
+              },
+              {
+                "level": "9",
+                "value": "2.7"
+              },
+              {
+                "level": "10",
+                "value": "2.8"
+              },
+              {
+                "level": "11",
+                "value": "3"
+              },
+              {
+                "level": "12",
+                "value": "3"
+              },
+              {
+                "level": "13",
+                "value": "3"
+              }
+            ],
+            "ahdu": [
+              {
+                "level": "5",
+                "value": "2.3"
+              },
+              {
+                "level": "6",
+                "value": "2.4"
+              },
+              {
+                "level": "7",
+                "value": "2.5"
+              },
+              {
+                "level": "8",
+                "value": "2.6"
+              },
+              {
+                "level": "9",
+                "value": "2.7"
+              },
+              {
+                "level": "10",
+                "value": "2.8"
+              },
+              {
+                "level": "11",
+                "value": "3"
+              },
+              {
+                "level": "12",
+                "value": "3"
+              },
+              {
+                "level": "13",
+                "value": "3"
+              }
+            ]
+          }
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 1988
+          },
+          "tower_id": "n01B",
+          "ability_id": "A07Z",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 22634,
+          "source_line_end": 22681,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 22730,
+          "source_line_end": 22740,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51243,
+          "source_line_end": 51282,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51637,
+          "source_line_end": 51738,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "冰封塔",
+      "skill_name": "冰封",
+      "ability_ids": [
+        "A0K6"
+      ],
+      "level_one": "每3秒冰封600范围敌人2秒；冰封目标成为普通攻击目标时，在目标周围250范围造成500点无视护甲伤害。",
+      "maximum": "每3秒冰封600范围敌人4秒；触发伤害提高到6500点，伤害范围仍为250。",
+      "talents": "额外技能等级直接提高冰封持续时间和触发伤害，满级为对象第13级。",
+      "damage": "1级500；满级6500",
+      "damage_type": "无视护甲",
+      "cooldown": "冰封3秒；额外伤害每名攻击方玩家共享0.2秒触发间隔",
+      "range": "冰封600；额外伤害250",
+      "probability": "满足冰封状态和0.2秒间隔时必定触发",
+      "trigger": "地图每秒尝试施放冰封；冰封目标成为普通攻击目标时触发额外伤害",
+      "audit_status": "WARNING",
+      "confidence": "中",
+      "needs_manual_review": true,
+      "notes": "塔说明写每2秒、500范围，实际对象为3秒和600范围；技能文字没有写出脚本中的250伤害范围和按玩家共享触发间隔。附带的物品能力不作为塔技能。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 6854,
+            "Name": 6860,
+            "Tip": 6867,
+            "Ubertip": 6868
+          },
+          "ability_id": "A0K6",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 12420,
+            "code": 12421,
+            "Area1": 12422,
+            "Cool1": 12431,
+            "Dur1": 12435,
+            "levels": 12443
+          },
+          "ability_id": "A0K6",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "war3map.w3a",
+          "source_line": null,
+          "ability_id": "A0K6",
+          "evidence_type": "binary_object_data",
+          "notes": "二进制对象文件没有文本行号",
+          "fields": {
+            "adur": [
+              {
+                "level": "5",
+                "value": "2.4"
+              },
+              {
+                "level": "6",
+                "value": "2.5"
+              },
+              {
+                "level": "7",
+                "value": "2.7"
+              },
+              {
+                "level": "8",
+                "value": "2.9"
+              },
+              {
+                "level": "9",
+                "value": "3.1"
+              },
+              {
+                "level": "10",
+                "value": "3.3"
+              },
+              {
+                "level": "11",
+                "value": "3.5"
+              },
+              {
+                "level": "12",
+                "value": "3.7"
+              },
+              {
+                "level": "13",
+                "value": "4"
+              }
+            ],
+            "ahdu": [
+              {
+                "level": "5",
+                "value": "2.4"
+              },
+              {
+                "level": "6",
+                "value": "2.5"
+              },
+              {
+                "level": "7",
+                "value": "2.7"
+              },
+              {
+                "level": "8",
+                "value": "2.9"
+              },
+              {
+                "level": "9",
+                "value": "3.1"
+              },
+              {
+                "level": "10",
+                "value": "3.3"
+              },
+              {
+                "level": "11",
+                "value": "3.5"
+              },
+              {
+                "level": "12",
+                "value": "3.7"
+              },
+              {
+                "level": "13",
+                "value": "4"
+              }
+            ]
+          }
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 2090
+          },
+          "tower_id": "n02A",
+          "ability_id": "A0K6",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 22634,
+          "source_line_end": 22681,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 24791,
+          "source_line_end": 24838,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51243,
+          "source_line_end": 51282,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51637,
+          "source_line_end": 51738,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    },
+    {
+      "classification": "光环塔",
+      "tower_name": "恐惧塔",
+      "skill_name": "恐怖",
+      "ability_ids": [
+        "A091"
+      ],
+      "level_one": "降低600范围敌人80点护甲，持续3秒，冷却12秒。",
+      "maximum": "常规满级降低200点护甲，普通单位持续8秒，英雄类单位持续7秒，冷却7秒。",
+      "talents": "对象等级12、13沿用常规满级的200点减甲与7秒冷却。",
+      "damage": "无直接伤害",
+      "damage_type": "不适用",
+      "cooldown": "1级12秒；常规满级7秒",
+      "range": "600",
+      "probability": "冷却就绪时自动施放",
+      "trigger": "地图每秒尝试一次自动施放，由技能冷却限制实际频率",
+      "audit_status": "WARNING",
+      "confidence": "中",
+      "needs_manual_review": true,
+      "notes": "塔说明写每14秒，实际1级冷却为12秒；满级中文说明只写持续8秒，对象数据对英雄类目标为7秒。第1对象等级同样是隐藏初始化档。",
+      "sources": [
+        {
+          "source_file": "Units__CampaignAbilityStrings.txt",
+          "source_lines": {
+            "section": 3104,
+            "Name": 3108,
+            "Tip": 3110,
+            "Ubertip": 3111
+          },
+          "ability_id": "A091",
+          "evidence_type": "game_text"
+        },
+        {
+          "source_file": "Units__AbilityData.slk",
+          "source_lines": {
+            "alias": 6838,
+            "code": 6839,
+            "Area2": 6840,
+            "Cool2": 6849,
+            "DataB2": 6852,
+            "Dur2": 6855,
+            "levels": 6861
+          },
+          "ability_id": "A091",
+          "evidence_type": "object_data"
+        },
+        {
+          "source_file": "war3map.w3a",
+          "source_line": null,
+          "ability_id": "A091",
+          "evidence_type": "binary_object_data",
+          "notes": "二进制对象文件没有文本行号",
+          "fields": {
+            "acdn": [
+              {
+                "level": "6",
+                "value": "10"
+              },
+              {
+                "level": "7",
+                "value": "10"
+              },
+              {
+                "level": "8",
+                "value": "10"
+              },
+              {
+                "level": "9",
+                "value": "9"
+              },
+              {
+                "level": "10",
+                "value": "9"
+              },
+              {
+                "level": "11",
+                "value": "7"
+              },
+              {
+                "level": "12",
+                "value": "7"
+              },
+              {
+                "level": "13",
+                "value": "7"
+              }
+            ],
+            "Roa2": [
+              {
+                "level": "5",
+                "value": "110"
+              },
+              {
+                "level": "6",
+                "value": "120"
+              },
+              {
+                "level": "7",
+                "value": "130"
+              },
+              {
+                "level": "8",
+                "value": "140"
+              },
+              {
+                "level": "9",
+                "value": "150"
+              },
+              {
+                "level": "10",
+                "value": "160"
+              },
+              {
+                "level": "11",
+                "value": "200"
+              },
+              {
+                "level": "12",
+                "value": "200"
+              },
+              {
+                "level": "13",
+                "value": "200"
+              }
+            ],
+            "adur": [
+              {
+                "level": "5",
+                "value": "4.5"
+              },
+              {
+                "level": "6",
+                "value": "5"
+              },
+              {
+                "level": "7",
+                "value": "5.5"
+              },
+              {
+                "level": "8",
+                "value": "6"
+              },
+              {
+                "level": "9",
+                "value": "6.5"
+              },
+              {
+                "level": "10",
+                "value": "7"
+              },
+              {
+                "level": "11",
+                "value": "8"
+              },
+              {
+                "level": "12",
+                "value": "8"
+              },
+              {
+                "level": "13",
+                "value": "8"
+              }
+            ],
+            "ahdu": [
+              {
+                "level": "5",
+                "value": "4.5"
+              },
+              {
+                "level": "6",
+                "value": "5"
+              },
+              {
+                "level": "7",
+                "value": "5.5"
+              },
+              {
+                "level": "8",
+                "value": "6"
+              },
+              {
+                "level": "9",
+                "value": "6.5"
+              },
+              {
+                "level": "10",
+                "value": "7"
+              },
+              {
+                "level": "11",
+                "value": "7"
+              },
+              {
+                "level": "12",
+                "value": "7"
+              },
+              {
+                "level": "13",
+                "value": "7"
+              }
+            ]
+          }
+        },
+        {
+          "source_file": "Units__UnitAbilities.slk",
+          "source_lines": {
+            "abilList": 2087
+          },
+          "tower_id": "n029",
+          "ability_id": "A091",
+          "evidence_type": "binding"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 22634,
+          "source_line_end": 22681,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 22730,
+          "source_line_end": 22755,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51243,
+          "source_line_end": 51282,
+          "evidence_type": "script_calculation"
+        },
+        {
+          "source_file": "war3map.j",
+          "source_line_start": 51637,
+          "source_line_end": 51738,
+          "evidence_type": "script_calculation"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 11,
+    "warning": 9,
+    "fail": 0,
+    "manual_review": 9
+  }
+}

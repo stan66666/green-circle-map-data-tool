@@ -1,0 +1,168 @@
+export type MonsterDataStatus = 'ready' | 'not_ready';
+export type MonsterViewTab = 'waves' | 'beastmaster' | 'fumo';
+export type MonsterPetBasicAttackStatus = 'attacks' | 'wandering' | 'chance_wandering';
+
+export interface MonsterPetBasicAttackView {
+  status: MonsterPetBasicAttackStatus;
+  label: '' | '逛街' | '概率逛街';
+}
+
+export interface MonsterMapOption {
+  mapId: string;
+  mapName: string;
+  mapVersion: string;
+  fileModifiedAt: string | null;
+  isLatest: boolean;
+  status: MonsterDataStatus;
+  waveCount: number;
+  monsterCount: number;
+}
+
+export interface MonsterAttackForm {
+  key: string;
+  label: string;
+  damage: string;
+  attackType: string;
+  interval: string;
+  range: string;
+  targetText: string;
+  weaponType: string;
+  enabledState: string;
+  isDisplayed: boolean;
+  needsManualReview: boolean;
+  notes: string;
+}
+
+export interface MonsterScriptDamageEffect {
+  formula: string;
+  attackType: string;
+  damageType: string;
+  condition: string;
+}
+
+export interface MonsterAbilityView {
+  key: string;
+  name: string;
+  description: string;
+  actualEffectText: string;
+  tooltipNote: string;
+  relationText: string;
+  levelCount: number;
+  cooldownText: string;
+  rangeText: string;
+  areaText: string;
+  durationText: string;
+  targetText: string;
+  scriptDamageEffects: MonsterScriptDamageEffect[];
+  needsManualReview: boolean;
+}
+
+export interface MonsterPetAttackVariant {
+  key: string;
+  label: string;
+  chanceText: string;
+  attackForms: MonsterAttackForm[];
+  notes: string;
+}
+
+export interface MonsterSkillCastTiming {
+  castPoint: string;
+  castBackswing: string;
+}
+
+export interface MonsterPlayerStats {
+  key: string;
+  name: string;
+  isSpecialMonster: boolean;
+  level: string;
+  health: string;
+  armorValue: string;
+  armorType: string;
+  moveSpeed: string;
+  attackForms: MonsterAttackForm[];
+  needsManualReview: boolean;
+  notes: string;
+}
+
+export interface WaveMonsterView extends MonsterPlayerStats {
+  petBasicAttack: MonsterPetBasicAttackView;
+  appearance: string;
+  capturable: boolean;
+  captureText: string;
+}
+
+export interface MonsterWaveView {
+  key: string;
+  waveNumber: number;
+  label: string;
+  isBoss: boolean;
+  scenarioLabel: string | null;
+  monsters: WaveMonsterView[];
+}
+
+export interface PetMonsterView extends MonsterPlayerStats {
+  petBasicAttack: MonsterPetBasicAttackView;
+  appearsInWaves: number[];
+  skillCastTiming: MonsterSkillCastTiming;
+  retainedAbilities: MonsterAbilityView[];
+  petAttackVariants: MonsterPetAttackVariant[];
+}
+
+export interface MonsterRandomSkillView {
+  key: string;
+  name: string;
+  chanceText: string;
+  description: string;
+  abilities: MonsterAbilityView[];
+  needsManualReview: boolean;
+}
+
+export interface MonsterRandomTalentView {
+  key: string;
+  name: string;
+  effect: string;
+  chanceText: string;
+  needsManualReview: boolean;
+}
+
+export interface MonsterCaptureRuleView {
+  name: string;
+  tooltip: string;
+  boundTowerNames: string[];
+  maximumTargetLevel: number;
+  maximumPets: number;
+  randomSkills: MonsterRandomSkillView[];
+  randomTalents: MonsterRandomTalentView[];
+  commonTraits: string[];
+  captureCostText: string;
+  upkeepText: string;
+  growthText: string;
+  statScalingText: string;
+  controlText: string;
+  attackChoiceText: string;
+  baseAttackNote: string;
+  needsManualReview: boolean;
+}
+
+export interface MonsterDataView {
+  mapSha256: string;
+  waves: MonsterWaveView[];
+  beastmasterPets: PetMonsterView[];
+  fumoPets: PetMonsterView[];
+  captureRules: {
+    beastmaster: MonsterCaptureRuleView;
+    fumo: MonsterCaptureRuleView;
+  };
+  summary: {
+    waveCount: number;
+    scenarioCount: number;
+    waveMonsterRecordCount: number;
+    uniqueMonsterCount: number;
+    beastmasterPetCount: number;
+    fumoPetCount: number;
+    multiAttackMonsterCount: number;
+    petWithRetainedAbilityCount: number;
+    retainedAbilityBindingCount: number;
+    randomizedPetAttackVariantCount: number;
+  };
+}
