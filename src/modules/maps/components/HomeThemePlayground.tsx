@@ -49,10 +49,10 @@ const themeCopy = {
     description: '回收琥珀数据节点，避免触碰网格边界。',
     bgColor: '#020d18',
     borderColor: '#267c9d',
-    innerBorderColor: '#103247',
+    innerBorderColor: '#182741',
     snakeColor: '#38d8ff',
-    snakeHeadColor: '#b9f2ff',
-    appleColor: '#ffad32',
+    snakeHeadColor: '#ffbd52',
+    appleColor: '#ff4da6',
   },
 } as const;
 

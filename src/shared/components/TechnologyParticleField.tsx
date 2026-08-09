@@ -8,7 +8,7 @@ interface Particle {
   velocityY: number;
   alpha: number;
   phase: number;
-  amber: boolean;
+  color: 'cyan' | 'magenta' | 'amber';
 }
 
 function seededRandom(seed = 0x51a7c0de) {
@@ -30,7 +30,7 @@ function createParticles(width: number, height: number): Particle[] {
     velocityY: -0.035 - random() * 0.11,
     alpha: 0.2 + random() * 0.46,
     phase: random() * Math.PI * 2,
-    amber: index % 9 === 0,
+    color: index % 11 === 0 ? 'amber' : index % 5 === 0 ? 'magenta' : 'cyan',
     }));
 }
 
@@ -79,8 +79,10 @@ export function TechnologyParticleField() {
         context.beginPath();
         context.setLineDash(ringIndex === 1 ? [3, 10] : [18, 13]);
         context.strokeStyle = ringIndex === 2
-          ? 'rgba(255, 173, 50, 0.13)'
-          : `rgba(56, 216, 255, ${0.18 - ringIndex * 0.035})`;
+          ? 'rgba(255, 184, 77, 0.15)'
+          : ringIndex === 1
+            ? 'rgba(255, 77, 166, 0.13)'
+            : `rgba(56, 216, 255, ${0.18 - ringIndex * 0.035})`;
         context.lineWidth = ringIndex === 0 ? 1.1 : 0.75;
         context.arc(0, 0, radius, ringIndex * 0.72, Math.PI * (1.25 + ringIndex * 0.17));
         context.stroke();
@@ -109,8 +111,11 @@ export function TechnologyParticleField() {
         const speed = 0.035 + streamIndex * 0.008;
         const x = (time * speed + streamIndex * 267) % (width + 300) - 150;
         const y = height * (0.15 + streamIndex * 0.17);
-        const amber = streamIndex === 3;
-        const color = amber ? '255, 173, 50' : '56, 216, 255';
+        const color = streamIndex === 3
+          ? '255, 184, 77'
+          : streamIndex === 1
+            ? '255, 77, 166'
+            : '56, 216, 255';
         const trail = context.createLinearGradient(x - 120, y, x + 12, y);
         trail.addColorStop(0, `rgba(${color}, 0)`);
         trail.addColorStop(1, `rgba(${color}, 0.28)`);
@@ -141,11 +146,15 @@ export function TechnologyParticleField() {
 
         const pulse = 0.62 + Math.sin(time * 0.00075 + particle.phase) * 0.38;
         const alpha = particle.alpha * pulse;
-        const color = particle.amber ? '255, 173, 50' : '56, 216, 255';
+        const color = particle.color === 'amber'
+          ? '255, 184, 77'
+          : particle.color === 'magenta'
+            ? '255, 77, 166'
+            : '56, 216, 255';
         context.beginPath();
         context.fillStyle = `rgba(${color}, ${alpha})`;
         context.shadowColor = `rgba(${color}, ${Math.min(alpha + 0.15, 0.8)})`;
-        context.shadowBlur = particle.amber ? 8 : 6;
+        context.shadowBlur = particle.color === 'cyan' ? 6 : 9;
         context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         context.fill();
       }
