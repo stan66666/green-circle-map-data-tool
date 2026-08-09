@@ -7,6 +7,7 @@ import type {
   TowerPlayerProfileRequest,
 } from '@/modules/tower-player-profiles/types/tower-player-profile.js';
 import { TowerPlayerProfileDialog } from './TowerPlayerProfileDialog.js';
+import { getTowerPortraitUrl } from './tower-portraits.js';
 
 export interface TowerDisplayRecord {
   id: string;
@@ -88,21 +89,23 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
           <span className="tower-catalog-count"><b>{props.towers.length}</b> 座</span>
         </header>
         <div className="tower-catalog-grid" role="list" aria-label={`${props.categoryLabel}目录`}>
-          {props.towers.map((tower, index) => {
+          {props.towers.map((tower) => {
             const displayName = displayTowerName(tower.name, props.categoryLabel);
+            const portraitUrl = getTowerPortraitUrl(tower.internalId);
             return (
               <article
                 className="tower-catalog-card"
                 key={tower.id}
                 role="listitem"
-                aria-label={`${displayName} ${tower.mapVersion}`}
+                aria-label={displayName}
               >
-                <span className="tower-catalog-sequence" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
+                <span className="tower-catalog-avatar">
+                  {portraitUrl
+                    ? <img src={portraitUrl} alt={`${displayName}头像`} draggable="false" loading="lazy" />
+                    : <CatalogIcon size={22} aria-label={`${displayName}头像未找到`} />}
                 </span>
                 <div className="tower-catalog-identity">
                   <strong className="tower-catalog-name">{displayName}</strong>
-                  <span className="tower-catalog-version">{tower.mapVersion}</span>
                 </div>
                 <button
                   className="button button-secondary tower-profile-button"

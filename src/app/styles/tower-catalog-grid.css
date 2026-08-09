@@ -103,9 +103,9 @@
 .tower-catalog-card {
   position: relative;
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) auto;
-  min-height: 86px;
-  padding: 13px;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  min-height: 82px;
+  padding: 10px 12px;
   align-items: center;
   gap: 12px;
   overflow: hidden;
@@ -137,21 +137,30 @@
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--tower-role-accent) 24%, transparent);
 }
 
-.tower-catalog-sequence {
+.tower-catalog-avatar {
   display: grid;
-  width: 28px;
-  height: 28px;
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
   place-items: center;
-  color: #99a39d;
-  font: 700 10px/1.2 Consolas, monospace;
+  color: var(--tower-role-accent);
   background: var(--tower-role-accent-soft);
-  border: 1px solid color-mix(in srgb, var(--tower-role-accent) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tower-role-accent) 48%, transparent);
+  box-shadow: inset 0 0 12px rgb(0 0 0 / 18%);
+}
+
+.tower-catalog-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
 }
 
 .tower-catalog-identity {
   display: grid;
   min-width: 0;
-  gap: 8px;
+  gap: 0;
 }
 
 .tower-catalog-name {
@@ -159,23 +168,6 @@
   color: #202923;
   font-size: 16px;
   line-height: 1.35;
-}
-
-.tower-catalog-version {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  gap: 6px;
-  color: #68736c;
-  font: 700 11px/1.2 Consolas, "Microsoft YaHei UI", sans-serif;
-}
-
-.tower-catalog-version::before {
-  width: 5px;
-  height: 5px;
-  content: '';
-  background: var(--tower-role-accent);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--tower-role-accent) 58%, transparent);
 }
 
 .tower-catalog-card .tower-profile-button {
@@ -205,8 +197,7 @@
 
 .theme-minimal .tower-catalog-summary small,
 .theme-minimal .tower-catalog-count,
-.theme-minimal .tower-catalog-sequence,
-.theme-minimal .tower-catalog-version {
+.theme-minimal .tower-catalog-avatar {
   color: #929a95;
 }
 
@@ -218,7 +209,7 @@
 
 .theme-minimal .tower-catalog-heading-icon,
 .theme-minimal .tower-catalog-count,
-.theme-minimal .tower-catalog-sequence {
+.theme-minimal .tower-catalog-avatar {
   background: #111412;
   border-color: #343a36;
 }
@@ -252,13 +243,14 @@
 }
 
 .theme-anime .tower-catalog-summary small,
-.theme-anime .tower-catalog-version {
-  color: #ffd35c;
+.theme-anime .tower-catalog-count {
+  color: #a9c6e4;
 }
 
-.theme-anime .tower-catalog-count,
-.theme-anime .tower-catalog-sequence {
-  color: #a9c6e4;
+.theme-anime .tower-catalog-avatar {
+  border-radius: 8px;
+  border-width: 2px;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--tower-role-accent) 54%, #6b4b00);
 }
 
 .theme-anime .tower-catalog-card {
@@ -322,12 +314,8 @@
 }
 
 .theme-technology .tower-catalog-count,
-.theme-technology .tower-catalog-sequence {
+.theme-technology .tower-catalog-avatar {
   color: #83aabd;
-}
-
-.theme-technology .tower-catalog-version {
-  color: var(--tech-cyan-soft);
 }
 
 .theme-technology .tower-catalog-card {
@@ -361,8 +349,14 @@
 
 .theme-technology .tower-catalog-heading-icon,
 .theme-technology .tower-catalog-count,
-.theme-technology .tower-catalog-sequence {
+.theme-technology .tower-catalog-avatar {
   backdrop-filter: blur(8px);
+}
+
+.theme-technology .tower-catalog-card .tower-catalog-avatar {
+  border-color: color-mix(in srgb, var(--tower-card-accent) 72%, transparent);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  box-shadow: inset 0 0 14px rgb(0 0 0 / 42%), 0 0 12px color-mix(in srgb, var(--tower-card-accent) 16%, transparent);
 }
 
 .theme-technology .tower-catalog-card:hover {

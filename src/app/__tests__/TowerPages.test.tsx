@@ -155,9 +155,10 @@ describe('成长塔与英雄塔页面', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText('风行塔1级', { selector: '.tower-catalog-name' })).not.toBeInTheDocument();
     expect(screen.getByText('成长塔目录')).toBeInTheDocument();
-    const towerCard = screen.getByRole('listitem', { name: '风行塔 1.0' });
+    const towerCard = screen.getByRole('listitem', { name: '风行塔' });
     expect(within(towerCard).getByText('风行塔')).toBeInTheDocument();
-    expect(within(towerCard).getByText('1.0')).toBeInTheDocument();
+    expect(within(towerCard).getByRole('img', { name: '风行塔头像' })).toBeInTheDocument();
+    expect(within(towerCard).queryByText('1.0')).not.toBeInTheDocument();
     expect(within(towerCard).getByText('技能')).toBeInTheDocument();
     expect(screen.queryByRole('columnheader', { name: '攻击' })).not.toBeInTheDocument();
     expect(screen.queryByRole('combobox', { name: '排序' })).not.toBeInTheDocument();

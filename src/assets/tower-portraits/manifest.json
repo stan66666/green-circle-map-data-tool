@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "sourceIndex": "app_data/maps/5af54bd3-b387-4ed6-982d-5cc1d3e5d355/artifacts/tower_database/index.json",
+  "sourceUnitStrings": "app_data/maps/5af54bd3-b387-4ed6-982d-5cc1d3e5d355/artifacts/raw/Units__CampaignUnitStrings.txt",
+  "archives": [
+    "qcloud_20193720.w3x",
+    "patch.mpq",
+    "War3Patch.mpq",
+    "War3xLocal.mpq",
+    "War3x.mpq",
+    "war3.mpq"
+  ],
+  "towerCount": 51,
+  "readyCount": 51,
+  "missingCount": 0,
+  "records": [
+    {
+      "category": "growth",
+      "towerId": "h02S",
+      "towerName": "剑圣塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNChaosBlademaster.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "e10aab2166d156ba218345cd079a4a1ab77f0bafecaa1f8e84c868d57855e164"
+    },
+    {
+      "category": "growth",
+      "towerId": "n041",
+      "towerName": "风行塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNSylvanusWindrunner.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "d4e3ae34890d481f8b485eca0b66081c113175484233f5db607b378e74492333"
+    },
+    {
+      "category": "growth",
+      "towerId": "n03I",
+      "towerName": "五行塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroDemonHunter.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "c163829574ae9a26877e198f8ef5a38a6a23f2bc4a74617aba4eba443651f6a6"
+    },
+    {
+      "category": "growth",
+      "towerId": "n01T",
+      "towerName": "将军塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNArthas.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "eec4452416a4581ea4c060fadb3e37e98be67466e16b732817fc65bb99ef09e8"
+    },
+    {
+      "category": "growth",
+      "towerId": "n069",
+      "towerName": "狂狼塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNDireWolf.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "9f5ff5080c52b420b66eaeaca57b319273f155110fc5abc61db7713da73f73b6"
+    },
+    {
+      "category": "growth",
+      "towerId": "n00W",
+      "towerName": "天神塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroMountainKing.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "5b6e7b228e9dd10f6819f2ffb521516663a6b2626cc21875df2344c7caeb2768"
+    },
+    {
+      "category": "growth",
+      "towerId": "n05Q",
+      "towerName": "天将塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroPaladin.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "aec7c96629407315b8081efdcadf5c66e17412837f301405f7e8c9096f10f678"
+    },
+    {
+      "category": "growth",
+      "towerId": "h03C",
+      "towerName": "小熊猫塔（土）",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNEarthBrewmaster.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "5726b0b348583bcb77713c8338c436a27ba59c390ebed5e9c1a4c409dc1eb681"
+    },
+    {
+      "category": "growth",
+      "towerId": "h043",
+      "towerName": "巫妖塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNLichVersion2.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "c1743cce6b7d93059f65f412dff8b6fdbed990423330c7ade7c2076f2650faa5"
+    },
+    {
+      "category": "growth",
+      "towerId": "h046",
+      "towerName": "寒冰塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNJaina.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "bc1874be28c8c498db9f31d09ad575d75b0b7902f002347d72c93506e61982dc"
+    },
+    {
+      "category": "growth",
+      "towerId": "h03U",
+      "towerName": "扫射塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNTrollBurrow.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "47bd2c3069ce27a2ad47ff9d917125ac12602492ebbcfcb7feaa65ce425b4d64"
+    },
+    {
+      "category": "growth",
+      "towerId": "n02F",
+      "towerName": "人马塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNCentaurKhan.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "2b5ca374f1383f1fffe6fd2156f27faf690c7c08d87ccbafc40675c058e6c01f"
+    },
+    {
+      "category": "growth",
+      "towerId": "h00Z",
+      "towerName": "神圣塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNStasisTrap.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "740d9423894d7f43989d8674e38d80285446ecce1a9378b4626494ebc03f975c"
+    },
+    {
+      "category": "growth",
+      "towerId": "h01Y",
+      "towerName": "弹跳塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNPriest.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "16f74a089d2d341d43602112c4a1c62eef64a4b5a7c5e53e00baea5f8b7fd6eb"
+    },
+    {
+      "category": "growth",
+      "towerId": "n009",
+      "towerName": "魔幻塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNSpellBreaker.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "a3272542cab32d857da0e1ab7957221cde2b1dae38b95d391ae55504d57bff0b"
+    },
+    {
+      "category": "growth",
+      "towerId": "n06N",
+      "towerName": "兽王塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNBeastMaster.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "f43073b6af62a0c0c32dacf66614e517e5ce089e751ca6d690333424ba8cc6af"
+    },
+    {
+      "category": "growth",
+      "towerId": "n078",
+      "towerName": "原始指挥官",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNKeeperOfTheGrove.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "870ef46e9dd990ce7cdd72ae9f31f8182be22be1231be4f116cd234ccfa43678"
+    },
+    {
+      "category": "hero",
+      "towerId": "h08O",
+      "towerName": "地狱火",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNInfernal.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "b265dbed73b8f72708d2f9598c738343c8f47955218fd6cbcdde265e9a1811c6"
+    },
+    {
+      "category": "hero",
+      "towerId": "h098",
+      "towerName": "巨人",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNOgre.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "a6ad0febc09b8bc997ed8a6b2cf35a5aaa00615ab8eae9aac8b4f42d53087c2a"
+    },
+    {
+      "category": "hero",
+      "towerId": "h073",
+      "towerName": "凤凰",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNMarkOfFire.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "0b9c308de575fdbefa7165d9a9327cf752beb97f7b9c5ef0aaefe89e38cfd119"
+    },
+    {
+      "category": "hero",
+      "towerId": "h097",
+      "towerName": "月之女神",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNPriestessOfTheMoon.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "8f2aa7e645b6d531f7ecb70c0e0e4824d708a4d38ef8e31ff63947f6b499caee"
+    },
+    {
+      "category": "hero",
+      "towerId": "h093",
+      "towerName": "龙鹰",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNDragonHawk.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "755bd198ab8d7264010698450609d273ed4ad6ba85d4188bbdcf854cfd734f5d"
+    },
+    {
+      "category": "hero",
+      "towerId": "h08B",
+      "towerName": "巨魔召唤师",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeadHunterBerserker.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "a36648596c4ad5a83888d6671342c0d4c943aefc128fa2ff1af550b2fbea1410"
+    },
+    {
+      "category": "hero",
+      "towerId": "h07P",
+      "towerName": "大法师",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroArchMage.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "3dafc09dede93d6592aea0ce0346e21764563e11a521e653361ce822435eef04"
+    },
+    {
+      "category": "hero",
+      "towerId": "h086",
+      "towerName": "狗头人觉醒者",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNKoboldGeomancer.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "c785d47705b2b083900c4394aaf37cc7e434eb5cf2a6a26feaa1c4c5fe5a9f09"
+    },
+    {
+      "category": "hero",
+      "towerId": "h072",
+      "towerName": "虫",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroCryptLord.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "6e8f5bc7415969cb9ba10673d950dcec2e732bdb1ca99b6fc5b3817fa485a749"
+    },
+    {
+      "category": "hero",
+      "towerId": "h06T",
+      "towerName": "先知",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroFarseer.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "2a0010c1c3efcfe03a40f943bd359c1ecd3e27bee94e0a7d74a61a1a684d4bd1"
+    },
+    {
+      "category": "hero",
+      "towerId": "h06A",
+      "towerName": "恶魔之子",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNMetamorphosis.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "adf270ec03da40c8065797c8fe3f9ec8ca76ca628f5605e8b7da00e4d5252cbb"
+    },
+    {
+      "category": "hero",
+      "towerId": "h06L",
+      "towerName": "图腾",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNTaurenTotem.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "d9b5ca81cb03b0577d37bbb1595835c6390ad3e3d6e6ddb43f3acecd7f3bfd7b"
+    },
+    {
+      "category": "hero",
+      "towerId": "h061",
+      "towerName": "驯龙",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNTheCaptain.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "ca39006b2c187ecae84e235baaae26fbfa1ce173c621a76088ea2c40e1c64144"
+    },
+    {
+      "category": "hero",
+      "towerId": "h05R",
+      "towerName": "猛犸",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNMagnataurBrown.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "f446862f99316210f58d78f07c4cc87b98480e5419508391c977956ed300e2c9"
+    },
+    {
+      "category": "hero",
+      "towerId": "h05Z",
+      "towerName": "伏魔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNPandarenBrewmaster.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "80e516026d858727cc0ade33f57ce2fd982023a5c52555ddac95f265eef6f314"
+    },
+    {
+      "category": "hero",
+      "towerId": "h075",
+      "towerName": "鬼",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNVoidWalker.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "240dc4ec9ebf5ca6b5fbdec6a83209cf7f0772b31e8a0c635db1e8347f79b605"
+    },
+    {
+      "category": "hero",
+      "towerId": "h05N",
+      "towerName": "妖灵",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNNagaSeaWitch.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "4ff5976043547c4d4694d1de9a96d717aaf484587a4f8927921537fbf7827c3e"
+    },
+    {
+      "category": "hero",
+      "towerId": "h06P",
+      "towerName": "古树",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNAncientOfLore.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "2ba5eb912b247f233cbb80bc0686ddab51cda8c3215131ed6a37224d087ead96"
+    },
+    {
+      "category": "hero",
+      "towerId": "h07E",
+      "towerName": "坦克",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNSeigeEngine.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "e9d7aa41538aca3d69068ede797e41e493380d40e6631d0ccc50eb7dc9c601be"
+    },
+    {
+      "category": "hero",
+      "towerId": "h03R",
+      "towerName": "剑神",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroBlademaster.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "473eee57386025c57a787a3eebc2edff8f829495a09de40d62358b9d5002ace3"
+    },
+    {
+      "category": "hero",
+      "towerId": "h05I",
+      "towerName": "大巫师",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNShadowHunter.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "f046fe322affdeba4aace158d1757bd8e04c0f8e2b24d7fa4f7c9f16c726be3d"
+    },
+    {
+      "category": "hero",
+      "towerId": "h03F",
+      "towerName": "幻影",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroWarden.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "e25f352bde87ba031ffdd96409941f1044161e40a8e86c5a5a74c2105a0006da"
+    },
+    {
+      "category": "hero",
+      "towerId": "h01F",
+      "towerName": "战神",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNMarine.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "71be4d44fdfe1ac541865a4277f0b95fbeb8485a63eb113698ca76ffd6cec115"
+    },
+    {
+      "category": "hero",
+      "towerId": "h04N",
+      "towerName": "水魔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNGhost.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "0880db0f10845ab5677638e0773eaaa57714c584f5392bdad58c7c6cbad46015"
+    },
+    {
+      "category": "hero",
+      "towerId": "h03L",
+      "towerName": "渔人",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNTuskaarBrown.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "30fd28fedc584bdfd81d88e89cc898ebd6e213282a35e97cd0afc0288798e688"
+    },
+    {
+      "category": "hero",
+      "towerId": "h050",
+      "towerName": "火魂",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroAvatarOfFlame.blp",
+      "status": "ready",
+      "sourceArchive": "War3Patch.mpq",
+      "sha256": "d5733c5fb626a13b9c1a719ad5623ad60ff15748a9442acf9387ed38d77ad56b"
+    },
+    {
+      "category": "hero",
+      "towerId": "h05F",
+      "towerName": "狂牛",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroTaurenChieftain.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "54fa3d449095fa0d1c24fdecb334c5cef45f3ee34b8b71663cc555908e9ab437"
+    },
+    {
+      "category": "hero",
+      "towerId": "h059",
+      "towerName": "神牛",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNSpiritWalker.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "4d2ac10a4a74f065922ac0e2edf9e8ecc68acf5ded15895484397aaefb074aab"
+    },
+    {
+      "category": "hero",
+      "towerId": "h04O",
+      "towerName": "电法",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNFurion.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "6b8512adb14b11d1289f05f6cde2427090d38afd6b640ccc43075caffb70db92"
+    },
+    {
+      "category": "hero",
+      "towerId": "h006",
+      "towerName": "箭灵",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNBansheeRanger.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "ee5c4bebfdf90115b8dfece2f207ed5b01a33cf6b7761ee2ff529f6001af12a4"
+    },
+    {
+      "category": "hero",
+      "towerId": "h05D",
+      "towerName": "神幻",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNMedivh.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "704aa4f3277535641edadfd122c741db5ddbc377afb2706cdba887e1790e6264"
+    },
+    {
+      "category": "hero",
+      "towerId": "h035",
+      "towerName": "邪冰",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNJaina.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "bc1874be28c8c498db9f31d09ad575d75b0b7902f002347d72c93506e61982dc"
+    },
+    {
+      "category": "hero",
+      "towerId": "h00C",
+      "towerName": "风神",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroBloodElfPrince.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "39b41d80b444ba08538e3b7d679c5df8fa7303fc0ab1ad15486ade456779092a"
+    },
+    {
+      "category": "hero",
+      "towerId": "h05M",
+      "towerName": "枪神",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNChaosSpaceOrc.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "ef12ac17656c4abb76449bfe4ffe4cbdc256ab466384432922dc4e6855b45b21"
+    }
+  ]
+}
