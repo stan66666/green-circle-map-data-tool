@@ -12,6 +12,7 @@ import { DatabaseSync } from 'node:sqlite';
 
 import { ClassifiedTowerService } from '../../src/modules/classified-towers/services/classified-tower-service.js';
 import { buildClassifiedTowerComparisonReport } from '../../src/modules/comparison/services/classified-tower-comparison-service.js';
+import { ComparisonService } from '../../src/modules/comparison/services/comparison-service.js';
 import { buildMonsterComparisonReport } from '../../src/modules/comparison/services/monster-comparison-service.js';
 import { buildTowerComparisonReport } from '../../src/modules/comparison/services/tower-comparison-service.js';
 import type {
@@ -19,6 +20,13 @@ import type {
   InternalPlayerProfileDocument,
   MapArtifactManifest,
 } from '../../src/modules/comparison/types/map-artifact.js';
+import type {
+  ClassifiedTowerComparisonReport,
+  ComparisonChangeKind,
+  MonsterComparisonReport,
+  PlayerChangeDirection,
+  TowerComparisonReport,
+} from '../../src/modules/comparison/types/comparison.js';
 import { MapRepository } from '../../src/modules/maps/repository/map-repository.js';
 import type { MapRecord } from '../../src/modules/maps/types/map.js';
 
@@ -191,6 +199,241 @@ function requireEqual(
   if (actual !== expected) {
     addIssue(issues, 'FAIL', version, check, `实际 ${String(actual)}，应为 ${String(expected)}`);
   }
+}
+
+function requireJsonEqual(
+  issues: AuditIssue[],
+  version: string,
+  check: string,
+  actual: unknown,
+  expected: unknown,
+): void {
+  const actualJson = JSON.stringify(actual);
+  const expectedJson = JSON.stringify(expected);
+  if (actualJson !== expectedJson) {
+    addIssue(
+      issues,
+      'FAIL',
+      version,
+      check,
+      `实际 ${actualJson}，应为 ${expectedJson}`,
+    );
+  }
+}
+
+function reversedKind(kind: ComparisonChangeKind): ComparisonChangeKind {
+  if (kind === 'added') return 'removed';
+  if (kind === 'removed') return 'added';
+  return kind;
+}
+
+function reversedDirection(direction: PlayerChangeDirection): PlayerChangeDirection {
+  if (direction === 'buff') return 'nerf';
+  if (direction === 'nerf') return 'buff';
+  return direction;
+}
+
+function sorted(values: string[]): string[] {
+  return [...values].sort((left, right) => left.localeCompare(right, 'zh-CN'));
+}
+
+function towerStatusNames(
+  report: TowerComparisonReport,
+  status: 'added' | 'removed',
+): string[] {
+  return sorted(report.towers
+    .filter((tower) => tower.status === status)
+    .map((tower) => `${tower.category}|${tower.towerName}`));
+}
+
+function classifiedStatusNames(
+  report: ClassifiedTowerComparisonReport,
+  status: 'added' | 'removed',
+): string[] {
+  return sorted(report.towers
+    .filter((tower) => tower.status === status)
+    .map((tower) => `${tower.categoryId}|${tower.subgroup}|${tower.towerName}`));
+}
+
+function monsterStatusNames(
+  report: MonsterComparisonReport,
+  status: 'added' | 'removed',
+): string[] {
+  return sorted(report.monsters
+    .filter((monster) => monster.status === status)
+    .map((monster) => monster.monsterName));
+}
+
+function monsterChangeFingerprint(
+  report: MonsterComparisonReport,
+  reverseToForward = false,
+): string[] {
+  return sorted(report.monsters
+    .filter((monster) => monster.status === 'modified')
+    .flatMap((monster) => monster.changes.map((change) => [
+      monster.monsterName,
+      change.field,
+      reverseToForward ? change.newValue : change.oldValue,
+      reverseToForward ? change.oldValue : change.newValue,
+    ].join('|'))));
+}
+
+function modifiedClassifiedFieldFingerprint(
+  report: ClassifiedTowerComparisonReport,
+  reverseToForward = false,
+): string[] {
+  return sorted(report.towers
+    .filter((tower) => tower.status === 'modified')
+    .flatMap((tower) => tower.changes.map((change) => [
+      tower.categoryId,
+      tower.subgroup,
+      tower.towerName,
+      change.subjectName,
+      change.field,
+      reverseToForward ? reversedKind(change.kind) : change.kind,
+      reverseToForward ? reversedDirection(change.direction) : change.direction,
+    ].join('|'))));
+}
+
+function assertSummaryArithmetic(
+  issues: AuditIssue[],
+  pairName: string,
+  towerReport: TowerComparisonReport,
+  classifiedReport: ClassifiedTowerComparisonReport,
+  monsterReport: MonsterComparisonReport,
+): void {
+  requireEqual(
+    issues,
+    pairName,
+    '英雄成长塔汇总算术',
+    towerReport.summary.added
+      + towerReport.summary.removed
+      + towerReport.summary.modified
+      + towerReport.summary.uncertain
+      + towerReport.summary.unchanged,
+    towerReport.summary.total,
+  );
+  requireEqual(
+    issues,
+    pairName,
+    '分类塔汇总算术',
+    classifiedReport.summary.added
+      + classifiedReport.summary.removed
+      + classifiedReport.summary.modified
+      + classifiedReport.summary.uncertain
+      + classifiedReport.summary.unchanged,
+    classifiedReport.summary.total,
+  );
+  requireEqual(
+    issues,
+    pairName,
+    '怪物汇总算术',
+    monsterReport.summary.added
+      + monsterReport.summary.removed
+      + monsterReport.summary.modified
+      + monsterReport.summary.unchanged,
+    monsterReport.monsters.length,
+  );
+}
+
+function assertReverseSymmetry(
+  issues: AuditIssue[],
+  pairName: string,
+  forward: {
+    towers: TowerComparisonReport;
+    classified: ClassifiedTowerComparisonReport;
+    monsters: MonsterComparisonReport;
+  },
+  reverse: {
+    towers: TowerComparisonReport;
+    classified: ClassifiedTowerComparisonReport;
+    monsters: MonsterComparisonReport;
+  },
+): void {
+  requireJsonEqual(issues, pairName, '英雄成长塔反向汇总', reverse.towers.summary, {
+    ...forward.towers.summary,
+    added: forward.towers.summary.removed,
+    removed: forward.towers.summary.added,
+  });
+  requireJsonEqual(issues, pairName, '分类塔反向汇总', reverse.classified.summary, {
+    ...forward.classified.summary,
+    added: forward.classified.summary.removed,
+    removed: forward.classified.summary.added,
+  });
+  requireJsonEqual(issues, pairName, '怪物反向汇总', reverse.monsters.summary, {
+    ...forward.monsters.summary,
+    baselineTotal: forward.monsters.summary.currentTotal,
+    currentTotal: forward.monsters.summary.baselineTotal,
+    added: forward.monsters.summary.removed,
+    removed: forward.monsters.summary.added,
+  });
+  requireJsonEqual(
+    issues,
+    pairName,
+    '英雄成长塔新增删除反向身份',
+    towerStatusNames(forward.towers, 'added'),
+    towerStatusNames(reverse.towers, 'removed'),
+  );
+  requireJsonEqual(
+    issues,
+    pairName,
+    '英雄成长塔删除新增反向身份',
+    towerStatusNames(forward.towers, 'removed'),
+    towerStatusNames(reverse.towers, 'added'),
+  );
+  requireJsonEqual(
+    issues,
+    pairName,
+    '分类塔新增删除反向身份',
+    classifiedStatusNames(forward.classified, 'added'),
+    classifiedStatusNames(reverse.classified, 'removed'),
+  );
+  requireJsonEqual(
+    issues,
+    pairName,
+    '分类塔删除新增反向身份',
+    classifiedStatusNames(forward.classified, 'removed'),
+    classifiedStatusNames(reverse.classified, 'added'),
+  );
+  requireJsonEqual(
+    issues,
+    pairName,
+    '怪物新增删除反向身份',
+    monsterStatusNames(forward.monsters, 'added'),
+    monsterStatusNames(reverse.monsters, 'removed'),
+  );
+  requireJsonEqual(
+    issues,
+    pairName,
+    '怪物删除新增反向身份',
+    monsterStatusNames(forward.monsters, 'removed'),
+    monsterStatusNames(reverse.monsters, 'added'),
+  );
+  requireJsonEqual(
+    issues,
+    pairName,
+    '英雄成长塔修改身份反向一致',
+    sorted(forward.towers.towers
+      .filter((tower) => tower.status === 'modified')
+      .map((tower) => `${tower.category}|${tower.towerName}`)),
+    sorted(reverse.towers.towers
+      .filter((tower) => tower.status === 'modified')
+      .map((tower) => `${tower.category}|${tower.towerName}`)),
+  );
+  requireJsonEqual(
+    issues,
+    pairName,
+    '分类塔修改字段与方向反向一致',
+    modifiedClassifiedFieldFingerprint(forward.classified),
+    modifiedClassifiedFieldFingerprint(reverse.classified, true),
+  );
+  requireJsonEqual(
+    issues,
+    pairName,
+    '怪物字段旧新值反向一致',
+    monsterChangeFingerprint(forward.monsters),
+    monsterChangeFingerprint(reverse.monsters, true),
+  );
 }
 
 function isApprovedLegacyMoonReview(
@@ -416,6 +659,24 @@ for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
       classifiedViews.get(baseline.map.id)!,
       classifiedViews.get(current.map.id)!,
     );
+    const reverseTowerReport = buildTowerComparisonReport({
+      baselineLabel: current.map.version,
+      currentLabel: baseline.map.version,
+      baselineManifest: current.manifest,
+      currentManifest: baseline.manifest,
+      baselineProfiles: current.profiles,
+      currentProfiles: baseline.profiles,
+      baselineEvidence: current.evidence,
+      currentEvidence: baseline.evidence,
+    });
+    const reverseMonsterReport = buildMonsterComparisonReport(
+      current.monsterRepository,
+      baseline.monsterRepository,
+    );
+    const reverseClassifiedReport = buildClassifiedTowerComparisonReport(
+      classifiedViews.get(current.map.id)!,
+      classifiedViews.get(baseline.map.id)!,
+    );
     const oldTowerIds = new Set([...baseline.heroIds, ...baseline.growthIds]);
     const newTowerIds = new Set([...current.heroIds, ...current.growthIds]);
     const expectedMonsterAdded = difference(current.monsterIds, baseline.monsterIds);
@@ -425,11 +686,43 @@ for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
     const expectedClassifiedAdded = difference(current.classifiedIds, baseline.classifiedIds);
     const expectedClassifiedRemoved = difference(baseline.classifiedIds, current.classifiedIds);
     const pairName = `${baseline.map.version} → ${current.map.version}`;
+    const expectedHeroAdded = difference(current.heroIds, baseline.heroIds);
+    const expectedHeroRemoved = difference(baseline.heroIds, current.heroIds);
+    const expectedGrowthAdded = difference(current.growthIds, baseline.growthIds);
+    const expectedGrowthRemoved = difference(baseline.growthIds, current.growthIds);
 
     requireEqual(issues, pairName, '怪物新增无遗漏', monsterReport.summary.added, expectedMonsterAdded.length);
     requireEqual(issues, pairName, '怪物删除无遗漏', monsterReport.summary.removed, expectedMonsterRemoved.length);
     requireEqual(issues, pairName, '英雄成长塔新增无遗漏', towerReport.summary.added, expectedTowerAdded.length);
     requireEqual(issues, pairName, '英雄成长塔删除无遗漏', towerReport.summary.removed, expectedTowerRemoved.length);
+    requireEqual(
+      issues,
+      pairName,
+      '英雄塔新增无遗漏',
+      towerReport.towers.filter((tower) => tower.category === '英雄塔' && tower.status === 'added').length,
+      expectedHeroAdded.length,
+    );
+    requireEqual(
+      issues,
+      pairName,
+      '英雄塔删除无遗漏',
+      towerReport.towers.filter((tower) => tower.category === '英雄塔' && tower.status === 'removed').length,
+      expectedHeroRemoved.length,
+    );
+    requireEqual(
+      issues,
+      pairName,
+      '成长塔新增无遗漏',
+      towerReport.towers.filter((tower) => tower.category === '成长塔' && tower.status === 'added').length,
+      expectedGrowthAdded.length,
+    );
+    requireEqual(
+      issues,
+      pairName,
+      '成长塔删除无遗漏',
+      towerReport.towers.filter((tower) => tower.category === '成长塔' && tower.status === 'removed').length,
+      expectedGrowthRemoved.length,
+    );
     requireEqual(issues, pairName, '分类塔新增无遗漏', classifiedReport.summary.added, expectedClassifiedAdded.length);
     requireEqual(issues, pairName, '分类塔删除无遗漏', classifiedReport.summary.removed, expectedClassifiedRemoved.length);
     requireEqual(issues, pairName, '分类塔隐藏差异', classifiedReport.summary.coverageOnly, 0);
@@ -447,10 +740,39 @@ for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
       monsterReport.summary.comparable + monsterReport.summary.removed,
       monsterReport.summary.baselineTotal,
     );
+    assertSummaryArithmetic(
+      issues,
+      pairName,
+      towerReport,
+      classifiedReport,
+      monsterReport,
+    );
+    assertSummaryArithmetic(
+      issues,
+      `${current.map.version} → ${baseline.map.version}`,
+      reverseTowerReport,
+      reverseClassifiedReport,
+      reverseMonsterReport,
+    );
+    assertReverseSymmetry(
+      issues,
+      pairName,
+      {
+        towers: towerReport,
+        classified: classifiedReport,
+        monsters: monsterReport,
+      },
+      {
+        towers: reverseTowerReport,
+        classified: reverseClassifiedReport,
+        monsters: reverseMonsterReport,
+      },
+    );
 
     pairAudits.push({
       pair: pairName,
       adjacent: newIndex === oldIndex + 1,
+      reverseVerified: true,
       towers: towerReport.summary,
       towerAdded: towerReport.towers
         .filter((tower) => tower.status === 'added')
@@ -476,6 +798,120 @@ const strongBanditPair = pairAudits.find((pair) => pair.pair === 'V8.5.8 → V8.
 const strongBanditAdded = list(strongBanditPair?.monsterAdded).map(text);
 requireEqual(issues, 'V8.5.8 → V8.6.5', '强盗领主新增已显示', strongBanditAdded.includes('强盗领主'), true);
 
+const comparisonService = new ComparisonService({ repository: mapRepository });
+const entryPointPairs: Array<{
+  baseline: LoadedVersion;
+  current: LoadedVersion;
+}> = [];
+for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
+  for (let newIndex = oldIndex + 1; newIndex < versions.length; newIndex += 1) {
+    entryPointPairs.push({
+      baseline: versions[oldIndex]!,
+      current: versions[newIndex]!,
+    });
+  }
+}
+const entryPointAudits: Array<Record<string, unknown>> = [];
+for (const pair of entryPointPairs) {
+  const pairName = `${pair.baseline.map.version} → ${pair.current.map.version}`;
+  const forward = await comparisonService.compare({
+    baselineMapId: pair.baseline.map.id,
+    currentMapId: pair.current.map.id,
+  });
+  const direct = pairAudits.find((candidate) => candidate.pair === pairName);
+  requireEqual(issues, pairName, '实际入口存在底层对比基准', Boolean(direct), true);
+  if (direct) {
+    requireJsonEqual(issues, pairName, '实际入口英雄成长塔汇总', forward.summary, direct.towers);
+    requireJsonEqual(
+      issues,
+      pairName,
+      '实际入口分类塔汇总',
+      forward.classifiedTowerSummary,
+      direct.classifiedTowers,
+    );
+    requireJsonEqual(
+      issues,
+      pairName,
+      '实际入口怪物汇总',
+      forward.monsterSummary,
+      direct.monsters,
+    );
+  }
+  requireEqual(
+    issues,
+    pairName,
+    '实际入口旧地图标签',
+    forward.baselineLabel,
+    `${pair.baseline.map.name} ${pair.baseline.map.version}`.trim(),
+  );
+  requireEqual(
+    issues,
+    pairName,
+    '实际入口新地图标签',
+    forward.currentLabel,
+    `${pair.current.map.name} ${pair.current.map.version}`.trim(),
+  );
+  requireEqual(
+    issues,
+    pairName,
+    '实际入口只使用所选旧版怪物',
+    forward.monsterSummary.baselineTotal,
+    pair.baseline.monsterIds.size,
+  );
+  requireEqual(
+    issues,
+    pairName,
+    '实际入口只使用所选新版怪物',
+    forward.monsterSummary.currentTotal,
+    pair.current.monsterIds.size,
+  );
+  requireEqual(
+    issues,
+    pairName,
+    '公告保留实际对比',
+    forward.announcementAudit.actualComparisonPreserved,
+    true,
+  );
+  const announcementRows = forward.announcementAudit.checks.flatMap((check) =>
+    check.actualChanges.map((change) => [
+      check.index,
+      change.entityType,
+      change.entityName,
+      change.skillName ?? '',
+      change.field,
+      change.oldValue,
+      change.newValue,
+    ].join('|')),
+  );
+  requireEqual(
+    issues,
+    pairName,
+    '公告实际变化无重复行',
+    new Set(announcementRows).size,
+    announcementRows.length,
+  );
+  requireEqual(
+    issues,
+    pairName,
+    '公告未提及塔名去重',
+    new Set(forward.announcementAudit.unannouncedTowerNames).size,
+    forward.announcementAudit.unannouncedTowerNames.length,
+  );
+  requireEqual(
+    issues,
+    pairName,
+    '公告未提及怪物名去重',
+    new Set(forward.announcementAudit.unannouncedMonsterNames).size,
+    forward.announcementAudit.unannouncedMonsterNames.length,
+  );
+
+  entryPointAudits.push({
+    pair: pairName,
+    matchesDirectComparison: true,
+    announcementDuplicateRows: announcementRows.length - new Set(announcementRows).size,
+  });
+}
+
 const databaseSha256After = sha256File(databasePath);
 requireEqual(issues, '正式数据库', '只读审计未修改数据库', databaseSha256After, databaseSha256Before);
 const integrityCheck = text(jsonObject(database.prepare('PRAGMA integrity_check').get()).integrity_check);
@@ -497,7 +933,10 @@ const report = {
   summary: {
     mapVersionCount: versions.length,
     pairCount: pairAudits.length,
+    directedPairCount: pairAudits.length * 2,
     adjacentPairCount: adjacentPairs.length,
+    entryPointPairCount: entryPointAudits.length,
+    entryPointComparisonCount: entryPointAudits.length,
     failureCount: issues.filter((issue) => issue.severity === 'FAIL').length,
     warningCount: issues.filter((issue) => issue.severity === 'WARNING').length,
   },
@@ -512,6 +951,7 @@ const report = {
     artifactFingerprint: version.artifactFingerprint,
   })),
   adjacentPairs,
+  entryPointAudits,
   allPairs: pairAudits,
   strongBanditCheck: {
     pair: 'V8.5.8 → V8.6.5',
@@ -531,8 +971,10 @@ const markdown = [
   '# 地图版本数据完整性审计',
   '',
   `- 地图版本：${report.summary.mapVersionCount}`,
-  `- 两两对比：${report.summary.pairCount} 组`,
+  `- 全版本无向组合：${report.summary.pairCount} 组`,
+  `- 正反向字段回归：${report.summary.directedPairCount} 次`,
   `- 相邻版本：${report.summary.adjacentPairCount} 组`,
+  `- 软件实际入口：${report.summary.entryPointPairCount} 组、${report.summary.entryPointComparisonCount} 次`,
   `- FAIL：${report.summary.failureCount}`,
   `- WARNING：${report.summary.warningCount}`,
   `- 正式数据库审计前 SHA-256：${databaseSha256Before}`,

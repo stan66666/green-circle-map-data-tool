@@ -119,6 +119,7 @@ if (Test-Path -LiteralPath $packagingRoot -PathType Container) {
         'parser-build',
         'parser-current-smoke-*',
         'parser-dist',
+        'parser-runtime-tools',
         'parser-runtime-smoke-*',
         'parser-smoke',
         'parser-smoke-*',
@@ -138,6 +139,12 @@ if (Test-Path -LiteralPath $packagingRoot -PathType Container) {
 
     $releaseRoot = Join-Path $packagingRoot 'release'
     if (Test-Path -LiteralPath $releaseRoot -PathType Container) {
+        @('*smoke*.png', 'smoke-extracted-path.txt') | ForEach-Object {
+            Get-ChildItem -LiteralPath $releaseRoot -File -Force -Filter $_ -ErrorAction SilentlyContinue | ForEach-Object {
+                Add-Candidate -Candidates $candidates -Root $root -Path $_.FullName -Reason '可重新生成的发布验收产物'
+            }
+        }
+
         $releaseGroups = @{}
         Get-ChildItem -LiteralPath $releaseRoot -Force | ForEach-Object {
             if ($_.Name -match '^无聊的小工具-v(?<version>\d+\.\d+\.\d+)-Windows-x64(?:\.zip(?:\.sha256\.txt)?)?$') {

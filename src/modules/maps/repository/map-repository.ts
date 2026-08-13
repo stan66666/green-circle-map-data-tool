@@ -192,8 +192,7 @@ export class MapRepository {
              WHERE deleted_at IS NULL AND data_role IN ('user', 'baseline')
              ORDER BY CASE data_role WHEN 'user' THEN 0 ELSE 1 END,
                file_modified_at IS NULL ASC, file_modified_at DESC, created_at DESC LIMIT 1
-           )) AS heroTowerCount,
-          (SELECT COUNT(*) FROM battle_records WHERE deleted_at IS NULL) AS battleRecordCount
+          )) AS heroTowerCount
       `)
       .get() as Omit<DashboardSummary, 'recentMaps'>;
 

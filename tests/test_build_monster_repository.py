@@ -134,6 +134,46 @@ endfunction
         self.assertFalse(forms[1]["isDisplayed"])
         self.assertTrue(forms[1]["needsManualReview"])
 
+    def test_attack_damage_uses_whichever_map_components_are_present(self):
+        fixed_damage = self.builder.build_attack_forms(
+            {
+                "dmgplus1": "500",
+                "cool1": "1",
+                "rangeN1": "500",
+                "atkType1": "magic",
+            }
+        )
+        dice_damage = self.builder.build_attack_forms(
+            {
+                "dice1": "2",
+                "sides1": "4",
+                "cool1": "1",
+                "rangeN1": "100",
+                "atkType1": "normal",
+            }
+        )
+
+        self.assertEqual(fixed_damage[0]["damage"], "500")
+        self.assertEqual(dice_damage[0]["damage"], "2-8")
+
+    def test_standard_unit_weapon_defaults_fill_only_fields_omitted_by_map(self):
+        merged = self.builder.merge_unit_weapon_defaults(
+            {
+                "nbdm": {
+                    "dice1": "1",
+                    "sides1": "1",
+                    "cool1": "1.35",
+                    "rangeN1": "100",
+                },
+                "ugho": {"castbsw": "0.51"},
+            }
+        )
+
+        self.assertEqual(merged["nbdm"]["dmgplus1"], "11")
+        self.assertEqual(merged["nbdm"]["castpt"], "0.5")
+        self.assertEqual(merged["nbdm"]["sides1"], "1")
+        self.assertEqual(merged["ugho"]["castpt"], "0")
+
     def test_capture_eligibility_uses_map_level_hero_and_exclusion_rules(self):
         eligible = self.builder.capture_eligibility(
             "n08Q", {"level": "12", "Primary": "_"}

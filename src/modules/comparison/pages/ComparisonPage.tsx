@@ -10,6 +10,8 @@ import {
   Play,
   RefreshCw,
   SearchCheck,
+  Shield,
+  Swords,
   TriangleAlert,
 } from 'lucide-react';
 import { useStore } from 'zustand';
@@ -32,11 +34,40 @@ import {
   classifyChangeDirection,
 } from '../utils/change-magnitude.js';
 import { buildMapDisplayLabel } from '@/modules/maps/utils/map-display.js';
+import { getTowerPortraitUrlByName } from '@/shared/components/towers/tower-portraits.js';
+
+function TowerComparisonIdentity({
+  towerName,
+  category,
+}: {
+  towerName: string;
+  category: '英雄塔' | '成长塔';
+}) {
+  const portraitUrl = getTowerPortraitUrlByName(towerName, category);
+  const FallbackIcon = category === '英雄塔' ? Swords : Shield;
+  return (
+    <div className="tower-comparison-identity">
+      <span className={`tower-comparison-avatar tower-comparison-avatar-${category === '英雄塔' ? 'hero' : 'growth'}`}>
+        {portraitUrl ? (
+          <img src={portraitUrl} alt={`${towerName}头像`} draggable="false" loading="lazy" />
+        ) : (
+          <FallbackIcon size={23} aria-label={`${towerName}头像未找到`} />
+        )}
+      </span>
+      <div>
+        <span>{category}</span>
+        <h2>{towerName}</h2>
+      </div>
+    </div>
+  );
+}
 
 function statusText(map: ComparableMapOption | undefined): string {
   if (!map) return '未选择';
   if (map.status === 'ready') return '解析完成';
   if (map.status === 'needs_review') return '数据需要确认';
+  if (map.status === 'parsing') return '后台解析中';
+  if (map.status === 'failed') return '解析失败';
   return '尚未解析';
 }
 
@@ -332,7 +363,15 @@ export function ComparisonPage() {
 
   useEffect(() => {
     void comparisonStore.getState().initialize();
-    return () => comparisonStore.getState().reset();
+    const refreshTimer = window.setInterval(() => {
+      const current = comparisonStore.getState();
+      if (current.maps.some((map) => map.status === 'parsing')) {
+        void current.refreshStatuses();
+      }
+    }, 1500);
+    return () => {
+      window.clearInterval(refreshTimer);
+    };
   }, []);
 
   const navigationTargets = useMemo<ChangeNavigationTarget[]>(() => {
@@ -507,7 +546,7 @@ export function ComparisonPage() {
           <span className={`parse-status parse-status-${baseline?.status ?? 'empty'}`}>
             {statusText(baseline)}{baseline?.isArchived ? ' · 历史保留' : ''}
           </span>
-          {baseline && !isComparableStatus(baseline.status) && (
+          {baseline && baseline.status !== 'parsing' && !isComparableStatus(baseline.status) && (
             <button
               className="button button-secondary"
               type="button"
@@ -544,7 +583,7 @@ export function ComparisonPage() {
           <span className={`parse-status parse-status-${current?.status ?? 'empty'}`}>
             {statusText(current)}{current?.isArchived ? ' · 历史保留' : ''}
           </span>
-          {current && !isComparableStatus(current.status) && (
+          {current && current.status !== 'parsing' && !isComparableStatus(current.status) && (
             <button
               className="button button-secondary"
               type="button"
@@ -733,10 +772,10 @@ export function ComparisonPage() {
                 tabIndex={-1}
               >
                 <header>
-                  <div>
-                    <span>{tower.category}</span>
-                    <h2>{tower.towerName}</h2>
-                  </div>
+                  <TowerComparisonIdentity
+                    towerName={tower.towerName}
+                    category={tower.category}
+                  />
                   <div className="tower-change-status">
                     <strong>{changeStatusText(tower.status, tower.changes)}</strong>
                     {tower.changes.length > 0 && (

@@ -503,10 +503,21 @@ def to_int_text(value: str) -> str:
 
 
 def calc_damage_range_for_slot(weapon: dict[str, str], slot: int) -> str:
+    raw_values = [
+        weapon.get(f"dmgplus{slot}", ""),
+        weapon.get(f"dice{slot}", ""),
+        weapon.get(f"sides{slot}", ""),
+    ]
+    if all(value in {"", "-", None} for value in raw_values):
+        return ""
+
+    def numeric_or_zero(value: object) -> int:
+        if value in {"", "-", None}:
+            return 0
+        return int(float(value))
+
     try:
-        base = int(float(weapon.get(f"dmgplus{slot}", "")))
-        dice = int(float(weapon.get(f"dice{slot}", "")))
-        sides = int(float(weapon.get(f"sides{slot}", "")))
+        base, dice, sides = (numeric_or_zero(value) for value in raw_values)
     except (TypeError, ValueError):
         return ""
     if dice <= 0 or sides <= 0:
@@ -578,16 +589,10 @@ def selected_attack_slot(weapon: dict[str, str]) -> int | None:
     if len(slots) == 1:
         return slots[0]
 
-    # 玩家表只展示一条攻击：优先显示攻城攻击，否则显示伤害更高的一条。
+    # 玩家摘要只展示一条攻击，取实际伤害最高的可见攻击栏；
+    # 其余攻击栏仍由上层证据结构逐栏保留。
     slots_with_damage = [slot for slot in slots if calc_damage_range_for_slot(weapon, slot)]
     candidate_slots = slots_with_damage or slots
-    siege_slots = [
-        slot
-        for slot in candidate_slots
-        if weapon.get(f"atkType{slot}", "") == "siege"
-    ]
-    if siege_slots:
-        return max(siege_slots, key=lambda slot: (attack_max_damage(weapon, slot), -slot))
     return max(candidate_slots, key=lambda slot: (attack_max_damage(weapon, slot), -slot))
 
 

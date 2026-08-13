@@ -30,6 +30,7 @@ export interface ComparisonState {
   classifiedCategoryFilter: ClassifiedCategoryFilter;
   changedOnly: boolean;
   initialize(): Promise<void>;
+  refreshStatuses(): Promise<void>;
   selectBaseline(mapId: string): void;
   selectCurrent(mapId: string): void;
   parseMap(mapId: string): Promise<void>;
@@ -92,12 +93,23 @@ export function createComparisonStore(
       try {
         const maps = await dependencies.client.listMaps();
         const userMaps = maps.filter((map) => !map.isInternalBaseline);
-        const currentIndex = userMaps.findIndex((map) => !map.isArchived);
-        const currentMap = currentIndex >= 0 ? userMaps[currentIndex] : undefined;
-        const baselineMap = currentMap
+        const previous = get();
+        const defaultCurrentIndex = userMaps.findIndex((map) => !map.isArchived);
+        const defaultCurrent = defaultCurrentIndex >= 0
+          ? userMaps[defaultCurrentIndex]
+          : undefined;
+        const currentMap = userMaps.find((map) => map.mapId === previous.currentMapId)
+          ?? defaultCurrent;
+        const currentIndex = currentMap
+          ? userMaps.findIndex((map) => map.mapId === currentMap.mapId)
+          : -1;
+        const defaultBaseline = currentMap
           ? userMaps.slice(currentIndex + 1).find((map) => map.mapId !== currentMap.mapId) ??
             maps.find((map) => map.isInternalBaseline)
           : undefined;
+        const baselineMap = maps.find(
+          (map) => map.mapId === previous.baselineMapId && map.mapId !== currentMap?.mapId,
+        ) ?? defaultBaseline;
         set({
           maps,
           baselineMapId: baselineMap?.mapId ?? '',
@@ -106,6 +118,14 @@ export function createComparisonStore(
         });
       } catch (error) {
         set({ loading: false, error: message(error) });
+      }
+    },
+    refreshStatuses: async () => {
+      try {
+        const maps = await dependencies.client.listMaps();
+        set({ maps, error: null });
+      } catch (error) {
+        set({ error: message(error) });
       }
     },
     selectBaseline: (baselineMapId) =>

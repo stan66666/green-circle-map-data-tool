@@ -27,7 +27,7 @@ if str(TOOL_ROOT) not in sys.path:
     sys.path.insert(0, str(TOOL_ROOT))
 
 
-PARSER_VERSION = "33"
+PARSER_VERSION = "34"
 PROFILE_SCHEMA_VERSION = 4
 TOWER_DATABASE_SCHEMA_VERSION = 2
 REQUIRED_RAW_FILES = (
@@ -175,6 +175,72 @@ def _canonical_tower_name(value: str) -> str:
     return text
 
 
+def _rawcode_from_literal(value: str) -> str:
+    try:
+        return bytes.fromhex(value.removeprefix("$")).decode("latin1")
+    except (ValueError, UnicodeDecodeError):
+        return ""
+
+
+def _script_unit_lines(script_text: str) -> dict[str, list[int]]:
+    result: dict[str, list[int]] = {}
+    for line_number, line in enumerate(script_text.splitlines(), start=1):
+        for literal in re.findall(r"\$[0-9A-Fa-f]{8}", line):
+            unit_id = _rawcode_from_literal(literal)
+            if re.fullmatch(r"[A-Za-z0-9]{4}", unit_id):
+                result.setdefault(unit_id, []).append(line_number)
+    return result
+
+
+def _split_call_arguments(value: str) -> list[str]:
+    arguments: list[str] = []
+    start = 0
+    depth = 0
+    in_string = False
+    escaped = False
+    for index, char in enumerate(value):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char in "([":
+            depth += 1
+        elif char in ")]":
+            depth = max(0, depth - 1)
+        elif char == "," and depth == 0:
+            arguments.append(value[start:index].strip())
+            start = index + 1
+    arguments.append(value[start:].strip())
+    return arguments
+
+
+def _enemy_spawn_unit_lines(script_text: str) -> dict[str, list[int]]:
+    supported_wave_calls = {"CreateNUnitsAtLoc", "CreateNUnitsAtLocFacingLocBJ"}
+    result: dict[str, list[int]] = {}
+    for line_number, line in enumerate(script_text.splitlines(), start=1):
+        match = re.fullmatch(
+            r"\s*call\s+([A-Za-z_][A-Za-z0-9_]*)\s*\((.*)\)\s*", line
+        )
+        if not match or match.group(1) in supported_wave_calls:
+            continue
+        arguments = _split_call_arguments(match.group(2))
+        if "Player(11)" not in arguments:
+            continue
+        for argument in arguments:
+            if not re.fullmatch(r"\$[0-9A-Fa-f]{8}", argument):
+                continue
+            unit_id = _rawcode_from_literal(argument)
+            if re.fullmatch(r"[A-Za-z0-9]{4}", unit_id):
+                result.setdefault(unit_id, []).append(line_number)
+    return result
+
+
 def collect_unknown_content_review(
     profiles: dict[str, Any],
     catalog: dict[str, Any],
@@ -183,6 +249,14 @@ def collect_unknown_content_review(
     """保留疑似新增内容；它们需要确认，但不会阻断已知数据的生成。"""
 
     known_units = _known_tower_unit_ids(profiles, catalog)
+    known_monster_ids = {
+        str(item).strip()
+        for item in monster_report.get("knownMonsterIds") or []
+        if str(item).strip()
+    }
+    script_text = str(catalog.get("script_text") or "")
+    script_unit_lines = _script_unit_lines(script_text)
+    enemy_spawn_lines = _enemy_spawn_unit_lines(script_text)
     hero_candidates = {
         str(unit_id)
         for unit_id in (catalog.get("hero_combat_units") or {})
@@ -191,6 +265,19 @@ def collect_unknown_content_review(
     tower_candidates: dict[str, set[str]] = {
         unit_id: {"脚本发现新的英雄塔建造链路"} for unit_id in hero_candidates
     }
+    unit_abilities = catalog.get("unit_abilities") or {}
+    for unit_id, fields in unit_abilities.items():
+        unit_id = str(unit_id)
+        if unit_id in known_units or unit_id in known_monster_ids:
+            continue
+        if (
+            unit_id in script_unit_lines
+            and unit_id[:1].islower()
+            and str(fields.get("heroAbilList") or "").strip()
+        ):
+            tower_candidates.setdefault(unit_id, set()).add(
+                "单位携带英雄技能列表，但不在已识别英雄塔清单"
+            )
     known_names = {
         _canonical_tower_name(str(tower.get("tower_name") or ""))
         for category in ("hero_towers", "growth_towers", "classified_towers")
@@ -213,9 +300,41 @@ def collect_unknown_content_review(
             tower_candidates.setdefault(unit_id, set()).add("单位名称符合塔单位特征")
 
     ability_texts = catalog.get("ability_texts") or {}
-    unit_abilities = catalog.get("unit_abilities") or {}
     ability_data = catalog.get("ability_data") or {}
     unresolved_abilities: dict[str, dict[str, Any]] = {}
+
+    def record_unresolved_ability(ability_id: str, unit_id: str) -> None:
+        text_fields = ability_texts.get(ability_id, {})
+        unresolved_abilities.setdefault(
+            ability_id,
+            {
+                "abilityId": ability_id,
+                "name": str(
+                    text_fields.get("Tip")
+                    or text_fields.get("tip")
+                    or text_fields.get("Name")
+                    or "技能中文名称未找到"
+                ),
+                "description": str(
+                    text_fields.get("Ubertip")
+                    or text_fields.get("ubertip")
+                    or text_fields.get("Description")
+                    or "技能中文说明未找到"
+                ),
+                "attachedUnitIds": [unit_id],
+                "sourceFiles": [
+                    "Units__UnitAbilities.slk",
+                    "Units__AbilityData.slk",
+                    "Units__*AbilityStrings.txt",
+                ],
+                "rawFields": ability_data.get(ability_id, {}),
+                "needsManualReview": True,
+            },
+        )
+        attached = unresolved_abilities[ability_id]["attachedUnitIds"]
+        if unit_id not in attached:
+            attached.append(unit_id)
+
     potential_towers: list[dict[str, Any]] = []
     for unit_id, reasons in sorted(tower_candidates.items()):
         attached_unit_ids = [unit_id]
@@ -226,9 +345,12 @@ def collect_unknown_content_review(
         )
         ability_ids: list[str] = []
         for attached_id in attached_unit_ids:
-            for ability_id in str(
-                unit_abilities.get(attached_id, {}).get("abilList", "")
-            ).split(","):
+            attached_fields = unit_abilities.get(attached_id, {})
+            attached_abilities = ",".join(
+                str(attached_fields.get(field) or "")
+                for field in ("abilList", "heroAbilList")
+            )
+            for ability_id in attached_abilities.split(","):
                 ability_id = ability_id.strip()
                 if (
                     ability_id.startswith("A")
@@ -247,7 +369,7 @@ def collect_unknown_content_review(
                     "Units__UnitBalance.slk",
                     "Units__UnitWeapons.slk",
                     "Units__UnitAbilities.slk",
-                    *( ["war3map.j"] if unit_id in hero_candidates else [] ),
+                    *( ["war3map.j"] if unit_id in script_unit_lines else [] ),
                 ],
                 "rawFields": {
                     "unitUI": (catalog.get("ui") or {}).get(unit_id, {}),
@@ -256,39 +378,11 @@ def collect_unknown_content_review(
                     "unitAbilities": unit_abilities.get(unit_id, {}),
                 },
                 "needsManualReview": True,
+                "sourceLines": script_unit_lines.get(unit_id, []),
             }
         )
         for ability_id in ability_ids:
-            text_fields = ability_texts.get(ability_id, {})
-            unresolved_abilities.setdefault(
-                ability_id,
-                {
-                    "abilityId": ability_id,
-                    "name": str(
-                        text_fields.get("Tip")
-                        or text_fields.get("tip")
-                        or text_fields.get("Name")
-                        or "技能中文名称未找到"
-                    ),
-                    "description": str(
-                        text_fields.get("Ubertip")
-                        or text_fields.get("ubertip")
-                        or text_fields.get("Description")
-                        or "技能中文说明未找到"
-                    ),
-                    "attachedUnitIds": [unit_id],
-                    "sourceFiles": [
-                        "Units__UnitAbilities.slk",
-                        "Units__AbilityData.slk",
-                        "Units__*AbilityStrings.txt",
-                    ],
-                    "rawFields": ability_data.get(ability_id, {}),
-                    "needsManualReview": True,
-                },
-            )
-            attached = unresolved_abilities[ability_id]["attachedUnitIds"]
-            if unit_id not in attached:
-                attached.append(unit_id)
+            record_unresolved_ability(ability_id, unit_id)
 
     for category in ("hero_towers", "growth_towers", "classified_towers"):
         for tower in profiles.get(category) or []:
@@ -318,22 +412,38 @@ def collect_unknown_content_review(
                 )
 
     monster_names = monster_report.get("monsterNames") or {}
-    unresolved_monsters = []
-    for monster_id in sorted(
-        {
-            *[str(item) for item in monster_report.get("unknownNameMonsterIds") or []],
-            *[str(item) for item in monster_report.get("missingBalanceMonsterIds") or []],
+    unresolved_monster_ids = {
+        *[str(item) for item in monster_report.get("unknownNameMonsterIds") or []],
+        *[str(item) for item in monster_report.get("missingBalanceMonsterIds") or []],
+    }
+    fallback_enemy_spawns = {
+        unit_id
+        for unit_id in enemy_spawn_lines
+        if unit_id not in known_units
+        and unit_id not in known_monster_ids
+        and unit_id not in tower_candidates
+        and unit_id in {
+            *(catalog.get("ui") or {}),
+            *(catalog.get("balance") or {}),
+            *(catalog.get("weapons") or {}),
+            *unit_abilities,
         }
-    ):
+    }
+    unresolved_monster_ids.update(fallback_enemy_spawns)
+    unresolved_monsters = []
+    for monster_id in sorted(unresolved_monster_ids):
         reasons = []
         if monster_id in (monster_report.get("unknownNameMonsterIds") or []):
             reasons.append("中文名称未识别")
         if monster_id in (monster_report.get("missingBalanceMonsterIds") or []):
             reasons.append("生命或护甲等核心字段缺失")
+        if monster_id in fallback_enemy_spawns:
+            reasons.append("脚本使用敌方玩家生成，但当前波次链路未识别")
+        name = str(monster_names.get(monster_id) or _catalog_unit_name(monster_id, catalog))
         unresolved_monsters.append(
             {
                 "monsterId": monster_id,
-                "name": str(monster_names.get(monster_id) or "怪物中文名称未找到"),
+                "name": name if name and name != monster_id else "怪物中文名称未找到",
                 "reviewReasons": reasons,
                 "sourceFiles": [
                     "war3map.j",
@@ -341,8 +451,24 @@ def collect_unknown_content_review(
                     "Units__UnitBalance.slk",
                 ],
                 "needsManualReview": True,
+                "sourceLines": enemy_spawn_lines.get(monster_id, []),
+                "rawFields": {
+                    "unitUI": (catalog.get("ui") or {}).get(monster_id, {}),
+                    "unitBalance": (catalog.get("balance") or {}).get(monster_id, {}),
+                    "unitWeapons": (catalog.get("weapons") or {}).get(monster_id, {}),
+                    "unitAbilities": unit_abilities.get(monster_id, {}),
+                },
             }
         )
+        monster_fields = unit_abilities.get(monster_id, {})
+        monster_abilities = ",".join(
+            str(monster_fields.get(field) or "")
+            for field in ("abilList", "heroAbilList")
+        )
+        for ability_id in monster_abilities.split(","):
+            ability_id = ability_id.strip()
+            if ability_id.startswith("A") and ability_id not in REVIEW_ABILITY_EXCLUSIONS:
+                record_unresolved_ability(ability_id, monster_id)
 
     summary = {
         "potentialTowerCount": len(potential_towers),
@@ -374,13 +500,16 @@ def build_unknown_content_review(
     )
     repository = read_json(artifact_root / "monsters" / "monster_repository.json") or {}
     monster_names: dict[str, str] = {}
+    known_monster_ids: set[str] = set()
     for wave in repository.get("waves") or []:
         for monster in wave.get("candidates") or []:
             monster_id = str(monster.get("monsterId") or monster.get("unitId") or "")
             if monster_id:
+                known_monster_ids.add(monster_id)
                 monster_names.setdefault(monster_id, str(monster.get("name") or ""))
     review_input = dict(monster_report)
     review_input["monsterNames"] = monster_names
+    review_input["knownMonsterIds"] = sorted(known_monster_ids)
     review = collect_unknown_content_review(profiles, catalog, review_input)
     write_json(artifact_root / "audit" / "unknown_content.json", review)
     return review

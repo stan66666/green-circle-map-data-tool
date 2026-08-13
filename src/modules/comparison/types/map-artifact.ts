@@ -11,6 +11,24 @@ export interface MapArtifactReviewSummary {
   potentialTowerCount: number;
   unresolvedMonsterCount: number;
   unresolvedAbilityCount: number;
+  structuralAnomalyCount?: number;
+  structuralAnomalies?: MapArtifactStructuralAnomaly[];
+}
+
+export interface MapArtifactStructuralAnomaly {
+  kind: 'count_drop' | 'identity_replacement';
+  field: keyof MapArtifactManifest['counts'];
+  label: string;
+  previousCount: number;
+  currentCount: number;
+  decrease?: number;
+  decreasePercent?: number;
+  retainedCount?: number;
+  retainedPercent?: number;
+  removedCount?: number;
+  addedCount?: number;
+  removedIdentitySample?: string[];
+  addedIdentitySample?: string[];
 }
 
 export interface MapArtifactManifest {

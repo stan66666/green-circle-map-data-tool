@@ -62,4 +62,25 @@ describe('地图真实版本号补齐', () => {
     expect(updateVersion).toHaveBeenCalledTimes(1);
     expect(result).toMatchObject({ updated: 1, skipped: 0, unresolved: 1, failed: 0 });
   });
+
+  it('规范版本已经写入时不再重复读取地图文件', async () => {
+    const updateVersion = vi.fn();
+    const readFile = vi.fn();
+    const service = new MapVersionBackfillService({
+      repository: {
+        listMaps: () => [mapRecord({ version: 'V8.7.5' })],
+        updateVersion,
+      },
+      readFile,
+    });
+
+    await expect(service.run()).resolves.toMatchObject({
+      updated: 0,
+      skipped: 1,
+      unresolved: 0,
+      failed: 0,
+    });
+    expect(readFile).not.toHaveBeenCalled();
+    expect(updateVersion).not.toHaveBeenCalled();
+  });
 });

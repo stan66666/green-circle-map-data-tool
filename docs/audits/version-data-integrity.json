@@ -1,16 +1,19 @@
 {
-  "generatedAt": "2026-08-11T14:42:57.082Z",
+  "generatedAt": "2026-08-13T16:00:51.721Z",
   "database": {
     "path": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\app_data\\database\\green-circle.db",
-    "sha256Before": "e79a0f75476e7a5fce54f81eaa536cfeb82044d8622dff365b348f0ad88cc899",
-    "sha256After": "e79a0f75476e7a5fce54f81eaa536cfeb82044d8622dff365b348f0ad88cc899",
+    "sha256Before": "4548ffeaea5af2889c34c0d017002ebac15563da473f9ec68a7d9dba06bcdf7d",
+    "sha256After": "4548ffeaea5af2889c34c0d017002ebac15563da473f9ec68a7d9dba06bcdf7d",
     "integrityCheck": "ok",
     "foreignKeyIssues": 0
   },
   "summary": {
     "mapVersionCount": 15,
     "pairCount": 105,
+    "directedPairCount": 210,
     "adjacentPairCount": 14,
+    "entryPointPairCount": 105,
+    "entryPointComparisonCount": 105,
     "failureCount": 0,
     "warningCount": 0
   },
@@ -20,7 +23,7 @@
       "mapId": "b47f4674-19ce-44df-9579-f77b41bcd284",
       "mapName": "qcloud_20174595",
       "mapSha256": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 32,
@@ -31,14 +34,14 @@
         "waves": 48,
         "announcementEntries": 7
       },
-      "artifactFingerprint": "f74f666448ae4e3568fee1d3e95ae2b1714cb117e739d4886ef955f166251391"
+      "artifactFingerprint": "3773cd82498cb1f88f00ccfb9600bb8166d1a214b8810bb0aba7781acf87c19b"
     },
     {
       "version": "V8.2.9",
       "mapId": "a8b28dcf-8d49-4986-bc8d-5fb002209a40",
       "mapName": "qcloud_20176138",
       "mapSha256": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 32,
@@ -49,14 +52,14 @@
         "waves": 48,
         "announcementEntries": 7
       },
-      "artifactFingerprint": "b3f86014eba23be8eb2ec1cd213f279ec387ff952be634fd4d6062828f718bb7"
+      "artifactFingerprint": "eb4ac27eb9c5007a9b4f5f67691e74f5510d7c6de99c6b45c1fe1a5663003d16"
     },
     {
       "version": "V8.5.4",
       "mapId": "847a516b-74db-4e06-aa1b-33840baf5ba7",
       "mapName": "qcloud_20186736",
       "mapSha256": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -67,14 +70,14 @@
         "waves": 48,
         "announcementEntries": 6
       },
-      "artifactFingerprint": "fc080b40de985273ceb406475f3c922960cbb3f71e3f51c960619f6715b5cd7d"
+      "artifactFingerprint": "708887dde1d9d6cbf3903908ed9958dd4576a99524ec8b636f0074c177f92d84"
     },
     {
       "version": "V8.5.8",
       "mapId": "5c1106ee-7347-4d6e-9039-4995922bea10",
       "mapName": "qcloud_20188313",
       "mapSha256": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -85,14 +88,14 @@
         "waves": 48,
         "announcementEntries": 6
       },
-      "artifactFingerprint": "432a78fbd582660bdf23ba44e0893212b2352181d2cc2675a45f74b208300071"
+      "artifactFingerprint": "974ebd294d4213ffa7498a070fd9337f0910c682add2ad823b36a05cacd953dd"
     },
     {
       "version": "V8.6.5",
       "mapId": "d29d68a2-4248-4041-8c66-6a906e6b343f",
       "mapName": "qcloud_20190293",
       "mapSha256": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -103,14 +106,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "1749d21ce3fd6a8c222a848a2c9d179bc793208e9a02d890f1878a2ee449b7e5"
+      "artifactFingerprint": "d3339ffd52288e2bceef70fa97079c5798ed4b04ba8cb00d9e5d3c3f49ccaea3"
     },
     {
       "version": "V8.7.0",
       "mapId": "b01e5ffc-31bb-4574-aea1-57d2776b2275",
       "mapName": "qcloud_20191837",
       "mapSha256": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -121,14 +124,14 @@
         "waves": 48,
         "announcementEntries": 7
       },
-      "artifactFingerprint": "2db7329bc8d389502f7568aa8e5662585e152d10b22c8cb21f84281579a69e8d"
+      "artifactFingerprint": "ec7a3e8e52d3d39238e87e8eb5040647237b5463391157b60fc7f065f8310fc9"
     },
     {
       "version": "V8.7.1",
       "mapId": "44034ea2-1d28-4bf0-9da3-549072827188",
       "mapName": "qcloud_20191880",
       "mapSha256": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -139,14 +142,14 @@
         "waves": 48,
         "announcementEntries": 7
       },
-      "artifactFingerprint": "86656bbed2de19f40e8cd252953cd1b30a2e1db8a907bec14fd9950dcebbd4b5"
+      "artifactFingerprint": "5d5dfdefb6f358368ea1bed8242c8ef1a126e32cb650e9cac84290a0820eb1d5"
     },
     {
       "version": "V8.7.2",
       "mapId": "4b71b5ae-da9d-40d9-90ce-9452ca29eb35",
       "mapName": "qcloud_20192511",
       "mapSha256": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -157,14 +160,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "1216166477ab09bf0554203bd6b263a32538c20d1305e46f4ae9338689b56aa5"
+      "artifactFingerprint": "fc03cc0ef8a33b7bc65d2b60eadab931d74773c3acedd80b1d922d29065682bd"
     },
     {
       "version": "V8.7.3",
       "mapId": "f8db1bb5-a01e-40f2-8011-caa3d08c56d4",
       "mapName": "qcloud_20192538",
       "mapSha256": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -175,14 +178,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "20bda02e190229a0de6eec8abe619575cd9f0862f092cfff05e2931e13c8b2cc"
+      "artifactFingerprint": "b64edd7e6d208a7acfe22b7add0c3225d4684531aeae6e9240557dff9b746550"
     },
     {
       "version": "V8.7.4",
       "mapId": "c302b47d-5734-4c55-997c-06a7efd5d3f9",
       "mapName": "qcloud_20192821",
       "mapSha256": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -193,14 +196,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "220ecd0dc115f2cde3c7aeedfa781ba04826367ba11f099d8b97bc65af76b324"
+      "artifactFingerprint": "ef7072fa83dbba887ff65f7ddc86c6b6933c2609e734bd3ea932b0c19b78cf56"
     },
     {
       "version": "V8.7.5",
       "mapId": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
       "mapName": "qcloud_20192932",
       "mapSha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -211,14 +214,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "a8df1f7ef041087a9ab2bb1a000d02dbf89adbcaf22b03f77af15c71a599c750"
+      "artifactFingerprint": "75cea3ddc8d0602cd63d5cc8f766fad063e401cb24a931ffda5859860cee107f"
     },
     {
       "version": "V8.7.6",
       "mapId": "f7e1a768-b1c3-4223-aee6-56e1a5bf92b8",
       "mapName": "qcloud_20193602",
       "mapSha256": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -229,14 +232,14 @@
         "waves": 48,
         "announcementEntries": 4
       },
-      "artifactFingerprint": "10b3aca20e16890c0c201be6842aaa5bbebe110d49c0f72f3a6cf7c8a395f9f1"
+      "artifactFingerprint": "b033e037b32f660ef6d2a8963ad93581f1750ed4dc4fba3c6d4d9f5580602f9f"
     },
     {
       "version": "V8.7.7",
       "mapId": "f209a262-4f72-4c9b-b7f4-75af2a9c8036",
       "mapName": "qcloud_20193610",
       "mapSha256": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -247,14 +250,14 @@
         "waves": 48,
         "announcementEntries": 4
       },
-      "artifactFingerprint": "b3c240299332f613f5c6e5a175fa8fbc76802075d7f01adc3ba6cd8080062f22"
+      "artifactFingerprint": "fe5e516ff499abeca7ebee1967fb57ffe9f8e5bda68941184b1c38dec97e4490"
     },
     {
       "version": "V8.7.8",
       "mapId": "819987a4-bede-4d98-b56d-75c2f149c7f0",
       "mapName": "qcloud_20193660",
       "mapSha256": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -265,14 +268,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "3a5af985090be0432961017164165315e3e9da005b0b79e3f01b223f5d7b3072"
+      "artifactFingerprint": "0ee660880fe864b2b2ff5a4d29c333216ba95b7fa6060a72aade21407648e868"
     },
     {
       "version": "V8.7.9",
       "mapId": "5af54bd3-b387-4ed6-982d-5cc1d3e5d355",
       "mapName": "qcloud_20193720",
       "mapSha256": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
-      "parserVersion": "32",
+      "parserVersion": "34",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -283,13 +286,14 @@
         "waves": 48,
         "announcementEntries": 4
       },
-      "artifactFingerprint": "00d9a7a79b372bf2df61216f2cd180209e19edd5cfb6b9d93bd455bd7104be0e"
+      "artifactFingerprint": "aa4fe7450940ba2f044b48d87699b27c3e2ae2459815c61ddf0ba2b3ba06970d"
     }
   ],
   "adjacentPairs": [
     {
       "pair": "V8.2.4 → V8.2.9",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 49,
         "added": 0,
@@ -328,13 +332,14 @@
     {
       "pair": "V8.2.9 → V8.5.4",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 19,
+        "modified": 20,
         "uncertain": 0,
-        "unchanged": 30
+        "unchanged": 29
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -374,6 +379,7 @@
     {
       "pair": "V8.5.4 → V8.5.8",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -410,6 +416,7 @@
     {
       "pair": "V8.5.8 → V8.6.5",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -450,6 +457,7 @@
     {
       "pair": "V8.6.5 → V8.7.0",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -486,6 +494,7 @@
     {
       "pair": "V8.7.0 → V8.7.1",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -522,6 +531,7 @@
     {
       "pair": "V8.7.1 → V8.7.2",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -558,6 +568,7 @@
     {
       "pair": "V8.7.2 → V8.7.3",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -594,6 +605,7 @@
     {
       "pair": "V8.7.3 → V8.7.4",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -630,6 +642,7 @@
     {
       "pair": "V8.7.4 → V8.7.5",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -666,6 +679,7 @@
     {
       "pair": "V8.7.5 → V8.7.6",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -702,6 +716,7 @@
     {
       "pair": "V8.7.6 → V8.7.7",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -738,6 +753,7 @@
     {
       "pair": "V8.7.7 → V8.7.8",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -774,6 +790,7 @@
     {
       "pair": "V8.7.8 → V8.7.9",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -808,10 +825,538 @@
       "monsterRemoved": []
     }
   ],
+  "entryPointAudits": [
+    {
+      "pair": "V8.2.4 → V8.2.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.5.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.5.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.6.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.7.0",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.7.1",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.7.2",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.7.3",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.7.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.7.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.4 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.5.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.5.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.6.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.7.0",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.7.1",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.7.2",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.7.3",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.7.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.7.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.2.9 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.5.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.6.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.7.0",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.7.1",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.7.2",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.7.3",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.7.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.7.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.4 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.6.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.7.0",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.7.1",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.7.2",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.7.3",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.7.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.7.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.5.8 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.6.5 → V8.7.0",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.6.5 → V8.7.1",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.6.5 → V8.7.2",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.6.5 → V8.7.3",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.6.5 → V8.7.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.6.5 → V8.7.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.6.5 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.6.5 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.6.5 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.6.5 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.0 → V8.7.1",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.0 → V8.7.2",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.0 → V8.7.3",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.0 → V8.7.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.0 → V8.7.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.0 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.0 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.0 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.0 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.1 → V8.7.2",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.1 → V8.7.3",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.1 → V8.7.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.1 → V8.7.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.1 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.1 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.1 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.1 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.2 → V8.7.3",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.2 → V8.7.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.2 → V8.7.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.2 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.2 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.2 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.2 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.3 → V8.7.4",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.3 → V8.7.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.3 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.3 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.3 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.3 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.4 → V8.7.5",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.4 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.4 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.4 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.4 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.5 → V8.7.6",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.5 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.5 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.5 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.6 → V8.7.7",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.6 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.6 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.7 → V8.7.8",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.7 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    },
+    {
+      "pair": "V8.7.8 → V8.7.9",
+      "matchesDirectComparison": true,
+      "announcementDuplicateRows": 0
+    }
+  ],
   "allPairs": [
     {
       "pair": "V8.2.4 → V8.2.9",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 49,
         "added": 0,
@@ -850,13 +1395,14 @@
     {
       "pair": "V8.2.4 → V8.5.4",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 20,
+        "modified": 21,
         "uncertain": 0,
-        "unchanged": 29
+        "unchanged": 28
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -897,13 +1443,14 @@
     {
       "pair": "V8.2.4 → V8.5.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 22,
+        "modified": 23,
         "uncertain": 0,
-        "unchanged": 27
+        "unchanged": 26
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -944,13 +1491,14 @@
     {
       "pair": "V8.2.4 → V8.6.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 25,
+        "modified": 26,
         "uncertain": 0,
-        "unchanged": 24
+        "unchanged": 23
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -994,13 +1542,14 @@
     {
       "pair": "V8.2.4 → V8.7.0",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 27,
+        "modified": 28,
         "uncertain": 0,
-        "unchanged": 22
+        "unchanged": 21
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1044,13 +1593,14 @@
     {
       "pair": "V8.2.4 → V8.7.1",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 27,
+        "modified": 28,
         "uncertain": 0,
-        "unchanged": 22
+        "unchanged": 21
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1094,13 +1644,14 @@
     {
       "pair": "V8.2.4 → V8.7.2",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 28,
+        "modified": 29,
         "uncertain": 0,
-        "unchanged": 21
+        "unchanged": 20
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1144,13 +1695,14 @@
     {
       "pair": "V8.2.4 → V8.7.3",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 28,
+        "modified": 29,
         "uncertain": 0,
-        "unchanged": 21
+        "unchanged": 20
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1194,13 +1746,14 @@
     {
       "pair": "V8.2.4 → V8.7.4",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 28,
+        "modified": 29,
         "uncertain": 0,
-        "unchanged": 21
+        "unchanged": 20
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1244,13 +1797,14 @@
     {
       "pair": "V8.2.4 → V8.7.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 28,
+        "modified": 29,
         "uncertain": 0,
-        "unchanged": 21
+        "unchanged": 20
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1294,6 +1848,7 @@
     {
       "pair": "V8.2.4 → V8.7.6",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
@@ -1344,6 +1899,7 @@
     {
       "pair": "V8.2.4 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
@@ -1394,6 +1950,7 @@
     {
       "pair": "V8.2.4 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
@@ -1444,6 +2001,7 @@
     {
       "pair": "V8.2.4 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
@@ -1494,13 +2052,14 @@
     {
       "pair": "V8.2.9 → V8.5.4",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 19,
+        "modified": 20,
         "uncertain": 0,
-        "unchanged": 30
+        "unchanged": 29
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1540,13 +2099,14 @@
     {
       "pair": "V8.2.9 → V8.5.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 21,
+        "modified": 22,
         "uncertain": 0,
-        "unchanged": 28
+        "unchanged": 27
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1586,13 +2146,14 @@
     {
       "pair": "V8.2.9 → V8.6.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 24,
+        "modified": 25,
         "uncertain": 0,
-        "unchanged": 25
+        "unchanged": 24
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1635,13 +2196,14 @@
     {
       "pair": "V8.2.9 → V8.7.0",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 26,
+        "modified": 27,
         "uncertain": 0,
-        "unchanged": 23
+        "unchanged": 22
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1684,13 +2246,14 @@
     {
       "pair": "V8.2.9 → V8.7.1",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 26,
+        "modified": 27,
         "uncertain": 0,
-        "unchanged": 23
+        "unchanged": 22
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1733,13 +2296,14 @@
     {
       "pair": "V8.2.9 → V8.7.2",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 27,
+        "modified": 28,
         "uncertain": 0,
-        "unchanged": 22
+        "unchanged": 21
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1782,13 +2346,14 @@
     {
       "pair": "V8.2.9 → V8.7.3",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 27,
+        "modified": 28,
         "uncertain": 0,
-        "unchanged": 22
+        "unchanged": 21
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1831,13 +2396,14 @@
     {
       "pair": "V8.2.9 → V8.7.4",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 27,
+        "modified": 28,
         "uncertain": 0,
-        "unchanged": 22
+        "unchanged": 21
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1880,13 +2446,14 @@
     {
       "pair": "V8.2.9 → V8.7.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
         "removed": 0,
-        "modified": 27,
+        "modified": 28,
         "uncertain": 0,
-        "unchanged": 22
+        "unchanged": 21
       },
       "towerAdded": [
         "英雄塔·凤凰",
@@ -1929,6 +2496,7 @@
     {
       "pair": "V8.2.9 → V8.7.6",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
@@ -1978,6 +2546,7 @@
     {
       "pair": "V8.2.9 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
@@ -2027,6 +2596,7 @@
     {
       "pair": "V8.2.9 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
@@ -2076,6 +2646,7 @@
     {
       "pair": "V8.2.9 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 3,
@@ -2125,6 +2696,7 @@
     {
       "pair": "V8.5.4 → V8.5.8",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2161,6 +2733,7 @@
     {
       "pair": "V8.5.4 → V8.6.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2201,6 +2774,7 @@
     {
       "pair": "V8.5.4 → V8.7.0",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2241,6 +2815,7 @@
     {
       "pair": "V8.5.4 → V8.7.1",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2281,6 +2856,7 @@
     {
       "pair": "V8.5.4 → V8.7.2",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2321,6 +2897,7 @@
     {
       "pair": "V8.5.4 → V8.7.3",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2361,6 +2938,7 @@
     {
       "pair": "V8.5.4 → V8.7.4",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2401,6 +2979,7 @@
     {
       "pair": "V8.5.4 → V8.7.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2441,6 +3020,7 @@
     {
       "pair": "V8.5.4 → V8.7.6",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2481,6 +3061,7 @@
     {
       "pair": "V8.5.4 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2521,6 +3102,7 @@
     {
       "pair": "V8.5.4 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2561,6 +3143,7 @@
     {
       "pair": "V8.5.4 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2601,6 +3184,7 @@
     {
       "pair": "V8.5.8 → V8.6.5",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2641,6 +3225,7 @@
     {
       "pair": "V8.5.8 → V8.7.0",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2681,6 +3266,7 @@
     {
       "pair": "V8.5.8 → V8.7.1",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2721,6 +3307,7 @@
     {
       "pair": "V8.5.8 → V8.7.2",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2761,6 +3348,7 @@
     {
       "pair": "V8.5.8 → V8.7.3",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2801,6 +3389,7 @@
     {
       "pair": "V8.5.8 → V8.7.4",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2841,6 +3430,7 @@
     {
       "pair": "V8.5.8 → V8.7.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2881,6 +3471,7 @@
     {
       "pair": "V8.5.8 → V8.7.6",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2921,6 +3512,7 @@
     {
       "pair": "V8.5.8 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -2961,6 +3553,7 @@
     {
       "pair": "V8.5.8 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3001,6 +3594,7 @@
     {
       "pair": "V8.5.8 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3041,6 +3635,7 @@
     {
       "pair": "V8.6.5 → V8.7.0",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3077,6 +3672,7 @@
     {
       "pair": "V8.6.5 → V8.7.1",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3113,6 +3709,7 @@
     {
       "pair": "V8.6.5 → V8.7.2",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3149,6 +3746,7 @@
     {
       "pair": "V8.6.5 → V8.7.3",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3185,6 +3783,7 @@
     {
       "pair": "V8.6.5 → V8.7.4",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3221,6 +3820,7 @@
     {
       "pair": "V8.6.5 → V8.7.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3257,6 +3857,7 @@
     {
       "pair": "V8.6.5 → V8.7.6",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3293,6 +3894,7 @@
     {
       "pair": "V8.6.5 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3329,6 +3931,7 @@
     {
       "pair": "V8.6.5 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3365,6 +3968,7 @@
     {
       "pair": "V8.6.5 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3401,6 +4005,7 @@
     {
       "pair": "V8.7.0 → V8.7.1",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3437,6 +4042,7 @@
     {
       "pair": "V8.7.0 → V8.7.2",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3473,6 +4079,7 @@
     {
       "pair": "V8.7.0 → V8.7.3",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3509,6 +4116,7 @@
     {
       "pair": "V8.7.0 → V8.7.4",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3545,6 +4153,7 @@
     {
       "pair": "V8.7.0 → V8.7.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3581,6 +4190,7 @@
     {
       "pair": "V8.7.0 → V8.7.6",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3617,6 +4227,7 @@
     {
       "pair": "V8.7.0 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3653,6 +4264,7 @@
     {
       "pair": "V8.7.0 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3689,6 +4301,7 @@
     {
       "pair": "V8.7.0 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3725,6 +4338,7 @@
     {
       "pair": "V8.7.1 → V8.7.2",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3761,6 +4375,7 @@
     {
       "pair": "V8.7.1 → V8.7.3",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3797,6 +4412,7 @@
     {
       "pair": "V8.7.1 → V8.7.4",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3833,6 +4449,7 @@
     {
       "pair": "V8.7.1 → V8.7.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3869,6 +4486,7 @@
     {
       "pair": "V8.7.1 → V8.7.6",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3905,6 +4523,7 @@
     {
       "pair": "V8.7.1 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3941,6 +4560,7 @@
     {
       "pair": "V8.7.1 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -3977,6 +4597,7 @@
     {
       "pair": "V8.7.1 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4013,6 +4634,7 @@
     {
       "pair": "V8.7.2 → V8.7.3",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4049,6 +4671,7 @@
     {
       "pair": "V8.7.2 → V8.7.4",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4085,6 +4708,7 @@
     {
       "pair": "V8.7.2 → V8.7.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4121,6 +4745,7 @@
     {
       "pair": "V8.7.2 → V8.7.6",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4157,6 +4782,7 @@
     {
       "pair": "V8.7.2 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4193,6 +4819,7 @@
     {
       "pair": "V8.7.2 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4229,6 +4856,7 @@
     {
       "pair": "V8.7.2 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4265,6 +4893,7 @@
     {
       "pair": "V8.7.3 → V8.7.4",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4301,6 +4930,7 @@
     {
       "pair": "V8.7.3 → V8.7.5",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4337,6 +4967,7 @@
     {
       "pair": "V8.7.3 → V8.7.6",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4373,6 +5004,7 @@
     {
       "pair": "V8.7.3 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4409,6 +5041,7 @@
     {
       "pair": "V8.7.3 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4445,6 +5078,7 @@
     {
       "pair": "V8.7.3 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4481,6 +5115,7 @@
     {
       "pair": "V8.7.4 → V8.7.5",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4517,6 +5152,7 @@
     {
       "pair": "V8.7.4 → V8.7.6",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4553,6 +5189,7 @@
     {
       "pair": "V8.7.4 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4589,6 +5226,7 @@
     {
       "pair": "V8.7.4 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4625,6 +5263,7 @@
     {
       "pair": "V8.7.4 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4661,6 +5300,7 @@
     {
       "pair": "V8.7.5 → V8.7.6",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4697,6 +5337,7 @@
     {
       "pair": "V8.7.5 → V8.7.7",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4733,6 +5374,7 @@
     {
       "pair": "V8.7.5 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4769,6 +5411,7 @@
     {
       "pair": "V8.7.5 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4805,6 +5448,7 @@
     {
       "pair": "V8.7.6 → V8.7.7",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4841,6 +5485,7 @@
     {
       "pair": "V8.7.6 → V8.7.8",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4877,6 +5522,7 @@
     {
       "pair": "V8.7.6 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4913,6 +5559,7 @@
     {
       "pair": "V8.7.7 → V8.7.8",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4949,6 +5596,7 @@
     {
       "pair": "V8.7.7 → V8.7.9",
       "adjacent": false,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,
@@ -4985,6 +5633,7 @@
     {
       "pair": "V8.7.8 → V8.7.9",
       "adjacent": true,
+      "reverseVerified": true,
       "towers": {
         "total": 52,
         "added": 0,

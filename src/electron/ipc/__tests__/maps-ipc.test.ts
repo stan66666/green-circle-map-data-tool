@@ -96,7 +96,7 @@ describe('地图 IPC 注册', () => {
       archiveMap: vi.fn(),
       restoreMap: vi.fn(),
     };
-    const mapArtifactService = { ensureParsed: vi.fn(async () => undefined) };
+    const mapArtifactService = { startParsing: vi.fn(async () => undefined) };
     const log = vi.fn();
     registerMapIpc({
       ipc,
@@ -115,7 +115,7 @@ describe('地图 IPC 注册', () => {
 
     expect(result).toBe(addedMap);
     await vi.waitFor(() =>
-      expect(mapArtifactService.ensureParsed).toHaveBeenCalledWith('map-1'),
+      expect(mapArtifactService.startParsing).toHaveBeenCalledWith('map-1'),
     );
   });
 

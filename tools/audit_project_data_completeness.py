@@ -74,6 +74,7 @@ class CategoryAudit:
     ability_count: int = 0
     missing_text_count: int = 0
     missing_ability_text_count: int = 0
+    ability_without_independent_tooltip_count: int = 0
     missing_source_count: int = 0
     expected_damage_count: int = 0
     missing_damage_count: int = 0
@@ -96,6 +97,7 @@ class CategoryAudit:
             "abilityCount": self.ability_count,
             "missingTextCount": self.missing_text_count,
             "missingAbilityTextCount": self.missing_ability_text_count,
+            "abilityWithoutIndependentTooltipCount": self.ability_without_independent_tooltip_count,
             "missingSourceCount": self.missing_source_count,
             "expectedDamageCount": self.expected_damage_count,
             "missingDamageCount": self.missing_damage_count,
@@ -149,6 +151,9 @@ def audit_tower_category(
 
             for ability in abilities:
                 if is_known(ability.get("description")):
+                    continue
+                if skill_descriptions:
+                    result.ability_without_independent_tooltip_count += 1
                     continue
                 result.missing_ability_text_count += 1
                 result.anomalies.append(
@@ -322,6 +327,7 @@ def audit_monsters(repository_path: Path, map_sha256: str) -> dict[str, Any]:
                         "monsterName": monster.get("name") or monster_id,
                         "slot": attack.get("slot"),
                         "missingFields": missing,
+                        "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field",
                     }
                 )
 
@@ -369,11 +375,23 @@ def audit_monsters(repository_path: Path, map_sha256: str) -> dict[str, Any]:
                     "roles": [role],
                 }
                 if not is_known(ability.get("actualEffectText")):
-                    existing = unique_random_actual_gaps.setdefault(ability_id, item)
+                    existing = unique_random_actual_gaps.setdefault(
+                        ability_id,
+                        {
+                            **item,
+                            "sourceStatus": "map_object_and_script_do_not_declare_actual_effect",
+                        },
+                    )
                     if role not in existing["roles"]:
                         existing["roles"].append(role)
                 if not ability_damage_type_known(ability):
-                    existing = unique_random_type_gaps.setdefault(ability_id, item)
+                    existing = unique_random_type_gaps.setdefault(
+                        ability_id,
+                        {
+                            **item,
+                            "sourceStatus": "map_object_and_script_do_not_declare_damage_type",
+                        },
+                    )
                     if role not in existing["roles"]:
                         existing["roles"].append(role)
         random_skill_summary[role] = {
@@ -390,6 +408,7 @@ def audit_monsters(repository_path: Path, map_sha256: str) -> dict[str, Any]:
         item = {
             "monsterId": pet.get("monsterId"),
             "monsterName": pet.get("name"),
+            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field",
         }
         if not is_known(timing.get("castPoint")):
             cast_point_missing.append(item)
@@ -713,6 +732,13 @@ def write_markdown(report: dict[str, Any], path: Path) -> None:
                 for item in latest_categories.values()
             ),
         )
+    )
+    auxiliary_without_tooltip = sum(
+        int(item.get("abilityWithoutIndependentTooltipCount") or 0)
+        for item in latest_categories.values()
+    )
+    lines.append(
+        f"- 附属状态能力没有独立按钮说明：{auxiliary_without_tooltip}；这些能力所属的玩家技能组已有中文说明，不计为中文资料缺失。"
     )
     lines.append("")
     confirmed_rows = [

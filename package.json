@@ -2,7 +2,7 @@
   "name": "green-circle-map-manager",
   "version": "0.1.0",
   "private": true,
-  "description": "绿色循环圈地图版本、塔数据和对局记录本地管理工具",
+  "description": "绿色循环圈地图版本、塔与怪物数据对比工具",
   "type": "module",
   "main": "dist/electron/main.js",
   "scripts": {
@@ -15,17 +15,10 @@
     "build:electron": "vite build --config vite.main.config.ts && vite build --config vite.preload.config.ts",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
     "test": "vitest run",
+    "test:new-content-extreme": "python -m unittest discover -s tests -p test_new_content_extreme.py && vitest run src/modules/comparison/services/__tests__/new-content-extreme.test.ts",
     "test:watch": "vitest",
-    "migration:analyze": "tsx scripts/migration/analyze-legacy-data.ts",
-    "migration:preview": "tsx scripts/migration/preview-legacy-migration.ts",
-    "migration:audit": "tsx scripts/migration/audit-legacy-candidates.ts",
-    "migration:validate": "tsx scripts/migration/validate-migration.ts",
-    "migration:execute": "tsx scripts/migration/migrate-legacy-data.ts",
     "migration:restore": "tsx scripts/migration/restore-database-backup.ts",
-    "migration:post-smoke": "cross-env TSX_TSCONFIG_PATH=tsconfig.electron.json tsx scripts/migration/post-migration-data-smoke.ts",
-    "map:register-current": "tsx scripts/maps/register-current-map.ts",
-    "map:backfill-source-copies": "tsx scripts/maps/backfill-map-source-copies.ts",
-    "audit:version-data": "tsx scripts/analysis/audit-version-data-integrity.ts"
+    "audit:version-data": "cross-env TSX_TSCONFIG_PATH=tsconfig.electron.json tsx scripts/analysis/audit-version-data-integrity.ts"
   },
   "dependencies": {
     "@json2d/react-snake-lib": "^1.0.9-next.8",

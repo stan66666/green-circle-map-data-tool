@@ -141,11 +141,12 @@ export function ParseInspectionPage() {
                       <td className="primary-cell"><strong>{item.mapVersion || '版本未识别'}</strong><small>{item.mapName}</small></td>
                       <td>
                         <span className={`inspection-status inspection-status-${item.status}`}>{item.status === 'failed' ? <XCircle size={14} /> : item.status === 'ready' ? <CheckCircle2 size={14} /> : <AlertTriangle size={14} />}{statusText[item.status]}</span>
-                        {item.review && (item.review.potentialTowerCount > 0 || item.review.unresolvedMonsterCount > 0 || item.review.unresolvedAbilityCount > 0) && (
+                        {item.review && (item.review.potentialTowerCount > 0 || item.review.unresolvedMonsterCount > 0 || item.review.unresolvedAbilityCount > 0 || (item.review.structuralAnomalyCount ?? 0) > 0) && (
                           <small className="inspection-review-summary">
                             {item.review.potentialTowerCount > 0 && `疑似新塔 ${item.review.potentialTowerCount}`}
                             {item.review.unresolvedMonsterCount > 0 && ` 未识别怪物 ${item.review.unresolvedMonsterCount}`}
                             {item.review.unresolvedAbilityCount > 0 && ` 未识别技能 ${item.review.unresolvedAbilityCount}`}
+                            {(item.review.structuralAnomalyCount ?? 0) > 0 && ` 结构突变 ${item.review.structuralAnomalyCount}`}
                           </small>
                         )}
                       </td>

@@ -1633,7 +1633,60 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   border-bottom: 1px solid #e2e7e3;
 }
 
-.tower-comparison-module header span {
+.tower-comparison-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+}
+
+.tower-comparison-avatar {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  overflow: hidden;
+  place-items: center;
+  color: #7f9186;
+  background: #edf2ee;
+  border: 1px solid #aebbb2;
+  box-shadow: inset 0 0 12px rgb(0 0 0 / 16%);
+}
+
+.tower-comparison-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.theme-minimal .tower-comparison-avatar {
+  color: #a5aaa7;
+  background: #090b0a;
+  border-color: #474d49;
+  border-radius: 1px;
+  box-shadow: inset 0 0 14px rgb(255 255 255 / 4%);
+}
+
+.theme-anime .tower-comparison-avatar {
+  color: #c7eaff;
+  background: #102b50;
+  border: 2px solid #75dbff;
+  border-radius: 9px;
+  box-shadow: 0 3px 0 #264f7b, 0 0 15px rgb(114 216 255 / 22%);
+}
+
+.theme-technology .tower-comparison-avatar {
+  color: #7fe7ff;
+  background: rgb(1 14 28 / 86%);
+  border-color: #27d6ff;
+  border-radius: 0;
+  clip-path: polygon(0 7px, 7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  box-shadow: inset 0 0 16px rgb(23 203 255 / 24%), 0 0 12px rgb(23 203 255 / 18%);
+}
+
+.tower-comparison-identity > div > span {
   color: #6a756d;
   font-size: 11px;
 }

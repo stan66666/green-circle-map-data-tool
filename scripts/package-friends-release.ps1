@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Version = "1.0.7",
+    [string]$Version = "1.0.11",
     [string]$OutputRoot = ".packaging\release"
 )
 
@@ -47,11 +47,15 @@ if (
 ) {
     throw "解析器构建清单与当前版本配置不一致，已停止打包"
 }
-Get-ChildItem -LiteralPath (Join-Path $projectRoot "tools") -Filter "*.py" -File | ForEach-Object {
-    $recordedHash = $parserBuildInfo.sourceFiles.($_.Name)
-    $currentHash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+foreach ($sourceFile in $parserBuildInfo.sourceFiles.PSObject.Properties) {
+    $sourcePath = Join-Path (Join-Path $projectRoot "tools") $sourceFile.Name
+    if (-not (Test-Path -LiteralPath $sourcePath -PathType Leaf)) {
+        throw "解析器运行源码缺失：$($sourceFile.Name)"
+    }
+    $recordedHash = [string]$sourceFile.Value
+    $currentHash = (Get-FileHash -LiteralPath $sourcePath -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($recordedHash -ne $currentHash) {
-        throw "解析器源码在构建后发生变化：$($_.Name)"
+        throw "解析器源码在构建后发生变化：$($sourceFile.Name)"
     }
 }
 

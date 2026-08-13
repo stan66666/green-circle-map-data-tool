@@ -67,6 +67,12 @@ async function readJson(filePath: string): Promise<unknown> {
   }
 }
 
+function persistedParseState(value: unknown): 'parsing' | 'failed' | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const status = (value as { status?: unknown }).status;
+  return status === 'parsing' || status === 'failed' ? status : null;
+}
+
 function asManifest(value: unknown): MapArtifactManifest | null {
   if (!value || typeof value !== 'object') return null;
   const manifest = value as Partial<MapArtifactManifest>;
@@ -226,6 +232,11 @@ export class ComparisonService {
           } catch {
             status = 'not_parsed';
           }
+        }
+        if (status === 'not_parsed') {
+          status = persistedParseState(
+            await readJson(path.join(map.dataDirectory, 'parse-status.json')),
+          ) ?? status;
         }
         return {
           mapId: map.id,

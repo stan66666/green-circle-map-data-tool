@@ -20,6 +20,51 @@ SPEC.loader.exec_module(AUDIT)
 
 
 class ProjectDataCompletenessAuditTests(unittest.TestCase):
+    def test_auxiliary_ability_without_own_tooltip_is_not_a_player_skill_text_gap(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            folder = Path(temp_dir)
+            module = {
+                "map_sha256": "abc",
+                "tower": {"tower_id": "h001", "tower_name": "测试塔"},
+                "skills": [
+                    {
+                        "skill_id": "A001",
+                        "name": "主技能",
+                        "descriptions": ["地图内完整中文说明"],
+                        "abilities": [
+                            {
+                                "ability_id": "A001",
+                                "name": "主技能",
+                                "description": "地图内完整中文说明",
+                            },
+                            {
+                                "ability_id": "A002",
+                                "name": "当前攻击状态",
+                                "description": "",
+                            },
+                        ],
+                        "expected_fields": [],
+                        "actual_data": {},
+                        "sources": [{"source_file": "ability.txt", "source_line": 10}],
+                    }
+                ],
+            }
+            (folder / "h001.json").write_text(
+                json.dumps(module, ensure_ascii=False), encoding="utf-8"
+            )
+
+            result = AUDIT.audit_tower_category(folder, "hero", "abc")
+
+            self.assertEqual(result.missing_text_count, 0)
+            self.assertEqual(result.missing_ability_text_count, 0)
+            self.assertEqual(result.ability_without_independent_tooltip_count, 1)
+            self.assertFalse(
+                any(
+                    issue["kind"] == "missing_ability_chinese_text"
+                    for issue in result.anomalies
+                )
+            )
+
     def test_needs_review_artifact_status_is_review_not_failure(self):
         self.assertIsNone(AUDIT.artifact_status_issue("ready"))
         self.assertEqual(
@@ -188,6 +233,10 @@ class ProjectDataCompletenessAuditTests(unittest.TestCase):
             self.assertEqual(result["retainedAbilityDamageGapCount"], 1)
             self.assertEqual(result["randomSkillActualDamageGapCount"], 0)
             self.assertEqual(result["randomSkillDamageTypeGapCount"], 1)
+            self.assertEqual(
+                result["details"]["randomSkillDamageTypeGaps"][0]["sourceStatus"],
+                "map_object_and_script_do_not_declare_damage_type",
+            )
             self.assertEqual(result["missingCoreFieldCount"], 0)
 
 

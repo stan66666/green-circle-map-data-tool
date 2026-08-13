@@ -39,7 +39,6 @@ export interface DashboardSummary {
   mapCount: number;
   growthTowerCount: number;
   heroTowerCount: number;
-  battleRecordCount: number;
   recentMaps: MapRecord[];
 }
 

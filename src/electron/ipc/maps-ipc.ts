@@ -27,7 +27,7 @@ interface RegisterMapIpcDependencies {
   ipc: IpcRegistrar;
   mapService: MapServiceAdapter;
   dialog: MapDialogAdapter;
-  mapArtifactService?: { ensureParsed(mapId: string): Promise<unknown> };
+  mapArtifactService?: { startParsing(mapId: string): Promise<unknown> };
   log?: (entry: Readonly<Record<string, unknown>>) => void;
 }
 
@@ -89,7 +89,7 @@ export function registerMapIpc({
   ipc.handle(ipcChannels.mapsConfirm, async (_event, input) => {
     const map = await mapService.confirmMap(parseConfirmInput(input));
     if (mapArtifactService) {
-      void mapArtifactService.ensureParsed(map.id).catch((error: unknown) => {
+      void mapArtifactService.startParsing(map.id).catch((error: unknown) => {
         log({
           operation: 'maps.autoParse',
           mapId: map.id,

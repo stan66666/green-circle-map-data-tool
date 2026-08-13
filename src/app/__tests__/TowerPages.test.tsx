@@ -120,7 +120,7 @@ function installTowerApi(
     input.category === 'hero' ? selectedHeroProfile : profile,
   );
   const api = {
-    dashboard: { getSummary: vi.fn(async () => ({ mapCount: 1, growthTowerCount: 1, heroTowerCount: 1, battleRecordCount: 0, recentMaps: [mapRecord] })) },
+    dashboard: { getSummary: vi.fn(async () => ({ mapCount: 1, growthTowerCount: 1, heroTowerCount: 1, recentMaps: [mapRecord] })) },
     maps: {
       list: vi.fn(async () => [mapRecord]),
       listData: vi.fn(async () => [mapRecord]),

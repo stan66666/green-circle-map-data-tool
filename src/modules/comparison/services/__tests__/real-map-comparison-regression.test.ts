@@ -33,6 +33,9 @@ const ALL_VERSION_MAP_IDS = [
   'c302b47d-5734-4c55-997c-06a7efd5d3f9',
   'fa24c4f3-aa5a-4225-bf0b-c194995732cf',
   'f7e1a768-b1c3-4223-aee6-56e1a5bf92b8',
+  'f209a262-4f72-4c9b-b7f4-75af2a9c8036',
+  '819987a4-bede-4d98-b56d-75c2f149c7f0',
+  '5af54bd3-b387-4ed6-982d-5cc1d3e5d355',
 ] as const;
 
 interface Artifact {
@@ -116,6 +119,31 @@ function compare(baseline: Artifact, current: Artifact) {
     currentEvidence: current.evidence,
   });
 }
+
+test('V8.7.8 到 V8.7.9 不把解析器攻击栏变化误报为地图改动', async () => {
+  const baseline = await artifact('819987a4-bede-4d98-b56d-75c2f149c7f0');
+  const current = await artifact('5af54bd3-b387-4ed6-982d-5cc1d3e5d355');
+  const report = compare(baseline, current);
+
+  expect(report.summary).toMatchObject({
+    total: 52,
+    added: 0,
+    removed: 0,
+    modified: 0,
+    uncertain: 0,
+    unchanged: 52,
+  });
+  for (const [category, towerId] of [
+    ['hero_towers', 'h08B'],
+    ['growth_towers', 'h00Z'],
+    ['growth_towers', 'n05Q'],
+  ] as const) {
+    const oldTower = baseline.evidence[category].find((tower) => tower.tower_key === towerId);
+    const newTower = current.evidence[category].find((tower) => tower.tower_key === towerId);
+    expect(oldTower).toBeDefined();
+    expect(newTower).toEqual(oldTower);
+  }
+});
 
 test('shows every real hero attack interval change in the newest map', async () => {
   const baseline = await artifact('fa24c4f3-aa5a-4225-bf0b-c194995732cf');
@@ -213,7 +241,7 @@ describe('真实地图对比回归', () => {
 
     for (const mapId of Object.values(MAPS)) {
       const current = await artifact(mapId);
-      expect(current.manifest.parserVersion).toBe('33');
+      expect(current.manifest.parserVersion).toBe('34');
       for (const [towerId, skillNames] of expected) {
         const tower = current.profiles.hero_towers.find((item) => item.tower_id === towerId);
         expect(tower?.direct_only).toBe(false);

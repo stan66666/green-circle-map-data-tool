@@ -72,6 +72,29 @@ describe('地图对比 Store', () => {
     });
   });
 
+  it('重新进入数据对比页面时保留仍然有效的旧地图和新地图选择', async () => {
+    const middle: ComparableMapOption = {
+      ...readyMaps[1],
+      mapId: 'middle',
+      mapName: '中间版本',
+      version: '1.5',
+      fileModifiedAt: '2026-07-08T06:46:50.000Z',
+    };
+    const listMaps = vi.fn(async () => [readyMaps[0], middle, readyMaps[1]]);
+    const { store } = harness({ listMaps });
+
+    await store.getState().initialize();
+    store.getState().selectBaseline('old');
+    store.getState().selectCurrent('middle');
+
+    await store.getState().initialize();
+
+    expect(store.getState()).toMatchObject({
+      baselineMapId: 'old',
+      currentMapId: 'middle',
+    });
+  });
+
   it('first friend map compares against the internal baseline without selecting it as current', async () => {
     const baseline: ComparableMapOption = {
       mapId: 'baseline',
@@ -153,6 +176,32 @@ describe('地图对比 Store', () => {
       currentMapId: 'new',
       parsingMapId: null,
     });
+  });
+
+  it('离开数据对比页面后后台解析状态仍可在重新进入时恢复', async () => {
+    const notParsedMaps = readyMaps.map((map) =>
+      map.mapId === 'new' ? { ...map, status: 'not_parsed' as const } : map,
+    );
+    const parsingMaps = readyMaps.map((map) =>
+      map.mapId === 'new' ? { ...map, status: 'parsing' as const } : map,
+    );
+    const listMaps = vi
+      .fn<ComparisonClient['listMaps']>()
+      .mockResolvedValueOnce(notParsedMaps)
+      .mockResolvedValueOnce(parsingMaps)
+      .mockResolvedValueOnce(readyMaps);
+    const { client, store } = harness({ listMaps });
+
+    await store.getState().initialize();
+    await store.getState().parseMap('new');
+    expect(client.parseMap).toHaveBeenCalledWith('new');
+    expect(store.getState().maps.find((map) => map.mapId === 'new')?.status).toBe('parsing');
+
+    store.getState().reset();
+    await store.getState().initialize();
+
+    expect(store.getState().maps.find((map) => map.mapId === 'new')?.status).toBe('ready');
+    expect(listMaps).toHaveBeenCalledTimes(3);
   });
 
   it('完成对比并按分类和只看变化筛选塔模块', async () => {

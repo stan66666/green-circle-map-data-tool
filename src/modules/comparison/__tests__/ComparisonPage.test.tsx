@@ -244,6 +244,21 @@ describe('纯中文地图对比页面', () => {
     expect(screen.getByRole('button', { name: '解析新地图' })).toBeInTheDocument();
   });
 
+  it('切换到其他页面时不清空已经选择的两个地图版本', async () => {
+    installApi();
+    const view = render(<ComparisonPage />);
+    await screen.findByRole('heading', { name: '地图数据对比' });
+    await userEvent.selectOptions(screen.getByLabelText('旧地图'), 'old');
+    await userEvent.selectOptions(screen.getByLabelText('新地图'), 'new');
+
+    view.unmount();
+
+    expect(comparisonStore.getState()).toMatchObject({
+      baselineMapId: 'old',
+      currentMapId: 'new',
+    });
+  });
+
   it('解析完成后展示每座塔的中文变化且不显示技术证据', async () => {
     const api = installApi();
     const view = render(<ComparisonPage />);
@@ -255,6 +270,7 @@ describe('纯中文地图对比页面', () => {
     await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
 
     expect(await screen.findByRole('heading', { name: '水魔' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '水魔头像' })).toBeInTheDocument();
     expect(screen.getAllByText('水流冲击')).toHaveLength(3);
     expect(screen.getAllByText('实际伤害')).toHaveLength(2);
     expect(screen.getByText('本次对比确认 1 座塔有变化，共 3 项具体改动')).toBeInTheDocument();

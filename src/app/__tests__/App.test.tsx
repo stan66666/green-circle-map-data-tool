@@ -34,7 +34,6 @@ function installApi(overrides?: Partial<DesktopApi['maps']>) {
         mapCount: 2,
         growthTowerCount: 3,
         heroTowerCount: 4,
-        battleRecordCount: 5,
         recentMaps: [mapRecord],
       })),
     },

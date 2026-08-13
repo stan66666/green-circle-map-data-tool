@@ -184,6 +184,30 @@ async function writeArtifact(
 }
 
 describe('地图对比应用服务', () => {
+  it('地图正在后台解析时列表返回 parsing 状态', async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), 'comparison-background-parse-'));
+    try {
+      const parsingMap = map('new', root, 'b'.repeat(64));
+      await writeFile(
+        path.join(root, 'parse-status.json'),
+        JSON.stringify({ status: 'parsing', message: '正在解析地图' }),
+        'utf8',
+      );
+      const service = new ComparisonService({
+        repository: {
+          listMaps: () => [parsingMap],
+          getByIds: () => new Map([[parsingMap.id, parsingMap]]),
+        },
+      });
+
+      await expect(service.listComparableMaps()).resolves.toEqual([
+        expect.objectContaining({ mapId: 'new', status: 'parsing' }),
+      ]);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it('接受当前正式地图使用的第四版怪物仓库', async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), 'comparison-service-'));
     try {

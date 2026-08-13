@@ -76,7 +76,6 @@ describe('地图仓库', () => {
       mapCount: 1,
       growthTowerCount: 0,
       heroTowerCount: 0,
-      battleRecordCount: 0,
     });
     database.close();
   });

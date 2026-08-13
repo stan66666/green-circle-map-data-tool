@@ -28,6 +28,10 @@ export function extractMapVersionFromW3i(data: Uint8Array): string | null {
   return `V${match[0].slice(1)}`;
 }
 
+export function isCanonicalMapVersion(version: string): boolean {
+  return /^V\d+(?:\.\d+){1,4}$/i.test(version.trim());
+}
+
 export class MapVersionBackfillService {
   private readonly readFile: (filePath: string) => Promise<Uint8Array>;
 
@@ -45,6 +49,11 @@ export class MapVersionBackfillService {
     };
 
     for (const map of this.dependencies.repository.listMaps('withArchived')) {
+      if (isCanonicalMapVersion(map.version)) {
+        result.skipped += 1;
+        continue;
+      }
+
       const sourcePath = path.join(
         map.dataDirectory,
         'artifacts',

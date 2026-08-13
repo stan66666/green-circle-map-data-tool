@@ -13,15 +13,15 @@ function harness() {
   };
   const service = {
     listStatuses: vi.fn(async () => []),
-    ensureParsed: vi.fn(async () => ({
+    startParsing: vi.fn(async () => ({
       mapId: 'map-1',
       mapName: '测试地图',
       mapVersion: '1.0',
       mapSha256: 'a'.repeat(64),
-      status: 'ready' as const,
-      message: '解析完成',
-      parsedAt: '2026-07-15T01:00:00.000Z',
-      counts: { heroTowers: 34, growthTowers: 17, skills: 100 },
+      status: 'parsing' as const,
+      message: '已转入后台解析',
+      parsedAt: null,
+      counts: null,
       cacheHit: false,
     })),
   };
@@ -46,18 +46,21 @@ describe('地图解析 IPC', () => {
     registerMapArtifactsIpc(value);
     const parse = value.handlers.get(ipcChannels.mapArtifactsParse);
 
-    expect(await parse?.({}, 'map-1')).toMatchObject({ ok: true });
-    expect(value.service.ensureParsed).toHaveBeenCalledWith('map-1', true);
+    expect(await parse?.({}, 'map-1')).toMatchObject({
+      ok: true,
+      data: { status: 'parsing', message: '已转入后台解析' },
+    });
+    expect(value.service.startParsing).toHaveBeenCalledWith('map-1', true);
     expect(await parse?.({}, { mapId: 'map-1', path: 'C:\\secret' })).toMatchObject({
       ok: false,
       error: { code: 'VALIDATION_FAILED' },
     });
-    expect(value.service.ensureParsed).toHaveBeenCalledTimes(1);
+    expect(value.service.startParsing).toHaveBeenCalledTimes(1);
   });
 
   it('内部错误不会发送给页面', async () => {
     const value = harness();
-    value.service.ensureParsed.mockRejectedValue(
+    value.service.startParsing.mockRejectedValue(
       new Error('C:\\secret\\green-circle.db SQL stack'),
     );
     registerMapArtifactsIpc(value);

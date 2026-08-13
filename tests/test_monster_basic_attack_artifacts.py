@@ -190,7 +190,7 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
                 if "basicAttackAudit" not in monster
             ]
 
-            self.assertEqual(manifest["parserVersion"], "33")
+            self.assertEqual(manifest["parserVersion"], "34")
             self.assertEqual(repository["schemaVersion"], 7)
             self.assertEqual(repository["mapSha256"], manifest["mapSha256"])
             self.assertEqual(missing, [])

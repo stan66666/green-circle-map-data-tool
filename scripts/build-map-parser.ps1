@@ -10,6 +10,7 @@ $parserRoot = Join-Path $distRoot "green-circle-parser"
 $configPath = Join-Path $projectRoot "config\map-parser.json"
 $entryPath = Join-Path $projectRoot "tools\parse_registered_map.py"
 $toolsRoot = Join-Path $projectRoot "tools"
+$runtimeToolsRoot = Join-Path $packagingRoot "parser-runtime-tools"
 
 $config = Get-Content -LiteralPath $configPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $entryText = Get-Content -LiteralPath $entryPath -Raw -Encoding UTF8
@@ -23,6 +24,17 @@ $runtimeModules = @(
 if ($runtimeModules.Count -eq 0) {
     throw "No runtime parser modules were discovered"
 }
+$runtimeToolNames = @(
+    $runtimeModules
+    "analyze_w3x"
+    "extract_tower_profiles"
+) | Sort-Object -Unique
+foreach ($runtimeToolName in $runtimeToolNames) {
+    $runtimeToolPath = Join-Path $toolsRoot "$runtimeToolName.py"
+    if (-not (Test-Path -LiteralPath $runtimeToolPath -PathType Leaf)) {
+        throw "Runtime parser module is missing: $runtimeToolName"
+    }
+}
 if ($pythonParserVersion -ne [string]$config.parserVersion) {
     throw "Parser version mismatch: config=$($config.parserVersion), Python=$pythonParserVersion"
 }
@@ -30,7 +42,13 @@ if ([int]$pythonProfileSchemaVersion -ne [int]$config.profileSchemaVersion) {
     throw "Profile schema mismatch: config=$($config.profileSchemaVersion), Python=$pythonProfileSchemaVersion"
 }
 
-New-Item -ItemType Directory -Path $distRoot, $workRoot, $specRoot -Force | Out-Null
+if (Test-Path -LiteralPath $runtimeToolsRoot) {
+    Remove-Item -LiteralPath $runtimeToolsRoot -Recurse -Force
+}
+New-Item -ItemType Directory -Path $distRoot, $workRoot, $specRoot, $runtimeToolsRoot -Force | Out-Null
+foreach ($runtimeToolName in $runtimeToolNames) {
+    Copy-Item -LiteralPath (Join-Path $toolsRoot "$runtimeToolName.py") -Destination $runtimeToolsRoot
+}
 $pyInstallerArguments = @(
     "-m",
     "PyInstaller",
@@ -41,7 +59,7 @@ $pyInstallerArguments = @(
     "--specpath", $specRoot,
     "--name", "green-circle-parser",
     "--console",
-    "--add-data", "$toolsRoot;tools"
+    "--add-data", "$runtimeToolsRoot;tools"
 )
 foreach ($runtimeModule in $runtimeModules) {
     $pyInstallerArguments += @("--hidden-import", $runtimeModule)
@@ -58,8 +76,9 @@ if (-not (Test-Path -LiteralPath $parserExecutable)) {
 }
 
 $sourceFiles = [ordered]@{}
-Get-ChildItem -LiteralPath $toolsRoot -Filter "*.py" -File | Sort-Object Name | ForEach-Object {
-    $sourceFiles[$_.Name] = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+foreach ($runtimeToolName in $runtimeToolNames) {
+    $runtimeToolPath = Join-Path $toolsRoot "$runtimeToolName.py"
+    $sourceFiles["$runtimeToolName.py"] = (Get-FileHash -LiteralPath $runtimeToolPath -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 @{
     parserVersion = [string]$config.parserVersion

@@ -3331,6 +3331,7 @@ def load_unit_catalog(current_dir: Path) -> dict[str, Any]:
             sorted(raw_dir.glob("Units__*UnitStrings.txt"))
         ),
         "hero_combat_units": _build_hero_combat_unit_map(script_text),
+        "script_text": script_text,
     }
 
 

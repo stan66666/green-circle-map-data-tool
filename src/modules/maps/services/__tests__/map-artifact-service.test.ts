@@ -55,6 +55,40 @@ async function writeManifest(directory: string, value: MapArtifactManifest): Pro
   );
 }
 
+async function writeIdentityArtifacts(
+  directory: string,
+  input: {
+    heroes: string[];
+    growth: string[];
+    classified: string[];
+    monsters: string[];
+  },
+): Promise<void> {
+  const artifactDirectory = path.join(directory, 'artifacts');
+  await mkdir(path.join(artifactDirectory, 'player_profiles'), { recursive: true });
+  await mkdir(path.join(artifactDirectory, 'monsters'), { recursive: true });
+  await writeFile(
+    path.join(artifactDirectory, 'player_profiles', 'player_profiles.json'),
+    JSON.stringify({
+      hero_towers: input.heroes.map((towerId) => ({ tower_id: towerId })),
+      growth_towers: input.growth.map((towerId) => ({ tower_id: towerId })),
+      classified_towers: input.classified.map((towerId) => ({ tower_id: towerId })),
+    }),
+    'utf8',
+  );
+  await writeFile(
+    path.join(artifactDirectory, 'monsters', 'monster_repository.json'),
+    JSON.stringify({
+      waves: [{
+        waveNumber: 1,
+        scenario: 1,
+        candidates: input.monsters.map((unitId) => ({ unitId, monsterId: unitId })),
+      }],
+    }),
+    'utf8',
+  );
+}
+
 describe('地图解析工件服务', () => {
   let directory: string;
 
@@ -200,6 +234,498 @@ describe('地图解析工件服务', () => {
     expect(summary.mapVersion).toBe('V8.7.4');
   });
 
+  it('与同系列上一版本相比数据断崖式下降时标记为需要确认', async () => {
+    const currentDirectory = path.join(directory, 'current');
+    const previousDirectory = path.join(directory, 'previous');
+    const current = { ...mapRecord(currentDirectory), version: 'V8.8.0' };
+    const previous: MapRecord = {
+      ...mapRecord(previousDirectory),
+      id: 'map-previous',
+      version: 'V8.7.9',
+      fileHash: 'b'.repeat(64),
+      fileModifiedAt: '2026-07-13T08:07:48.000Z',
+      deletedAt: '2026-07-14T00:00:00.000Z',
+    };
+    await mkdir(currentDirectory, { recursive: true });
+    await writeManifest(previousDirectory, manifest({
+      mapId: previous.id,
+      mapSha256: previous.fileHash,
+      counts: {
+        heroTowers: 34,
+        growthTowers: 17,
+        classifiedTowers: 51,
+        skills: 210,
+        monsters: 207,
+        waves: 48,
+      },
+    }));
+    const collapsed = manifest({
+      counts: {
+        heroTowers: 5,
+        growthTowers: 2,
+        classifiedTowers: 8,
+        skills: 24,
+        monsters: 31,
+        waves: 6,
+      },
+      completeness: {
+        towerInventory: true,
+        skillText: true,
+        skillValues: true,
+        monsterData: true,
+      },
+      review: {
+        potentialTowerCount: 2,
+        unresolvedMonsterCount: 1,
+        unresolvedAbilityCount: 3,
+      },
+    });
+    const service = new MapArtifactService({
+      repository: {
+        listMaps: (scope) => {
+          expect(scope).toBe('withArchived');
+          return [current, previous];
+        },
+        getByIds: () => new Map([[current.id, current]]),
+      },
+      runner: { run: vi.fn(async () => collapsed) },
+      parserVersion: 'parser-1',
+      profileSchemaVersion: 2,
+      log: () => undefined,
+    });
+
+    const summary = await service.ensureParsed(current.id, true);
+
+    expect(summary).toMatchObject({
+      status: 'needs_review',
+      message: '解析完成，但数据结构变化较大，需要确认',
+      review: {
+        potentialTowerCount: 2,
+        unresolvedMonsterCount: 1,
+        unresolvedAbilityCount: 3,
+        structuralAnomalyCount: 6,
+      },
+    });
+    const saved = JSON.parse(await readFile(
+      path.join(currentDirectory, 'artifacts', 'manifest.json'),
+      'utf8',
+    )) as MapArtifactManifest;
+    expect(saved.status).toBe('needs_review');
+    expect(saved.review?.structuralAnomalies).toEqual(expect.arrayContaining([
+      expect.objectContaining({ field: 'heroTowers', previousCount: 34, currentCount: 5 }),
+      expect.objectContaining({ field: 'waves', previousCount: 48, currentCount: 6 }),
+    ]));
+    await expect(readFile(
+      path.join(currentDirectory, 'artifacts', 'version_info.json'),
+      'utf8',
+    )).resolves.toContain('structuralAnomalyCount');
+  });
+
+  it('uses the packaged baseline when the first user map belongs to a new series', async () => {
+    const currentDirectory = path.join(directory, 'friend-first-map');
+    const baselineDirectory = path.join(directory, 'packaged-baseline');
+    const current: MapRecord = {
+      ...mapRecord(currentDirectory),
+      seriesId: 'friend-series',
+      version: 'V8.8.0',
+      dataRole: 'user',
+    };
+    const baseline: MapRecord = {
+      ...mapRecord(baselineDirectory),
+      id: 'map-baseline',
+      seriesId: 'baseline-series',
+      name: 'packaged baseline',
+      version: 'V8.7.9',
+      fileHash: 'b'.repeat(64),
+      fileModifiedAt: '2026-07-13T08:07:48.000Z',
+      dataRole: 'baseline',
+    };
+    await mkdir(currentDirectory, { recursive: true });
+    await writeManifest(baselineDirectory, manifest({
+      mapId: baseline.id,
+      mapSha256: baseline.fileHash,
+      counts: {
+        heroTowers: 34,
+        growthTowers: 17,
+        classifiedTowers: 51,
+        skills: 210,
+        monsters: 207,
+        waves: 48,
+      },
+    }));
+    const service = new MapArtifactService({
+      repository: {
+        listMaps: () => [current, baseline],
+        getByIds: () => new Map([[current.id, current]]),
+      },
+      runner: { run: vi.fn(async () => manifest({
+        counts: {
+          heroTowers: 5,
+          growthTowers: 2,
+          classifiedTowers: 8,
+          skills: 24,
+          monsters: 31,
+          waves: 6,
+        },
+      })) },
+      parserVersion: 'parser-1',
+      profileSchemaVersion: 2,
+      log: () => undefined,
+    });
+
+    await expect(service.ensureParsed(current.id, true)).resolves.toMatchObject({
+      status: 'needs_review',
+      review: { structuralAnomalyCount: 6 },
+    });
+  });
+
+  it('does not use a different user series as a structural reference', async () => {
+    const currentDirectory = path.join(directory, 'independent-current');
+    const otherDirectory = path.join(directory, 'independent-other');
+    const current: MapRecord = {
+      ...mapRecord(currentDirectory),
+      seriesId: 'current-series',
+      version: 'V8.8.0',
+      dataRole: 'user',
+    };
+    const other: MapRecord = {
+      ...mapRecord(otherDirectory),
+      id: 'map-other-user',
+      seriesId: 'other-user-series',
+      version: 'V8.7.9',
+      fileHash: 'b'.repeat(64),
+      fileModifiedAt: '2026-07-13T08:07:48.000Z',
+      dataRole: 'user',
+    };
+    await mkdir(currentDirectory, { recursive: true });
+    await writeManifest(otherDirectory, manifest({
+      mapId: other.id,
+      mapSha256: other.fileHash,
+      counts: {
+        heroTowers: 34,
+        growthTowers: 17,
+        classifiedTowers: 51,
+        skills: 210,
+        monsters: 207,
+        waves: 48,
+      },
+    }));
+    const service = new MapArtifactService({
+      repository: {
+        listMaps: () => [current, other],
+        getByIds: () => new Map([[current.id, current]]),
+      },
+      runner: { run: vi.fn(async () => manifest({
+        counts: {
+          heroTowers: 5,
+          growthTowers: 2,
+          classifiedTowers: 8,
+          skills: 24,
+          monsters: 31,
+          waves: 6,
+        },
+      })) },
+      parserVersion: 'parser-1',
+      profileSchemaVersion: 2,
+      log: () => undefined,
+    });
+
+    await expect(service.ensureParsed(current.id, true)).resolves.toMatchObject({
+      status: 'ready',
+      message: '解析完成',
+    });
+  });
+
+  it('同系列版本只有正常小幅删减时保持解析完整', async () => {
+    const currentDirectory = path.join(directory, 'current-small-change');
+    const previousDirectory = path.join(directory, 'previous-small-change');
+    const current = { ...mapRecord(currentDirectory), version: 'V8.8.0' };
+    const previous: MapRecord = {
+      ...mapRecord(previousDirectory),
+      id: 'map-previous',
+      version: 'V8.7.9',
+      fileHash: 'b'.repeat(64),
+      fileModifiedAt: '2026-07-13T08:07:48.000Z',
+    };
+    await mkdir(currentDirectory, { recursive: true });
+    await writeManifest(previousDirectory, manifest({
+      mapId: previous.id,
+      mapSha256: previous.fileHash,
+      counts: {
+        heroTowers: 34,
+        growthTowers: 17,
+        classifiedTowers: 51,
+        skills: 210,
+        monsters: 207,
+        waves: 48,
+      },
+    }));
+    const ordinaryChange = manifest({
+      counts: {
+        heroTowers: 33,
+        growthTowers: 16,
+        classifiedTowers: 49,
+        skills: 202,
+        monsters: 198,
+        waves: 47,
+      },
+    });
+    const service = new MapArtifactService({
+      repository: {
+        listMaps: () => [current, previous],
+        getByIds: () => new Map([[current.id, current]]),
+      },
+      runner: { run: vi.fn(async () => ordinaryChange) },
+      parserVersion: 'parser-1',
+      profileSchemaVersion: 2,
+      log: () => undefined,
+    });
+
+    const summary = await service.ensureParsed(current.id, true);
+
+    expect(summary).toMatchObject({ status: 'ready', message: '解析完成' });
+    expect(summary.review?.structuralAnomalyCount ?? 0).toBe(0);
+  });
+
+  it('导入较老版本时不会拿更新版本反向触发结构报警', async () => {
+    const currentDirectory = path.join(directory, 'older-current');
+    const newerDirectory = path.join(directory, 'newer-reference');
+    const current = {
+      ...mapRecord(currentDirectory),
+      version: 'V8.0.0',
+      fileModifiedAt: '2026-07-01T08:07:48.000Z',
+    };
+    const newer: MapRecord = {
+      ...mapRecord(newerDirectory),
+      id: 'map-newer',
+      version: 'V8.7.9',
+      fileHash: 'b'.repeat(64),
+      fileModifiedAt: '2026-07-13T08:07:48.000Z',
+    };
+    await mkdir(currentDirectory, { recursive: true });
+    await writeManifest(newerDirectory, manifest({
+      mapId: newer.id,
+      mapSha256: newer.fileHash,
+      counts: {
+        heroTowers: 34,
+        growthTowers: 17,
+        classifiedTowers: 51,
+        skills: 210,
+        monsters: 207,
+        waves: 48,
+      },
+    }));
+    const service = new MapArtifactService({
+      repository: {
+        listMaps: () => [newer, current],
+        getByIds: () => new Map([[current.id, current]]),
+      },
+      runner: { run: vi.fn(async () => manifest({
+        counts: {
+          heroTowers: 5,
+          growthTowers: 2,
+          classifiedTowers: 8,
+          skills: 24,
+          monsters: 31,
+          waves: 6,
+        },
+      })) },
+      parserVersion: 'parser-1',
+      profileSchemaVersion: 2,
+      log: () => undefined,
+    });
+
+    await expect(service.ensureParsed(current.id, true)).resolves.toMatchObject({
+      status: 'ready',
+      message: '解析完成',
+    });
+  });
+
+  it('数量相同但大部分稳定身份被替换时标记为需要确认', async () => {
+    const currentDirectory = path.join(directory, 'identity-current');
+    const previousDirectory = path.join(directory, 'identity-previous');
+    const current = { ...mapRecord(currentDirectory), version: 'V8.8.0' };
+    const previous: MapRecord = {
+      ...mapRecord(previousDirectory),
+      id: 'map-previous',
+      version: 'V8.7.9',
+      fileHash: 'b'.repeat(64),
+      fileModifiedAt: '2026-07-13T08:07:48.000Z',
+    };
+    const oldIdentities = {
+      heroes: Array.from({ length: 34 }, (_, index) => `old-hero-${index}`),
+      growth: Array.from({ length: 17 }, (_, index) => `old-growth-${index}`),
+      classified: Array.from({ length: 51 }, (_, index) => `old-classified-${index}`),
+      monsters: Array.from({ length: 207 }, (_, index) => `old-monster-${index}`),
+    };
+    const newIdentities = {
+      heroes: Array.from({ length: 34 }, (_, index) => `new-hero-${index}`),
+      growth: Array.from({ length: 17 }, (_, index) => `new-growth-${index}`),
+      classified: Array.from({ length: 51 }, (_, index) => `new-classified-${index}`),
+      monsters: Array.from({ length: 207 }, (_, index) => `new-monster-${index}`),
+    };
+    await mkdir(currentDirectory, { recursive: true });
+    await writeManifest(previousDirectory, manifest({
+      mapId: previous.id,
+      mapSha256: previous.fileHash,
+      counts: {
+        heroTowers: 34,
+        growthTowers: 17,
+        classifiedTowers: 51,
+        skills: 210,
+        monsters: 207,
+        waves: 48,
+      },
+    }));
+    await writeIdentityArtifacts(previousDirectory, oldIdentities);
+    await writeIdentityArtifacts(currentDirectory, newIdentities);
+    const service = new MapArtifactService({
+      repository: {
+        listMaps: () => [current, previous],
+        getByIds: () => new Map([[current.id, current]]),
+      },
+      runner: { run: vi.fn(async () => manifest({
+        counts: {
+          heroTowers: 34,
+          growthTowers: 17,
+          classifiedTowers: 51,
+          skills: 210,
+          monsters: 207,
+          waves: 48,
+        },
+      })) },
+      parserVersion: 'parser-1',
+      profileSchemaVersion: 2,
+      log: () => undefined,
+    });
+
+    const summary = await service.ensureParsed(current.id, true);
+
+    expect(summary).toMatchObject({
+      status: 'needs_review',
+      review: { structuralAnomalyCount: 4 },
+    });
+    expect(summary.review?.structuralAnomalies).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        kind: 'identity_replacement',
+        field: 'heroTowers',
+        previousCount: 34,
+        currentCount: 34,
+        retainedCount: 0,
+        retainedPercent: 0,
+      }),
+      expect.objectContaining({
+        kind: 'identity_replacement',
+        field: 'monsters',
+        previousCount: 207,
+        currentCount: 207,
+        retainedCount: 0,
+      }),
+    ]));
+  });
+
+  it('稳定身份只有少量正常增删时不触发整体替换报警', async () => {
+    const currentDirectory = path.join(directory, 'identity-small-current');
+    const previousDirectory = path.join(directory, 'identity-small-previous');
+    const current = { ...mapRecord(currentDirectory), version: 'V8.8.0' };
+    const previous: MapRecord = {
+      ...mapRecord(previousDirectory),
+      id: 'map-previous',
+      version: 'V8.7.9',
+      fileHash: 'b'.repeat(64),
+      fileModifiedAt: '2026-07-13T08:07:48.000Z',
+    };
+    const oldHeroes = Array.from({ length: 34 }, (_, index) => `hero-${index}`);
+    const oldGrowth = Array.from({ length: 17 }, (_, index) => `growth-${index}`);
+    const oldClassified = Array.from({ length: 51 }, (_, index) => `classified-${index}`);
+    const oldMonsters = Array.from({ length: 207 }, (_, index) => `monster-${index}`);
+    await mkdir(currentDirectory, { recursive: true });
+    await writeManifest(previousDirectory, manifest({
+      mapId: previous.id,
+      mapSha256: previous.fileHash,
+      counts: {
+        heroTowers: 34,
+        growthTowers: 17,
+        classifiedTowers: 51,
+        skills: 210,
+        monsters: 207,
+        waves: 48,
+      },
+    }));
+    await writeIdentityArtifacts(previousDirectory, {
+      heroes: oldHeroes,
+      growth: oldGrowth,
+      classified: oldClassified,
+      monsters: oldMonsters,
+    });
+    await writeIdentityArtifacts(currentDirectory, {
+      heroes: [...oldHeroes.slice(2), 'hero-new-1', 'hero-new-2'],
+      growth: [...oldGrowth.slice(1), 'growth-new-1'],
+      classified: [...oldClassified.slice(3), 'classified-new-1', 'classified-new-2', 'classified-new-3'],
+      monsters: [...oldMonsters.slice(8), ...Array.from({ length: 8 }, (_, index) => `monster-new-${index}`)],
+    });
+    const service = new MapArtifactService({
+      repository: {
+        listMaps: () => [current, previous],
+        getByIds: () => new Map([[current.id, current]]),
+      },
+      runner: { run: vi.fn(async () => manifest({
+        counts: {
+          heroTowers: 34,
+          growthTowers: 17,
+          classifiedTowers: 51,
+          skills: 210,
+          monsters: 207,
+          waves: 48,
+        },
+      })) },
+      parserVersion: 'parser-1',
+      profileSchemaVersion: 2,
+      log: () => undefined,
+    });
+
+    await expect(service.ensureParsed(current.id, true)).resolves.toMatchObject({
+      status: 'ready',
+      message: '解析完成',
+    });
+  });
+
+  it('身份工件缺失时不猜测整体替换并交由完整性校验处理', async () => {
+    const currentDirectory = path.join(directory, 'identity-missing-current');
+    const previousDirectory = path.join(directory, 'identity-missing-previous');
+    const current = { ...mapRecord(currentDirectory), version: 'V8.8.0' };
+    const previous: MapRecord = {
+      ...mapRecord(previousDirectory),
+      id: 'map-previous',
+      version: 'V8.7.9',
+      fileHash: 'b'.repeat(64),
+      fileModifiedAt: '2026-07-13T08:07:48.000Z',
+    };
+    await mkdir(currentDirectory, { recursive: true });
+    await writeManifest(previousDirectory, manifest({
+      mapId: previous.id,
+      mapSha256: previous.fileHash,
+    }));
+    const validateReadyArtifact = vi.fn(async () => undefined);
+    const service = new MapArtifactService({
+      repository: {
+        listMaps: () => [current, previous],
+        getByIds: () => new Map([[current.id, current]]),
+      },
+      runner: { run: vi.fn(async () => manifest()) },
+      parserVersion: 'parser-1',
+      profileSchemaVersion: 2,
+      validateReadyArtifact,
+      log: () => undefined,
+    });
+
+    const summary = await service.ensureParsed(current.id, true);
+
+    expect(summary.status).toBe('ready');
+    expect(summary.review?.structuralAnomalyCount ?? 0).toBe(0);
+    expect(validateReadyArtifact).toHaveBeenCalledWith(current);
+  });
+
   it('forwards an explicit reparse request through the runner boundary', async () => {
     await writeManifest(directory, manifest({ status: 'needs_review' }));
     const { service, run } = createService();
@@ -249,6 +775,55 @@ describe('地图解析工件服务', () => {
 
     await expect(first).resolves.toMatchObject({ status: 'ready' });
     await expect(second).resolves.toMatchObject({ status: 'ready' });
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it('后台解析入队后立即返回且调用页面离开后任务继续完成', async () => {
+    let releaseRun: (() => void) | undefined;
+    const gate = new Promise<void>((resolve) => {
+      releaseRun = resolve;
+    });
+    const run = vi.fn(async () => {
+      await gate;
+      await writeManifest(directory, manifest());
+      return manifest();
+    });
+    const { service } = createService(run);
+
+    await expect(service.startParsing('map-1', true)).resolves.toMatchObject({
+      mapId: 'map-1',
+      status: 'parsing',
+      message: '已转入后台解析',
+    });
+    await expect(readFile(path.join(directory, 'parse-status.json'), 'utf8')).resolves.toContain(
+      '"status":"parsing"',
+    );
+    await expect(service.getStatus('map-1')).resolves.toMatchObject({ status: 'parsing' });
+    releaseRun?.();
+
+    await vi.waitFor(async () => {
+      await expect(service.getStatus('map-1')).resolves.toMatchObject({ status: 'ready' });
+    });
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it('后台解析重复入队只启动一次且失败状态可以重新读取', async () => {
+    const run = vi.fn(async () => {
+      throw new Error('internal parser failure');
+    });
+    const { service } = createService(run);
+
+    await Promise.all([
+      service.startParsing('map-1', true),
+      service.startParsing('map-1', true),
+    ]);
+
+    await vi.waitFor(async () => {
+      await expect(service.getStatus('map-1')).resolves.toMatchObject({
+        status: 'failed',
+        message: '地图解析失败，请重试',
+      });
+    });
     expect(run).toHaveBeenCalledTimes(1);
   });
 

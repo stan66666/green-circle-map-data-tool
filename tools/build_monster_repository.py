@@ -166,6 +166,70 @@ BASE_ABILITY_DEFAULTS: dict[str, dict[str, str]] = {
     },
 }
 
+# Numeric unit-weapon defaults inherited by standard Warcraft units when the
+# optimized map SLK omits an unchanged cell. They were read from the local
+# War3Patch.mpq (SHA-256 873825F51EA7213E6A62A40F52967036D6F980411D1F7D76172FEBE12723B53F),
+# Units\UnitWeapons.slk (SHA-256 03C9CBC02D703CF5F8B5B1ED4DA789FFCF733AFF44F8E2F70B7937E4DE613B33).
+# A dash in the base table is intentionally not copied because it is not a
+# numeric value. Custom map unit IDs are never matched by name or appearance.
+BASE_UNIT_WEAPON_DEFAULTS: dict[str, dict[str, str]] = {
+    "ncpn": {"dmgplus1": "6", "dmgplus2": "0", "castbsw": "0.51"},
+    "nbdm": {"dmgplus1": "11", "castpt": "0.5", "castbsw": "0.51"},
+    "ugho": {
+        "dmgplus1": "10",
+        "dmgplus2": "0",
+        "castpt": "0",
+        "castbsw": "0.51",
+    },
+    "Ntin": {
+        "dmgplus1": "0",
+        "dmgplus2": "0",
+        "castpt": "0.53",
+        "castbsw": "0.5",
+    },
+    "Npbm": {
+        "dmgplus1": "0",
+        "dmgplus2": "0",
+        "castpt": "0.4",
+        "castbsw": "0.5",
+    },
+    "Nalc": {
+        "dmgplus1": "0",
+        "dmgplus2": "0",
+        "castpt": "0.4",
+        "castbsw": "0.5",
+    },
+    "Nfir": {
+        "dmgplus1": "0",
+        "dmgplus2": "0",
+        "castpt": "0.67",
+        "castbsw": "0.4",
+    },
+    "Udre": {
+        "dmgplus1": "0",
+        "dmgplus2": "0",
+        "castpt": "0.3",
+        "castbsw": "1.53",
+    },
+    "ndmu": {"dmgplus1": "10", "castpt": "0", "castbsw": "0.51"},
+    "otbr": {"dmgplus1": "12", "castpt": "0", "castbsw": "0"},
+    "nane": {"dmgplus1": "23", "castpt": "0", "castbsw": "0.51"},
+    "ucry": {"dmgplus1": "25", "castpt": "0", "castbsw": "0.51"},
+    "ugar": {
+        "dmgplus1": "60",
+        "dmgplus2": "17",
+        "castpt": "0",
+        "castbsw": "0.51",
+    },
+    "emtg": {
+        "dmgplus1": "26",
+        "dmgplus2": "32",
+        "castpt": "0",
+        "castbsw": "3",
+    },
+    "nanw": {"dmgplus1": "13", "castpt": "0", "castbsw": "0.51"},
+}
+
 W3A_FIELD_PREFIX = {
     "acdn": "Cool",
     "aran": "Rng",
@@ -454,6 +518,19 @@ def build_attack_forms(weapon: dict[str, str]) -> list[dict[str, Any]]:
             }
         )
     return forms
+
+
+def merge_unit_weapon_defaults(
+    weapon_rows: dict[str, dict[str, str]],
+) -> dict[str, dict[str, str]]:
+    merged_rows = deepcopy(weapon_rows)
+    for unit_id, defaults in BASE_UNIT_WEAPON_DEFAULTS.items():
+        if unit_id not in merged_rows:
+            continue
+        merged = dict(defaults)
+        merged.update(merged_rows[unit_id])
+        merged_rows[unit_id] = merged
+    return merged_rows
 
 
 def _clean_ability_name(value: str) -> str:
@@ -1681,7 +1758,9 @@ def build_monster_repository(
     )
     ui_rows = analyzer.parse_slk(raw_dir / "Units__UnitUI.slk")
     balance_rows = analyzer.parse_slk(raw_dir / "Units__UnitBalance.slk")
-    weapon_rows = analyzer.parse_slk(raw_dir / "Units__UnitWeapons.slk")
+    weapon_rows = merge_unit_weapon_defaults(
+        analyzer.parse_slk(raw_dir / "Units__UnitWeapons.slk")
+    )
     unit_abilities = analyzer.parse_slk(raw_dir / "Units__UnitAbilities.slk")
     ability_data = _merge_ability_rows(
         analyzer.parse_slk(raw_dir / "Units__AbilityData.slk"),

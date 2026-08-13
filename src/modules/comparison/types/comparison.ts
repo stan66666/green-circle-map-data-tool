@@ -159,7 +159,7 @@ export interface ComparableMapOption {
   version: string;
   fileModifiedAt: string | null;
   isLatest: boolean;
-  status: 'not_parsed' | 'ready' | 'needs_review';
+  status: 'not_parsed' | 'parsing' | 'ready' | 'needs_review' | 'failed';
   parsedAt: string | null;
   isArchived?: boolean;
   isInternalBaseline?: boolean;

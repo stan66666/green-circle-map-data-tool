@@ -9,7 +9,7 @@ interface IpcRegistrar {
 
 interface MapArtifactServiceAdapter {
   listStatuses(): Promise<MapParseSummary[]>;
-  ensureParsed(mapId: string, force?: boolean): Promise<MapParseSummary>;
+  startParsing(mapId: string, force?: boolean): Promise<MapParseSummary>;
 }
 
 interface Dependencies {
@@ -71,7 +71,7 @@ export function registerMapArtifactsIpc({ ipc, service, log }: Dependencies): vo
   register(ipcChannels.mapArtifactsParse, (_event, value) =>
     safely(
       'mapArtifacts.parse',
-      () => service.ensureParsed(mapId(value), true),
+      () => service.startParsing(mapId(value), true),
       log,
     ),
   );
