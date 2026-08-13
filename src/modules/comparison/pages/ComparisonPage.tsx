@@ -40,6 +40,10 @@ function statusText(map: ComparableMapOption | undefined): string {
   return '尚未解析';
 }
 
+function isComparableStatus(status: ComparableMapOption['status'] | undefined): boolean {
+  return status === 'ready' || status === 'needs_review';
+}
+
 function changeStatusText(
   status: TowerComparisonStatus,
   changes: Array<{ direction: PlayerChangeDirection }> = [],
@@ -438,8 +442,10 @@ export function ComparisonPage() {
   const baselineOptions = state.maps.filter((map) => map.mapId !== state.currentMapId);
   const currentOptions = state.maps.filter((map) => !map.isInternalBaseline);
   const canCompare =
-    baseline?.status === 'ready' &&
-    current?.status === 'ready' &&
+    baseline !== undefined &&
+    current !== undefined &&
+    isComparableStatus(baseline.status) &&
+    isComparableStatus(current.status) &&
     baseline.mapId !== current.mapId &&
     !state.comparing;
   const towers = state.visibleTowers();
@@ -501,7 +507,7 @@ export function ComparisonPage() {
           <span className={`parse-status parse-status-${baseline?.status ?? 'empty'}`}>
             {statusText(baseline)}{baseline?.isArchived ? ' · 历史保留' : ''}
           </span>
-          {baseline && baseline.status !== 'ready' && (
+          {baseline && !isComparableStatus(baseline.status) && (
             <button
               className="button button-secondary"
               type="button"
@@ -538,7 +544,7 @@ export function ComparisonPage() {
           <span className={`parse-status parse-status-${current?.status ?? 'empty'}`}>
             {statusText(current)}{current?.isArchived ? ' · 历史保留' : ''}
           </span>
-          {current && current.status !== 'ready' && (
+          {current && !isComparableStatus(current.status) && (
             <button
               className="button button-secondary"
               type="button"

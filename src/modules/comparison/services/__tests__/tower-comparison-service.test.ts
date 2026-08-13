@@ -147,6 +147,49 @@ function compare(
 }
 
 describe('纯中文塔版本差异', () => {
+  it('释魂公式和狂暴猫范围变化使用明确中文字段名', () => {
+    const profile = profiles([tower('h06T', '先知')]);
+    const actual = (
+      soulFormula: string,
+      attackRange: string,
+      damageArea: string,
+    ): ActualMapEvidenceDocument =>
+      evidence([
+        {
+          tower_key: 'h06T',
+          tower_name: '先知',
+          fields: {},
+          skills: [
+            {
+              skill_key: 'A0PT',
+              name: '释魂术',
+              fields: {
+                'soul_absorb:normal:min': soulFormula,
+                'family_summon:variant:火焰:attack_range': attackRange,
+                'family_summon:variant:火焰:damage_area': damageArea,
+              },
+            },
+          ],
+        },
+      ]);
+
+    const report = compare(
+      profile,
+      profile,
+      manifest(),
+      actual('（吸收个数＋1）×100＋80', '450', '80'),
+      actual('（吸收个数＋1）×110＋80', '500', '100'),
+    );
+
+    expect(report.towers[0].changes).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ field: '释魂·普通怪最小攻击' }),
+        expect.objectContaining({ field: '狂暴猫·火焰攻击距离' }),
+        expect.objectContaining({ field: '狂暴猫·火焰伤害范围' }),
+      ]),
+    );
+  });
+
   it('按稳定身份识别塔属性、技能改名和技能数值变化', () => {
     const oldTower = tower('h001', '火焰塔');
     const newTower = tower('h001', '火焰塔', {

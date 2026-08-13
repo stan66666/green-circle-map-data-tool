@@ -10,8 +10,8 @@
     "War3x.mpq",
     "war3.mpq"
   ],
-  "towerCount": 51,
-  "readyCount": 51,
+  "towerCount": 52,
+  "readyCount": 52,
   "missingCount": 0,
   "records": [
     {
@@ -472,6 +472,15 @@
       "status": "ready",
       "sourceArchive": "war3.mpq",
       "sha256": "ef12ac17656c4abb76449bfe4ffe4cbdc256ab466384432922dc4e6855b45b21"
+    },
+    {
+      "category": "hero",
+      "towerId": "h05X",
+      "towerName": "炼金",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHeroAlchemist.blp",
+      "status": "ready",
+      "sourceArchive": "War3Patch.mpq",
+      "sha256": "5b2e8e3af3e4b8fb05d12d945a91ddb03eb1edeb3e0adf6dd9b1f9d82cdc7d8e"
     }
   ]
 }

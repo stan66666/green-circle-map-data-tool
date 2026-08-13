@@ -306,4 +306,57 @@ describe('Electron 应用内截图', () => {
       expect.stringContaining("querySelector('[role=\"dialog\"]')"),
     );
   });
+
+  it('按技能按钮的无障碍名称打开指定塔，不依赖已经精简的可见文字', async () => {
+    const scripts: string[] = [];
+    const executeJavaScript = vi.fn(async (script: string) => {
+      scripts.push(script);
+      if (script.includes("querySelectorAll('button')")) return true;
+      if (script.includes("querySelector('[role=\"dialog\"]')")) return true;
+      return true;
+    });
+    const bitmap = Buffer.alloc(64, 220);
+    for (let offset = 4; offset < bitmap.length; offset += 4) {
+      bitmap.writeUInt32LE(0xffd0d000 + offset, offset);
+    }
+
+    await captureAppScreenshot(
+      {
+        hide: vi.fn(),
+        isVisible: () => true,
+        show: vi.fn(),
+        webContents: {
+          executeJavaScript,
+          invalidate: vi.fn(),
+          capturePage: vi.fn(async () => ({
+            isEmpty: () => false,
+            getSize: () => ({ width: 1280, height: 820 }),
+            toPNG: () => Buffer.alloc(40_000, 1),
+            toBitmap: () => bitmap,
+          })),
+        },
+      },
+      {
+        route: 'hero-towers',
+        outputPath: 'C:\\project\\alchemist-profile.png',
+        waitText: '英雄塔管理',
+        timeoutMs: 500,
+        openFirstTowerProfile: true,
+        towerProfileName: '炼金',
+      },
+      {
+        mkdir: vi.fn(async () => undefined),
+        writeFile: vi.fn(async () => undefined),
+        now: (() => {
+          let value = 0;
+          return () => (value += 20);
+        })(),
+        wait: async () => undefined,
+      },
+    );
+
+    const openScript = scripts.find((script) => script.includes("querySelectorAll('button')"));
+    expect(openScript).toContain("getAttribute('aria-label')");
+    expect(openScript).not.toContain("textContent?.includes('查看中文技能')");
+  });
 });

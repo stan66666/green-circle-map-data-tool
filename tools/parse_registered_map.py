@@ -27,7 +27,7 @@ if str(TOOL_ROOT) not in sys.path:
     sys.path.insert(0, str(TOOL_ROOT))
 
 
-PARSER_VERSION = "28"
+PARSER_VERSION = "33"
 PROFILE_SCHEMA_VERSION = 4
 TOWER_DATABASE_SCHEMA_VERSION = 2
 REQUIRED_RAW_FILES = (
@@ -37,6 +37,15 @@ REQUIRED_RAW_FILES = (
     "Units__UpgradeData.slk",
     "Units__CampaignUnitStrings.txt",
 )
+REVIEW_ABILITY_EXCLUSIONS = {
+    "Aloc",
+    "Avul",
+    "A03C",
+    "A04B",
+    "A04C",
+    "A04D",
+    "A072",
+}
 
 Pipeline = Callable[[Path, Path, str], dict[str, Any]]
 
@@ -109,6 +118,274 @@ def runtime_completeness(
     }
 
 
+def _catalog_unit_strings(unit_id: str, catalog: dict[str, Any]) -> dict[str, str]:
+    strings = catalog.get("strings") or {}
+    if isinstance(strings.get(unit_id), dict):
+        return strings[unit_id]
+    name_key = str((catalog.get("ui") or {}).get(unit_id, {}).get("name", ""))
+    value = strings.get(name_key)
+    return value if isinstance(value, dict) else {}
+
+
+def _catalog_unit_name(unit_id: str, catalog: dict[str, Any]) -> str:
+    strings = _catalog_unit_strings(unit_id, catalog)
+    ui = (catalog.get("ui") or {}).get(unit_id, {})
+    return str(strings.get("Name") or ui.get("name") or unit_id).strip()
+
+
+def _known_tower_unit_ids(
+    profiles: dict[str, Any], catalog: dict[str, Any]
+) -> set[str]:
+    known = {
+        str(tower.get("tower_id", "")).strip()
+        for category in ("hero_towers", "growth_towers", "classified_towers")
+        for tower in profiles.get(category) or []
+        if str(tower.get("tower_id", "")).strip()
+    }
+    queue = list(known)
+    while queue:
+        unit_id = queue.pop(0)
+        upgrades = str(_catalog_unit_strings(unit_id, catalog).get("Upgrade", ""))
+        for upgrade_id in (item.strip() for item in upgrades.split(",")):
+            if upgrade_id and upgrade_id not in known:
+                known.add(upgrade_id)
+                queue.append(upgrade_id)
+    hero_combat_units = catalog.get("hero_combat_units") or {}
+    for tower_id in tuple(known):
+        known.update(str(item) for item in hero_combat_units.get(tower_id, []) if item)
+    known_combat_units = {
+        str(item)
+        for tower_id, items in hero_combat_units.items()
+        if str(tower_id) in known
+        for item in items
+        if item
+    }
+    for tower_id, items in hero_combat_units.items():
+        if any(str(item) in known_combat_units for item in items):
+            known.add(str(tower_id))
+    return known
+
+
+def _canonical_tower_name(value: str) -> str:
+    text = re.sub(r"\|c[0-9A-Fa-f]{8}|\|r", "", value).strip()
+    text = re.sub(r"^[（(\[][^）)\]]+[）)\]]", "", text).strip()
+    text = re.sub(
+        r"(?:\s*[（(]?(?:等级)?\s*(?:\d+|MAX|满级)[）)]?)$", "", text, flags=re.I
+    ).strip()
+    return text
+
+
+def collect_unknown_content_review(
+    profiles: dict[str, Any],
+    catalog: dict[str, Any],
+    monster_report: dict[str, Any],
+) -> dict[str, Any]:
+    """保留疑似新增内容；它们需要确认，但不会阻断已知数据的生成。"""
+
+    known_units = _known_tower_unit_ids(profiles, catalog)
+    hero_candidates = {
+        str(unit_id)
+        for unit_id in (catalog.get("hero_combat_units") or {})
+        if str(unit_id) not in known_units
+    }
+    tower_candidates: dict[str, set[str]] = {
+        unit_id: {"脚本发现新的英雄塔建造链路"} for unit_id in hero_candidates
+    }
+    known_names = {
+        _canonical_tower_name(str(tower.get("tower_name") or ""))
+        for category in ("hero_towers", "growth_towers", "classified_towers")
+        for tower in profiles.get(category) or []
+        if str(tower.get("tower_name") or "").strip()
+    }
+    known_names |= {f"{name}塔" for name in tuple(known_names) if not name.endswith("塔")}
+    for unit_id in (catalog.get("ui") or {}):
+        unit_id = str(unit_id)
+        if unit_id in known_units:
+            continue
+        name = _catalog_unit_name(unit_id, catalog)
+        normalized_name = _canonical_tower_name(name)
+        instruction = re.search(r"不能|只能|拥有|建造|选择|要求", normalized_name)
+        if (
+            normalized_name.endswith("塔")
+            and normalized_name not in known_names
+            and not instruction
+        ):
+            tower_candidates.setdefault(unit_id, set()).add("单位名称符合塔单位特征")
+
+    ability_texts = catalog.get("ability_texts") or {}
+    unit_abilities = catalog.get("unit_abilities") or {}
+    ability_data = catalog.get("ability_data") or {}
+    unresolved_abilities: dict[str, dict[str, Any]] = {}
+    potential_towers: list[dict[str, Any]] = []
+    for unit_id, reasons in sorted(tower_candidates.items()):
+        attached_unit_ids = [unit_id]
+        attached_unit_ids.extend(
+            str(item)
+            for item in (catalog.get("hero_combat_units") or {}).get(unit_id, [])
+            if item
+        )
+        ability_ids: list[str] = []
+        for attached_id in attached_unit_ids:
+            for ability_id in str(
+                unit_abilities.get(attached_id, {}).get("abilList", "")
+            ).split(","):
+                ability_id = ability_id.strip()
+                if (
+                    ability_id.startswith("A")
+                    and ability_id not in REVIEW_ABILITY_EXCLUSIONS
+                    and ability_id not in ability_ids
+                ):
+                    ability_ids.append(ability_id)
+        potential_towers.append(
+            {
+                "unitId": unit_id,
+                "name": _catalog_unit_name(unit_id, catalog),
+                "detectionReasons": sorted(reasons),
+                "abilityIds": ability_ids,
+                "sourceFiles": [
+                    "Units__UnitUI.slk",
+                    "Units__UnitBalance.slk",
+                    "Units__UnitWeapons.slk",
+                    "Units__UnitAbilities.slk",
+                    *( ["war3map.j"] if unit_id in hero_candidates else [] ),
+                ],
+                "rawFields": {
+                    "unitUI": (catalog.get("ui") or {}).get(unit_id, {}),
+                    "unitBalance": (catalog.get("balance") or {}).get(unit_id, {}),
+                    "unitWeapons": (catalog.get("weapons") or {}).get(unit_id, {}),
+                    "unitAbilities": unit_abilities.get(unit_id, {}),
+                },
+                "needsManualReview": True,
+            }
+        )
+        for ability_id in ability_ids:
+            text_fields = ability_texts.get(ability_id, {})
+            unresolved_abilities.setdefault(
+                ability_id,
+                {
+                    "abilityId": ability_id,
+                    "name": str(
+                        text_fields.get("Tip")
+                        or text_fields.get("tip")
+                        or text_fields.get("Name")
+                        or "技能中文名称未找到"
+                    ),
+                    "description": str(
+                        text_fields.get("Ubertip")
+                        or text_fields.get("ubertip")
+                        or text_fields.get("Description")
+                        or "技能中文说明未找到"
+                    ),
+                    "attachedUnitIds": [unit_id],
+                    "sourceFiles": [
+                        "Units__UnitAbilities.slk",
+                        "Units__AbilityData.slk",
+                        "Units__*AbilityStrings.txt",
+                    ],
+                    "rawFields": ability_data.get(ability_id, {}),
+                    "needsManualReview": True,
+                },
+            )
+            attached = unresolved_abilities[ability_id]["attachedUnitIds"]
+            if unit_id not in attached:
+                attached.append(unit_id)
+
+    for category in ("hero_towers", "growth_towers", "classified_towers"):
+        for tower in profiles.get(category) or []:
+            for skill in tower.get("skills") or []:
+                name = str(skill.get("name") or "")
+                descriptions = [str(item).strip() for item in skill.get("descriptions") or []]
+                if not name.startswith("未找到技能名称") and any(descriptions):
+                    continue
+                ability_id = str(skill.get("skill_key") or "").strip()
+                if not ability_id:
+                    continue
+                unresolved_abilities.setdefault(
+                    ability_id,
+                    {
+                        "abilityId": ability_id,
+                        "name": name or "技能中文名称未找到",
+                        "description": "；".join(item for item in descriptions if item)
+                        or "技能中文说明未找到",
+                        "attachedUnitIds": [str(tower.get("tower_id") or "")],
+                        "sourceFiles": [
+                            "player_profiles/player_profiles.json",
+                            "Units__*AbilityStrings.txt",
+                        ],
+                        "rawFields": ability_data.get(ability_id, {}),
+                        "needsManualReview": True,
+                    },
+                )
+
+    monster_names = monster_report.get("monsterNames") or {}
+    unresolved_monsters = []
+    for monster_id in sorted(
+        {
+            *[str(item) for item in monster_report.get("unknownNameMonsterIds") or []],
+            *[str(item) for item in monster_report.get("missingBalanceMonsterIds") or []],
+        }
+    ):
+        reasons = []
+        if monster_id in (monster_report.get("unknownNameMonsterIds") or []):
+            reasons.append("中文名称未识别")
+        if monster_id in (monster_report.get("missingBalanceMonsterIds") or []):
+            reasons.append("生命或护甲等核心字段缺失")
+        unresolved_monsters.append(
+            {
+                "monsterId": monster_id,
+                "name": str(monster_names.get(monster_id) or "怪物中文名称未找到"),
+                "reviewReasons": reasons,
+                "sourceFiles": [
+                    "war3map.j",
+                    "Units__UnitUI.slk",
+                    "Units__UnitBalance.slk",
+                ],
+                "needsManualReview": True,
+            }
+        )
+
+    summary = {
+        "potentialTowerCount": len(potential_towers),
+        "unresolvedMonsterCount": len(unresolved_monsters),
+        "unresolvedAbilityCount": len(unresolved_abilities),
+    }
+    return {
+        "schemaVersion": 1,
+        "needsReview": any(summary.values()),
+        "summary": summary,
+        "potentialTowers": potential_towers,
+        "unresolvedMonsters": unresolved_monsters,
+        "unresolvedAbilities": list(unresolved_abilities.values()),
+        "notes": "这些内容来自当前地图原始文件，尚未擅自归类；已知塔、怪物和技能仍正常生成。",
+    }
+
+
+def build_unknown_content_review(
+    version_dir: Path,
+    artifact_root: Path,
+    player_modules: Any,
+    monster_report: dict[str, Any],
+) -> dict[str, Any]:
+    profiles = read_json(artifact_root / "player_profiles" / "player_profiles.json") or {}
+    catalog = player_modules.load_unit_catalog(version_dir)
+    raw_dir = version_dir / "raw"
+    catalog["ability_texts"] = catalog["analyzer"].merge_txt_sections(
+        sorted(raw_dir.glob("Units__*AbilityStrings.txt"))
+    )
+    repository = read_json(artifact_root / "monsters" / "monster_repository.json") or {}
+    monster_names: dict[str, str] = {}
+    for wave in repository.get("waves") or []:
+        for monster in wave.get("candidates") or []:
+            monster_id = str(monster.get("monsterId") or monster.get("unitId") or "")
+            if monster_id:
+                monster_names.setdefault(monster_id, str(monster.get("name") or ""))
+    review_input = dict(monster_report)
+    review_input["monsterNames"] = monster_names
+    review = collect_unknown_content_review(profiles, catalog, review_input)
+    write_json(artifact_root / "audit" / "unknown_content.json", review)
+    return review
+
+
 def run_extraction_pipeline(
     map_path: Path, artifact_root: Path, expected_sha256: str
 ) -> dict[str, Any]:
@@ -159,6 +436,12 @@ def run_extraction_pipeline(
         expected_sha256,
         artifact_root / "announcements" / "update_announcement.json",
     )
+    review_report = build_unknown_content_review(
+        version_dir,
+        artifact_root,
+        player_modules,
+        monster_report,
+    )
 
     raw_names = {path.name for path in (artifact_root / "raw").glob("*") if path.is_file()}
     completeness = runtime_completeness(player_report, monster_report, raw_names)
@@ -171,6 +454,7 @@ def run_extraction_pipeline(
         "wave_count": len(monster_report.get("waveNumbers", [])),
         "announcement_entry_count": int(announcement_report.get("entryCount", 0)),
         "completeness": completeness,
+        "review": review_report,
         "pipeline": {
             "import": metadata,
             "towerLayout": layout_report,
@@ -181,6 +465,7 @@ def run_extraction_pipeline(
             "playerProfiles": player_report,
             "monsterRepository": monster_report,
             "updateAnnouncement": announcement_report,
+            "unknownContent": review_report,
         },
     }
     write_json(artifact_root / "audit" / "pipeline_report.json", report)
@@ -478,14 +763,11 @@ def _publish_artifact(staged_artifact: Path, final_artifact: Path) -> None:
     had_previous = final_artifact.exists()
     if had_previous:
         try:
-            os.replace(final_artifact, backup)
-        except PermissionError:
-            try:
-                _replace_tree_in_place(staged_artifact, final_artifact, backup)
-            finally:
-                if backup.exists():
-                    shutil.rmtree(backup)
-            return
+            _replace_tree_in_place(staged_artifact, final_artifact, backup)
+        finally:
+            if backup.exists():
+                shutil.rmtree(backup)
+        return
     try:
         try:
             os.replace(staged_artifact, final_artifact)
@@ -545,7 +827,19 @@ def parse_registered_map(
         pipeline_report = pipeline(map_path, staged_artifact, actual_sha256)
         audit = audit_artifact(staged_artifact, actual_sha256, pipeline_report)
         completeness = audit["completeness"]
-        status = "ready" if all(completeness.values()) else "needs_review"
+        review = pipeline_report.get("review") or {
+            "needsReview": False,
+            "summary": {
+                "potentialTowerCount": 0,
+                "unresolvedMonsterCount": 0,
+                "unresolvedAbilityCount": 0,
+            },
+        }
+        status = (
+            "ready"
+            if all(completeness.values()) and not review.get("needsReview")
+            else "needs_review"
+        )
         timestamp = (
             now()
             if now is not None
@@ -581,6 +875,7 @@ def parse_registered_map(
                 "announcementEntries": audit["announcementEntryCount"],
             },
             "completeness": completeness,
+            "review": review.get("summary", {}),
         }
         if map_version:
             manifest["mapVersion"] = map_version

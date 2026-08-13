@@ -35,9 +35,12 @@ export interface MonsterAttackForm {
 
 export interface MonsterScriptDamageEffect {
   formula: string;
+  levelDamageText: string;
   attackType: string;
   damageType: string;
   condition: string;
+  areaText: string;
+  delayText: string;
 }
 
 export interface MonsterAbilityView {

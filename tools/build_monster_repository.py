@@ -18,7 +18,7 @@ import analyze_w3x as analyzer
 from import_map_version import parse_w3a_ability_mods
 
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 CAPTURE_ABILITY_IDS = {
     "beastmaster": "A0MN",
     "fumo": "A0NF",
@@ -153,6 +153,7 @@ BASE_ABILITY_DEFAULTS: dict[str, dict[str, str]] = {
         "Cool3": "9",
     },
     "ANtm": {"DataB1": "0"},
+    "Aroc": {"DataA1": "25"},
     "ANdh": {
         "DataA1": "0",
         "DataA2": "0",
@@ -666,8 +667,79 @@ def _actual_ability_effect_text(row: dict[str, str]) -> str:
             f"{level_label}初始伤害为{_joined(data_a)}；目标带有醉酒云雾时，"
             f"每秒再受到{_joined(data_e)}伤害，持续{_joined(durations, '秒')}。"
         )
+    if code == "Aflk" and data_a and data_b and data_c and data_d and data_e:
+        return (
+            f"溅射分为三档：完整/中等/小型伤害分别为"
+            f"{_joined(data_c)}/{_joined(data_d)}/{_joined(data_e)}；"
+            f"中等伤害半径{_joined(data_a)}，小型伤害半径{_joined(data_b)}。"
+        )
+    if code == "Afsh" and data_a and data_b and data_c and data_d and data_e:
+        return (
+            f"碎片分为三档：完整/中等/小型伤害分别为"
+            f"{_joined(data_c)}/{_joined(data_d)}/{_joined(data_e)}；"
+            f"中等伤害半径{_joined(data_a)}，小型伤害半径{_joined(data_b)}。"
+        )
+    if code == "Aroc" and data_a and data_b and data_c:
+        return (
+            f"每个目标造成{_joined(data_a)}点伤害，最多攻击{_joined(data_c)}个目标，"
+            f"单次总伤害上限{_joined(data_b)}。"
+        )
+    if code == "Aadm" and data_b:
+        return f"驱散召唤单位时，对召唤单位造成{_joined(data_b)}点伤害。"
+    if code == "Aliq" and data_a:
+        duration_text = _joined(durations, "秒") if durations else "未找到"
+        return f"命中后每秒{_joined(data_a)}点伤害，持续{duration_text}。"
+    if code == "Auco" and data_b and data_c and data_d:
+        return (
+            f"对主目标造成{_joined(data_b)}点伤害；半径{_joined(data_c)}内的单位"
+            f"受到{_joined(data_d)}点范围伤害。"
+        )
     passive = _passive_value_description(row)
     return passive
+
+
+def _damage_formula_level_detail(formula: str, level_count: int) -> str:
+    if not formula or level_count <= 0:
+        return ""
+    random_match = re.fullmatch(
+        r"随从等级 × ([-\d.]+)至([-\d.]+)随机值 × (.+)", formula
+    )
+    if random_match:
+        minimum = float(random_match.group(1))
+        maximum = float(random_match.group(2))
+        variable = random_match.group(3)
+        ranges = [
+            f"{analyzer.to_int_text(str(minimum * level))}至"
+            f"{analyzer.to_int_text(str(maximum * level))}"
+            for level in range(1, level_count + 1)
+        ]
+        return (
+            f"1至{level_count}级追加伤害范围：{variable} × "
+            f"{'/'.join(ranges)}。"
+        )
+    squared_match = re.fullmatch(
+        r"随从等级 × 随从等级 × ([-\d.]+)", formula
+    )
+    if squared_match:
+        multiplier = float(squared_match.group(1))
+        values = [
+            analyzer.to_int_text(str(level * level * multiplier))
+            for level in range(1, level_count + 1)
+        ]
+        return f"1至{level_count}级追加伤害：{'/'.join(values)}。"
+    fixed_match = re.fullmatch(r"随从等级 × ([-\d.]+) × (.+)", formula)
+    if fixed_match:
+        multiplier = float(fixed_match.group(1))
+        variable = fixed_match.group(2)
+        values = [
+            analyzer.to_int_text(str(level * multiplier))
+            for level in range(1, level_count + 1)
+        ]
+        return (
+            f"1至{level_count}级追加伤害：{variable} × "
+            f"{'/'.join(values)}。"
+        )
+    return ""
 
 
 def _ability_detail(
@@ -691,6 +763,15 @@ def _ability_detail(
         level_count = int(float(data.get("levels", "1")))
     except ValueError:
         level_count = 1
+    damage_effects = []
+    for effect in script_damage_effects or []:
+        normalized = dict(effect)
+        normalized.setdefault("areaText", "")
+        normalized.setdefault("delayText", "")
+        normalized["levelDamageText"] = _damage_formula_level_detail(
+            str(normalized.get("formula", "")), level_count
+        )
+        damage_effects.append(normalized)
     target_values = []
     for level in range(1, max(level_count, 1) + 1):
         value = _target_text(data.get(f"targs{level}", ""))
@@ -706,14 +787,14 @@ def _ability_detail(
             if actual_effect and description
             else ""
         ),
-        "relationText": _ability_relation_text(data, script_damage_effects or []),
+        "relationText": _ability_relation_text(data, damage_effects),
         "levelCount": level_count,
         "cooldownText": _level_series(data, "Cool", "秒"),
         "rangeText": _level_series(data, "Rng"),
         "areaText": _level_series(data, "Area"),
         "durationText": _level_series(data, "Dur", "秒"),
         "targetText": "；".join(target_values),
-        "scriptDamageEffects": script_damage_effects or [],
+        "scriptDamageEffects": damage_effects,
         "needsManualReview": not bool(name and description and actual_effect),
         "sourceFile": (
             "Warcraft base ability defaults / Units__AbilityData.slk / "
@@ -912,6 +993,8 @@ def _pet_spell_damage_effects(
                         "attackType": SCRIPT_ATTACK_TYPE_ZH.get(args[5], args[5]),
                         "damageType": SCRIPT_DAMAGE_TYPE_ZH.get(args[6], args[6]),
                         "condition": _damage_condition_text(nested_conditions),
+                        "areaText": analyzer.to_int_text(args[2]),
+                        "delayText": f"{analyzer.to_int_text(args[1])}秒",
                     }
                 )
             if stripped == "endif" and nested_conditions:
@@ -926,9 +1009,9 @@ def _damage_condition_text(nested_conditions: list[str]) -> str:
         if "UnitHasBuffBJ" not in condition:
             continue
         if rawcode_literal("BNdh") in condition:
-            return "目标带有醉酒云雾时追加"
+            return "目标带有醉酒云雾时再追加"
         return "目标带有地图指定状态时追加"
-    return "技能命中时"
+    return "技能释放时追加"
 
 
 def capture_eligibility(unit_id: str, balance: dict[str, str]) -> dict[str, Any]:

@@ -496,7 +496,7 @@ async function fallbackView(map: MapRecord): Promise<ClassifiedTowerDataView> {
     inventory = {
       isComplete:
         hasClassifiedInventory
-        && manifest.status === 'ready'
+        && (manifest.status === 'ready' || manifest.status === 'needs_review')
         && text(manifest.mapSha256) === map.fileHash
         && completeness.towerInventory === true
         && Number.isInteger(declaredTowerCount)

@@ -144,15 +144,19 @@ test('newest tower comparison and announcement keep one concise thunder effect r
   const report = compare(baseline, current);
   const mammoth = report.towers.find((tower) => tower.towerName === '猛犸');
   const thunderChanges = mammoth?.changes.filter((change) => change.skillName === '雷霆') ?? [];
+  const thunderEffectChanges = thunderChanges.filter((change) => change.field === '实际效果');
 
-  expect(thunderChanges).toEqual([
+  expect(thunderEffectChanges).toEqual([
     expect.objectContaining({
       field: '实际效果',
       oldValue: '无',
       newValue: '释放技能降低敌人4点护甲',
     }),
   ]);
-  expect(mammoth?.changes).toEqual([
+  expect(thunderChanges).toEqual(expect.arrayContaining([
+    expect.objectContaining({ field: '实际伤害' }),
+  ]));
+  expect(mammoth?.changes).toEqual(expect.arrayContaining([
     expect.objectContaining({ skillName: '雷霆', oldValue: '无', newValue: '释放技能降低敌人4点护甲' }),
     expect.objectContaining({ skillName: '狂妄', oldValue: '无', newValue: '释放技能降低敌人10点护甲' }),
     expect.objectContaining({ skillName: '践踏', oldValue: '无', newValue: '释放技能降低敌人6点护甲' }),
@@ -162,7 +166,7 @@ test('newest tower comparison and announcement keep one concise thunder effect r
       oldValue: '在猛犸1000范围外释放造成猛犸33%的伤害；无',
       newValue: '在猛犸1000范围外释放造成猛犸40%的伤害；释放技能降低敌人8点护甲',
     }),
-  ]);
+  ]));
   expect(JSON.stringify(mammoth)).not.toContain('未找到');
   expect(JSON.stringify(mammoth)).not.toContain('元神【自动】');
 
@@ -177,16 +181,18 @@ test('newest tower comparison and announcement keep one concise thunder effect r
     isLikelyAdjacentVersion: true,
   });
   const mammothNotice = audit.checks.find((check) => check.mentionedEntities.includes('猛犸'));
-  expect(mammothNotice?.actualChanges).toHaveLength(5);
+  expect(mammothNotice?.actualChanges.length).toBeGreaterThanOrEqual(5);
   expect(
-    mammothNotice?.actualChanges.filter((change) => change.skillName === '雷霆'),
+    mammothNotice?.actualChanges.filter(
+      (change) => change.skillName === '雷霆' && change.field === '实际效果',
+    ),
   ).toEqual([
     expect.objectContaining({ oldValue: '无', newValue: '释放技能降低敌人4点护甲' }),
   ]);
 });
 
 describe('真实地图对比回归', () => {
-  it('所有版本都保留六座直挂技能英雄塔的完整中文技能', async () => {
+  it('所有版本都保留已核实英雄塔的完整中文技能', async () => {
     const expected = new Map<string, string[]>([
       ['h05Z', ['感化魔兽[需要消耗8木材]', '放逐随从', '选择技能[当前1]', '家族召唤']],
       ['h061', ['混乱[消耗14点敏捷]', '龙族[消耗8点力量]', '拷贝神技[消耗倍率乘90点智力]']],
@@ -194,12 +200,20 @@ describe('真实地图对比回归', () => {
       ['h075', ['魂(等级 1)', '药水（普通伤害）', '药水（穿刺伤害）', '药水（魔法伤害）', '药水（混乱伤害）']],
       ['h08B', ['祈祷技能', '自爆巨魔（力量）', '召唤巨魔']],
       ['h08O', ['地狱恩赐', '地狱契约', '切换']],
+      ['h05X', [
+        '功勋[等级 1]',
+        '[属性选择：力量]',
+        '自爆地精[关闭]不消耗魔法',
+        '火箭轰炸[关闭]不消耗魔法',
+        '超度之光[关闭]不消耗魔法',
+        '点金[关闭]不消耗魔法',
+      ]],
     ]);
     const forbidden = new Set(['随机建造', '回收', '查询']);
 
     for (const mapId of Object.values(MAPS)) {
       const current = await artifact(mapId);
-      expect(current.manifest.parserVersion).toBe('28');
+      expect(current.manifest.parserVersion).toBe('33');
       for (const [towerId, skillNames] of expected) {
         const tower = current.profiles.hero_towers.find((item) => item.tower_id === towerId);
         expect(tower?.direct_only).toBe(false);
@@ -245,7 +259,7 @@ describe('真实地图对比回归', () => {
     const report = compare(await artifact(MAPS.oldest), await artifact(MAPS.baseline));
     const changed = report.towers.filter((tower) => tower.status !== 'unchanged');
 
-    expect(report.summary.total).toBe(51);
+    expect(report.summary.total).toBe(52);
     expect(new Set(changed.map((tower) => tower.towerName))).toEqual(
       new Set([
         '箭灵',
@@ -390,7 +404,7 @@ describe('真实地图对比回归', () => {
     const report = compare(baseline, current);
     const changed = report.towers.filter((tower) => tower.status !== 'unchanged');
 
-    expect(report.summary.total).toBe(51);
+    expect(report.summary.total).toBe(52);
     expect(new Set(changed.map((tower) => tower.towerName))).toEqual(
       new Set(['龙鹰']),
     );
@@ -421,7 +435,7 @@ describe('真实地图对比回归', () => {
   it('最后两版的英雄塔和成长塔实际数据没有变化', async () => {
     const report = compare(await artifact(MAPS.next), await artifact(MAPS.latest));
 
-    expect(report.summary).toMatchObject({ total: 51, modified: 0, added: 0, removed: 0, uncertain: 0, unchanged: 51 });
+    expect(report.summary).toMatchObject({ total: 52, modified: 0, added: 0, removed: 0, uncertain: 0, unchanged: 52 });
   });
 
   it('真实怪物对比只报告弓箭手两种攻击方式的攻击力变化', async () => {

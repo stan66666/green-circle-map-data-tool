@@ -78,6 +78,7 @@ const heroProfile: TowerPlayerProfile = {
   },
   skills: [{
     name: '回收', relatedNames: [], summaryLines: ['返还建造这个塔用掉的100%金币'],
+    detailRows: [{ label: '家族召唤·加强天赋', value: '攻击力增加8000，攻击速度提高80%' }],
     descriptions: ['返还建造这个塔用掉的100%金币'],
     effect: '按游戏内说明执行', damage: '未找到可单独确认的实际伤害公式',
     damageType: '未找到', cooldown: '未找到', range: '未找到', probability: '未找到',
@@ -211,6 +212,9 @@ describe('成长塔与英雄塔页面', () => {
     const details = await screen.findByRole('dialog', { name: '英雄塔详情' });
     expect(await within(details).findByText(heroProfile.directOnlyNote)).toBeInTheDocument();
     expect(within(details).getByRole('heading', { name: '回收' })).toBeInTheDocument();
+    expect(within(details).getByText('家族召唤·加强天赋')).toBeInTheDocument();
+    expect(within(details).getByLabelText('回收地图实际数据')).toHaveTextContent('攻击力增加8000');
+    expect(within(details).queryByText('按游戏内说明执行')).not.toBeInTheDocument();
     expect(profileGet).toHaveBeenCalledWith({
       mapHash: mapRecord.fileHash,
       category: 'hero',

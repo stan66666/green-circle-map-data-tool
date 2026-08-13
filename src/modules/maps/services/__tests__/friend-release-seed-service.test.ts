@@ -11,6 +11,7 @@ async function writeCompleteArtifacts(
   mapsRoot: string,
   mapId: string,
   hash: string,
+  status: 'ready' | 'needs_review' = 'ready',
 ): Promise<void> {
   const artifacts = path.join(mapsRoot, mapId, 'artifacts');
   await mkdir(path.join(artifacts, 'player_profiles'), { recursive: true });
@@ -22,7 +23,7 @@ async function writeCompleteArtifacts(
     mapSha256: hash,
     parserVersion: 'test-parser',
     profileSchemaVersion: 4,
-    status: 'ready',
+    status,
   }), 'utf8');
   await writeFile(path.join(artifacts, 'player_profiles', 'player_profiles.json'), '{}', 'utf8');
   await writeFile(path.join(artifacts, 'tower_database', 'index.json'), '{}', 'utf8');
@@ -63,7 +64,7 @@ describe('friend release seed', () => {
         .run('theme', 'anime', '2026-02-01T01:00:00.000Z');
       database.close();
       await writeCompleteArtifacts(mapsRoot, 'old-map', 'old-hash');
-      await writeCompleteArtifacts(mapsRoot, 'new-map', 'new-hash');
+      await writeCompleteArtifacts(mapsRoot, 'new-map', 'new-hash', 'needs_review');
 
       const report = await prepareFriendReleaseSeed({
         seedRoot,

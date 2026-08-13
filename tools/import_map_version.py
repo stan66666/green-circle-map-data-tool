@@ -1377,6 +1377,77 @@ def extract_item_unlock_refs(
     return refs
 
 
+CONFIRMED_DIRECT_HERO_TOWERS = (
+    {
+        "unit_id": "h05X",
+        "combat_unit_id": "H05W",
+        "unit_name": "炼金",
+        "tower_tip": "炼金塔",
+    },
+)
+
+
+def extract_confirmed_direct_hero_refs(
+    analyzer,
+    script_path: Path,
+    unit_txt: dict[str, dict[str, str]],
+    unit_ability_rows: dict[str, dict[str, str]],
+) -> list[dict[str, str]]:
+    """识别不在英雄卷轴池中、但已逐项确认过建造链路的英雄塔。"""
+
+    if not script_path.exists():
+        return []
+    script_text = script_path.read_text(encoding="utf-8", errors="replace")
+    blocks = iter_function_blocks(analyzer, script_text)
+    refs: list[dict[str, str]] = []
+    for confirmed in CONFIRMED_DIRECT_HERO_TOWERS:
+        unit_id = confirmed["unit_id"]
+        combat_unit_id = confirmed["combat_unit_id"]
+        text_fields = unit_txt.get(unit_id, {})
+        unit_name = analyzer.strip_war3_color(str(text_fields.get("Name", "")))
+        tower_tip = analyzer.strip_war3_color(str(text_fields.get("Tip", "")))
+        combat_fields = unit_ability_rows.get(combat_unit_id, {})
+        combat_abilities = compact_record(
+            f"{combat_fields.get('abilList', '')},{combat_fields.get('heroAbilList', '')}"
+        )
+        if (
+            confirmed["unit_name"] not in unit_name
+            or confirmed["tower_tip"] not in tower_tip
+            or not combat_abilities
+        ):
+            continue
+
+        unit_literal = rawcode_to_int_literal(unit_id)
+        combat_literal = rawcode_to_int_literal(combat_unit_id)
+        unit_create = re.compile(
+            rf"CreateNUnitsAtLoc(?:FacingLocBJ)?\(\s*1\s*,\s*{re.escape(unit_literal)}"
+        )
+        combat_create = re.compile(
+            rf"CreateNUnitsAtLoc(?:FacingLocBJ)?\(\s*1\s*,\s*{re.escape(combat_literal)}"
+        )
+        for start_line, _end_line, lines in blocks:
+            joined = "\n".join(lines)
+            if not unit_create.search(joined) or not combat_create.search(joined):
+                continue
+            script_line = ""
+            for offset, line in enumerate(lines):
+                if unit_create.search(line):
+                    script_line = str(start_line + offset)
+                    break
+            refs.append(
+                {
+                    "unit_id": unit_id,
+                    "combat_unit_id": combat_unit_id,
+                    "script_line": script_line,
+                    "source": "独立英雄塔本体与战斗英雄同建造动作",
+                    "item_id": "",
+                    "recognition_kind": "confirmed_direct_build",
+                }
+            )
+            break
+    return refs
+
+
 def extract_growth_tower_refs(analyzer, script_path: Path) -> list[dict[str, str]]:
     if not script_path.exists():
         return []
@@ -1664,8 +1735,12 @@ def build_tower_rows(
         data = analyzer.unit_data_row(unit_id, ui_rows, balance_rows, weapon_rows, unit_txt)
         ability_summary = unit_ability_summary(unit_id, unit_ability_rows, ability_lookup)
         if category == "英雄塔":
-            mechanism = "英雄卷轴(I030)随机池"
-            note = "疑似由英雄卷轴 I030 随机解锁脚本识别，需要人工核对"
+            if ref.get("recognition_kind") == "confirmed_direct_build":
+                mechanism = "独立英雄塔建造链路"
+                note = "由炼金塔本体、战斗英雄和同一建造动作共同确认"
+            else:
+                mechanism = "英雄卷轴(I030)随机池"
+                note = "疑似由英雄卷轴 I030 随机解锁脚本识别，需要人工核对"
         else:
             mechanism = f"成长塔绑定(Qf={ref.get('binding_no', '')})"
             note = "疑似由号令卷轴/绑定成长塔脚本识别，需要人工核对"
@@ -1716,6 +1791,16 @@ def build_hero_tower_rows(
             for unit_id, fields in sorted(unit_ability_rows.items())
             if compact_record(fields.get("heroAbilList"))
         ]
+    seen = {ref.get("unit_id", "") for ref in refs}
+    for ref in extract_confirmed_direct_hero_refs(
+        analyzer,
+        raw_dir / "war3map.j",
+        unit_txt,
+        unit_ability_rows,
+    ):
+        if ref["unit_id"] not in seen:
+            refs.append(ref)
+            seen.add(ref["unit_id"])
     return build_tower_rows(
         analyzer,
         refs,

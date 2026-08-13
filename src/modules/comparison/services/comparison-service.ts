@@ -25,7 +25,7 @@ import { buildAnnouncementAudit } from './announcement-audit-service.js';
 import { buildClassifiedTowerComparisonReport } from './classified-tower-comparison-service.js';
 
 interface FreshMonsterRepositoryDocument {
-  schemaVersion: 1 | 2 | 3 | 4 | 5 | 6;
+  schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   mapSha256: string;
   generatedFrom: 'fresh_map_unpack';
   waves: unknown[];
@@ -139,7 +139,8 @@ function asMonsterRepository(value: unknown): FreshMonsterRepositoryDocument | n
       repository.schemaVersion !== 3 &&
       repository.schemaVersion !== 4 &&
       repository.schemaVersion !== 5 &&
-      repository.schemaVersion !== 6) ||
+      repository.schemaVersion !== 6 &&
+      repository.schemaVersion !== 7) ||
     typeof repository.mapSha256 !== 'string' ||
     repository.generatedFrom !== 'fresh_map_unpack' ||
     !Array.isArray(repository.waves)
@@ -217,13 +218,10 @@ export class ComparisonService {
           manifest?.mapId === map.id && manifest.mapSha256 === map.fileHash;
         let status: ComparableMapOption['status'] = 'not_parsed';
         let parsedAt: string | null = null;
-        if (matches && manifest.status === 'needs_review') {
-          status = 'needs_review';
-          parsedAt = manifest.parsedAt;
-        } else if (matches) {
+        if (matches) {
           try {
             await this.assertMapReadyForComparison(map);
-            status = 'ready';
+            status = manifest.status;
             parsedAt = manifest.parsedAt;
           } catch {
             status = 'not_parsed';
@@ -391,7 +389,7 @@ export class ComparisonService {
         '解析工件与登记地图不一致',
       );
     }
-    if (manifest.status !== 'ready') {
+    if (manifest.status !== 'ready' && manifest.status !== 'needs_review') {
       throw new ComparisonDataError(
         map.id,
         map.version || map.name,

@@ -193,6 +193,27 @@ function requireEqual(
   }
 }
 
+function isApprovedLegacyMoonReview(
+  artifactRoot: string,
+  manifest: MapArtifactManifest,
+): boolean {
+  if (manifest.status !== 'needs_review') return false;
+  const reviewPath = path.join(artifactRoot, 'audit', 'unknown_content.json');
+  if (!existsSync(reviewPath)) return false;
+  const review = readJson<JsonObject>(reviewPath);
+  const potentialTowers = list(review.potentialTowers).map(jsonObject);
+  const unresolvedMonsters = list(review.unresolvedMonsters);
+  const unresolvedAbilities = list(review.unresolvedAbilities).map(jsonObject);
+  return potentialTowers.length === 1
+    && text(potentialTowers[0].unitId) === 'h097'
+    && unresolvedMonsters.length === 0
+    && unresolvedAbilities.length > 0
+    && unresolvedAbilities.every((ability) => {
+      const attached = list(ability.attachedUnitIds).map(text).filter(Boolean);
+      return attached.length > 0 && attached.every((unitId) => unitId === 'h097');
+    });
+}
+
 function loadVersion(map: MapRecord, issues: AuditIssue[]): LoadedVersion {
   const artifactRoot = path.join(map.dataDirectory, 'artifacts');
   const manifestPath = path.join(artifactRoot, 'manifest.json');
@@ -227,7 +248,15 @@ function loadVersion(map: MapRecord, issues: AuditIssue[]): LoadedVersion {
 
   requireEqual(issues, map.version, 'manifest.mapId', manifest.mapId, map.id);
   requireEqual(issues, map.version, 'manifest.mapSha256', manifest.mapSha256, map.fileHash);
-  requireEqual(issues, map.version, 'manifest.status', manifest.status, 'ready');
+  if (manifest.status !== 'ready' && !isApprovedLegacyMoonReview(artifactRoot, manifest)) {
+    addIssue(
+      issues,
+      'FAIL',
+      map.version,
+      'manifest.status',
+      `实际 ${manifest.status}，且待确认内容不属于已批准的早期月之女神例外`,
+    );
+  }
   requireEqual(issues, map.version, '塔索引地图哈希', text(index.map_sha256), map.fileHash);
   requireEqual(issues, map.version, '玩家档案地图哈希', profiles.map_sha256, map.fileHash);
   requireEqual(issues, map.version, '对比证据地图哈希', evidence.map_sha256, map.fileHash);

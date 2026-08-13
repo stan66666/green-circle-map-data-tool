@@ -716,6 +716,59 @@ class ImportMapVersionTest(unittest.TestCase):
 
         self.assertEqual([ref["unit_id"] for ref in refs], ["h08O", "hNEW"])
 
+    def test_confirmed_alchemist_build_chain_is_added_as_direct_hero_tower(self):
+        importer = load_importer()
+        analyzer = importer.load_analyzer()
+        with TemporaryDirectory() as temp_dir:
+            script = Path(temp_dir) / "war3map.j"
+            script.write_text(
+                "function BuildAlchemist takes nothing returns nothing\n"
+                "if CountUnitsInGroup(m8($48303557))==0 and CountUnitsInGroup(m8($68303558))==0 then\n"
+                "call CreateNUnitsAtLoc(1,$68303558,GetTriggerPlayer(),Zc,bj_UNIT_FACING)\n"
+                "call CreateNUnitsAtLoc(1,$48303557,GetTriggerPlayer(),Zc,bj_UNIT_FACING)\n"
+                "endif\n"
+                "endfunction\n",
+                encoding="utf-8",
+            )
+
+            refs = importer.extract_confirmed_direct_hero_refs(
+                analyzer,
+                script,
+                {
+                    "h05X": {
+                        "Name": "炼金",
+                        "Tip": "炼金塔（需要10点成就）",
+                    }
+                },
+                {"H05W": {"abilList": "A0N8,A0N9,A0NA,A0NC"}},
+            )
+
+        self.assertEqual([ref["unit_id"] for ref in refs], ["h05X"])
+        self.assertEqual(refs[0]["combat_unit_id"], "H05W")
+        self.assertEqual(refs[0]["script_line"], "3")
+
+    def test_confirmed_direct_hero_rule_does_not_backfill_moon_goddess(self):
+        importer = load_importer()
+        analyzer = importer.load_analyzer()
+        with TemporaryDirectory() as temp_dir:
+            script = Path(temp_dir) / "war3map.j"
+            script.write_text(
+                "function BuildMoon takes nothing returns nothing\n"
+                "call CreateNUnitsAtLoc(1,$68303937,GetTriggerPlayer(),Zc,bj_UNIT_FACING)\n"
+                "call CreateNUnitsAtLoc(1,$48303936,GetTriggerPlayer(),Zc,bj_UNIT_FACING)\n"
+                "endfunction\n",
+                encoding="utf-8",
+            )
+
+            refs = importer.extract_confirmed_direct_hero_refs(
+                analyzer,
+                script,
+                {"h097": {"Name": "月之女神", "Tip": "月之女神"}},
+                {"H096": {"abilList": "A0VV,A0VE"}},
+            )
+
+        self.assertEqual(refs, [])
+
     def test_extract_announcement_rows_keeps_only_update_intro_blocks(self):
         importer = load_importer()
         with TemporaryDirectory() as temp_dir:

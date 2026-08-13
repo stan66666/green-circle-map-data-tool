@@ -38,12 +38,29 @@ export function MonsterAbilityDetails({ abilities, emptyText = '没有保留的�
             </p>
           )}
           <AbilityMeta ability={ability} />
-          {ability.scriptDamageEffects.map((effect, index) => (
-            <div className="monster-script-damage" key={`${ability.key}-damage-${index + 1}`}>
+          {ability.scriptDamageEffects.length > 0 && (
+            <section className="monster-script-damage">
               <strong>宝宝追加伤害</strong>
-              <span>{`${effect.condition}：${effect.formula}，${effect.attackType}，${effect.damageType}`}</span>
-            </div>
-          ))}
+              <div className="monster-script-damage-list">
+                {ability.scriptDamageEffects.map((effect, index) => {
+                  const meta = [
+                    effect.condition,
+                    effect.areaText && `作用范围 ${effect.areaText}`,
+                    effect.delayText && `延迟 ${effect.delayText}`,
+                    effect.attackType,
+                    effect.damageType,
+                  ].filter(Boolean);
+                  return (
+                    <article key={`${ability.key}-damage-${index + 1}`}>
+                      <span className="monster-script-damage-formula">{effect.formula}</span>
+                      {effect.levelDamageText && <span>{effect.levelDamageText}</span>}
+                      <small>{meta.join(' · ')}</small>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </article>
       ))}
     </div>

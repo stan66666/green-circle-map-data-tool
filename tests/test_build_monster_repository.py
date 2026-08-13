@@ -386,6 +386,73 @@ endfunction
         self.assertEqual(detail["actualEffectText"], "")
         self.assertTrue(detail["needsManualReview"])
 
+    def test_retained_attack_abilities_expose_actual_object_damage_parameters(self):
+        cases = {
+            "Aflk": (
+                {
+                    "code": "Aflk",
+                    "levels": "1",
+                    "DataA1": "150",
+                    "DataB1": "325",
+                    "DataC1": "7",
+                    "DataD1": "6",
+                    "DataE1": "5",
+                },
+                ("7/6/5", "150", "325"),
+            ),
+            "Afsh": (
+                {
+                    "code": "Afsh",
+                    "levels": "1",
+                    "DataA1": "275",
+                    "DataB1": "250",
+                    "DataC1": "25",
+                    "DataD1": "2000",
+                    "DataE1": "12",
+                },
+                ("25/2000/12", "275", "250"),
+            ),
+            "Aroc": (
+                {
+                    "code": "Aroc",
+                    "levels": "1",
+                    "DataA1": "25",
+                    "DataB1": "630",
+                    "DataC1": "9",
+                },
+                ("25", "630", "9"),
+            ),
+            "Aadm": (
+                {"code": "Aadm", "levels": "1", "DataB1": "300"},
+                ("300", "召唤单位", "伤害"),
+            ),
+            "Aliq": (
+                {
+                    "code": "Aliq",
+                    "levels": "1",
+                    "DataA1": "8",
+                    "Dur1": "3",
+                },
+                ("每秒8", "3秒", "伤害"),
+            ),
+            "Auco": (
+                {
+                    "code": "Auco",
+                    "levels": "1",
+                    "DataB1": "600",
+                    "DataC1": "200",
+                    "DataD1": "140",
+                },
+                ("600", "200", "140"),
+            ),
+        }
+
+        for ability_id, (row, expected_parts) in cases.items():
+            with self.subTest(ability_id=ability_id):
+                actual = self.builder._actual_ability_effect_text(row)
+                for expected in expected_parts:
+                    self.assertIn(expected, actual)
+
     def test_unmodified_storm_bolt_damage_is_inherited_from_base_ability(self):
         merged = self.builder._merge_ability_rows(
             {
@@ -450,6 +517,81 @@ endfunction
         )
 
         self.assertEqual(formula, "第一只伏魔宝宝的成长值 × 主塔智力 ÷ 4")
+
+    def test_beastmaster_random_damage_formula_expands_each_skill_level(self):
+        detail = self.builder._ability_detail(
+            "A0ML",
+            {"A0ML": {"code": "ANrf", "levels": "5"}},
+            {"A0ML": {"Tip": "火焰雨", "Ubertip": "召唤火焰雨。"}},
+            script_damage_effects=[
+                {
+                    "formula": "随从等级 × 10至30随机值 × 主塔当前魔法",
+                    "attackType": "普通",
+                    "damageType": "无视护甲",
+                    "condition": "技能释放时追加",
+                    "areaText": "1200",
+                    "delayText": "0.8秒",
+                }
+            ],
+        )
+
+        effect = detail["scriptDamageEffects"][0]
+        self.assertEqual(
+            effect["levelDamageText"],
+            "1至5级追加伤害范围：主塔当前魔法 × 10至30/20至60/30至90/40至120/50至150。",
+        )
+        self.assertEqual(effect["areaText"], "1200")
+        self.assertEqual(effect["delayText"], "0.8秒")
+
+    def test_beastmaster_squared_damage_formula_expands_each_skill_level(self):
+        detail = self.builder._ability_detail(
+            "A0MM",
+            {"A0MM": {"code": "ANbl", "levels": "5"}},
+            {"A0MM": {"Tip": "暴风雪", "Ubertip": "召唤暴风雪。"}},
+            script_damage_effects=[
+                {
+                    "formula": "随从等级 × 随从等级 × 3000",
+                    "attackType": "普通",
+                    "damageType": "无视护甲",
+                    "condition": "技能释放时追加",
+                    "areaText": "300",
+                    "delayText": "0.8秒",
+                }
+            ],
+        )
+
+        self.assertEqual(
+            detail["scriptDamageEffects"][0]["levelDamageText"],
+            "1至5级追加伤害：3000/12000/27000/48000/75000。",
+        )
+
+    def test_pet_script_damage_keeps_map_area_and_delay_parameters(self):
+        effects = self.builder._pet_spell_damage_effects(
+            "beastmaster",
+            [
+                {"name": "PetCondition", "lines": ["return GetTriggerUnit()==IX"]},
+                {
+                    "name": "PetRegister",
+                    "lines": [
+                        "call TriggerAddCondition(t,Condition(function PetCondition))",
+                        "call TriggerAddAction(t,function PetAction)",
+                    ],
+                },
+                {
+                    "name": "PetAction",
+                    "lines": [
+                        "if GetSpellAbilityId()==$41303031 then",
+                        "call UnitDamagePointLoc(If,.8,1200.,Qu,I2R(GetUnitUserData(GetTriggerUnit()))*25.*GetUnitStateSwap(UNIT_STATE_MANA,If),ATTACK_TYPE_PIERCE,DAMAGE_TYPE_ENHANCED)",
+                        "endif",
+                    ],
+                },
+            ],
+            {"lines": ["set IX=GetSpellTargetUnit()"]},
+        )
+
+        self.assertEqual(effects["A001"][0]["areaText"], "1200")
+        self.assertEqual(effects["A001"][0]["delayText"], "0.8秒")
+        self.assertEqual(effects["A001"][0]["condition"], "技能释放时追加")
 
     def test_random_skill_pool_follows_the_map_roll_variable_name(self):
         action = {

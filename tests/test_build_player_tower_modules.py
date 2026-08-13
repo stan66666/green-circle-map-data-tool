@@ -5,6 +5,7 @@ import re
 import sqlite3
 import sys
 import unittest
+from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -44,11 +45,140 @@ class BuildPlayerTowerModulesTests(unittest.TestCase):
             (PUBLISHED_MODULES / "player_profiles.json").read_text(encoding="utf-8")
         )
 
-        self.assertEqual(len(inventory["hero_towers"]), 34)
+        self.assertEqual(len(inventory["hero_towers"]), 35)
         self.assertEqual(len(inventory["growth_towers"]), 17)
         self.assertEqual(len(inventory["classified_towers"]), 51)
         self.assertNotIn("h02S", {item["tower_id"] for item in inventory["hero_towers"]})
+        self.assertIn("h05X", {item["tower_id"] for item in inventory["hero_towers"]})
         self.assertIn("h02S", {item["tower_id"] for item in inventory["growth_towers"]})
+
+    def test_all_published_versions_include_alchemist_without_legacy_moon_backfill(self):
+        legacy_without_moon = {
+            "a8b28dcf-8d49-4986-bc8d-5fb002209a40",
+            "b47f4674-19ce-44df-9579-f77b41bcd284",
+        }
+        map_roots = sorted((ROOT / "app_data" / "maps").glob("*/artifacts/player_profiles"))
+
+        self.assertEqual(len(map_roots), 15)
+        for player_root in map_roots:
+            inventory = json.loads(
+                (player_root / "player_profiles.json").read_text(encoding="utf-8")
+            )
+            hero_ids = {item["tower_id"] for item in inventory["hero_towers"]}
+            self.assertIn("h05X", hero_ids, player_root)
+            if player_root.parents[1].name in legacy_without_moon:
+                self.assertNotIn("h097", hero_ids, player_root)
+
+    def test_all_published_versions_include_complete_fumo_family_summon_details(self):
+        map_roots = sorted((ROOT / "app_data" / "maps").glob("*/artifacts/player_profiles"))
+
+        self.assertEqual(len(map_roots), 15)
+        for player_root in map_roots:
+            inventory = json.loads(
+                (player_root / "player_profiles.json").read_text(encoding="utf-8")
+            )
+            fumo = next(
+                item for item in inventory["hero_towers"] if item["tower_id"] == "h05Z"
+            )
+            family = next(
+                item for item in fumo["skills"] if item["skill_key"] == "A0NG"
+            )
+            details = {item["key"]: item["value"] for item in family["detail_rows"]}
+
+            self.assertEqual(len(details), 6, player_root)
+            self.assertEqual(
+                details["variant:火焰"],
+                "攻击力 2000，攻击间隔 0.2秒，攻击距离 500，伤害范围 100",
+            )
+            self.assertEqual(
+                details["variant:风暴"],
+                "攻击力 6000，攻击间隔 0.6秒，攻击距离 800，伤害范围 150",
+            )
+            self.assertEqual(
+                details["variant:大地"],
+                "攻击力 13000，攻击间隔 1.2秒，攻击距离 300，伤害范围 450",
+            )
+            self.assertEqual(len(details["skill_pool"].split("、")), 18)
+            self.assertEqual(details["family_talent"], "攻击力增加8000，攻击速度提高80%")
+            self.assertEqual(details["capture_talent"], "攻击力增加15000，攻击速度提高150%")
+
+    def test_published_versions_persist_fumo_details_in_tower_database(self):
+        map_roots = sorted((ROOT / "app_data" / "maps").glob("*/artifacts/player_profiles"))
+
+        self.assertEqual(len(map_roots), 15)
+        for player_root in map_roots:
+            profile_document = json.loads(
+                (player_root / "player_profiles.json").read_text(encoding="utf-8")
+            )
+            profile_fumo = next(
+                item
+                for item in profile_document["hero_towers"]
+                if item["tower_id"] == "h05Z"
+            )
+            profile_family = next(
+                item for item in profile_fumo["skills"] if item["skill_key"] == "A0NG"
+            )
+            database_document = json.loads(
+                (
+                    player_root.parent
+                    / "tower_database"
+                    / "hero_towers"
+                    / "h05Z.json"
+                ).read_text(encoding="utf-8")
+            )
+            database_family = next(
+                item
+                for item in database_document["skills"]
+                if item["skill_id"] == "A0NG"
+            )
+
+            self.assertEqual(database_family["detail_rows"], profile_family["detail_rows"])
+            for tower in (
+                profile_document["hero_towers"]
+                + profile_document["growth_towers"]
+                + profile_document["classified_towers"]
+            ):
+                for skill in tower["skills"]:
+                    if "detail_rows" in skill:
+                        self.assertTrue(skill["detail_rows"], (player_root, skill["name"]))
+                    if "comparison_detail_fields" in skill:
+                        self.assertTrue(
+                            skill["comparison_detail_fields"],
+                            (player_root, skill["name"]),
+                        )
+
+    def test_all_published_versions_persist_prophet_soul_formulas_from_own_script(self):
+        map_roots = sorted((ROOT / "app_data" / "maps").glob("*/artifacts/player_profiles"))
+
+        self.assertEqual(len(map_roots), 15)
+        for player_root in map_roots:
+            script_path = player_root.parent / "raw" / "war3map.j"
+            expected = self.builder.extract_prophet_soul_absorb_details(
+                script_path.read_text(encoding="utf-8", errors="replace")
+            )
+            self.assertTrue(expected, player_root)
+            document = json.loads(
+                (player_root / "player_profiles.json").read_text(encoding="utf-8")
+            )
+            prophet = next(
+                item for item in document["hero_towers"] if item["tower_id"] == "h06T"
+            )
+            soul = next(
+                item for item in prophet["skills"] if item["skill_key"] == "A0PT"
+            )
+            details = {item["key"]: item["value"] for item in soul["detail_rows"]}
+
+            self.assertEqual(
+                details,
+                {
+                    key: (
+                        f"最小攻击：{expected[key]['min']}；"
+                        f"最大攻击：{expected[key]['max']}"
+                    )
+                    for key in ("normal", "aura", "critical")
+                },
+                player_root,
+            )
 
     def test_published_map_resolves_combat_units_and_intervals_for_all_heroes(self):
         inventory = json.loads(
@@ -127,6 +257,158 @@ endfunction
         self.assertEqual(mappings["h05D"], ["H05C"])
         self.assertEqual(mappings["h06T"], ["H06S"])
         self.assertNotIn("H099", mappings["h05D"])
+
+    def test_fumo_family_summon_extracts_berserk_cats_and_separates_talents(self):
+        class FakeAnalyzer:
+            @staticmethod
+            def visible_attack_slots(_weapon):
+                return [1]
+
+            @staticmethod
+            def calc_damage_range_for_slot(weapon, _slot):
+                return weapon["attack"]
+
+            @staticmethod
+            def to_int_text(value):
+                return str(value)
+
+        script = """
+function FamilyCondition takes nothing returns boolean
+    return GetSpellAbilityId()==$41304E47
+endfunction
+function FamilyAction takes nothing returns nothing
+    call CreateNUnitsAtLoc(1,$6E303843,p,l,0.)
+    call CreateNUnitsAtLoc(1,$6E303844,p,l,0.)
+    call CreateNUnitsAtLoc(1,$6E303845,p,l,0.)
+    if IQ==7 then
+        call UnitAddAbilityBJ($41304D58,GetLastCreatedUnit())
+        call UnitAddAbilityBJ($41304E30,GetLastCreatedUnit())
+        call DisplayTimedTextToPlayer(p,0,0,5.,"该随从拥有技能：加强天赋")
+    endif
+    call DisplayTimedTextToPlayer(p,0,0,5.,"该随从拥有技能：咆哮")
+    call DisplayTimedTextToPlayer(p,0,0,5.,"该随从拥有技能：火焰雨")
+endfunction
+function CaptureAction takes nothing returns nothing
+    if IQ==7 then
+        call UnitAddAbilityBJ($41304D59,GetSpellTargetUnit())
+        call UnitAddAbilityBJ($41304D5A,GetSpellTargetUnit())
+        call DisplayTimedTextToPlayer(p,0,0,5.,"该随从拥有技能：加强天赋")
+    endif
+endfunction
+function Init takes nothing returns nothing
+    call TriggerAddCondition(t,Condition(function FamilyCondition))
+    call TriggerAddAction(t,function FamilyAction)
+endfunction
+"""
+        catalog = {
+            "analyzer": FakeAnalyzer(),
+            "weapons": {
+                "n08C": {
+                    "attack": "2000-2000",
+                    "cool1": "0.2",
+                    "rangeN1": "500",
+                    "Farea1": "100",
+                },
+                "n08D": {
+                    "attack": "6000-6000",
+                    "cool1": "0.6",
+                    "rangeN1": "800",
+                    "Farea1": "150",
+                },
+                "n08E": {
+                    "attack": "13000-13000",
+                    "cool1": "1.2",
+                    "rangeN1": "300",
+                    "Farea1": "450",
+                },
+            },
+            "ui": {},
+            "strings": {
+                "n08C": {"Name": "狂暴的火焰"},
+                "n08D": {"Name": "狂暴的风暴"},
+                "n08E": {"Name": "狂暴的大地"},
+            },
+            "ability_data": {
+                "A0MX": {"code": "AIat", "DataA1": "8000"},
+                "A0N0": {"code": "AIas", "DataA1": "0.8"},
+                "A0MY": {"code": "AIat", "DataA1": "15000"},
+                "A0MZ": {"code": "AIas", "DataA1": "1.5"},
+            },
+        }
+
+        details = self.builder.extract_fumo_family_summon_details(script, catalog)
+
+        self.assertEqual(
+            details["variants"],
+            [
+                {
+                    "name": "火焰",
+                    "attack": "2000",
+                    "attack_interval": "0.2秒",
+                    "attack_range": "500",
+                    "damage_area": "100",
+                },
+                {
+                    "name": "风暴",
+                    "attack": "6000",
+                    "attack_interval": "0.6秒",
+                    "attack_range": "800",
+                    "damage_area": "150",
+                },
+                {
+                    "name": "大地",
+                    "attack": "13000",
+                    "attack_interval": "1.2秒",
+                    "attack_range": "300",
+                    "damage_area": "450",
+                },
+            ],
+        )
+        self.assertEqual(details["skill_names"], ["加强天赋", "咆哮", "火焰雨"])
+        self.assertEqual(details["family_talent"], "攻击力增加8000，攻击速度提高80%")
+        self.assertEqual(details["capture_talent"], "攻击力增加15000，攻击速度提高150%")
+
+    def test_prophet_soul_absorb_extracts_normal_aura_and_critical_ranges(self):
+        script = """
+function SoulAction takes nothing returns nothing
+    if GetSpellAbilityId()==$41305054 then
+        if GetUnitAbilityLevelSwapped($41303431,target)>=1 then
+            if GetRandomInt(1,20)==3 then
+                set minimum=GetRandomInt(GetUnitAbilityLevelSwapped($41305053,u)*145+100,GetUnitAbilityLevelSwapped($41305053,u)*145+100)
+                set maximum=GetRandomInt(GetUnitAbilityLevelSwapped($41305053,u)*145+100,GetUnitAbilityLevelSwapped($41305053,u)*180+100)
+            else
+                set minimum=GetRandomInt(GetUnitAbilityLevelSwapped($41305053,u)*50+50,GetUnitAbilityLevelSwapped($41305053,u)*120+50)
+                set maximum=GetRandomInt(GetUnitAbilityLevelSwapped($41305053,u)*50+50,GetUnitAbilityLevelSwapped($41305053,u)*140+50)
+            endif
+        else
+            if GetRandomInt(1,20)==5 then
+                set minimum=GetRandomInt(GetUnitAbilityLevelSwapped($41305053,u)*80+80,GetUnitAbilityLevelSwapped($41305053,u)*110+80)
+                set maximum=GetRandomInt(GetUnitAbilityLevelSwapped($41305053,u)*170+50,GetUnitAbilityLevelSwapped($41305053,u)*200+50)
+            endif
+        endif
+    endif
+endfunction
+"""
+
+        details = self.builder.extract_prophet_soul_absorb_details(script)
+
+        self.assertEqual(
+            details,
+            {
+                "normal": {
+                    "min": "（吸收个数＋1）×110＋80",
+                    "max": "（吸收个数＋1）×200＋50",
+                },
+                "aura": {
+                    "min": "（吸收个数＋1）×120＋50",
+                    "max": "（吸收个数＋1）×140＋50",
+                },
+                "critical": {
+                    "min": "（吸收个数＋1）×145＋100",
+                    "max": "（吸收个数＋1）×180＋100",
+                },
+            },
+        )
 
     def test_hero_stats_use_default_combat_unit_attack_interval(self):
         class FakeAnalyzer:
@@ -377,6 +659,96 @@ endfunction
         self.assertEqual(fields["range"], "300")
         self.assertIn("每攻击5次", fields["trigger"])
 
+    def test_damage_text_extractor_keeps_explicit_attack_scaling_and_dot_values(self):
+        formulas = self.builder.extract_damage_formulas(
+            "给予100%的概率额外附带攻击力20%的无视护甲普通伤害；"
+            "每秒600点伤害；额外造成1000点伤害。"
+        )
+
+        self.assertIn("攻击力20%", formulas)
+        self.assertIn("每秒600", formulas)
+        self.assertIn("1000", formulas)
+
+    def test_object_damage_evidence_reads_bash_and_barrage_inherited_values(self):
+        bash = self.builder._object_damage_evidence(
+            {
+                "code": "AHbh",
+                "levels": "1",
+                "DataA1": "10",
+                "DataC1": "1000",
+            },
+            ["10%概率额外附带1000点伤害"],
+        )
+        barrage = self.builder._object_damage_evidence(
+            {
+                "code": "Aroc",
+                "levels": "2",
+                "DataA1": "25",
+                "DataA2": "25",
+                "DataB1": "9999999",
+                "DataB2": "9999999",
+                "DataC1": "3",
+                "DataC2": "5",
+            },
+            ["同时攻击多个敌人"],
+        )
+
+        self.assertEqual(bash["damage"], "额外伤害1000点")
+        self.assertEqual(bash["probability"], "10%")
+        self.assertEqual(barrage["damage"], "每个目标25点；目标数3/5")
+
+    def test_object_damage_evidence_preserves_object_and_tooltip_conflict(self):
+        evidence = self.builder._object_damage_evidence(
+            {
+                "code": "Aspo",
+                "levels": "3",
+                "DataA1": "600",
+                "DataA2": "2000",
+                "DataA3": "1000",
+            },
+            [
+                "每秒600点伤害",
+                "每秒20000点伤害",
+                "每秒5000点伤害",
+            ],
+        )
+
+        self.assertIn("地图对象：每秒600/2000/1000点", evidence["damage"])
+        self.assertIn("游戏内说明：每秒600/20000/5000点", evidence["damage"])
+        self.assertIn("需人工核对", evidence["damage"])
+
+    def test_script_rule_extractor_keeps_life_percent_and_nested_formulas(self):
+        script = """
+function TowerCondition takes nothing returns boolean
+    return GetSpellAbilityId()==$41304F48
+endfunction
+function TowerAction takes nothing returns nothing
+    if counter>=8 then
+        call SetUnitLifePercentBJ(target,GetUnitLifePercent(target)*.88)
+    endif
+endfunction
+function HeroCondition takes nothing returns boolean
+    return GetUnitTypeId(GetTriggerUnit())==$48303653
+endfunction
+function HeroAction takes nothing returns nothing
+    if GetSpellAbilityId()==$41305054 then
+        call UnitDamageTargetBJ(GetTriggerUnit(),GetSpellTargetUnit(),I2R(total+GetHeroStatBJ(bj_HEROSTAT_AGI,GetTriggerUnit(),false)*2)*5.,ATTACK_TYPE_HERO,DAMAGE_TYPE_ENHANCED)
+    endif
+endfunction
+function Init takes nothing returns nothing
+    call TriggerAddCondition(t1,Condition(function TowerCondition))
+    call TriggerAddAction(t1,function TowerAction)
+    call TriggerAddCondition(t2,Condition(function HeroCondition))
+    call TriggerAddAction(t2,function HeroAction)
+endfunction
+"""
+
+        fields = self.builder.extract_script_rule_fields(script)
+
+        self.assertIn("扣除目标当前生命值12%", fields["A0OH"]["damage"])
+        self.assertIn("前8次", fields["A0OH"]["damage"])
+        self.assertEqual(fields["A0PT"]["damage"], "（累计攻击值加敏捷乘2）乘5")
+
     def test_tower_database_writes_one_independent_module_per_tower(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -518,7 +890,7 @@ endfunction
 
             hero_files = sorted((output_root / "hero_towers").glob("*.md"))
             growth_files = sorted((output_root / "growth_towers").glob("*.md"))
-            self.assertEqual(len(hero_files), 34)
+            self.assertEqual(len(hero_files), 35)
             self.assertEqual(len(growth_files), 17)
             classified_files = sorted(
                 (output_root.parent / "tower_database" / "classified_towers").glob("*.json")
@@ -547,7 +919,7 @@ endfunction
                 for line in audit.splitlines()
                 if line.startswith("| 英雄塔 |") or line.startswith("| 成长塔 |")
             ]
-            self.assertEqual(len(audit_rows), 51)
+            self.assertEqual(len(audit_rows), 52)
 
             direct_only_note = (
                 "当前地图没有找到能够稳定归到这座塔的完整英雄技能面板"
@@ -614,7 +986,7 @@ endfunction
                     (ROOT / "maps_inbox" / "qcloud_20191880.w3x").read_bytes()
                 ).hexdigest(),
             )
-            self.assertEqual(len(profiles["hero_towers"]), 34)
+            self.assertEqual(len(profiles["hero_towers"]), 35)
             self.assertEqual(len(profiles["growth_towers"]), 17)
             self.assertEqual(len(profiles["classified_towers"]), 51)
             forbidden_skill_names = {"随机建造", "回收", "查询"}
@@ -635,7 +1007,7 @@ endfunction
             evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
             self.assertEqual(evidence["schema_version"], 1)
             self.assertEqual(evidence["map_sha256"], profiles["map_sha256"])
-            self.assertEqual(len(evidence["hero_towers"]), 34)
+            self.assertEqual(len(evidence["hero_towers"]), 35)
             self.assertEqual(len(evidence["growth_towers"]), 17)
             self.assertEqual(len(evidence["classified_towers"]), 51)
             self.assertNotIn(
@@ -1492,7 +1864,9 @@ endfunction
 
     def test_all_registered_maps_publish_compact_growth_skill_levels(self):
         maps_root = ROOT / "app_data" / "maps"
-        with sqlite3.connect(ROOT / "app_data" / "database" / "green-circle.db") as database:
+        with closing(
+            sqlite3.connect(ROOT / "app_data" / "database" / "green-circle.db")
+        ) as database:
             registered_map_ids = {
                 row[0]
                 for row in database.execute(

@@ -68,6 +68,7 @@ function summaryFromManifest(
       manifest.status === 'ready' ? '解析完成' : '解析完成，但部分数据需要确认',
     parsedAt: manifest.parsedAt,
     counts: manifest.counts,
+    review: manifest.review ?? null,
     cacheHit,
   };
 }
@@ -115,6 +116,7 @@ export class MapArtifactService {
     );
     const readyManifest = await this.readyArtifact(manifest, map);
     if (readyManifest) {
+      await rm(path.join(map.dataDirectory, 'parse-status.json'), { force: true });
       this.synchronizeMapVersion(map, readyManifest);
       return summaryFromManifest(map, readyManifest, true);
     }
@@ -144,6 +146,7 @@ export class MapArtifactService {
       );
       const readyManifest = await this.readyArtifact(manifest, map);
       if (readyManifest) {
+        await rm(path.join(map.dataDirectory, 'parse-status.json'), { force: true });
         this.synchronizeMapVersion(map, readyManifest);
         await this.dependencies.onArtifactReady?.(map);
         return summaryFromManifest(map, readyManifest, true);

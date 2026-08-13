@@ -178,10 +178,10 @@ export async function captureAppScreenshot(
       : null;
     const openProfileScript = `(() => {
       const button = [...document.querySelectorAll('button')].find((item) =>
-        item.textContent?.includes('查看中文技能')
-        && !item.disabled
+        !item.disabled
         && (${JSON.stringify(targetLabel)} === null
-          || item.getAttribute('aria-label') === ${JSON.stringify(targetLabel)}),
+          ? item.getAttribute('aria-label')?.startsWith('查看中文技能 ')
+          : item.getAttribute('aria-label') === ${JSON.stringify(targetLabel)}),
       );
       if (!(button instanceof HTMLButtonElement)) return false;
       button.click();

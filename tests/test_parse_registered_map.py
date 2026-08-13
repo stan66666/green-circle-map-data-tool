@@ -408,7 +408,7 @@ class ParseRegisteredMapTests(unittest.TestCase):
             self.assertEqual(manifest["parserVersion"], "parser-1")
             self.assertEqual(list((root / "map-data").glob(".parse-*")), [])
 
-    def test_publish_falls_back_to_file_replacement_when_windows_denies_directory_rename(self):
+    def test_rebuild_preserves_existing_artifact_directory_instead_of_renaming_it(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             map_path, map_hash = self.make_map(root)
@@ -427,16 +427,12 @@ class ParseRegisteredMapTests(unittest.TestCase):
             final_artifact = output / "artifacts"
             (final_artifact / "stale.txt").write_text("old", encoding="utf-8")
             real_replace = self.parser.os.replace
-            denied = False
-
-            def replace_with_directory_denied(source, target):
-                nonlocal denied
-                if Path(source) == final_artifact and not denied:
-                    denied = True
-                    raise PermissionError(5, "directory rename denied")
+            def reject_directory_rename(source, target):
+                if Path(source) == final_artifact:
+                    raise AssertionError("published artifact root must keep its permissions")
                 return real_replace(source, target)
 
-            with patch.object(self.parser.os, "replace", side_effect=replace_with_directory_denied):
+            with patch.object(self.parser.os, "replace", side_effect=reject_directory_rename):
                 result = self.parser.parse_registered_map(
                     map_path,
                     output,
@@ -630,6 +626,106 @@ class ParseRegisteredMapTests(unittest.TestCase):
 
             self.assertEqual(result["manifest"]["status"], "needs_review")
             self.assertFalse(result["manifest"]["completeness"]["towerInventory"])
+
+    def test_unknown_content_review_keeps_new_towers_monsters_and_abilities(self):
+        review = self.parser.collect_unknown_content_review(
+            {
+                "hero_towers": [
+                    {"tower_id": "h001", "tower_name": "已有英雄", "skills": []}
+                ],
+                "growth_towers": [],
+                "classified_towers": [],
+            },
+            {
+                "ui": {
+                    "h001": {"name": "HERO_OLD"},
+                    "h002": {"name": "HERO_OLD_MAX"},
+                    "hNEW": {"name": "NEW_TOWER"},
+                    "hN01": {"name": "NEW_HERO"},
+                },
+                "balance": {"hNEW": {"level": "1"}, "hN01": {"level": "1"}},
+                "weapons": {"hNEW": {"dmgplus1": "100"}},
+                "unit_abilities": {
+                    "hNEW": {"abilList": "Anew"},
+                    "hN01": {"abilList": "Ahero"},
+                },
+                "ability_data": {
+                    "Anew": {"code": "AHbz", "DataB1": "500"},
+                    "Ahero": {"code": "AUcs", "DataA1": "900"},
+                },
+                "ability_texts": {
+                    "Anew": {"Tip": "新塔技能", "Ubertip": "造成500点伤害"},
+                    "Ahero": {"Tip": "新英雄技能", "Ubertip": "造成900点伤害"},
+                },
+                "strings": {
+                    "HERO_OLD": {"Name": "已有英雄", "Upgrade": "h002"},
+                    "HERO_OLD_MAX": {"Name": "已有英雄满级"},
+                    "NEW_TOWER": {"Name": "未来塔"},
+                    "NEW_HERO": {"Name": "未来英雄"},
+                },
+                "hero_combat_units": {"h001": ["H001"], "hN01": ["HN01"]},
+            },
+            {
+                "unknownNameMonsterIds": ["mNEW"],
+                "missingBalanceMonsterIds": ["mBAD"],
+                "monsterNames": {"mNEW": "未命名新怪", "mBAD": "缺属性怪物"},
+            },
+        )
+
+        self.assertTrue(review["needsReview"])
+        self.assertEqual(
+            {item["unitId"] for item in review["potentialTowers"]},
+            {"hNEW", "hN01"},
+        )
+        self.assertNotIn(
+            "h002", {item["unitId"] for item in review["potentialTowers"]}
+        )
+        self.assertEqual(
+            {item["abilityId"] for item in review["unresolvedAbilities"]},
+            {"Anew", "Ahero"},
+        )
+        self.assertEqual(
+            {item["monsterId"] for item in review["unresolvedMonsters"]},
+            {"mNEW", "mBAD"},
+        )
+
+    def test_review_items_mark_manifest_without_discarding_known_counts(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            map_path, map_hash = self.make_map(root)
+
+            def review_pipeline(_map_path: Path, artifact_root: Path, supplied_hash: str):
+                report = write_fake_artifact(artifact_root, supplied_hash)
+                review = {
+                    "schemaVersion": 1,
+                    "needsReview": True,
+                    "summary": {
+                        "potentialTowerCount": 1,
+                        "unresolvedMonsterCount": 0,
+                        "unresolvedAbilityCount": 1,
+                    },
+                    "potentialTowers": [{"unitId": "hNEW", "name": "未来塔"}],
+                    "unresolvedMonsters": [],
+                    "unresolvedAbilities": [{"abilityId": "Anew", "name": "新技能"}],
+                }
+                self.parser.write_json(
+                    artifact_root / "audit" / "unknown_content.json", review
+                )
+                report["review"] = review
+                return report
+
+            result = self.parser.parse_registered_map(
+                map_path,
+                root / "map-data",
+                map_hash,
+                "map-1",
+                pipeline=review_pipeline,
+            )
+
+            self.assertEqual(result["manifest"]["status"], "needs_review")
+            self.assertTrue(result["manifest"]["completeness"]["towerInventory"])
+            self.assertEqual(result["manifest"]["counts"]["heroTowers"], 1)
+            self.assertEqual(result["manifest"]["review"]["potentialTowerCount"], 1)
 
 
 if __name__ == "__main__":

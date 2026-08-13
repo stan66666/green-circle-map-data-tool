@@ -49,6 +49,18 @@ function stringArray(value: unknown): string[] {
   return value.map(stringValue);
 }
 
+function parseDetailRows(value: unknown): Array<{ label: string; value: string }> {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) invalidFormat();
+  return value.map((item) => {
+    const data = objectValue(item);
+    return {
+      label: stringValue(data.label),
+      value: stringValue(data.value),
+    };
+  });
+}
+
 function parseStats(value: unknown): TowerPlayerStats {
   const data = objectValue(value);
   return {
@@ -80,6 +92,7 @@ function parseSkill(value: unknown): TowerPlayerSkill {
     name: stringValue(data.name),
     relatedNames: stringArray(data.related_names),
     summaryLines,
+    detailRows: parseDetailRows(data.detail_rows),
     descriptions,
     effect: stringValue(data.effect),
     damage: stringValue(data.damage),

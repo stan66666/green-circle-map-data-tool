@@ -35,9 +35,12 @@ interface InternalAttackForm {
 
 interface InternalScriptDamageEffect {
   formula?: unknown;
+  levelDamageText?: unknown;
   attackType?: unknown;
   damageType?: unknown;
   condition?: unknown;
+  areaText?: unknown;
+  delayText?: unknown;
 }
 
 interface InternalAbility {
@@ -211,9 +214,12 @@ function scriptDamageEffects(value: unknown) {
     const effect = item && typeof item === 'object' ? item as InternalScriptDamageEffect : {};
     return {
       formula: text(effect.formula),
+      levelDamageText: text(effect.levelDamageText),
       attackType: text(effect.attackType),
       damageType: armorHandlingText(effect.damageType),
       condition: text(effect.condition),
+      areaText: text(effect.areaText),
+      delayText: text(effect.delayText),
     };
   });
 }
@@ -373,7 +379,7 @@ function captureRule(value: unknown): MonsterCaptureRuleView {
 
 function toView(document: InternalRepository, expectedHash: string): MonsterDataView {
   if (
-    (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6) ||
+    (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7) ||
     document.mapSha256 !== expectedHash ||
     document.generatedFrom !== 'fresh_map_unpack' ||
     !Array.isArray(document.waves) ||
@@ -455,7 +461,7 @@ export class MonsterDataService {
           path.join(map.dataDirectory, 'artifacts', 'monsters', 'monster_repository.json'),
         ));
         if (
-          (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6) ||
+          (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7) ||
           document.mapSha256 !== map.fileHash ||
           document.generatedFrom !== 'fresh_map_unpack'
         ) {

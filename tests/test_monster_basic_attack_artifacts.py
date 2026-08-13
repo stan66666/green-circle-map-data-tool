@@ -40,7 +40,7 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
             for row in repository["fumoPets"]
         }
 
-        self.assertEqual(repository["schemaVersion"], 6)
+        self.assertEqual(repository["schemaVersion"], 7)
         self.assertEqual(
             repository["audit"]["petBasicAttackStatusCounts"],
             {"attacks": 123, "wandering": 47, "chance_wandering": 12},
@@ -158,6 +158,21 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
             self.assertNotIn("实际效果需要人工核对", actual_effects)
             self.assertNotIn("下方公式", actual_effects)
 
+        fire_rain_damage = beastmaster[1]["abilities"][0]["scriptDamageEffects"][0]
+        self.assertEqual(fire_rain_damage["areaText"], "1200")
+        self.assertEqual(fire_rain_damage["delayText"], "0.8秒")
+        self.assertEqual(
+            fire_rain_damage["levelDamageText"],
+            "1至5级追加伤害范围：主塔当前魔法 × 10至30/20至60/30至90/40至120/50至150。",
+        )
+        for rule in (beastmaster, fumo):
+            for skill in rule:
+                for ability in skill["abilities"]:
+                    for effect in ability["scriptDamageEffects"]:
+                        self.assertIn("areaText", effect, skill["name"])
+                        self.assertIn("delayText", effect, skill["name"])
+                        self.assertIn("levelDamageText", effect, skill["name"])
+
     def test_every_registered_map_has_current_monster_audit(self):
         for map_directory in (ROOT / "app_data" / "maps").iterdir():
             if not map_directory.is_dir():
@@ -175,8 +190,8 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
                 if "basicAttackAudit" not in monster
             ]
 
-            self.assertEqual(manifest["parserVersion"], "28")
-            self.assertEqual(repository["schemaVersion"], 6)
+            self.assertEqual(manifest["parserVersion"], "33")
+            self.assertEqual(repository["schemaVersion"], 7)
             self.assertEqual(repository["mapSha256"], manifest["mapSha256"])
             self.assertEqual(missing, [])
 

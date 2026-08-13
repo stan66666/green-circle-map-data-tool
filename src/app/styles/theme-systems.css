@@ -8080,9 +8080,38 @@ html[data-theme='technology'] .player-profile-dialog > .dialog-actions {
   font-size: 12px;
 }
 
-.route-monsters .monster-script-damage > span {
+.route-monsters .monster-script-damage-list {
+  display: grid;
+  gap: 8px;
+}
+
+.route-monsters .monster-script-damage-list > article {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgb(255 154 142 / 22%);
+}
+
+.route-monsters .monster-script-damage-list > article:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.route-monsters .monster-script-damage-list span,
+.route-monsters .monster-script-damage-list small {
   color: #ffffff;
   line-height: 1.55;
+}
+
+.route-monsters .monster-script-damage-formula {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.route-monsters .monster-script-damage-list small {
+  color: #ffd0ca;
+  font-size: 11px;
 }
 
 .theme-minimal .monster-ability-game-tooltip,

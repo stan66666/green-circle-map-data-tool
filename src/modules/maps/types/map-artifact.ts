@@ -1,4 +1,7 @@
-import type { MapArtifactManifest } from '@/modules/comparison/types/map-artifact.js';
+import type {
+  MapArtifactManifest,
+  MapArtifactReviewSummary,
+} from '@/modules/comparison/types/map-artifact.js';
 
 export type MapParseState =
   | 'not_parsed'
@@ -25,6 +28,7 @@ export interface MapParseSummary {
   message: string;
   parsedAt: string | null;
   counts: MapParseCounts | null;
+  review?: MapArtifactReviewSummary | null;
   cacheHit: boolean;
 }
 

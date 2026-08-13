@@ -1,0 +1,846 @@
+﻿version,map_id,severity,kind,category,entity_id,entity_name,skill_or_ability_id,skill_or_ability_name,field,description
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力25%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力25%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力30%的混乱无视护甲伤害。"
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.5.4,847a516b-74db-4e06-aa1b-33840baf5ba7,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.5.8,5c1106ee-7347-4d6e-9039-4995922bea10,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.6.5,d29d68a2-4248-4041-8c66-6a906e6b343f,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.7.0,b01e5ffc-31bb-4574-aea1-57d2776b2275,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.7.1,44034ea2-1d28-4bf0-9da3-549072827188,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.7.2,4b71b5ae-da9d-40d9-90ce-9452ca29eb35,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.7.3,f8db1bb5-a01e-40f2-8011-caa3d08c56d4,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.7.4,c302b47d-5734-4c55-997c-06a7efd5d3f9,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.7.5,fa24c4f3-aa5a-4225-bf0b-c194995732cf,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.7.6,f7e1a768-b1c3-4223-aee6-56e1a5bf92b8,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.7.7,f209a262-4f72-4c9b-b7f4-75af2a9c8036,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.7.8,819987a4-bede-4d98-b56d-75c2f149c7f0,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,hero,h04O,电法,A0BM,刺电,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,hero,h05D,神幻,A0JE,怒霆,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,hero,h05I,大巫师,A0KD,巫伤,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,hero,h05M,枪神,A0LI,一击致命,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,hero,h06A,恶魔之子,A0O2,傲慢,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VP,天赋[3],,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VC,天赋[1],,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,hero,h097,月之女神,A0VD,天赋[2],,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A05B,目前攻击类型——普通,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04G,将神圣塔的群攻伤害切换为普通类型(冷却90秒),,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A03H,将神圣塔的群攻伤害切换为穿刺类型(冷却90秒),,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04E,将神圣塔的群攻伤害切换为魔法类型(冷却90秒),,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,growth,h00Z,神圣塔,A04H,将神圣塔的群攻伤害切换为混乱类型(冷却90秒),,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,unresolved_damage,growth,h046,寒冰塔,Awrg,关联技能,,每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；关联技能(等级 1)；关联技能(等级 2)；关联技能(等级 3)；关联技能(等级 4)；关联技能(等级 5)；关联技能(等级 6)；关联技能(等级 7)；关联技能(等级 8)；关联技能(等级 9)；关联技能(等级 10)；每当冰封光环等级大于关联等级5击会自动释放1次关联技能 冰雹术——每块冰雹冰封敌人10秒 闪冰术——冰封附近600范围敌人4秒 爆冰术——冰封爆冰的敌人7秒，且造成魔法伤害 关联技能等级=（冰雹术+闪冰术+爆冰术）/3
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,unresolved_damage,growth,n041,风行塔,A0ER,多重箭[攻击个数5],,每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；多重箭[攻击个数5]；多重箭[攻击个数6]；多重箭[攻击个数7]；多重箭[攻击个数8]；多重箭[攻击个数10]；多重箭[攻击个数13]；多重箭[攻击个数15]；多重箭[攻击个数无限]；多重箭[攻击个数3]；每当释放技能后，攻击2次都能对周围的单位造成多重箭伤害。 [技能触发后次数可以叠加] [抉择对多重箭拥有加成次数]
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,FAIL,confirmed_damage_gap,classified,h004,群攻塔,A0A8,范围重击,,给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态；范围重击；天赋：无视重击；范围重击；天赋：无视重击；给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态。；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.15秒内使得对手处于眩晕状态
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,FAIL,confirmed_damage_gap,classified,h00J,兽人塔,A025,重击,,给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；重击；重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,FAIL,confirmed_damage_gap,classified,h00N,毒塔,A03P,慢性毒药,,1级：每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；1级：慢性毒药；1级：慢性毒药；每秒10点的伤害，并在4秒内减慢敌人20%的移动速度；满级：每秒600点的伤害，并在20秒内减慢敌人70%的移动速度。；每秒20000点的伤害，并在5秒内减慢敌人100%的移动速度。；每秒5000点的伤害，并在300秒内减慢敌人80%的移动速度
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,FAIL,confirmed_damage_gap,classified,h03O,重击塔,A025,重击,,1级：给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；1级：重击；1级：重击；给予10%的概率使攻击能附带1000点的额外伤害值，并在1秒内使得对手处于眩晕状态；满级：给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,FAIL,confirmed_damage_gap,classified,h03T,燃烧塔,A00Q,燃烧之油,,1级：燃烧敌人，每秒25点伤害，范围200，持续2秒；1级：燃烧之油；1级：燃烧之油；燃烧敌人，每秒25点伤害，范围200，持续2秒；满级：燃烧敌人，每秒1500点伤害，范围250，持续2.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2000点伤害，范围250，持续2.1秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒2500点伤害，范围250，持续2.2秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3000点伤害，范围250，持续2.3秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒3500点伤害，范围250，持续2.4秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4000点伤害，范围250，持续2.5秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒4500点伤害，范围250，持续2.6秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5000点伤害，范围250，持续2.7秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒5500点伤害，范围250，持续2.8秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒10000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]；燃烧敌人，每秒22000点伤害，范围250，持续3.0秒。 [魔法值越高技能伤害越大。杀死敌人获得1点魔法。可使用增加魔法物品]
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,missing_ability_chinese_text,classified,n00J,炎魔塔,A07T,当前攻击力瘫痪状态,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,FAIL,confirmed_damage_gap,classified,n06I,暗牧塔,A0OH,减速,,减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）；减速()；减速()；减慢目标单位60%的移动速度，持续6秒。 直接扣除敌人当前最大生命的12%生命。（建造后需要释放8次技能才能造成伤害）
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,FAIL,declared_skill_values_complete_but_gaps_found,,,,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,hfoo,步兵,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,h09H,金色的骑士,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,hkni,骑士,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,n08T,大苦工,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,ncpn,邪恶的苦工,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,ohun,巨魔猎头者,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,odoc,巨魔巫医,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,nbdm,龙卵盗贼,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,ugho,食尸鬼,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,Ntin,风之熊猫,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,Npbm,酒仙熊猫,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,Nalc,大地熊猫,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,Nfir,火焰熊猫,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,edot,小德,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,e006,迅捷小小德,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,n083,敏捷的狂暴守卫,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,incomplete_attack_form,,Udre,魔王,,,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,retained_ability_damage_gap,,,,Aflk,高射炮火,,强大的加农炮对空将会造成区域性伤害。
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,retained_ability_damage_gap,,,,Afsh,碎片攻击,,迫击炮小队使用碎片攻击的迫击炮，将会增加其对无护甲和中型护甲单位的伤害。
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,retained_ability_damage_gap,,,,Aroc,弹幕攻击,,对周围的敌方空中单位进行强有力的弹幕攻击。每次发射能造成13 - 14点的伤害。
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,retained_ability_damage_gap,,,,ACdm,驱逐魔法(B),,驱散敌人身上的正面效果魔法和友军单位身上的负面效果魔法。 对召唤出来的单位造成300点的伤害。
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,retained_ability_damage_gap,,,,A0A9,粉碎（分裂）,,",攻击时额外附带攻击力20%的混乱无视护甲伤害。"
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,retained_ability_damage_gap,,,,Aliq,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,retained_ability_damage_gap,,,,Auco,不稳定化合物(C),,制造出一次强力爆炸，对目标敌方空中单位造成600点伤害，对周围敌空中单位造成140点伤害。
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,retained_ability_damage_gap,,,,A0RO,液体炸弹,,对建筑物投掷出液体炸弹从而对其造成持续性的伤害。正在受到液体炸弹作用的建筑物不能被修复，并将其攻击速率下降80%。
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,random_skill_damage_type_gap,,,,A0MU,腐蚀蜂群,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,random_skill_damage_type_gap,,,,A0MV,闪电链,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,random_skill_damage_type_gap,,,,A0K9,重击攻击,,
+V8.7.9,5af54bd3-b387-4ed6-982d-5cc1d3e5d355,REVIEW,random_skill_damage_type_gap,,,,A0MT,火焰吐息,,

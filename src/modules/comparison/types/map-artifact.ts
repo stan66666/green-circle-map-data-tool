@@ -7,6 +7,12 @@ export interface MapArtifactCompleteness {
   monsterData?: boolean;
 }
 
+export interface MapArtifactReviewSummary {
+  potentialTowerCount: number;
+  unresolvedMonsterCount: number;
+  unresolvedAbilityCount: number;
+}
+
 export interface MapArtifactManifest {
   schemaVersion: number;
   profileSchemaVersion: number;
@@ -27,6 +33,7 @@ export interface MapArtifactManifest {
     announcementEntries?: number;
   };
   completeness: MapArtifactCompleteness;
+  review?: MapArtifactReviewSummary;
 }
 
 export interface InternalTowerStats {

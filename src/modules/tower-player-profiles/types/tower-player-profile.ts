@@ -23,6 +23,7 @@ export interface TowerPlayerSkill {
   name: string;
   relatedNames: string[];
   summaryLines: string[];
+  detailRows?: TowerPlayerSkillDetailRow[];
   descriptions: string[];
   effect: string;
   damage: string;
@@ -32,6 +33,11 @@ export interface TowerPlayerSkill {
   probability: string;
   trigger: string;
   levels: TowerPlayerSkillLevel[];
+}
+
+export interface TowerPlayerSkillDetailRow {
+  label: string;
+  value: string;
 }
 
 export interface TowerPlayerSkillLevel {

@@ -28,13 +28,13 @@ function repositoryDocument() {
   };
   const rule = {
     abilityId: 'A0MN', name: '驯化野兽', tooltip: '中文说明', boundTowerNames: ['兽王塔'], maximumTargetLevel: 12, maximumPets: 3,
-    randomSkillPool: [{ name: '咆哮', chanceText: '1/18', description: '提高攻击力。', abilities: [], needsManualReview: false }],
+    randomSkillPool: [{ name: '火焰雨', chanceText: '1/18', description: '召唤火焰雨。', abilities: [{ abilityId: 'A002', name: '火焰雨', description: '召唤火焰雨。', actualEffectText: '每枚火雨造成300点伤害。', tooltipNote: '', relationText: '', levelCount: 5, cooldownText: '10秒', rangeText: '800', areaText: '1000', durationText: '0.1秒', targetText: '敌人', scriptDamageEffects: [{ formula: '随从等级 × 10至30随机值 × 主塔当前魔法', levelDamageText: '1至5级追加伤害范围：主塔当前魔法 × 10至30/20至60/30至90/40至120/50至150。', attackType: '普通', damageType: '无视护甲', condition: '技能释放时追加', areaText: '1200', delayText: '0.8秒' }], needsManualReview: false }], needsManualReview: false }],
     randomTalents: [{ name: '一级加攻天赋', effect: '攻击力增加8000', chanceText: '概率随训兽等级变化', needsManualReview: false }],
     commonTraits: ['无敌'], captureCostText: '消耗魔法', upkeepText: '每2秒消耗魔法', growthText: '可训练到5级', statScalingText: '随训兽等级提高', controlText: '每2秒下达攻击命令', attackChoiceText: '首次驯化确定攻击方案',
     baseAttackNote: '基础攻击按怪物单位数据列出。', needsManualReview: false, sourceLine: 456,
   };
   return {
-    schemaVersion: 6, mapSha256: 'a'.repeat(64), generatedFrom: 'fresh_map_unpack',
+    schemaVersion: 7, mapSha256: 'a'.repeat(64), generatedFrom: 'fresh_map_unpack',
     waves: [{ waveNumber: 1, label: '第1波', isBoss: false, scenario: 1, sourceLine: 100, candidates: [{ ...monster, appearance: 'main' }] }],
     beastmasterPets: [{ ...monster, appearsInWaves: [1], skillCastTiming: { castPoint: '0.3', castBackswing: '0.51' } }],
     fumoPets: [{ ...monster, appearsInWaves: [1], skillCastTiming: { castPoint: '', castBackswing: '0.51' } }],
@@ -79,6 +79,15 @@ describe('怪物数据服务', () => {
     expect(view.beastmasterPets[0]?.skillCastTiming).toEqual({ castPoint: '0.3', castBackswing: '0.51' });
     expect(view.fumoPets[0]?.skillCastTiming).toEqual({ castPoint: '', castBackswing: '0.51' });
     expect(view.beastmasterPets[0]?.petAttackVariants[0]?.attackForms[0]?.targetText).toBe('地面');
+    expect(view.captureRules.beastmaster.randomSkills[0]?.abilities[0]?.scriptDamageEffects[0]).toEqual({
+      formula: '随从等级 × 10至30随机值 × 主塔当前魔法',
+      levelDamageText: '1至5级追加伤害范围：主塔当前魔法 × 10至30/20至60/30至90/40至120/50至150。',
+      attackType: '普通',
+      damageType: '无视护甲',
+      condition: '技能释放时追加',
+      areaText: '1200',
+      delayText: '0.8秒',
+    });
     for (const forbidden of ['n08Q', 'A0MN', 'A0NF', 'sourceLine', 'monsterId', 'targets', 'manualConfirmed', 'manual_confirmation']) {
       expect(serialized).not.toContain(forbidden);
     }

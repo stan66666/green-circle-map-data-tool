@@ -165,6 +165,31 @@ function fieldLabel(
   fields: Record<string, string> = {},
   category?: PlayerTowerCategory,
 ): string {
+  const familyVariant = key.match(
+    /^family_summon:variant:([^:]+):(attack|attack_interval|attack_range|damage_area)$/u,
+  );
+  if (familyVariant) {
+    const labels: Record<string, string> = {
+      attack: '攻击力',
+      attack_interval: '攻击间隔',
+      attack_range: '攻击距离',
+      damage_area: '伤害范围',
+    };
+    return `狂暴猫·${familyVariant[1]}${labels[familyVariant[2]]}`;
+  }
+  if (key === 'family_summon:skill_pool') return '狂暴猫可获得技能';
+  if (key === 'family_summon:family_talent') return '家族召唤加强天赋';
+  if (key === 'family_summon:capture_talent') return '感化捕捉加强天赋';
+  const soulAbsorb = key.match(/^soul_absorb:(normal|aura|critical):(min|max)$/u);
+  if (soulAbsorb) {
+    const targetLabels: Record<string, string> = {
+      normal: '普通怪',
+      aura: '光环怪',
+      critical: '暴击',
+    };
+    const boundLabels: Record<string, string> = { min: '最小攻击', max: '最大攻击' };
+    return `释魂·${targetLabels[soulAbsorb[1]]}${boundLabels[soulAbsorb[2]]}`;
+  }
   const unitLabel = unitFieldLabel(key, fields);
   if (unitLabel) return unitLabel;
   const semantic = key.includes(':') ? key.slice(key.lastIndexOf(':') + 1) : key;

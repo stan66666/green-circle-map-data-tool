@@ -11,7 +11,7 @@ const attacks = { status: 'attacks' as const, label: '' };
 const wandering = { status: 'wandering' as const, label: '逛街' };
 const chanceWandering = { status: 'chance_wandering' as const, label: '概率逛街' };
 const retainedAbility = { key: 'ability-1', name: '硬化皮肤', description: '减少受到的伤害。', actualEffectText: '每次受到攻击最多减少12点伤害。', tooltipNote: '', relationText: '', levelCount: 1, cooldownText: '', rangeText: '', areaText: '', durationText: '', targetText: '自身', scriptDamageEffects: [], needsManualReview: false };
-const randomSkill = { key: 'skill-1', name: '风暴之锤', chanceText: '1/18', description: '向目标投掷魔法锤。', abilities: [{ ...retainedAbility, key: 'random-ability-1', name: '风暴之锤', description: '旧说明：造成100点伤害。', actualEffectText: '1至3级技能本体伤害为100/225/350。', tooltipNote: '游戏内原说明可能保留旧数值。', relationText: '命中带有醉酒云雾状态的目标时，会额外触发一段伤害。', scriptDamageEffects: [{ formula: '随从等级乘30', attackType: '英雄', damageType: '不无视护甲', condition: '技能命中时' }, { formula: '随从等级乘20', attackType: '英雄', damageType: '无视护甲', condition: '目标带有醉酒云雾时追加' }] }], needsManualReview: false };
+const randomSkill = { key: 'skill-1', name: '风暴之锤', chanceText: '1/18', description: '向目标投掷魔法锤。', abilities: [{ ...retainedAbility, key: 'random-ability-1', name: '风暴之锤', description: '旧说明：造成100点伤害。', actualEffectText: '1至3级技能本体伤害为100/225/350。', tooltipNote: '游戏内原说明可能保留旧数值。', relationText: '命中带有醉酒云雾状态的目标时，会额外触发一段伤害。', scriptDamageEffects: [{ formula: '随从等级 × 30至90随机值 × 主塔当前魔法', levelDamageText: '1至3级追加伤害范围：主塔当前魔法 × 30至90/60至180/90至270。', attackType: '英雄', damageType: '不无视护甲', condition: '技能释放时追加', areaText: '120', delayText: '0.2秒' }, { formula: '随从等级 × 20至40随机值 × 主塔当前魔法', levelDamageText: '1至3级追加伤害范围：主塔当前魔法 × 20至40/40至80/60至120。', attackType: '英雄', damageType: '无视护甲', condition: '目标带有醉酒云雾时再追加', areaText: '120', delayText: '0.1秒' }] }], needsManualReview: false };
 const baseRule = { name: '驯化野兽', tooltip: '最多驯化三个敌人。', boundTowerNames: ['兽王塔'], maximumTargetLevel: 12, maximumPets: 3, randomSkills: [randomSkill], randomTalents: [{ key: 'talent-1', name: '一级加攻天赋', effect: '攻击力增加8000', chanceText: '概率随训兽等级变化', needsManualReview: false }], commonTraits: ['无敌'], captureCostText: '消耗魔法', upkeepText: '每2秒消耗魔法', growthText: '可训练到5级', statScalingText: '随训兽等级提高', controlText: '每2秒下达攻击命令', attackChoiceText: '首次驯化确定攻击方案', baseAttackNote: '基础攻击按怪物单位数据列出。', needsManualReview: false };
 
 function installApi() {
@@ -100,10 +100,12 @@ describe('怪物数据页面', () => {
     expect(screen.getByText('旧说明：造成100点伤害。')).toBeVisible();
     expect(screen.getAllByText('地图实际参数').length).toBeGreaterThan(0);
     expect(screen.getByText('1至3级技能本体伤害为100/225/350。')).toBeInTheDocument();
-    expect(screen.getAllByText('宝宝追加伤害')).toHaveLength(2);
+    expect(screen.getByText('宝宝追加伤害')).toBeInTheDocument();
     expect(screen.getByText('命中带有醉酒云雾状态的目标时，会额外触发一段伤害。')).toBeInTheDocument();
-    expect(screen.getByText('技能命中时：随从等级乘30，英雄，不无视护甲')).toBeInTheDocument();
-    expect(screen.getByText('目标带有醉酒云雾时追加：随从等级乘20，英雄，无视护甲')).toBeInTheDocument();
+    expect(screen.getByText('随从等级 × 30至90随机值 × 主塔当前魔法')).toBeInTheDocument();
+    expect(screen.getByText('1至3级追加伤害范围：主塔当前魔法 × 30至90/60至180/90至270。')).toBeInTheDocument();
+    expect(screen.getByText('技能释放时追加 · 作用范围 120 · 延迟 0.2秒 · 英雄 · 不无视护甲')).toBeInTheDocument();
+    expect(screen.getByText('目标带有醉酒云雾时再追加 · 作用范围 120 · 延迟 0.1秒 · 英雄 · 无视护甲')).toBeInTheDocument();
     expect(screen.queryByText('实际效果')).not.toBeInTheDocument();
     expect(screen.queryByText('实际效果尚未重新核对')).not.toBeInTheDocument();
     expect(screen.queryByText('查看游戏内原说明')).not.toBeInTheDocument();

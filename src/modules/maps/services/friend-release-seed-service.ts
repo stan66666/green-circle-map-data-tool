@@ -70,7 +70,6 @@ async function isCompleteCandidate(
   const manifest = await readManifest(mapRoot);
   if (
     !manifest ||
-    manifest.status !== 'ready' ||
     manifest.mapId !== map.id ||
     manifest.mapSha256 !== map.fileHash ||
     manifest.parserVersion !== parserVersion ||

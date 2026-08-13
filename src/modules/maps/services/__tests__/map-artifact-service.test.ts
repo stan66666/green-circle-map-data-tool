@@ -122,6 +122,21 @@ describe('地图解析工件服务', () => {
     expect(status).toMatchObject({ mapId: 'map-1', status: 'ready', cacheHit: true });
   });
 
+  it('有效工件会清除上一次失败遗留的状态文件', async () => {
+    await writeManifest(directory, manifest());
+    const statusPath = path.join(directory, 'parse-status.json');
+    await writeFile(
+      statusPath,
+      JSON.stringify({ status: 'failed', message: '地图解析失败，请重试' }),
+      'utf8',
+    );
+    const { service } = createService();
+
+    await service.listStatuses();
+
+    await expect(readFile(statusPath, 'utf8')).rejects.toMatchObject({ code: 'ENOENT' });
+  });
+
   it('已发布工件和新解析工件都会触发塔目录同步', async () => {
     const map = mapRecord(directory);
     const onArtifactReady = vi.fn(async () => undefined);

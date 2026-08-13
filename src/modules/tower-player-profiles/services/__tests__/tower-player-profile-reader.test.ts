@@ -28,6 +28,9 @@ function documentFixture() {
             descriptions: ['攻击时触发天赋'], effect: '按游戏内说明执行', damage: '未找到',
             damage_type: '未找到', cooldown: '未找到', range: '未找到',
             probability: '未找到', trigger: '攻击时',
+            detail_rows: [
+              { key: 'family_talent', label: '家族召唤·加强天赋', value: '攻击力增加8000' },
+            ],
           },
         ],
       },
@@ -165,6 +168,9 @@ describe('TowerPlayerProfileReader', () => {
 
     expect(profile).toMatchObject({ towerName: '月之女神', towerType: '英雄塔' });
     expect(profile?.skills[0]?.relatedNames).toEqual(['精灵一击', '群体流星']);
+    expect(profile?.skills[0]?.detailRows).toEqual([
+      { label: '家族召唤·加强天赋', value: '攻击力增加8000' },
+    ]);
     expect(profile).not.toHaveProperty('towerId');
     expect(profile).not.toHaveProperty('sourceFile');
   });

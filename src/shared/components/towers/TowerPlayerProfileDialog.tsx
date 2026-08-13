@@ -139,10 +139,15 @@ function compactFactRows(
   return rows
     .map(([label, value]) => [label ?? '', compactSkillDescriptionText(value ?? '')])
     .filter(([, value]) => {
-      if (!value) return false;
+      if (!value || value === '按游戏内说明执行') return false;
       const clauses = compactSkillDescriptionLines([value], []);
       return clauses.length === 0
-        || !clauses.every((clause) => knownDescriptionKeys.has(displayTextKey(clause)));
+        || !clauses.every((clause) => {
+          const key = displayTextKey(clause);
+          return [...knownDescriptionKeys].some(
+            (knownKey) => knownKey === key || knownKey.includes(key),
+          );
+        });
     });
 }
 
@@ -299,6 +304,16 @@ function PlayerSkillSection({
             )
           : <p>未找到</p>}
       </div>
+      {(skill.detailRows?.length ?? 0) > 0 && (
+        <dl className="skill-detail-grid" aria-label={`${skill.name}地图实际数据`}>
+          {skill.detailRows?.map((row) => (
+            <div key={row.label}>
+              <dt>{row.label}</dt>
+              <dd><HighlightedSkillText value={row.value} /></dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {!fiveElementSummary && factRows.length > 0 && (
         <dl className="skill-fact-grid skill-fact-grid-compact">
           {factRows.map(([label, value]) => <Fact key={label} label={label} value={value} />)}
