@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "description": "分享包允许保留的、已逐项确认其来源未声明的证据缺口。任何新增、消失或身份变化都必须重新人工审计。",
+  "versionGroups": {
+    "all": [
+      "V8.2.4",
+      "V8.2.9",
+      "V8.5.4",
+      "V8.5.8",
+      "V8.6.5",
+      "V8.7.0",
+      "V8.7.1",
+      "V8.7.2",
+      "V8.7.3",
+      "V8.7.4",
+      "V8.7.5",
+      "V8.7.6",
+      "V8.7.7",
+      "V8.7.8",
+      "V8.7.9"
+    ],
+    "source_needs_review": [
+      "V8.2.4",
+      "V8.2.9"
+    ],
+    "early_pet_pool": [
+      "V8.2.4",
+      "V8.2.9"
+    ],
+    "expanded_pet_pool": [
+      "V8.5.4",
+      "V8.5.8",
+      "V8.6.5",
+      "V8.7.0",
+      "V8.7.1",
+      "V8.7.2",
+      "V8.7.3",
+      "V8.7.4",
+      "V8.7.5",
+      "V8.7.6",
+      "V8.7.7",
+      "V8.7.8",
+      "V8.7.9"
+    ]
+  },
+  "requiredSummaryValues": {
+    "versionCount": 15,
+    "latestVersion": "V8.7.9",
+    "latestConfirmedTowerDamageGapCount": 0,
+    "latestUnresolvedTowerDamageCount": 0,
+    "latestMissingDamageWithScriptSourceCount": 0,
+    "latestMissingDamageWithoutScriptSourceCount": 0,
+    "latestMonsterRetainedAbilityDamageGapCount": 0,
+    "latestMonsterRandomSkillActualDamageGapCount": 0,
+    "latestMonsterRandomSkillDamageTypeGapCount": 4
+  },
+  "allowedAnomalies": [
+    {
+      "versionGroup": "all",
+      "match": {
+        "kind": "incomplete_attack_form",
+        "monsterId": "odoc",
+        "slot": 2,
+        "missingFields": ["interval"],
+        "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+      }
+    },
+    {
+      "versionGroup": "all",
+      "match": {
+        "kind": "incomplete_attack_form",
+        "monsterId": "n083",
+        "slot": 2,
+        "missingFields": ["range"],
+        "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+      }
+    },
+    {
+      "versionGroup": "all",
+      "match": {
+        "kind": "random_skill_damage_type_gap",
+        "abilityId": "A0MU",
+        "roles": ["beastmaster", "fumo"],
+        "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
+      }
+    },
+    {
+      "versionGroup": "all",
+      "match": {
+        "kind": "random_skill_damage_type_gap",
+        "abilityId": "A0MV",
+        "roles": ["beastmaster", "fumo"],
+        "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
+      }
+    },
+    {
+      "versionGroup": "all",
+      "match": {
+        "kind": "random_skill_damage_type_gap",
+        "abilityId": "A0K9",
+        "roles": ["beastmaster", "fumo"],
+        "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
+      }
+    },
+    {
+      "versionGroup": "all",
+      "match": {
+        "kind": "random_skill_damage_type_gap",
+        "abilityId": "A0MT",
+        "roles": ["beastmaster"],
+        "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
+      }
+    },
+    {
+      "versionGroup": "source_needs_review",
+      "match": {
+        "kind": "version_needs_review",
+        "value": "needs_review"
+      }
+    }
+  ],
+  "exactMonsterDetailSets": [
+    {
+      "path": "incompleteAttackForms",
+      "versionGroup": "all",
+      "identityFields": ["monsterId", "slot", "missingFields", "sourceStatus"],
+      "expected": [
+        {
+          "monsterId": "odoc",
+          "slot": 2,
+          "missingFields": ["interval"],
+          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+        },
+        {
+          "monsterId": "n083",
+          "slot": 2,
+          "missingFields": ["range"],
+          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+        }
+      ]
+    },
+    {
+      "path": "randomSkillDamageTypeGaps",
+      "versionGroup": "all",
+      "identityFields": ["abilityId", "roles", "sourceStatus"],
+      "expected": [
+        {
+          "abilityId": "A0MU",
+          "roles": ["beastmaster", "fumo"],
+          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
+        },
+        {
+          "abilityId": "A0MV",
+          "roles": ["beastmaster", "fumo"],
+          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
+        },
+        {
+          "abilityId": "A0K9",
+          "roles": ["beastmaster", "fumo"],
+          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
+        },
+        {
+          "abilityId": "A0MT",
+          "roles": ["beastmaster"],
+          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
+        }
+      ]
+    },
+    {
+      "path": "retainedAbilityDamageTypeGaps",
+      "versionGroup": "all",
+      "identityFields": ["abilityId"],
+      "expected": [
+        {"abilityId": "A02B"},
+        {"abilityId": "A0A9"},
+        {"abilityId": "A0MK"},
+        {"abilityId": "A0MV"},
+        {"abilityId": "A0RO"},
+        {"abilityId": "ACdm"},
+        {"abilityId": "Aflk"},
+        {"abilityId": "Afsh"},
+        {"abilityId": "Aliq"},
+        {"abilityId": "Aroc"},
+        {"abilityId": "Auco"}
+      ]
+    },
+    {
+      "path": "petCastPointMissing",
+      "versionGroup": "early_pet_pool",
+      "identityFields": ["monsterId", "sourceStatus"],
+      "expected": [
+        {"monsterId": "e004", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "enec", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "h07X", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "hcth", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n07C", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n08T", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n091", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nalb", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nchg", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "ncpn", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nder", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nplb", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nzom", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o005", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o006", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o009", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o00E", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "ohun", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "oosc", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "u007", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"}
+      ]
+    },
+    {
+      "path": "petCastPointMissing",
+      "versionGroup": "expanded_pet_pool",
+      "identityFields": ["monsterId", "sourceStatus"],
+      "expected": [
+        {"monsterId": "e004", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "e009", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "enec", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "h07X", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "hcth", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n07C", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n08T", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n091", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n09H", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nalb", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nchg", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "ncpn", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nder", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nplb", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nzom", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o005", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o006", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o009", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o00E", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "ohun", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "oosc", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "u007", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"}
+      ]
+    },
+    {
+      "path": "petCastBackswingMissing",
+      "versionGroup": "all",
+      "identityFields": ["monsterId", "sourceStatus"],
+      "expected": [
+        {"monsterId": "n07C", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o006", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o00E", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"}
+      ]
+    }
+  ]
+}

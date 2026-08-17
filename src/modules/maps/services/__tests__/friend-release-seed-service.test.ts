@@ -28,6 +28,12 @@ async function writeCompleteArtifacts(
   await writeFile(path.join(artifacts, 'player_profiles', 'player_profiles.json'), '{}', 'utf8');
   await writeFile(path.join(artifacts, 'tower_database', 'index.json'), '{}', 'utf8');
   await writeFile(path.join(artifacts, 'monsters', 'monster_repository.json'), '{}', 'utf8');
+  await mkdir(path.join(artifacts, 'audit'), { recursive: true });
+  await writeFile(path.join(artifacts, 'audit', 'pipeline_report.json'), JSON.stringify({
+    sourceMap: 'C:\\Users\\developer\\private-map.w3x',
+    nested: { outputFile: 'C:\\Users\\developer\\AppData\\Local\\Temp\\report.json' },
+    sourceFile: 'war3map.j',
+  }), 'utf8');
   await writeFile(path.join(mapsRoot, mapId, 'source', `${mapId}.w3x`), mapId, 'utf8');
 }
 
@@ -82,6 +88,15 @@ describe('friend release seed', () => {
       expect((await readdir(mapsRoot)).sort()).toEqual(['new-map']);
       await expect(readFile(path.join(mapsRoot, 'new-map', 'source', 'new-map.w3x')))
         .rejects.toThrow();
+      const sanitizedReport = JSON.parse(await readFile(
+        path.join(mapsRoot, 'new-map', 'artifacts', 'audit', 'pipeline_report.json'),
+        'utf8',
+      )) as { sourceMap: string; nested: { outputFile: string }; sourceFile: string };
+      expect(sanitizedReport).toEqual({
+        sourceMap: '[分享包已移除本机路径]/private-map.w3x',
+        nested: { outputFile: '[分享包已移除本机路径]/report.json' },
+        sourceFile: 'war3map.j',
+      });
       const verify = new DatabaseSync(databasePath, { readOnly: true });
       expect(verify.prepare(`
         SELECT id, name, file_path, repository_file_path, data_directory, data_role, notes

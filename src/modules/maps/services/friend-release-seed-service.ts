@@ -42,6 +42,40 @@ export interface FriendReleaseSeedReport {
   verificationMapSourcePath: string | null;
 }
 
+function redactLocalPath(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(redactLocalPath);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, entry]) => [key, redactLocalPath(entry)]),
+    );
+  }
+  if (
+    typeof value === 'string' &&
+    (/^[a-z]:[\\/]/i.test(value) || /^\\\\/.test(value) || /^file:\/\//i.test(value))
+  ) {
+    const fileName = path.win32.basename(value.replace(/^file:\/\//i, ''));
+    return `[分享包已移除本机路径]/${fileName || '本机文件'}`;
+  }
+  return value;
+}
+
+async function sanitizeJsonArtifacts(root: string): Promise<void> {
+  for (const entry of await readdir(root, { withFileTypes: true })) {
+    const entryPath = path.join(root, entry.name);
+    if (entry.isDirectory()) {
+      await sanitizeJsonArtifacts(entryPath);
+      continue;
+    }
+    if (!entry.isFile() || path.extname(entry.name).toLowerCase() !== '.json') continue;
+    const source = await readFile(entryPath, 'utf8');
+    const value = JSON.parse(source) as unknown;
+    const sanitized = JSON.stringify(redactLocalPath(value), null, 2);
+    if (sanitized !== JSON.stringify(value, null, 2)) {
+      await writeFile(entryPath, `${sanitized}\n`, 'utf8');
+    }
+  }
+}
+
 async function readManifest(mapRoot: string): Promise<SeedManifest | null> {
   try {
     const value = JSON.parse(
@@ -180,6 +214,7 @@ export async function prepareFriendReleaseSeed(
       recursive: true,
       force: true,
     });
+    await sanitizeJsonArtifacts(path.join(mapsRoot, baseline.id, 'artifacts'));
     await mkdir(mapsRoot, { recursive: true });
     await writeFile(
       path.join(seedRoot, 'bundled-maps.json'),

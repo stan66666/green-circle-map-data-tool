@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Version = "1.0.12",
+    [string]$Version = "1.0.13",
     [string]$OutputRoot = ".packaging\release"
 )
 
@@ -20,15 +20,9 @@ if (-not $outputBase.StartsWith($packagingRoot, [System.StringComparison]::Ordin
     throw "输出目录必须位于项目 .packaging 目录内"
 }
 
-Push-Location $projectRoot
-try {
-    cmd /c npm run build
-    $applicationBuildExitCode = $LASTEXITCODE
-} finally {
-    Pop-Location
-}
-if ($applicationBuildExitCode -ne 0) {
-    throw "应用构建失败，已停止打包"
+& (Join-Path $PSScriptRoot "release-gate.ps1") -Phase PrePackage | Out-Host
+if ($LASTEXITCODE -ne 0) {
+    throw "分享包发布预检未通过，已停止打包"
 }
 
 & (Join-Path $PSScriptRoot "build-map-parser.ps1") | Out-Host
@@ -207,20 +201,20 @@ $hashTargets | ForEach-Object {
     "{0}  {1}" -f $hash.Hash.ToLowerInvariant(), (Resolve-Path -Relative $_)
 } | Set-Content -LiteralPath (Join-Path $portableRoot "关键文件SHA256.txt") -Encoding ASCII
 
-$env:GREEN_CIRCLE_PACKAGED_ROOT = $portableRoot
-$env:TSX_TSCONFIG_PATH = "tsconfig.electron.json"
-Push-Location $projectRoot
-try {
-    cmd /c npx tsx scripts/analysis/verify-packaged-add-and-compare.ts
-    $packageVerificationExitCode = $LASTEXITCODE
-} finally {
-    Pop-Location
-}
-if ($packageVerificationExitCode -ne 0) {
-    throw "朋友版真实添加、解析和对比验收失败，已停止生成压缩包"
+& (Join-Path $PSScriptRoot "release-gate.ps1") `
+    -Phase PackagedApp `
+    -PackagedRoot $portableRoot `
+    -VerificationMap ([string]$seedReport.verificationMapSourcePath) | Out-Host
+if ($LASTEXITCODE -ne 0) {
+    throw "朋友版成品验收未通过，已停止生成压缩包"
 }
 
 Compress-Archive -LiteralPath $portableRoot -DestinationPath $archivePath -CompressionLevel Optimal
+& (Join-Path $PSScriptRoot "release-gate.ps1") -Phase Archive -ArchivePath $archivePath | Out-Host
+if ($LASTEXITCODE -ne 0) {
+    Remove-Item -LiteralPath $archivePath -Force -ErrorAction SilentlyContinue
+    throw "朋友版最终 ZIP 验收未通过，已删除无效压缩包"
+}
 $archiveHash = Get-FileHash -Algorithm SHA256 -LiteralPath $archivePath
 "{0}  {1}" -f $archiveHash.Hash.ToLowerInvariant(), (Split-Path -Leaf $archivePath) |
     Set-Content -LiteralPath "$archivePath.sha256.txt" -Encoding ASCII

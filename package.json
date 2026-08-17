@@ -10,6 +10,8 @@
     "start": "npm run build && electron .",
     "screenshot": "tsx scripts/capture-app-screenshot.ts",
     "cleanup:preview": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/cleanup-project-artifacts.ps1",
+    "release:gate": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release-gate.ps1 -Phase PrePackage",
+    "release:friends": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/package-friends-release.ps1",
     "build": "npm run typecheck && npm run build:renderer && npm run build:electron",
     "build:renderer": "vite build",
     "build:electron": "vite build --config vite.main.config.ts && vite build --config vite.preload.config.ts",

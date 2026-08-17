@@ -1,0 +1,145 @@
+﻿param(
+    [Parameter(Mandatory = $true)]
+    [ValidateSet("PrePackage", "PackagedApp", "Archive")]
+    [string]$Phase,
+    [string]$PackagedRoot,
+    [string]$VerificationMap,
+    [string]$ArchivePath
+)
+
+$ErrorActionPreference = "Stop"
+$projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$reportRoot = Join-Path $projectRoot ".packaging\gate-reports"
+$auditRoot = Join-Path $projectRoot ".packaging\audits\project-data"
+$timestamp = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH-mm-ss-fffZ")
+$reportPath = Join-Path $reportRoot "release-gate-$($Phase.ToLowerInvariant())-$timestamp.json"
+$script:steps = @()
+$databasePath = Join-Path $projectRoot "app_data\database\green-circle.db"
+
+New-Item -ItemType Directory -Path $reportRoot -Force | Out-Null
+
+function Save-GateReport {
+    param([bool]$Passed, [string]$FailureMessage = "")
+    @{
+        schemaVersion = 1
+        phase = $Phase
+        passed = $Passed
+        startedAt = $script:startedAt
+        finishedAt = (Get-Date).ToUniversalTime().ToString("o")
+        failureMessage = $FailureMessage
+        steps = $script:steps
+    } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $reportPath -Encoding UTF8
+}
+
+function Add-GateStep {
+    param([object]$Step)
+    $script:steps += $Step
+}
+
+function Invoke-NativeGateStep {
+    param(
+        [string]$Name,
+        [string]$Executable,
+        [string[]]$Arguments
+    )
+    $started = Get-Date
+    Write-Host "[发布门禁] $Name" -ForegroundColor Cyan
+    & $Executable @Arguments
+    $exitCode = $LASTEXITCODE
+    $step = @{
+        name = $Name
+        exitCode = $exitCode
+        durationSeconds = [Math]::Round(((Get-Date) - $started).TotalSeconds, 3)
+    }
+    Add-GateStep -Step $step
+    if ($exitCode -ne 0) {
+        throw "$Name 失败，退出码 $exitCode"
+    }
+}
+
+$script:startedAt = (Get-Date).ToUniversalTime().ToString("o")
+Push-Location $projectRoot
+try {
+    switch ($Phase) {
+    "PrePackage" {
+        if (-not (Test-Path -LiteralPath $databasePath -PathType Leaf)) {
+            throw "正式数据库不存在：$databasePath"
+        }
+        $databaseHashBefore = (Get-FileHash -LiteralPath $databasePath -Algorithm SHA256).Hash.ToLowerInvariant()
+        $arguments = @("diff", "--check")
+        Invoke-NativeGateStep -Name "Git 差异格式检查" -Executable "git" -Arguments $arguments
+        $arguments = @("run", "typecheck")
+        Invoke-NativeGateStep -Name "TypeScript 严格检查" -Executable "npm.cmd" -Arguments $arguments
+        $arguments = @("test")
+        Invoke-NativeGateStep -Name "新项目全部测试" -Executable "npm.cmd" -Arguments $arguments
+        $arguments = @(
+            "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"
+        )
+        Invoke-NativeGateStep -Name "Python 全部测试" -Executable "python" -Arguments $arguments
+        $arguments = @("run", "audit:version-data")
+        Invoke-NativeGateStep -Name "全版本正反向对比审计" -Executable "npm.cmd" -Arguments $arguments
+        New-Item -ItemType Directory -Path $auditRoot -Force | Out-Null
+        $arguments = @(
+            "tools/audit_project_data_completeness.py", "--output-dir", $auditRoot
+        )
+        Invoke-NativeGateStep -Name "全项目数据完整性审计" -Executable "python" -Arguments $arguments
+        $arguments = @(
+            "tools/verify_release_evidence_gate.py",
+            "--report", (Join-Path $auditRoot "project_data_completeness.json"),
+            "--baseline", "config/release-evidence-baseline.json",
+            "--version-audit", "docs/audits/version-data-integrity.json",
+            "--output", (Join-Path $reportRoot "release-evidence-$timestamp.json")
+        )
+        Invoke-NativeGateStep -Name "已确认证据缺口精确核对" -Executable "python" -Arguments $arguments
+        $arguments = @("audit", "--audit-level=high")
+        Invoke-NativeGateStep -Name "高危依赖审计" -Executable "npm.cmd" -Arguments $arguments
+        $arguments = @("run", "build")
+        Invoke-NativeGateStep -Name "应用完整构建" -Executable "npm.cmd" -Arguments $arguments
+        $databaseHashAfter = (Get-FileHash -LiteralPath $databasePath -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($databaseHashBefore -ne $databaseHashAfter) {
+            throw "发布预检修改了正式数据库：$databaseHashBefore -> $databaseHashAfter"
+        }
+        Add-GateStep -Step "正式数据库只读保护：$databaseHashBefore"
+        break
+    }
+    "PackagedApp" {
+        if (-not $PackagedRoot -or -not $VerificationMap) {
+            throw "PackagedApp 阶段必须提供 PackagedRoot 和 VerificationMap"
+        }
+        $env:GREEN_CIRCLE_PACKAGED_ROOT = [System.IO.Path]::GetFullPath($PackagedRoot)
+        $env:GREEN_CIRCLE_PACKAGE_VERIFY_MAP = [System.IO.Path]::GetFullPath($VerificationMap)
+        $env:TSX_TSCONFIG_PATH = "tsconfig.electron.json"
+        $arguments = @(
+            "tsx", "scripts/analysis/verify-packaged-add-and-compare.ts"
+        )
+        Invoke-NativeGateStep -Name "成品真实添加、解析和对比" -Executable "npx.cmd" -Arguments $arguments
+        $arguments = @(
+            "tools/verify_friend_release_package.py",
+            "--root", $env:GREEN_CIRCLE_PACKAGED_ROOT,
+            "--output", (Join-Path $reportRoot "packaged-layout-$timestamp.json")
+        )
+        Invoke-NativeGateStep -Name "成品目录、隐私与数据库核对" -Executable "python" -Arguments $arguments
+        break
+    }
+    "Archive" {
+        if (-not $ArchivePath) {
+            throw "Archive 阶段必须提供 ArchivePath"
+        }
+        $arguments = @(
+            "tools/verify_friend_release_package.py",
+            "--archive", ([System.IO.Path]::GetFullPath($ArchivePath)),
+            "--output", (Join-Path $reportRoot "archive-layout-$timestamp.json")
+        )
+        Invoke-NativeGateStep -Name "最终 ZIP 解压、CRC 与独立运行结构核对" -Executable "python" -Arguments $arguments
+        break
+    }
+    }
+    Save-GateReport -Passed $true
+    Write-Host "[发布门禁] $Phase 通过；报告：$reportPath" -ForegroundColor Green
+} catch {
+    Save-GateReport -Passed $false -FailureMessage $_.Exception.Message
+    Write-Error "发布门禁未通过：$($_.Exception.Message)；报告：$reportPath"
+    exit 1
+} finally {
+    Pop-Location
+}
