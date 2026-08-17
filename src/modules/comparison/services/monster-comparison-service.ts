@@ -109,7 +109,8 @@ function monsterIndex(value: unknown): Map<string, ComparableMonster> {
       root.schemaVersion !== 4 &&
       root.schemaVersion !== 5 &&
       root.schemaVersion !== 6 &&
-      root.schemaVersion !== 7) ||
+      root.schemaVersion !== 7 &&
+      root.schemaVersion !== 8) ||
     root.generatedFrom !== 'fresh_map_unpack' ||
     !Array.isArray(root.waves)
   ) {

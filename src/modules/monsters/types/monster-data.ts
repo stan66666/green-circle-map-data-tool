@@ -1,5 +1,6 @@
 export type MonsterDataStatus = 'ready' | 'not_ready';
 export type MonsterViewTab = 'waves' | 'beastmaster' | 'fumo';
+export type MonsterWaveScope = 'all' | 'special';
 export type MonsterPetBasicAttackStatus = 'attacks' | 'wandering' | 'chance_wandering';
 
 export interface MonsterPetBasicAttackView {
@@ -90,6 +91,7 @@ export interface MonsterPlayerStats {
 export interface WaveMonsterView extends MonsterPlayerStats {
   petBasicAttack: MonsterPetBasicAttackView;
   appearance: string;
+  appearanceChanceText: string;
   capturable: boolean;
   captureText: string;
 }

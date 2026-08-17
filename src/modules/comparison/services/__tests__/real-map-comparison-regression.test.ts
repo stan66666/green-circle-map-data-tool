@@ -241,7 +241,7 @@ describe('真实地图对比回归', () => {
 
     for (const mapId of Object.values(MAPS)) {
       const current = await artifact(mapId);
-      expect(current.manifest.parserVersion).toBe('34');
+      expect(current.manifest.parserVersion).toBe('35');
       for (const [towerId, skillNames] of expected) {
         const tower = current.profiles.hero_towers.find((item) => item.tower_id === towerId);
         expect(tower?.direct_only).toBe(false);

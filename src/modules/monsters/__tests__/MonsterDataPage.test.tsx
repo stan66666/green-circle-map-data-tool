@@ -23,7 +23,7 @@ function installApi() {
         data: {
           mapSha256: 'a'.repeat(64),
           waves: [{ key: 'wave-1', waveNumber: 1, label: '第1波', isBoss: false, scenarioLabel: null, monsters: [
-            { ...monster, petBasicAttack: wandering, appearance: '可能出现的主怪', capturable: true, captureText: '兽王、伏魔均可驯化' },
+            { ...monster, petBasicAttack: wandering, appearance: '可能出现的主怪', appearanceChanceText: '出现概率 6.25%（1/16）', capturable: true, captureText: '兽王、伏魔均可驯化' },
             { ...monster, petBasicAttack: chanceWandering, key: 'monster-2', name: '强壮的强盗', health: '18', isSpecialMonster: false, appearance: '可能出现的主怪', capturable: true, captureText: '兽王、伏魔均可驯化' },
           ] }],
           beastmasterPets: [
@@ -65,10 +65,28 @@ describe('怪物数据页面', () => {
     expect(screen.getByText('逛街')).toBeInTheDocument();
     expect(screen.getByText('概率逛街')).toBeInTheDocument();
     expect(screen.getByText('特殊怪')).toBeInTheDocument();
+    expect(screen.getByText('出现概率 6.25%（1/16）')).toBeInTheDocument();
     expect(screen.getByText('207')).toBeInTheDocument();
     for (const forbidden of ['war3map.j', 'n08Q', 'A0MN', '来源文件', '行号']) {
       expect(view.container.textContent).not.toContain(forbidden);
     }
+  });
+
+  it('可以通过怪物范围下拉页只查看特殊怪', async () => {
+    render(<MonsterDataPage />);
+    await screen.findByText('蝙蝠');
+
+    const scope = screen.getByRole('combobox', { name: '怪物范围' });
+    expect(scope).toHaveValue('all');
+
+    await userEvent.selectOptions(scope, 'special');
+    expect(screen.getByText('蝙蝠')).toBeInTheDocument();
+    expect(screen.queryByText('强壮的强盗')).not.toBeInTheDocument();
+    expect(screen.getByText('当前版本共 1 种特殊怪')).toBeInTheDocument();
+
+    await userEvent.selectOptions(scope, 'all');
+    expect(screen.getByText('强壮的强盗')).toBeInTheDocument();
+    expect(screen.queryByText('当前版本共 1 种特殊怪')).not.toBeInTheDocument();
   });
 
   it('兽王和伏魔使用独立页面并保留中文技能规则', async () => {

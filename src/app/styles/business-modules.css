@@ -2009,6 +2009,24 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   padding: 0 32px 0 10px;
 }
 
+.monster-special-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  color: #f4f8f5;
+  background: color-mix(in srgb, var(--route-accent, #a74a4a) 18%, #27312b);
+  border: 1px solid color-mix(in srgb, var(--route-accent, #a74a4a) 52%, #46544b);
+  border-radius: 5px;
+}
+
+.monster-special-overview span {
+  color: #cfd9d2;
+  font-size: 12px;
+}
+
 .monster-table-scroll {
   max-height: calc(100vh - 350px);
   background: #ffffff;
@@ -2392,6 +2410,24 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   line-height: 1.4;
 }
 
+.monster-special-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+}
+
+.monster-special-chance {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 4px;
+  color: #ffe9ad;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
 .monster-pet-basic-attack.is-chance_wandering {
   color: #ffe1a0;
   background: #372d18;
@@ -2556,6 +2592,12 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   .monster-filters {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .monster-special-overview {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
   }
 
   .monster-search {

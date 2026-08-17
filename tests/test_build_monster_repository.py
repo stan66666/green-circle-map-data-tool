@@ -100,6 +100,71 @@ endfunction
         self.assertEqual(waves[0]["waveNumber"], 31)
         self.assertEqual(waves[0]["candidates"][0]["unitId"], "nNEW")
 
+    def test_wave_candidate_probability_follows_nested_random_branches(self):
+        script = """
+function waveOne takes nothing returns nothing
+if GetRandomInt(1,2)==1 then
+if GetRandomInt(1,4)==1 then
+set Uj=$6E303930
+else
+set Uj=$6E737062
+endif
+else
+set Uj=$68726966
+endif
+call DisplayTextToForce(GetPlayersAll(),"第一波开始")
+endfunction
+""".strip()
+
+        waves = self.builder.extract_wave_candidates(script)
+        candidates = {item["unitId"]: item for item in waves[0]["candidates"]}
+
+        self.assertEqual(
+            candidates["n090"]["appearanceChance"],
+            {
+                "status": "exact",
+                "numerator": 1,
+                "denominator": 8,
+                "percentText": "12.5%",
+                "displayText": "出现概率 12.5%（1/8）",
+                "source": "map_random_branch",
+            },
+        )
+        self.assertEqual(candidates["nspb"]["appearanceChance"]["displayText"], "出现概率 37.5%（3/8）")
+        self.assertEqual(candidates["hrif"]["appearanceChance"]["displayText"], "出现概率 50%（1/2）")
+
+    def test_wave_candidate_probability_keeps_cross_wave_selector_state(self):
+        script = """
+function waveOne takes nothing returns nothing
+if GetRandomInt(1,2)==1 then
+set DC=1
+else
+set DC=0
+endif
+set Uj=$6E62616E
+call DisplayTextToForce(GetPlayersAll(),"第一波开始")
+endfunction
+function waveTwo takes nothing returns nothing
+if DC==1 then
+if GetRandomInt(1,3)==1 then
+set Uj=$6E303948
+else
+set Uj=$6E616E65
+endif
+else
+set Uj=$75637279
+endif
+call DisplayTextToForce(GetPlayersAll(),"第二波开始")
+endfunction
+""".strip()
+
+        waves = self.builder.extract_wave_candidates(script)
+        second = {item["unitId"]: item for item in waves[1]["candidates"]}
+
+        self.assertEqual(second["n09H"]["appearanceChance"]["displayText"], "出现概率 16.67%（1/6）")
+        self.assertEqual(second["nane"]["appearanceChance"]["displayText"], "出现概率 33.33%（1/3）")
+        self.assertEqual(second["ucry"]["appearanceChance"]["displayText"], "出现概率 50%（1/2）")
+
     def test_attack_forms_preserve_visible_and_hidden_configurations(self):
         weapon = {
             "weapsOn": "1",

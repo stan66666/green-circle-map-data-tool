@@ -92,6 +92,7 @@ interface InternalMonster {
   attackForms?: unknown;
   basicAttackAudit?: unknown;
   appearance?: unknown;
+  appearanceChance?: unknown;
   captureEligibility?: unknown;
   appearsInWaves?: unknown;
   skillCastTiming?: unknown;
@@ -305,10 +306,14 @@ function waveMonster(item: InternalMonster, key: string): WaveMonsterView {
     ? item.captureEligibility as { eligible?: unknown; reason?: unknown }
     : {};
   const capturable = eligibility.eligible === true;
+  const chance = item.appearanceChance && typeof item.appearanceChance === 'object'
+    ? item.appearanceChance as { displayText?: unknown }
+    : {};
   return {
     ...playerStats(item, key),
     petBasicAttack: petBasicAttack(item.basicAttackAudit),
     appearance: appearanceLabels[text(item.appearance)] ?? '出现方式需要确认',
+    appearanceChanceText: text(chance.displayText),
     capturable,
     captureText: capturable ? '兽王、伏魔均可驯化' : text(eligibility.reason) || '需要人工核对',
   };
@@ -379,7 +384,7 @@ function captureRule(value: unknown): MonsterCaptureRuleView {
 
 function toView(document: InternalRepository, expectedHash: string): MonsterDataView {
   if (
-    (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7) ||
+    (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7 && document.schemaVersion !== 8) ||
     document.mapSha256 !== expectedHash ||
     document.generatedFrom !== 'fresh_map_unpack' ||
     !Array.isArray(document.waves) ||
@@ -461,7 +466,7 @@ export class MonsterDataService {
           path.join(map.dataDirectory, 'artifacts', 'monsters', 'monster_repository.json'),
         ));
         if (
-          (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7) ||
+          (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7 && document.schemaVersion !== 8) ||
           document.mapSha256 !== map.fileHash ||
           document.generatedFrom !== 'fresh_map_unpack'
         ) {

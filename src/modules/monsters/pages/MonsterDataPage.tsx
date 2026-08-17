@@ -35,8 +35,14 @@ function PetBasicAttackBadge({ value }: { value: MonsterPetBasicAttackView }) {
   );
 }
 
-function SpecialMonsterBadge({ visible }: { visible: boolean }) {
-  return visible ? <span className="monster-special-badge">特殊怪</span> : null;
+function SpecialMonsterBadge({ visible, chanceText = '' }: { visible: boolean; chanceText?: string }) {
+  if (!visible) return null;
+  return (
+    <span className="monster-special-line">
+      <span className="monster-special-badge">特殊怪</span>
+      {chanceText && <span className="monster-special-chance">{chanceText}</span>}
+    </span>
+  );
 }
 
 function CaptureRule({ title, rule }: { title: string; rule: MonsterCaptureRuleView }) {
@@ -190,10 +196,22 @@ export function MonsterDataPage() {
       .filter((wave) => selectedWave === null || wave.waveNumber === selectedWave)
       .map((wave) => ({
         wave,
-        monsters: wave.monsters.filter((monster) => !state.search.trim() || matches(monster.name, state.search)),
+        monsters: wave.monsters.filter((monster) =>
+          (state.waveScope === 'all' || monster.isSpecialMonster)
+          && (!state.search.trim() || matches(monster.name, state.search)),
+        ),
       }))
       .filter((group) => group.monsters.length > 0);
-  }, [state.data, state.search, state.waveFilter]);
+  }, [state.data, state.search, state.waveFilter, state.waveScope]);
+
+  const specialMonsterCount = useMemo(() => {
+    if (!state.data) return 0;
+    return new Set(
+      state.data.waves.flatMap((wave) =>
+        wave.monsters.filter((monster) => monster.isSpecialMonster).map((monster) => monster.name),
+      ),
+    ).size;
+  }, [state.data]);
 
   const selectedMap = state.maps.find((map) => map.mapId === state.selectedMapId);
 
@@ -272,17 +290,37 @@ export function MonsterDataPage() {
               />
             </label>
             {state.activeTab === 'waves' && (
-              <label>
-                <span>波次</span>
-                <select value={state.waveFilter} onChange={(event) => state.setWaveFilter(event.target.value)}>
-                  <option value="">全部波次</option>
-                  {Array.from({ length: state.data.summary.waveCount }, (_, index) => index + 1).map((wave) => (
-                    <option key={wave} value={wave}>{`第${wave}波`}</option>
-                  ))}
-                </select>
-              </label>
+              <>
+                <label>
+                  <span>怪物范围</span>
+                  <select
+                    aria-label="怪物范围"
+                    value={state.waveScope}
+                    onChange={(event) => state.setWaveScope(event.target.value === 'special' ? 'special' : 'all')}
+                  >
+                    <option value="all">全部怪物</option>
+                    <option value="special">{`只看特殊怪（${specialMonsterCount}种）`}</option>
+                  </select>
+                </label>
+                <label>
+                  <span>波次</span>
+                  <select value={state.waveFilter} onChange={(event) => state.setWaveFilter(event.target.value)}>
+                    <option value="">全部波次</option>
+                    {Array.from({ length: state.data.summary.waveCount }, (_, index) => index + 1).map((wave) => (
+                      <option key={wave} value={wave}>{`第${wave}波`}</option>
+                    ))}
+                  </select>
+                </label>
+              </>
             )}
           </section>
+
+          {state.activeTab === 'waves' && state.waveScope === 'special' && (
+            <section className="monster-special-overview" aria-live="polite">
+              <strong>{`当前版本共 ${specialMonsterCount} 种特殊怪`}</strong>
+              <span>按出怪波次排列，概率为整波出现概率</span>
+            </section>
+          )}
 
           {state.activeTab === 'waves' && (
             waveGroups.length > 0 ? (
@@ -304,7 +342,7 @@ export function MonsterDataPage() {
                           <header className="pet-monster-card-heading">
                             <div>
                               <strong>{monster.name}</strong>
-                              <SpecialMonsterBadge visible={monster.isSpecialMonster} />
+                              <SpecialMonsterBadge visible={monster.isSpecialMonster} chanceText={monster.appearanceChanceText} />
                               {monster.capturable && <PetBasicAttackBadge value={monster.petBasicAttack} />}
                               <small>{monster.appearance}</small>
                               {monster.notes && <small>{monster.notes}</small>}

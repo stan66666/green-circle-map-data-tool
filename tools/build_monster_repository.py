@@ -6,6 +6,7 @@ import re
 import sys
 from copy import deepcopy
 from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +19,7 @@ import analyze_w3x as analyzer
 from import_map_version import parse_w3a_ability_mods
 
 
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 CAPTURE_ABILITY_IDS = {
     "beastmaster": "A0MN",
     "fumo": "A0NF",
@@ -343,12 +344,345 @@ def _line_candidates(
     return result
 
 
+def _parse_probability_nodes(
+    lines: list[str], start_line: int, index: int = 0, stops: tuple[str, ...] = ()
+) -> tuple[list[dict[str, Any]], int, str]:
+    nodes: list[dict[str, Any]] = []
+    while index < len(lines):
+        stripped = lines[index].strip()
+        if stripped in stops:
+            return nodes, index, stripped
+        if stripped.startswith("if ") and stripped.endswith(" then"):
+            condition = stripped[3:-5].strip()
+            then_nodes, index, marker = _parse_probability_nodes(
+                lines, start_line, index + 1, ("else", "endif")
+            )
+            else_nodes: list[dict[str, Any]] = []
+            if marker == "else":
+                else_nodes, index, marker = _parse_probability_nodes(
+                    lines, start_line, index + 1, ("endif",)
+                )
+            if marker == "endif":
+                index += 1
+            nodes.append(
+                {
+                    "kind": "if",
+                    "condition": condition,
+                    "then": then_nodes,
+                    "else": else_nodes,
+                }
+            )
+            continue
+        nodes.append(
+            {
+                "kind": "line",
+                "text": stripped,
+                "sourceLine": start_line + index,
+            }
+        )
+        index += 1
+    return nodes, index, ""
+
+
+def _probability_tracked_variables(blocks: list[dict[str, Any]]) -> set[str]:
+    tracked: set[str] = set()
+    for block in blocks:
+        for line in block["lines"]:
+            match = re.match(
+                r"\s*if\s+([A-Za-z][A-Za-z0-9_]*)\s*(?:==|!=|<=|>=|<|>)\s*-?\d+\s+then\s*$",
+                line,
+            )
+            if match:
+                tracked.add(match.group(1))
+    return tracked
+
+
+def _node_changes_probability_data(
+    node: dict[str, Any], tracked_variables: set[str]
+) -> bool:
+    if node["kind"] == "if":
+        return any(
+            _node_changes_probability_data(child, tracked_variables)
+            for child in node["then"] + node["else"]
+        )
+    line = node["text"]
+    raw_match = SET_RAWCODE_RE.fullmatch(line)
+    if raw_match:
+        return True
+    set_match = re.match(r"set\s+([A-Za-z][A-Za-z0-9_]*)=", line)
+    return bool(set_match and set_match.group(1) in tracked_variables)
+
+
+def _node_changes_tracked_state(
+    node: dict[str, Any], tracked_variables: set[str]
+) -> bool:
+    if node["kind"] == "if":
+        return any(
+            _node_changes_tracked_state(child, tracked_variables)
+            for child in node["then"] + node["else"]
+        )
+    set_match = re.match(r"set\s+([A-Za-z][A-Za-z0-9_]*)=", node["text"])
+    return bool(set_match and set_match.group(1) in tracked_variables)
+
+
+def _compare_integer(left: int, operator: str, right: int) -> bool:
+    return {
+        "==": left == right,
+        "!=": left != right,
+        "<": left < right,
+        "<=": left <= right,
+        ">": left > right,
+        ">=": left >= right,
+    }[operator]
+
+
+def _condition_probability(
+    condition: str, environment: dict[str, int]
+) -> Fraction | bool | None:
+    random_match = re.fullmatch(
+        r"GetRandomInt\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)\s*(==|!=|<=|>=|<|>)\s*(-?\d+)",
+        condition,
+    )
+    if random_match:
+        lower, upper, operator, target = random_match.groups()
+        first, last, expected = int(lower), int(upper), int(target)
+        if first > last:
+            return None
+        outcomes = range(first, last + 1)
+        matches = sum(_compare_integer(value, operator, expected) for value in outcomes)
+        return Fraction(matches, last - first + 1)
+
+    variable_match = re.fullmatch(
+        r"([A-Za-z][A-Za-z0-9_]*)\s*(==|!=|<=|>=|<|>)\s*(-?\d+)",
+        condition,
+    )
+    if variable_match:
+        variable, operator, target = variable_match.groups()
+        if variable not in environment:
+            return None
+        return _compare_integer(environment[variable], operator, int(target))
+    return None
+
+
+def _merge_probability_states(
+    states: list[tuple[Fraction, dict[str, int], bool]]
+) -> list[tuple[Fraction, dict[str, int], bool]]:
+    merged: dict[tuple[tuple[tuple[str, int], ...], bool], Fraction] = {}
+    environments: dict[tuple[tuple[tuple[str, int], ...], bool], dict[str, int]] = {}
+    for probability, environment, exact in states:
+        if probability == 0:
+            continue
+        key = (tuple(sorted(environment.items())), exact)
+        merged[key] = merged.get(key, Fraction(0, 1)) + probability
+        environments[key] = environment
+    return [
+        (probability, dict(environments[key]), key[1])
+        for key, probability in merged.items()
+    ]
+
+
+def _evaluate_probability_nodes(
+    nodes: list[dict[str, Any]],
+    states: list[tuple[Fraction, dict[str, int], bool]],
+    tracked_variables: set[str],
+    events: dict[tuple[str, int], dict[str, Any]],
+) -> list[tuple[Fraction, dict[str, int], bool]]:
+    current = states
+    for node in nodes:
+        if node["kind"] == "if":
+            relevant = _node_changes_probability_data(node, tracked_variables)
+            if not relevant:
+                continue
+            branches: list[tuple[Fraction, dict[str, int], bool]] = []
+            for probability, environment, exact in current:
+                condition = _condition_probability(node["condition"], environment)
+                if condition is True:
+                    branches.extend(
+                        _evaluate_probability_nodes(
+                            node["then"],
+                            [(probability, dict(environment), exact)],
+                            tracked_variables,
+                            events,
+                        )
+                    )
+                elif condition is False:
+                    branches.extend(
+                        _evaluate_probability_nodes(
+                            node["else"],
+                            [(probability, dict(environment), exact)],
+                            tracked_variables,
+                            events,
+                        )
+                    )
+                elif isinstance(condition, Fraction):
+                    branches.extend(
+                        _evaluate_probability_nodes(
+                            node["then"],
+                            [(probability * condition, dict(environment), exact)],
+                            tracked_variables,
+                            events,
+                        )
+                    )
+                    branches.extend(
+                        _evaluate_probability_nodes(
+                            node["else"],
+                            [(probability * (1 - condition), dict(environment), exact)],
+                            tracked_variables,
+                            events,
+                        )
+                    )
+                else:
+                    # 未识别条件不能拿 50% 代替；分支只用于继续发现候选，结果标为不精确。
+                    uncertain_branches: list[tuple[Fraction, dict[str, int], bool]] = []
+                    uncertain_branches.extend(
+                        _evaluate_probability_nodes(
+                            node["then"],
+                            [(probability / 2, dict(environment), False)],
+                            tracked_variables,
+                            events,
+                        )
+                    )
+                    uncertain_branches.extend(
+                        _evaluate_probability_nodes(
+                            node["else"],
+                            [(probability / 2, dict(environment), False)],
+                            tracked_variables,
+                            events,
+                        )
+                    )
+                    if _node_changes_tracked_state(node, tracked_variables):
+                        branches.extend(uncertain_branches)
+                    else:
+                        # 分支只决定怪物、不改后续阵容变量；不能让一次未知概率污染后面所有波次。
+                        branches.append((probability, dict(environment), exact))
+            current = _merge_probability_states(branches)
+            continue
+
+        line = node["text"]
+        raw_match = SET_RAWCODE_RE.fullmatch(line)
+        if raw_match:
+            unit_id = analyzer.rawcode_from_int_literal(raw_match.group(2))
+            key = (unit_id, node["sourceLine"])
+            event = events.setdefault(key, {"probability": Fraction(0, 1), "exact": True})
+            for probability, _environment, exact in current:
+                event["probability"] += probability
+                event["exact"] = event["exact"] and exact
+            continue
+
+        random_set = re.fullmatch(
+            r"set\s+([A-Za-z][A-Za-z0-9_]*)=GetRandomInt\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)",
+            line,
+        )
+        if random_set and random_set.group(1) in tracked_variables:
+            variable, lower, upper = random_set.groups()
+            first, last = int(lower), int(upper)
+            if first <= last:
+                expanded: list[tuple[Fraction, dict[str, int], bool]] = []
+                divisor = last - first + 1
+                for probability, environment, exact in current:
+                    for value in range(first, last + 1):
+                        updated = dict(environment)
+                        updated[variable] = value
+                        expanded.append((probability / divisor, updated, exact))
+                current = _merge_probability_states(expanded)
+            continue
+
+        integer_set = re.fullmatch(
+            r"set\s+([A-Za-z][A-Za-z0-9_]*)=(-?\d+)", line
+        )
+        if integer_set and integer_set.group(1) in tracked_variables:
+            variable, raw_value = integer_set.groups()
+            current = [
+                (probability, {**environment, variable: int(raw_value)}, exact)
+                for probability, environment, exact in current
+            ]
+    return _merge_probability_states(current)
+
+
+def _format_appearance_chance(event: dict[str, Any] | None) -> dict[str, Any]:
+    if not event or not event.get("exact"):
+        return {
+            "status": "unknown",
+            "numerator": None,
+            "denominator": None,
+            "percentText": "",
+            "displayText": "出现概率需要确认",
+            "source": "map_random_branch_unresolved",
+        }
+    probability: Fraction = event["probability"]
+    percent = float(probability * 100)
+    percent_text = f"{percent:.2f}".rstrip("0").rstrip(".") + "%"
+    fraction_text = (
+        "" if probability.denominator == 1 else f"（{probability.numerator}/{probability.denominator}）"
+    )
+    return {
+        "status": "exact",
+        "numerator": probability.numerator,
+        "denominator": probability.denominator,
+        "percentText": percent_text,
+        "displayText": f"出现概率 {percent_text}{fraction_text}",
+        "source": "map_random_branch",
+    }
+
+
+def _wave_assignment_chances(
+    wave_blocks: list[dict[str, Any]],
+    by_name: dict[str, dict[str, Any]],
+    trigger_actions: dict[str, str],
+) -> dict[str, dict[tuple[str, int], dict[str, Any]]]:
+    enabled_triggers = {
+        trigger
+        for block in wave_blocks
+        for trigger in re.findall(
+            r"EnableTrigger\((\w+)\)", "\n".join(block["lines"])
+        )
+    }
+    action_blocks = [
+        by_name[action_name]
+        for trigger in enabled_triggers
+        for action_name in [trigger_actions.get(trigger, "")]
+        if action_name in by_name
+    ]
+    tracked_variables = _probability_tracked_variables(wave_blocks + action_blocks)
+    states: list[tuple[Fraction, dict[str, int], bool]] = [(Fraction(1, 1), {}, True)]
+    result: dict[str, dict[tuple[str, int], dict[str, Any]]] = {}
+    for block in wave_blocks:
+        events: dict[tuple[str, int], dict[str, Any]] = {}
+        nodes, _index, _marker = _parse_probability_nodes(
+            block["lines"], block["startLine"]
+        )
+        states = _evaluate_probability_nodes(
+            nodes, states, tracked_variables, events
+        )
+        joined = "\n".join(block["lines"])
+        for trigger in re.findall(r"EnableTrigger\((\w+)\)", joined):
+            action_block = by_name.get(trigger_actions.get(trigger, ""))
+            if not action_block:
+                continue
+            action_nodes, _index, _marker = _parse_probability_nodes(
+                action_block["lines"], action_block["startLine"]
+            )
+            states = _evaluate_probability_nodes(
+                action_nodes, states, tracked_variables, events
+            )
+        result[block["name"]] = events
+    return result
+
+
 def extract_wave_candidates(script_text: str) -> list[dict[str, Any]]:
     """从当前地图脚本直接提取每波所有可能主怪和同波额外怪。"""
 
     blocks = _function_blocks(script_text)
     by_name = {block["name"]: block for block in blocks}
     trigger_actions = _trigger_actions(blocks)
+    wave_blocks = [
+        block
+        for block in blocks
+        if any(WAVE_START_RE.search(line) for line in block["lines"])
+    ]
+    chance_events = _wave_assignment_chances(
+        wave_blocks, by_name, trigger_actions
+    )
     scenarios_by_wave: dict[int, int] = {}
     waves: list[dict[str, Any]] = []
 
@@ -408,11 +742,15 @@ def extract_wave_candidates(script_text: str) -> list[dict[str, Any]]:
                 unique_extra.append((unit_id, line))
 
         main_kind = "random_main" if len(unique_main) > 1 else "main"
+        block_chances = chance_events.get(block["name"], {})
         candidates = [
             {
                 "unitId": unit_id,
                 "appearance": main_kind,
                 "sourceLine": line,
+                "appearanceChance": _format_appearance_chance(
+                    block_chances.get((unit_id, line))
+                ),
             }
             for unit_id, line in unique_main
         ]

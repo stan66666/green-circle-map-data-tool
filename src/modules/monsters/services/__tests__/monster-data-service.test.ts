@@ -35,7 +35,7 @@ function repositoryDocument() {
   };
   return {
     schemaVersion: 7, mapSha256: 'a'.repeat(64), generatedFrom: 'fresh_map_unpack',
-    waves: [{ waveNumber: 1, label: '第1波', isBoss: false, scenario: 1, sourceLine: 100, candidates: [{ ...monster, appearance: 'main' }] }],
+    waves: [{ waveNumber: 1, label: '第1波', isBoss: false, scenario: 1, sourceLine: 100, candidates: [{ ...monster, appearance: 'main', appearanceChance: { status: 'exact', numerator: 1, denominator: 16, percentText: '6.25%', displayText: '出现概率 6.25%（1/16）', source: 'map_random_branch' } }] }],
     beastmasterPets: [{ ...monster, appearsInWaves: [1], skillCastTiming: { castPoint: '0.3', castBackswing: '0.51' } }],
     fumoPets: [{ ...monster, appearsInWaves: [1], skillCastTiming: { castPoint: '', castBackswing: '0.51' } }],
     captureRules: { beastmaster: rule, fumo: { ...rule, name: '感化魔兽', abilityId: 'A0NF' } },
@@ -67,7 +67,7 @@ describe('怪物数据服务', () => {
     const serialized = JSON.stringify(view);
 
     expect(options[0]).toMatchObject({ status: 'ready', waveCount: 1, monsterCount: 1 });
-    expect(view.waves[0]?.monsters[0]).toMatchObject({ name: '蝙蝠', appearance: '主怪', capturable: true, isSpecialMonster: true });
+    expect(view.waves[0]?.monsters[0]).toMatchObject({ name: '蝙蝠', appearance: '主怪', appearanceChanceText: '出现概率 6.25%（1/16）', capturable: true, isSpecialMonster: true });
     expect(view.beastmasterPets[0]?.isSpecialMonster).toBe(true);
     expect(view.waves[0]?.monsters[0]?.petBasicAttack).toEqual({ status: 'wandering', label: '逛街' });
     expect(view.beastmasterPets[0]?.petBasicAttack).toEqual({ status: 'wandering', label: '逛街' });

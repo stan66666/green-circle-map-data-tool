@@ -2,7 +2,12 @@ import { create } from 'zustand';
 
 import type { MonsterDataClient } from '../services/monster-data-client.js';
 import { monsterDataClient } from '../services/monster-data-client.js';
-import type { MonsterDataView, MonsterMapOption, MonsterViewTab } from '../types/monster-data.js';
+import type {
+  MonsterDataView,
+  MonsterMapOption,
+  MonsterViewTab,
+  MonsterWaveScope,
+} from '../types/monster-data.js';
 
 interface MonsterDataState {
   maps: MonsterMapOption[];
@@ -11,6 +16,7 @@ interface MonsterDataState {
   activeTab: MonsterViewTab;
   search: string;
   waveFilter: string;
+  waveScope: MonsterWaveScope;
   loading: boolean;
   error: string | null;
   initialize(): Promise<void>;
@@ -18,6 +24,7 @@ interface MonsterDataState {
   setActiveTab(tab: MonsterViewTab): void;
   setSearch(value: string): void;
   setWaveFilter(value: string): void;
+  setWaveScope(value: MonsterWaveScope): void;
   retry(): Promise<void>;
   reset(): void;
 }
@@ -33,6 +40,7 @@ const initialState = {
   activeTab: 'waves' as MonsterViewTab,
   search: '',
   waveFilter: '',
+  waveScope: 'all' as MonsterWaveScope,
   loading: false,
   error: null as string | null,
 };
@@ -52,7 +60,7 @@ export function createMonsterDataStore(client: MonsterDataClient = monsterDataCl
       }
     },
     selectMap: async (mapId) => {
-      set({ selectedMapId: mapId, data: null, loading: true, error: null, waveFilter: '', search: '' });
+      set({ selectedMapId: mapId, data: null, loading: true, error: null, waveFilter: '', waveScope: 'all', search: '' });
       if (!mapId) {
         set({ loading: false });
         return;
@@ -63,9 +71,10 @@ export function createMonsterDataStore(client: MonsterDataClient = monsterDataCl
         set({ loading: false, error: errorMessage(error) });
       }
     },
-    setActiveTab: (activeTab) => set({ activeTab, search: '', waveFilter: '' }),
+    setActiveTab: (activeTab) => set({ activeTab, search: '', waveFilter: '', waveScope: 'all' }),
     setSearch: (search) => set({ search }),
     setWaveFilter: (waveFilter) => set({ waveFilter }),
+    setWaveScope: (waveScope) => set({ waveScope }),
     retry: async () => {
       const mapId = get().selectedMapId;
       if (mapId) await get().selectMap(mapId);

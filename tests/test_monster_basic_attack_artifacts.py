@@ -40,7 +40,7 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
             for row in repository["fumoPets"]
         }
 
-        self.assertEqual(repository["schemaVersion"], 7)
+        self.assertEqual(repository["schemaVersion"], 8)
         self.assertEqual(
             repository["audit"]["petBasicAttackStatusCounts"],
             {"attacks": 123, "wandering": 47, "chance_wandering": 12},
@@ -87,6 +87,29 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
         self.assertTrue(monsters["n09J"]["isSpecialMonster"])
         self.assertEqual(monsters["n09J"]["attackForms"][0]["damage"], "24001-24006")
         self.assertFalse(monsters["nbld"]["isSpecialMonster"])
+
+        expected_chances = {
+            "n090": (1, 16, "6.25%"),
+            "h09H": (1, 12, "8.33%"),
+            "o005": (1, 12, "8.33%"),
+            "n094": (1, 8, "12.5%"),
+            "nenp": (1, 24, "4.17%"),
+            "n091": (1, 8, "12.5%"),
+            "n09H": (1, 6, "16.67%"),
+            "earc": (2, 15, "13.33%"),
+            "n09J": (1, 12, "8.33%"),
+            "n07Y": (1, 30, "3.33%"),
+            "n083": (1, 6, "16.67%"),
+            "n07J": (1, 8, "12.5%"),
+            "n08P": (1, 8, "12.5%"),
+            "nalb": (1, 30, "3.33%"),
+        }
+        for unit_id, (numerator, denominator, percent_text) in expected_chances.items():
+            chance = monsters[unit_id]["appearanceChance"]
+            self.assertEqual(chance["status"], "exact", unit_id)
+            self.assertEqual(chance["numerator"], numerator, unit_id)
+            self.assertEqual(chance["denominator"], denominator, unit_id)
+            self.assertEqual(chance["percentText"], percent_text, unit_id)
 
     def test_latest_map_pet_random_skills_keep_complete_actual_effects(self):
         repository = self.load_repository(LATEST_MAP_ID)
@@ -189,11 +212,19 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
                 for monster in wave["candidates"]
                 if "basicAttackAudit" not in monster
             ]
+            unresolved_special_chances = [
+                monster["monsterId"]
+                for wave in repository["waves"]
+                for monster in wave["candidates"]
+                if monster.get("isSpecialMonster") is True
+                and (monster.get("appearanceChance") or {}).get("status") != "exact"
+            ]
 
-            self.assertEqual(manifest["parserVersion"], "34")
-            self.assertEqual(repository["schemaVersion"], 7)
+            self.assertEqual(manifest["parserVersion"], "35")
+            self.assertEqual(repository["schemaVersion"], 8)
             self.assertEqual(repository["mapSha256"], manifest["mapSha256"])
             self.assertEqual(missing, [])
+            self.assertEqual(unresolved_special_chances, [])
 
 
 if __name__ == "__main__":

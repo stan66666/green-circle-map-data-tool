@@ -25,7 +25,7 @@ import { buildAnnouncementAudit } from './announcement-audit-service.js';
 import { buildClassifiedTowerComparisonReport } from './classified-tower-comparison-service.js';
 
 interface FreshMonsterRepositoryDocument {
-  schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
   mapSha256: string;
   generatedFrom: 'fresh_map_unpack';
   waves: unknown[];
@@ -146,7 +146,8 @@ function asMonsterRepository(value: unknown): FreshMonsterRepositoryDocument | n
       repository.schemaVersion !== 4 &&
       repository.schemaVersion !== 5 &&
       repository.schemaVersion !== 6 &&
-      repository.schemaVersion !== 7) ||
+      repository.schemaVersion !== 7 &&
+      repository.schemaVersion !== 8) ||
     typeof repository.mapSha256 !== 'string' ||
     repository.generatedFrom !== 'fresh_map_unpack' ||
     !Array.isArray(repository.waves)
