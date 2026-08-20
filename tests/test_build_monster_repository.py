@@ -20,6 +20,21 @@ class BuildMonsterRepositoryTests(unittest.TestCase):
     def setUp(self):
         self.builder = load_builder()
 
+    def test_pet_high_level_fields_are_mapped_from_w3a(self):
+        ability_data = {
+            "A0DK": {"code": "AUau", "levels": "7", "DataA4": "-0.29"},
+            "A0DM": {"code": "Aakb", "levels": "6", "DataA4": "0.35"},
+        }
+        w3a_mods = {
+            "A0DK": {"Uau1": [{"level": "5", "value": "-0.32"}]},
+            "A0DM": {"Akb1": [{"level": "5", "value": "0.42"}]},
+        }
+
+        rows = self.builder._merge_ability_rows(ability_data, {}, w3a_mods)
+
+        self.assertEqual(rows["A0DK"]["DataA5"], "-0.32")
+        self.assertEqual(rows["A0DM"]["DataA5"], "0.42")
+
     def test_approved_special_monsters_use_stable_unit_identities(self):
         self.assertEqual(
             self.builder.SPECIAL_MONSTER_IDS,

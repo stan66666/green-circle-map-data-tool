@@ -285,6 +285,8 @@ W3A_FIELD_PREFIX = {
     "Nsi3": "DataC",
     "Nsi4": "DataD",
     "Nbf5": "DataE",
+    "Uau1": "DataA",
+    "Akb1": "DataA",
 }
 
 

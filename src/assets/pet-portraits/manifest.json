@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "petCount": 12,
+  "readyCount": 12,
+  "missingCount": 0,
+  "records": [
+    {
+      "unitId": "n037",
+      "name": "浣熊",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNRacoon.blp",
+      "status": "ready",
+      "sourceArchive": "War3Patch.mpq",
+      "sha256": "640521d36ec6ad2e892c3ddae21623c401f970648740bf35e46fcd8a06f239ff"
+    },
+    {
+      "unitId": "n038",
+      "name": "海龟",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNSeaTurtleGreen.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "0d61ea6f9e5efb14d6af1d7905f4238e780ed728885769b410b6d5bc2ba5cff4"
+    },
+    {
+      "unitId": "n05P",
+      "name": "小牛",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNMammoth.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "0df55ccc01e33970399226e30930aa47a00a6c27aede993619466cbeea7b7562"
+    },
+    {
+      "unitId": "n03G",
+      "name": "小猪",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNPig.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "bfccaf6bbf0acb4dafe976fbe1d6fdb87a61b3de21a0c89661b70fdc3f4998f1"
+    },
+    {
+      "unitId": "n03A",
+      "name": "小狼",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNYouDirtyRat!.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "02394236f4792ae9b7d2da95a508b00ee2d6321772ac5d7968a3a71fcaa4b74e"
+    },
+    {
+      "unitId": "n039",
+      "name": "小鬼",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNShade.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "612325e4bbdb84949c700c00ba56f95fc0fcbd5b9057b92bce9889e49a6fc317"
+    },
+    {
+      "unitId": "n03E",
+      "name": "企鹅",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNPenguin.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "b25e5b71ec4949f65f8b73110b3472f24dd21cb471d245635bfea13c6c41125d"
+    },
+    {
+      "unitId": "n03J",
+      "name": "鹰",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNWarEagle.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "6e9331850e023d73a571e358433876cfaafd8bc682efe15ed658b48b6ee566eb"
+    },
+    {
+      "unitId": "n05A",
+      "name": "绵羊",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNSheep.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "bfbc499a18ffe5a81c0dbd9b383d5a186b7acaa74414c4e5a21a754fbd847cec"
+    },
+    {
+      "unitId": "n05B",
+      "name": "小鱼人",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNMurgulTideWarrior.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "4e5820115d6372fcef99fec033a1f81cb691df9ce4fe0000864bfd2ca74918f4"
+    },
+    {
+      "unitId": "n06G",
+      "name": "马",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNRiderlessHorse.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "d144268dcc5a8671494c64b70498e4cb4dd00f1ecaa957bbe37a8a1e5741d8cf"
+    },
+    {
+      "unitId": "n085",
+      "name": "青蛙",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNHex.blp",
+      "status": "ready",
+      "sourceArchive": "War3x.mpq",
+      "sha256": "c8d91a28d88a47d59869f62d49ef13c3dff2123994944c0841510715626d0e9e"
+    }
+  ]
+}

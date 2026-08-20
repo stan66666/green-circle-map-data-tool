@@ -526,6 +526,7 @@ def run_extraction_pipeline(
     fact_layer = _load_tool("build_fact_layer")
     player_modules = _load_tool("build_player_tower_modules")
     monster_repository = _load_tool("build_monster_repository")
+    pet_repository = _load_tool("build_pet_repository")
     announcement_extractor = _load_tool("extract_update_announcement")
 
     working_root = artifact_root.parent / "working"
@@ -559,6 +560,11 @@ def run_extraction_pipeline(
         expected_sha256,
         artifact_root / "monsters",
     )
+    pet_report = pet_repository.build_pet_repository(
+        version_dir,
+        expected_sha256,
+        artifact_root / "pets",
+    )
     _copy_runtime_artifacts(version_dir, artifact_root)
     announcement_report = announcement_extractor.extract_update_announcement(
         artifact_root / "raw",
@@ -580,6 +586,7 @@ def run_extraction_pipeline(
         "classified_tower_count": int(player_report.get("classified_tower_count", 0)),
         "skill_count": int(player_report.get("skill_count", 0)),
         "monster_count": int(monster_report.get("uniqueMonsterCount", 0)),
+        "pet_count": int(pet_report.get("petCount", 0)),
         "wave_count": len(monster_report.get("waveNumbers", [])),
         "announcement_entry_count": int(announcement_report.get("entryCount", 0)),
         "completeness": completeness,
@@ -593,6 +600,7 @@ def run_extraction_pipeline(
             "factLayer": fact_report,
             "playerProfiles": player_report,
             "monsterRepository": monster_report,
+            "petRepository": pet_report,
             "updateAnnouncement": announcement_report,
             "unknownContent": review_report,
         },
@@ -679,6 +687,7 @@ def audit_artifact(
         "player_profiles",
         "tower_database",
         "monsters",
+        "pets",
         "announcements",
         "audit",
     ):
@@ -707,6 +716,19 @@ def audit_artifact(
         raise ValueError("怪物数据仓库对应的地图 SHA-256 不一致")
     if monster_repository.get("generatedFrom") != "fresh_map_unpack":
         raise ValueError("怪物数据不是从本次地图解包结果生成")
+
+    pet_path = artifact_root / "pets" / "pet_repository.json"
+    pet_repository = read_json(pet_path)
+    if pet_repository is None:
+        raise ValueError("宠物数据仓库缺失或格式无效")
+    if pet_repository.get("mapSha256") != expected_sha256:
+        raise ValueError("宠物数据仓库对应的地图 SHA-256 不一致")
+    if (
+        pet_repository.get("schemaVersion") != 2
+        or pet_repository.get("generatedFrom") != "fresh_map_unpack"
+        or not isinstance(pet_repository.get("pets"), list)
+    ):
+        raise ValueError("宠物数据仓库结构无效")
 
     announcement_path = artifact_root / "announcements" / "update_announcement.json"
     announcement = read_json(announcement_path)

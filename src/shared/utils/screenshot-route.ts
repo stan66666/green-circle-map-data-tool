@@ -5,6 +5,7 @@ export type ScreenshotRoute =
   | 'hero-towers'
   | 'classified-towers'
   | 'monsters'
+  | 'pets'
   | 'comparison'
   | 'import-export'
   | 'backup'
@@ -17,6 +18,7 @@ const screenshotRoutes = new Set<ScreenshotRoute>([
   'hero-towers',
   'classified-towers',
   'monsters',
+  'pets',
   'comparison',
   'import-export',
   'backup',

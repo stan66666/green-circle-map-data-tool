@@ -94,6 +94,12 @@ export function createDesktopApi(invoke: IpcInvoke): DesktopApi {
           DesktopApi['monsters']['getMapData']
         >,
     },
+    pets: {
+      listMaps: () =>
+        invoke(ipcChannels.petsListMaps) as ReturnType<DesktopApi['pets']['listMaps']>,
+      getMapData: (mapId) =>
+        invoke(ipcChannels.petsGetMapData, mapId) as ReturnType<DesktopApi['pets']['getMapData']>,
+    },
     classifiedTowers: {
       listMaps: () =>
         invoke(ipcChannels.classifiedTowersListMaps) as ReturnType<

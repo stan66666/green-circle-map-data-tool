@@ -34,6 +34,7 @@ def write_fake_artifact(
         "player_profiles",
         "tower_database",
         "monsters",
+        "pets",
         "announcements",
         "audit",
     ):
@@ -122,6 +123,20 @@ def write_fake_artifact(
                 "waves": [],
                 "beastmasterPets": [],
                 "fumoPets": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    (artifact_root / "pets" / "pet_repository.json").write_text(
+        json.dumps(
+            {
+                "schemaVersion": 2,
+                "mapSha256": map_hash,
+                "generatedFrom": "fresh_map_unpack",
+                "commonRules": {},
+                "pets": [],
+                "audit": {"petCount": 0},
             },
             ensure_ascii=False,
         ),
@@ -548,6 +563,32 @@ class ParseRegisteredMapTests(unittest.TestCase):
             )
 
             with self.assertRaisesRegex(ValueError, "更新公告.*SHA-256"):
+                self.parser.audit_artifact(artifact_root, map_hash, report)
+
+    def test_artifact_audit_rejects_pet_repository_for_another_map(self):
+        with TemporaryDirectory() as tmp:
+            artifact_root = Path(tmp) / "artifacts"
+            map_hash = "a" * 64
+            report = write_fake_artifact(artifact_root, map_hash)
+            pet_path = artifact_root / "pets" / "pet_repository.json"
+            pet_data = json.loads(pet_path.read_text(encoding="utf-8"))
+            pet_data["mapSha256"] = "b" * 64
+            pet_path.write_text(json.dumps(pet_data), encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "宠物.*SHA-256"):
+                self.parser.audit_artifact(artifact_root, map_hash, report)
+
+    def test_artifact_audit_rejects_obsolete_pet_repository_schema(self):
+        with TemporaryDirectory() as tmp:
+            artifact_root = Path(tmp) / "artifacts"
+            map_hash = "a" * 64
+            report = write_fake_artifact(artifact_root, map_hash)
+            pet_path = artifact_root / "pets" / "pet_repository.json"
+            pet_data = json.loads(pet_path.read_text(encoding="utf-8"))
+            pet_data["schemaVersion"] = 1
+            pet_path.write_text(json.dumps(pet_data), encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "宠物数据仓库结构无效"):
                 self.parser.audit_artifact(artifact_root, map_hash, report)
 
     def test_old_map_without_later_capture_rules_keeps_core_monster_data_ready(self):

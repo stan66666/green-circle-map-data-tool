@@ -29,6 +29,7 @@ import type {
   MonsterDataView,
   MonsterMapOption,
 } from '../../modules/monsters/types/monster-data.js';
+import type { PetDataView, PetMapOption } from '../../modules/pets/types/pet-data.js';
 import type {
   ClassifiedTowerDataView,
   ClassifiedTowerMapOption,
@@ -83,6 +84,10 @@ export interface DesktopApi {
   monsters: {
     listMaps: () => Promise<SafeIpcResult<MonsterMapOption[]>>;
     getMapData: (mapId: string) => Promise<SafeIpcResult<MonsterDataView>>;
+  };
+  pets: {
+    listMaps: () => Promise<SafeIpcResult<PetMapOption[]>>;
+    getMapData: (mapId: string) => Promise<SafeIpcResult<PetDataView>>;
   };
   classifiedTowers: {
     listMaps: () => Promise<SafeIpcResult<ClassifiedTowerMapOption[]>>;

@@ -17,6 +17,7 @@ async function writeCompleteArtifacts(
   await mkdir(path.join(artifacts, 'player_profiles'), { recursive: true });
   await mkdir(path.join(artifacts, 'tower_database'), { recursive: true });
   await mkdir(path.join(artifacts, 'monsters'), { recursive: true });
+  await mkdir(path.join(artifacts, 'pets'), { recursive: true });
   await mkdir(path.join(mapsRoot, mapId, 'source'), { recursive: true });
   await writeFile(path.join(artifacts, 'manifest.json'), JSON.stringify({
     mapId,
@@ -28,6 +29,7 @@ async function writeCompleteArtifacts(
   await writeFile(path.join(artifacts, 'player_profiles', 'player_profiles.json'), '{}', 'utf8');
   await writeFile(path.join(artifacts, 'tower_database', 'index.json'), '{}', 'utf8');
   await writeFile(path.join(artifacts, 'monsters', 'monster_repository.json'), '{}', 'utf8');
+  await writeFile(path.join(artifacts, 'pets', 'pet_repository.json'), '{}', 'utf8');
   await mkdir(path.join(artifacts, 'audit'), { recursive: true });
   await writeFile(path.join(artifacts, 'audit', 'pipeline_report.json'), JSON.stringify({
     sourceMap: 'C:\\Users\\developer\\private-map.w3x',

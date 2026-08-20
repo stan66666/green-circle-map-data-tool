@@ -6,6 +6,7 @@ import {
   Bug,
   Home,
   Map,
+  PawPrint,
   ScanSearch,
   Settings,
   Shield,
@@ -19,6 +20,7 @@ export type RouteId =
   | 'hero-towers'
   | 'classified-towers'
   | 'monsters'
+  | 'pets'
   | 'comparison'
   | 'import-export'
   | 'backup'
@@ -37,6 +39,7 @@ export const appRoutes: AppRoute[] = [
   { id: 'hero-towers', label: '英雄塔管理', icon: Swords },
   { id: 'classified-towers', label: '分类塔数据', icon: Boxes },
   { id: 'monsters', label: '怪物数据', icon: Bug },
+  { id: 'pets', label: '宠物数据', icon: PawPrint },
   { id: 'comparison', label: '数据对比', icon: ArrowLeftRight },
   { id: 'import-export', label: '解析检查', icon: ScanSearch },
   { id: 'backup', label: '备份恢复', icon: DatabaseBackup },

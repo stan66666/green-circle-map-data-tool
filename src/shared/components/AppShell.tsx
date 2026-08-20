@@ -19,8 +19,8 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
   const loading = useMapsStore((state) => state.loading);
   const latestMap = summary?.recentMaps[0];
   const activeLabel = appRoutes.find((route) => route.id === activeRoute)?.label ?? '数据仓库';
-  const dataRoutes = appRoutes.slice(0, 7);
-  const utilityRoutes = appRoutes.slice(7);
+  const dataRoutes = appRoutes.slice(0, 8);
+  const utilityRoutes = appRoutes.slice(8);
 
   const renderRoutes = (routes: typeof appRoutes, indexOffset = 0) =>
     routes.map((route, routeIndex) => {

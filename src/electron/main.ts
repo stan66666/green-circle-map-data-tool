@@ -25,6 +25,7 @@ import { refreshPackagedMapArtifacts } from '../modules/maps/services/packaged-a
 import { synchronizePackagedBaseline } from '../modules/maps/services/packaged-map-role-service.js';
 import { ComparisonService } from '../modules/comparison/services/comparison-service.js';
 import { MonsterDataService } from '../modules/monsters/services/monster-data-service.js';
+import { PetDataService } from '../modules/pets/services/pet-data-service.js';
 import { ClassifiedTowerService } from '../modules/classified-towers/services/classified-tower-service.js';
 import { BackupService } from '../modules/backup/services/backup-service.js';
 import { registerComparisonIpc } from './ipc/comparison-ipc.js';
@@ -34,6 +35,7 @@ import { registerMapIpc } from './ipc/maps-ipc.js';
 import { registerMapArtifactsIpc } from './ipc/map-artifacts-ipc.js';
 import { registerTowerPlayerProfilesIpc } from './ipc/tower-player-profiles-ipc.js';
 import { registerMonsterIpc } from './ipc/monsters-ipc.js';
+import { registerPetsIpc } from './ipc/pets-ipc.js';
 import { registerClassifiedTowersIpc } from './ipc/classified-towers-ipc.js';
 import { registerWindowControlsIpc } from './ipc/window-controls-ipc.js';
 import { registerBackupIpc } from './ipc/backup-ipc.js';
@@ -245,6 +247,7 @@ app.whenReady().then(async () => {
         comparisonService.assertMapReadyForComparison(map),
     });
     const monsterDataService = new MonsterDataService(repository);
+    const petDataService = new PetDataService(repository);
     const classifiedTowerService = new ClassifiedTowerService(repository);
     const backupService = new BackupService({
       database,
@@ -283,6 +286,11 @@ app.whenReady().then(async () => {
       ipc: ipcMain,
       service: monsterDataService,
       log: (entry) => console.error('[monsters-ipc]', entry),
+    });
+    registerPetsIpc({
+      ipc: ipcMain,
+      service: petDataService,
+      log: (entry) => console.error('[pets-ipc]', entry),
     });
     registerClassifiedTowersIpc({
       ipc: ipcMain,

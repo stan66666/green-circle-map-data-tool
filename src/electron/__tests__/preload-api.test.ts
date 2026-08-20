@@ -31,6 +31,8 @@ describe('预加载桥接', () => {
     await api.comparison.compare({ baselineMapId: 'map-old', currentMapId: 'map-new' });
     await api.monsters.listMaps();
     await api.monsters.getMapData('map-1');
+    await api.pets.listMaps();
+    await api.pets.getMapData('map-1');
     await api.classifiedTowers.listMaps();
     await api.classifiedTowers.getMapData('map-1');
     await api.backup.list();
@@ -58,6 +60,8 @@ describe('预加载桥接', () => {
       ipcChannels.comparisonCompare,
       ipcChannels.monstersListMaps,
       ipcChannels.monstersGetMapData,
+      ipcChannels.petsListMaps,
+      ipcChannels.petsGetMapData,
       ipcChannels.classifiedTowersListMaps,
       ipcChannels.classifiedTowersGetMapData,
       ipcChannels.backupList,
@@ -74,10 +78,12 @@ describe('预加载桥接', () => {
       'mapArtifacts',
       'comparison',
       'monsters',
+      'pets',
       'classifiedTowers',
       'backup',
     ]);
     expect(Object.keys(api.monsters)).toEqual(['listMaps', 'getMapData']);
+    expect(Object.keys(api.pets)).toEqual(['listMaps', 'getMapData']);
     expect(Object.keys(api.classifiedTowers)).toEqual(['listMaps', 'getMapData']);
   });
 });

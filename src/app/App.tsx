@@ -5,6 +5,7 @@ import { MapsPage } from '@/modules/maps/pages/MapsPage.js';
 import { GrowthTowersPage } from '@/modules/growth-towers/pages/GrowthTowersPage.js';
 import { HeroTowersPage } from '@/modules/hero-towers/pages/HeroTowersPage.js';
 import { MonsterDataPage } from '@/modules/monsters/pages/MonsterDataPage.js';
+import { PetDataPage } from '@/modules/pets/pages/PetDataPage.js';
 import { ClassifiedTowersPage } from '@/modules/classified-towers/pages/ClassifiedTowersPage.js';
 import { ComparisonPage } from '@/modules/comparison/pages/ComparisonPage.js';
 import { InterfaceSettingsPage } from '@/modules/settings/pages/InterfaceSettingsPage.js';
@@ -63,6 +64,8 @@ export function App() {
         return <ClassifiedTowersPage />;
       case 'monsters':
         return <MonsterDataPage />;
+      case 'pets':
+        return <PetDataPage />;
       case 'comparison':
         return <ComparisonPage />;
       case 'import-export':

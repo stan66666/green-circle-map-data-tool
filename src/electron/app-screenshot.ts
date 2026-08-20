@@ -54,6 +54,7 @@ const defaultWaitText: Record<ScreenshotRoute, string> = {
   'hero-towers': '英雄塔管理',
   'classified-towers': '分类塔数据',
   monsters: '怪物数据',
+  pets: '宠物数据',
   comparison: '地图数据对比',
   'import-export': '解析检查',
   backup: '备份恢复',

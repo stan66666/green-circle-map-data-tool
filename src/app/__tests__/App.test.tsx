@@ -79,6 +79,10 @@ function installApi(overrides?: Partial<DesktopApi['maps']>) {
       listMaps: vi.fn(async () => ({ ok: true as const, data: [] })),
       getMapData: vi.fn(),
     },
+    pets: {
+      listMaps: vi.fn(async () => ({ ok: true as const, data: [] })),
+      getMapData: vi.fn(),
+    },
     classifiedTowers: {
       listMaps: vi.fn(async () => ({ ok: true as const, data: [] })),
       getMapData: vi.fn(),
@@ -136,6 +140,7 @@ describe('应用首页和导航', () => {
       '英雄塔管理',
       '分类塔数据',
       '怪物数据',
+      '宠物数据',
       '数据对比',
       '解析检查',
       '备份恢复',
@@ -183,6 +188,17 @@ describe('应用首页和导航', () => {
 
     expect(await screen.findByRole('heading', { name: '怪物数据' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: '新增对局' })).not.toBeInTheDocument();
+  });
+
+  it('宠物数据使用独立导航和页面', async () => {
+    installApi();
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: '宠物数据' }));
+
+    expect(await screen.findByRole('heading', { name: '宠物数据' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: '地图版本' })).toBeInTheDocument();
   });
 
   it('解析检查显示每个版本的真实发现数量和变化', async () => {

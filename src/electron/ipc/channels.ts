@@ -27,6 +27,8 @@ export const ipcChannels = {
   comparisonCompare: 'comparison:compare',
   monstersListMaps: 'monsters:list-maps',
   monstersGetMapData: 'monsters:get-map-data',
+  petsListMaps: 'pets:list-maps',
+  petsGetMapData: 'pets:get-map-data',
   classifiedTowersListMaps: 'classified-towers:list-maps',
   classifiedTowersGetMapData: 'classified-towers:get-map-data',
   backupList: 'backup:list',

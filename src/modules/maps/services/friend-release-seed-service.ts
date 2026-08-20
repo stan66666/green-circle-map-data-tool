@@ -113,6 +113,7 @@ async function isCompleteCandidate(
     path.join(mapRoot, 'artifacts', 'player_profiles', 'player_profiles.json'),
     path.join(mapRoot, 'artifacts', 'tower_database', 'index.json'),
     path.join(mapRoot, 'artifacts', 'monsters', 'monster_repository.json'),
+    path.join(mapRoot, 'artifacts', 'pets', 'pet_repository.json'),
   ].every(existsSync);
 }
 
