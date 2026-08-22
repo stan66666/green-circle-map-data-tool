@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { RefreshCw, Search } from 'lucide-react';
+import { PawPrint, RefreshCw, Search, Sparkles, Waves } from 'lucide-react';
 
 import { buildMapDisplayLabel } from '@/modules/maps/utils/map-display.js';
 import { MonsterAbilityDetails } from '../components/MonsterAbilityDetails.js';
@@ -17,6 +17,12 @@ const tabLabels: Record<MonsterViewTab, string> = {
   beastmaster: '兽王宝宝',
   fumo: '伏魔宝宝',
 };
+
+const tabIcons = {
+  waves: Waves,
+  beastmaster: PawPrint,
+  fumo: Sparkles,
+} satisfies Record<MonsterViewTab, typeof Waves>;
 
 function matches(value: string, search: string): boolean {
   return value.toLocaleLowerCase('zh-CN').includes(search.trim().toLocaleLowerCase('zh-CN'));
@@ -217,16 +223,13 @@ export function MonsterDataPage() {
 
   return (
     <section className="page monster-data-page">
-      <header className="page-header">
-        <div>
+      <header className="page-header monster-controls monster-page-header" aria-busy={state.loading}>
+        <div className="monster-page-identity">
           <p className="page-kicker">地图怪物仓库</p>
           <h1>怪物数据</h1>
         </div>
-      </header>
-
-      <section className="monster-controls" aria-busy={state.loading}>
-        <label>
-          <span>地图版本</span>
+        <label className="monster-map-picker">
+          <span className="sr-only">地图版本</span>
           <select value={state.selectedMapId} onChange={(event) => void state.selectMap(event.target.value)}>
             <option value="">请选择地图</option>
             {state.maps.map((map) => (
@@ -238,20 +241,25 @@ export function MonsterDataPage() {
           </select>
         </label>
         <div className="monster-tab-control" role="tablist" aria-label="怪物数据分类">
-          {(Object.keys(tabLabels) as MonsterViewTab[]).map((tab) => (
-            <button
-              aria-selected={state.activeTab === tab}
-              className={state.activeTab === tab ? 'is-active' : undefined}
-              key={tab}
-              onClick={() => state.setActiveTab(tab)}
-              role="tab"
-              type="button"
-            >
-              {tabLabels[tab]}
-            </button>
-          ))}
+          {(Object.keys(tabLabels) as MonsterViewTab[]).map((tab) => {
+            const TabIcon = tabIcons[tab];
+            return (
+              <button
+                aria-selected={state.activeTab === tab}
+                className={state.activeTab === tab ? 'is-active' : undefined}
+                data-tab={tab}
+                key={tab}
+                onClick={() => state.setActiveTab(tab)}
+                role="tab"
+                type="button"
+              >
+                <TabIcon aria-hidden="true" className="anime-tab-icon" size={16} />
+                <span>{tabLabels[tab]}</span>
+              </button>
+            );
+          })}
         </div>
-      </section>
+      </header>
 
       {state.error && (
         <div className="page-error monster-error" role="alert">
@@ -292,7 +300,7 @@ export function MonsterDataPage() {
             {state.activeTab === 'waves' && (
               <>
                 <label>
-                  <span>怪物范围</span>
+                  <span className="sr-only">怪物范围</span>
                   <select
                     aria-label="怪物范围"
                     value={state.waveScope}
@@ -303,7 +311,7 @@ export function MonsterDataPage() {
                   </select>
                 </label>
                 <label>
-                  <span>波次</span>
+                  <span className="sr-only">波次</span>
                   <select value={state.waveFilter} onChange={(event) => state.setWaveFilter(event.target.value)}>
                     <option value="">全部波次</option>
                     {Array.from({ length: state.data.summary.waveCount }, (_, index) => index + 1).map((wave) => (

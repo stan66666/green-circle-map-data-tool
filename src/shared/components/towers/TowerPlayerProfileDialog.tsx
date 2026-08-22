@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertTriangle, RefreshCw, X } from 'lucide-react';
+import { AlertTriangle, RefreshCw, Shield, Swords, X } from 'lucide-react';
 
 import type {
   TowerPlayerCategory,
@@ -13,6 +13,7 @@ import {
   compactSkillDescriptionText,
   splitHighlightedSkillNumbers,
 } from '@/shared/utils/compact-skill-description.js';
+import { getTowerPortraitUrl } from './tower-portraits.js';
 
 interface TowerIdentityForProfile {
   name: string;
@@ -372,19 +373,28 @@ export function TowerPlayerProfileDialog({
     () => new Set(displaySkills.flatMap(skillDisplayLines).map(displayTextKey)),
     [displaySkills],
   );
+  const portraitUrl = getTowerPortraitUrl(tower.internalId);
+  const ProfileIcon = category === 'hero' ? Swords : Shield;
 
   return createPortal(
     <div className="dialog-backdrop" role="presentation">
       <section
-        className="dialog-panel player-profile-dialog"
+        className={`dialog-panel player-profile-dialog player-profile-dialog-${category}`}
         role="dialog"
         aria-modal="true"
         aria-label={`${categoryLabel}详情`}
       >
         <header className="dialog-header player-profile-header">
-          <div>
-            <p>{tower.mapName} {tower.mapVersion}</p>
-            <h2>{profile?.towerName ?? (category === 'growth' ? tower.name.replace(/\s*(?:1\s*级|一级)$/u, '') : tower.name)}</h2>
+          <div className="player-profile-identity">
+            <span className="player-profile-portrait" aria-hidden="true">
+              {portraitUrl
+                ? <img src={portraitUrl} alt="" draggable="false" />
+                : <ProfileIcon size={26} />}
+            </span>
+            <div>
+              <p>{tower.mapName} {tower.mapVersion}</p>
+              <h2>{profile?.towerName ?? (category === 'growth' ? tower.name.replace(/\s*(?:1\s*级|一级)$/u, '') : tower.name)}</h2>
+            </div>
           </div>
           <button className="icon-button" type="button" aria-label="关闭详情" onClick={onClose}>
             <X size={18} />
@@ -412,40 +422,48 @@ export function TowerPlayerProfileDialog({
                 </div>
               )}
 
-              <section className="profile-overview" aria-labelledby="tower-overview-title">
-                <h3 id="tower-overview-title">塔本体</h3>
-                <dl className="profile-stat-grid">
-                  <Fact label="类型" value={profile.stats.type} />
-                  <Fact label="等级" value={profile.stats.level} />
-                  <Fact label="建造费用" value={profile.stats.cost} />
-                  <Fact label="生命值" value={profile.stats.life} />
-                  <Fact label="护甲" value={profile.stats.armor} />
-                  <Fact label="基础攻击" value={profile.stats.attack} />
-                  <Fact label="攻击类型" value={profile.stats.attackType} />
-                  <Fact label="攻击间隔" value={profile.stats.attackInterval} />
-                  <Fact label="射程" value={profile.stats.range} />
-                </dl>
-                <div className="profile-description">
-                  <strong>游戏内说明</strong>
-                  <p>{compactSkillDescriptionText(profile.stats.description)}</p>
-                </div>
-              </section>
+              <div className="profile-command-layout">
+                <section className="profile-overview" aria-labelledby="tower-overview-title">
+                  <div className="profile-panel-heading">
+                    <small>{category === 'hero' ? 'UNIT CORE' : 'TOWER CORE'}</small>
+                    <h3 id="tower-overview-title">塔本体</h3>
+                  </div>
+                  <dl className="profile-stat-grid">
+                    <Fact label="类型" value={profile.stats.type} />
+                    <Fact label="等级" value={profile.stats.level} />
+                    <Fact label="建造费用" value={profile.stats.cost} />
+                    <Fact label="生命值" value={profile.stats.life} />
+                    <Fact label="护甲" value={profile.stats.armor} />
+                    <Fact label="基础攻击" value={profile.stats.attack} />
+                    <Fact label="攻击类型" value={profile.stats.attackType} />
+                    <Fact label="攻击间隔" value={profile.stats.attackInterval} />
+                    <Fact label="射程" value={profile.stats.range} />
+                  </dl>
+                  <div className="profile-description">
+                    <strong>游戏内说明</strong>
+                    <p>{compactSkillDescriptionText(profile.stats.description)}</p>
+                  </div>
+                </section>
 
-              <section className="profile-skills" aria-labelledby="tower-skills-title">
-                <div className="profile-section-heading">
-                  <h3 id="tower-skills-title">技能</h3>
-                  <span>{displaySkills.length} 项</span>
-                </div>
-                {displaySkills.map((skill, index) => (
-                  <PlayerSkillSection
-                    skill={skill}
-                    category={category}
-                    index={index}
-                    profileDescriptionKeys={profileDescriptionKeys}
-                    key={`${skill.name}-${index}`}
-                  />
-                ))}
-              </section>
+                <section className="profile-skills" aria-labelledby="tower-skills-title">
+                  <div className="profile-section-heading">
+                    <div>
+                      <small>ABILITY ARCHIVE</small>
+                      <h3 id="tower-skills-title">技能档案</h3>
+                    </div>
+                    <span><b>{displaySkills.length}</b> 项</span>
+                  </div>
+                  {displaySkills.map((skill, index) => (
+                    <PlayerSkillSection
+                      skill={skill}
+                      category={category}
+                      index={index}
+                      profileDescriptionKeys={profileDescriptionKeys}
+                      key={`${skill.name}-${index}`}
+                    />
+                  ))}
+                </section>
+              </div>
             </>
           )}
         </div>

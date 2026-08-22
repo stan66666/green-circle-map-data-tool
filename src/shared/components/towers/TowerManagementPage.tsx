@@ -86,6 +86,11 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
               <strong>{props.categoryLabel}目录</strong>
             </div>
           </div>
+          <span className="tower-catalog-signal" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
           <span className="tower-catalog-count"><b>{props.towers.length}</b> 座</span>
         </header>
         <div className="tower-catalog-grid" role="list" aria-label={`${props.categoryLabel}目录`}>

@@ -1,0 +1,1443 @@
+/* Bright creature field guide. Scoped so minimal and technology remain untouched. */
+.app-shell.theme-anime {
+  --anime-navy: #173252;
+  --anime-navy-deep: #102640;
+  --anime-sky: #68bde8;
+  --anime-sky-soft: #dff3ff;
+  --anime-coral: #e95f68;
+  --anime-coral-deep: #b94250;
+  --anime-yellow: #f2c94c;
+  --anime-mint: #52bd9b;
+  --anime-panel: rgb(248 252 255 / 94%);
+  --anime-panel-raised: rgb(255 255 255 / 98%);
+  --anime-control: #ffffff;
+  --anime-line: #b8cce0;
+  --anime-line-strong: #7899b9;
+  --anime-text: #1c304d;
+  --anime-muted: #687e98;
+  --skin-bg: #eaf5fc;
+  --skin-surface: var(--anime-panel);
+  --skin-surface-raised: var(--anime-panel-raised);
+  --skin-control: var(--anime-control);
+  --skin-line: var(--anime-line);
+  --skin-line-strong: var(--anime-line-strong);
+  --skin-text: var(--anime-text);
+  --skin-muted: var(--anime-muted);
+  --skin-accent: var(--anime-coral);
+  --portal-bg: #f7fbff;
+  --portal-cell: #edf5fc;
+  --portal-control: #ffffff;
+  --portal-line: #b7ccdd;
+  --portal-text: var(--anime-text);
+  --portal-muted: #637991;
+  --portal-accent: var(--anime-coral-deep);
+  --portal-button: var(--anime-yellow);
+  --portal-button-text: var(--anime-navy-deep);
+  color: var(--anime-text);
+  color-scheme: light;
+}
+
+html[data-theme='anime'],
+html[data-theme='anime'] body,
+html[data-theme='anime'] #root,
+.theme-anime .workspace {
+  background: #eaf5fc !important;
+}
+
+.theme-anime .main-content {
+  color: var(--anime-text);
+  background:
+    linear-gradient(90deg, rgb(238 248 255 / 98%) 0%, rgb(240 249 255 / 94%) 49%, rgb(235 247 255 / 78%) 100%),
+    url('../../assets/anime-creature-archive.png') right center / cover fixed !important;
+}
+
+.theme-anime .main-content::before {
+  background-image:
+    linear-gradient(rgb(65 125 166 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(65 125 166 / 5%) 1px, transparent 1px),
+    radial-gradient(circle, rgb(233 95 104 / 10%) 0 2px, transparent 3px);
+  background-size: 36px 36px, 36px 36px, 110px 110px;
+  opacity: 0.52;
+}
+
+.theme-anime .main-content::after {
+  inset: 50px 0 0 250px !important;
+  background: url('../../assets/anime-creature-archive.png') right center / cover no-repeat !important;
+  opacity: 0.12 !important;
+  filter: brightness(1.34) saturate(1.05) !important;
+}
+
+.theme-anime .sidebar {
+  color: #f5f9ff;
+  background:
+    linear-gradient(180deg, rgb(24 55 89 / 98%), rgb(14 35 61 / 99%)),
+    url('../../assets/anime-creature-archive.png') 90% center / auto 100% no-repeat !important;
+  border-right: 1px solid #315b83;
+  box-shadow: 10px 0 28px rgb(24 56 88 / 18%);
+}
+
+.theme-anime .sidebar::after {
+  width: 4px;
+  background: linear-gradient(var(--anime-coral) 0 33%, var(--anime-yellow) 33% 66%, var(--anime-sky) 66%);
+  opacity: 0.82;
+}
+
+.theme-anime .brand {
+  border-bottom-color: rgb(255 255 255 / 15%);
+}
+
+.theme-anime .brand-mark {
+  color: var(--anime-navy-deep);
+  background: var(--anime-yellow);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #4b79a5, 0 8px 18px rgb(3 17 34 / 26%);
+}
+
+.theme-anime .brand-mark::after {
+  background: var(--anime-coral);
+  border: 2px solid #fff;
+}
+
+.theme-anime .brand strong {
+  color: #fff;
+}
+
+.theme-anime .brand small,
+.theme-anime .nav-section-label,
+.theme-anime .sidebar-status {
+  color: #b9d1e8;
+}
+
+.theme-anime .nav-button {
+  color: #d4e3f2;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.theme-anime .nav-button svg {
+  color: #9fc4e1 !important;
+}
+
+.theme-anime .nav-button:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 8%);
+  border-color: rgb(255 255 255 / 11%);
+}
+
+.theme-anime .nav-button.is-active {
+  color: #fff;
+  background: linear-gradient(100deg, var(--anime-coral), #d84e5b);
+  border-color: #ffabb1;
+  box-shadow: inset 5px 0 var(--anime-yellow), 0 7px 16px rgb(4 20 39 / 24%);
+}
+
+.theme-anime .nav-button.is-active svg {
+  color: #fff !important;
+}
+
+.theme-anime .nav-button.is-active::after {
+  background: var(--anime-yellow);
+  box-shadow: 0 0 8px rgb(242 201 76 / 58%);
+}
+
+.theme-anime .system-bar {
+  color: var(--anime-text);
+  background: rgb(250 253 255 / 94%);
+  border-bottom: 1px solid #bed1e2;
+  box-shadow: 0 7px 18px rgb(48 84 117 / 10%);
+  backdrop-filter: blur(18px) saturate(0.9);
+}
+
+.theme-anime .system-bar::before {
+  background: linear-gradient(90deg, var(--anime-coral), var(--anime-yellow) 48%, var(--anime-sky));
+  opacity: 0.72;
+}
+
+.theme-anime :is(.system-context strong, .system-status strong) {
+  color: var(--anime-text);
+}
+
+.theme-anime :is(.system-context small, .system-status small, .latest-map-status em) {
+  color: var(--anime-muted);
+}
+
+.theme-anime .system-online,
+.theme-anime .latest-map-status {
+  color: #27856a;
+}
+
+.theme-anime .page-header {
+  color: var(--anime-text);
+  background:
+    linear-gradient(105deg, rgb(255 255 255 / 98%), rgb(242 249 255 / 94%)),
+    url('../../assets/anime-creature-archive.png') 78% 56% / cover no-repeat !important;
+  border: 1px solid #b5cadf !important;
+  border-left: 6px solid var(--route-accent) !important;
+  border-radius: 8px;
+  box-shadow: 0 8px 0 rgb(91 130 164 / 8%), 0 16px 30px rgb(49 83 113 / 9%);
+  clip-path: none !important;
+}
+
+.theme-anime .page-header::before {
+  background: repeating-linear-gradient(90deg, var(--anime-yellow) 0 9px, transparent 9px 14px) !important;
+  opacity: 0.8;
+}
+
+.theme-anime .page-header::after {
+  background: linear-gradient(90deg, var(--anime-coral) 0 42%, var(--anime-yellow) 42% 69%, var(--anime-sky) 69%) !important;
+  box-shadow: none !important;
+}
+
+.theme-anime .page-header h1,
+.theme-anime .section-heading h2,
+.theme-anime .section-heading h3 {
+  color: var(--anime-text) !important;
+  text-shadow: none;
+}
+
+.theme-anime .page-kicker {
+  color: var(--anime-coral-deep) !important;
+}
+
+.theme-anime :is(
+  .content-section,
+  .table-section,
+  .tower-toolbar,
+  .comparison-controls,
+  .monster-controls,
+  .monster-filters,
+  .monster-summary,
+  .monster-rule-band,
+  .pet-wave-group,
+  .pet-monster-card,
+  .wave-monster-card,
+  .tower-comparison-module,
+  .comparison-overview,
+  .comparison-summary,
+  .announcement-audit,
+  .backup-safety-band,
+  .backup-list,
+  .theme-option,
+  .empty-state,
+  .project-intro-band
+) {
+  color: var(--anime-text) !important;
+  background: var(--anime-panel) !important;
+  border-color: var(--anime-line) !important;
+  border-radius: 8px;
+  box-shadow: 0 9px 22px rgb(48 84 117 / 9%), inset 0 1px #fff;
+  clip-path: none !important;
+}
+
+.theme-anime .section-heading {
+  color: var(--anime-text) !important;
+  background: linear-gradient(90deg, #e5f4ff, #f8fcff) !important;
+  border-bottom: 1px solid var(--anime-line) !important;
+  border-radius: 7px 7px 0 0;
+}
+
+.theme-anime .section-heading > svg {
+  color: var(--anime-coral);
+}
+
+.theme-anime :is(input, select, textarea),
+.theme-anime .tower-toolbar :is(input, select),
+.theme-anime .monster-controls select,
+.theme-anime .monster-filters :is(input, select) {
+  color: var(--anime-text) !important;
+  background: #fff !important;
+  border-color: #94b2cd !important;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 3px rgb(39 73 104 / 8%);
+  color-scheme: light !important;
+}
+
+.theme-anime :is(input, select, textarea):focus {
+  border-color: var(--anime-sky) !important;
+  box-shadow: 0 0 0 3px rgb(104 189 232 / 18%) !important;
+}
+
+.theme-anime :is(input, textarea)::placeholder {
+  color: #8295a9 !important;
+}
+
+.theme-anime .button-primary {
+  color: #fff !important;
+  background: linear-gradient(180deg, #f07179, var(--anime-coral)) !important;
+  border-color: #ffabb1 !important;
+  border-radius: 7px;
+  box-shadow: 0 4px 0 var(--anime-coral-deep), 0 7px 15px rgb(185 66 80 / 16%) !important;
+}
+
+.theme-anime .button-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f78289, #eb6670) !important;
+  transform: translateY(-1px);
+}
+
+.theme-anime :is(.button-secondary, .icon-button, .tower-profile-button) {
+  color: var(--anime-navy) !important;
+  background: linear-gradient(180deg, #fff, #edf6fd) !important;
+  border-color: #94b2cd !important;
+  border-radius: 7px;
+  box-shadow: 0 3px 0 #bfd1e0 !important;
+}
+
+.theme-anime :is(.button-secondary, .icon-button, .tower-profile-button):hover:not(:disabled) {
+  color: var(--anime-coral-deep) !important;
+  background: #fff !important;
+  border-color: var(--anime-coral) !important;
+}
+
+.theme-anime .metric-card,
+.theme-anime .metric-card:nth-child(n) {
+  color: var(--anime-text);
+  background: linear-gradient(145deg, #fff, #edf7ff) !important;
+  border: 1px solid #adc5da !important;
+  border-top: 4px solid var(--route-accent) !important;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgb(49 85 117 / 10%);
+}
+
+.theme-anime .metric-card::after {
+  border-color: rgb(104 189 232 / 14%);
+}
+
+.theme-anime :is(.metric-icon, .map-file-icon, .backup-row-icon) {
+  color: var(--anime-navy);
+  background: var(--anime-yellow);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #799dbd, 0 5px 12px rgb(48 83 113 / 16%);
+}
+
+.theme-anime .recent-map-list {
+  background: rgb(235 246 254 / 84%) !important;
+}
+
+.theme-anime .recent-map-row,
+.theme-anime .backup-row {
+  color: var(--anime-text);
+  background: #fff !important;
+  border-color: #b7cadb !important;
+  border-left: 5px solid var(--anime-sky) !important;
+  border-radius: 8px;
+  box-shadow: 0 5px 13px rgb(49 83 113 / 8%);
+}
+
+.theme-anime .recent-map-row:nth-child(3n + 2) {
+  border-left-color: var(--anime-yellow) !important;
+}
+
+.theme-anime .recent-map-row:nth-child(3n) {
+  border-left-color: var(--anime-coral) !important;
+}
+
+.theme-anime table {
+  color: var(--anime-text);
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+
+.theme-anime th {
+  color: #526b84 !important;
+  background: #dceefa !important;
+  border-color: #abc4d9 !important;
+}
+
+.theme-anime tbody tr,
+.theme-anime tbody tr:nth-child(even) {
+  background: transparent !important;
+}
+
+.theme-anime tbody td {
+  color: var(--anime-text) !important;
+  background: rgb(255 255 255 / 96%) !important;
+  border-top-color: #c0d2e1 !important;
+  border-bottom-color: #c0d2e1 !important;
+}
+
+.theme-anime tbody td:first-child {
+  border-left: 4px solid var(--route-accent) !important;
+  border-radius: 7px 0 0 7px;
+}
+
+.theme-anime tbody td:last-child {
+  border-right-color: #c0d2e1 !important;
+  border-radius: 0 7px 7px 0;
+}
+
+.theme-anime tbody tr:hover td {
+  background: #f1f9ff !important;
+  border-color: #8fb3d0 !important;
+}
+
+.theme-anime .tower-catalog-summary {
+  color: var(--anime-text);
+  background: linear-gradient(90deg, #fff, #eef8ff) !important;
+  border-color: #abc4d9 !important;
+  border-left: 5px solid var(--tower-role-accent) !important;
+  box-shadow: 0 7px 16px rgb(49 83 113 / 9%);
+}
+
+.theme-anime .tower-catalog-heading-icon,
+.theme-anime .tower-catalog-count {
+  color: var(--anime-navy) !important;
+  background: #e4f4ff !important;
+  border-color: #94b7d2 !important;
+}
+
+.theme-anime .tower-catalog-signal::before,
+.theme-anime .tower-catalog-signal::after {
+  background: linear-gradient(90deg, transparent, rgb(104 189 232 / 46%));
+}
+
+.theme-anime .tower-catalog-signal i:nth-child(1) { background: var(--anime-sky); }
+.theme-anime .tower-catalog-signal i:nth-child(2) { background: var(--anime-coral); }
+.theme-anime .tower-catalog-signal i:nth-child(3) { background: var(--anime-yellow); }
+
+.theme-anime .tower-catalog-card,
+.theme-anime .tower-catalog-card:nth-child(n) {
+  color: var(--anime-text);
+  background: linear-gradient(145deg, #fff, #f1f8fd) !important;
+  border: 1px solid #b5cadc !important;
+  border-top: 4px solid var(--tower-card-accent, var(--tower-role-accent)) !important;
+  border-radius: 8px;
+  box-shadow: 0 7px 16px rgb(49 83 113 / 9%);
+}
+
+.theme-anime .tower-catalog-card:hover {
+  background: #fff !important;
+  border-color: var(--tower-card-accent, var(--tower-role-accent)) !important;
+  box-shadow: 0 11px 22px rgb(49 83 113 / 15%);
+  transform: translateY(-2px);
+}
+
+.theme-anime .tower-catalog-name {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .tower-catalog-avatar {
+  background: #e9f4fb;
+  border: 3px solid #fff !important;
+  box-shadow: 0 0 0 2px #8facc4, 0 5px 11px rgb(49 83 113 / 16%) !important;
+  clip-path: none !important;
+}
+
+html[data-theme='anime'] .dialog-backdrop {
+  background: rgb(19 42 67 / 55%);
+  backdrop-filter: blur(6px);
+}
+
+html[data-theme='anime'] :is(.dialog-panel, .dialog-header, .dialog-actions, .player-profile-body) {
+  color: var(--anime-text) !important;
+  background: #f7fbff !important;
+  border-color: #9cb8cf !important;
+}
+
+html[data-theme='anime'] .dialog-panel {
+  border-radius: 10px;
+  box-shadow: 0 26px 72px rgb(24 52 82 / 34%);
+}
+
+html[data-theme='anime'] .player-profile-dialog > .dialog-header {
+  color: #fff !important;
+  background:
+    linear-gradient(90deg, rgb(20 54 91 / 94%), rgb(31 77 119 / 88%)),
+    url('../../assets/anime-creature-archive.png') right 38% / cover no-repeat !important;
+  border-color: #8eb4d2 !important;
+  border-bottom: 4px solid var(--anime-coral) !important;
+}
+
+html[data-theme='anime'] .player-profile-dialog {
+  --portal-bg: #f7fbff;
+  --portal-cell: #edf5fc;
+  --portal-control: #ffffff;
+  --portal-line: #b7ccdd;
+  --portal-text: #1c304d;
+  --portal-muted: #637991;
+  --portal-accent: #b94250;
+  --portal-button: #f2c94c;
+  --portal-button-text: #102640;
+}
+
+html[data-theme='anime'] .player-profile-dialog > .dialog-header :is(h2, p) {
+  color: #fff !important;
+}
+
+html[data-theme='anime'] .player-profile-dialog > :is(.player-profile-body, .dialog-actions) {
+  color: var(--anime-text) !important;
+  background: #f7fbff !important;
+  border-color: #b7ccdd !important;
+}
+
+html[data-theme='anime'] :is(.profile-overview, .player-skill-section, .profile-stat-grid > div, .skill-detail-grid > div, .skill-fact-grid > div, .skill-description) {
+  color: var(--anime-text) !important;
+  background: #fff !important;
+  border-color: #b7ccdd !important;
+}
+
+html[data-theme='anime'] .player-skill-section {
+  border-left-color: var(--anime-sky) !important;
+}
+
+html[data-theme='anime'] .player-skill-section:nth-of-type(even) {
+  border-left-color: var(--anime-coral) !important;
+}
+
+html[data-theme='anime'] .player-profile-dialog :is(.profile-panel-heading h3, .profile-section-heading h3) {
+  color: var(--anime-text) !important;
+}
+
+html[data-theme='anime'] .player-profile-dialog :is(.profile-panel-heading small, .profile-section-heading small) {
+  color: var(--anime-coral-deep) !important;
+}
+
+html[data-theme='anime'] .player-profile-dialog :is(.profile-stat-grid > div, .skill-detail-grid > div, .skill-fact-grid > div) {
+  color: #1c304d !important;
+  background: #edf5fc !important;
+  border-color: #b7ccdd !important;
+}
+
+html[data-theme='anime'] .player-profile-dialog :is(
+  .profile-stat-grid dt,
+  .skill-detail-grid dt,
+  .skill-fact-grid dt,
+  .profile-description > strong,
+  .skill-description > strong
+) {
+  color: #637991 !important;
+}
+
+html[data-theme='anime'] .player-profile-dialog :is(
+  .profile-stat-grid dd,
+  .skill-detail-grid dd,
+  .skill-fact-grid dd,
+  .profile-description,
+  .profile-description p,
+  .skill-description,
+  .skill-description p,
+  .skill-description span,
+  .skill-summary-list,
+  .skill-summary-list li
+) {
+  color: #1c304d !important;
+}
+
+.theme-anime :is(.pet-wave-group, .pet-monster-card, .wave-monster-card) {
+  color: var(--anime-text) !important;
+  background: rgb(255 255 255 / 96%) !important;
+  border-color: #b7ccdd !important;
+}
+
+.theme-anime .pet-wave-heading {
+  color: var(--anime-navy);
+  background: #dff2ff !important;
+  border-color: #9ebbd2 !important;
+}
+
+.theme-anime :is(.monster-attack-list > div, .monster-ability-list > article, .monster-random-skill-list > article, .monster-talent-list > article, .pet-monster-facts > span) {
+  color: var(--anime-text) !important;
+  background: #f2f8fc !important;
+  border-color: #bfd1df !important;
+}
+
+.theme-anime .monster-summary strong {
+  color: var(--anime-coral-deep) !important;
+}
+
+.theme-anime .comparison-delta-up,
+.theme-anime .change-positive {
+  color: #18785d !important;
+}
+
+.theme-anime .comparison-delta-down,
+.theme-anime .change-negative {
+  color: #356ea4 !important;
+}
+
+/* Comparison content needs ink-like text on the bright field-guide canvas. */
+.theme-anime .comparison-page :is(
+  .comparison-map-field > label,
+  .comparison-overview,
+  .comparison-summary span,
+  .comparison-scope-note,
+  .actual-comparison-title p,
+  .announcement-empty,
+  .unannounced-changes p,
+  .tower-change-status > span
+) {
+  color: #465f79 !important;
+}
+
+.theme-anime .comparison-page :is(
+  .comparison-overview-main,
+  .comparison-change-field,
+  .comparison-old-value,
+  .comparison-new-value,
+  .comparison-magnitude-text,
+  .comparison-version-pair,
+  .tower-comparison-module h2,
+  .actual-comparison-title h2,
+  .unannounced-changes h3
+) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .comparison-page .comparison-old-value {
+  color: #536b83 !important;
+}
+
+.theme-anime .comparison-page .comparison-new-fragment {
+  color: #9f3341 !important;
+  background: #fff0f2 !important;
+  border-color: #d65f6c !important;
+}
+
+.theme-anime .comparison-page :is(.announcement-audit-header, .actual-comparison-title) {
+  color: var(--anime-text) !important;
+  background: linear-gradient(90deg, #e4f3fd, #f9fcff) !important;
+  border-color: #a9c3d8 !important;
+}
+
+.theme-anime .comparison-page .announcement-audit-header :is(h2, p) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .comparison-page :is(.announcement-audit-header svg, .actual-comparison-title > svg) {
+  color: var(--anime-coral-deep) !important;
+}
+
+.theme-anime .comparison-page .announcement-adjacent-warning {
+  color: #755400 !important;
+  background: #fff7d6 !important;
+  border-color: #d5b64d !important;
+}
+
+.theme-anime .comparison-page :is(.announcement-check, .unannounced-changes) {
+  color: var(--anime-text) !important;
+  background: #fff !important;
+  border-color: #bfd1df !important;
+}
+
+.theme-anime .comparison-page .announcement-check-main strong {
+  color: #203752 !important;
+}
+
+.theme-anime .comparison-page .announcement-check-index {
+  color: #24445f !important;
+  background: #e7f4fc !important;
+  border-color: #8db2cc !important;
+}
+
+.theme-anime .comparison-page .announcement-check-status {
+  color: #5b7087 !important;
+}
+
+.theme-anime .comparison-page .announcement-check-matched .announcement-check-status {
+  color: #18785d !important;
+}
+
+.theme-anime .comparison-page .announcement-check-mentioned_no_change .announcement-check-status {
+  color: #9a6400 !important;
+}
+
+.theme-anime .comparison-page .announcement-actual-changes span {
+  color: #465f79 !important;
+}
+
+.theme-anime .comparison-page .announcement-actual-changes strong {
+  color: #9f3341 !important;
+}
+
+.theme-anime .comparison-page .comparison-view-tabs {
+  padding: 5px;
+  background: rgb(248 252 255 / 96%) !important;
+  border: 2px solid #8eb1cd !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 rgb(103 139 171 / 20%);
+}
+
+.theme-anime .comparison-page .comparison-view-tabs button {
+  color: #45627e !important;
+  background: #e9f4fc !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px;
+}
+
+.theme-anime .comparison-page .comparison-view-tabs button:hover {
+  color: var(--anime-navy-deep) !important;
+  background: #fff !important;
+  border-color: #9dbbd2 !important;
+}
+
+.theme-anime .comparison-page .comparison-view-tabs button.is-active {
+  color: var(--anime-navy-deep) !important;
+  background: var(--anime-yellow) !important;
+  border-color: #c79b1f !important;
+  box-shadow: 0 3px 0 #b58a17 !important;
+}
+
+.theme-anime .comparison-page .comparison-change-navigator {
+  background: rgb(250 253 255 / 96%) !important;
+  border: 2px solid #99b8d0 !important;
+  border-left: 6px solid var(--anime-coral) !important;
+  border-radius: 8px;
+  box-shadow: 0 5px 0 rgb(103 139 171 / 17%);
+}
+
+.theme-anime .comparison-page :is(.comparison-change-scope-list button, .comparison-change-stepper button) {
+  color: #3e5c77 !important;
+  background: #edf6fc !important;
+  border-color: #9cb9cf !important;
+  border-radius: 6px;
+}
+
+.theme-anime .comparison-page :is(.comparison-change-scope-list button, .comparison-change-stepper button):not(:disabled):hover {
+  color: var(--anime-coral-deep) !important;
+  background: #fff !important;
+  border-color: var(--anime-coral) !important;
+}
+
+.theme-anime .comparison-page .comparison-change-scope-list button strong {
+  color: #24769c !important;
+}
+
+.theme-anime .comparison-page .comparison-change-scope-list button.is-active {
+  color: var(--anime-navy-deep) !important;
+  background: var(--anime-yellow) !important;
+  border-color: #c79b1f !important;
+  box-shadow: 0 3px 0 #b58a17;
+}
+
+.theme-anime .comparison-page .comparison-change-scope-list button.is-active strong {
+  color: var(--anime-navy-deep) !important;
+}
+
+.theme-anime .comparison-page .comparison-change-stepper > span {
+  color: #465f79 !important;
+}
+
+.theme-anime .comparison-page .comparison-summary {
+  overflow: hidden;
+  background: #fff !important;
+  border-color: #a8c0d4 !important;
+}
+
+.theme-anime .comparison-page .comparison-summary span {
+  color: #4b647c !important;
+  background: #f4f9fd !important;
+  border-color: #b9cddd !important;
+}
+
+.theme-anime .comparison-page .comparison-summary span:nth-child(even) {
+  background: #fff9e3 !important;
+}
+
+.theme-anime .comparison-page .comparison-summary strong {
+  color: var(--anime-navy-deep) !important;
+}
+
+.theme-anime .comparison-page .comparison-filters {
+  background: rgb(250 253 255 / 96%) !important;
+  border-color: #abc3d6 !important;
+}
+
+.theme-anime .comparison-page .comparison-filters button {
+  color: #3f5d78 !important;
+  background: #edf6fc !important;
+  border-color: #9cb9cf !important;
+  border-radius: 6px;
+}
+
+.theme-anime .comparison-page .comparison-filters button.is-active {
+  color: var(--anime-navy-deep) !important;
+  background: var(--anime-yellow) !important;
+  border-color: #c79b1f !important;
+  box-shadow: 0 3px 0 #b58a17;
+}
+
+.theme-anime .comparison-page .comparison-filters label {
+  color: #3f5d78 !important;
+}
+
+.theme-anime .comparison-page .comparison-filters input[type='checkbox'] {
+  accent-color: var(--anime-coral);
+}
+
+.theme-anime .comparison-page .tower-comparison-module,
+.theme-anime .comparison-page .tower-comparison-module.is-confirmed-change {
+  background: rgb(255 255 255 / 97%) !important;
+  border-color: #9fbcd3 !important;
+  border-left-color: var(--anime-coral) !important;
+  box-shadow: 0 7px 16px rgb(49 83 113 / 10%);
+}
+
+.theme-anime .comparison-page .tower-comparison-module > header,
+.theme-anime .comparison-page .tower-comparison-module.is-confirmed-change > header {
+  color: var(--anime-text) !important;
+  background: linear-gradient(90deg, #e8f4fc, #fff9e4) !important;
+  border-color: #aac2d5 !important;
+}
+
+.theme-anime .comparison-page .tower-comparison-module > header :is(h2, span) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .comparison-page .tower-comparison-module > header .tower-change-status strong {
+  color: #9f3341 !important;
+}
+
+.theme-anime .comparison-page .tower-comparison-module > header .tower-change-status span {
+  color: #536b83 !important;
+}
+
+.theme-anime .comparison-page :is(.comparison-table-wrap, .comparison-table) {
+  background: #fff !important;
+  border-color: #b5cadb !important;
+}
+
+.theme-anime .comparison-page .comparison-table th {
+  color: #3b5872 !important;
+  background: #e6f2fa !important;
+  border-color: #a9c2d6 !important;
+}
+
+.theme-anime .project-signature {
+  color: #fff !important;
+  background: var(--anime-coral) !important;
+  border-color: #ffabb1 !important;
+  box-shadow: 0 4px 0 var(--anime-coral-deep) !important;
+}
+
+.theme-anime .home-snake-game {
+  color: var(--anime-text);
+  background:
+    linear-gradient(90deg, rgb(248 252 255 / 91%), rgb(242 249 255 / 82%)),
+    url('../../assets/anime-creature-archive.png') right center / cover no-repeat !important;
+  border-color: #a9c2d7 !important;
+  box-shadow: 0 12px 28px rgb(49 83 113 / 13%);
+}
+
+.theme-anime :is(.home-snake-hud, .home-snake-stage, .home-snake-controls) {
+  color: var(--anime-text);
+  background: rgb(255 255 255 / 90%) !important;
+  border-color: #afc6d9 !important;
+}
+
+.theme-anime .theme-option.is-selected {
+  border-color: var(--anime-coral) !important;
+  box-shadow: 0 0 0 3px rgb(233 95 104 / 15%), 0 10px 22px rgb(49 83 113 / 13%);
+}
+
+.theme-anime .theme-selected-state {
+  color: #fff !important;
+  background: var(--anime-coral) !important;
+}
+
+/* Keep the bright field-guide surfaces readable when older dark-theme rules
+   assign pale text directly to nested labels. */
+.theme-anime :is(
+  .metric-card,
+  .home-intro,
+  .home-project-note,
+  .home-snake-game,
+  .tower-catalog-header,
+  .tower-catalog-summary,
+  .pet-monster-card,
+  .wave-monster-card
+) :is(h2, h3, h4, strong, b, dd, p, span) {
+  color: var(--anime-text);
+}
+
+.theme-anime :is(
+  .metric-card,
+  .home-intro,
+  .home-project-note,
+  .tower-catalog-header,
+  .tower-catalog-summary,
+  .pet-monster-card,
+  .wave-monster-card
+) :is(small, dt) {
+  color: var(--anime-muted) !important;
+}
+
+.theme-anime .pet-monster-card-heading > div:first-child > strong,
+.theme-anime .monster-attack-list :is(strong, span),
+.theme-anime .pet-monster-facts strong {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .pet-monster-card-heading > div:first-child > small,
+.theme-anime .monster-attack-list small,
+.theme-anime .pet-monster-facts small {
+  color: #637991 !important;
+}
+
+.theme-anime .wave-monster-capture.is-capturable {
+  color: #258469 !important;
+}
+
+.theme-anime :is(.home-snake-title, .home-snake-controls) :is(small, p) {
+  color: #637991 !important;
+}
+
+.theme-anime :is(.home-snake-title, .home-snake-controls, .home-snake-scoreboard) :is(strong, dd) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .project-intro-copy > small {
+  color: var(--anime-coral-deep) !important;
+}
+
+.theme-anime .project-intro-copy > strong {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .project-intro-copy > span {
+  color: #58718c !important;
+}
+
+.theme-anime .home-snake-scoreboard :is(dt, dd) {
+  color: #eaf7ff !important;
+}
+
+.theme-anime .home-snake-scoreboard dd {
+  color: var(--anime-yellow) !important;
+}
+
+.theme-anime .home-snake-overlay :is(strong, p) {
+  color: #f4fbff !important;
+}
+
+/* Adventure field-guide identity: inked outlines, collectible cards and
+   distinct category colors instead of a recolored command console. */
+.theme-anime .main-content {
+  background:
+    linear-gradient(90deg, rgb(234 246 255 / 94%) 0 54%, rgb(238 248 255 / 76%) 77%, rgb(232 245 255 / 54%) 100%),
+    url('../../assets/anime-creature-archive.png') right center / cover fixed !important;
+}
+
+.theme-anime .main-content::after {
+  opacity: 0.2 !important;
+  filter: brightness(1.16) saturate(1.22) !important;
+}
+
+.theme-anime .sidebar {
+  background:
+    linear-gradient(180deg, rgb(24 55 89 / 93%), rgb(14 35 61 / 97%)),
+    url('../../assets/anime-creature-archive.png') 82% center / auto 115% no-repeat !important;
+}
+
+.theme-anime .page-header {
+  background:
+    linear-gradient(90deg, #fff 0 48%, rgb(255 255 255 / 88%) 61%, rgb(255 255 255 / 22%) 100%),
+    url('../../assets/anime-creature-archive.png') right 38% / cover no-repeat !important;
+  border: 2px solid #7899b9 !important;
+  border-left: 7px solid var(--route-accent) !important;
+  box-shadow: 0 5px 0 #b8cce0, 0 16px 30px rgb(49 83 113 / 12%);
+}
+
+.theme-anime .page-header h1 {
+  font-weight: 900;
+}
+
+.theme-anime .classified-tower-controls {
+  color: var(--anime-text) !important;
+  background: rgb(255 255 255 / 96%) !important;
+  border: 2px solid #7899b9 !important;
+  border-radius: 8px;
+  box-shadow: 0 5px 0 #b8cce0, 0 12px 24px rgb(49 83 113 / 10%);
+}
+
+.theme-anime .classified-tower-controls label > span {
+  color: var(--anime-coral-deep) !important;
+  font-weight: 800;
+}
+
+.theme-anime .classified-tower-summary {
+  gap: 8px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none;
+}
+
+.theme-anime .classified-tower-summary > span {
+  color: var(--anime-text);
+  background: #fff;
+  border: 2px solid #7899b9 !important;
+  border-right: 2px solid #7899b9;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #b8cce0;
+}
+
+.theme-anime .classified-tower-summary > span:nth-child(1) {
+  background: #fff1f3;
+  border-color: #df7b86 !important;
+  box-shadow: 0 4px 0 #efb6bd;
+}
+
+.theme-anime .classified-tower-summary > span:nth-child(2) {
+  background: #fff9df;
+  border-color: #d2a936 !important;
+  box-shadow: 0 4px 0 #ead48f;
+}
+
+.theme-anime .classified-tower-summary > span:nth-child(3) {
+  background: #e9f8ff;
+  border-color: #65a9cf !important;
+  box-shadow: 0 4px 0 #aad5e9;
+}
+
+.theme-anime .classified-tower-summary > span:nth-child(4) {
+  background: #e9f8f2;
+  border-color: #52a98e !important;
+  box-shadow: 0 4px 0 #a6d8c8;
+}
+
+.theme-anime .classified-tower-summary :is(small, strong) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .classified-tower-summary small {
+  color: var(--anime-muted) !important;
+}
+
+.theme-anime .classified-group-heading {
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #173252, #254f78) !important;
+  border: 2px solid #7899b9 !important;
+  border-left: 7px solid var(--anime-yellow) !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #b8cce0;
+}
+
+.theme-anime .classified-group-heading :is(h2, span) {
+  color: #fff !important;
+}
+
+.theme-anime .classified-group-heading span {
+  padding: 2px 7px;
+  color: var(--anime-navy-deep) !important;
+  background: var(--anime-yellow);
+  border-radius: 4px;
+  font-weight: 800;
+}
+
+.theme-anime .classified-tower-card,
+.theme-anime .classified-interactions article {
+  position: relative;
+  overflow: hidden;
+  color: var(--anime-text) !important;
+  background: rgb(255 255 255 / 97%) !important;
+  border: 2px solid #7899b9 !important;
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 rgb(120 153 185 / 28%);
+}
+
+.theme-anime .classified-tower-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  content: '';
+  background: var(--anime-coral);
+}
+
+.theme-anime .classified-tower-card:nth-child(3n + 2)::before {
+  background: var(--anime-yellow);
+}
+
+.theme-anime .classified-tower-card:nth-child(3n)::before {
+  background: var(--anime-sky);
+}
+
+.theme-anime .classified-tower-card > header {
+  margin-top: 2px;
+  border-bottom: 1px dashed #a9bfd3;
+}
+
+.theme-anime .classified-tower-card :is(h3, p, b, span, strong) {
+  color: var(--anime-text);
+}
+
+.theme-anime .classified-tower-card h3 {
+  font-weight: 900;
+}
+
+.theme-anime .classified-tower-card > header > span {
+  color: var(--anime-coral-deep) !important;
+  background: #fff1f3;
+  border-color: #e2a2a9 !important;
+  font-weight: 800;
+}
+
+.theme-anime .classified-tower-level {
+  color: var(--anime-text) !important;
+  background: #eef7ff !important;
+  border: 1px solid #bfd2e2;
+  border-left: 5px solid var(--anime-sky) !important;
+  border-radius: 6px;
+}
+
+.theme-anime .classified-tower-level:nth-child(even) {
+  background: #fff8df !important;
+  border-left-color: var(--anime-yellow) !important;
+}
+
+.theme-anime .classified-tower-level > strong {
+  justify-self: start;
+  padding: 3px 7px;
+  color: #fff !important;
+  background: var(--anime-coral);
+  border-radius: 4px;
+}
+
+.theme-anime .classified-tower-level :is(span, small) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .classified-tower-level small {
+  color: var(--anime-muted) !important;
+}
+
+.theme-anime .classified-tower-skills {
+  border-top-color: #b8cce0;
+}
+
+.theme-anime .classified-tower-skill + .classified-tower-skill {
+  border-top: 1px dashed #a9bfd3;
+}
+
+.theme-anime .classified-tower-skill > header strong {
+  color: var(--anime-coral-deep) !important;
+  font-weight: 900;
+}
+
+.theme-anime .classified-tower-skill p b {
+  color: #a37a08 !important;
+}
+
+.theme-anime .classified-skill-facts > span {
+  padding: 3px 6px;
+  color: var(--anime-text) !important;
+  background: #e9f8f2;
+  border: 1px solid #a6d8c8;
+  border-radius: 4px;
+}
+
+.theme-anime .classified-skill-facts small {
+  color: #27856a !important;
+  font-weight: 800;
+}
+
+.theme-anime .classified-interactions article {
+  background: #fff9df !important;
+  border-left: 7px solid var(--anime-yellow) !important;
+}
+
+.theme-anime .classified-interactions article :is(strong, p) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .classified-interactions article :is(small, b) {
+  color: var(--anime-coral-deep) !important;
+}
+
+.theme-anime .monster-tab-control {
+  gap: 5px;
+  padding: 5px !important;
+  background: rgb(255 255 255 / 96%) !important;
+  border: 2px solid #7899b9 !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #b8cce0;
+}
+
+.monster-tab-control .anime-tab-icon {
+  display: none;
+}
+
+.theme-anime .monster-tab-control button .anime-tab-icon {
+  display: block;
+}
+
+.theme-anime .monster-tab-control button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--anime-text) !important;
+  background: #eef7ff !important;
+  border: 1px solid #b8cce0 !important;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.theme-anime .monster-tab-control button[data-tab='waves'] svg {
+  color: var(--anime-coral);
+}
+
+.theme-anime .monster-tab-control button[data-tab='beastmaster'] svg {
+  color: #b68a12;
+}
+
+.theme-anime .monster-tab-control button[data-tab='fumo'] svg {
+  color: #318baa;
+}
+
+.theme-anime .monster-tab-control button[data-tab='waves'].is-active {
+  color: #fff !important;
+  background: var(--anime-coral) !important;
+  border-color: var(--anime-coral-deep) !important;
+  box-shadow: 0 3px 0 #a73845;
+}
+
+.theme-anime .monster-tab-control button[data-tab='beastmaster'].is-active {
+  color: var(--anime-navy-deep) !important;
+  background: var(--anime-yellow) !important;
+  border-color: #b68a12 !important;
+  box-shadow: 0 3px 0 #b68a12;
+}
+
+.theme-anime .monster-tab-control button[data-tab='fumo'].is-active {
+  color: #fff !important;
+  background: #4fa9c8 !important;
+  border-color: #287896 !important;
+  box-shadow: 0 3px 0 #287896;
+}
+
+.theme-anime .monster-tab-control button.is-active svg {
+  color: currentColor !important;
+}
+
+.theme-anime .monster-summary > span:nth-child(3n + 1) {
+  background: #fff1f3 !important;
+}
+
+.theme-anime .monster-summary > span:nth-child(3n + 2) {
+  background: #fff9df !important;
+}
+
+.theme-anime .monster-summary > span:nth-child(3n) {
+  background: #e9f8ff !important;
+}
+
+.theme-anime .pet-wave-heading {
+  color: var(--anime-navy) !important;
+  background: linear-gradient(90deg, #dff2ff, #fff) !important;
+  border: 2px solid #8eb4d2 !important;
+  border-left: 7px solid var(--anime-coral) !important;
+  box-shadow: 0 3px 0 #c3d8e8;
+}
+
+.theme-anime .pet-monster-card,
+.theme-anime .wave-monster-card {
+  border: 2px solid #9fbad0 !important;
+  box-shadow: 4px 4px 0 rgb(120 153 185 / 22%);
+}
+
+/* The anime shell uses one continuous bright field-guide canvas. */
+.theme-anime .sidebar {
+  color: var(--anime-text);
+  background:
+    linear-gradient(180deg, rgb(249 253 255 / 88%), rgb(229 243 253 / 94%)),
+    url('../../assets/anime-creature-archive.png') 84% center / auto 112% no-repeat !important;
+  border-right: 2px solid #9fbad0;
+  box-shadow: 7px 0 20px rgb(49 83 113 / 12%);
+}
+
+.theme-anime .sidebar::after {
+  background: linear-gradient(var(--anime-coral) 0 34%, var(--anime-yellow) 34% 67%, var(--anime-sky) 67%);
+  opacity: 0.56;
+}
+
+.theme-anime .brand {
+  border-bottom-color: #b8cce0;
+}
+
+.theme-anime .brand strong {
+  color: var(--anime-navy-deep);
+}
+
+.theme-anime .brand small,
+.theme-anime .nav-section-label,
+.theme-anime .sidebar-status {
+  color: #58718c;
+}
+
+.theme-anime .nav-section-secondary,
+.theme-anime .sidebar-status {
+  border-color: #b8cce0;
+}
+
+.theme-anime .nav-button {
+  color: #365777;
+  background: rgb(255 255 255 / 34%);
+  border-color: transparent;
+}
+
+.theme-anime .nav-button svg {
+  color: #5688aa !important;
+}
+
+.theme-anime .nav-button:hover {
+  color: var(--anime-navy-deep);
+  background: rgb(255 255 255 / 80%);
+  border-color: #a9bfd3;
+}
+
+.theme-anime .nav-button.is-active {
+  color: #fff;
+  background: linear-gradient(100deg, var(--anime-coral), #d84e5b);
+  border-color: #c43f4d;
+  box-shadow: inset 5px 0 var(--anime-yellow), 0 5px 0 rgb(180 66 80 / 24%);
+}
+
+.theme-anime .nav-button.is-active svg {
+  color: #fff !important;
+}
+
+.theme-anime .nav-button::after {
+  color: #537fa3;
+}
+
+.theme-anime .nav-button.is-active::after {
+  color: var(--anime-yellow);
+}
+
+.theme-anime .sidebar-status strong {
+  color: #2a6181;
+}
+
+.theme-anime .sidebar-status .status-dot {
+  background: var(--anime-mint);
+  border-color: #298267;
+}
+
+.theme-anime .home-snake-game::before {
+  background: linear-gradient(90deg, rgb(247 252 255 / 84%), rgb(235 247 255 / 68%)) !important;
+}
+
+.theme-anime :is(.home-snake-hud, .home-snake-body, .home-snake-stage) {
+  color: var(--anime-text);
+  background: rgb(247 251 255 / 86%) !important;
+}
+
+.theme-anime .home-snake-scoreboard {
+  background: #fff !important;
+  border: 2px solid #7899b9;
+  box-shadow: 0 3px 0 #b8cce0;
+}
+
+.theme-anime .home-snake-scoreboard > div {
+  background: #eef7ff;
+  border-color: #b8cce0;
+}
+
+.theme-anime .home-snake-scoreboard > div:nth-child(even) {
+  background: #fff8df;
+}
+
+.theme-anime .home-snake-scoreboard :is(dt, dd) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .home-snake-scoreboard dd {
+  color: var(--anime-coral-deep) !important;
+}
+
+.theme-anime .home-snake-board-wrap {
+  background: #fff;
+  border-color: var(--anime-sky);
+  box-shadow: 7px 7px 0 var(--anime-yellow);
+}
+
+.theme-anime .home-snake-board-wrap .snakeBoard {
+  background-color: #eaf6ff !important;
+}
+
+.theme-anime .home-snake-board-wrap .snakeBoardCell {
+  border-color: #d1e5f3 !important;
+}
+
+.theme-anime .home-snake-overlay {
+  color: var(--anime-text);
+  background: rgb(250 253 255 / 96%) !important;
+  border: 1px solid #b8cce0;
+}
+
+.theme-anime .home-snake-overlay :is(strong, p) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime .home-snake-overlay p {
+  color: var(--anime-muted) !important;
+}
+
+.theme-anime .home-snake-controls {
+  color: var(--anime-text);
+  background: rgb(255 255 255 / 94%) !important;
+  border-color: #9fbad0;
+  box-shadow: 7px 7px 0 var(--anime-yellow);
+}
+
+html[data-theme='anime'] .player-profile-dialog > .dialog-header {
+  color: var(--anime-text) !important;
+  background:
+    linear-gradient(90deg, #fff 0 47%, rgb(255 255 255 / 86%) 64%, rgb(255 255 255 / 24%) 100%),
+    url('../../assets/anime-creature-archive.png') right 38% / cover no-repeat !important;
+  border-color: #9fbad0 !important;
+  border-bottom: 4px solid var(--anime-coral) !important;
+  box-shadow: inset 7px 0 var(--anime-coral), 0 4px 0 #b8cce0;
+}
+
+html[data-theme='anime'] .player-profile-dialog > .dialog-header :is(h2, p) {
+  color: var(--anime-text) !important;
+  text-shadow: none;
+}
+
+html[data-theme='anime'] .player-profile-dialog > .dialog-header::after {
+  background: repeating-linear-gradient(90deg, var(--anime-coral) 0 10px, var(--anime-sky) 10px 20px, var(--anime-yellow) 20px 30px);
+}
+
+html[data-theme='anime'] .player-profile-dialog .player-profile-portrait {
+  background: #fff;
+  border-color: #7899b9;
+  box-shadow: 0 3px 0 #b8cce0;
+}
+
+html[data-theme='anime'] .player-profile-dialog :is(.five-element-summary, .five-element-panel) {
+  color: var(--anime-text) !important;
+  background: #f4f9fd !important;
+  border-color: #b7ccdd !important;
+}
+
+html[data-theme='anime'] .player-profile-dialog .five-element-panel {
+  box-shadow: 0 3px 0 rgb(120 153 185 / 18%);
+}
+
+html[data-theme='anime'] .player-profile-dialog .five-element-panel :is(h5, li) {
+  color: var(--anime-text) !important;
+}
+
+html[data-theme='anime'] .player-profile-dialog .five-element-panel li + li {
+  border-color: #c9d9e6;
+}
+
+html[data-theme='anime'] .player-profile-dialog .five-element-upgrade {
+  color: #8a5d00 !important;
+  background: #fff4c8 !important;
+  border-color: #d4a92f !important;
+}
+
+html[data-theme='anime'] .player-profile-dialog .skill-full-description p {
+  color: var(--anime-text) !important;
+  background: #edf5fc !important;
+  border-color: var(--anime-sky) !important;
+}
+
+@media (max-width: 900px) {
+  .theme-anime .main-content::after {
+    opacity: 0.07 !important;
+  }
+}
