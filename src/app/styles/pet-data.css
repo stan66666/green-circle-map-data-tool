@@ -116,13 +116,16 @@
 .pet-tower-associations { padding: 0 0 16px; }
 .pet-tower-associations > header { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; color: var(--accent-secondary, #f4ba3d); }
 .pet-tower-associations > header h3 { margin: 0; font-size: 14px; }
-.pet-tower-associations > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pet-association-rules { display: grid; gap: 3px; margin: 0 0 9px; }
+.pet-association-rules p { margin: 0; color: var(--text-secondary); font-size: 11px; line-height: 1.45; }
+.pet-association-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .pet-tower-associations article { padding: 9px 11px; border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--surface-raised) 70%, transparent); }
 .pet-tower-associations article > header { display: flex; align-items: center; gap: 7px; }
 .pet-tower-associations article span { padding: 2px 5px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); font-size: 10px; }
 .pet-tower-associations article span[data-category='成长塔'] { border-color: color-mix(in srgb, var(--accent-secondary, #f4ba3d) 55%, transparent); color: var(--accent-secondary, #f4ba3d); }
 .pet-tower-associations article strong { color: var(--text-primary); }
 .pet-tower-associations article small { margin-left: auto; color: var(--text-muted); }
+.pet-association-activation { margin: 7px 0 0; color: var(--text-secondary); font-size: 11px; line-height: 1.45; }
 .pet-tower-associations article dl { display: grid; gap: 6px; margin: 8px 0 0; }
 .pet-tower-associations article dl div { display: grid; grid-template-columns: minmax(88px, 0.35fr) minmax(0, 1fr); gap: 8px; align-items: start; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--border) 72%, transparent); }
 .pet-tower-associations article dt { color: var(--accent-secondary, #f4ba3d); font-size: 12px; font-weight: 700; }
@@ -150,5 +153,5 @@
   .pet-candy-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pet-roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 210px; }
   .pet-header-summary { grid-template-columns: repeat(3, minmax(60px, 1fr)); }
-  .pet-tower-associations > div { grid-template-columns: 1fr; }
+  .pet-association-list { grid-template-columns: 1fr; }
 }

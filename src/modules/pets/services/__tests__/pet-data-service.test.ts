@@ -26,14 +26,16 @@ function document() {
       targetDeathChanceText: '每次使用有1/30概率使目标小精灵死亡，本次不升级',
       extraLevelChanceText: '升级后另有15%概率再升1级',
       heroEffectNote: '糖果只强化宠物本体技能。',
+      associationActivationNote: '商店宠物购买成功后立即启用固定联动。',
+      randomCaptureAssociationNote: '随机捕获时独立随机主塔联动。',
       stages: [{ level: '1级', randomChance: '20%', pity: '最多5次' }],
     },
     pets: [{
       order: 1, unitId: 'n037', abilityId: 'A0DJ', name: '浣熊', sourceType: '宠物商店',
       body: { health: '15', armorType: '抗性', armorValue: '0', moveSpeed: '100', attackDamage: '29-29', attackType: '通用', attackInterval: '0.6', attackRange: '300', attackTargets: '地面、敌人、空中' },
-      skillName: '重击', ordinaryTalentEffect: '25%概率眩晕2秒',
+      skillName: '重击', effectStageLabel: '普通天赋', ordinaryTalentEffect: '25%概率眩晕2秒',
       candyLevels: [{ level: '1级', effect: '25%概率眩晕2.5秒' }],
-      towerAssociations: [{ towerName: '天神塔', towerCategory: '成长塔', direction: '宠物强化塔', effect: '增加攻击上限', details: [{ label: '增加攻击上限', effect: '攻击上限额外增加：技能等级 × 80' }], needsManualReview: false, sourceFile: 'war3map.j', sourceItemId: 'I01Z' }],
+      towerAssociations: [{ towerName: '天神塔', towerCategory: '成长塔', direction: '宠物强化塔', effect: '增加攻击上限', activationCondition: '购买该宠物后立即生效，无需普通天赋或糖果升级', details: [{ label: '增加攻击上限', effect: '攻击上限额外增加：技能等级 × 80' }], needsManualReview: false, sourceFile: 'war3map.j', sourceItemId: 'I01Z' }],
       conditionalEffect: '', candyEnhancesLinkedHero: false, needsManualReview: false,
     }],
     audit: { petCount: 1, merchantPetCount: 1, randomPetCount: 0, manualReviewCount: 0 },
@@ -66,9 +68,11 @@ describe('宠物数据服务', () => {
     expect(maps[0]).toMatchObject({ status: 'ready', petCount: 1, mapVersion: 'V8.7.9' });
     expect(view.pets[0]).toMatchObject({
       name: '浣熊', skillName: '重击', sourceType: '宠物商店',
-      towerAssociations: [{ towerName: '天神塔', towerCategory: '成长塔', direction: '宠物强化塔', effect: '增加攻击上限', details: [{ label: '增加攻击上限', effect: '攻击上限额外增加：技能等级 × 80' }], needsManualReview: false }],
+      effectStageLabel: '普通天赋',
+      towerAssociations: [{ towerName: '天神塔', towerCategory: '成长塔', direction: '宠物强化塔', effect: '增加攻击上限', activationCondition: '购买该宠物后立即生效，无需普通天赋或糖果升级', details: [{ label: '增加攻击上限', effect: '攻击上限额外增加：技能等级 × 80' }], needsManualReview: false }],
     });
     expect(view.commonRules.maximumLevel).toBe(4);
+    expect(view.commonRules.associationActivationNote).toBe('商店宠物购买成功后立即启用固定联动。');
     expect(serialized).not.toContain('n037');
     expect(serialized).not.toContain('A0DJ');
     expect(serialized).not.toContain('sourceFile');

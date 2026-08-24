@@ -8,6 +8,7 @@
 )
 
 $ErrorActionPreference = "Stop"
+Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $reportRoot = Join-Path $projectRoot ".packaging\gate-reports"
 $auditRoot = Join-Path $projectRoot ".packaging\audits\project-data"

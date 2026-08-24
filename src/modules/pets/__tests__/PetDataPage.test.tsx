@@ -11,10 +11,11 @@ function installApi() {
       listMaps: vi.fn(async () => ({ ok: true as const, data: [{ mapId: 'map-1', mapName: '新地图', mapVersion: 'V8.7.9', fileModifiedAt: '2026-08-03T13:10:00.000Z', isLatest: true, status: 'ready' as const, petCount: 12 }] })),
       getMapData: vi.fn(async () => ({ ok: true as const, data: {
         pets: [
-          { key: '1-浣熊', portraitKey: '浣熊', name: '浣熊', sourceType: '宠物商店' as const, body: { health: '15', armorType: '抗性', armorValue: '0', moveSpeed: '100', attackDamage: '29-29', attackType: '通用', attackInterval: '0.6', attackRange: '300', attackTargets: '地面、敌人、空中' }, skillName: '重击', ordinaryTalentEffect: '普通攻击有25%概率眩晕2秒', candyLevels: [{ level: '1级', effect: '眩晕2.5秒' }, { level: '2级', effect: '眩晕3.5秒' }, { level: '3级', effect: '眩晕5秒' }, { level: 'MAX', effect: '眩晕8秒' }], towerAssociations: [{ towerName: '天神塔', towerCategory: '成长塔' as const, direction: '宠物强化塔' as const, effect: '增加攻击上限', details: [{ label: '增加攻击上限', effect: '攻击上限额外增加：技能等级 × 80' }], needsManualReview: false }, { towerName: '图腾', towerCategory: '英雄塔' as const, direction: '宠物强化塔' as const, effect: '提高普通攻击伤害下限', details: [{ label: '普通攻击伤害下限', effect: '当前70%时提高到76%' }], needsManualReview: false }], conditionalEffect: '', candyEnhancesLinkedHero: false as const, needsManualReview: false },
-          { key: '12-青蛙', portraitKey: '青蛙', name: '青蛙', sourceType: '随机宠物' as const, body: { health: '15', armorType: '抗性', armorValue: '0', moveSpeed: '100', attackDamage: '29-29', attackType: '通用', attackInterval: '0.5', attackRange: '300', attackTargets: '地面、敌人、空中' }, skillName: '腐蚀术', ordinaryTalentEffect: '降低140点护甲，持续120秒', candyLevels: [{ level: '1级', effect: '降低160点护甲' }, { level: '2级', effect: '降低180点护甲' }, { level: '3级', effect: '降低200点护甲' }, { level: 'MAX', effect: '降低240点护甲' }], towerAssociations: [], conditionalEffect: '', candyEnhancesLinkedHero: false as const, needsManualReview: false },
+          { key: '1-浣熊', portraitKey: '浣熊', name: '浣熊', sourceType: '宠物商店' as const, body: { attackEnabled: true, health: '15', armorType: '抗性', armorValue: '0', moveSpeed: '100', attackDamage: '29-29', attackType: '通用', attackInterval: '0.6', attackRange: '300', attackTargets: '地面、敌人、空中' }, skillName: '重击', effectStageLabel: '普通天赋', ordinaryTalentEffect: '普通攻击有25%概率眩晕2秒', candyLevels: [{ level: '1级', effect: '眩晕2.5秒' }, { level: '2级', effect: '眩晕3.5秒' }, { level: '3级', effect: '眩晕5秒' }, { level: 'MAX', effect: '眩晕8秒' }], towerAssociations: [{ towerName: '天神塔', towerCategory: '成长塔' as const, direction: '宠物强化塔' as const, effect: '增加攻击上限', activationCondition: '购买该宠物后立即生效，无需普通天赋或糖果升级', details: [{ label: '增加攻击上限', effect: '攻击上限额外增加：技能等级 × 80' }], needsManualReview: false }, { towerName: '图腾', towerCategory: '英雄塔' as const, direction: '宠物强化塔' as const, effect: '提高普通攻击伤害下限', activationCondition: '购买该宠物后立即生效，无需普通天赋或糖果升级', details: [{ label: '普通攻击伤害下限', effect: '当前70%时提高到76%' }], needsManualReview: false }], conditionalEffect: '', candyEnhancesLinkedHero: false as const, needsManualReview: false },
+          { key: '11-马', portraitKey: '马', name: '马', sourceType: '宠物商店' as const, body: { attackEnabled: false, health: '15', armorType: '抗性', armorValue: '0', moveSpeed: '350', attackDamage: '不攻击', attackType: '不攻击', attackInterval: '不攻击', attackRange: '不攻击', attackTargets: '不攻击' }, skillName: '金币补贴', ordinaryTalentEffect: '开启金币补贴：每2秒发放当前玩家数金币；重复获得不会翻倍', candyLevels: [{ level: '1级', effect: '本匹小马累计使全场每次补贴+1金币' }, { level: '2级', effect: '本匹小马累计使全场每次补贴+2金币' }, { level: '3级', effect: '本匹小马累计使全场每次补贴+3金币' }, { level: 'MAX', effect: '本匹小马累计使全场每次补贴+4金币' }], towerAssociations: [], conditionalEffect: '每次补贴 = 当前玩家数 + 全场小马糖果累计升级次数；金币发给杀敌数最后一名玩家。', candyEnhancesLinkedHero: false as const, needsManualReview: false },
+          { key: '12-青蛙', portraitKey: '青蛙', name: '青蛙', sourceType: '随机宠物' as const, body: { attackEnabled: true, health: '15', armorType: '抗性', armorValue: '0', moveSpeed: '100', attackDamage: '29-29', attackType: '通用', attackInterval: '0.5', attackRange: '300', attackTargets: '地面、敌人、空中' }, skillName: '腐蚀术', ordinaryTalentEffect: '降低140点护甲，持续120秒', candyLevels: [{ level: '1级', effect: '降低160点护甲' }, { level: '2级', effect: '降低180点护甲' }, { level: '3级', effect: '降低200点护甲' }, { level: 'MAX', effect: '降低240点护甲' }], towerAssociations: [], conditionalEffect: '', candyEnhancesLinkedHero: false as const, needsManualReview: false },
         ],
-        commonRules: { ordinaryTalentRequired: true, maximumLevel: 4, targetDeathChanceText: '每次使用有1/30概率使目标小精灵死亡，本次不升级', extraLevelChanceText: '升级成功后另有15%概率再升1级', heroEffectNote: '糖果只强化宠物本体技能，不提高英雄塔特效。', stages: [{ level: '未升级', randomChance: '首次必定成功', pity: '首次保底' }, { level: '1级', randomChance: '20%', pity: '最多5次' }, { level: '2级', randomChance: '10%', pity: '最多10次' }, { level: '3级', randomChance: '约5.88%', pity: '最多15次' }] },
+        commonRules: { ordinaryTalentRequired: true, maximumLevel: 4, targetDeathChanceText: '每次使用有1/30概率使目标小精灵死亡，本次不升级', extraLevelChanceText: '升级成功后另有15%概率再升1级', heroEffectNote: '糖果只强化宠物本体技能，不提高英雄塔特效。', associationActivationNote: '商店宠物购买成功后立即启用固定联动。', randomCaptureAssociationNote: '随机捕获成功时会独立随机1条主塔强化。', stages: [{ level: '未升级', randomChance: '首次必定成功', pity: '首次保底' }, { level: '1级', randomChance: '20%', pity: '最多5次' }, { level: '2级', randomChance: '10%', pity: '最多10次' }, { level: '3级', randomChance: '约5.88%', pity: '最多15次' }] },
         summary: { petCount: 12, merchantPetCount: 11, randomPetCount: 1, manualReviewCount: 0 },
       } })),
     },
@@ -41,6 +42,7 @@ describe('宠物数据页面', () => {
     expect(screen.getByText('图腾')).toBeInTheDocument();
     expect(screen.getByText('攻击上限额外增加：技能等级 × 80')).toBeInTheDocument();
     expect(screen.getByText('当前70%时提高到76%')).toBeInTheDocument();
+    expect(screen.getAllByText('购买该宠物后立即生效，无需普通天赋或糖果升级')).toHaveLength(2);
     expect(screen.getByRole('img', { name: '浣熊头像' })).toBeInTheDocument();
     for (const forbidden of ['war3map.j', 'n037', 'A0DJ', '来源文件', '行号']) {
       expect(view.container.textContent).not.toContain(forbidden);
@@ -58,5 +60,18 @@ describe('宠物数据页面', () => {
     expect(screen.getByText('降低240点护甲')).toBeInTheDocument();
     expect(screen.getByText('没有找到指定的英雄或成长塔关联')).toBeInTheDocument();
     expect(screen.queryByText('爆冰术')).not.toBeInTheDocument();
+  });
+
+  it('小马没有启用普通攻击时不显示残留武器配置', async () => {
+    const view = render(<PetDataPage />);
+    await screen.findByRole('button', { name: /马头像.*马/u });
+
+    await userEvent.click(screen.getByRole('button', { name: /马头像.*马/u }));
+
+    expect(screen.getAllByText('不攻击')).toHaveLength(5);
+    expect(view.container.textContent).not.toContain('不攻击秒');
+    expect(screen.getByText('开启金币补贴：每2秒发放当前玩家数金币；重复获得不会翻倍')).toBeInTheDocument();
+    expect(screen.getByText('本匹小马累计使全场每次补贴+4金币')).toBeInTheDocument();
+    expect(screen.getByText('每次补贴 = 当前玩家数 + 全场小马糖果累计升级次数；金币发给杀敌数最后一名玩家。')).toBeInTheDocument();
   });
 });

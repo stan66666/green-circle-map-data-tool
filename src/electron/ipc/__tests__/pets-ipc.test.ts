@@ -8,7 +8,7 @@ function harness() {
     listMaps: vi.fn(async () => []),
     getMapData: vi.fn(async () => ({
       pets: [],
-      commonRules: { ordinaryTalentRequired: true, maximumLevel: 4, targetDeathChanceText: '', extraLevelChanceText: '', heroEffectNote: '', stages: [] },
+      commonRules: { ordinaryTalentRequired: true, maximumLevel: 4, targetDeathChanceText: '', extraLevelChanceText: '', heroEffectNote: '', associationActivationNote: '', randomCaptureAssociationNote: '', stages: [] },
       summary: { petCount: 0, merchantPetCount: 0, randomPetCount: 0, manualReviewCount: 0 },
     })),
   };

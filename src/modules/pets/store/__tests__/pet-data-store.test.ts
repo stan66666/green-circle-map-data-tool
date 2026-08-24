@@ -6,8 +6,8 @@ const maps = [
   { mapId: 'map-old', mapName: '旧版', mapVersion: 'V8.7.8', fileModifiedAt: null, isLatest: false, status: 'not_ready' as const, petCount: 0 },
 ];
 const data = {
-  pets: [{ key: '1-浣熊', portraitKey: '浣熊', name: '浣熊', sourceType: '宠物商店' as const, body: { health: '15', armorType: '抗性', armorValue: '0', moveSpeed: '100', attackDamage: '29-29', attackType: '通用', attackInterval: '0.6', attackRange: '300', attackTargets: '地面、敌人、空中' }, skillName: '重击', ordinaryTalentEffect: '25%概率眩晕2秒', candyLevels: [], towerAssociations: [], conditionalEffect: '', candyEnhancesLinkedHero: false as const, needsManualReview: false }],
-  commonRules: { ordinaryTalentRequired: true, maximumLevel: 4, targetDeathChanceText: '', extraLevelChanceText: '', heroEffectNote: '', stages: [] },
+  pets: [{ key: '1-浣熊', portraitKey: '浣熊', name: '浣熊', sourceType: '宠物商店' as const, body: { attackEnabled: true, health: '15', armorType: '抗性', armorValue: '0', moveSpeed: '100', attackDamage: '29-29', attackType: '通用', attackInterval: '0.6', attackRange: '300', attackTargets: '地面、敌人、空中' }, skillName: '重击', effectStageLabel: '普通天赋', ordinaryTalentEffect: '25%概率眩晕2秒', candyLevels: [], towerAssociations: [], conditionalEffect: '', candyEnhancesLinkedHero: false as const, needsManualReview: false }],
+  commonRules: { ordinaryTalentRequired: true, maximumLevel: 4, targetDeathChanceText: '', extraLevelChanceText: '', heroEffectNote: '', associationActivationNote: '', randomCaptureAssociationNote: '', stages: [] },
   summary: { petCount: 12, merchantPetCount: 11, randomPetCount: 1, manualReviewCount: 0 },
 };
 

@@ -280,10 +280,19 @@ def _exact_tower_details(
 
     elif spec.unit_id == "n05P" and tower_name == "神牛":
         pet_bonus = _script_nonzero_decimal(script_text, r"set\s+G3\[[^]]+\]\s*=\s*([.\d]+)")
+        ordinary_talent_bonus = _script_nonzero_decimal(
+            script_text,
+            r"\$6E303550[\s\S]{0,180}?set\s+G3\[[^]]+\]\s*=\s*([.\d]+)",
+        )
         if pet_bonus is not None and "$41304949" in script_text and "$41304947" in script_text:
+            talent_suffix = (
+                f"；普通天赋后改为+{_plain_number(ordinary_talent_bonus)}"
+                if ordinary_talent_bonus is not None and ordinary_talent_bonus != pet_bonus
+                else ""
+            )
             details.extend((
-                _detail("神速升华", f"每次击杀的敏捷进度：技能等级 × 0.15 + {_plain_number(pet_bonus)}"),
-                _detail("神灵升华", f"每次击杀的智力进度：技能等级 × 0.25 + {_plain_number(pet_bonus)}"),
+                _detail("神速升华", f"购买后每次击杀的敏捷进度：技能等级 × 0.15 + {_plain_number(pet_bonus)}{talent_suffix}"),
+                _detail("神灵升华", f"购买后每次击杀的智力进度：技能等级 × 0.25 + {_plain_number(pet_bonus)}{talent_suffix}"),
             ))
 
     elif spec.unit_id == "n03A" and tower_name == "战神":
@@ -325,6 +334,22 @@ def _exact_tower_details(
             details.append(_detail(
                 "攻击速度研究",
                 f"立即增加{_plain_number(levels)}级；每级+{_plain_number(per_level * 100)}%，合计+{_plain_number(levels * per_level * 100)}%攻击速度",
+            ))
+
+    elif spec.unit_id == "n03A" and tower_name == "风行塔":
+        attack_speed = _ability_decimal(ability_rows, "A059", "DataA1")
+        wind_binding = bool(re.search(
+            r"\$6E303431[\s\S]{0,100}?set\s+Wv\[[^]]+\]\s*=\s*GetConstructedStructure",
+            script_text,
+        ))
+        talent_link = bool(re.search(
+            r"\$6E303341[\s\S]{0,160}?UnitAddAbilityBJ\(\$41303539,Wv\[",
+            script_text,
+        ))
+        if attack_speed is not None and wind_binding and talent_link:
+            details.append(_detail(
+                "普通天赋联动",
+                f"当时已存在的风行塔增加{_plain_number(attack_speed * 100)}%攻击速度",
             ))
 
     elif spec.unit_id == "n039" and tower_name == "巫妖塔":
@@ -384,11 +409,24 @@ def _exact_tower_details(
 
     elif spec.unit_id == "n03J" and tower_name == "龙鹰":
         percent = re.search(r"宠物鹰增加随机技能(\d+)%伤害", auxiliary_text)
-        random_pool = "GetRandomInt(1,4)" in purchase_block and bool(re.search(r"set\s+\w+\[[^]]+\]\s*=\s*1", purchase_block))
+        random_slot = re.search(
+            r"set\s+(\w+)\s*=\s*GetRandomInt\(1,4\)",
+            purchase_block,
+        )
+        level_bonus = (
+            re.search(
+                rf"set\s+\w+\[{re.escape(random_slot.group(1))}\]\s*=\s*([.\d]+)",
+                purchase_block,
+            )
+            if random_slot else None
+        )
+        random_pool = random_slot is not None and level_bonus is not None
         if percent and random_pool:
             details.append(_detail(
                 "随机技能强化",
-                f"天雷、轰雷、引雷、激电中随机1个，伤害增加{percent.group(1)}%",
+                "天雷、轰雷、引雷、激电中随机1个，"
+                f"伤害计算等级额外+{_plain_number(Decimal(level_bonus.group(1)))}；"
+                f"游戏说明称伤害增加{percent.group(1)}%",
             ))
 
     elif spec.unit_id == "n05A" and tower_name == "邪冰":
@@ -420,7 +458,8 @@ def _exact_tower_details(
         if pet_bonus is not None and baseline is not None:
             details.append(_detail(
                 "命运",
-                f"每级触发最大攻击的概率由{_plain_number(baseline)}%提高到{_plain_number(baseline + pet_bonus)}%",
+                f"每级触发最大攻击的概率由{_plain_number(baseline)}%提高到"
+                f"{_plain_number(baseline + pet_bonus)}%",
             ))
 
     elif spec.unit_id == "n05B" and tower_name == "渔人":
@@ -435,14 +474,28 @@ def _exact_tower_details(
         purchase_increment = max(purchase_increments, key=lambda entry: entry[1], default=None)
         limit_variable = purchase_increment[0] if purchase_increment else "Go"
         purchase_limit = purchase_increment[1] if purchase_increment else None
+        purchase_count_limit_match = re.search(
+            r"if\s+(\w+)\s*<\s*(\d+)\s+then[\s\S]{0,100}?"
+            rf"set\s+{re.escape(limit_variable)}\s*=\s*{re.escape(limit_variable)}\s*\+",
+            purchase_block,
+        )
+        purchase_count_limit = (
+            Decimal(purchase_count_limit_match.group(2))
+            if purchase_count_limit_match else None
+        )
         talent_limit = _script_decimal(
             script_text,
             rf"\$6E303542[\s\S]{{0,160}}?set\s+{re.escape(limit_variable)}\s*=\s*{re.escape(limit_variable)}\s*\+\s*([.\d]+)",
         )
-        if chance is not None and purchase_limit is not None and talent_limit is not None:
+        if None not in (chance, purchase_limit, purchase_count_limit, talent_limit):
             details.extend((
-                _detail("召唤大鱼概率", f"概率阈值增加{_plain_number(chance)}个百分点"),
-                _detail("大鱼数量上限", f"拥有小鱼人时基础上限+{_plain_number(purchase_limit)}；普通天赋后再+{_plain_number(talent_limit)}"),
+                _detail("召唤大鱼概率", f"购买者的召唤概率阈值增加{_plain_number(chance)}个百分点"),
+                _detail(
+                    "大鱼数量上限",
+                    f"全场前{_plain_number(purchase_count_limit)}次获得小鱼人时，"
+                    f"每次使全局上限+{_plain_number(purchase_limit)}；"
+                    f"普通天赋再使全局上限+{_plain_number(talent_limit)}",
+                ),
             ))
 
     elif spec.unit_id == "n06G" and tower_name == "人马塔":
@@ -455,13 +508,63 @@ def _exact_tower_details(
             ))
             if "500.+I2R(Hj)*100." in script_text and "500.+(I2R(Hj)+100.)" in script_text:
                 details.append(_detail(
-                    "作用范围",
-                    "低阶段分支增加100，高阶段分支只增加1；地图内两处表达不一致，需要人工核对",
+                    "雷踏范围",
+                    "能量不超过9时增加100；能量超过9时增加1",
                 ))
 
     if details:
         return details, any("需要人工核对" in detail["effect"] for detail in details)
     return [_detail("具体效果", "具体数值未找到，需要人工核对")], True
+
+
+def _association_activation_condition(
+    spec: PetSpec,
+    tower_name: str,
+    direction: str,
+    script_text: str,
+) -> str:
+    if direction == "英雄强化宠物":
+        return "场上有鬼英雄，并给小鬼开启普通天赋时生效"
+    if spec.unit_id == "n037" and tower_name == "天神塔":
+        return "购买浣熊后立即作用于购买者的天神塔；无需普通天赋或糖果升级"
+    if spec.unit_id == "n037" and tower_name == "图腾":
+        return "购买浣熊后立即改变全场图腾的随机伤害下限；无需普通天赋或糖果升级"
+    if spec.unit_id == "n038" and tower_name == "风行塔":
+        return "购买海龟后立即作用于购买者的风行塔；无需普通天赋或糖果升级"
+    if spec.unit_id == "n05P" and tower_name == "神牛":
+        return "购买小牛后立即获得基础加成；普通天赋会把联动加成由0.03提高到0.06"
+    if spec.unit_id == "n03A" and tower_name == "战神":
+        return "购买小狼后立即把全场战神的狙击触发间隔改为1秒；无需普通天赋或糖果升级"
+    if spec.unit_id == "n03A" and tower_name == "狂狼塔":
+        return "购买小狼后立即给购买者增加3级狂狼攻击速度研究；无需普通天赋或糖果升级"
+    if spec.unit_id == "n03A" and tower_name == "风行塔":
+        return "给小狼开启普通天赋时生效；当时必须已有风行塔，未找到后建补发链路"
+    if spec.unit_id == "n039" and tower_name == "巫妖塔":
+        return "购买小鬼后立即作用于购买者的巫妖塔；无需普通天赋或糖果升级"
+    if spec.unit_id == "n03E" and tower_name == "先知":
+        return "购买企鹅后立即作用于购买者的先知；无需普通天赋或糖果升级"
+    if spec.unit_id == "n03J" and tower_name in {"炼金", "幻影"}:
+        return f"购买鹰后立即作用于购买者的{tower_name}；无需普通天赋或糖果升级"
+    if spec.unit_id == "n03J" and tower_name == "龙鹰":
+        return "购买鹰时从全场龙鹰的4个候选技能中随机强化1个；无需普通天赋或糖果升级"
+    if spec.unit_id == "n05A" and tower_name == "邪冰":
+        return "购买绵羊后，已有的究极闪冰术召唤物立即强化；以后新召唤物也会读取该强化；无需普通天赋或糖果升级"
+    if spec.unit_id == "n05A" and tower_name == "图腾":
+        has_build_reapply = bool(re.search(
+            r"set\s+R4\s*=\s*GetLastCreatedUnit\(\)[\s\S]{0,240}?"
+            r"UnitAddAbilityBJ\(\$41305230,R4\)",
+            script_text,
+        ))
+        if has_build_reapply:
+            return "获得绵羊联动后，当前及以后建造的图腾都会获得9%攻击速度；无需普通天赋或糖果升级"
+        return "获得绵羊联动时必须已有图腾；只强化当时的图腾，未找到后建图腾补发；无需普通天赋或糖果升级"
+    if spec.unit_id == "n05A" and tower_name == "先知":
+        return "购买绵羊后立即作用于购买者的先知；无需普通天赋或糖果升级"
+    if spec.unit_id == "n05B" and tower_name == "渔人":
+        return "购买者立即获得召唤概率加成；全场仅前2次获得小鱼人各增加2个全局上限；普通天赋再增加1个全局上限"
+    if spec.unit_id == "n06G" and tower_name == "人马塔":
+        return "购买马后立即生效；伤害倍率只作用于购买者的人马塔，雷踏范围为全场共享；无需普通天赋或糖果升级"
+    return "购买该宠物后立即生效，无需普通天赋或糖果升级"
 
 
 def build_tower_associations(
@@ -488,6 +591,9 @@ def build_tower_associations(
             "towerCategory": link.tower_category,
             "direction": "宠物强化塔",
             "effect": "、".join(detail["label"] for detail in details),
+            "activationCondition": _association_activation_condition(
+                spec, link.tower_name, "宠物强化塔", script_text,
+            ),
             "details": details,
             "needsManualReview": needs_manual_review,
             "sourceFile": "war3map.j",
@@ -505,8 +611,30 @@ def build_tower_associations(
                 "towerCategory": "英雄塔",
                 "direction": "宠物强化塔",
                 "effect": "、".join(detail["label"] for detail in details),
+                "activationCondition": _association_activation_condition(
+                    spec, "先知", "宠物强化塔", script_text,
+                ),
                 "details": details,
                 "needsManualReview": needs_manual_review,
+                "sourceFile": "war3map.j",
+                "sourceItemId": "",
+            })
+
+    if spec.unit_id == "n03A":
+        details, needs_manual_review = _exact_tower_details(
+            spec, "风行塔", auxiliary_text, script_text, ability_rows, upgrade_rows,
+        )
+        if not needs_manual_review:
+            associations.append({
+                "towerName": "风行塔",
+                "towerCategory": "成长塔",
+                "direction": "宠物强化塔",
+                "effect": "、".join(detail["label"] for detail in details),
+                "activationCondition": _association_activation_condition(
+                    spec, "风行塔", "宠物强化塔", script_text,
+                ),
+                "details": details,
+                "needsManualReview": False,
                 "sourceFile": "war3map.j",
                 "sourceItemId": "",
             })
@@ -523,6 +651,9 @@ def build_tower_associations(
             "towerCategory": "英雄塔",
             "direction": "英雄强化宠物",
             "effect": "、".join(detail["label"] for detail in details),
+            "activationCondition": _association_activation_condition(
+                spec, "鬼", "英雄强化宠物", script_text,
+            ),
             "details": details,
             "needsManualReview": needs_manual_review,
             "sourceFile": "war3map.j",
@@ -682,6 +813,45 @@ def _script_pet_branch(script_text: str, unit_id: str) -> str:
     return tail[:end.start()] if end else tail[:3000]
 
 
+def _horse_subsidy_interval(script_text: str, candy_counter: str) -> Decimal | None:
+    payout_function = ""
+    for match in re.finditer(
+        r"function\s+(\w+)\s+takes\s+nothing\s+returns\s+nothing\n([\s\S]*?)\nendfunction",
+        script_text,
+    ):
+        body = match.group(2)
+        if not re.search(
+            rf"AdjustPlayerStateBJ\(\s*{re.escape(candy_counter)}\s*,\s*LeaderboardGetIndexedPlayerBJ\(",
+            body,
+        ):
+            continue
+        player_count = re.search(r"set\s+(\w+)\s*=\s*CountPlayersInForceBJ\(", body)
+        if not player_count:
+            continue
+        if not re.search(
+            rf"AdjustPlayerStateBJ\([^,]*\*\s*{re.escape(player_count.group(1))}\s*,\s*"
+            rf"LeaderboardGetIndexedPlayerBJ\(\s*{re.escape(player_count.group(1))}\s*,",
+            body,
+        ):
+            continue
+        payout_function = match.group(1)
+        break
+
+    if not payout_function:
+        return None
+    registration = re.search(
+        rf"TriggerRegisterTimerEventPeriodic\(\w+,\s*([.\d]+)\s*\)\s*\n"
+        rf"call\s+TriggerAddAction\(\w+,function\s+{re.escape(payout_function)}\)",
+        script_text,
+    )
+    if not registration:
+        return None
+    try:
+        return Decimal(registration.group(1))
+    except InvalidOperation:
+        return None
+
+
 def build_script_pet(spec: PetSpec, script_text: str) -> dict[str, Any]:
     branch = _script_pet_branch(script_text, spec.unit_id)
     if spec.formatter == "fish":
@@ -718,15 +888,33 @@ def build_script_pet(spec: PetSpec, script_text: str) -> dict[str, Any]:
                 "candyLevels": [{"level": label, "effect": "未找到"} for label in CANDY_LABELS],
                 "conditionalEffect": "该版本未找到马的糖果补贴递增链路，需要人工核对。",
             }
+        counter = match.group(1)
         step = int(match.group(2))
+        interval = _horse_subsidy_interval(script_text, counter)
+        if interval is None:
+            return {
+                "skillName": spec.skill_name,
+                "ordinaryTalentEffect": "未找到",
+                "candyLevels": [{"level": label, "effect": "未找到"} for label in CANDY_LABELS],
+                "conditionalEffect": "找到糖果递增值，但未找到金币结算周期或补贴对象，需要人工核对。",
+            }
+        interval_text = _plain_number(interval)
         return {
             "skillName": spec.skill_name,
-            "ordinaryTalentEffect": "普通天赋不增加糖果补贴",
+            "ordinaryTalentEffect": (
+                f"开启金币补贴：每{interval_text}秒发放当前玩家数金币；重复获得不会翻倍"
+            ),
             "candyLevels": [
-                {"level": label, "effect": f"每2秒补贴{value}金币"}
+                {
+                    "level": label,
+                    "effect": f"本匹小马累计使全场每次补贴+{value}金币",
+                }
                 for label, value in zip(CANDY_LABELS, (step, step * 2, step * 3, step * 4))
             ],
-            "conditionalEffect": "金币补贴为全局累计变量，多名玩家同时拥有时需要人工核对归属。",
+            "conditionalEffect": (
+                "每次补贴 = 当前玩家数 + 全场小马糖果累计升级次数；"
+                "金币发给杀敌数最后一名玩家。"
+            ),
         }
     raise ValueError(f"未支持的脚本宠物：{spec.name}")
 
@@ -740,7 +928,20 @@ def _body_stats(
     weapon = weapon_rows.get(spec.unit_id, {})
     forms = monster_builder.build_attack_forms(weapon)
     attack = forms[0] if forms else {}
+    try:
+        attack_enabled = bool(int(float(weapon.get("weapsOn", "0"))) & 1)
+    except ValueError:
+        attack_enabled = False
+    if not attack_enabled:
+        attack = {
+            "damage": "不攻击",
+            "attackType": "不攻击",
+            "interval": "不攻击",
+            "range": "不攻击",
+            "targetText": "不攻击",
+        }
     return {
+        "attackEnabled": attack_enabled,
         "health": _number(balance.get("HP", "")),
         "armorType": monster_builder.analyzer.DEF_TYPE_ZH.get(
             balance.get("defType", ""), balance.get("defType", "") or "未找到"
@@ -797,6 +998,14 @@ def _common_rules(script_text: str) -> dict[str, Any]:
         ),
         "scriptEvidenceComplete": complete,
         "heroEffectNote": "糖果只强化宠物本体技能，不提高宠物关联的英雄塔特效。",
+        "associationActivationNote": (
+            "商店宠物购买成功后会立即启用固定塔联动，不需要再开启宠物；"
+            "普通天赋只在页面明确标出的少数联动中追加效果。"
+        ),
+        "randomCaptureAssociationNote": (
+            "随机捕获成功时会从14种主塔强化中独立随机1种并立即生效，"
+            "与抓到的宠物外形不固定绑定。"
+        ),
     }
 
 
@@ -819,6 +1028,10 @@ def build_pet_records(
             effect = build_script_pet(spec, script_text)
             ability_present = "未找到" not in effect["ordinaryTalentEffect"]
         body = _body_stats(spec, balance_rows, weapon_rows)
+        if spec.unit_id == "n085":
+            effect["conditionalEffect"] = (
+                "捕获青蛙后，腐蚀术与爆冰术随机二选一；本页只统计腐蚀术分支。"
+            )
         tower_associations = build_tower_associations(
             spec, item_sections, auxiliary_text, script_text, ability_rows, upgrade_rows,
         )
@@ -830,6 +1043,11 @@ def build_pet_records(
             "sourceType": spec.source_type,
             "abilityId": spec.ability_id,
             "body": body,
+            "effectStageLabel": (
+                "购买后生效" if spec.unit_id == "n06G"
+                else "基础技能" if spec.unit_id in {"n05P", "n03A"}
+                else "普通天赋"
+            ),
             **effect,
             "towerAssociations": tower_associations,
             "candyEnhancesLinkedHero": False,

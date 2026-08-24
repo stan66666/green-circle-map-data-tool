@@ -12,6 +12,7 @@ export interface PetMapOption {
 }
 
 export interface PetBodyView {
+  attackEnabled: boolean;
   health: string;
   armorType: string;
   armorValue: string;
@@ -33,6 +34,7 @@ export interface PetTowerAssociationView {
   towerCategory: '英雄塔' | '成长塔';
   direction: '宠物强化塔' | '英雄强化宠物';
   effect: string;
+  activationCondition: string;
   details: PetTowerAssociationDetailView[];
   needsManualReview: boolean;
 }
@@ -49,6 +51,7 @@ export interface PetView {
   sourceType: '宠物商店' | '随机宠物';
   body: PetBodyView;
   skillName: string;
+  effectStageLabel: string;
   ordinaryTalentEffect: string;
   candyLevels: PetCandyLevelView[];
   towerAssociations: PetTowerAssociationView[];
@@ -69,6 +72,8 @@ export interface PetCommonRulesView {
   targetDeathChanceText: string;
   extraLevelChanceText: string;
   heroEffectNote: string;
+  associationActivationNote: string;
+  randomCaptureAssociationNote: string;
   stages: PetCandyStageView[];
 }
 

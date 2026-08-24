@@ -163,16 +163,16 @@ export function PetDataPage() {
                 <dl className="pet-body-facts">
                   <div><dt>生命</dt><dd>{selectedPet.body.health}</dd></div>
                   <div><dt>护甲</dt><dd>{`${selectedPet.body.armorType} ${selectedPet.body.armorValue}`}</dd></div>
-                  <div><dt>攻击</dt><dd>{selectedPet.body.attackDamage}</dd></div>
-                  <div><dt>攻击类型</dt><dd>{selectedPet.body.attackType}</dd></div>
-                  <div><dt>攻击间隔</dt><dd>{`${selectedPet.body.attackInterval}秒`}</dd></div>
-                  <div><dt>射程</dt><dd>{selectedPet.body.attackRange}</dd></div>
+                  <div><dt>攻击</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackDamage : '不攻击'}</dd></div>
+                  <div><dt>攻击类型</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackType : '不攻击'}</dd></div>
+                  <div><dt>攻击间隔</dt><dd>{selectedPet.body.attackEnabled ? `${selectedPet.body.attackInterval}秒` : '不攻击'}</dd></div>
+                  <div><dt>射程</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackRange : '不攻击'}</dd></div>
                   <div><dt>移动速度</dt><dd>{selectedPet.body.moveSpeed}</dd></div>
-                  <div><dt>攻击目标</dt><dd>{selectedPet.body.attackTargets}</dd></div>
+                  <div><dt>攻击目标</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackTargets : '不攻击'}</dd></div>
                 </dl>
 
                 <section className="pet-skill-summary">
-                  <span><Sparkles size={16} aria-hidden="true" />普通天赋</span>
+                  <span><Sparkles size={16} aria-hidden="true" />{selectedPet.effectStageLabel}</span>
                   <h3>{selectedPet.skillName}</h3>
                   <p>{selectedPet.ordinaryTalentEffect}</p>
                   {selectedPet.conditionalEffect && <aside>{selectedPet.conditionalEffect}</aside>}
@@ -180,8 +180,12 @@ export function PetDataPage() {
 
                 <section className="pet-tower-associations">
                   <header><Link2 size={16} aria-hidden="true" /><h3>关联英雄与塔</h3></header>
+                  <div className="pet-association-rules">
+                    <p>{state.data.commonRules.associationActivationNote}</p>
+                    <p>{state.data.commonRules.randomCaptureAssociationNote}</p>
+                  </div>
                   {selectedPet.towerAssociations.length > 0 ? (
-                    <div>
+                    <div className="pet-association-list">
                       {selectedPet.towerAssociations.map((association) => (
                         <article key={`${association.towerCategory}-${association.towerName}-${association.direction}`}>
                           <header>
@@ -189,6 +193,7 @@ export function PetDataPage() {
                             <strong>{association.towerName}</strong>
                             <small>{association.direction}</small>
                           </header>
+                          <p className="pet-association-activation">{association.activationCondition}</p>
                           <dl>
                             {association.details.map((detail) => (
                               <div key={`${detail.label}-${detail.effect}`}>

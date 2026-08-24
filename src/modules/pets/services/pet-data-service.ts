@@ -56,6 +56,7 @@ function record(value: unknown): Record<string, unknown> {
 function body(value: unknown): PetBodyView {
   const row = record(value);
   return {
+    attackEnabled: row.attackEnabled !== false,
     health: text(row.health, '未找到'),
     armorType: text(row.armorType, '未找到'),
     armorValue: text(row.armorValue, '未找到'),
@@ -89,6 +90,7 @@ function towerAssociations(value: unknown): PetTowerAssociationView[] {
       ? row.direction
       : null;
     const effect = text(row.effect);
+    const activationCondition = text(row.activationCondition, '生效条件未找到');
     const details: PetTowerAssociationDetailView[] = Array.isArray(row.details)
       ? row.details.flatMap((entry) => {
         const detail = record(entry);
@@ -98,7 +100,7 @@ function towerAssociations(value: unknown): PetTowerAssociationView[] {
       })
       : [];
     return towerName && towerCategory && direction && effect
-      ? [{ towerName, towerCategory, direction, effect, details, needsManualReview: row.needsManualReview === true }]
+      ? [{ towerName, towerCategory, direction, effect, activationCondition, details, needsManualReview: row.needsManualReview === true }]
       : [];
   });
 }
@@ -114,6 +116,7 @@ function pet(value: unknown, index: number): PetView {
     sourceType,
     body: body(row.body),
     skillName: text(row.skillName, '技能名称未找到'),
+    effectStageLabel: text(row.effectStageLabel, '普通天赋'),
     ordinaryTalentEffect: text(row.ordinaryTalentEffect, '普通天赋效果未找到'),
     candyLevels: candyLevels(row.candyLevels),
     towerAssociations: towerAssociations(row.towerAssociations),
@@ -144,6 +147,8 @@ function commonRules(value: unknown): PetCommonRulesView {
     targetDeathChanceText: text(row.targetDeathChanceText, '目标死亡概率未找到'),
     extraLevelChanceText: text(row.extraLevelChanceText, '跳级概率未找到'),
     heroEffectNote: text(row.heroEffectNote, '英雄联动规则未找到'),
+    associationActivationNote: text(row.associationActivationNote, '固定联动生效条件未找到'),
+    randomCaptureAssociationNote: text(row.randomCaptureAssociationNote, '随机捕获联动规则未找到'),
     stages: stages(row.stages),
   };
 }

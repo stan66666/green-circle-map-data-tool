@@ -4,6 +4,7 @@
 )
 
 $ErrorActionPreference = "Stop"
+Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $outputBase = [System.IO.Path]::GetFullPath((Join-Path $projectRoot $OutputRoot))
 $packagingRoot = [System.IO.Path]::GetFullPath((Join-Path $projectRoot ".packaging"))
