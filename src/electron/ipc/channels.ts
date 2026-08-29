@@ -33,5 +33,6 @@ export const ipcChannels = {
   classifiedTowersGetMapData: 'classified-towers:get-map-data',
   backupList: 'backup:list',
   backupCreate: 'backup:create',
+  backupDelete: 'backup:delete',
   backupRestore: 'backup:restore',
 } as const;

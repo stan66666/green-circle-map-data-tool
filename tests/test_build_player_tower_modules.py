@@ -1735,6 +1735,38 @@ endfunction
         self.assertEqual(levels[0]["descriptions"], ["造成100点伤害；持续3秒"])
         self.assertEqual(levels[1]["descriptions"], ["造成500点伤害；持续5秒"])
 
+    def test_mixed_quoted_level_descriptions_keep_every_level(self):
+        fields = {
+            "tip": "减防（等级 1）,减防（等级 2）,减防（等级max）",
+            "ubertip": '减少15点护甲,减少30点护甲,"减少200点护甲,造成8000点伤害"',
+        }
+
+        levels = self.builder.ability_level_records(
+            "A001", fields, "减防光环", mixed_quoted_slots=True
+        )
+
+        self.assertEqual([item["level_label"] for item in levels], ["1级", "2级", "满级"])
+        self.assertEqual(levels[2]["descriptions"], ["减少200点护甲；造成8000点伤害"])
+
+    def test_five_element_branches_are_discovered_with_source_levels(self):
+        ability_texts = {
+            "A001": {
+                "name": "=强化五行*木",
+                "tip": "木·强化（等级 1）,木·强化（等级 7）[Max五行塔],木·强化（等级max）",
+                "ubertip": "造成300点普通伤害,造成14700点普通伤害,造成30000点普通伤害",
+            },
+        }
+
+        branches = self.builder.five_element_branch_records(ability_texts)
+
+        self.assertEqual(len(branches), 1)
+        self.assertEqual(branches[0]["element"], "木")
+        self.assertEqual(branches[0]["name"], "强化五行")
+        self.assertEqual(
+            [item["level_label"] for item in branches[0]["_levels"]],
+            ["1级", "7级", "满级"],
+        )
+
     def test_player_level_damage_is_compact_and_chance_is_recognized(self):
         record = self.builder.make_skill_record(
             skill_key="A001",
@@ -1921,6 +1953,20 @@ endfunction
                         ),
                         map_directory.name,
                     )
+                    branches = five_element_skill.get("five_element_branches") or []
+                    self.assertEqual(len(branches), 10, map_directory.name)
+                    self.assertTrue(
+                        all(
+                            sum(branch["element"] == element for branch in branches) == 2
+                            for element in "金木水火土"
+                        ),
+                        map_directory.name,
+                    )
+                    for branch in branches:
+                        labels = [level["label"] for level in branch["levels"]]
+                        self.assertEqual(len(labels), len(set(labels)), map_directory.name)
+                        self.assertIn("1级", labels, map_directory.name)
+                        self.assertIn("满级", labels, map_directory.name)
                     activation_skill = next(
                         skill
                         for skill in tower["skills"]

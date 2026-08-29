@@ -33,6 +33,15 @@ export interface TowerPlayerSkill {
   probability: string;
   trigger: string;
   levels: TowerPlayerSkillLevel[];
+  fiveElementBranches?: TowerPlayerFiveElementBranch[];
+}
+
+export type TowerPlayerFiveElement = '金' | '木' | '水' | '火' | '土';
+
+export interface TowerPlayerFiveElementBranch {
+  element: TowerPlayerFiveElement;
+  name: string;
+  levels: TowerPlayerSkillLevel[];
 }
 
 export interface TowerPlayerSkillDetailRow {

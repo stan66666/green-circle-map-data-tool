@@ -17,6 +17,8 @@ export interface ScreenshotRequest {
   runHomeGame?: boolean;
   towerProfileName?: string;
   theme?: InterfaceTheme;
+  width?: number;
+  height?: number;
 }
 
 interface CapturedImage {
@@ -74,6 +76,21 @@ function argumentValue(argv: string[], name: string): string | null {
   return argv.find((argument) => argument.startsWith(prefix))?.slice(prefix.length) ?? null;
 }
 
+function optionalDimension(
+  argv: string[],
+  name: 'capture-width' | 'capture-height',
+  minimum: number,
+  maximum: number,
+): number | undefined {
+  const rawValue = argumentValue(argv, name);
+  if (rawValue === null) return undefined;
+  const value = Number(rawValue);
+  if (!Number.isInteger(value) || value < minimum || value > maximum) {
+    throw new Error(`截图尺寸无效：${name} 必须为 ${minimum}-${maximum} 的整数`);
+  }
+  return value;
+}
+
 export function parseScreenshotRequest(
   argv: string[],
   workingDirectory: string,
@@ -102,6 +119,8 @@ export function parseScreenshotRequest(
   const runComparison = argv.includes('--capture-run-comparison');
   const runHomeGame = argv.includes('--capture-start-home-game');
   const themeValue = argumentValue(argv, 'capture-theme');
+  const width = optionalDimension(argv, 'capture-width', 960, 2560);
+  const height = optionalDimension(argv, 'capture-height', 640, 1600);
   if (themeValue && themeValue !== 'minimal' && themeValue !== 'anime' && themeValue !== 'technology') {
     throw new Error(`截图主题无效：${themeValue}`);
   }
@@ -129,6 +148,8 @@ export function parseScreenshotRequest(
     ...(runHomeGame ? { runHomeGame: true } : {}),
     ...(towerProfileName ? { towerProfileName } : {}),
     ...(themeValue ? { theme: themeValue as InterfaceTheme } : {}),
+    ...(width ? { width } : {}),
+    ...(height ? { height } : {}),
   };
 }
 

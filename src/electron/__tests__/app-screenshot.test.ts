@@ -32,6 +32,28 @@ describe('Electron 应用内截图', () => {
     });
   });
 
+  it('允许在正式窗口最小尺寸范围内指定截图大小', () => {
+    expect(
+      parseScreenshotRequest(
+        [
+          'electron.exe',
+          '.',
+          '--capture-screenshot',
+          '--capture-width=960',
+          '--capture-height=640',
+        ],
+        'C:\\project',
+      ),
+    ).toMatchObject({ width: 960, height: 640 });
+
+    expect(() =>
+      parseScreenshotRequest(
+        ['electron.exe', '.', '--capture-screenshot', '--capture-width=959'],
+        'C:\\project',
+      ),
+    ).toThrow('截图尺寸无效');
+  });
+
   it('只允许塔管理页面打开首个塔档案', () => {
     expect(
       parseScreenshotRequest(

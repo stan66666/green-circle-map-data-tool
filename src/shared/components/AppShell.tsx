@@ -6,6 +6,7 @@ import { useMapsStore } from '@/modules/maps/store/maps-store.js';
 import { formatMapModifiedAt } from '@/modules/maps/utils/map-display.js';
 import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
 import { TechnologyCommandLayer } from './TechnologyCommandLayer.js';
+import { ThemeMotionLayer } from './ThemeMotionLayer.js';
 
 interface AppShellProps {
   activeRoute: RouteId;
@@ -22,14 +23,13 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
   const dataRoutes = appRoutes.slice(0, 8);
   const utilityRoutes = appRoutes.slice(8);
 
-  const renderRoutes = (routes: typeof appRoutes, indexOffset = 0) =>
-    routes.map((route, routeIndex) => {
+  const renderRoutes = (routes: typeof appRoutes) =>
+    routes.map((route) => {
       const Icon = route.icon;
       return (
         <button
           className={activeRoute === route.id ? 'nav-button is-active' : 'nav-button'}
           data-route={route.id}
-          data-tech-index={String(indexOffset + routeIndex + 1).padStart(2, '0')}
           key={route.id}
           onClick={() => onNavigate(route.id)}
           type="button"
@@ -59,7 +59,7 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
           <span className="nav-section-label">数据仓库</span>
           {renderRoutes(dataRoutes)}
           <span className="nav-section-label nav-section-secondary">系统工具</span>
-          {renderRoutes(utilityRoutes, dataRoutes.length)}
+          {renderRoutes(utilityRoutes)}
         </nav>
 
         <div className="sidebar-status">
@@ -119,12 +119,9 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
           </div>
         </header>
         <main className="main-content">
+          <ThemeMotionLayer activeRoute={activeRoute} theme={theme} />
           {theme === 'technology' && (
-            <TechnologyCommandLayer
-              activeRoute={activeRoute}
-              latestVersion={latestMap?.version ?? null}
-              mapCount={summary?.mapCount ?? 0}
-            />
+            <TechnologyCommandLayer />
           )}
           {children}
         </main>

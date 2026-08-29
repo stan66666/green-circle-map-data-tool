@@ -1,11 +1,26 @@
 ﻿param(
-    [string]$Version = "1.0.13",
-    [string]$OutputRoot = ".packaging\release"
+    [string]$Version = "",
+    [string]$OutputRoot = ".packaging\release",
+    [switch]$AllowDirtyWorktree
 )
 
 $ErrorActionPreference = "Stop"
 Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$packageMetadata = Get-Content -LiteralPath (Join-Path $projectRoot "package.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+$sourceVersion = [string]$packageMetadata.version
+if (-not $Version) {
+    $Version = $sourceVersion
+} elseif ($Version -ne $sourceVersion) {
+    throw "分享包版本 $Version 与 package.json 版本 $sourceVersion 不一致；请先更新唯一版本源"
+}
+$gitCommit = (& git -C $projectRoot rev-parse --verify HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or -not $gitCommit) {
+    throw "无法读取 Git 提交信息"
+}
+$gitBranch = (& git -C $projectRoot branch --show-current).Trim()
+$gitChanges = @(& git -C $projectRoot status --porcelain=v1 --untracked-files=all)
+$gitDirty = $gitChanges.Count -gt 0
 $outputBase = [System.IO.Path]::GetFullPath((Join-Path $projectRoot $OutputRoot))
 $packagingRoot = [System.IO.Path]::GetFullPath((Join-Path $projectRoot ".packaging"))
 $productName = "无聊的小工具"
@@ -21,7 +36,7 @@ if (-not $outputBase.StartsWith($packagingRoot, [System.StringComparison]::Ordin
     throw "输出目录必须位于项目 .packaging 目录内"
 }
 
-& (Join-Path $PSScriptRoot "release-gate.ps1") -Phase PrePackage | Out-Host
+& (Join-Path $PSScriptRoot "release-gate.ps1") -Phase PrePackage -AllowDirtyWorktree:$AllowDirtyWorktree | Out-Host
 if ($LASTEXITCODE -ne 0) {
     throw "分享包发布预检未通过，已停止打包"
 }
@@ -163,6 +178,9 @@ $builtAt = (Get-Date).ToUniversalTime().ToString("o")
     seedMapCount = $mapCount
     baselineVersion = [string]$seedReport.baselineVersion
     baselineHash = [string]$seedReport.baselineHash
+    gitCommit = $gitCommit
+    gitBranch = $gitBranch
+    gitDirty = $gitDirty
     builtAt = $builtAt
 } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $portableRoot "版本信息.json") -Encoding UTF8
 

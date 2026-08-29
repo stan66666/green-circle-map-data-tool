@@ -220,7 +220,7 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
                 and (monster.get("appearanceChance") or {}).get("status") != "exact"
             ]
 
-            self.assertEqual(manifest["parserVersion"], "35")
+            self.assertEqual(manifest["parserVersion"], "36")
             self.assertEqual(repository["schemaVersion"], 8)
             self.assertEqual(repository["mapSha256"], manifest["mapSha256"])
             self.assertEqual(missing, [])

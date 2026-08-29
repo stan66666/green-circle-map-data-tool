@@ -90,11 +90,15 @@
 .inspection-identity-changes .is-removed strong { color: #8ac6f1; }
 
 .backup-success { margin: 0 0 14px; }
+.backup-issues { margin-top: 14px; border: 1px solid color-mix(in srgb, #d89a42 56%, var(--border)); background: color-mix(in srgb, #d89a42 7%, var(--panel)); }
+.backup-issues .section-heading { color: color-mix(in srgb, #f4bd68 78%, var(--text)); }
+.backup-issue-row { grid-template-columns: 44px minmax(260px, 1fr) minmax(170px, auto) 110px; }
+.backup-issue-row .backup-row-icon { color: #e6a84d; border-color: rgb(230 168 77 / 42%); background: rgb(230 168 77 / 9%); }
 .backup-list { display: grid; }
 .backup-row {
   min-height: 70px;
   display: grid;
-  grid-template-columns: 38px minmax(230px, 1fr) 130px 110px 94px;
+  grid-template-columns: 38px minmax(230px, 1fr) 130px 110px auto;
   align-items: center;
   gap: 13px;
   padding: 10px 16px;
@@ -110,6 +114,8 @@
 .backup-row-main small { margin-top: 4px; overflow: hidden; color: #73827a; text-overflow: ellipsis; white-space: nowrap; }
 .backup-row > span > small { color: #7e8c85; }
 .backup-row > span > strong { margin-top: 3px; color: #dfe7e3; }
+.backup-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 7px; }
+.backup-delete-button { flex: 0 0 auto; }
 .backup-restore-dialog { width: min(520px, calc(100vw - 32px)); }
 .backup-restore-copy { padding: 20px; }
 .backup-restore-copy p { margin: 8px 0 0; color: #9aa8a1; line-height: 1.65; }
@@ -252,7 +258,7 @@ html[data-theme='anime'] #root { background: #0d0a12; }
   .theme-preview { min-height: 130px; border-right: 1px solid #303b36; border-bottom: 0; }
   .theme-selected-state { min-height: 100%; border-top: 0; border-left: 1px solid #2b3631; }
   .backup-row { grid-template-columns: 38px minmax(180px, 1fr) 110px 90px; }
-  .backup-row > button { grid-column: 2 / -1; justify-self: end; }
+  .backup-row-actions { grid-column: 2 / -1; justify-self: end; }
 }
 
 @media (max-width: 760px) {
@@ -261,8 +267,8 @@ html[data-theme='anime'] #root { background: #0d0a12; }
   .theme-preview { border-right: 0; border-bottom: 1px solid #303b36; }
   .theme-selected-state { border-top: 1px solid #2b3631; border-left: 0; }
   .backup-row { grid-template-columns: 36px minmax(0, 1fr); }
-  .backup-row > span:not(.backup-row-icon):not(.backup-row-main) { display: none; }
-  .backup-row > button { grid-column: 2; }
+  .backup-row > span:not(.backup-row-icon):not(.backup-row-main):not(.backup-row-actions) { display: none; }
+  .backup-row-actions { grid-column: 2; }
   .theme-anime .main-content::after { inset-left: 0; }
 }
 
@@ -565,6 +571,38 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   font-size: 14px;
 }
 
+.five-element-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.five-element-panel-heading h5 {
+  margin: 0;
+}
+
+.five-element-level-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #aebbb5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.five-element-level-select select {
+  min-width: 92px;
+  height: 32px;
+  padding: 0 28px 0 10px;
+  color: #edf3f0;
+  background: #111916;
+  border: 1px solid #52615b;
+  border-radius: 4px;
+  font: inherit;
+}
+
 .five-element-panel ul {
   display: grid;
   gap: 6px;
@@ -582,6 +620,40 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
 .five-element-panel li + li {
   padding-top: 6px;
   border-top: 1px solid #34403b;
+}
+
+.five-element-branch-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #45514b;
+}
+
+.five-element-branch-card {
+  min-width: 0;
+  padding: 9px 10px;
+  background: #141d1a;
+  border: 1px solid #3d4944;
+  border-radius: 4px;
+}
+
+.five-element-branch-card h6 {
+  margin: 0 0 7px;
+  color: #f4f7f5;
+  font-size: 13px;
+}
+
+.five-element-branch-card .skill-summary-list {
+  gap: 4px;
+}
+
+.five-element-branch-card .skill-summary-list li {
+  padding: 0;
+  border: 0;
+  color: #dce5e1;
+  font-size: 13px;
 }
 
 .skill-full-description {
@@ -616,6 +688,15 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
 }
 
 @media (max-width: 760px) {
+  .five-element-branch-list {
+    grid-template-columns: 1fr;
+  }
+
+  .five-element-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .player-skill-heading {
     flex-direction: column;
   }

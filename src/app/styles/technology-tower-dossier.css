@@ -208,7 +208,7 @@
   white-space: nowrap;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) {
   width: min(1160px, calc(100dvw - 32px));
   max-height: min(920px, calc(100dvh - 32px));
   background:
@@ -218,7 +218,7 @@ html[data-theme='technology'] .player-profile-dialog-hero {
   box-shadow: 0 30px 96px rgb(0 0 0 / 88%), inset 3px 0 #4ee8ff, inset -2px 0 rgb(255 77 166 / 62%) !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero > .player-profile-header {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) > .player-profile-header {
   min-height: 88px;
   padding: 12px 20px;
   background:
@@ -226,14 +226,14 @@ html[data-theme='technology'] .player-profile-dialog-hero > .player-profile-head
   box-shadow: inset 0 -1px rgb(78 232 255 / 45%), inset 0 -3px rgb(255 77 166 / 12%) !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-profile-identity {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-profile-identity {
   display: flex;
   min-width: 0;
   align-items: center;
   gap: 14px;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-profile-portrait {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-profile-portrait {
   display: grid;
   width: 58px;
   height: 58px;
@@ -247,23 +247,23 @@ html[data-theme='technology'] .player-profile-dialog-hero .player-profile-portra
   box-shadow: 0 0 19px rgb(78 232 255 / 16%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-profile-portrait img {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-profile-portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-profile-header p {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-profile-header p {
   color: #89b8ca;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-profile-header h2 {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-profile-header h2 {
   color: #f5fcff;
   font-size: 24px;
   text-shadow: 0 0 18px rgb(78 232 255 / 18%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-profile-body {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-profile-body {
   padding: 0 18px 24px;
   background:
     linear-gradient(rgb(78 232 255 / 3%) 1px, transparent 1px),
@@ -271,7 +271,7 @@ html[data-theme='technology'] .player-profile-dialog-hero .player-profile-body {
   background-size: 30px 30px;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-command-layout {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-command-layout {
   display: grid;
   grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
   align-items: start;
@@ -279,12 +279,12 @@ html[data-theme='technology'] .player-profile-dialog-hero .profile-command-layou
   padding-top: 18px;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-overview,
-html[data-theme='technology'] .player-profile-dialog-hero .profile-skills {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-overview,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-skills {
   padding-top: 0;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-overview {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-overview {
   position: sticky;
   top: 16px;
   padding: 15px;
@@ -295,8 +295,8 @@ html[data-theme='technology'] .player-profile-dialog-hero .profile-overview {
   box-shadow: inset 0 0 28px rgb(78 232 255 / 3%), 0 14px 28px rgb(0 0 0 / 18%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-panel-heading small,
-html[data-theme='technology'] .player-profile-dialog-hero .profile-section-heading small {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-panel-heading small,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-section-heading small {
   display: block;
   margin-bottom: 3px;
   color: #ffc45c;
@@ -304,21 +304,21 @@ html[data-theme='technology'] .player-profile-dialog-hero .profile-section-headi
   font-weight: 800;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-panel-heading h3,
-html[data-theme='technology'] .player-profile-dialog-hero .profile-section-heading h3 {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-panel-heading h3,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-section-heading h3 {
   color: #f2fbff;
   font-size: 17px;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 12px;
   border-color: rgb(78 232 255 / 22%);
   box-shadow: none;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid > div,
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid > div:nth-child(n) {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid > div,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid > div:nth-child(n) {
   min-height: 60px;
   padding: 9px 10px;
   background: rgb(4 20 35 / 72%);
@@ -326,23 +326,23 @@ html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid > d
   box-shadow: none;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid > div:nth-child(3n + 2) {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid > div:nth-child(3n + 2) {
   background: rgb(20 8 28 / 58%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid dt,
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid > div:nth-child(n) dt {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid dt,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid > div:nth-child(n) dt {
   color: #78a9bc;
   font-size: 10px;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid dd {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid dd {
   color: #f6fdff;
   font-size: 14px;
   font-weight: 700;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-description {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-description {
   margin-top: 13px;
   padding: 11px 0 0;
   color: #d9e9ef;
@@ -350,11 +350,11 @@ html[data-theme='technology'] .player-profile-dialog-hero .profile-description {
   line-height: 1.6;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-description strong {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-description strong {
   color: #ff8dc5;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-section-heading {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-section-heading {
   min-height: 54px;
   align-items: center;
   padding: 7px 12px 10px;
@@ -364,22 +364,22 @@ html[data-theme='technology'] .player-profile-dialog-hero .profile-section-headi
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-section-heading > div {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-section-heading > div {
   display: grid;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-section-heading > span {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-section-heading > span {
   min-width: 60px;
   color: #9fc1cf;
   text-align: right;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-section-heading > span b {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-section-heading > span b {
   color: #4ee8ff;
   font-size: 18px;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-skill-section {
   position: relative;
   margin-top: 10px;
   padding: 16px 17px 18px;
@@ -390,16 +390,16 @@ html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section 
   box-shadow: inset 0 1px rgb(255 196 92 / 10%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section:nth-of-type(even) {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-skill-section:nth-of-type(even) {
   border-left-color: #ff4da6 !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section h4 {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-skill-section h4 {
   color: #69eaff;
   font-size: 16px;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .skill-description {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-description {
   margin-top: 11px;
   padding: 12px 13px;
   color: #e4f1f5;
@@ -408,21 +408,21 @@ html[data-theme='technology'] .player-profile-dialog-hero .skill-description {
   border-left: 2px solid rgb(255 196 92 / 70%) !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .skill-description > strong {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-description > strong {
   color: #ffca72;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .skill-summary-list li {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-summary-list li {
   color: #eef8fb;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .skill-detail-grid > div,
-html[data-theme='technology'] .player-profile-dialog-hero .skill-fact-grid > div {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-detail-grid > div,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-fact-grid > div {
   background: rgb(5 24 39 / 80%);
   border-color: rgb(78 232 255 / 20%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero > .dialog-actions {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) > .dialog-actions {
   min-height: 58px;
   background: linear-gradient(90deg, rgb(3 15 28 / 98%), rgb(16 6 23 / 96%));
   border-top-color: rgb(78 232 255 / 32%);
@@ -440,11 +440,11 @@ html[data-theme='technology'] .player-profile-dialog-hero > .dialog-actions {
     grid-template-columns: repeat(2, minmax(210px, 1fr));
   }
 
-  html[data-theme='technology'] .player-profile-dialog-hero .profile-command-layout {
+  html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-command-layout {
     grid-template-columns: 1fr;
   }
 
-  html[data-theme='technology'] .player-profile-dialog-hero .profile-overview {
+  html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-overview {
     position: static;
   }
 }

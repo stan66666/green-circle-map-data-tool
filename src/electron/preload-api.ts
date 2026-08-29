@@ -115,6 +115,8 @@ export function createDesktopApi(invoke: IpcInvoke): DesktopApi {
         invoke(ipcChannels.backupList) as ReturnType<DesktopApi['backup']['list']>,
       create: () =>
         invoke(ipcChannels.backupCreate) as ReturnType<DesktopApi['backup']['create']>,
+      delete: (backupId, confirmed) =>
+        invoke(ipcChannels.backupDelete, { backupId, confirmed }) as ReturnType<DesktopApi['backup']['delete']>,
       restore: (backupId) =>
         invoke(ipcChannels.backupRestore, backupId) as ReturnType<DesktopApi['backup']['restore']>,
     },

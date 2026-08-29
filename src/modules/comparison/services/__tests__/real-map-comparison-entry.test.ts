@@ -14,7 +14,7 @@ describe('真实地图总对比入口回归', () => {
     try {
       database.exec('PRAGMA foreign_keys = ON;');
       const repository = new MapRepository(database);
-      const maps = repository.listMaps();
+      const maps = repository.listMaps('withArchived');
       expect(maps.length).toBeGreaterThanOrEqual(2);
 
       const report = await new ComparisonService({ repository }).compare({

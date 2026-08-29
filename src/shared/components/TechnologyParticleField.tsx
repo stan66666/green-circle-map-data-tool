@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 
+import { subscribePointerMotion } from '@/shared/utils/pointer-motion.js';
+
 interface Particle {
   x: number;
   y: number;
@@ -251,32 +253,22 @@ export function TechnologyParticleField() {
       startAnimation();
     };
 
-    const handlePointerMove = (event: PointerEvent) => {
-      targetPointerX = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
-      targetPointerY = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+    const unsubscribePointer = subscribePointerMotion((point) => {
+      targetPointerX = point.x;
+      targetPointerY = point.y;
       shell?.style.setProperty('--tech-parallax-x', `${targetPointerX * 12}px`);
       shell?.style.setProperty('--tech-parallax-y', `${targetPointerY * 8}px`);
-    };
-
-    const resetPointer = () => {
-      targetPointerX = 0;
-      targetPointerY = 0;
-      shell?.style.setProperty('--tech-parallax-x', '0px');
-      shell?.style.setProperty('--tech-parallax-y', '0px');
-    };
+    });
 
     resize();
     if (reducedMotion) draw(0, false);
     else startAnimation();
     window.addEventListener('resize', resize);
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('blur', resetPointer);
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       window.removeEventListener('resize', resize);
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('blur', resetPointer);
+      unsubscribePointer();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       shell?.style.removeProperty('--tech-parallax-x');
       shell?.style.removeProperty('--tech-parallax-y');

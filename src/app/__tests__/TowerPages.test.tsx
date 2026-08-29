@@ -105,6 +105,26 @@ const fiveElementProfile: TowerPlayerProfile = {
       '土｜减防光环 减少敌人18点护甲',
       '土｜攻击光环 增加建筑30%攻击力',
     ],
+    fiveElementBranches: [
+      {
+        element: '木',
+        name: '五行塔',
+        levels: [
+          {
+            key: 'A0E2:1级', label: '1级', summaryLines: ['造成300点普通伤害'],
+            descriptions: ['攻击时有12%的几率造成300点普通伤害'],
+            effect: '按游戏内说明执行', damage: '300点普通伤害', damageType: '普通伤害',
+            cooldown: '未找到', range: '未找到', probability: '12%', trigger: '攻击时',
+          },
+          {
+            key: 'A0E2:2级', label: '2级', summaryLines: ['造成1200点普通伤害'],
+            descriptions: ['攻击时有14%的几率造成1200点普通伤害'],
+            effect: '按游戏内说明执行', damage: '1200点普通伤害', damageType: '普通伤害',
+            cooldown: '未找到', range: '未找到', probability: '14%', trigger: '攻击时',
+          },
+        ],
+      },
+    ],
     levels: [],
   }],
 };
@@ -343,5 +363,18 @@ describe('成长塔与英雄塔页面', () => {
     await user.click(within(details).getByRole('button', { name: '查看火属性' }));
     expect(within(details).getByText('加速光环 增加建筑10%攻击速度')).toBeInTheDocument();
     expect(within(details).queryByText('攻击光环 增加60%攻击力')).not.toBeInTheDocument();
+
+    await user.click(within(details).getByRole('button', { name: '查看木属性' }));
+    const levelSelect = within(details).getByRole('combobox', { name: '木属性技能等级' });
+    expect(within(details).getByText((_, element) => (
+      element?.tagName === 'LI' && element.textContent === '攻击时有12%的几率造成300点普通伤害'
+    ))).toBeInTheDocument();
+    await user.selectOptions(levelSelect, '2级');
+    expect(within(details).getByText((_, element) => (
+      element?.tagName === 'LI' && element.textContent === '攻击时有14%的几率造成1200点普通伤害'
+    ))).toBeInTheDocument();
+    expect(within(details).queryByText((_, element) => (
+      element?.tagName === 'LI' && element.textContent === '攻击时有12%的几率造成300点普通伤害'
+    ))).not.toBeInTheDocument();
   });
 });

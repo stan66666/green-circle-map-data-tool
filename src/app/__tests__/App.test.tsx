@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import type { MapPreparation, MapRecord } from '@/modules/maps/types/map.js';
@@ -88,8 +88,9 @@ function installApi(overrides?: Partial<DesktopApi['maps']>) {
       getMapData: vi.fn(),
     },
     backup: {
-      list: vi.fn(async () => ({ ok: true as const, data: [] })),
+      list: vi.fn(async () => ({ ok: true as const, data: { backups: [], issues: [] } })),
       create: vi.fn(),
+      delete: vi.fn(),
       restore: vi.fn(),
     },
   };
@@ -117,10 +118,11 @@ describe('应用首页和导航', () => {
 
     expect(await screen.findByText('绿色循环圈地图数据管理')).toBeInTheDocument();
     expect(screen.getByText('无聊的小工具')).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: '软件简介' })).toHaveTextContent(
+    const projectIntro = screen.getByRole('region', { name: '软件简介' });
+    expect(projectIntro).toHaveTextContent(
       '闲着无聊做来玩的地图数据小工具',
     );
-    expect(screen.getByRole('region', { name: '软件简介' })).toHaveTextContent(
+    expect(projectIntro).toHaveTextContent(
       '留在玩家的小圈子里',
     );
     expect(screen.getByText('孤独的菜鸟')).toBeInTheDocument();
@@ -128,9 +130,18 @@ describe('应用首页和导航', () => {
     expect(screen.getByText('地图总数', { selector: 'dt' }).nextElementSibling).toHaveTextContent('2');
     expect(screen.getByText('成长塔', { selector: 'dt' }).nextElementSibling).toHaveTextContent('3');
     expect(screen.getByText('英雄塔', { selector: 'dt' }).nextElementSibling).toHaveTextContent('4');
+    expect(screen.queryByText('全息数据中枢')).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: '科技主题数据中枢' })).not.toBeInTheDocument();
     expect(screen.queryByText('地图版本（版本号与修改时间）')).not.toBeInTheDocument();
     const themeScene = screen.getByRole('region', { name: '首页贪吃蛇小游戏' });
     expect(themeScene).toHaveAttribute('data-game-status', 'idle');
+    expect(screen.queryByRole('application', { name: '贪吃蛇棋盘' })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('屏幕方向键')).not.toBeInTheDocument();
+    const ambientOutro = document.querySelector('.home-ambient-outro');
+    expect(ambientOutro).toHaveAttribute('aria-hidden', 'true');
+    expect(ambientOutro?.querySelectorAll('button, a, input')).toHaveLength(0);
+    expect(themeScene.nextElementSibling).toBe(ambientOutro);
+    expect(ambientOutro?.nextElementSibling).toBe(projectIntro);
     expect(screen.getByRole('button', { name: '开始贪吃蛇' })).toBeInTheDocument();
 
     for (const label of [
@@ -162,6 +173,8 @@ describe('应用首页和导航', () => {
     await userEvent.click(screen.getByRole('button', { name: '开始贪吃蛇' }));
 
     expect(game).toHaveAttribute('data-game-status', 'running');
+    expect(screen.getByRole('application', { name: '贪吃蛇棋盘' })).toBeInTheDocument();
+    expect(screen.getByLabelText('屏幕方向键')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: '暂停' }));
     expect(screen.getByRole('status')).toHaveTextContent('已暂停');
     await userEvent.click(screen.getByRole('button', { name: '继续' }));
@@ -225,18 +238,35 @@ describe('应用首页和导航', () => {
     const user = userEvent.setup();
     render(<App />);
     expect(document.querySelector('.technology-particle-field')).toBeInTheDocument();
+    expect(document.querySelector('.theme-motion-layer')).toHaveAttribute('data-motion-theme', 'technology');
     await user.click(screen.getByRole('button', { name: '界面设置' }));
     expect(await screen.findByRole('heading', { name: '界面设置' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /二次元/u }));
     expect(document.documentElement.dataset.theme).toBe('anime');
     expect(document.querySelector('.app-shell')).toHaveClass('theme-anime');
+    expect(document.querySelector('.theme-motion-layer')).toHaveAttribute('data-motion-theme', 'anime');
     expect(document.querySelector('.technology-particle-field')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /简约/u }));
     expect(document.documentElement.dataset.theme).toBe('minimal');
+    expect(document.querySelector('.theme-motion-layer')).toHaveAttribute('data-motion-theme', 'minimal');
     expect(document.querySelector('.technology-particle-field')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /科技风/u }));
     expect(document.documentElement.dataset.theme).toBe('technology');
     expect(document.querySelector('.technology-particle-field')).toBeInTheDocument();
+  });
+
+  it('按钮按下时生成当前主题的动态反馈', () => {
+    installApi();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    render(<App />);
+
+    const mapsButton = screen.getByRole('button', { name: '地图管理' });
+    fireEvent.pointerDown(mapsButton, { clientX: 20, clientY: 20 });
+
+    expect(mapsButton.querySelector('.theme-button-ripple')).toHaveAttribute(
+      'data-ripple-theme',
+      'technology',
+    );
   });
 
   it('进入地图管理后显示数据库中的地图记录', async () => {

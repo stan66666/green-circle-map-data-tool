@@ -4,6 +4,7 @@ import { AlertTriangle, RefreshCw, Shield, Swords, X } from 'lucide-react';
 
 import type {
   TowerPlayerCategory,
+  TowerPlayerFiveElementBranch,
   TowerPlayerProfile,
   TowerPlayerProfileRequest,
   TowerPlayerSkill,
@@ -178,8 +179,26 @@ function parseFiveElementSummary(lines: string[]): FiveElementSummary | null {
     : null;
 }
 
-function FiveElementSkillSummary({ summary }: { summary: FiveElementSummary }) {
+function FiveElementSkillSummary({
+  summary,
+  branches,
+}: {
+  summary: FiveElementSummary;
+  branches: TowerPlayerFiveElementBranch[];
+}) {
   const [selectedElement, setSelectedElement] = useState<FiveElement>('金');
+  const selectedBranches = branches.filter((branch) => branch.element === selectedElement);
+  const levelLabels = [...new Set(selectedBranches.flatMap((branch) => (
+    branch.levels.map((level) => level.label)
+  )))];
+  const [selectedLevelLabel, setSelectedLevelLabel] = useState('1级');
+
+  useEffect(() => {
+    if (levelLabels.length > 0 && !levelLabels.includes(selectedLevelLabel)) {
+      setSelectedLevelLabel(levelLabels[0]!);
+    }
+  }, [levelLabels, selectedLevelLabel]);
+
   return (
     <div className="five-element-summary">
       {summary.sharedLines.map((line, index) => (
@@ -205,12 +224,50 @@ function FiveElementSkillSummary({ summary }: { summary: FiveElementSummary }) {
         data-element={selectedElement}
         aria-label={`${selectedElement}属性效果`}
       >
-        <h5>{selectedElement}属性</h5>
+        <div className="five-element-panel-heading">
+          <h5>{selectedElement}属性</h5>
+          {levelLabels.length > 0 && (
+            <label className="five-element-level-select">
+              <span>技能等级</span>
+              <select
+                aria-label={`${selectedElement}属性技能等级`}
+                value={selectedLevelLabel}
+                onChange={(event) => setSelectedLevelLabel(event.target.value)}
+              >
+                {levelLabels.map((label) => <option value={label} key={label}>{label}</option>)}
+              </select>
+            </label>
+          )}
+        </div>
         <ul>
           {summary.effects[selectedElement].map((effect, index) => (
             <li key={index}>{effect}</li>
           ))}
         </ul>
+        {selectedBranches.length > 0 && (
+          <div className="five-element-branch-list">
+            {selectedBranches.map((branch) => {
+              const level = branch.levels.find((item) => item.label === selectedLevelLabel);
+              const lines = level?.descriptions.length
+                ? level.descriptions
+                : level?.summaryLines ?? [];
+              return (
+                <article className="five-element-branch-card" key={`${branch.element}-${branch.name}`}>
+                  <h6>{branch.name}</h6>
+                  {lines.length > 0
+                    ? (
+                        <ul className="skill-summary-list">
+                          {lines.map((line, index) => (
+                            <li key={index}><HighlightedSkillText value={line} /></li>
+                          ))}
+                        </ul>
+                      )
+                    : <p>当前等级未找到游戏内说明</p>}
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
     </div>
   );
@@ -294,7 +351,12 @@ function PlayerSkillSection({
       <div className="skill-description">
         <strong>{category === 'growth' ? '技能效果' : '游戏内说明'}</strong>
         {fiveElementSummary
-          ? <FiveElementSkillSummary summary={fiveElementSummary} />
+          ? (
+              <FiveElementSkillSummary
+                summary={fiveElementSummary}
+                branches={skill.fiveElementBranches ?? []}
+              />
+            )
           : displayLines.length > 0
           ? (
               <ul className="skill-summary-list">

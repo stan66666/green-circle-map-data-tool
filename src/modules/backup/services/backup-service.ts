@@ -1,19 +1,32 @@
 import { createHash } from 'node:crypto';
 import {
-  cpSync,
+  createReadStream,
   existsSync,
   mkdirSync,
-  readFileSync,
-  readdirSync,
   renameSync,
   rmSync,
-  statSync,
-  writeFileSync,
 } from 'node:fs';
+import {
+  chmod,
+  cp,
+  lstat,
+  mkdir,
+  readFile,
+  readdir,
+  rename,
+  rm,
+  stat,
+  writeFile,
+} from 'node:fs/promises';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-import type { BackupRecord, BackupRestoreResult } from '../types/backup.js';
+import type {
+  BackupInventory,
+  BackupIssue,
+  BackupRecord,
+  BackupRestoreResult,
+} from '../types/backup.js';
 
 interface BackupFileEntry {
   path: string;
@@ -41,8 +54,15 @@ interface BackupServiceOptions {
   now?: () => Date;
 }
 
-function sha256(filePath: string): string {
-  return createHash('sha256').update(readFileSync(filePath)).digest('hex');
+async function sha256(filePath: string): Promise<string> {
+  const hash = createHash('sha256');
+  await new Promise<void>((resolve, reject) => {
+    const stream = createReadStream(filePath);
+    stream.on('data', (chunk) => hash.update(chunk));
+    stream.once('error', reject);
+    stream.once('end', resolve);
+  });
+  return hash.digest('hex');
 }
 
 function escapeSqlString(value: string): string {
@@ -53,25 +73,37 @@ function timestampId(date: Date): string {
   return `full-backup-${date.toISOString().replace(/[:.]/g, '-')}`;
 }
 
-function collectFiles(root: string, relative = ''): BackupFileEntry[] {
+async function collectFiles(root: string, relative = ''): Promise<BackupFileEntry[]> {
   if (!existsSync(root)) return [];
-  return readdirSync(path.join(root, relative), { withFileTypes: true })
-    .flatMap((entry) => {
-      const next = path.join(relative, entry.name);
-      if (entry.isDirectory()) return collectFiles(root, next);
-      const fullPath = path.join(root, next);
-      return [{ path: next.replaceAll('\\', '/'), sha256: sha256(fullPath), size: statSync(fullPath).size }];
-    })
-    .sort((left, right) => left.path.localeCompare(right.path));
+  const files: BackupFileEntry[] = [];
+  for (const entry of await readdir(path.join(root, relative), { withFileTypes: true })) {
+    const next = path.join(relative, entry.name);
+    if (entry.isSymbolicLink()) throw new Error('备份源目录包含不受支持的链接');
+    if (entry.isDirectory()) {
+      files.push(...await collectFiles(root, next));
+      continue;
+    }
+    const fullPath = path.join(root, next);
+    const fileStat = await stat(fullPath);
+    files.push({
+      path: next.replaceAll('\\', '/'),
+      sha256: await sha256(fullPath),
+      size: fileStat.size,
+    });
+  }
+  return files.sort((left, right) => left.path.localeCompare(right.path));
 }
 
-function parseManifest(filePath: string): BackupManifest {
-  const value = JSON.parse(readFileSync(filePath, 'utf8')) as Partial<BackupManifest>;
+async function parseManifest(filePath: string): Promise<BackupManifest> {
+  const value = JSON.parse(await readFile(filePath, 'utf8')) as Partial<BackupManifest>;
   if (
     value.schemaVersion !== 1 ||
     typeof value.id !== 'string' ||
+    value.id !== path.basename(path.dirname(filePath)) ||
     typeof value.createdAt !== 'string' ||
     typeof value.databaseSha256 !== 'string' ||
+    typeof value.mapFileCount !== 'number' ||
+    typeof value.totalBytes !== 'number' ||
     !Array.isArray(value.files)
   ) {
     throw new Error('备份清单无效');
@@ -84,6 +116,40 @@ function publicRecord(manifest: BackupManifest): BackupRecord {
   return { id, createdAt, databaseSha256, mapFileCount, totalBytes };
 }
 
+async function makeTreeWritable(root: string): Promise<void> {
+  for (const entry of await readdir(root, { withFileTypes: true })) {
+    const entryPath = path.join(root, entry.name);
+    if (entry.isSymbolicLink()) throw new Error('备份目录包含不受支持的链接');
+    if (entry.isDirectory()) await makeTreeWritable(entryPath);
+    await chmod(entryPath, entry.isDirectory() ? 0o777 : 0o666);
+  }
+  await chmod(root, 0o777);
+}
+
+async function directoryBytes(root: string): Promise<number> {
+  let total = 0;
+  for (const entry of await readdir(root, { withFileTypes: true })) {
+    const entryPath = path.join(root, entry.name);
+    if (entry.isSymbolicLink()) continue;
+    if (entry.isDirectory()) total += await directoryBytes(entryPath);
+    else total += (await stat(entryPath)).size;
+  }
+  return total;
+}
+
+function issueKind(name: string): BackupIssue['kind'] | null {
+  if (/^\.full-backup-[A-Za-z0-9-]+\.partial$/.test(name)) return 'incomplete';
+  if (/^\.full-backup-[A-Za-z0-9-]+\.deleting-[A-Za-z0-9-]+$/.test(name)) return 'deleting';
+  if (/^full-backup-[A-Za-z0-9-]+$/.test(name)) return 'invalid';
+  return null;
+}
+
+function issueMessage(kind: BackupIssue['kind']): string {
+  if (kind === 'incomplete') return '备份创建未完成，残留资料尚未自动删除';
+  if (kind === 'deleting') return '备份删除未完成，残留目录仍被保留';
+  return '备份清单损坏或格式不受支持';
+}
+
 export class BackupService {
   private readonly now: () => Date;
 
@@ -92,20 +158,37 @@ export class BackupService {
     mkdirSync(options.backupsDirectory, { recursive: true });
   }
 
-  list(): BackupRecord[] {
-    return readdirSync(this.options.backupsDirectory, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && entry.name.startsWith('full-backup-'))
-      .flatMap((entry) => {
+  async list(): Promise<BackupInventory> {
+    const backups: BackupRecord[] = [];
+    const issues: BackupIssue[] = [];
+    for (const entry of await readdir(this.options.backupsDirectory, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const directory = path.join(this.options.backupsDirectory, entry.name);
+      if (entry.name.startsWith('full-backup-')) {
         try {
-          return [publicRecord(parseManifest(path.join(this.options.backupsDirectory, entry.name, 'manifest.json')))];
+          backups.push(publicRecord(await parseManifest(path.join(directory, 'manifest.json'))));
+          continue;
         } catch {
-          return [];
+          // Expose malformed backups below instead of silently dropping them.
         }
-      })
-      .sort((left, right) => right.createdAt.localeCompare(left.createdAt));
+      }
+      const kind = issueKind(entry.name);
+      if (!kind) continue;
+      const directoryStat = await stat(directory);
+      issues.push({
+        id: entry.name,
+        kind,
+        modifiedAt: directoryStat.mtime.toISOString(),
+        totalBytes: await directoryBytes(directory),
+        message: issueMessage(kind),
+      });
+    }
+    backups.sort((left, right) => right.createdAt.localeCompare(left.createdAt));
+    issues.sort((left, right) => right.modifiedAt.localeCompare(left.modifiedAt));
+    return { backups, issues };
   }
 
-  create(): BackupRecord {
+  async create(): Promise<BackupRecord> {
     const createdAt = this.now();
     let id = timestampId(createdAt);
     let suffix = 1;
@@ -114,8 +197,8 @@ export class BackupService {
     }
     const partialDirectory = path.join(this.options.backupsDirectory, `.${id}.partial`);
     const finalDirectory = path.join(this.options.backupsDirectory, id);
-    rmSync(partialDirectory, { recursive: true, force: true });
-    mkdirSync(partialDirectory, { recursive: true });
+    await rm(partialDirectory, { recursive: true, force: true });
+    await mkdir(partialDirectory, { recursive: true });
 
     try {
       const databaseFile = path.join(partialDirectory, 'green-circle.db');
@@ -123,36 +206,54 @@ export class BackupService {
       this.options.database.exec(`VACUUM INTO '${escapeSqlString(databaseFile)}'`);
       const mapsTarget = path.join(partialDirectory, 'maps');
       if (existsSync(this.options.mapsDirectory)) {
-        cpSync(this.options.mapsDirectory, mapsTarget, { recursive: true, errorOnExist: true });
+        await cp(this.options.mapsDirectory, mapsTarget, { recursive: true, errorOnExist: true });
       } else {
-        mkdirSync(mapsTarget, { recursive: true });
+        await mkdir(mapsTarget, { recursive: true });
       }
-      const files = collectFiles(mapsTarget);
-      const databaseSize = statSync(databaseFile).size;
+      const files = await collectFiles(mapsTarget);
+      const databaseSize = (await stat(databaseFile)).size;
       const manifest: BackupManifest = {
         schemaVersion: 1,
         id,
         createdAt: createdAt.toISOString(),
         databaseFile: 'green-circle.db',
-        databaseSha256: sha256(databaseFile),
+        databaseSha256: await sha256(databaseFile),
         mapFileCount: files.length,
         totalBytes: databaseSize + files.reduce((total, file) => total + file.size, 0),
         files,
       };
-      writeFileSync(path.join(partialDirectory, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
-      renameSync(partialDirectory, finalDirectory);
+      await writeFile(path.join(partialDirectory, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
+      await rename(partialDirectory, finalDirectory);
       return publicRecord(manifest);
     } catch (error) {
-      rmSync(partialDirectory, { recursive: true, force: true });
+      await rm(partialDirectory, { recursive: true, force: true });
       throw error;
     }
   }
 
-  verify(id: string): BackupRecord {
+  async delete(id: string): Promise<string> {
     const directory = this.requireBackupDirectory(id);
-    const manifest = parseManifest(path.join(directory, 'manifest.json'));
+    if ((await lstat(directory)).isSymbolicLink()) throw new Error('备份目录无效');
+    const deletingDirectory = path.join(
+      this.options.backupsDirectory,
+      `.${id}.deleting-${process.pid}-${Date.now()}`,
+    );
+    await rename(directory, deletingDirectory);
+    await makeTreeWritable(deletingDirectory);
+    await rm(deletingDirectory, {
+      recursive: true,
+      force: true,
+      maxRetries: 5,
+      retryDelay: 120,
+    });
+    return id;
+  }
+
+  async verify(id: string): Promise<BackupRecord> {
+    const directory = this.requireBackupDirectory(id);
+    const manifest = await parseManifest(path.join(directory, 'manifest.json'));
     const databaseFile = path.join(directory, manifest.databaseFile);
-    if (!existsSync(databaseFile) || sha256(databaseFile) !== manifest.databaseSha256) {
+    if (!existsSync(databaseFile) || await sha256(databaseFile) !== manifest.databaseSha256) {
       throw new Error('备份数据库校验失败');
     }
     const database = new DatabaseSync(databaseFile, { readOnly: true });
@@ -168,26 +269,26 @@ export class BackupService {
     for (const file of manifest.files) {
       const filePath = path.resolve(directory, 'maps', file.path);
       const mapsRoot = path.resolve(directory, 'maps');
-      if (!filePath.startsWith(`${mapsRoot}${path.sep}`) || !existsSync(filePath) || sha256(filePath) !== file.sha256) {
+      if (!filePath.startsWith(`${mapsRoot}${path.sep}`) || !existsSync(filePath) || await sha256(filePath) !== file.sha256) {
         throw new Error(`备份地图资料校验失败：${file.path}`);
       }
     }
     return publicRecord(manifest);
   }
 
-  stageRestore(id: string): StagedRestore {
-    const backup = this.verify(id);
-    const rescueBackup = this.create();
+  async stageRestore(id: string): Promise<StagedRestore> {
+    const backup = await this.verify(id);
+    const rescueBackup = await this.create();
     const source = this.requireBackupDirectory(id);
     const stageDirectory = path.join(this.options.backupsDirectory, `.restore-${Date.now()}-${process.pid}`);
-    rmSync(stageDirectory, { recursive: true, force: true });
-    mkdirSync(stageDirectory, { recursive: true });
-    cpSync(path.join(source, 'green-circle.db'), path.join(stageDirectory, 'green-circle.db'));
-    cpSync(path.join(source, 'maps'), path.join(stageDirectory, 'maps'), { recursive: true });
+    await rm(stageDirectory, { recursive: true, force: true });
+    await mkdir(stageDirectory, { recursive: true });
+    await cp(path.join(source, 'green-circle.db'), path.join(stageDirectory, 'green-circle.db'));
+    await cp(path.join(source, 'maps'), path.join(stageDirectory, 'maps'), { recursive: true });
     return { backup, rescueBackup, stageDirectory };
   }
 
-  applyStagedRestore(staged: StagedRestore): BackupRestoreResult {
+  async applyStagedRestore(staged: StagedRestore): Promise<BackupRestoreResult> {
     const databaseOld = `${this.options.databasePath}.before-restore`;
     const mapsOld = `${this.options.mapsDirectory}.before-restore`;
     const stagedDatabase = path.join(staged.stageDirectory, 'green-circle.db');
@@ -203,7 +304,7 @@ export class BackupService {
       mkdirSync(path.dirname(this.options.databasePath), { recursive: true });
       renameSync(stagedDatabase, this.options.databasePath);
       renameSync(stagedMaps, this.options.mapsDirectory);
-      if (sha256(this.options.databasePath) !== staged.backup.databaseSha256) {
+      if (await sha256(this.options.databasePath) !== staged.backup.databaseSha256) {
         throw new Error('恢复后的数据库校验失败');
       }
       rmSync(databaseOld, { force: true });

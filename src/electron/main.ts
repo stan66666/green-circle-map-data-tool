@@ -42,6 +42,7 @@ import { registerBackupIpc } from './ipc/backup-ipc.js';
 import { createMapDialog } from './map-dialog.js';
 import { createWindowOptions } from './window-options.js';
 import { createRuntimeJsonlLogger } from './runtime-jsonl-logger.js';
+import { prepareScreenshotRuntime } from './screenshot-runtime.js';
 import {
   captureAppScreenshot,
   parseScreenshotRequest,
@@ -52,18 +53,27 @@ const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 let mainWindow: BrowserWindow | null = null;
 let database: ReturnType<typeof openDatabase> | null = null;
 const screenshotMode = process.argv.includes('--capture-screenshot');
+const screenshotProfile = screenshotMode
+  ? path.join(os.tmpdir(), `green-circle-screenshot-${process.pid}`)
+  : null;
 
 if (screenshotMode) {
-  const screenshotProfile = path.join(
-    os.tmpdir(),
-    `green-circle-screenshot-${process.pid}`,
-  );
+  app.disableHardwareAcceleration();
+  app.commandLine.appendSwitch('disable-gpu');
+  app.commandLine.appendSwitch('disable-gpu-compositing');
+  app.commandLine.appendSwitch('in-process-gpu');
+}
+
+if (screenshotProfile) {
   mkdirSync(screenshotProfile, { recursive: true });
+  const screenshotSession = path.join(screenshotProfile, 'session');
+  mkdirSync(screenshotSession, { recursive: true });
   app.setPath('userData', screenshotProfile);
-  app.setPath('sessionData', screenshotProfile);
+  app.setPath('sessionData', screenshotSession);
 }
 
 function getRuntimeRoot(): string {
+  if (screenshotProfile) return path.join(screenshotProfile, 'app_data');
   return app.isPackaged
     ? path.join(app.getPath('userData'), 'app_data')
     : path.join(process.cwd(), 'app_data');
@@ -110,6 +120,14 @@ async function createMainWindow(
     createWindowOptions(path.join(currentDirectory, 'preload.cjs')),
   );
 
+  if (screenshotRequest?.width || screenshotRequest?.height) {
+    const [currentWidth, currentHeight] = mainWindow.getSize();
+    mainWindow.setSize(
+      screenshotRequest.width ?? currentWidth,
+      screenshotRequest.height ?? currentHeight,
+    );
+  }
+
   if (screenshotRequest) {
     mainWindow.show();
   } else {
@@ -124,12 +142,15 @@ async function createMainWindow(
       if (screenshotRequest.theme) url.searchParams.set('captureTheme', screenshotRequest.theme);
     }
     await mainWindow.loadURL(url.toString());
+  } else if (screenshotRequest) {
+    const rendererPath = path.resolve(currentDirectory, '..', 'renderer', 'index.html');
+    const rendererUrl = encodeURI(`file:///${rendererPath.split(path.sep).join('/')}`);
+    const parameters = new URLSearchParams({ captureRoute: screenshotRequest.route });
+    if (screenshotRequest.theme) parameters.set('captureTheme', screenshotRequest.theme);
+    await mainWindow.loadURL(`${rendererUrl}?${parameters.toString()}`);
   } else {
     await mainWindow.loadFile(
       path.join(currentDirectory, '..', 'renderer', 'index.html'),
-      screenshotRequest && (screenshotRequest.route !== 'home' || screenshotRequest.theme)
-        ? { hash: `captureRoute=${screenshotRequest.route}${screenshotRequest.theme ? `&captureTheme=${screenshotRequest.theme}` : ''}` }
-        : undefined,
     );
   }
 }
@@ -138,7 +159,11 @@ app.whenReady().then(async () => {
   try {
     const screenshotRequest = parseScreenshotRequest(process.argv, process.cwd());
     const runtimeRoot = getRuntimeRoot();
-    initializePackagedData(runtimeRoot);
+    if (screenshotProfile) {
+      prepareScreenshotRuntime(path.join(process.cwd(), 'app_data'), runtimeRoot);
+    } else {
+      initializePackagedData(runtimeRoot);
+    }
     database = openDatabase(path.join(runtimeRoot, 'database', 'green-circle.db'));
     const databasePath = path.join(runtimeRoot, 'database', 'green-circle.db');
     const repository = new MapRepository(database);
@@ -226,6 +251,16 @@ app.whenReady().then(async () => {
         console.error('[map-artifacts-log]', error);
       });
     };
+    const writeBackupLog = createRuntimeJsonlLogger(
+      path.join(runtimeRoot, 'logs', 'backup.jsonl'),
+      'backup',
+    );
+    const logBackup = (entry: Readonly<Record<string, unknown>>) => {
+      console.error('[backup]', entry);
+      void writeBackupLog(entry).catch((error: unknown) => {
+        console.error('[backup-log]', error);
+      });
+    };
     logMapArtifact({
       operation: 'configure',
       packaged: app.isPackaged,
@@ -311,7 +346,7 @@ app.whenReady().then(async () => {
           app.exit(0);
         }, 400);
       },
-      log: (entry) => console.error('[backup]', entry),
+      log: logBackup,
     });
     registerWindowControlsIpc({
       ipc: ipcMain,

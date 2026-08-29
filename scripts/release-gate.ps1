@@ -4,7 +4,8 @@
     [string]$Phase,
     [string]$PackagedRoot,
     [string]$VerificationMap,
-    [string]$ArchivePath
+    [string]$ArchivePath,
+    [switch]$AllowDirtyWorktree
 )
 
 $ErrorActionPreference = "Stop"
@@ -28,6 +29,7 @@ function Save-GateReport {
         startedAt = $script:startedAt
         finishedAt = (Get-Date).ToUniversalTime().ToString("o")
         failureMessage = $FailureMessage
+        gitState = $script:gitState
         steps = $script:steps
     } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $reportPath -Encoding UTF8
 }
@@ -58,6 +60,27 @@ function Invoke-NativeGateStep {
     }
 }
 
+function Get-GitReleaseState {
+    $commit = (& git rev-parse --verify HEAD).Trim()
+    if ($LASTEXITCODE -ne 0 -or -not $commit) {
+        throw "无法读取 Git 提交信息"
+    }
+    $branch = (& git branch --show-current).Trim()
+    if ($LASTEXITCODE -ne 0) {
+        throw "无法读取 Git 分支信息"
+    }
+    $changes = @(& git status --porcelain=v1 --untracked-files=all)
+    if ($LASTEXITCODE -ne 0) {
+        throw "无法检查 Git 工作区状态"
+    }
+    return @{
+        commit = $commit
+        branch = $branch
+        dirty = ($changes.Count -gt 0)
+        changedPathCount = $changes.Count
+    }
+}
+
 $script:startedAt = (Get-Date).ToUniversalTime().ToString("o")
 Push-Location $projectRoot
 try {
@@ -65,6 +88,17 @@ try {
     "PrePackage" {
         if (-not (Test-Path -LiteralPath $databasePath -PathType Leaf)) {
             throw "正式数据库不存在：$databasePath"
+        }
+        $script:gitState = Get-GitReleaseState
+        Add-GateStep -Step @{
+            name = "Git 发布基线"
+            commit = $script:gitState.commit
+            branch = $script:gitState.branch
+            dirty = $script:gitState.dirty
+            changedPathCount = $script:gitState.changedPathCount
+        }
+        if ($script:gitState.dirty -and -not $AllowDirtyWorktree) {
+            throw "Git 工作区存在 $($script:gitState.changedPathCount) 项未提交改动；请先建立 Git 基线，或明确使用 -AllowDirtyWorktree"
         }
         $databaseHashBefore = (Get-FileHash -LiteralPath $databasePath -Algorithm SHA256).Hash.ToLowerInvariant()
         $arguments = @("diff", "--check")

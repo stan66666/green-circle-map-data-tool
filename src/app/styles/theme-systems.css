@@ -1863,6 +1863,16 @@
   min-width: 132px;
 }
 
+.home-snake-idle-action {
+  min-height: 38px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 17px;
+}
+
 .home-snake-pause-layer {
   gap: 8px;
   color: #ffffff;
@@ -2555,6 +2565,25 @@
   box-shadow: inset 3px 0 #ffad32, 0 0 18px rgb(43 215 255 / 20%);
 }
 
+.home-snake-game.snake-status-idle,
+.theme-anime .home-snake-game.snake-status-idle,
+.theme-technology .home-snake-game.snake-status-idle {
+  min-height: 0;
+}
+
+.snake-status-idle .home-snake-hud {
+  min-height: 70px;
+  border-bottom: 0;
+}
+
+.theme-anime .snake-status-idle .home-snake-hud {
+  background: rgb(7 24 51 / 88%);
+}
+
+.theme-technology .snake-status-idle .home-snake-hud {
+  min-height: 74px;
+}
+
 @keyframes home-snake-console-scan {
   from { top: 74px; }
   to { top: calc(100% - 6px); }
@@ -2591,6 +2620,10 @@
   .home-snake-controls {
     border-top: 1px solid var(--console-line);
     border-left: 0;
+  }
+
+  .home-snake-idle-action {
+    width: 100%;
   }
 
   .theme-technology .home-snake-stage {

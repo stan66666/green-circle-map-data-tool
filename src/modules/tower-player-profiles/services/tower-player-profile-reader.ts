@@ -4,6 +4,8 @@ import path from 'node:path';
 import type {
   TowerPlayerProfile,
   TowerPlayerProfileRequest,
+  TowerPlayerFiveElement,
+  TowerPlayerFiveElementBranch,
   TowerPlayerSkill,
   TowerPlayerSkillLevel,
   TowerPlayerStats,
@@ -102,7 +104,24 @@ function parseSkill(value: unknown): TowerPlayerSkill {
     probability: stringValue(data.probability),
     trigger: stringValue(data.trigger),
     levels,
+    fiveElementBranches: parseFiveElementBranches(data.five_element_branches),
   };
+}
+
+function parseFiveElementBranches(value: unknown): TowerPlayerFiveElementBranch[] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) invalidFormat();
+  return value.map((item) => {
+    const data = objectValue(item);
+    const element = stringValue(data.element);
+    if (!['金', '木', '水', '火', '土'].includes(element)) invalidFormat();
+    if (!Array.isArray(data.levels)) invalidFormat();
+    return {
+      element: element as TowerPlayerFiveElement,
+      name: stringValue(data.name),
+      levels: data.levels.map(parseSkillLevel),
+    };
+  });
 }
 
 function parseSkillLevel(value: unknown): TowerPlayerSkillLevel {

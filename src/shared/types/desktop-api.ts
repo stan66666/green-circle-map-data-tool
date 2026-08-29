@@ -34,7 +34,7 @@ import type {
   ClassifiedTowerDataView,
   ClassifiedTowerMapOption,
 } from '../../modules/classified-towers/types/classified-tower.js';
-import type { BackupRecord, BackupRestoreResult } from '../../modules/backup/types/backup.js';
+import type { BackupInventory, BackupRecord, BackupRestoreResult } from '../../modules/backup/types/backup.js';
 
 export interface DesktopApi {
   windowControls: {
@@ -94,8 +94,9 @@ export interface DesktopApi {
     getMapData: (mapId: string) => Promise<SafeIpcResult<ClassifiedTowerDataView>>;
   };
   backup: {
-    list: () => Promise<SafeIpcResult<BackupRecord[]>>;
+    list: () => Promise<SafeIpcResult<BackupInventory>>;
     create: () => Promise<SafeIpcResult<BackupRecord>>;
+    delete: (backupId: string, confirmed: boolean) => Promise<SafeIpcResult<string>>;
     restore: (backupId: string) => Promise<SafeIpcResult<BackupRestoreResult>>;
   };
 }

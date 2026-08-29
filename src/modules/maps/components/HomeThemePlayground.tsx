@@ -154,7 +154,7 @@ export function HomeThemePlayground() {
           <small>{copy.code}</small>
           <strong>{copy.title}</strong>
         </div>
-        {theme === 'technology' && (
+        {theme === 'technology' && status !== 'idle' && (
           <div className="home-snake-tech-link" aria-label="网格追踪状态">
             <span aria-hidden="true" />
             <small>TACTICAL LINK</small>
@@ -169,9 +169,15 @@ export function HomeThemePlayground() {
           <div><dt>速度</dt><dd>标准</dd></div>
           <div><dt>棋盘</dt><dd>{`${BOARD_SIZE} × ${BOARD_SIZE}`}</dd></div>
         </dl>
+        {status === 'idle' && (
+          <button className="button home-snake-primary home-snake-idle-action" type="button" onClick={startGame}>
+            <Play size={16} aria-hidden="true" />
+            开始贪吃蛇
+          </button>
+        )}
       </header>
 
-      <div className="home-snake-body">
+      {status !== 'idle' && <div className="home-snake-body">
         <div className="home-snake-stage">
           {theme === 'technology' && (
             <div className="home-snake-tech-telemetry" aria-hidden="true">
@@ -291,7 +297,7 @@ export function HomeThemePlayground() {
             </button>
           </div>
         </aside>
-      </div>
+      </div>}
     </section>
   );
 }

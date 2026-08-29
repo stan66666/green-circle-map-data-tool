@@ -23,3 +23,11 @@ app_data/logs/*
 app_data/migration/*
 app_data/map-registration/*
 app_data/temp/*
+
+# Local UI review captures; curated screenshots remain tracked explicitly.
+docs/screenshots/anime-light-audit/
+docs/screenshots/design-preview/
+docs/screenshots/responsive-audit/
+docs/screenshots/theme-dynamic-depth/
+docs/screenshots/theme-premium-interactions/
+docs/screenshots/theme-premium-motion/

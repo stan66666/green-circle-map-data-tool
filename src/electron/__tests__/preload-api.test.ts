@@ -37,6 +37,7 @@ describe('预加载桥接', () => {
     await api.classifiedTowers.getMapData('map-1');
     await api.backup.list();
     await api.backup.create();
+    await api.backup.delete('full-backup-2026-07-19T00-00-00-000Z', true);
     await api.backup.restore('full-backup-2026-07-19T00-00-00-000Z');
 
     expect(invoke.mock.calls.map((call) => call[0])).toEqual([
@@ -66,6 +67,7 @@ describe('预加载桥接', () => {
       ipcChannels.classifiedTowersGetMapData,
       ipcChannels.backupList,
       ipcChannels.backupCreate,
+      ipcChannels.backupDelete,
       ipcChannels.backupRestore,
     ]);
     expect(Object.keys(api)).toEqual([

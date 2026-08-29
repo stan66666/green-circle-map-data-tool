@@ -95,6 +95,20 @@ describe('TowerPlayerProfileReader', () => {
           trigger: '攻击时',
         },
       ],
+      five_element_branches: [
+        {
+          element: '木',
+          name: '强化五行',
+          levels: [
+            {
+              key: 'A0E2:1级', label: '1级', summary_lines: ['造成300点普通伤害'],
+              descriptions: ['攻击时造成300点普通伤害'], effect: '按游戏内说明执行',
+              damage: '300点普通伤害', damage_type: '普通伤害', cooldown: '未找到',
+              range: '未找到', probability: '12%', trigger: '攻击时',
+            },
+          ],
+        },
+      ],
     });
     await writeFile(filePath, JSON.stringify({
       ...currentDocument,
@@ -110,6 +124,10 @@ describe('TowerPlayerProfileReader', () => {
     expect(profile?.skills[0]?.levels[0]).toMatchObject({
       key: 'A001:1级', label: '1级', damage: '造成100点伤害',
     });
+    expect(profile?.skills[0]?.fiveElementBranches?.[0]).toMatchObject({
+      element: '木', name: '强化五行',
+    });
+    expect(profile?.skills[0]?.fiveElementBranches?.[0]?.levels[0]?.damage).toBe('300点普通伤害');
   });
 
   it('当前全部地图中的英雄塔和成长塔中文档案都能逐条读取', async () => {

@@ -1,17 +1,12 @@
 import { Feather, Map, NotebookText, Shield, Swords } from 'lucide-react';
 
-import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
-
 import { HomeThemePlayground } from '../components/HomeThemePlayground.js';
-import { TechnologyHomeCommandDeck } from '../components/TechnologyHomeCommandDeck.js';
 import { useMapsStore } from '../store/maps-store.js';
 
 export function HomePage() {
   const summary = useMapsStore((state) => state.summary);
   const loading = useMapsStore((state) => state.loading);
   const error = useMapsStore((state) => state.error);
-  const theme = useInterfaceSettingsStore((state) => state.theme);
-  const latestMap = summary?.recentMaps[0];
 
   const metrics = [
     { label: '地图总数', value: summary?.mapCount ?? 0, icon: Map, tone: 'green', code: 'MAP' },
@@ -29,15 +24,6 @@ export function HomePage() {
       </header>
 
       {error && <div className="page-error" role="alert">{error}</div>}
-
-      {theme === 'technology' && (
-        <TechnologyHomeCommandDeck
-          growthTowerCount={summary?.growthTowerCount ?? 0}
-          heroTowerCount={summary?.heroTowerCount ?? 0}
-          latestVersion={latestMap?.version ?? null}
-          mapCount={summary?.mapCount ?? 0}
-        />
-      )}
 
       <dl className="metric-grid" aria-busy={loading}>
         {metrics.map((metric) => {
@@ -57,6 +43,18 @@ export function HomePage() {
         })}
       </dl>
 
+      <HomeThemePlayground />
+
+      <div className="home-ambient-outro" aria-hidden="true">
+        <span className="home-ambient-plane" />
+        <span className="home-ambient-trace home-ambient-trace-one" />
+        <span className="home-ambient-trace home-ambient-trace-two" />
+        <span className="home-ambient-node home-ambient-node-one" />
+        <span className="home-ambient-node home-ambient-node-two" />
+        <span className="home-ambient-node home-ambient-node-three" />
+        <span className="home-ambient-mark" />
+      </div>
+
       <section className="warehouse-status-band project-intro-band" aria-label="软件简介">
         <span className="warehouse-radar project-intro-icon" aria-hidden="true">
           <NotebookText size={21} />
@@ -65,13 +63,13 @@ export function HomePage() {
           <small>关于这个小工具</small>
           <strong>闲着无聊做来玩的地图数据小工具</strong>
           <span>
-            用来整理绿色循环圈不同版本里的塔、技能和怪物变化，方便自己研究，也方便和朋友聊聊。希望它一直留在玩家的小圈子里，简单、好用就够了。
+            <span className="project-intro-highlight-text">
+              用来整理绿色循环圈不同版本里的塔、技能和怪物变化，方便自己研究，也方便和朋友聊聊。希望它一直留在玩家的小圈子里，简单、好用就够了。
+            </span>
           </span>
         </div>
         <span className="warehouse-ready project-signature"><Feather size={15} />孤独的菜鸟</span>
       </section>
-
-      <HomeThemePlayground />
     </section>
   );
 }

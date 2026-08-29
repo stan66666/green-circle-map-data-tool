@@ -183,7 +183,7 @@ export async function synchronizePackagedBaseline(input: {
     (mapId) => mapId !== effectiveBaselineMapId,
   );
   if (input.repository.getByIds(packagedHistoryIds, 'withArchived').size > 0) {
-    new BackupService({
+    await new BackupService({
       database: input.database,
       databasePath: path.join(input.runtimeRoot, 'database', 'green-circle.db'),
       mapsDirectory: path.join(input.runtimeRoot, 'maps'),

@@ -294,7 +294,7 @@ html[data-theme='technology'] #root,
 }
 
 .theme-technology .tower-page-hero .tower-catalog-avatar,
-html[data-theme='technology'] .player-profile-dialog-hero .player-profile-portrait {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-profile-portrait {
   border-color: rgb(194 215 228 / 24%);
   background: #0b1016;
   box-shadow: inset 0 1px rgb(255 255 255 / 7%), 0 9px 20px rgb(0 0 0 / 35%);
@@ -307,24 +307,24 @@ html[data-theme='technology'] .player-profile-dialog-hero .player-profile-portra
   box-shadow: inset 0 1px rgb(255 255 255 / 5%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) {
   background: linear-gradient(145deg, rgb(14 19 26 / 98%), rgb(7 10 15 / 99%)) !important;
   border: 1px solid rgb(177 201 217 / 25%) !important;
   border-radius: 6px !important;
   box-shadow: 0 34px 110px rgb(0 0 0 / 85%), inset 0 1px rgb(255 255 255 / 5%) !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero > .player-profile-header {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) > .player-profile-header {
   background: linear-gradient(90deg, rgb(25 32 40 / 94%), rgb(12 17 23 / 94%));
   border-bottom-color: rgb(165 190 207 / 18%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-profile-body {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-profile-body {
   background: transparent;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-overview,
-html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-overview,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-skill-section {
   background: linear-gradient(140deg, rgb(23 30 38 / 76%), rgb(11 16 22 / 80%));
   border-color: rgb(165 190 207 / 17%);
   border-left: 2px solid rgb(116 202 255 / 58%);
@@ -332,30 +332,30 @@ html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section 
   box-shadow: inset 0 1px rgb(255 255 255 / 3%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section:nth-of-type(even) {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-skill-section:nth-of-type(even) {
   border-left-color: rgb(145 168 255 / 58%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-section-heading {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-section-heading {
   border-bottom-color: rgb(165 190 207 / 16%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid > div,
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid > div:nth-child(n),
-html[data-theme='technology'] .player-profile-dialog-hero .skill-detail-grid > div,
-html[data-theme='technology'] .player-profile-dialog-hero .skill-fact-grid > div {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid > div,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid > div:nth-child(n),
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-detail-grid > div,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-fact-grid > div {
   background: rgb(8 12 17 / 47%);
   border-color: rgb(161 185 202 / 14%);
   box-shadow: inset 0 1px rgb(255 255 255 / 2%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-description {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-description {
   color: #d8e1e7;
   background: rgb(7 11 16 / 54%);
   border-color: rgb(161 185 202 / 14%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero :is(
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) :is(
   .profile-description strong,
   .profile-panel-heading small,
   .profile-section-heading small,
@@ -364,18 +364,18 @@ html[data-theme='technology'] .player-profile-dialog-hero :is(
   color: #9ab0c0;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section h4,
-html[data-theme='technology'] .player-profile-dialog-hero .profile-section-heading > span b {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-skill-section h4,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-section-heading > span b {
   color: #f3f7fa;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .skill-description {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-description {
   color: #d8e1e7;
   background: rgb(9 13 18 / 55%);
   border-color: rgb(161 185 202 / 14%);
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero > .dialog-actions {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) > .dialog-actions {
   background: rgb(8 11 16 / 96%);
   border-top-color: rgb(165 190 207 / 18%);
 }
@@ -574,47 +574,47 @@ html[data-theme='technology'] .player-profile-dialog-hero > .dialog-actions {
   box-shadow: 0 0 7px rgb(116 202 255 / 28%) !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero > .player-profile-header {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) > .player-profile-header {
   background: linear-gradient(90deg, rgb(24 31 39 / 98%), rgb(10 15 21 / 98%)) !important;
   border-color: rgb(165 190 207 / 20%) !important;
   border-bottom-color: rgb(116 202 255 / 34%) !important;
   box-shadow: inset 0 1px rgb(255 255 255 / 5%) !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-overview,
-html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section,
-html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section:nth-of-type(even) {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-overview,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-skill-section,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-skill-section:nth-of-type(even) {
   background: linear-gradient(140deg, rgb(22 29 37 / 78%), rgb(10 15 21 / 82%)) !important;
   border-color: rgb(165 190 207 / 17%) !important;
   border-left-color: rgb(116 202 255 / 48%) !important;
   box-shadow: inset 0 1px rgb(255 255 255 / 3%) !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section:nth-of-type(even) {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-skill-section:nth-of-type(even) {
   border-left-color: rgb(145 168 255 / 46%) !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid > div,
-html[data-theme='technology'] .player-profile-dialog-hero .profile-stat-grid > div:nth-child(n),
-html[data-theme='technology'] .player-profile-dialog-hero .skill-detail-grid > div,
-html[data-theme='technology'] .player-profile-dialog-hero .skill-fact-grid > div {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid > div,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .profile-stat-grid > div:nth-child(n),
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-detail-grid > div,
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-fact-grid > div {
   background: rgb(7 11 16 / 54%) !important;
   border-color: rgb(161 185 202 / 16%) !important;
   box-shadow: inset 0 1px rgb(255 255 255 / 2%) !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .skill-description {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-description {
   color: #d8e1e7 !important;
   background: rgb(7 11 16 / 56%) !important;
   border-color: rgb(161 185 202 / 15%) !important;
   border-left-color: rgb(145 168 255 / 42%) !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .skill-description > strong {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .skill-description > strong {
   color: #aebfcb !important;
 }
 
-html[data-theme='technology'] .player-profile-dialog-hero .player-skill-section h4 {
+html[data-theme='technology'] :is(.player-profile-dialog-hero, .player-profile-dialog-growth) .player-skill-section h4 {
   color: #dff3ff !important;
   text-shadow: none !important;
 }

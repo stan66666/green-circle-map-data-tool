@@ -551,16 +551,30 @@ def _ability_slots(value: Any) -> list[str]:
     ]
 
 
+def _mixed_quoted_ability_slots(value: Any) -> list[str]:
+    text = str(value or "").strip()
+    if not text:
+        return []
+    try:
+        parts = next(csv.reader([text], skipinitialspace=True))
+    except csv.Error:
+        parts = re.split(r"\s*,\s*", text)
+    return [strip_warcraft_markup(part) for part in parts]
+
+
 def _ability_variants(value: Any) -> list[str]:
     return [part for part in _ability_slots(value) if part]
 
 
 def _ability_level_label(value: str) -> str:
-    if re.search(r"(?:Max|MAX|上限|最高等级)", value):
-        return "满级"
     match = re.search(r"等级\s*(\d+)", value)
     if match:
         return f"{int(match.group(1))}级"
+    if re.search(
+        r"等级\s*(?:Max|MAX|max|上限|最高)|最高等级|[\[（(]\s*(?:Max|MAX|max)\s*[\]）)]|(?:^|[\-—])\s*(?:Max|MAX|max)\s*$",
+        value,
+    ):
+        return "满级"
     return ""
 
 
@@ -586,10 +600,15 @@ def _skill_level_record(
 
 
 def ability_level_records(
-    ability_id: str, fields: dict[str, Any], fallback_name: str
+    ability_id: str,
+    fields: dict[str, Any],
+    fallback_name: str,
+    *,
+    mixed_quoted_slots: bool = False,
 ) -> list[dict[str, Any]]:
-    tips = _ability_slots(fields.get("tip", ""))
-    descriptions = _ability_slots(
+    slot_reader = _mixed_quoted_ability_slots if mixed_quoted_slots else _ability_slots
+    tips = slot_reader(fields.get("tip", ""))
+    descriptions = slot_reader(
         fields.get("ubertip", "") or fields.get("description", "")
     )
     if not tips or not descriptions:
@@ -619,6 +638,62 @@ def ability_level_records(
             )
         )
     return records
+
+
+FIVE_ELEMENT_BRANCH_ORDER = {
+    "金": ["攻击光环", "强化五行"],
+    "木": ["强化五行", "减速光环"],
+    "水": ["减速光环", "加速光环"],
+    "火": ["加速光环", "减防光环"],
+    "土": ["减防光环", "攻击光环"],
+}
+
+
+def five_element_branch_records(
+    ability_texts: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
+    for ability_id, fields in ability_texts.items():
+        source_name = strip_warcraft_markup(fields.get("name", "")).lstrip("= ").strip()
+        aura_match = re.fullmatch(
+            r"(减速光环|攻击光环|减防光环|速度光环)[·*乘]?([金木水火土])",
+            source_name,
+        )
+        enhanced_match = re.fullmatch(r"强化五行[·*乘]?([金木水火土])", source_name)
+        if aura_match:
+            source_branch, element = aura_match.groups()
+            branch_name = "加速光环" if source_branch == "速度光环" else source_branch
+        elif enhanced_match:
+            element = enhanced_match.group(1)
+            branch_name = "强化五行"
+        else:
+            continue
+        levels = ability_level_records(
+            ability_id,
+            fields,
+            branch_name,
+            mixed_quoted_slots=True,
+        )
+        if not levels:
+            continue
+        records.append(
+            {
+                "ability_id": ability_id,
+                "element": element,
+                "name": branch_name,
+                "_levels": levels,
+            }
+        )
+
+    def branch_order(item: dict[str, Any]) -> tuple[int, int, str]:
+        element = str(item["element"])
+        element_index = list(FIVE_ELEMENT_BRANCH_ORDER).index(element)
+        expected = FIVE_ELEMENT_BRANCH_ORDER[element]
+        name = str(item["name"])
+        branch_index = expected.index(name) if name in expected else len(expected)
+        return element_index, branch_index, str(item["ability_id"])
+
+    return sorted(records, key=branch_order)
 
 
 def split_arguments(value: str) -> list[str]:
@@ -1205,6 +1280,22 @@ def growth_skill_records(
     max_ability_ids: list[str] | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
     records, missing = _base_growth_skill_records(tower, ability_texts)
+    five_element_branches = five_element_branch_records(ability_texts)
+    if five_element_branches:
+        five_element_skill = next(
+            (
+                record
+                for record in records
+                if "切换五行" in str(record.get("name", ""))
+                or all(
+                    any(f"{element}｜" in description for description in record.get("descriptions") or [])
+                    for element in FIVE_ELEMENT_BRANCH_ORDER
+                )
+            ),
+            None,
+        )
+        if five_element_skill is not None:
+            five_element_skill["_five_element_branches"] = five_element_branches
     source_by_id = {
         str(skill.get("ability_id", "")): skill
         for skill in tower.get("skills") or []
@@ -1554,6 +1645,17 @@ def structured_skill(skill: dict[str, Any]) -> dict[str, Any]:
     }
     if skill.get("detail_rows"):
         result["detail_rows"] = skill["detail_rows"]
+    if skill.get("_five_element_branches"):
+        result["five_element_branches"] = [
+            {
+                "element": branch["element"],
+                "name": branch["name"],
+                "levels": [
+                    structured_skill_level(level) for level in branch.get("_levels") or []
+                ],
+            }
+            for branch in skill["_five_element_branches"]
+        ]
     if skill.get("comparison_detail_fields"):
         result["comparison_detail_fields"] = skill["comparison_detail_fields"]
     if skill.get("comparison_detail_prefix"):
@@ -3902,6 +4004,8 @@ def _tower_database_module(
         }
         if profile_skill.get("detail_rows"):
             record["detail_rows"] = profile_skill["detail_rows"]
+        if profile_skill.get("five_element_branches"):
+            record["five_element_branches"] = profile_skill["five_element_branches"]
         skills.append(record)
     return {
         "schema_version": 2,

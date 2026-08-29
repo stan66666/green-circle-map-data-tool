@@ -8,18 +8,12 @@ vi.mock('../TechnologyParticleField.js', () => ({
 }));
 
 describe('TechnologyCommandLayer', () => {
-  it('renders the active sector and live archive telemetry', () => {
-    render(
-      <TechnologyCommandLayer
-        activeRoute="growth-towers"
-        latestVersion="V8.7.9"
-        mapCount={12}
-      />,
-    );
+  it('renders an ambient motion layer without duplicate business telemetry', () => {
+    const { container } = render(<TechnologyCommandLayer />);
 
     expect(screen.getByTestId('technology-particle-field')).toBeInTheDocument();
-    expect(screen.getByText('GROWTH / TOWERS')).toBeInTheDocument();
-    expect(screen.getByText('12 ARCHIVE NODES')).toBeInTheDocument();
-    expect(screen.getByText('V8.7.9')).toBeInTheDocument();
+    expect(container.querySelector('.technology-global-hud')).toBeInTheDocument();
+    expect(screen.queryByText('12 ARCHIVE NODES')).not.toBeInTheDocument();
+    expect(screen.queryByText('TACTICAL LINK STABLE')).not.toBeInTheDocument();
   });
 });

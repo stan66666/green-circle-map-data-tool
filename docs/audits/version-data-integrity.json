@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-24T11:37:38.295Z",
+  "generatedAt": "2026-08-29T18:13:27.687Z",
   "database": {
     "path": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\app_data\\database\\green-circle.db",
-    "sha256Before": "f9bc3e88462aa9691a2dfe13c2d85daba11f1f55bc2c8d4f6ba4f055754f3df7",
-    "sha256After": "f9bc3e88462aa9691a2dfe13c2d85daba11f1f55bc2c8d4f6ba4f055754f3df7",
+    "sha256Before": "872c43f79afa7653af8d6672ab880702ea4e3200531e4374645c890fe7318397",
+    "sha256After": "872c43f79afa7653af8d6672ab880702ea4e3200531e4374645c890fe7318397",
     "integrityCheck": "ok",
     "foreignKeyIssues": 0
   },
@@ -23,7 +23,7 @@
       "mapId": "b47f4674-19ce-44df-9579-f77b41bcd284",
       "mapName": "qcloud_20174595",
       "mapSha256": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 32,
@@ -34,14 +34,14 @@
         "waves": 48,
         "announcementEntries": 7
       },
-      "artifactFingerprint": "967fae2e5b743cf9c03a490b590e23724fd0297491c821e4af8edaf3767dca07"
+      "artifactFingerprint": "b9ef3ced9641c0cebb918f2d0d50654cd5950d4e624e2eb1cbaa28869a69b977"
     },
     {
       "version": "V8.2.9",
       "mapId": "a8b28dcf-8d49-4986-bc8d-5fb002209a40",
       "mapName": "qcloud_20176138",
       "mapSha256": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 32,
@@ -52,14 +52,14 @@
         "waves": 48,
         "announcementEntries": 7
       },
-      "artifactFingerprint": "3c3b5a42643a42f7485ed78ac8321e9c96ef3943be648fd7b25e17f90075f21a"
+      "artifactFingerprint": "e8a268ec86cb816782f70bf25cc6461377dcba4212f6704b39e2829f5fc3ddff"
     },
     {
       "version": "V8.5.4",
       "mapId": "847a516b-74db-4e06-aa1b-33840baf5ba7",
       "mapName": "qcloud_20186736",
       "mapSha256": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -70,14 +70,14 @@
         "waves": 48,
         "announcementEntries": 6
       },
-      "artifactFingerprint": "8fed2b3726f1cd4c05071d38b83b74919333a85abf1467c3fa5797aa760130f5"
+      "artifactFingerprint": "78a62921713021d04f428254364f40a83d040ef1c8aca6a8567d1e955e47c536"
     },
     {
       "version": "V8.5.8",
       "mapId": "5c1106ee-7347-4d6e-9039-4995922bea10",
       "mapName": "qcloud_20188313",
       "mapSha256": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -88,14 +88,14 @@
         "waves": 48,
         "announcementEntries": 6
       },
-      "artifactFingerprint": "d8392bef9434667ce1ae57c820095912946202ce05186163b78d95942b0831cd"
+      "artifactFingerprint": "07165d6849caa5f487a363e778023abe782e979d18a99876be9247083e446f06"
     },
     {
       "version": "V8.6.5",
       "mapId": "d29d68a2-4248-4041-8c66-6a906e6b343f",
       "mapName": "qcloud_20190293",
       "mapSha256": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -106,14 +106,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "5800eec5c75068293f170f7388df40c41f329237d23c9a8dce23e640f28f7553"
+      "artifactFingerprint": "280553766ab2119afa1e056ff62d40af0dc9fc1d5392d929e129f27c1fd07f55"
     },
     {
       "version": "V8.7.0",
       "mapId": "b01e5ffc-31bb-4574-aea1-57d2776b2275",
       "mapName": "qcloud_20191837",
       "mapSha256": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -124,14 +124,14 @@
         "waves": 48,
         "announcementEntries": 7
       },
-      "artifactFingerprint": "296846946c50870389abd619213cb7478807484350428c77a86834feb892eeb0"
+      "artifactFingerprint": "dc975797635a8a267910f575f0950e03124bb21bf0fa78f61e06340449360c61"
     },
     {
       "version": "V8.7.1",
       "mapId": "44034ea2-1d28-4bf0-9da3-549072827188",
       "mapName": "qcloud_20191880",
       "mapSha256": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -142,14 +142,14 @@
         "waves": 48,
         "announcementEntries": 7
       },
-      "artifactFingerprint": "c7e3e2bcbef3823f44be55d69ad0842d528f5113b1ef3157f3e013064bc520fd"
+      "artifactFingerprint": "e7f6d45b0c498fbbb6ce0f4800af220e4971b1900050ebe356db2ffe8eaefef6"
     },
     {
       "version": "V8.7.2",
       "mapId": "4b71b5ae-da9d-40d9-90ce-9452ca29eb35",
       "mapName": "qcloud_20192511",
       "mapSha256": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -160,14 +160,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "5bb694a645add979ad1376b29d1fd661c05f9c2bab0cf1376d20d5dfff0ff342"
+      "artifactFingerprint": "64122f97859ed5a18b19ae6ccdfd0269c60d682259d8895349020f3a578d135d"
     },
     {
       "version": "V8.7.3",
       "mapId": "f8db1bb5-a01e-40f2-8011-caa3d08c56d4",
       "mapName": "qcloud_20192538",
       "mapSha256": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -178,14 +178,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "2201587801d0ca6a67e95dcc0e65a457d47e35095363d0657a470151fa5b3c5a"
+      "artifactFingerprint": "5a971c2dcefdffb0fc7c9fd3923d43a9b4030d2f0da814e1ba5c18ce8354be3f"
     },
     {
       "version": "V8.7.4",
       "mapId": "c302b47d-5734-4c55-997c-06a7efd5d3f9",
       "mapName": "qcloud_20192821",
       "mapSha256": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -196,14 +196,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "ea73b22306045a5826232328e9ea07a40ec8bb0d5c339a67970f0883618068ba"
+      "artifactFingerprint": "f469cdfb211962aa129bf9ab4217467e11849a9a7d53d0a04781bc005c09744d"
     },
     {
       "version": "V8.7.5",
       "mapId": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
       "mapName": "qcloud_20192932",
       "mapSha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -214,14 +214,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "238a9a738bdcb96373c7b8310ae990705b545401e07c657540f53713a36c988e"
+      "artifactFingerprint": "fb2df6c0be60546ab2c72630196ad2398768f51c9907b653c6d02e95c2477925"
     },
     {
       "version": "V8.7.6",
       "mapId": "f7e1a768-b1c3-4223-aee6-56e1a5bf92b8",
       "mapName": "qcloud_20193602",
       "mapSha256": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -232,14 +232,14 @@
         "waves": 48,
         "announcementEntries": 4
       },
-      "artifactFingerprint": "3cdf7f99a54df66b3b9adf352732b9b7052089c723df39ab63e86ee50f0ed28a"
+      "artifactFingerprint": "fda4b8f4fa16995758e8da6aa8ad9b85820eb013483db464b70fbc08e88ec325"
     },
     {
       "version": "V8.7.7",
       "mapId": "f209a262-4f72-4c9b-b7f4-75af2a9c8036",
       "mapName": "qcloud_20193610",
       "mapSha256": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -250,14 +250,14 @@
         "waves": 48,
         "announcementEntries": 4
       },
-      "artifactFingerprint": "5ab02e5721c725db13d01e3cb7f809aeb45db9ebbad949170849d5b64212d51a"
+      "artifactFingerprint": "f23375bf25479441779ff0401cee9abf479c60ceb001befa8491b23ba3075982"
     },
     {
       "version": "V8.7.8",
       "mapId": "819987a4-bede-4d98-b56d-75c2f149c7f0",
       "mapName": "qcloud_20193660",
       "mapSha256": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -268,14 +268,14 @@
         "waves": 48,
         "announcementEntries": 5
       },
-      "artifactFingerprint": "65712ee0c7ba40041d46170bb3f8df8911d35665c24d6a23a91bb46a4f93c082"
+      "artifactFingerprint": "f63712e9d68ab9ce1217c3bad372ecf87642db983a7991399a7da9243138c774"
     },
     {
       "version": "V8.7.9",
       "mapId": "5af54bd3-b387-4ed6-982d-5cc1d3e5d355",
       "mapName": "qcloud_20193720",
       "mapSha256": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
-      "parserVersion": "35",
+      "parserVersion": "36",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -286,7 +286,7 @@
         "waves": 48,
         "announcementEntries": 4
       },
-      "artifactFingerprint": "1ced74e96cce813a8a00ebb000a6d910e2103c3a2e63938e10924c2b9dfebe56"
+      "artifactFingerprint": "43a596d8cb896482cbb0c7e607083d188414036d7cdc7f9e6679107c015cc18c"
     }
   ],
   "adjacentPairs": [
