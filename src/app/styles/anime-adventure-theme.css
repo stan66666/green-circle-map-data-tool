@@ -37,6 +37,72 @@
   color-scheme: light;
 }
 
+.app-shell.theme-anime.route-home {
+  --route-accent: #e95f68;
+  --anime-nav-active: #c94f61;
+  --anime-nav-active-deep: #a43c4d;
+}
+
+.app-shell.theme-anime.route-maps {
+  --route-accent: #58aeda;
+  --anime-nav-active: #397fae;
+  --anime-nav-active-deep: #2b6088;
+}
+
+.app-shell.theme-anime.route-growth-towers {
+  --route-accent: #e3ad38;
+  --anime-nav-active: #9b7427;
+  --anime-nav-active-deep: #74541b;
+}
+
+.app-shell.theme-anime.route-hero-towers {
+  --route-accent: #df668f;
+  --anime-nav-active: #be4e7a;
+  --anime-nav-active-deep: #8f395c;
+}
+
+.app-shell.theme-anime.route-classified-towers {
+  --route-accent: #9276d2;
+  --anime-nav-active: #7358ad;
+  --anime-nav-active-deep: #554084;
+}
+
+.app-shell.theme-anime.route-monsters {
+  --route-accent: #e8794f;
+  --anime-nav-active: #b95838;
+  --anime-nav-active-deep: #8a402b;
+}
+
+.app-shell.theme-anime.route-pets {
+  --route-accent: #52ad91;
+  --anime-nav-active: #338970;
+  --anime-nav-active-deep: #246552;
+}
+
+.app-shell.theme-anime.route-comparison {
+  --route-accent: #6e81d6;
+  --anime-nav-active: #5669b4;
+  --anime-nav-active-deep: #404e89;
+}
+
+.app-shell.theme-anime.route-import-export {
+  --route-accent: #3aa9b8;
+  --anime-nav-active: #2b8192;
+  --anime-nav-active-deep: #1f6070;
+}
+
+.app-shell.theme-anime.route-backup {
+  --route-accent: #aa76c8;
+  --anime-nav-active: #8057a0;
+  --anime-nav-active-deep: #5f4079;
+}
+
+.app-shell.theme-anime.route-settings {
+  --route-accent: #6f8ca8;
+  --anime-nav-active: #52738f;
+  --anime-nav-active-deep: #3c556c;
+}
+
 html[data-theme='anime'],
 html[data-theme='anime'] body,
 html[data-theme='anime'] #root,
@@ -128,18 +194,20 @@ html[data-theme='anime'] #root,
 
 .theme-anime .nav-button.is-active {
   color: #fff;
-  background: linear-gradient(100deg, var(--anime-coral), #d84e5b);
-  border-color: #ffabb1;
-  box-shadow: inset 5px 0 var(--anime-yellow), 0 7px 16px rgb(4 20 39 / 24%);
+  background: linear-gradient(100deg, var(--anime-nav-active), var(--anime-nav-active-deep));
+  border-color: color-mix(in srgb, var(--route-accent) 74%, var(--anime-nav-active-deep));
+  box-shadow:
+    inset 5px 0 color-mix(in srgb, var(--route-accent) 62%, #fff),
+    0 7px 16px color-mix(in srgb, var(--anime-nav-active-deep) 28%, transparent);
 }
 
 .theme-anime .nav-button.is-active svg {
-  color: #fff !important;
+  color: color-mix(in srgb, var(--route-accent) 32%, #fff) !important;
 }
 
 .theme-anime .nav-button.is-active::after {
-  background: var(--anime-yellow);
-  box-shadow: 0 0 8px rgb(242 201 76 / 58%);
+  background: color-mix(in srgb, var(--route-accent) 72%, #fff);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--route-accent) 62%, transparent);
 }
 
 .theme-anime .system-bar {
@@ -1440,13 +1508,15 @@ html[data-theme='anime'] .player-profile-dialog :is(
 
 .theme-anime .nav-button.is-active {
   color: #fff;
-  background: linear-gradient(100deg, var(--anime-coral), #d84e5b);
-  border-color: #c43f4d;
-  box-shadow: inset 5px 0 var(--anime-yellow), 0 5px 0 rgb(180 66 80 / 24%);
+  background: linear-gradient(100deg, var(--anime-nav-active), var(--anime-nav-active-deep));
+  border-color: color-mix(in srgb, var(--route-accent) 74%, var(--anime-nav-active-deep));
+  box-shadow:
+    inset 5px 0 color-mix(in srgb, var(--route-accent) 62%, #fff),
+    0 5px 0 color-mix(in srgb, var(--anime-nav-active-deep) 24%, transparent);
 }
 
 .theme-anime .nav-button.is-active svg {
-  color: #fff !important;
+  color: color-mix(in srgb, var(--route-accent) 32%, #fff) !important;
 }
 
 .theme-anime .nav-button::after {
@@ -1454,7 +1524,13 @@ html[data-theme='anime'] .player-profile-dialog :is(
 }
 
 .theme-anime .nav-button.is-active::after {
-  color: var(--anime-yellow);
+  color: var(--route-accent);
+  background: color-mix(in srgb, var(--route-accent) 72%, #fff);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--route-accent) 62%, transparent);
+}
+
+.theme-anime .nav-button.is-active > i {
+  background: var(--route-accent);
 }
 
 .theme-anime .sidebar-status strong {

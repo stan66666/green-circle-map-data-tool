@@ -14,9 +14,11 @@
 }
 
 .theme-anime .nav-button.is-active {
-  background: linear-gradient(100deg, #d96776, #c84e61) !important;
-  border-color: #b94356 !important;
-  box-shadow: inset 5px 0 var(--anime-yellow), 0 5px 14px rgb(98 39 60 / 18%) !important;
+  background: linear-gradient(100deg, var(--anime-nav-active), var(--anime-nav-active-deep)) !important;
+  border-color: color-mix(in srgb, var(--route-accent) 74%, var(--anime-nav-active-deep)) !important;
+  box-shadow:
+    inset 5px 0 color-mix(in srgb, var(--route-accent) 62%, #fff),
+    0 5px 14px color-mix(in srgb, var(--anime-nav-active-deep) 22%, transparent) !important;
 }
 
 .theme-anime :is(
