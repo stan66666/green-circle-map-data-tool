@@ -414,14 +414,22 @@ describe('一键添加地图交互', () => {
     expect(confirm).not.toHaveBeenCalled();
   });
 
-  it('重新添加已移除地图时恢复原记录而不重新写入', async () => {
+  it('重新添加已移除地图时直接恢复原记录并重新显示', async () => {
     const archivedMap = {
       ...mapRecord,
       deletedAt: '2026-07-18T10:00:00.000Z',
     };
-    const restore = vi.fn(async () => mapRecord);
+    let activeMaps: MapRecord[] = [];
+    let archivedMaps: MapRecord[] = [archivedMap];
+    const restore = vi.fn(async () => {
+      activeMaps = [mapRecord];
+      archivedMaps = [];
+      return mapRecord;
+    });
     const confirm = vi.fn(async () => mapRecord);
     installApi({
+      list: vi.fn(async () => activeMaps),
+      listArchived: vi.fn(async () => archivedMaps),
       chooseAndPrepare: vi.fn(async (): Promise<MapPreparation> => ({
         pendingId: 'pending-archived',
         status: 'archived-duplicate',
@@ -443,14 +451,13 @@ describe('一键添加地图交互', () => {
 
     await user.click(screen.getByRole('button', { name: '地图管理' }));
     await user.click(await screen.findByRole('button', { name: '一键添加地图' }));
-    expect(
-      await screen.findByRole('dialog', { name: '地图数据已保留' }),
-    ).toBeInTheDocument();
-    expect(screen.getByText('解析数据仍然完整保留。')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '恢复到地图库' }));
 
     await waitFor(() => expect(restore).toHaveBeenCalledWith('map-1'));
     expect(confirm).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog', { name: '地图数据已保留' })).not.toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: '移出地图库：绿色循环圈外传' }),
+    ).toBeInTheDocument();
   });
 });
 

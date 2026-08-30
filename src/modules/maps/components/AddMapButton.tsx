@@ -29,6 +29,14 @@ export function AddMapButton({ onAdded }: AddMapButtonProps) {
         await onAdded(added);
         return;
       }
+      if (result.status === 'archived-duplicate') {
+        if (!result.existingMap) {
+          throw new Error('已移除地图记录不完整，请从历史列表恢复');
+        }
+        const restored = await mapsClient.restore(result.existingMap.id);
+        await onAdded(restored);
+        return;
+      }
       setPreparation(result);
     } catch (caughtError) {
       setError(caughtError instanceof Error ? caughtError.message : String(caughtError));

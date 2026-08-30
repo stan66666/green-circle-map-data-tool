@@ -17,12 +17,16 @@ function mapRecord(dataDirectory: string): MapRecord {
 }
 
 function repositoryDocument() {
+  const activeAttack = { slot: 1, label: '攻击方式一', damage: '10-11', attackType: '普通', interval: '1.3', range: '100', targetText: '地面', weaponType: '近战', enabledState: '首次驯化后启用', isDisplayed: true, needsManualReview: false, notes: '' };
   const monster = {
     monsterId: 'n08Q', name: '蝙蝠', level: '1', health: '16', armorValue: '0', armorType: '物理', moveSpeed: '200',
     isSpecialMonster: true,
     basicAttackAudit: { status: 'wandering', label: '逛街', wanderingChance: 100, manualConfirmed: true, source: 'manual_confirmation' },
-    attackForms: [{ slot: 1, label: '攻击方式一', damage: '10-11', attackType: '普通', interval: '1.3', range: '100', targetText: '地面', weaponType: '近战', enabledState: '首次驯化后启用', isDisplayed: true, needsManualReview: false, notes: '' }],
-    petAttackVariants: [{ label: '固定宝宝攻击方案', chanceText: '每局固定获得', attackForms: [{ slot: 1, label: '攻击方式一', damage: '10-11', attackType: '普通', interval: '1.3', range: '100', targetText: '地面', weaponType: '近战', enabledState: '首次驯化后启用', isDisplayed: true, needsManualReview: false, notes: '' }], notes: '首次驯化后启用。' }],
+    attackForms: [
+      activeAttack,
+      { slot: 2, label: '攻击方式二', damage: '999-999', attackType: '混乱', interval: '0.25', range: '', targetText: '地面', weaponType: '', enabledState: '地图未直接标明', isDisplayed: true, needsManualReview: false, notes: '' },
+    ],
+    petAttackVariants: [{ label: '固定宝宝攻击方案', chanceText: '每局固定获得', attackForms: [activeAttack], notes: '首次驯化后启用。' }],
     retainedAbilities: [{ abilityId: 'A001', name: '硬化皮肤', description: '减少受到的伤害。', actualEffectText: '每次受到攻击最多减少12点伤害。', tooltipNote: '游戏内原说明可能保留旧数值。', relationText: '与醉酒云雾联动。', levelCount: 1, cooldownText: '', rangeText: '', areaText: '', durationText: '', targetText: '自身', scriptDamageEffects: [], needsManualReview: false }],
     captureEligibility: { eligible: true, reason: '满足条件' }, needsManualReview: false, notes: '', sourceLine: 123,
   };
@@ -70,6 +74,7 @@ describe('怪物数据服务', () => {
     expect(view.waves[0]?.monsters[0]).toMatchObject({ name: '蝙蝠', appearance: '主怪', appearanceChanceText: '出现概率 6.25%（1/16）', capturable: true, isSpecialMonster: true });
     expect(view.beastmasterPets[0]?.isSpecialMonster).toBe(true);
     expect(view.waves[0]?.monsters[0]?.petBasicAttack).toEqual({ status: 'wandering', label: '逛街' });
+    expect(view.waves[0]?.monsters[0]?.attackForms.map((form) => form.damage)).toEqual(['10-11']);
     expect(view.beastmasterPets[0]?.petBasicAttack).toEqual({ status: 'wandering', label: '逛街' });
     expect(view.beastmasterPets[0]?.attackForms[0]?.attackType).toBe('普通');
     expect(view.beastmasterPets[0]?.retainedAbilities[0]?.name).toBe('硬化皮肤');

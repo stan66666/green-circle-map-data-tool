@@ -272,12 +272,48 @@ def unique_retained_abilities(repository: dict[str, Any]) -> dict[str, dict[str,
 
 
 def ability_damage_type_known(ability: dict[str, Any]) -> bool:
+    if is_known(ability.get("nativeDamageTypeText")) and is_known(
+        ability.get("nativeDamageBehaviorText")
+    ):
+        return True
     parts = [clean_text(ability.get("actualEffectText"))]
     for effect in ability.get("scriptDamageEffects") or []:
         parts.extend(
             [clean_text(effect.get("attackType")), clean_text(effect.get("damageType"))]
         )
     return bool(DAMAGE_TYPE_PATTERN.search(" ".join(parts)))
+
+
+def operational_attack_forms(monster: dict[str, Any]) -> list[dict[str, Any]]:
+    variants = monster.get("petAttackVariants") or []
+    rows = [
+        form
+        for variant in variants
+        for form in (variant.get("attackForms") or [])
+        if isinstance(form, dict)
+    ]
+    if not rows:
+        rows = [
+            form
+            for form in (monster.get("attackForms") or [])
+            if isinstance(form, dict)
+        ]
+    unique: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        key = json.dumps(
+            {
+                "slot": row.get("slot"),
+                "damage": row.get("damage"),
+                "attackType": row.get("attackType"),
+                "interval": row.get("interval"),
+                "range": row.get("range"),
+                "operationalStatus": row.get("operationalStatus"),
+            },
+            ensure_ascii=False,
+            sort_keys=True,
+        )
+        unique.setdefault(key, row)
+    return list(unique.values())
 
 
 def audit_monsters(repository_path: Path, map_sha256: str) -> dict[str, Any]:
@@ -304,6 +340,7 @@ def audit_monsters(repository_path: Path, map_sha256: str) -> dict[str, Any]:
 
     missing_core_fields: list[dict[str, Any]] = []
     incomplete_attack_forms: list[dict[str, Any]] = []
+    confirmed_invalid_attack_forms: list[dict[str, Any]] = []
     for monster_id, monster in monsters.items():
         for field_name in ("name", "health", "armorValue", "armorType"):
             if not is_known(monster.get(field_name)):
@@ -314,7 +351,20 @@ def audit_monsters(repository_path: Path, map_sha256: str) -> dict[str, Any]:
                         "field": field_name,
                     }
                 )
-        for attack in monster.get("attackForms") or []:
+        for attack in operational_attack_forms(monster):
+            if attack.get("operationalStatus") == "invalid":
+                confirmed_invalid_attack_forms.append(
+                    {
+                        "monsterId": monster_id,
+                        "monsterName": monster.get("name") or monster_id,
+                        "slot": attack.get("slot"),
+                        "missingFields": ["interval"],
+                        "status": "invalid",
+                        "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+                        "conclusion": attack.get("operationalStatusText"),
+                    }
+                )
+                continue
             missing = [
                 field_name
                 for field_name in REQUIRED_ATTACK_FIELDS
@@ -439,6 +489,7 @@ def audit_monsters(repository_path: Path, map_sha256: str) -> dict[str, Any]:
         "uniqueMonsterCount": len(monsters),
         "missingCoreFieldCount": len(missing_core_fields),
         "incompleteAttackFormCount": len(incomplete_attack_forms),
+        "confirmedInvalidAttackFormCount": len(confirmed_invalid_attack_forms),
         "beastmasterPetCount": len(repository.get("beastmasterPets") or []),
         "fumoPetCount": len(repository.get("fumoPets") or []),
         "uniqueRetainedAbilityCount": len(retained),
@@ -455,6 +506,7 @@ def audit_monsters(repository_path: Path, map_sha256: str) -> dict[str, Any]:
         "details": {
             "missingCoreFields": missing_core_fields,
             "incompleteAttackForms": incomplete_attack_forms,
+            "confirmedInvalidAttackForms": confirmed_invalid_attack_forms,
             "retainedAbilityDamageGaps": retained_damage_gaps,
             "retainedAbilityDamageTypeGaps": retained_damage_type_gaps,
             "randomSkillActualDamageGaps": list(unique_random_actual_gaps.values()),
@@ -669,6 +721,9 @@ def aggregate(versions: list[dict[str, Any]]) -> dict[str, Any]:
         "latestMonsterRandomSkillDamageTypeGapCount": int(
             (latest.get("monsters") or {}).get("randomSkillDamageTypeGapCount") or 0
         ),
+        "latestMonsterConfirmedInvalidAttackFormCount": int(
+            (latest.get("monsters") or {}).get("confirmedInvalidAttackFormCount") or 0
+        ),
         "repeatedIssues": repeated,
     }
 
@@ -691,6 +746,7 @@ def write_markdown(report: dict[str, Any], path: Path) -> None:
         f"- 怪物保留技能缺实际效果：{summary['latestMonsterRetainedAbilityDamageGapCount']} 组",
         f"- 随机技能池缺实际伤害：{summary['latestMonsterRandomSkillActualDamageGapCount']} 组",
         f"- 随机技能池缺明确伤害类型：{summary['latestMonsterRandomSkillDamageTypeGapCount']} 组",
+        f"- 已确认无效的怪物攻击方案：{summary['latestMonsterConfirmedInvalidAttackFormCount']} 组",
         "",
         "说明：FAIL 表示结构、哈希或明确数值缺失；REVIEW 表示地图来源未给出足够证据，不能猜测。",
         "",
@@ -767,7 +823,7 @@ def write_markdown(report: dict[str, Any], path: Path) -> None:
         f"- 波次：{monster.get('waveCount', 0)}/48；怪物：{monster.get('uniqueMonsterCount', 0)}"
     )
     lines.append(
-        f"- 怪物核心字段缺失：{monster.get('missingCoreFieldCount', 0)}；攻击栏字段缺失：{monster.get('incompleteAttackFormCount', 0)}"
+        f"- 怪物核心字段缺失：{monster.get('missingCoreFieldCount', 0)}；攻击栏字段缺失：{monster.get('incompleteAttackFormCount', 0)}；已确认无效攻击方案：{monster.get('confirmedInvalidAttackFormCount', 0)}"
     )
     lines.append(
         f"- 宝宝技能前摇缺失：{monster.get('petCastPointMissingCount', 0)}；后摇缺失：{monster.get('petCastBackswingMissingCount', 0)}"
@@ -782,6 +838,10 @@ def write_markdown(report: dict[str, Any], path: Path) -> None:
     for item in details.get("randomSkillDamageTypeGaps") or []:
         lines.append(
             f"- 伤害类型待核对：{item['abilityName']}（{item['abilityId']}）"
+        )
+    for item in details.get("confirmedInvalidAttackForms") or []:
+        lines.append(
+            f"- 已确认无效攻击方案：{item['monsterName']}（{item['monsterId']}）攻击栏{item['slot']}；{item.get('conclusion') or ''}"
         )
 
     lines.extend(["", "## 重复出现的问题", ""])

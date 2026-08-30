@@ -543,6 +543,158 @@ html[data-theme='anime'] .player-profile-dialog :is(
   border-color: #bfd1df !important;
 }
 
+/* Monster details use a bright field-guide palette in the anime theme. */
+.theme-anime.route-monsters .monster-rule-band > p {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime.route-monsters .monster-random-skill-list > article {
+  color: var(--anime-text) !important;
+  background: rgb(255 255 255 / 96%) !important;
+  border-color: #a9c5da !important;
+  box-shadow: inset 4px 0 var(--anime-sky), 0 4px 10px rgb(49 83 113 / 8%) !important;
+}
+
+.theme-anime.route-monsters .monster-random-skill-list > article.needs-review {
+  background: #fff5f7 !important;
+  border-color: #e2a6b2 !important;
+  box-shadow: inset 4px 0 var(--anime-coral), 0 4px 10px rgb(185 66 80 / 8%) !important;
+}
+
+.theme-anime.route-monsters .monster-random-skill-list header strong {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime.route-monsters .monster-random-skill-list header span,
+.theme-anime.route-monsters .monster-random-skill-list .monster-ability-list small {
+  color: var(--anime-muted) !important;
+}
+
+.theme-anime.route-monsters :is(.monster-rule-details > summary, .monster-pet-ability-details > summary) {
+  color: #365f7e !important;
+}
+
+.theme-anime.route-monsters :is(.monster-ability-game-tooltip, .monster-ability-actual-effect) {
+  color: var(--anime-text) !important;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgb(49 83 113 / 7%);
+}
+
+.theme-anime.route-monsters .monster-ability-game-tooltip {
+  background: linear-gradient(135deg, #f8fcff, #eaf6ff) !important;
+  border-color: #a8c9df !important;
+  border-left-color: var(--anime-sky) !important;
+}
+
+.theme-anime.route-monsters .monster-ability-actual-effect {
+  background: linear-gradient(135deg, #fffdf6, #fff4c9) !important;
+  border-color: #d9c274 !important;
+  border-left-color: var(--anime-yellow) !important;
+}
+
+.theme-anime.route-monsters .monster-ability-game-tooltip > strong {
+  color: #2f739b !important;
+}
+
+.theme-anime.route-monsters .monster-ability-actual-effect > strong {
+  color: #8a6510 !important;
+}
+
+.theme-anime.route-monsters :is(.monster-ability-game-tooltip, .monster-ability-actual-effect) > span {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime.route-monsters .monster-ability-relation {
+  color: var(--anime-text) !important;
+  background: linear-gradient(135deg, #f6fffc, #e4f7f1) !important;
+  border-color: #9acdbc !important;
+  border-left-color: var(--anime-mint) !important;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgb(45 126 102 / 7%);
+}
+
+.theme-anime.route-monsters .monster-ability-relation > strong {
+  color: #23785e !important;
+}
+
+.theme-anime.route-monsters .monster-ability-relation > span {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime.route-monsters .monster-ability-native-damage {
+  color: var(--anime-text) !important;
+  background: linear-gradient(135deg, #fbf8ff, #eee8fb) !important;
+  border: 1px solid #c8b8e2;
+  border-left: 3px solid #9b7ad6;
+  border-radius: 6px;
+}
+
+.theme-anime.route-monsters .monster-ability-native-damage > strong {
+  color: #674aa1 !important;
+}
+
+.theme-anime.route-monsters .monster-ability-native-damage :is(span, small) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime.route-monsters .monster-script-damage {
+  color: var(--anime-text) !important;
+  background: linear-gradient(135deg, #fff9fa, #ffeaee) !important;
+  border-color: #e4a6b1 !important;
+  border-left: 3px solid var(--anime-coral) !important;
+  border-radius: 6px;
+}
+
+.theme-anime.route-monsters .monster-script-damage > strong {
+  color: var(--anime-coral-deep) !important;
+}
+
+.theme-anime.route-monsters .monster-script-damage-list :is(span, small) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime.route-monsters .monster-script-damage-list > article {
+  border-color: rgb(185 66 80 / 18%);
+}
+
+.theme-anime.route-monsters .monster-pet-cast-timing {
+  color: var(--anime-text) !important;
+  background: #edf7fd !important;
+  border-color: #aac8dc !important;
+  border-left-color: var(--anime-sky) !important;
+}
+
+.theme-anime.route-monsters .monster-pet-cast-timing :is(strong, span) {
+  color: var(--anime-text) !important;
+}
+
+.theme-anime.route-monsters .monster-pet-basic-attack {
+  color: #9c3444 !important;
+  background: #fff0f3 !important;
+  border-color: #dc8999 !important;
+}
+
+.theme-anime.route-monsters .monster-pet-basic-attack.is-chance_wandering {
+  color: #765400 !important;
+  background: #fff7d7 !important;
+  border-color: #d2b14c !important;
+}
+
+.theme-anime.route-monsters .monster-special-badge {
+  color: #765400 !important;
+  background: #fff7d7 !important;
+  border-color: #d2b14c !important;
+}
+
+.theme-anime.route-monsters .monster-special-chance,
+.theme-anime.route-monsters .monster-pet-choice-hint {
+  color: #596f86 !important;
+}
+
+.theme-anime.route-monsters .pet-monster-card .monster-pet-ability-details {
+  border-color: #bfd1df !important;
+}
+
 .theme-anime .monster-summary strong {
   color: var(--anime-coral-deep) !important;
 }

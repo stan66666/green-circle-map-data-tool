@@ -1,12 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-08-13T14:15:11.772252+00:00",
+  "generatedAt": "2026-08-30T12:41:38.168305+00:00",
   "database": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\app_data\\database\\green-circle.db",
   "mapsRoot": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\app_data\\maps",
   "summary": {
     "versionCount": 15,
     "statusCounts": {
-      "REVIEW": 15
+      "REVIEW": 2,
+      "PASS": 13
     },
     "latestVersion": "V8.7.9",
     "latestMapId": "5af54bd3-b387-4ed6-982d-5cc1d3e5d355",
@@ -18,158 +19,9 @@
     "latestMissingDamageWithoutScriptSourceCount": 0,
     "latestMonsterRetainedAbilityDamageGapCount": 0,
     "latestMonsterRandomSkillActualDamageGapCount": 0,
-    "latestMonsterRandomSkillDamageTypeGapCount": 4,
+    "latestMonsterRandomSkillDamageTypeGapCount": 0,
+    "latestMonsterConfirmedInvalidAttackFormCount": 1,
     "repeatedIssues": [
-      {
-        "kind": "incomplete_attack_form",
-        "entityId": "n083",
-        "skillOrAbilityId": "",
-        "field": "",
-        "category": "",
-        "versionCount": 15,
-        "versions": [
-          "V8.2.4",
-          "V8.2.9",
-          "V8.5.4",
-          "V8.5.8",
-          "V8.6.5",
-          "V8.7.0",
-          "V8.7.1",
-          "V8.7.2",
-          "V8.7.3",
-          "V8.7.4",
-          "V8.7.5",
-          "V8.7.6",
-          "V8.7.7",
-          "V8.7.8",
-          "V8.7.9"
-        ]
-      },
-      {
-        "kind": "incomplete_attack_form",
-        "entityId": "odoc",
-        "skillOrAbilityId": "",
-        "field": "",
-        "category": "",
-        "versionCount": 15,
-        "versions": [
-          "V8.2.4",
-          "V8.2.9",
-          "V8.5.4",
-          "V8.5.8",
-          "V8.6.5",
-          "V8.7.0",
-          "V8.7.1",
-          "V8.7.2",
-          "V8.7.3",
-          "V8.7.4",
-          "V8.7.5",
-          "V8.7.6",
-          "V8.7.7",
-          "V8.7.8",
-          "V8.7.9"
-        ]
-      },
-      {
-        "kind": "random_skill_damage_type_gap",
-        "entityId": "",
-        "skillOrAbilityId": "A0MU",
-        "field": "",
-        "category": "",
-        "versionCount": 15,
-        "versions": [
-          "V8.2.4",
-          "V8.2.9",
-          "V8.5.4",
-          "V8.5.8",
-          "V8.6.5",
-          "V8.7.0",
-          "V8.7.1",
-          "V8.7.2",
-          "V8.7.3",
-          "V8.7.4",
-          "V8.7.5",
-          "V8.7.6",
-          "V8.7.7",
-          "V8.7.8",
-          "V8.7.9"
-        ]
-      },
-      {
-        "kind": "random_skill_damage_type_gap",
-        "entityId": "",
-        "skillOrAbilityId": "A0MV",
-        "field": "",
-        "category": "",
-        "versionCount": 15,
-        "versions": [
-          "V8.2.4",
-          "V8.2.9",
-          "V8.5.4",
-          "V8.5.8",
-          "V8.6.5",
-          "V8.7.0",
-          "V8.7.1",
-          "V8.7.2",
-          "V8.7.3",
-          "V8.7.4",
-          "V8.7.5",
-          "V8.7.6",
-          "V8.7.7",
-          "V8.7.8",
-          "V8.7.9"
-        ]
-      },
-      {
-        "kind": "random_skill_damage_type_gap",
-        "entityId": "",
-        "skillOrAbilityId": "A0K9",
-        "field": "",
-        "category": "",
-        "versionCount": 15,
-        "versions": [
-          "V8.2.4",
-          "V8.2.9",
-          "V8.5.4",
-          "V8.5.8",
-          "V8.6.5",
-          "V8.7.0",
-          "V8.7.1",
-          "V8.7.2",
-          "V8.7.3",
-          "V8.7.4",
-          "V8.7.5",
-          "V8.7.6",
-          "V8.7.7",
-          "V8.7.8",
-          "V8.7.9"
-        ]
-      },
-      {
-        "kind": "random_skill_damage_type_gap",
-        "entityId": "",
-        "skillOrAbilityId": "A0MT",
-        "field": "",
-        "category": "",
-        "versionCount": 15,
-        "versions": [
-          "V8.2.4",
-          "V8.2.9",
-          "V8.5.4",
-          "V8.5.8",
-          "V8.6.5",
-          "V8.7.0",
-          "V8.7.1",
-          "V8.7.2",
-          "V8.7.3",
-          "V8.7.4",
-          "V8.7.5",
-          "V8.7.6",
-          "V8.7.7",
-          "V8.7.8",
-          "V8.7.9"
-        ]
-      },
       {
         "kind": "version_needs_review",
         "entityId": "",
@@ -192,7 +44,7 @@
       "archived": true,
       "sourceFile": "qcloud_20174595.w3x",
       "mapSha256": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "needs_review",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -278,19 +130,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 198,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 173,
         "fumoPetCount": 173,
         "uniqueRetainedAbilityCount": 51,
         "retainedAbilityNeedsReviewCount": 29,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -304,12 +157,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 20,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -317,25 +171,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -355,11 +197,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -388,43 +225,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -545,73 +346,7 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
       "status": "REVIEW",
       "anomalies": [
@@ -619,71 +354,6 @@
           "severity": "REVIEW",
           "kind": "version_needs_review",
           "value": "needs_review"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
         }
       ]
     },
@@ -694,7 +364,7 @@
       "archived": true,
       "sourceFile": "qcloud_20176138.w3x",
       "mapSha256": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "needs_review",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -780,19 +450,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 199,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 174,
         "fumoPetCount": 174,
         "uniqueRetainedAbilityCount": 51,
         "retainedAbilityNeedsReviewCount": 29,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -806,12 +477,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 20,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -819,25 +491,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -857,11 +517,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -890,43 +545,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -1047,73 +666,7 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
       "status": "REVIEW",
       "anomalies": [
@@ -1121,71 +674,6 @@
           "severity": "REVIEW",
           "kind": "version_needs_review",
           "value": "needs_review"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
         }
       ]
     },
@@ -1193,10 +681,10 @@
       "mapId": "847a516b-74db-4e06-aa1b-33840baf5ba7",
       "mapName": "qcloud_20186736",
       "version": "V8.5.4",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20186736.w3x",
       "mapSha256": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -1282,19 +770,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 204,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 179,
         "fumoPetCount": 179,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -1308,12 +797,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -1321,25 +811,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -1359,11 +837,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -1392,43 +865,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -1559,142 +996,10 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "5c1106ee-7347-4d6e-9039-4995922bea10",
@@ -1703,7 +1008,7 @@
       "archived": true,
       "sourceFile": "qcloud_20188313.w3x",
       "mapSha256": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -1789,19 +1094,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 204,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 179,
         "fumoPetCount": 179,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -1815,12 +1121,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -1828,25 +1135,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -1866,11 +1161,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -1899,43 +1189,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -2066,151 +1320,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "d29d68a2-4248-4041-8c66-6a906e6b343f",
       "mapName": "qcloud_20190293",
       "version": "V8.6.5",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20190293.w3x",
       "mapSha256": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -2296,19 +1418,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -2322,12 +1445,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -2335,25 +1459,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -2373,11 +1485,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -2406,43 +1513,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -2573,151 +1644,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "b01e5ffc-31bb-4574-aea1-57d2776b2275",
       "mapName": "qcloud_20191837",
       "version": "V8.7.0",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20191837.w3x",
       "mapSha256": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -2803,19 +1742,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -2829,12 +1769,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -2842,25 +1783,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -2880,11 +1809,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -2913,43 +1837,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -3080,151 +1968,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "44034ea2-1d28-4bf0-9da3-549072827188",
       "mapName": "qcloud_20191880",
       "version": "V8.7.1",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20191880.w3x",
       "mapSha256": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -3310,19 +2066,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -3336,12 +2093,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -3349,25 +2107,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -3387,11 +2133,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -3420,43 +2161,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -3587,151 +2292,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "4b71b5ae-da9d-40d9-90ce-9452ca29eb35",
       "mapName": "qcloud_20192511",
       "version": "V8.7.2",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20192511.w3x",
       "mapSha256": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -3817,19 +2390,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -3843,12 +2417,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -3856,25 +2431,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -3894,11 +2457,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -3927,43 +2485,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -4094,151 +2616,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "f8db1bb5-a01e-40f2-8011-caa3d08c56d4",
       "mapName": "qcloud_20192538",
       "version": "V8.7.3",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20192538.w3x",
       "mapSha256": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -4324,19 +2714,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -4350,12 +2741,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -4363,25 +2755,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -4401,11 +2781,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -4434,43 +2809,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -4601,151 +2940,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "c302b47d-5734-4c55-997c-06a7efd5d3f9",
       "mapName": "qcloud_20192821",
       "version": "V8.7.4",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20192821.w3x",
       "mapSha256": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -4831,19 +3038,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -4857,12 +3065,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -4870,25 +3079,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -4908,11 +3105,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -4941,43 +3133,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -5108,151 +3264,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
       "mapName": "qcloud_20192932",
       "version": "V8.7.5",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20192932.w3x",
       "mapSha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -5338,19 +3362,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -5364,12 +3389,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -5377,25 +3403,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -5415,11 +3429,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -5448,43 +3457,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -5615,151 +3588,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "f7e1a768-b1c3-4223-aee6-56e1a5bf92b8",
       "mapName": "qcloud_20193602",
       "version": "V8.7.6",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20193602.w3x",
       "mapSha256": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -5845,19 +3686,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -5871,12 +3713,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -5884,25 +3727,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -5922,11 +3753,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -5955,43 +3781,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -6122,151 +3912,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "f209a262-4f72-4c9b-b7f4-75af2a9c8036",
       "mapName": "qcloud_20193610",
       "version": "V8.7.7",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20193610.w3x",
       "mapSha256": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -6352,19 +4010,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -6378,12 +4037,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -6391,25 +4051,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -6429,11 +4077,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -6462,43 +4105,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -6629,151 +4236,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "819987a4-bede-4d98-b56d-75c2f149c7f0",
       "mapName": "qcloud_20193660",
       "version": "V8.7.8",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20193660.w3x",
       "mapSha256": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -6859,19 +4334,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -6885,12 +4361,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -6898,25 +4375,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -6936,11 +4401,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -6969,43 +4429,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -7136,151 +4560,19 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     },
     {
       "mapId": "5af54bd3-b387-4ed6-982d-5cc1d3e5d355",
       "mapName": "qcloud_20193720",
       "version": "V8.7.9",
-      "archived": false,
+      "archived": true,
       "sourceFile": "qcloud_20193720.w3x",
       "mapSha256": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
-      "parserVersion": "33",
+      "parserVersion": "37",
       "artifactStatus": "ready",
       "declaredCompleteness": {
         "towerInventory": true,
@@ -7366,19 +4658,20 @@
         }
       },
       "monsters": {
-        "status": "REVIEW",
+        "status": "PASS",
         "mapHashMatches": true,
         "waveCount": 48,
         "missingWaveNumbers": [],
         "uniqueMonsterCount": 207,
         "missingCoreFieldCount": 0,
-        "incompleteAttackFormCount": 2,
+        "incompleteAttackFormCount": 0,
+        "confirmedInvalidAttackFormCount": 1,
         "beastmasterPetCount": 182,
         "fumoPetCount": 182,
         "uniqueRetainedAbilityCount": 52,
         "retainedAbilityNeedsReviewCount": 30,
         "retainedAbilityDamageGapCount": 0,
-        "retainedAbilityDamageTypeGapCount": 11,
+        "retainedAbilityDamageTypeGapCount": 9,
         "randomSkills": {
           "beastmaster": {
             "poolCount": 18,
@@ -7392,12 +4685,13 @@
           }
         },
         "randomSkillActualDamageGapCount": 0,
-        "randomSkillDamageTypeGapCount": 4,
+        "randomSkillDamageTypeGapCount": 0,
         "petCastPointMissingCount": 22,
         "petCastBackswingMissingCount": 3,
         "details": {
           "missingCoreFields": [],
-          "incompleteAttackForms": [
+          "incompleteAttackForms": [],
+          "confirmedInvalidAttackForms": [
             {
               "monsterId": "odoc",
               "monsterName": "巨魔巫医",
@@ -7405,25 +4699,13 @@
               "missingFields": [
                 "interval"
               ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-            },
-            {
-              "monsterId": "n083",
-              "monsterName": "敏捷的狂暴守卫",
-              "slot": 2,
-              "missingFields": [
-                "range"
-              ],
-              "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+              "status": "invalid",
+              "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain",
+              "conclusion": "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
             }
           ],
           "retainedAbilityDamageGaps": [],
           "retainedAbilityDamageTypeGaps": [
-            {
-              "abilityId": "A02B",
-              "abilityName": "重击",
-              "description": "给予25%的概率使攻击能附带5000点的额外伤害值，并在1秒内使得对手处于眩晕状态。"
-            },
             {
               "abilityId": "Aflk",
               "abilityName": "高射炮火",
@@ -7443,11 +4725,6 @@
               "abilityId": "A0MK",
               "abilityName": "雷霆一击(C) - [等级 1]",
               "description": "重击地面，对周围的地面单位造成60点伤害并使其减慢 50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成100点伤害并使其减慢50%的移动速度和50%的攻击速度。,重击地面，对周围的地面单位造成140点伤害并使其减慢50%的移动速度和50%的攻击速度。"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链(C) - [等级 1]",
-              "description": "投掷出一道具有攻击力的闪电，第一个单位造成85点的伤害，然后闪电跳跃向周围4个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成125点的伤害，然后闪电跳跃向周围6个敌方的其他单位。每次跳跃都会减小闪电的攻击力。,投掷出一道具有攻击力的闪电，第一个单位造成180点的伤害，然后闪电跳跃向周围8个敌方的其他单位。每次跳跃都会减小闪电的攻击力。"
             },
             {
               "abilityId": "ACdm",
@@ -7476,43 +4753,7 @@
             }
           ],
           "randomSkillActualDamageGaps": [],
-          "randomSkillDamageTypeGaps": [
-            {
-              "abilityId": "A0MU",
-              "abilityName": "腐蚀蜂群",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MV",
-              "abilityName": "闪电链",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0K9",
-              "abilityName": "重击攻击",
-              "roles": [
-                "beastmaster",
-                "fumo"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            },
-            {
-              "abilityId": "A0MT",
-              "abilityName": "火焰吐息",
-              "roles": [
-                "beastmaster"
-              ],
-              "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-            }
-          ],
+          "randomSkillDamageTypeGaps": [],
           "petCastPointMissing": [
             {
               "monsterId": "nder",
@@ -7643,142 +4884,10 @@
             }
           ]
         },
-        "anomalies": [
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "odoc",
-            "monsterName": "巨魔巫医",
-            "slot": 2,
-            "missingFields": [
-              "interval"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "incomplete_attack_form",
-            "monsterId": "n083",
-            "monsterName": "敏捷的狂暴守卫",
-            "slot": 2,
-            "missingFields": [
-              "range"
-            ],
-            "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MU",
-            "abilityName": "腐蚀蜂群",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MV",
-            "abilityName": "闪电链",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0K9",
-            "abilityName": "重击攻击",
-            "roles": [
-              "beastmaster",
-              "fumo"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          },
-          {
-            "severity": "REVIEW",
-            "kind": "random_skill_damage_type_gap",
-            "abilityId": "A0MT",
-            "abilityName": "火焰吐息",
-            "roles": [
-              "beastmaster"
-            ],
-            "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-          }
-        ]
+        "anomalies": []
       },
-      "status": "REVIEW",
-      "anomalies": [
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "odoc",
-          "monsterName": "巨魔巫医",
-          "slot": 2,
-          "missingFields": [
-            "interval"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "incomplete_attack_form",
-          "monsterId": "n083",
-          "monsterName": "敏捷的狂暴守卫",
-          "slot": 2,
-          "missingFields": [
-            "range"
-          ],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MU",
-          "abilityName": "腐蚀蜂群",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MV",
-          "abilityName": "闪电链",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0K9",
-          "abilityName": "重击攻击",
-          "roles": [
-            "beastmaster",
-            "fumo"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "severity": "REVIEW",
-          "kind": "random_skill_damage_type_gap",
-          "abilityId": "A0MT",
-          "abilityName": "火焰吐息",
-          "roles": [
-            "beastmaster"
-          ],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "status": "PASS",
+      "anomalies": []
     }
   ]
 }

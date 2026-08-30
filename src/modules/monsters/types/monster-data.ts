@@ -32,6 +32,8 @@ export interface MonsterAttackForm {
   isDisplayed: boolean;
   needsManualReview: boolean;
   notes: string;
+  operationalStatus: string;
+  operationalStatusText: string;
 }
 
 export interface MonsterScriptDamageEffect {
@@ -51,6 +53,9 @@ export interface MonsterAbilityView {
   actualEffectText: string;
   tooltipNote: string;
   relationText: string;
+  nativeDamageTypeText: string;
+  nativeDamageBehaviorText: string;
+  nativeDamageSourceText: string;
   levelCount: number;
   cooldownText: string;
   rangeText: string;

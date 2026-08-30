@@ -147,7 +147,8 @@ function asMonsterRepository(value: unknown): FreshMonsterRepositoryDocument | n
       repository.schemaVersion !== 5 &&
       repository.schemaVersion !== 6 &&
       repository.schemaVersion !== 7 &&
-      repository.schemaVersion !== 8) ||
+      repository.schemaVersion !== 8 &&
+      repository.schemaVersion !== 9) ||
     typeof repository.mapSha256 !== 'string' ||
     repository.generatedFrom !== 'fresh_map_unpack' ||
     !Array.isArray(repository.waves)

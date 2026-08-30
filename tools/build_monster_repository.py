@@ -19,7 +19,7 @@ import analyze_w3x as analyzer
 from import_map_version import parse_w3a_ability_mods
 
 
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 9
 CAPTURE_ABILITY_IDS = {
     "beastmaster": "A0MN",
     "fumo": "A0NF",
@@ -166,6 +166,34 @@ BASE_ABILITY_DEFAULTS: dict[str, dict[str, str]] = {
         "DataD4": "0",
     },
 }
+
+# Native ability damage classifications are hard-coded by Warcraft and cannot be
+# changed through object-data fields. The base-code bindings below were checked
+# against the local Warcraft III 1.26 War3Patch.mpq used by this project:
+#   War3Patch.mpq SHA-256 873825F51EA7213E6A62A40F52967036D6F980411D1F7D76172FEBE12723B53F
+#   Units\AbilityData.slk SHA-256 DDC360800784F808219BBC2518B16B0F12413082AADA2755CC00944ADCC31CEC
+# The native event types were cross-checked with the published damage-event test
+# map whose extracted script records GetEventDamageType/GetEventAttackType:
+#   https://www.hiveworkshop.com/threads/316271/
+#   tmp.w3x SHA-256 75A9196623D23B976D409C6199AE3F61E139E33005D2D53DC5D1918260C61BCA
+NATIVE_DAMAGE_PROFILES: dict[str, dict[str, str]] = {
+    "AUcs": {
+        "typeText": "音波（Sonic）",
+        "behaviorText": "按魔法伤害规则结算：不能伤害魔法免疫单位，并绕过护甲值。",
+    },
+    "AOcl": {
+        "typeText": "闪电（Lightning）",
+        "behaviorText": "按魔法伤害规则结算：不能伤害魔法免疫单位，并绕过护甲值。",
+    },
+    "ANbf": {
+        "typeText": "初始伤害为音波（Sonic）；醉酒云雾引燃的持续伤害为火焰（Fire）",
+        "behaviorText": "两段均按魔法伤害规则结算：不能伤害魔法免疫单位，并绕过护甲值。",
+    },
+}
+NATIVE_DAMAGE_SOURCE_TEXT = (
+    "Warcraft III 1.26 War3Patch.mpq/Units\\AbilityData.slk 基础能力绑定；"
+    "Warcraft 原生伤害事件测试图 tmp.w3x（SHA-256 75A9196623D23B976D409C6199AE3F61E139E33005D2D53DC5D1918260C61BCA）"
+)
 
 # Numeric unit-weapon defaults inherited by standard Warcraft units when the
 # optimized map SLK omits an unchanged cell. They were read from the local
@@ -1159,6 +1187,37 @@ def _damage_formula_level_detail(formula: str, level_count: int) -> str:
     return ""
 
 
+def _native_damage_profile(data: dict[str, str]) -> dict[str, str]:
+    base_code = data.get("code", "")
+    if base_code == "AHbh":
+        chances = _field_values(data, "DataA")
+        always_triggers = bool(chances)
+        for value in chances:
+            try:
+                always_triggers = always_triggers and Decimal(value) == Decimal(100)
+            except InvalidOperation:
+                always_triggers = False
+        if always_triggers:
+            return {
+                "typeText": "并入普通攻击（随当前启用的攻击栏）",
+                "behaviorText": (
+                    "地图将触发率设为100%；此时重击附加伤害并入本次普通攻击，"
+                    "不产生独立的固定伤害类型，按宝宝当前攻击栏结算。"
+                ),
+                "sourceText": NATIVE_DAMAGE_SOURCE_TEXT,
+            }
+        return {
+            "typeText": "冲击（Force）",
+            "behaviorText": "按魔法伤害规则结算：不能伤害魔法免疫单位，并绕过护甲值。",
+            "sourceText": NATIVE_DAMAGE_SOURCE_TEXT,
+        }
+
+    profile = NATIVE_DAMAGE_PROFILES.get(base_code)
+    if not profile:
+        return {"typeText": "", "behaviorText": "", "sourceText": ""}
+    return {**profile, "sourceText": NATIVE_DAMAGE_SOURCE_TEXT}
+
+
 def _ability_detail(
     ability_id: str,
     ability_data: dict[str, dict[str, str]],
@@ -1176,6 +1235,7 @@ def _ability_detail(
     if not description:
         description = _passive_value_description(data)
     actual_effect = _actual_ability_effect_text(data)
+    native_damage = _native_damage_profile(data)
     try:
         level_count = int(float(data.get("levels", "1")))
     except ValueError:
@@ -1205,6 +1265,9 @@ def _ability_detail(
             else ""
         ),
         "relationText": _ability_relation_text(data, damage_effects),
+        "nativeDamageTypeText": native_damage["typeText"],
+        "nativeDamageBehaviorText": native_damage["behaviorText"],
+        "nativeDamageSourceText": native_damage["sourceText"],
         "levelCount": level_count,
         "cooldownText": _level_series(data, "Cool", "秒"),
         "rangeText": _level_series(data, "Rng"),
@@ -1580,9 +1643,31 @@ def _pet_weapon_branches(
     return branches
 
 
+def _attack_interval_is_positive(form: dict[str, Any]) -> bool:
+    try:
+        return Decimal(str(form.get("interval", ""))) > 0
+    except InvalidOperation:
+        return False
+
+
+def _activated_attack_form(form: dict[str, Any]) -> dict[str, Any]:
+    activated = deepcopy(form)
+    if _attack_interval_is_positive(activated):
+        activated["operationalStatus"] = "ready"
+        activated["operationalStatusText"] = "该攻击栏可正常攻击。"
+        return activated
+
+    activated["operationalStatus"] = "invalid"
+    activated["operationalStatusText"] = "该攻击栏缺少有效攻击间隔，启用后不会进行普通攻击。"
+    activated["needsManualReview"] = False
+    activated["notes"] = "地图把该攻击栏纳入启用分支，但攻击间隔为空（按0处理），属于无效攻击方案。"
+    return activated
+
+
 def _branch_can_attack_ground(attack_forms: list[dict[str, Any]]) -> bool:
     return any(
-        "ground"
+        _attack_interval_is_positive(form)
+        and "ground"
         in {
             target.strip().lower()
             for target in str(form.get("targets", "")).split(",")
@@ -1678,7 +1763,7 @@ def build_pet_attack_variants(
                 else None
             )
             slots = list(dict.fromkeys(fixed_slots + ([selected_slot] if selected_slot else [])))
-            forms = [deepcopy(by_slot[slot]) for slot in slots if slot in by_slot]
+            forms = [_activated_attack_form(by_slot[slot]) for slot in slots if slot in by_slot]
             variants.append(
                 {
                     "label": f"首次驯化攻击方案{index}",
@@ -1696,7 +1781,11 @@ def build_pet_attack_variants(
             {
                 "label": "固定宝宝攻击方案",
                 "chanceText": "每局固定获得",
-                "attackForms": [deepcopy(by_slot[slot]) for slot in fixed_slots if slot in by_slot],
+                "attackForms": [
+                    _activated_attack_form(by_slot[slot])
+                    for slot in fixed_slots
+                    if slot in by_slot
+                ],
                 "notes": "首次成功驯化后启用。",
             }
         )
@@ -1705,7 +1794,7 @@ def build_pet_attack_variants(
             {
                 "label": "保留怪物原攻击配置",
                 "chanceText": "不经过宝宝攻击方案切换",
-                "attackForms": deepcopy(attack_forms),
+                "attackForms": [_activated_attack_form(form) for form in attack_forms],
                 "notes": "地图没有为这只怪物绑定宝宝专用攻击启用升级。",
             }
         )

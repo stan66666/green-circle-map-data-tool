@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "分享包允许保留的、已逐项确认其来源未声明的证据缺口。任何新增、消失或身份变化都必须重新人工审计。",
+  "description": "分享包允许保留的、已逐项确认其来源未声明的证据缺口，以及经引擎结构和地图启用链确认的无效方案。任何新增、消失或身份变化都必须重新人工审计。",
   "versionGroups": {
     "all": [
       "V8.2.4",
@@ -52,65 +52,10 @@
     "latestMissingDamageWithoutScriptSourceCount": 0,
     "latestMonsterRetainedAbilityDamageGapCount": 0,
     "latestMonsterRandomSkillActualDamageGapCount": 0,
-    "latestMonsterRandomSkillDamageTypeGapCount": 4
+    "latestMonsterRandomSkillDamageTypeGapCount": 0,
+    "latestMonsterConfirmedInvalidAttackFormCount": 1
   },
   "allowedAnomalies": [
-    {
-      "versionGroup": "all",
-      "match": {
-        "kind": "incomplete_attack_form",
-        "monsterId": "odoc",
-        "slot": 2,
-        "missingFields": ["interval"],
-        "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-      }
-    },
-    {
-      "versionGroup": "all",
-      "match": {
-        "kind": "incomplete_attack_form",
-        "monsterId": "n083",
-        "slot": 2,
-        "missingFields": ["range"],
-        "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-      }
-    },
-    {
-      "versionGroup": "all",
-      "match": {
-        "kind": "random_skill_damage_type_gap",
-        "abilityId": "A0MU",
-        "roles": ["beastmaster", "fumo"],
-        "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-      }
-    },
-    {
-      "versionGroup": "all",
-      "match": {
-        "kind": "random_skill_damage_type_gap",
-        "abilityId": "A0MV",
-        "roles": ["beastmaster", "fumo"],
-        "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-      }
-    },
-    {
-      "versionGroup": "all",
-      "match": {
-        "kind": "random_skill_damage_type_gap",
-        "abilityId": "A0K9",
-        "roles": ["beastmaster", "fumo"],
-        "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-      }
-    },
-    {
-      "versionGroup": "all",
-      "match": {
-        "kind": "random_skill_damage_type_gap",
-        "abilityId": "A0MT",
-        "roles": ["beastmaster"],
-        "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-      }
-    },
     {
       "versionGroup": "source_needs_review",
       "match": {
@@ -124,18 +69,19 @@
       "path": "incompleteAttackForms",
       "versionGroup": "all",
       "identityFields": ["monsterId", "slot", "missingFields", "sourceStatus"],
+      "expected": []
+    },
+    {
+      "path": "confirmedInvalidAttackForms",
+      "versionGroup": "all",
+      "identityFields": ["monsterId", "slot", "missingFields", "status", "sourceStatus"],
       "expected": [
         {
           "monsterId": "odoc",
           "slot": 2,
           "missingFields": ["interval"],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
-        },
-        {
-          "monsterId": "n083",
-          "slot": 2,
-          "missingFields": ["range"],
-          "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"
+          "status": "invalid",
+          "sourceStatus": "warcraft_weapon_schema_and_map_attack_enable_chain"
         }
       ]
     },
@@ -143,38 +89,15 @@
       "path": "randomSkillDamageTypeGaps",
       "versionGroup": "all",
       "identityFields": ["abilityId", "roles", "sourceStatus"],
-      "expected": [
-        {
-          "abilityId": "A0MU",
-          "roles": ["beastmaster", "fumo"],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "abilityId": "A0MV",
-          "roles": ["beastmaster", "fumo"],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "abilityId": "A0K9",
-          "roles": ["beastmaster", "fumo"],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        },
-        {
-          "abilityId": "A0MT",
-          "roles": ["beastmaster"],
-          "sourceStatus": "map_object_and_script_do_not_declare_damage_type"
-        }
-      ]
+      "expected": []
     },
     {
       "path": "retainedAbilityDamageTypeGaps",
       "versionGroup": "all",
       "identityFields": ["abilityId"],
       "expected": [
-        {"abilityId": "A02B"},
         {"abilityId": "A0A9"},
         {"abilityId": "A0MK"},
-        {"abilityId": "A0MV"},
         {"abilityId": "A0RO"},
         {"abilityId": "ACdm"},
         {"abilityId": "Aflk"},

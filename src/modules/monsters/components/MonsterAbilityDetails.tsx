@@ -37,6 +37,13 @@ export function MonsterAbilityDetails({ abilities, emptyText = '没有保留的�
               <span>{ability.relationText}</span>
             </p>
           )}
+          {ability.nativeDamageTypeText && (
+            <p className="monster-ability-native-damage" title={ability.nativeDamageSourceText || undefined}>
+              <strong>原生伤害类型</strong>
+              <span>{ability.nativeDamageTypeText}</span>
+              {ability.nativeDamageBehaviorText && <small>{ability.nativeDamageBehaviorText}</small>}
+            </p>
+          )}
           <AbilityMeta ability={ability} />
           {ability.scriptDamageEffects.length > 0 && (
             <section className="monster-script-damage">

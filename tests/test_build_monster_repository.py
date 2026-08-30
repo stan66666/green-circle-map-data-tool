@@ -278,8 +278,8 @@ endfunction
 
     def test_pet_attack_variants_follow_first_capture_weapon_choices(self):
         forms = [
-            {"slot": 1, "label": "攻击方式一", "attackType": "普通"},
-            {"slot": 2, "label": "攻击方式二", "attackType": "混乱"},
+            {"slot": 1, "label": "攻击方式一", "attackType": "普通", "interval": "1"},
+            {"slot": 2, "label": "攻击方式二", "attackType": "混乱", "interval": "1"},
         ]
         upgrades = {
             "R015": {"effect1": "renw", "base1": "1"},
@@ -299,6 +299,38 @@ endfunction
         self.assertEqual(variants[0]["attackForms"][0]["attackType"], "普通")
         self.assertEqual(variants[1]["attackForms"][0]["attackType"], "混乱")
         self.assertEqual(variants[0]["chanceText"], "二选一，概率各50%")
+        self.assertEqual(variants[0]["attackForms"][0]["operationalStatus"], "ready")
+
+    def test_missing_attack_interval_makes_selected_weapon_branch_invalid(self):
+        forms = [
+            {"slot": 1, "targets": "ground,enemies", "interval": "1.75"},
+            {"slot": 2, "targets": "ground,enemies", "interval": ""},
+        ]
+        upgrades = {
+            "R019": {"effect1": "renw", "base1": "2"},
+            "R01D": {"effect1": "renw", "base1": "1"},
+        }
+
+        audit = self.builder.build_pet_basic_attack_audit(
+            {"upgrades": "R019,R01D"},
+            forms,
+            upgrades,
+            [("R019", "R01D")],
+            [],
+            "odoc",
+        )
+        variants = self.builder.build_pet_attack_variants(
+            {"upgrades": "R019,R01D"},
+            forms,
+            upgrades,
+            [("R019", "R01D")],
+            [],
+        )
+
+        self.assertEqual(audit["status"], "chance_wandering")
+        self.assertEqual(audit["wanderingChance"], 50)
+        self.assertEqual(variants[0]["attackForms"][0]["operationalStatus"], "invalid")
+        self.assertIn("不会进行普通攻击", variants[0]["attackForms"][0]["operationalStatusText"])
 
     def test_attack_template_without_an_enabled_weapon_is_wandering(self):
         audit = self.builder.build_pet_basic_attack_audit(
@@ -324,8 +356,8 @@ endfunction
         audit = self.builder.build_pet_basic_attack_audit(
             {"upgrades": "R014,R01G"},
             [
-                {"slot": 1, "targets": "enemies,ground,air", "enabledState": "地图未直接标明"},
-                {"slot": 2, "targets": "air", "enabledState": "地图未直接标明"},
+                {"slot": 1, "targets": "enemies,ground,air", "interval": "1", "enabledState": "地图未直接标明"},
+                {"slot": 2, "targets": "air", "interval": "1", "enabledState": "地图未直接标明"},
             ],
             {
                 "R014": {"effect1": "renw", "base1": "2"},
@@ -344,7 +376,7 @@ endfunction
         audit = self.builder.build_pet_basic_attack_audit(
             {"upgrades": "R019,R01D"},
             [
-                {"slot": 1, "targets": "ground,enemies,air", "enabledState": "原始状态已启用"},
+                {"slot": 1, "targets": "ground,enemies,air", "interval": "1", "enabledState": "原始状态已启用"},
             ],
             {
                 "R019": {"effect1": "renw", "base1": "2"},
@@ -758,6 +790,22 @@ endfunction
             "不无视护甲",
         )
 
+    def test_native_damage_profiles_cover_the_four_random_damage_skills(self):
+        cases = {
+            "A0MU": ({"code": "AUcs", "levels": "1", "DataA1": "500", "DataB1": "999999", "DataC1": "800", "DataD1": "300"}, "音波（Sonic）"),
+            "A0MV": ({"code": "AOcl", "levels": "1", "DataA1": "200", "DataB1": "8", "DataC1": "0.15"}, "闪电（Lightning）"),
+            "A0K9": ({"code": "AHbh", "levels": "1", "DataA1": "100", "DataC1": "5000", "Dur1": "1.2"}, "并入普通攻击"),
+            "A0MT": ({"code": "ANbf", "levels": "1", "DataA1": "3000", "DataE1": "500", "Dur1": "5"}, "初始伤害为音波（Sonic）"),
+        }
+        for ability_id, (data, expected_type) in cases.items():
+            detail = self.builder._ability_detail(
+                ability_id,
+                {ability_id: data},
+                {ability_id: {"Tip": ability_id, "Ubertip": "造成伤害。"}},
+            )
+            self.assertIn(expected_type, detail["nativeDamageTypeText"])
+            self.assertTrue(detail["nativeDamageBehaviorText"])
+            self.assertIn("War3Patch.mpq", detail["nativeDamageSourceText"])
     def test_drunken_haze_skill_family_keeps_player_facing_relation(self):
         haze = self.builder._ability_detail(
             "A0U7",

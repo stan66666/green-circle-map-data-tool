@@ -15,7 +15,7 @@ export function MonsterAttackDetails({
   return (
     <div className="monster-attack-list">
       {forms.map((form) => (
-        <div className={form.needsManualReview ? 'needs-review' : undefined} key={form.key}>
+        <div className={form.operationalStatus === 'invalid' ? 'is-invalid' : form.needsManualReview ? 'needs-review' : undefined} key={form.key}>
           <strong>{form.label}{form.isDisplayed ? '' : '（备用配置）'}</strong>
           <span>{`攻击力 ${value(form.damage)} · ${value(form.attackType)}`}</span>
           <small>{`间隔 ${value(form.interval)}秒 · 范围 ${value(form.range)}`}</small>
@@ -23,6 +23,7 @@ export function MonsterAttackDetails({
             <small>{`攻击目标 ${value(form.targetText)}${form.weaponType ? ` · ${form.weaponType}` : ''}`}</small>
           )}
           {showExtendedDetails && form.enabledState && form.enabledState !== '地图未直接标明' && <small>{form.enabledState}</small>}
+          {form.operationalStatus === 'invalid' && form.operationalStatusText && <small className="monster-attack-invalid">{form.operationalStatusText}</small>}
           {showExtendedDetails && form.notes && <small>{form.notes}</small>}
         </div>
       ))}

@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LATEST_MAP_ID = "c302b47d-5734-4c55-997c-06a7efd5d3f9"
+LATEST_MAP_ID = "5af54bd3-b387-4ed6-982d-5cc1d3e5d355"
 
 
 class MonsterBasicAttackArtifactTests(unittest.TestCase):
@@ -40,10 +40,10 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
             for row in repository["fumoPets"]
         }
 
-        self.assertEqual(repository["schemaVersion"], 8)
+        self.assertEqual(repository["schemaVersion"], 9)
         self.assertEqual(
             repository["audit"]["petBasicAttackStatusCounts"],
-            {"attacks": 123, "wandering": 47, "chance_wandering": 12},
+            {"attacks": 122, "wandering": 47, "chance_wandering": 13},
         )
         self.assertEqual(len(beastmaster), 182)
         self.assertEqual(len(fumo), 182)
@@ -51,6 +51,20 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
             self.assertEqual(beastmaster[unit_id]["status"], status)
             self.assertEqual(fumo[unit_id]["status"], status)
         self.assertEqual(beastmaster["nalb"]["label"], "")
+
+        pets = {row["monsterId"]: row for row in repository["beastmasterPets"]}
+        odoc = pets["odoc"]
+        self.assertEqual(odoc["basicAttackAudit"]["wanderingChance"], 50)
+        self.assertEqual(odoc["basicAttackAudit"]["groundAttackBranchCount"], 1)
+        self.assertEqual(
+            [row["attackForms"][0]["operationalStatus"] for row in odoc["petAttackVariants"]],
+            ["invalid", "ready"],
+        )
+        n083 = pets["n083"]
+        self.assertEqual(
+            [form["slot"] for row in n083["petAttackVariants"] for form in row["attackForms"]],
+            [1],
+        )
 
     def test_latest_map_marks_only_the_approved_special_monsters(self):
         repository = self.load_repository(LATEST_MAP_ID)
@@ -143,6 +157,17 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
         self.assertFalse(any(item["needsManualReview"] for item in beastmaster))
         self.assertFalse(any(item["needsManualReview"] for item in fumo))
 
+        native_damage_types = {
+            skill["name"]: skill["abilities"][0]["nativeDamageTypeText"]
+            for skill in beastmaster
+            if skill["name"] in {"腐蚀蜂群", "闪电链", "重击攻击", "火焰吐息"}
+        }
+        self.assertIn("音波（Sonic）", native_damage_types["腐蚀蜂群"])
+        self.assertIn("闪电（Lightning）", native_damage_types["闪电链"])
+        self.assertIn("并入普通攻击", native_damage_types["重击攻击"])
+        self.assertIn("音波（Sonic）", native_damage_types["火焰吐息"])
+        self.assertIn("火焰（Fire）", native_damage_types["火焰吐息"])
+
         death_and_decay = beastmaster[4]["abilities"][0]
         self.assertIn("最大生命值的7%/10%/13%/16%/19%", death_and_decay["actualEffectText"])
         self.assertIn(
@@ -220,8 +245,8 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
                 and (monster.get("appearanceChance") or {}).get("status") != "exact"
             ]
 
-            self.assertEqual(manifest["parserVersion"], "36")
-            self.assertEqual(repository["schemaVersion"], 8)
+            self.assertEqual(manifest["parserVersion"], "37")
+            self.assertEqual(repository["schemaVersion"], 9)
             self.assertEqual(repository["mapSha256"], manifest["mapSha256"])
             self.assertEqual(missing, [])
             self.assertEqual(unresolved_special_chances, [])

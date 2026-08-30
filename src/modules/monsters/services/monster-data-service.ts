@@ -31,6 +31,8 @@ interface InternalAttackForm {
   isDisplayed?: unknown;
   needsManualReview?: unknown;
   notes?: unknown;
+  operationalStatus?: unknown;
+  operationalStatusText?: unknown;
 }
 
 interface InternalScriptDamageEffect {
@@ -49,6 +51,9 @@ interface InternalAbility {
   actualEffectText?: unknown;
   tooltipNote?: unknown;
   relationText?: unknown;
+  nativeDamageTypeText?: unknown;
+  nativeDamageBehaviorText?: unknown;
+  nativeDamageSourceText?: unknown;
   levelCount?: unknown;
   cooldownText?: unknown;
   rangeText?: unknown;
@@ -205,6 +210,8 @@ function attackForms(value: unknown, parentKey: string): MonsterAttackForm[] {
       isDisplayed: form.isDisplayed !== false,
       needsManualReview: form.needsManualReview === true,
       notes: text(form.notes),
+      operationalStatus: text(form.operationalStatus),
+      operationalStatusText: text(form.operationalStatusText),
     };
   });
 }
@@ -247,6 +254,9 @@ function ability(value: unknown, key: string): MonsterAbilityView {
         : ''
     ),
     relationText: text(item.relationText),
+    nativeDamageTypeText: text(item.nativeDamageTypeText),
+    nativeDamageBehaviorText: text(item.nativeDamageBehaviorText),
+    nativeDamageSourceText: text(item.nativeDamageSourceText),
     levelCount: integer(item.levelCount),
     cooldownText: text(item.cooldownText),
     rangeText: text(item.rangeText),
@@ -276,6 +286,28 @@ function attackVariants(value: unknown, parentKey: string) {
       notes: text(variant.notes),
     };
   });
+}
+
+function operationalPetAttackForms(value: unknown, parentKey: string): MonsterAttackForm[] | null {
+  if (!Array.isArray(value)) return null;
+  const seen = new Set<string>();
+  return attackVariants(value, `${parentKey}-operational`)
+    .flatMap((variant) => variant.attackForms)
+    .filter((form) => {
+      const signature = [
+        form.label,
+        form.damage,
+        form.attackType,
+        form.interval,
+        form.range,
+        form.targetText,
+        form.weaponType,
+        form.operationalStatus,
+      ].join('\u0000');
+      if (seen.has(signature)) return false;
+      seen.add(signature);
+      return true;
+    });
 }
 
 function playerStats(item: InternalMonster, key: string): MonsterPlayerStats {
@@ -309,8 +341,13 @@ function waveMonster(item: InternalMonster, key: string): WaveMonsterView {
   const chance = item.appearanceChance && typeof item.appearanceChance === 'object'
     ? item.appearanceChance as { displayText?: unknown }
     : {};
+  const stats = playerStats(item, key);
+  const operationalAttackForms = operationalPetAttackForms(item.petAttackVariants, key);
   return {
-    ...playerStats(item, key),
+    ...stats,
+    attackForms: capturable && operationalAttackForms !== null
+      ? operationalAttackForms
+      : stats.attackForms,
     petBasicAttack: petBasicAttack(item.basicAttackAudit),
     appearance: appearanceLabels[text(item.appearance)] ?? '出现方式需要确认',
     appearanceChanceText: text(chance.displayText),
@@ -384,7 +421,7 @@ function captureRule(value: unknown): MonsterCaptureRuleView {
 
 function toView(document: InternalRepository, expectedHash: string): MonsterDataView {
   if (
-    (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7 && document.schemaVersion !== 8) ||
+    (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7 && document.schemaVersion !== 8 && document.schemaVersion !== 9) ||
     document.mapSha256 !== expectedHash ||
     document.generatedFrom !== 'fresh_map_unpack' ||
     !Array.isArray(document.waves) ||
@@ -466,7 +503,7 @@ export class MonsterDataService {
           path.join(map.dataDirectory, 'artifacts', 'monsters', 'monster_repository.json'),
         ));
         if (
-          (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7 && document.schemaVersion !== 8) ||
+          (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7 && document.schemaVersion !== 8 && document.schemaVersion !== 9) ||
           document.mapSha256 !== map.fileHash ||
           document.generatedFrom !== 'fresh_map_unpack'
         ) {

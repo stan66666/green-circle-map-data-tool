@@ -2634,6 +2634,25 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   line-height: 1.55;
 }
 
+.monster-ability-native-damage {
+  padding: 6px 8px;
+  border-left: 2px solid #1f8f78;
+  background: color-mix(in srgb, #1f8f78 8%, transparent);
+}
+
+.monster-ability-native-damage small {
+  margin-top: 2px;
+}
+
+.monster-attack-list > .is-invalid {
+  border-color: #b54b4b;
+}
+
+.monster-attack-invalid {
+  color: #b54b4b !important;
+  font-weight: 700;
+}
+
 .monster-script-damage {
   margin-top: 4px;
   color: #8e2e2e !important;
