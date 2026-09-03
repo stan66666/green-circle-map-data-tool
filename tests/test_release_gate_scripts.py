@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 import unittest
+import hashlib
+import os
+import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -8,6 +12,50 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReleaseGateScriptTests(unittest.TestCase):
+    def test_database_hash_allows_an_existing_sqlite_style_writer_handle(self):
+        helper = ROOT / "scripts" / "get-shared-file-hash.ps1"
+        with tempfile.TemporaryDirectory() as directory:
+            fixture = Path(directory) / "database.db"
+            original = b"release database fixture"
+            fixture.write_bytes(original)
+            result = subprocess.run(
+                ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", """
+$ErrorActionPreference = 'Stop'
+$held = [IO.File]::Open($env:HASH_FIXTURE, [IO.FileMode]::Open,
+    [IO.FileAccess]::ReadWrite, [IO.FileShare]::ReadWrite)
+try {
+    & $env:HASH_HELPER -LiteralPath $env:HASH_FIXTURE
+    $held.Position = 0
+    $held.WriteByte(88)
+    $held.Flush()
+    & $env:HASH_HELPER -LiteralPath $env:HASH_FIXTURE
+} finally { $held.Dispose() }
+"""],
+                env={**os.environ, "HASH_FIXTURE": str(fixture), "HASH_HELPER": str(helper)},
+                capture_output=True,
+                timeout=15,
+                check=False,
+                creationflags=subprocess.CREATE_NO_WINDOW,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.decode("ascii").split(), [
+                hashlib.sha256(original).hexdigest(),
+                hashlib.sha256(b"X" + original[1:]).hexdigest(),
+            ])
+
+    def test_missing_database_hash_is_a_failure_not_an_empty_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                 "-File", str(ROOT / "scripts" / "get-shared-file-hash.ps1"),
+                 "-LiteralPath", str(Path(directory) / "missing.db")],
+                capture_output=True,
+                timeout=15,
+                check=False,
+                creationflags=subprocess.CREATE_NO_WINDOW,
+            )
+            self.assertNotEqual(result.returncode, 0)
+
     def test_friend_package_cannot_bypass_all_three_gate_phases(self):
         script = (ROOT / "scripts" / "package-friends-release.ps1").read_text(
             encoding="utf-8-sig"
@@ -36,6 +84,8 @@ class ReleaseGateScriptTests(unittest.TestCase):
             '"应用完整构建"',
         ):
             self.assertIn(required, script)
+        self.assertEqual(script.count('"get-shared-file-hash.ps1"'), 2)
+        self.assertIn('$databaseHashBefore -ne $databaseHashAfter', script)
 
     def test_packaged_gate_exercises_complete_backup_lifecycle(self):
         script = (

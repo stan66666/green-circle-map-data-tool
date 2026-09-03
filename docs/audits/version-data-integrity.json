@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-09-03T00:58:57.819Z",
+  "generatedAt": "2026-09-03T04:31:26.693Z",
   "database": {
     "path": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\app_data\\database\\green-circle.db",
-    "sha256Before": "f63ca23a5da337c39707cd02a1ddf249e935263d11c4884e69f12c389c176005",
-    "sha256After": "f63ca23a5da337c39707cd02a1ddf249e935263d11c4884e69f12c389c176005",
+    "sha256Before": "f9dc7c438dd72ab030a76d7f0283b724d9821a4a38099ef4b5f6944ad44b362d",
+    "sha256After": "f9dc7c438dd72ab030a76d7f0283b724d9821a4a38099ef4b5f6944ad44b362d",
     "integrityCheck": "ok",
     "foreignKeyIssues": 0
   },

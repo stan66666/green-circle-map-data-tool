@@ -100,7 +100,7 @@ try {
         if ($script:gitState.dirty -and -not $AllowDirtyWorktree) {
             throw "Git 工作区存在 $($script:gitState.changedPathCount) 项未提交改动；请先建立 Git 基线，或明确使用 -AllowDirtyWorktree"
         }
-        $databaseHashBefore = (Get-FileHash -LiteralPath $databasePath -Algorithm SHA256).Hash.ToLowerInvariant()
+        $databaseHashBefore = & (Join-Path $PSScriptRoot "get-shared-file-hash.ps1") -LiteralPath $databasePath
         $arguments = @("diff", "--check")
         Invoke-NativeGateStep -Name "Git 差异格式检查" -Executable "git" -Arguments $arguments
         $arguments = @("run", "typecheck")
@@ -135,7 +135,7 @@ try {
         Invoke-NativeGateStep -Name "高危依赖审计" -Executable "npm.cmd" -Arguments $arguments
         $arguments = @("run", "build")
         Invoke-NativeGateStep -Name "应用完整构建" -Executable "npm.cmd" -Arguments $arguments
-        $databaseHashAfter = (Get-FileHash -LiteralPath $databasePath -Algorithm SHA256).Hash.ToLowerInvariant()
+        $databaseHashAfter = & (Join-Path $PSScriptRoot "get-shared-file-hash.ps1") -LiteralPath $databasePath
         if ($databaseHashBefore -ne $databaseHashAfter) {
             throw "发布预检修改了正式数据库：$databaseHashBefore -> $databaseHashAfter"
         }
