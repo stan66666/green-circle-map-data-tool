@@ -1,10 +1,36 @@
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import parserConfig from '../../../../../config/map-parser.json' with { type: 'json' };
 
 import { MapRepository } from '../../../maps/repository/map-repository.js';
 import { ComparisonService } from '../comparison-service.js';
 
 describe('真实地图总对比入口回归', () => {
+  it('正式库地图列表保留全部可选版本且不执行全量对比读取', async () => {
+    const database = new DatabaseSync(
+      path.join(process.cwd(), 'app_data', 'database', 'green-circle.db'),
+      { readOnly: true },
+    );
+    try {
+      const repository = new MapRepository(database);
+      const service = new ComparisonService({
+        repository,
+        expectedParserVersion: parserConfig.parserVersion,
+        expectedProfileSchemaVersion: parserConfig.profileSchemaVersion,
+      });
+      const validate = vi.spyOn(service, 'assertMapReadyForComparison');
+      const expected = repository.listMaps('withArchived')
+        .filter((map) => map.dataRole !== 'bundled_history');
+      const options = await service.listComparableMaps();
+      expect(expected.length).toBeGreaterThanOrEqual(2);
+      expect(new Set(options.map((map) => map.mapId))).toEqual(new Set(expected.map((map) => map.id)));
+      expect(options.every((map) => map.status === 'ready' || map.status === 'needs_review')).toBe(true);
+      expect(validate).not.toHaveBeenCalled();
+    } finally {
+      database.close();
+    }
+  });
+
   it('可以对比正式库中最近两张已解析地图', async () => {
     const database = new DatabaseSync(
       path.join(process.cwd(), 'app_data', 'database', 'green-circle.db'),

@@ -280,6 +280,30 @@ beforeEach(() => {
 });
 
 describe('纯中文地图对比页面', () => {
+  it('shows loading and makes selectors available when the map list arrives', async () => {
+    const api = installApi();
+    let resolveMaps!: (value: Awaited<ReturnType<typeof api.listMaps>>) => void;
+    api.listMaps.mockImplementationOnce(() => new Promise((resolve) => { resolveMaps = resolve; }));
+    render(<ComparisonPage />);
+    expect(screen.getByRole('status')).toHaveTextContent('正在加载地图列表');
+    expect(screen.getByLabelText('新地图')).toBeDisabled();
+    resolveMaps({ ok: true, data: maps });
+    await waitFor(() => expect(screen.getByLabelText('新地图')).toBeEnabled());
+    expect(screen.queryByText('正在加载地图列表')).not.toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByLabelText('新地图'), 'old');
+    expect(screen.getByLabelText('新地图')).toHaveValue('old');
+  });
+
+  it('offers a retry when map-list loading fails', async () => {
+    const api = installApi();
+    api.listMaps.mockRejectedValueOnce(new Error('地图列表暂时无法读取'));
+    render(<ComparisonPage />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('地图列表暂时无法读取');
+    await userEvent.click(screen.getByRole('button', { name: '重新加载地图' }));
+    await waitFor(() => expect(screen.getByLabelText('新地图')).toHaveValue('new'));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('显示两张地图选择、解析状态和解析入口', async () => {
     installApi();
     render(<ComparisonPage />);

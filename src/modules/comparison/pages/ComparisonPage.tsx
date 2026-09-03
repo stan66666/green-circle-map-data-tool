@@ -621,17 +621,38 @@ export function ComparisonPage() {
         </div>
       </header>
 
-      {state.error && <div className="page-error" role="alert">{state.error}</div>}
+      {state.error && (
+        <div className="page-error" role="alert">
+          {state.error}
+          {state.maps.length === 0 && (
+            <button
+              className="button button-secondary"
+              type="button"
+              disabled={state.loading}
+              onClick={() => void state.initialize()}
+            >
+              <RefreshCw size={16} aria-hidden="true" />
+              重新加载地图
+            </button>
+          )}
+        </div>
+      )}
+
+      {state.loading && <p role="status">正在加载地图列表</p>}
+      {!state.loading && !state.error && state.maps.length === 0 && (
+        <p role="status">暂无可对比的地图</p>
+      )}
 
       <section className="comparison-controls" aria-busy={state.loading}>
         <div className="comparison-map-field">
           <label htmlFor="baseline-map">旧地图</label>
           <select
             id="baseline-map"
+            disabled={state.loading && state.maps.length === 0}
             value={state.baselineMapId}
             onChange={(event) => state.selectBaseline(event.target.value)}
           >
-            <option value="">请选择旧地图</option>
+            <option value="">{state.loading && state.maps.length === 0 ? '正在加载地图' : '请选择旧地图'}</option>
             {baselineOptions.map((map) => (
               <option key={map.mapId} value={map.mapId}>
                 {map.isInternalBaseline ? `内置数据基座 · ${map.version}` : buildMapDisplayLabel({
@@ -665,10 +686,11 @@ export function ComparisonPage() {
           <label htmlFor="current-map">新地图</label>
           <select
             id="current-map"
+            disabled={state.loading && state.maps.length === 0}
             value={state.currentMapId}
             onChange={(event) => state.selectCurrent(event.target.value)}
           >
-            <option value="">请选择新地图</option>
+            <option value="">{state.loading && state.maps.length === 0 ? '正在加载地图' : '请选择新地图'}</option>
             {currentOptions.map((map) => (
               <option key={map.mapId} value={map.mapId}>
                 {buildMapDisplayLabel({

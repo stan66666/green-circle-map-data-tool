@@ -86,12 +86,22 @@ const monsterStatusPriority: Record<PlayerMonsterComparison['status'], number> =
 export function createComparisonStore(
   dependencies: Dependencies = { client: comparisonClient },
 ) {
+  let pendingMapList: Promise<ComparableMapOption[]> | null = null;
+  function listMaps(): Promise<ComparableMapOption[]> {
+    if (pendingMapList) return pendingMapList;
+    const request = dependencies.client.listMaps();
+    pendingMapList = request;
+    const clear = () => { if (pendingMapList === request) pendingMapList = null; };
+    void request.then(clear, clear);
+    return request;
+  }
+
   return createStore<ComparisonState>((set, get) => ({
     ...initialState,
     initialize: async () => {
       set({ loading: true, error: null });
       try {
-        const maps = await dependencies.client.listMaps();
+        const maps = await listMaps();
         const userMaps = maps.filter((map) => !map.isInternalBaseline);
         const previous = get();
         const defaultCurrentIndex = userMaps.findIndex((map) => !map.isArchived);
@@ -122,7 +132,7 @@ export function createComparisonStore(
     },
     refreshStatuses: async () => {
       try {
-        const maps = await dependencies.client.listMaps();
+        const maps = await listMaps();
         set({ maps, error: null });
       } catch (error) {
         set({ error: message(error) });

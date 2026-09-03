@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 import type { MapDeletionScope, MapRecord } from '@/modules/maps/types/map.js';
@@ -226,7 +226,7 @@ export class ComparisonService {
       (map) => map.deletedAt === null && (map.dataRole ?? 'user') === 'user',
     )?.id ?? null;
     const options: ComparableMapOption[] = [];
-    // A fact graph is large; keep version-list validation bounded in memory.
+    // Listing must not deserialize every version's fact graph in the Electron main process.
     for (const map of maps) {
       const manifest = asManifest(
         await readJson(artifactPath(map, 'manifest.json')),
@@ -237,9 +237,10 @@ export class ComparisonService {
       let parsedAt: string | null = null;
       if (matches) {
         try {
-          await this.assertMapReadyForComparison(map);
-          status = manifest.status;
-          parsedAt = manifest.parsedAt;
+          if (await this.hasPublishedArtifacts(map, manifest)) {
+            status = manifest.status;
+            parsedAt = manifest.parsedAt;
+          }
         } catch {
           status = 'not_parsed';
         }
@@ -262,6 +263,41 @@ export class ComparisonService {
       });
     }
     return options;
+  }
+
+  private async hasPublishedArtifacts(map: MapRecord, manifest: MapArtifactManifest): Promise<boolean> {
+    if (
+      (this.dependencies.expectedParserVersion !== undefined
+        && manifest.parserVersion !== this.dependencies.expectedParserVersion)
+      || (this.dependencies.expectedProfileSchemaVersion !== undefined
+        && manifest.profileSchemaVersion !== this.dependencies.expectedProfileSchemaVersion)
+    ) return false;
+
+    const databaseRoot = artifactPath(map, 'tower_database');
+    const index = asTowerDatabaseIndex(await readJson(path.join(databaseRoot, 'index.json')));
+    if (!index || index.map_sha256 !== map.fileHash) return false;
+    const requiredFiles = [
+      artifactPath(map, 'player_profiles', 'player_profiles.json'),
+      artifactPath(map, 'monsters', 'monster_repository.json'),
+    ];
+    for (const entry of [...index.hero_towers, ...index.growth_towers]) {
+      if (typeof entry?.path !== 'string') return false;
+      const modulePath = path.resolve(databaseRoot, entry.path);
+      if (!modulePath.startsWith(`${path.resolve(databaseRoot)}${path.sep}`)) return false;
+      requiredFiles.push(modulePath);
+    }
+    if (manifest.completeness.factCoverage) {
+      requiredFiles.push(
+        artifactPath(map, 'common_facts', 'manifest.json'),
+        artifactPath(map, 'common_facts', 'common_fact_layer.json.gz'),
+      );
+    }
+    // These are availability checks only. compare() retains full identity, hash and data validation.
+    for (const filePath of requiredFiles) {
+      const info = await stat(filePath);
+      if (!info.isFile() || info.size === 0) return false;
+    }
+    return true;
   }
 
   async assertMapReadyForComparison(map: MapRecord): Promise<void> {

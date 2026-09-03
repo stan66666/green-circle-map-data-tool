@@ -59,6 +59,39 @@ function harness(overrides: Partial<ComparisonClient> = {}) {
 }
 
 describe('地图对比 Store', () => {
+  it('coalesces overlapping list requests and preserves selections made while loading', async () => {
+    let resolveMaps!: (maps: ComparableMapOption[]) => void;
+    const listMaps = vi.fn(() => new Promise<ComparableMapOption[]>((resolve) => {
+      resolveMaps = resolve;
+    }));
+    const { store } = harness({ listMaps });
+    const first = store.getState().initialize();
+    const second = store.getState().initialize();
+    const refresh = store.getState().refreshStatuses();
+    expect(listMaps).toHaveBeenCalledTimes(1);
+    store.getState().selectBaseline('new');
+    store.getState().selectCurrent('old');
+    resolveMaps(readyMaps);
+    await Promise.all([first, second, refresh]);
+    expect(store.getState()).toMatchObject({ baselineMapId: 'new', currentMapId: 'old', loading: false });
+
+    const retry = store.getState().refreshStatuses();
+    expect(listMaps).toHaveBeenCalledTimes(2);
+    resolveMaps(readyMaps);
+    await retry;
+  });
+
+  it('allows a failed list request to be retried', async () => {
+    const listMaps = vi.fn<ComparisonClient['listMaps']>()
+      .mockRejectedValueOnce(new Error('list unavailable'))
+      .mockResolvedValueOnce(readyMaps);
+    const { store } = harness({ listMaps });
+    await store.getState().initialize();
+    expect(store.getState()).toMatchObject({ loading: false, error: 'list unavailable' });
+    await store.getState().initialize();
+    expect(store.getState()).toMatchObject({ maps: readyMaps, loading: false, error: null });
+  });
+
   it('初始化后按修改时间自动选择最新版本和它的前一版本', async () => {
     const { store } = harness();
     await store.getState().initialize();
