@@ -1,0 +1,478 @@
+/*
+ * Unified interaction motion contract.
+ * Theme files own color and material; this file owns timing, easing and state movement.
+ */
+:root {
+  --motion-duration-instant: 70ms;
+  --motion-duration-press: 90ms;
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 180ms;
+  --motion-duration-panel: 220ms;
+  --motion-duration-slow: 360ms;
+  --motion-duration-ambient: 420ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0.72, 0.2, 1);
+  --motion-ease-enter: cubic-bezier(0.16, 0.78, 0.24, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-focus-rgb: 112 128 120;
+  --motion-feedback-rgb: 180 194 187;
+  --motion-feedback-alt-rgb: 255 255 255;
+}
+
+html[data-theme='minimal'] {
+  --motion-focus-rgb: 173 187 180;
+  --motion-feedback-rgb: 203 214 208;
+  --motion-feedback-alt-rgb: 255 255 255;
+}
+
+html[data-theme='anime'] {
+  --motion-focus-rgb: 73 158 202;
+  --motion-feedback-rgb: 217 95 112;
+  --motion-feedback-alt-rgb: 77 178 218;
+}
+
+html[data-theme='technology'] {
+  --motion-focus-rgb: var(--route-accent-rgb, 56 216 255);
+  --motion-feedback-rgb: var(--route-accent-rgb, 56 216 255);
+  --motion-feedback-alt-rgb: 255 77 166;
+}
+
+.theme-technology {
+  --motion-focus-rgb: var(--route-accent-rgb, 56 216 255);
+  --motion-feedback-rgb: var(--route-accent-rgb, 56 216 255);
+}
+
+.app-shell.app-shell :is(
+  button,
+  [role='button'],
+  summary,
+  .segmented-control label
+) {
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center;
+}
+
+.app-shell.app-shell :is(button, [role='button'], summary, .segmented-control label),
+.app-shell.app-shell :is(input, select, textarea),
+.app-shell.app-shell :is(
+  .recent-map-row,
+  .backup-row,
+  .metric-card,
+  .tower-catalog-card,
+  .wave-monster-card,
+  .pet-monster-card,
+  .classified-tower-card,
+  .tower-comparison-module,
+  .classified-interactions article,
+  .pet-tower-associations article,
+  .pet-upgrade-effects article
+),
+.app-shell.app-shell tbody tr > *,
+.dialog-panel :is(button, input, select, textarea, summary) {
+  transition-property: color, background-color, border-color, box-shadow, filter, opacity, transform;
+  transition-duration:
+    var(--motion-duration-fast),
+    var(--motion-duration-base),
+    var(--motion-duration-base),
+    var(--motion-duration-panel),
+    var(--motion-duration-base),
+    var(--motion-duration-fast),
+    var(--motion-duration-fast);
+  transition-timing-function: var(--motion-ease-standard);
+}
+
+.app-shell.app-shell button > svg,
+.dialog-panel button > svg,
+.app-shell.app-shell button > :is(span, strong),
+.dialog-panel button > :is(span, strong),
+.app-shell.app-shell :is(.nav-button, .monster-tab-control button, .comparison-view-tabs button, .pet-filter-control button) > span {
+  transition:
+    color var(--motion-duration-fast) var(--motion-ease-standard),
+    filter var(--motion-duration-base) var(--motion-ease-standard),
+    transform var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-shell.app-shell button:hover:not(:disabled),
+  .dialog-panel button:hover:not(:disabled),
+  .app-shell.app-shell :is([role='button'], summary, .segmented-control label):hover {
+    transform: translateY(-1px);
+  }
+
+  .app-shell.app-shell :is(.nav-button, .pet-roster button):hover:not(:disabled) {
+    transform: translateX(2px);
+  }
+
+  .app-shell.app-shell summary:hover {
+    transform: translateX(2px);
+  }
+
+  .app-shell.app-shell .window-controls button:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .app-shell.app-shell .home-snake-dpad button:hover:not(:disabled) {
+    transform: translateY(-1px) scale(1.035);
+  }
+
+  .app-shell.app-shell :is(input[type='checkbox'], input[type='radio']):hover:not(:disabled) {
+    transform: scale(1.08);
+  }
+
+  .app-shell.app-shell button:hover:not(:disabled) > svg,
+  .dialog-panel button:hover:not(:disabled) > svg {
+    transform: translateY(-1px) scale(1.035);
+  }
+
+  .theme-minimal button:hover:not(:disabled) {
+    filter: brightness(1.055);
+  }
+
+  .theme-anime button:hover:not(:disabled) {
+    filter: saturate(1.025) brightness(1.015);
+  }
+
+  .theme-technology button:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  .theme-anime :is(.tower-catalog-card, .wave-monster-card, .pet-monster-card):hover {
+    border-color: rgb(73 158 202 / 48%);
+    box-shadow: 0 8px 18px rgb(49 83 113 / 10%);
+  }
+
+  .theme-technology :is(.tower-catalog-card, .wave-monster-card, .pet-monster-card):hover {
+    border-color: rgb(var(--route-accent-rgb) / 36%);
+    box-shadow: inset 0 0 18px rgb(var(--route-accent-rgb) / 4%), 0 8px 20px rgb(0 0 0 / 18%);
+  }
+}
+
+.app-shell.app-shell button:active:not(:disabled),
+.app-shell.app-shell [role='button']:active:not([aria-disabled='true']),
+.app-shell.app-shell summary:active,
+.dialog-panel button:active:not(:disabled),
+.app-shell.app-shell button.is-motion-keyboard-pressed,
+.dialog-panel button.is-motion-keyboard-pressed {
+  filter: brightness(0.98);
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--motion-duration-press);
+}
+
+.app-shell.app-shell :is(.nav-button, .pet-roster button):active:not(:disabled) {
+  transform: translateX(1px) scale(0.99);
+}
+
+.app-shell.app-shell :is(input[type='checkbox'], input[type='radio']) {
+  cursor: pointer;
+  transform-origin: center;
+}
+
+.app-shell.app-shell :is(input[type='checkbox'], input[type='radio']):active:not(:disabled) {
+  transform: scale(0.94);
+  transition-duration: var(--motion-duration-press);
+}
+
+.app-shell.app-shell select:not(:disabled),
+.dialog-panel select:not(:disabled) {
+  cursor: pointer;
+}
+
+.app-shell.app-shell :is(button, input, select, textarea, summary, a[href]):focus-visible,
+.dialog-panel :is(button, input, select, textarea, summary, a[href]):focus-visible {
+  outline: 2px solid rgb(var(--motion-focus-rgb) / 88%);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgb(var(--motion-focus-rgb) / 13%);
+}
+
+.app-shell.app-shell :is(button, input, select, textarea):disabled,
+.dialog-panel :is(button, input, select, textarea):disabled {
+  filter: grayscale(0.18);
+  opacity: 0.58;
+}
+
+.app-shell.app-shell button.has-theme-button-ripple,
+.dialog-panel button.has-theme-button-ripple {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.theme-button-ripple {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(var(--motion-feedback-alt-rgb) / 24%) 0 6%,
+    rgb(var(--motion-feedback-rgb) / 15%) 24%,
+    rgb(var(--motion-feedback-rgb) / 7%) 48%,
+    transparent 70%
+  );
+  opacity: 0;
+  transform: scale(0.12);
+  pointer-events: none;
+  animation: motion-press-wave var(--motion-duration-slow) var(--motion-ease-enter) both;
+}
+
+html[data-motion='standard'] .main-content > .page {
+  animation: motion-page-enter var(--motion-duration-base) var(--motion-ease-enter) both;
+}
+
+html[data-motion='standard'] .theme-route-pulse {
+  animation-name: motion-route-sweep;
+  animation-duration: var(--motion-duration-slow);
+  animation-timing-function: var(--motion-ease-enter);
+  animation-fill-mode: both;
+}
+
+html[data-motion='standard'] .dialog-backdrop {
+  animation: motion-backdrop-enter var(--motion-duration-base) var(--motion-ease-standard) both;
+}
+
+html[data-motion='standard'] .dialog-panel {
+  transform-origin: center 18%;
+  animation: motion-panel-enter var(--motion-duration-panel) var(--motion-ease-enter) both;
+}
+
+html[data-motion='standard'] details[open] > :not(summary),
+html[data-motion='standard'] :is([role='alert'], [role='status'], .page-error, .inline-error) {
+  animation: motion-content-reveal var(--motion-duration-base) var(--motion-ease-enter) both;
+}
+
+html[data-motion='standard'] :is(
+  button[aria-current='page'],
+  button[aria-expanded='true'],
+  button[aria-pressed='true'],
+  button[aria-selected='true'],
+  button.is-active,
+  .segmented-control label:has(input:checked)
+) {
+  animation: motion-selection-settle var(--motion-duration-base) var(--motion-ease-enter);
+}
+
+html[data-motion='standard'] :is(input, select, textarea).motion-value-changed {
+  animation: motion-value-confirm var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+.motion-settings-panel {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.32fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 22px;
+  padding: 16px;
+  background: #111714;
+  border: 1px solid #303b36;
+  border-radius: 6px;
+}
+
+.motion-settings-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.motion-settings-heading > span:last-child,
+.motion-settings-heading small,
+.motion-settings-heading strong,
+.motion-preference-option span,
+.motion-preference-option small {
+  display: block;
+}
+
+.motion-settings-heading small {
+  margin-bottom: 3px;
+  color: #7f9087;
+}
+
+.motion-settings-heading strong {
+  color: #e8efeb;
+  font-size: 16px;
+}
+
+.motion-settings-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: rgb(var(--motion-focus-rgb));
+  background: rgb(var(--motion-focus-rgb) / 8%);
+  border: 1px solid rgb(var(--motion-focus-rgb) / 30%);
+  border-radius: 5px;
+}
+
+.motion-preference-control {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.motion-preference-option {
+  min-width: 0;
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  color: #bac7c0;
+  background: #161d19;
+  border: 1px solid #35423b;
+  border-radius: 5px;
+  text-align: left;
+}
+
+.motion-preference-option strong {
+  color: #e5ece8;
+}
+
+.motion-preference-option small {
+  margin-top: 3px;
+  color: #85958d;
+  line-height: 1.45;
+}
+
+.motion-preference-option.is-selected {
+  color: rgb(var(--motion-focus-rgb));
+  background: rgb(var(--motion-focus-rgb) / 9%);
+  border-color: rgb(var(--motion-focus-rgb) / 62%);
+  box-shadow: inset 3px 0 rgb(var(--motion-focus-rgb) / 78%);
+}
+
+.theme-minimal .motion-settings-panel {
+  background: #111412;
+  border-color: #363d39;
+}
+
+.theme-anime .motion-settings-panel {
+  background: rgb(248 252 255 / 88%);
+  border-color: #b8d4e6;
+  box-shadow: 0 8px 20px rgb(49 83 113 / 9%);
+}
+
+.theme-anime .motion-settings-heading strong,
+.theme-anime .motion-preference-option strong {
+  color: #173653;
+}
+
+.theme-anime .motion-settings-heading small,
+.theme-anime .motion-preference-option small {
+  color: #58748b;
+}
+
+.theme-anime .motion-preference-option {
+  color: #315b78;
+  background: rgb(255 255 255 / 78%);
+  border-color: #c4d9e8;
+}
+
+.theme-anime .motion-preference-option.is-selected {
+  background: linear-gradient(105deg, rgb(255 113 143 / 10%), rgb(85 200 237 / 11%));
+  border-color: rgb(var(--motion-focus-rgb) / 64%);
+}
+
+.theme-technology .motion-settings-panel {
+  background: rgb(8 13 16 / 92%);
+  border-color: rgb(var(--route-accent-rgb) / 22%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 3%), 0 12px 28px rgb(0 0 0 / 20%);
+}
+
+.theme-technology .motion-preference-option {
+  background: rgb(13 20 23 / 94%);
+  border-color: rgb(var(--route-accent-rgb) / 20%);
+}
+
+.theme-technology .motion-preference-option.is-selected {
+  background: rgb(var(--route-accent-rgb) / 7%);
+  border-color: rgb(var(--route-accent-rgb) / 50%);
+}
+
+@keyframes motion-press-wave {
+  0% { opacity: 0.74; transform: scale(0.12); }
+  58% { opacity: 0.22; }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes motion-page-enter {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes motion-route-sweep {
+  0% { opacity: 0; transform: translateX(0) scaleX(0.5); }
+  24% { opacity: 0.82; }
+  100% { opacity: 0; transform: translateX(470%) scaleX(1); }
+}
+
+@keyframes motion-backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes motion-panel-enter {
+  from { opacity: 0; transform: translateY(6px) scale(0.988); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes motion-content-reveal {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes motion-selection-settle {
+  from { filter: brightness(1.08); transform: scale(0.985); }
+  to { filter: brightness(1); transform: scale(1); }
+}
+
+@keyframes motion-value-confirm {
+  0% { box-shadow: 0 0 0 0 rgb(var(--motion-focus-rgb) / 0%); }
+  45% { box-shadow: 0 0 0 3px rgb(var(--motion-focus-rgb) / 16%); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--motion-focus-rgb) / 0%); }
+}
+
+@media (max-width: 760px) {
+  .motion-settings-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .motion-preference-control {
+    grid-template-columns: 1fr;
+  }
+}
+
+html[data-motion='reduced'] .app-shell *,
+html[data-motion='reduced'] .app-shell *::before,
+html[data-motion='reduced'] .app-shell *::after,
+html[data-motion='reduced'] .dialog-backdrop,
+html[data-motion='reduced'] .dialog-panel,
+html[data-motion='reduced'] .dialog-panel *,
+html[data-motion='reduced'] .dialog-panel *::before,
+html[data-motion='reduced'] .dialog-panel *::after {
+  scroll-behavior: auto !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-motion='reduced'] .theme-motion-layer {
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion='standard'] .app-shell *,
+  html[data-motion='standard'] .app-shell *::before,
+  html[data-motion='standard'] .app-shell *::after,
+  html[data-motion='standard'] .dialog-backdrop,
+  html[data-motion='standard'] .dialog-panel,
+  html[data-motion='standard'] .dialog-panel *,
+  html[data-motion='standard'] .dialog-panel *::before,
+  html[data-motion='standard'] .dialog-panel *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html[data-motion='standard'] .theme-motion-layer {
+    opacity: 0.2;
+  }
+}

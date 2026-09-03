@@ -223,6 +223,7 @@ export function deduplicateComparisonChanges<T extends ComparisonTextChange>(
 
   const withoutStructuredRepeats = exact.filter((candidate) => {
     if (fieldFamily(candidate.field) === '技能说明与效果') return true;
+    if (/概率/u.test(candidate.field)) return true;
     const pairs = numericChangePairs(candidate.oldValue, candidate.newValue);
     if (pairs.size === 0) return true;
     return !exact.some((other) => {

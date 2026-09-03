@@ -156,7 +156,11 @@
   border: 1px solid transparent;
   border-radius: 0;
   clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
-  transition: color 130ms ease, background-color 130ms ease, border-color 130ms ease, box-shadow 130ms ease;
+  transition:
+    color var(--motion-duration-fast) var(--motion-ease-standard),
+    background-color var(--motion-duration-base) var(--motion-ease-standard),
+    border-color var(--motion-duration-base) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-panel) var(--motion-ease-standard);
 }
 
 .theme-technology .nav-button::before {
@@ -1323,7 +1327,7 @@
   z-index: 8;
   height: 3px;
   background: linear-gradient(90deg, var(--route-accent, #7cb5aa) var(--game-progress), transparent var(--game-progress));
-  transition: background 180ms linear;
+  transition: background var(--motion-duration-base) linear;
 }
 
 @keyframes circle-enemy-orbit {
@@ -1790,7 +1794,7 @@
 
 .home-snake-board-wrap .snakeBoardCell {
   min-width: 0;
-  transition: background-color 70ms linear;
+  transition: background-color var(--motion-duration-instant) linear;
 }
 
 .home-snake-overlay,
@@ -2548,7 +2552,10 @@
   border-color: #2683a5;
   border-radius: 0;
   box-shadow: inset 2px 0 #ffad32, inset 0 0 12px rgb(43 215 255 / 5%);
-  transition: color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+  transition:
+    color var(--motion-duration-fast) var(--motion-ease-standard),
+    background-color var(--motion-duration-base) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-panel) var(--motion-ease-standard);
 }
 
 .theme-technology :is(.home-snake-dpad button, .home-snake-actions button):hover:not(:disabled) {
@@ -3009,7 +3016,11 @@ summary:focus-visible {
   min-height: 38px;
   border-radius: 5px;
   font-size: 13px;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  transition:
+    background-color var(--motion-duration-base) var(--motion-ease-standard),
+    border-color var(--motion-duration-base) var(--motion-ease-standard),
+    color var(--motion-duration-fast) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-panel) var(--motion-ease-standard);
 }
 
 .button-primary {

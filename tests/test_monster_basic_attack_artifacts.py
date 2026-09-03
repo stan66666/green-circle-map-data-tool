@@ -245,7 +245,8 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
                 and (monster.get("appearanceChance") or {}).get("status") != "exact"
             ]
 
-            self.assertEqual(manifest["parserVersion"], "37")
+            parser_config = json.loads((ROOT / "config/map-parser.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["parserVersion"], parser_config["parserVersion"])
             self.assertEqual(repository["schemaVersion"], 9)
             self.assertEqual(repository["mapSha256"], manifest["mapSha256"])
             self.assertEqual(missing, [])

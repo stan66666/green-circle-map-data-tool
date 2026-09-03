@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "requiredBuilderVersion": "5",
+  "expectedMaps": [
+    { "version": "V8.2.4", "fileHash": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109" },
+    { "version": "V8.2.9", "fileHash": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a" },
+    { "version": "V8.5.4", "fileHash": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9" },
+    { "version": "V8.5.8", "fileHash": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793" },
+    { "version": "V8.6.5", "fileHash": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43" },
+    { "version": "V8.7.0", "fileHash": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e" },
+    { "version": "V8.7.1", "fileHash": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996" },
+    { "version": "V8.7.2", "fileHash": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09" },
+    { "version": "V8.7.3", "fileHash": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286" },
+    { "version": "V8.7.4", "fileHash": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05" },
+    { "version": "V8.7.5", "fileHash": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1" },
+    { "version": "V8.7.6", "fileHash": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e" },
+    { "version": "V8.7.7", "fileHash": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8" },
+    { "version": "V8.7.8", "fileHash": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e" },
+    { "version": "V8.7.9", "fileHash": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0" },
+    { "version": "V8.8.1", "fileHash": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c" }
+  ],
+  "expectedUncertainty": {
+    "count": 313,
+    "digest": "40839fae42eb5012bdf471a2bb0b5f2d8970e75334d2c76629bed1a5a34710f9"
+  }
+}

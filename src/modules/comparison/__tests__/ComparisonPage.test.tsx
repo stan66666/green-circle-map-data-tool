@@ -207,6 +207,65 @@ function installApi() {
         unannouncedMonsterNames: ['弓箭手'],
         actualComparisonPreserved: true as const,
       },
+      commonFactDomainCoverage: {
+        availability: 'complete' as const,
+        coverageComplete: true,
+        summary: {
+          translated: 5,
+          alreadyDisplayed: 3,
+          supplemental: 2,
+          uncertain: 1,
+          unassigned: 0,
+          rawChanges: 18,
+          byDomain: {
+            hero_tower: 0,
+            growth_tower: 0,
+            classified_tower: 0,
+            monster: 1,
+            pet: 1,
+            unassigned: 0,
+          },
+        },
+        groups: [
+          {
+            domain: 'monster' as const,
+            ownerId: 'unit:captain',
+            ownerName: '船长',
+            changes: [{
+              id: 'captain-chance',
+              domain: 'monster' as const,
+              ownerId: 'unit:captain',
+              ownerName: '船长',
+              subjectName: '第9波',
+              field: '触发概率',
+              sourceFieldPath: 'appearance.chance.displayText',
+              oldValue: '出现概率 43.75%（7/16）',
+              newValue: '出现概率 18.75%（3/16）',
+              kind: 'modified' as const,
+              certainty: 'confirmed' as const,
+            }],
+          },
+          {
+            domain: 'pet' as const,
+            ownerId: 'unit:wolf',
+            ownerName: '小狼',
+            changes: [{
+              id: 'wolf-association',
+              domain: 'pet' as const,
+              ownerId: 'unit:wolf',
+              ownerName: '小狼',
+              subjectName: '小狼',
+              field: '联动效果',
+              sourceFieldPath: 'association.details',
+              oldValue: '风行塔攻速联动',
+              newValue: '未出现',
+              kind: 'removed' as const,
+              certainty: 'uncertain' as const,
+            }],
+          },
+        ],
+        issues: [],
+      },
     },
   }));
   window.desktopApi = {
@@ -384,6 +443,28 @@ describe('纯中文地图对比页面', () => {
       screen.getByRole('heading', { name: '地图真实全量对比' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '水魔' })).toBeInTheDocument();
+  });
+
+  it('展示公共事实层的补漏结果且不暴露底层路径', async () => {
+    const api = installApi();
+    const view = render(<ComparisonPage />);
+    await screen.findByRole('heading', { name: '地图数据对比' });
+    await userEvent.selectOptions(screen.getByLabelText('旧地图'), 'old');
+    await userEvent.selectOptions(screen.getByLabelText('新地图'), 'new');
+    await userEvent.click(screen.getByRole('button', { name: '解析新地图' }));
+    await waitFor(() => expect(api.parse).toHaveBeenCalledWith('new'));
+    await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
+
+    const panel = await screen.findByRole('region', { name: '全量补漏核对' });
+    expect(panel).toHaveTextContent('底层检查 18 条原始变化');
+    expect(panel).toHaveTextContent('已在主对比展示 3');
+    expect(panel).toHaveTextContent('底层补充 2');
+    expect(panel).toHaveTextContent('需要核对 1');
+    expect(panel).toHaveTextContent('联动效果需核对');
+    expect(panel).toHaveTextContent('船长');
+    expect(panel).toHaveTextContent('小狼');
+    expect(panel).toHaveTextContent('出现概率 18.75%（3/16）');
+    expect(view.container.textContent).not.toContain('appearance.chance.displayText');
   });
 
   it('点击公告未提及名称会切换到正确数据页并定位具体条目', async () => {

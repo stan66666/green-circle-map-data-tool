@@ -24,11 +24,13 @@ export function App() {
   const refresh = useMapsStore((state) => state.refresh);
   const resetMaps = useMapsStore((state) => state.reset);
   const theme = useInterfaceSettingsStore((state) => state.theme);
+  const motionPreference = useInterfaceSettingsStore((state) => state.motionPreference);
   const setTheme = useInterfaceSettingsStore((state) => state.setTheme);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-  }, [theme]);
+    document.documentElement.dataset.motion = motionPreference;
+  }, [motionPreference, theme]);
 
   useEffect(() => {
     const screenshotRoute = screenshotRouteFromLocation(

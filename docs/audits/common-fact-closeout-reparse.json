@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-09-02T23:54:59.798998+00:00",
+  "parserVersion": "42",
+  "codeHashes": {
+    "analyze_w3x.py": "9fbdbdf44834fcd7a69a4eb1eef5ba326c230c60aed8576b100f428305a08e51",
+    "audit_common_fact_uncertainties.py": "09f29565a4dbad5bdc1678ea43cba3d2c9fbaea274ce5a83d6739947265e2533",
+    "audit_hero_chinese_text_coverage.py": "311bd39a67a2c7e09730c4bc89f3c4dc5c4ab5910a03783e1263a76f127af37d",
+    "audit_project_data_completeness.py": "c3e8af409c8efd902d369bf995c38d7734cc7be07735bcb4ffd79cd430688128",
+    "audit_tower_skill_completeness.py": "7af90d6417864c61edb47ff33dfe9a550a86a8483de3a833dfe6d5fc64f345a6",
+    "audit_uncertainty_source_resolution.py": "50ab057cac100ba333142ad902957eea02a6b6e915f51799105c8930c2a0d627",
+    "backfill_common_fact_layers.py": "3714c270bdca84483286f92f98873a7a993b352fc7c6ed228cdb4b68191ef3c5",
+    "build_chinese_skill_text_index.py": "b3a1e7f38d7e18418b249ae9abc5fab7c65d7c8da362610c28b23da2f5c8f918",
+    "build_common_fact_layer.py": "881672d3d56b30a5e671db03528fcaeaf15adfeea2163255683173fee4f92235",
+    "build_fact_layer.py": "33eea10d68716e227b41eb5928e64eff3e74d6ab281097d8c028839e215813f9",
+    "build_monster_repository.py": "0726041aebba535bcc2fd857d492469083b86a126250da34a742f489891715fd",
+    "build_pet_repository.py": "4825d0b75ada250e2c3fd94d836e03f71f3e0673c37a9e1d194f1a968782b8a3",
+    "build_player_tower_modules.py": "77436617a814aeb46b22cd3ae3091ff568181c774c9927e964057287918f42d1",
+    "build_raw_evidence_layer.py": "3e9a0e941fc8aa65f4e145ffd6b333dbe164238fc35480af9a02c84b410a39a6",
+    "build_script_index.py": "0d44f1ebc014de29271d6c35c1dee7c9e7805f7c9b2dfe5603b20e4e53a9cb39",
+    "compare_tower_versions.py": "52814b452ba116f04bbe5d8f34d780437f1ae72ebe47bccde28e26350f5369e9",
+    "extract_hero_skill_panels.py": "ccd6c5fffa3f5da6557478cb798c972fb50dc17ec0c511b2d135faf74513e80d",
+    "extract_tower_mechanisms.py": "7669443e1ad3861894de7b8b7ba8c08e66a258f6154bd5405af11af00336dcf1",
+    "extract_tower_profiles.py": "3f4b3e73987976112bd541402a19594c69b038e070d54203fb6577ba145d88de",
+    "extract_update_announcement.py": "dee707246e5ac994b97964f4e5ec27299339ce9b463ee2a42d96e7770e016ad1",
+    "generate_player_skill_db.py": "c09b71496edf205f501a286bd18e1a1fd85367d71a858320fa3f91dc46049d0e",
+    "import_map_version.py": "9dcc0699bfa51444dcf298bc86abe0b774405f541eb680edad71f33198ca89c2",
+    "parse_registered_map.py": "babc58354738a1771aebf93bfcf136ee2f936c86d0c34f7ad783022325d57cbb",
+    "reparse_history.py": "2677adda11b06267338774eb38e8ee6f139ec5f7625dda901da00915d0702532",
+    "skill_mechanisms.py": "91701b4096a6b015f57f5cc665a4563a876c4f39db82236e0b37f8c63bbc7ef0",
+    "skill_source_decisions.py": "b6eade97c1c624e224156fdf2189ae4b15dcb86b381658e3c2bd7088ec5e0a22",
+    "tower_output_layout.py": "7c033a6b43530889f021c9418eb1d9f92fe50c4cceb72d3b2089e8f8a9c46423",
+    "verify_friend_release_package.py": "45e9c6cae85819a92f97a55e317f18fbef416a39eeed792898e3cadf2df99062",
+    "verify_mechanism_closeout.py": "e7c82d9174ddb91db04f909dc13757e9f0a69401231d3fa2b157b5e03da31e5d",
+    "verify_release_evidence_gate.py": "6719dec5f87f4e183a16fad2b4c344f4e0b00c47ec972fcbb19f61b905c10e68"
+  },
+  "maps": [
+    {
+      "version": "V8.2.4",
+      "mapId": "b47f4674-19ce-44df-9579-f77b41bcd284",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "b47f4674-19ce-44df-9579-f77b41bcd284",
+        "mapSha256": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
+        "sourceFile": "qcloud_20174595.w3x",
+        "parsedAt": "2026-09-02T23:57:06+00:00",
+        "status": "needs_review",
+        "counts": {
+          "heroTowers": 32,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 256,
+          "monsters": 198,
+          "waves": 48,
+          "announcementEntries": 7,
+          "commonFactEntities": 2681,
+          "commonFactRelations": 3192,
+          "commonFacts": 224515
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 1,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 8
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2681,
+        "relations": 3192,
+        "facts": 224515,
+        "graphSha256": "3c2412de4834205d5b2dce6167456aec98dccd895d7eb689fcb50113fab52fc1"
+      }
+    },
+    {
+      "version": "V8.2.9",
+      "mapId": "a8b28dcf-8d49-4986-bc8d-5fb002209a40",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "a8b28dcf-8d49-4986-bc8d-5fb002209a40",
+        "mapSha256": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
+        "sourceFile": "qcloud_20176138.w3x",
+        "parsedAt": "2026-09-02T23:59:49+00:00",
+        "status": "needs_review",
+        "counts": {
+          "heroTowers": 32,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 256,
+          "monsters": 199,
+          "waves": 48,
+          "announcementEntries": 7,
+          "commonFactEntities": 2684,
+          "commonFactRelations": 3198,
+          "commonFacts": 224742
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 1,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 8
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2684,
+        "relations": 3198,
+        "facts": 224742,
+        "graphSha256": "0c79d59b0a182835384d274b4d76ff738e9690d0765e16533358c088755cfc37"
+      }
+    },
+    {
+      "version": "V8.5.4",
+      "mapId": "847a516b-74db-4e06-aa1b-33840baf5ba7",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "847a516b-74db-4e06-aa1b-33840baf5ba7",
+        "mapSha256": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+        "sourceFile": "qcloud_20186736.w3x",
+        "parsedAt": "2026-09-03T00:02:09+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 273,
+          "monsters": 204,
+          "waves": 48,
+          "announcementEntries": 6,
+          "commonFactEntities": 2753,
+          "commonFactRelations": 3281,
+          "commonFacts": 233515
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2753,
+        "relations": 3281,
+        "facts": 233515,
+        "graphSha256": "1cba0e5b6ef7c48ec4c95d26c4743f112076cedbeec83d7576168cb1efa5b867"
+      }
+    },
+    {
+      "version": "V8.5.8",
+      "mapId": "5c1106ee-7347-4d6e-9039-4995922bea10",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "5c1106ee-7347-4d6e-9039-4995922bea10",
+        "mapSha256": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
+        "sourceFile": "qcloud_20188313.w3x",
+        "parsedAt": "2026-09-03T00:04:28+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 204,
+          "waves": 48,
+          "announcementEntries": 6,
+          "commonFactEntities": 2760,
+          "commonFactRelations": 3288,
+          "commonFacts": 233660
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2760,
+        "relations": 3288,
+        "facts": 233660,
+        "graphSha256": "972eb2f57ffa18c77f3e82c8a5ac9c5d21a1dad3e406205a768f176371682c9b"
+      }
+    },
+    {
+      "version": "V8.6.5",
+      "mapId": "d29d68a2-4248-4041-8c66-6a906e6b343f",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "d29d68a2-4248-4041-8c66-6a906e6b343f",
+        "mapSha256": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
+        "sourceFile": "qcloud_20190293.w3x",
+        "parsedAt": "2026-09-03T00:06:53+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 5,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234578
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234578,
+        "graphSha256": "020e8dbde1991c5e3f5ba47c1d46b94ad58e0c797d033c826ca741f39b65e934"
+      }
+    },
+    {
+      "version": "V8.7.0",
+      "mapId": "b01e5ffc-31bb-4574-aea1-57d2776b2275",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "b01e5ffc-31bb-4574-aea1-57d2776b2275",
+        "mapSha256": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
+        "sourceFile": "qcloud_20191837.w3x",
+        "parsedAt": "2026-09-03T00:09:22+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 7,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234486
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234486,
+        "graphSha256": "83d03f44ba8f7c69d5df5c405e900d957a8ac08fb66f23b555f8de84f5396c13"
+      }
+    },
+    {
+      "version": "V8.7.1",
+      "mapId": "44034ea2-1d28-4bf0-9da3-549072827188",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "44034ea2-1d28-4bf0-9da3-549072827188",
+        "mapSha256": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+        "sourceFile": "qcloud_20191880.w3x",
+        "parsedAt": "2026-09-03T00:11:52+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 7,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234486
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234486,
+        "graphSha256": "55f289d16d4580eece1cf5c08130be9a09c7af6dd2cc42e2730e06eef83e0a10"
+      }
+    },
+    {
+      "version": "V8.7.2",
+      "mapId": "4b71b5ae-da9d-40d9-90ce-9452ca29eb35",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "4b71b5ae-da9d-40d9-90ce-9452ca29eb35",
+        "mapSha256": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
+        "sourceFile": "qcloud_20192511.w3x",
+        "parsedAt": "2026-09-03T00:14:21+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 5,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234486
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234486,
+        "graphSha256": "bdd546e5c0fd3e45f5f216ed168d785553ddbf18d29f4275edb2234ba59ce96a"
+      }
+    },
+    {
+      "version": "V8.7.3",
+      "mapId": "f8db1bb5-a01e-40f2-8011-caa3d08c56d4",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "f8db1bb5-a01e-40f2-8011-caa3d08c56d4",
+        "mapSha256": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286",
+        "sourceFile": "qcloud_20192538.w3x",
+        "parsedAt": "2026-09-03T00:16:47+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 5,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234486
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234486,
+        "graphSha256": "3264121f19cb485b363c4eb696c220f64bcac0ef0f89711007b40363222705cd"
+      }
+    },
+    {
+      "version": "V8.7.4",
+      "mapId": "c302b47d-5734-4c55-997c-06a7efd5d3f9",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "c302b47d-5734-4c55-997c-06a7efd5d3f9",
+        "mapSha256": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
+        "sourceFile": "qcloud_20192821.w3x",
+        "parsedAt": "2026-09-03T00:19:08+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 5,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234486
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234486,
+        "graphSha256": "6bcfbf57e3f8b5d57718bc8c94f4d9eae08346452b782f49331c3ad5fd40e9ec"
+      }
+    },
+    {
+      "version": "V8.7.5",
+      "mapId": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "fa24c4f3-aa5a-4225-bf0b-c194995732cf",
+        "mapSha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+        "sourceFile": "qcloud_20192932.w3x",
+        "parsedAt": "2026-09-03T00:21:29+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 5,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234486
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234486,
+        "graphSha256": "247dfbcfbceca45b230e0594656f9b0648a6e778670a867e7dd74acc71290a12"
+      }
+    },
+    {
+      "version": "V8.7.6",
+      "mapId": "f7e1a768-b1c3-4223-aee6-56e1a5bf92b8",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "f7e1a768-b1c3-4223-aee6-56e1a5bf92b8",
+        "mapSha256": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
+        "sourceFile": "qcloud_20193602.w3x",
+        "parsedAt": "2026-09-03T00:23:49+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 4,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234570
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234570,
+        "graphSha256": "acb110794de8dae092d41cb9a349deeb563e01ca85181b6c022dbeed2c61f1ae"
+      }
+    },
+    {
+      "version": "V8.7.7",
+      "mapId": "f209a262-4f72-4c9b-b7f4-75af2a9c8036",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "f209a262-4f72-4c9b-b7f4-75af2a9c8036",
+        "mapSha256": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
+        "sourceFile": "qcloud_20193610.w3x",
+        "parsedAt": "2026-09-03T00:26:13+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 4,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234570
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234570,
+        "graphSha256": "98772dc5733a206993ff046cdfcf652a5f46fa5d54070795d126326d4a98dc6e"
+      }
+    },
+    {
+      "version": "V8.7.8",
+      "mapId": "819987a4-bede-4d98-b56d-75c2f149c7f0",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "819987a4-bede-4d98-b56d-75c2f149c7f0",
+        "mapSha256": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
+        "sourceFile": "qcloud_20193660.w3x",
+        "parsedAt": "2026-09-03T00:28:32+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 5,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234570
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234570,
+        "graphSha256": "96c4bec647c60b5582ee9148be0118705ef544d7a01f81b13b9ecbd021f1234b"
+      }
+    },
+    {
+      "version": "V8.7.9",
+      "mapId": "5af54bd3-b387-4ed6-982d-5cc1d3e5d355",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "5af54bd3-b387-4ed6-982d-5cc1d3e5d355",
+        "mapSha256": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+        "sourceFile": "qcloud_20193720.w3x",
+        "parsedAt": "2026-09-03T00:30:54+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 207,
+          "waves": 48,
+          "announcementEntries": 4,
+          "commonFactEntities": 2771,
+          "commonFactRelations": 3310,
+          "commonFacts": 234570
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2771,
+        "relations": 3310,
+        "facts": 234570,
+        "graphSha256": "1c06f213031c98cca8a089ef931f3720588f77fd79409e7e17f0d229c2040bcb"
+      }
+    },
+    {
+      "version": "V8.8.1",
+      "mapId": "7961faf2-4336-4922-8a3f-540e8a8e1e68",
+      "manifest": {
+        "schemaVersion": 1,
+        "profileSchemaVersion": 4,
+        "parserVersion": "42",
+        "mapId": "7961faf2-4336-4922-8a3f-540e8a8e1e68",
+        "mapSha256": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+        "sourceFile": "qcloud_20195402.w3x",
+        "parsedAt": "2026-09-03T00:33:26+00:00",
+        "status": "ready",
+        "counts": {
+          "heroTowers": 35,
+          "growthTowers": 17,
+          "classifiedTowers": 51,
+          "skills": 274,
+          "monsters": 208,
+          "waves": 48,
+          "announcementEntries": 6,
+          "commonFactEntities": 2776,
+          "commonFactRelations": 3319,
+          "commonFacts": 234969
+        },
+        "completeness": {
+          "towerInventory": true,
+          "skillText": true,
+          "skillValues": true,
+          "monsterData": true,
+          "factCoverage": true
+        },
+        "review": {
+          "potentialTowerCount": 0,
+          "unresolvedMonsterCount": 0,
+          "unresolvedAbilityCount": 0
+        },
+        "commonFactBuilderVersion": "5"
+      },
+      "validatedGraph": {
+        "builderVersion": "5",
+        "entities": 2776,
+        "relations": 3319,
+        "facts": 234969,
+        "graphSha256": "17b86679215900e75ba2e73e89be86ed3fb3c0598c1e035cb0100e72e08db6ab"
+      }
+    }
+  ],
+  "finishedAt": "2026-09-03T00:33:30.385697+00:00",
+  "formalDatabaseSha256": "f63ca23a5da337c39707cd02a1ddf249e935263d11c4884e69f12c389c176005"
+}

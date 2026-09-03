@@ -1,3 +1,9 @@
+import type {
+  CommonFactComparisonClass,
+  CommonFactDisplayPolicy,
+  CommonFactStatus,
+} from '@/shared/types/common-fact-layer.js';
+
 export type PlayerTowerCategory = '英雄塔' | '成长塔';
 export type ComparisonChangeKind = 'added' | 'removed' | 'modified' | 'uncertain';
 export type PlayerChangeDirection = 'buff' | 'nerf' | 'mixed' | 'neutral';
@@ -140,12 +146,131 @@ export interface AnnouncementAudit {
   actualComparisonPreserved: true;
 }
 
+export type CommonFactComparisonAvailability = 'complete' | 'partial' | 'legacy';
+export type CommonFactChangeKind = 'added' | 'removed' | 'modified';
+export type CommonFactChangeCertainty = 'confirmed' | 'uncertain';
+
+export interface CommonFactValueChange {
+  factId: string;
+  subjectKind: 'entity' | 'relation';
+  subjectId: string;
+  subjectType: string;
+  subjectName: string;
+  fieldPath: string;
+  kind: CommonFactChangeKind;
+  certainty: CommonFactChangeCertainty;
+  comparisonClass: CommonFactComparisonClass;
+  displayPolicy: CommonFactDisplayPolicy;
+  baselineStatus: CommonFactStatus | null;
+  currentStatus: CommonFactStatus | null;
+  oldValue?: unknown;
+  newValue?: unknown;
+  sourceArtifactIds: string[];
+}
+
+export interface CommonFactStructureChange {
+  recordType: 'entity' | 'relation';
+  recordId: string;
+  kind: CommonFactChangeKind;
+  certainty: CommonFactChangeCertainty;
+  oldValue?: unknown;
+  newValue?: unknown;
+  sourceArtifactIds: string[];
+}
+
+export type CommonFactArtifactCoverageStatus =
+  | 'unchanged'
+  | 'covered'
+  | 'unresolved';
+
+export interface CommonFactArtifactChange {
+  artifactId: string;
+  path: string;
+  kind: CommonFactChangeKind | 'unchanged';
+  coverageStatus: CommonFactArtifactCoverageStatus;
+  rawChangeCount: number;
+  semanticChangeCount: number;
+}
+
+export interface CommonFactComparisonSummary {
+  comparableFacts: number;
+  added: number;
+  removed: number;
+  modified: number;
+  uncertain: number;
+  rawChanges: number;
+  semanticChanges: number;
+  structureChanges: number;
+  changedArtifacts: number;
+  unresolvedArtifacts: number;
+}
+
+export interface CommonFactComparisonReport {
+  availability: CommonFactComparisonAvailability;
+  coverageComplete: boolean;
+  summary: CommonFactComparisonSummary;
+  changes: CommonFactValueChange[];
+  rawChanges: CommonFactValueChange[];
+  structureChanges: CommonFactStructureChange[];
+  artifacts: CommonFactArtifactChange[];
+  issues: string[];
+}
+
+export type CommonFactDomainId =
+  | 'hero_tower'
+  | 'growth_tower'
+  | 'classified_tower'
+  | 'monster'
+  | 'pet'
+  | 'unassigned';
+
+export interface CommonFactDomainChange {
+  id: string;
+  domain: CommonFactDomainId;
+  ownerId: string;
+  ownerName: string;
+  subjectName: string;
+  field: string;
+  sourceFieldPath: string;
+  oldValue: string;
+  newValue: string;
+  kind: CommonFactChangeKind;
+  certainty: CommonFactChangeCertainty;
+}
+
+export interface CommonFactDomainGroup {
+  domain: CommonFactDomainId;
+  ownerId: string;
+  ownerName: string;
+  changes: CommonFactDomainChange[];
+}
+
+export interface CommonFactDomainCoverageSummary {
+  translated: number;
+  alreadyDisplayed: number;
+  supplemental: number;
+  uncertain: number;
+  unassigned: number;
+  rawChanges: number;
+  byDomain: Record<CommonFactDomainId, number>;
+}
+
+export interface CommonFactDomainCoverageReport {
+  availability: CommonFactComparisonAvailability;
+  coverageComplete: boolean;
+  summary: CommonFactDomainCoverageSummary;
+  groups: CommonFactDomainGroup[];
+  issues: string[];
+}
+
 export interface MapComparisonReport extends TowerComparisonReport {
   monsterSummary: MonsterComparisonSummary;
   monsters: PlayerMonsterComparison[];
   classifiedTowerSummary: ClassifiedTowerComparisonSummary;
   classifiedTowers: ClassifiedTowerComparison[];
   announcementAudit: AnnouncementAudit;
+  commonFactComparison?: CommonFactComparisonReport;
+  commonFactDomainCoverage?: CommonFactDomainCoverageReport;
 }
 
 export interface ComparisonRequest {

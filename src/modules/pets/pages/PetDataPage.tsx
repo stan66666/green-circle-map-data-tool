@@ -135,7 +135,13 @@ export function PetDataPage() {
 
           <div className="pet-filter-control" role="group" aria-label="宠物来源">
             {filters.map((filter) => (
-              <button className={state.sourceFilter === filter.value ? 'is-active' : undefined} key={filter.value} onClick={() => state.setSourceFilter(filter.value)} type="button">
+              <button
+                aria-pressed={state.sourceFilter === filter.value}
+                className={state.sourceFilter === filter.value ? 'is-active' : undefined}
+                key={filter.value}
+                onClick={() => state.setSourceFilter(filter.value)}
+                type="button"
+              >
                 {`${filter.label} ${filterCount(filter.value)}`}
               </button>
             ))}
@@ -144,7 +150,13 @@ export function PetDataPage() {
           <div className="pet-browser">
             <nav className="pet-roster" aria-label="宠物列表">
               {visiblePets.map((pet) => (
-                <button className={selectedPet?.key === pet.key ? 'is-active' : undefined} key={pet.key} onClick={() => state.selectPet(pet.key)} type="button">
+                <button
+                  aria-pressed={selectedPet?.key === pet.key}
+                  className={selectedPet?.key === pet.key ? 'is-active' : undefined}
+                  key={pet.key}
+                  onClick={() => state.selectPet(pet.key)}
+                  type="button"
+                >
                   <img alt={`${pet.name}头像`} src={portraits[pet.portraitKey]} />
                   <span><strong>{pet.name}</strong><small>{pet.sourceType}</small></span>
                 </button>

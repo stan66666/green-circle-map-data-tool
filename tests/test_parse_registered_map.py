@@ -423,6 +423,26 @@ class ParseRegisteredMapTests(unittest.TestCase):
             self.assertEqual(manifest["parserVersion"], "parser-1")
             self.assertEqual(list((root / "map-data").glob(".parse-*")), [])
 
+    def test_initial_publish_does_not_move_the_private_temporary_directory(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staged = root / "private-temp" / "artifacts"
+            staged.mkdir(parents=True)
+            (staged / "manifest.json").write_text("{}", encoding="utf-8")
+            output = root / "repository"
+            output.mkdir()
+            real_replace = self.parser.os.replace
+
+            def reject_private_tree_move(source, target):
+                self.assertNotEqual(Path(source), staged)
+                return real_replace(source, target)
+
+            with patch.object(self.parser.os, "replace", side_effect=reject_private_tree_move):
+                self.parser._publish_artifact(staged, output / "artifacts")
+            self.assertEqual((output / "artifacts" / "manifest.json").read_text(), "{}")
+            self.assertTrue(staged.is_dir())
+            self.assertFalse(list(output.glob(".artifacts-publish-*")))
+
     def test_rebuild_preserves_existing_artifact_directory_instead_of_renaming_it(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -547,6 +567,75 @@ class ParseRegisteredMapTests(unittest.TestCase):
             self.assertEqual(audit["heroTowerCount"], 1)
             self.assertEqual(audit["growthTowerCount"], 1)
             self.assertTrue((artifact_root / "audit" / "integrity.json").is_file())
+
+    def test_artifact_audit_validates_common_fact_layer_when_pipeline_declares_it(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            artifact_root = root / "artifacts"
+            map_hash = "a" * 64
+            report = write_fake_artifact(artifact_root, map_hash)
+            common_tool = self.parser._load_tool("build_common_fact_layer")
+            common_report = common_tool.build_common_fact_layer(
+                artifact_root,
+                map_hash,
+                artifact_root / "common_facts",
+            )
+            report["pipeline"] = {"commonFactLayer": common_report}
+            report["completeness"]["factCoverage"] = True
+
+            audit = self.parser.audit_artifact(artifact_root, map_hash, report)
+
+            self.assertTrue(audit["completeness"]["factCoverage"])
+
+    def test_artifact_audit_rejects_tampered_common_fact_archive(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            artifact_root = root / "artifacts"
+            map_hash = "a" * 64
+            report = write_fake_artifact(artifact_root, map_hash)
+            common_tool = self.parser._load_tool("build_common_fact_layer")
+            common_report = common_tool.build_common_fact_layer(
+                artifact_root,
+                map_hash,
+                artifact_root / "common_facts",
+            )
+            report["pipeline"] = {"commonFactLayer": common_report}
+            graph_path = artifact_root / "common_facts" / "common_fact_layer.json.gz"
+            graph_path.write_bytes(graph_path.read_bytes() + b"tampered")
+
+            with self.assertRaisesRegex(ValueError, "公共事实层压缩图内容校验失败"):
+                self.parser.audit_artifact(artifact_root, map_hash, report)
+
+    def test_production_cache_requires_current_common_fact_builder(self):
+        manifest = {
+            "status": "ready",
+            "mapId": "map-1",
+            "mapSha256": "a" * 64,
+            "parserVersion": "39",
+            "profileSchemaVersion": 4,
+            "commonFactBuilderVersion": "1",
+        }
+        self.assertFalse(
+            self.parser._cache_matches(
+                manifest,
+                "map-1",
+                "a" * 64,
+                "39",
+                4,
+                "2",
+            )
+        )
+        manifest["commonFactBuilderVersion"] = "2"
+        self.assertTrue(
+            self.parser._cache_matches(
+                manifest,
+                "map-1",
+                "a" * 64,
+                "39",
+                4,
+                "2",
+            )
+        )
 
     def test_artifact_audit_rejects_announcement_for_another_map(self):
         with TemporaryDirectory() as tmp:

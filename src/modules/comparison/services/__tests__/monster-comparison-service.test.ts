@@ -1,4 +1,7 @@
-import { buildMonsterComparisonReport } from '../monster-comparison-service.js';
+import {
+  buildMonsterComparisonCoverage,
+  buildMonsterComparisonReport,
+} from '../monster-comparison-service.js';
 
 function monster(
   monsterId: string,
@@ -162,6 +165,80 @@ describe('怪物数值对比', () => {
       ['旧版独有', 'removed'],
       ['共同怪物', 'unchanged'],
     ]);
+  });
+
+  it('把同名同波次的新增内部原始码并入原怪物数值变化', () => {
+    const baseline = repository([monster('h07X', '剑士')]);
+    const current = repository([
+      monster('h07X', '剑士'),
+      monster('h09I', '剑士', {
+        attackForms: [
+          {
+            slot: 1,
+            label: '攻击方式一',
+            damage: '100-120',
+            attackType: '普通',
+            interval: '0.5',
+            range: '100',
+          },
+        ],
+      }),
+    ]);
+
+    const report = buildMonsterComparisonReport(baseline, current);
+
+    expect(report.summary).toEqual({
+      baselineTotal: 1,
+      currentTotal: 1,
+      comparable: 1,
+      added: 0,
+      removed: 0,
+      modified: 1,
+      unchanged: 0,
+    });
+    expect(report.monsters).toEqual([
+      expect.objectContaining({
+        monsterName: '剑士',
+        status: 'modified',
+        changes: [{
+          field: '攻击方式一攻击力',
+          oldValue: '10-12',
+          newValue: '10-12 / 100-120',
+        }],
+      }),
+    ]);
+    expect(buildMonsterComparisonCoverage(baseline, current)).toEqual({
+      baselineRawTotal: 1,
+      currentRawTotal: 2,
+      baselinePlayerTotal: 1,
+      currentPlayerTotal: 1,
+      absorbedBaselineInternalVariants: 0,
+      absorbedCurrentInternalVariants: 1,
+    });
+  });
+
+  it('同名同波次但主体数值不同的单位仍按真正新增处理', () => {
+    const baseline = repository([monster('ninf', '地狱火')]);
+    const current = repository([
+      monster('ninf', '地狱火'),
+      monster('n09K', '地狱火', { health: '200' }),
+    ]);
+
+    const report = buildMonsterComparisonReport(baseline, current);
+
+    expect(report.summary).toMatchObject({
+      baselineTotal: 1,
+      currentTotal: 2,
+      comparable: 1,
+      added: 1,
+      removed: 0,
+      modified: 0,
+      unchanged: 1,
+    });
+    expect(report.monsters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ monsterName: '地狱火', status: 'added' }),
+      expect.objectContaining({ monsterName: '地狱火', status: 'unchanged' }),
+    ]));
   });
 
   it('会把只存在于宝宝数据中的后续新增怪物纳入对比', () => {

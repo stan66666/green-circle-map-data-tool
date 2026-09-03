@@ -89,6 +89,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/cleanup-project-
 
 ## 当前边界
 
+四层数据链路的最新实现、历史记录对账、验收状态和已知边界见[公共事实四层收尾](docs/audits/common-fact-layer-closeout.md)。其中地图原始事实、模块事实、跨版本对比和发布门禁分层维护；来源推断与已确认数据分开保存，来源缺失不自动等于0。
+
 地图内部解析继续复用已验证的 Python 数据工具，但由桌面程序自动调用仓库副本。解析结果只保留软件运行和重新核验所需的数据，不再复制整套生成中间仓库。对局记录开发已经暂停，当前工作重心是塔、怪物和地图版本对比。
 
 架构说明见 `docs/architecture/`，实施计划见 `docs/superpowers/plans/`。

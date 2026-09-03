@@ -286,6 +286,7 @@ export function HomeThemePlayground() {
             <button
               type="button"
               disabled={status !== 'running'}
+              aria-pressed={paused}
               onClick={() => setPaused((current) => !current)}
             >
               {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}

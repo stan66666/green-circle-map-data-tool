@@ -40,6 +40,18 @@ class BuildPlayerTowerModulesTests(unittest.TestCase):
     def setUpClass(cls):
         cls.builder = load_builder()
 
+    def published_player_roots(self):
+        map_roots = sorted(
+            (ROOT / "app_data" / "maps").glob("*/artifacts/player_profiles")
+        )
+        with closing(
+            sqlite3.connect(ROOT / "app_data" / "database" / "green-circle.db")
+        ) as database:
+            registered_map_ids = {row[0] for row in database.execute("SELECT id FROM maps")}
+        artifact_map_ids = {player_root.parents[1].name for player_root in map_roots}
+        self.assertEqual(artifact_map_ids, registered_map_ids)
+        return map_roots
+
     def test_inventory_excludes_sword_master_from_heroes(self):
         inventory = json.loads(
             (PUBLISHED_MODULES / "player_profiles.json").read_text(encoding="utf-8")
@@ -57,9 +69,8 @@ class BuildPlayerTowerModulesTests(unittest.TestCase):
             "a8b28dcf-8d49-4986-bc8d-5fb002209a40",
             "b47f4674-19ce-44df-9579-f77b41bcd284",
         }
-        map_roots = sorted((ROOT / "app_data" / "maps").glob("*/artifacts/player_profiles"))
+        map_roots = self.published_player_roots()
 
-        self.assertEqual(len(map_roots), 15)
         for player_root in map_roots:
             inventory = json.loads(
                 (player_root / "player_profiles.json").read_text(encoding="utf-8")
@@ -70,9 +81,8 @@ class BuildPlayerTowerModulesTests(unittest.TestCase):
                 self.assertNotIn("h097", hero_ids, player_root)
 
     def test_all_published_versions_include_complete_fumo_family_summon_details(self):
-        map_roots = sorted((ROOT / "app_data" / "maps").glob("*/artifacts/player_profiles"))
+        map_roots = self.published_player_roots()
 
-        self.assertEqual(len(map_roots), 15)
         for player_root in map_roots:
             inventory = json.loads(
                 (player_root / "player_profiles.json").read_text(encoding="utf-8")
@@ -103,9 +113,8 @@ class BuildPlayerTowerModulesTests(unittest.TestCase):
             self.assertEqual(details["capture_talent"], "攻击力增加15000，攻击速度提高150%")
 
     def test_published_versions_persist_fumo_details_in_tower_database(self):
-        map_roots = sorted((ROOT / "app_data" / "maps").glob("*/artifacts/player_profiles"))
+        map_roots = self.published_player_roots()
 
-        self.assertEqual(len(map_roots), 15)
         for player_root in map_roots:
             profile_document = json.loads(
                 (player_root / "player_profiles.json").read_text(encoding="utf-8")
@@ -148,9 +157,8 @@ class BuildPlayerTowerModulesTests(unittest.TestCase):
                         )
 
     def test_all_published_versions_persist_prophet_soul_formulas_from_own_script(self):
-        map_roots = sorted((ROOT / "app_data" / "maps").glob("*/artifacts/player_profiles"))
+        map_roots = self.published_player_roots()
 
-        self.assertEqual(len(map_roots), 15)
         for player_root in map_roots:
             script_path = player_root.parent / "raw" / "war3map.j"
             expected = self.builder.extract_prophet_soul_absorb_details(
@@ -813,6 +821,46 @@ endfunction
             self.assertEqual(module["skills"][0]["unresolved_fields"], [])
             self.assertNotIn("comparison_evidence", module)
 
+    def test_tower_database_explains_every_manual_review_flag(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            profile = {
+                "tower_id": "h001",
+                "tower_name": "测试英雄",
+                "tower_type": "英雄塔",
+                "skills": [
+                    {
+                        "skill_key": "A001",
+                        "name": "消耗技能",
+                        "descriptions": ["释放技能需要消耗100点魔法。"],
+                    }
+                ],
+            }
+            evidence = {
+                "tower_key": "h001",
+                "tower_name": "测试英雄",
+                "fields": {},
+                "skills": [{"skill_key": "A001", "name": "消耗技能", "fields": {}}],
+            }
+
+            self.builder.write_tower_database(
+                root,
+                "a" * 64,
+                [profile],
+                [],
+                [evidence],
+                [],
+            )
+
+            module = json.loads(
+                (root / "hero_towers" / "h001.json").read_text(encoding="utf-8")
+            )
+            skill = module["skills"][0]
+            self.assertTrue(skill["needs_manual_review"])
+            self.assertEqual(skill["unresolved_fields"], ["resource_cost"])
+            self.assertIn("资源消耗", skill["review_notes"][0])
+            self.assertIn("不能据此猜测", skill["review_notes"][0])
+
     def test_internal_source_refs_keep_locations_without_script_code(self):
         refs = self.builder._actual_skill_source_refs(
             ["A001"],
@@ -1226,6 +1274,35 @@ endfunction
 
         self.assertEqual(fields["A123"]["_related_unit_ids"], ["n001"])
         self.assertEqual(fields["A124"]["_related_unit_ids"], ["n002"])
+
+    def test_attack_trigger_ability_branches_keep_summoned_units_with_their_skill(self):
+        script = "\n".join(
+            [
+                "function SkillCondition takes nothing returns boolean",
+                "return GetAttacker()==tower",
+                "endfunction",
+                "function SkillAction takes nothing returns nothing",
+                "if GetUnitAbilityLevelSwapped($41313233,GetAttacker())>=1 then",
+                "call CreateNUnitsAtLoc(1,$6E303031,owner,where,0.)",
+                "endif",
+                "if GetUnitAbilityLevelSwapped($41313234,GetAttacker())>=1 then",
+                "call CreateNUnitsAtLoc(1,$6E303032,owner,where,0.)",
+                "endif",
+                "endfunction",
+                "function RegisterSkill takes nothing returns nothing",
+                "call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_ATTACKED)",
+                "call TriggerAddCondition(t,Condition(function SkillCondition))",
+                "call TriggerAddAction(t,function SkillAction)",
+                "endfunction",
+            ]
+        )
+
+        fields = self.builder.extract_script_rule_fields(script)
+
+        self.assertEqual(fields["A123"]["_related_unit_ids"], ["n001"])
+        self.assertEqual(fields["A124"]["_related_unit_ids"], ["n002"])
+        self.assertEqual(fields["A123"]["trigger"], "攻击时")
+        self.assertEqual(fields["A124"]["trigger"], "攻击时")
 
     def test_multi_skill_action_without_explicit_branch_does_not_guess_ownership(self):
         script = "\n".join(

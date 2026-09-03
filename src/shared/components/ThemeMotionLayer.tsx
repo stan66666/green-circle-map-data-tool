@@ -1,15 +1,23 @@
 import { useEffect, useRef } from 'react';
 
 import type { RouteId } from '@/app/routes.js';
-import type { InterfaceTheme } from '@/modules/settings/types/interface-settings.js';
+import type {
+  InterfaceMotionPreference,
+  InterfaceTheme,
+} from '@/modules/settings/types/interface-settings.js';
 import { subscribePointerMotion } from '@/shared/utils/pointer-motion.js';
 
 interface ThemeMotionLayerProps {
   activeRoute: RouteId;
+  motionPreference?: InterfaceMotionPreference;
   theme: InterfaceTheme;
 }
 
-export function ThemeMotionLayer({ activeRoute, theme }: ThemeMotionLayerProps) {
+export function ThemeMotionLayer({
+  activeRoute,
+  motionPreference = 'standard',
+  theme,
+}: ThemeMotionLayerProps) {
   const layerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -17,18 +25,26 @@ export function ThemeMotionLayer({ activeRoute, theme }: ThemeMotionLayerProps) 
     const shell = layer?.closest<HTMLElement>('.app-shell');
     if (!shell) return;
 
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const reducedMotion = motionPreference === 'reduced'
+      || (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
     if (reducedMotion) return;
 
     let frame = 0;
     let frameUsesTimeout = false;
     let pointerX = 0;
     let pointerY = 0;
+    const activeRipples = new Set<HTMLSpanElement>();
     const rippleTimeouts = new Set<number>();
+    const valueFeedbackTimeouts = new Map<HTMLElement, number>();
+    const keyboardPressedControls = new Set<HTMLButtonElement>();
+
+    const belongsToCurrentApp = (element: Element) => (
+      shell.contains(element) || Boolean(element.closest('.dialog-panel'))
+    );
 
     const renderPointer = () => {
-      shell.style.setProperty('--motion-parallax-x', `${pointerX * 10}px`);
-      shell.style.setProperty('--motion-parallax-y', `${pointerY * 7}px`);
+      shell.style.setProperty('--motion-parallax-x', `${pointerX * 4}px`);
+      shell.style.setProperty('--motion-parallax-y', `${pointerY * 3}px`);
       frame = 0;
     };
 
@@ -53,10 +69,10 @@ export function ThemeMotionLayer({ activeRoute, theme }: ThemeMotionLayerProps) 
       const target = event.target;
       if (!(target instanceof Element)) return;
       const button = target.closest<HTMLButtonElement>('button');
-      if (!button || button.disabled || !shell.contains(button)) return;
+      if (!button || button.disabled || !belongsToCurrentApp(button)) return;
 
       const bounds = button.getBoundingClientRect();
-      const size = Math.max(bounds.width, bounds.height, 34) * 1.45;
+      const size = Math.max(bounds.width, bounds.height, 34) * 1.25;
       const x = bounds.width > 0 ? event.clientX - bounds.left : bounds.width / 2;
       const y = bounds.height > 0 ? event.clientY - bounds.top : bounds.height / 2;
       const ripple = document.createElement('span');
@@ -69,10 +85,12 @@ export function ThemeMotionLayer({ activeRoute, theme }: ThemeMotionLayerProps) 
       ripple.style.top = `${y - size / 2}px`;
       button.classList.add('has-theme-button-ripple');
       button.append(ripple);
+      activeRipples.add(ripple);
 
       let timeout = 0;
       const removeRipple = () => {
         ripple.remove();
+        activeRipples.delete(ripple);
         if (!button.querySelector('.theme-button-ripple')) {
           button.classList.remove('has-theme-button-ripple');
         }
@@ -83,28 +101,86 @@ export function ThemeMotionLayer({ activeRoute, theme }: ThemeMotionLayerProps) 
         }
       };
       ripple.addEventListener('animationend', removeRipple, { once: true });
-      timeout = window.setTimeout(removeRipple, 720);
+      timeout = window.setTimeout(removeRipple, 480);
       rippleTimeouts.add(timeout);
     };
 
-    shell.addEventListener('pointerdown', handleButtonPress);
+    const handleKeyboardPress = (event: KeyboardEvent) => {
+      if (event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest<HTMLButtonElement>('button');
+      if (!button || button.disabled || !belongsToCurrentApp(button)) return;
+      button.classList.add('is-motion-keyboard-pressed');
+      keyboardPressedControls.add(button);
+    };
+
+    const releaseKeyboardPress = (event: KeyboardEvent | FocusEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest<HTMLButtonElement>('button');
+      if (!button) return;
+      button.classList.remove('is-motion-keyboard-pressed');
+      keyboardPressedControls.delete(button);
+    };
+
+    const handleControlChange = (event: Event) => {
+      const target = event.target;
+      if (
+        !(target instanceof HTMLInputElement)
+        && !(target instanceof HTMLSelectElement)
+        && !(target instanceof HTMLTextAreaElement)
+      ) return;
+      if (!belongsToCurrentApp(target)) return;
+
+      const previousTimeout = valueFeedbackTimeouts.get(target);
+      if (previousTimeout) window.clearTimeout(previousTimeout);
+      target.classList.remove('motion-value-changed');
+      void target.offsetWidth;
+      target.classList.add('motion-value-changed');
+      const timeout = window.setTimeout(() => {
+        target.classList.remove('motion-value-changed');
+        valueFeedbackTimeouts.delete(target);
+      }, 320);
+      valueFeedbackTimeouts.set(target, timeout);
+    };
+
+    document.addEventListener('pointerdown', handleButtonPress);
+    document.addEventListener('keydown', handleKeyboardPress);
+    document.addEventListener('keyup', releaseKeyboardPress);
+    document.addEventListener('focusout', releaseKeyboardPress);
+    document.addEventListener('change', handleControlChange);
 
     return () => {
       unsubscribePointer();
-      shell.removeEventListener('pointerdown', handleButtonPress);
+      document.removeEventListener('pointerdown', handleButtonPress);
+      document.removeEventListener('keydown', handleKeyboardPress);
+      document.removeEventListener('keyup', releaseKeyboardPress);
+      document.removeEventListener('focusout', releaseKeyboardPress);
+      document.removeEventListener('change', handleControlChange);
       if (frame) {
         if (frameUsesTimeout) window.clearTimeout(frame);
         else window.cancelAnimationFrame?.(frame);
       }
       rippleTimeouts.forEach((timeout) => window.clearTimeout(timeout));
-      shell.querySelectorAll('.theme-button-ripple').forEach((ripple) => ripple.remove());
-      shell.querySelectorAll('.has-theme-button-ripple').forEach((button) => {
-        button.classList.remove('has-theme-button-ripple');
+      activeRipples.forEach((ripple) => {
+        const button = ripple.parentElement;
+        ripple.remove();
+        if (button && !button.querySelector('.theme-button-ripple')) {
+          button.classList.remove('has-theme-button-ripple');
+        }
+      });
+      valueFeedbackTimeouts.forEach((timeout, control) => {
+        window.clearTimeout(timeout);
+        control.classList.remove('motion-value-changed');
+      });
+      keyboardPressedControls.forEach((button) => {
+        button.classList.remove('is-motion-keyboard-pressed');
       });
       shell.style.removeProperty('--motion-parallax-x');
       shell.style.removeProperty('--motion-parallax-y');
     };
-  }, [theme]);
+  }, [motionPreference, theme]);
 
   return (
     <div

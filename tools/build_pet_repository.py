@@ -223,6 +223,50 @@ def _assigned_array_name(block: str, value_pattern: str) -> str:
     return match.group(1) if match else ""
 
 
+def _guarded_script_lines(script_text: str):
+    guards: list[str] = []
+    for raw in script_text.splitlines():
+        line = raw.strip()
+        if line.startswith("function ") or line == "endfunction":
+            guards.clear()
+        elif line.startswith("if ") and line.endswith(" then"):
+            guards.append(line[3:-5])
+        elif line.startswith("elseif ") and line.endswith(" then"):
+            if guards:
+                guards[-1] = line[7:-5]
+        elif line == "else":
+            if guards:
+                guards[-1] = ""
+        elif line == "endif":
+            if guards:
+                guards.pop()
+        else:
+            yield line, tuple(guards)
+
+
+def _constructed_tower_talent_link(script_text: str, tower_id: str, pet_id: str, ability_id: str) -> bool:
+    def rawcode(value: str) -> str:
+        return rf"(?:\${value.encode('ascii').hex().upper()}|'{re.escape(value)}')"
+
+    tower_condition = re.compile(
+        rf"GetUnitTypeId\(GetConstructedStructure\(\)\)\s*==\s*{rawcode(tower_id)}"
+    )
+    lines = list(_guarded_script_lines(script_text))
+    arrays = set()
+    for line, guards in lines:
+        match = re.fullmatch(r"set\s+(\w+)\[(.+)\]\s*=\s*GetConstructedStructure\(\)", line)
+        if match and any(tower_condition.search(guard) for guard in guards):
+            arrays.add(match.group(1))
+    for line, guards in lines:
+        match = re.fullmatch(rf"call\s+UnitAddAbilityBJ\(\s*{rawcode(ability_id)}\s*,\s*(\w+)\[(.+)\]\s*\)", line)
+        if match and match.group(1) in arrays and any(
+            re.search(rf"\w+\(\s*{rawcode(pet_id)}\s*,.*\)\s*==\s*1\b", guard)
+            for guard in guards
+        ):
+            return True
+    return False
+
+
 def _exact_tower_details(
     spec: PetSpec,
     tower_name: str,
@@ -338,15 +382,8 @@ def _exact_tower_details(
 
     elif spec.unit_id == "n03A" and tower_name == "风行塔":
         attack_speed = _ability_decimal(ability_rows, "A059", "DataA1")
-        wind_binding = bool(re.search(
-            r"\$6E303431[\s\S]{0,100}?set\s+Wv\[[^]]+\]\s*=\s*GetConstructedStructure",
-            script_text,
-        ))
-        talent_link = bool(re.search(
-            r"\$6E303341[\s\S]{0,160}?UnitAddAbilityBJ\(\$41303539,Wv\[",
-            script_text,
-        ))
-        if attack_speed is not None and wind_binding and talent_link:
+        talent_link = _constructed_tower_talent_link(script_text, "n041", "n03A", "A059")
+        if attack_speed is not None and talent_link:
             details.append(_detail(
                 "普通天赋联动",
                 f"当时已存在的风行塔增加{_plain_number(attack_speed * 100)}%攻击速度",

@@ -4,16 +4,8 @@ import type {
   MapPreparation,
   MapRecord,
 } from '../../modules/maps/types/map.js';
-import type {
-  GrowthTower,
-  GrowthTowerInput,
-  GrowthTowerQuery,
-} from '../../modules/growth-towers/types/growth-tower.js';
-import type {
-  HeroTower,
-  HeroTowerInput,
-  HeroTowerQuery,
-} from '../../modules/hero-towers/types/hero-tower.js';
+import type { GrowthTower, GrowthTowerQuery } from '../../modules/growth-towers/types/growth-tower.js';
+import type { HeroTower, HeroTowerQuery } from '../../modules/hero-towers/types/hero-tower.js';
 import type { SafeIpcResult } from './safe-ipc.js';
 import type {
   TowerPlayerProfile,
@@ -56,17 +48,9 @@ export interface DesktopApi {
   };
   growthTowers: {
     list: (query?: GrowthTowerQuery) => Promise<GrowthTower[]>;
-    get: (id: string) => Promise<GrowthTower | null>;
-    create: (input: GrowthTowerInput) => Promise<GrowthTower>;
-    update: (id: string, input: GrowthTowerInput) => Promise<GrowthTower>;
-    delete: (id: string, confirmed: boolean) => Promise<void>;
   };
   heroTowers: {
     list: (query?: HeroTowerQuery) => Promise<HeroTower[]>;
-    get: (id: string) => Promise<HeroTower | null>;
-    create: (input: HeroTowerInput) => Promise<HeroTower>;
-    update: (id: string, input: HeroTowerInput) => Promise<HeroTower>;
-    delete: (id: string, confirmed: boolean) => Promise<void>;
   };
   towerPlayerProfiles: {
     get: (input: TowerPlayerProfileRequest) => Promise<TowerPlayerProfile | null>;

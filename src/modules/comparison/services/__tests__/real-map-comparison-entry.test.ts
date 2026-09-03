@@ -58,4 +58,68 @@ describe('真实地图总对比入口回归', () => {
       database.close();
     }
   }, 15_000);
+
+  it('V8.7.9 到 V8.8.1 的公共事实补漏结果完整且区分推断数据', async () => {
+    const database = new DatabaseSync(
+      path.join(process.cwd(), 'app_data', 'database', 'green-circle.db'),
+      { readOnly: true },
+    );
+
+    try {
+      database.exec('PRAGMA foreign_keys = ON;');
+      const repository = new MapRepository(database);
+      const report = await new ComparisonService({ repository }).compare({
+        baselineMapId: '5af54bd3-b387-4ed6-982d-5cc1d3e5d355',
+        currentMapId: '7961faf2-4336-4922-8a3f-540e8a8e1e68',
+      });
+
+      expect(report.commonFactComparison).toMatchObject({
+        availability: 'complete',
+        coverageComplete: true,
+        summary: {
+          uncertain: 7,
+          rawChanges: 513,
+          semanticChanges: 218,
+          structureChanges: 14,
+          changedArtifacts: 6,
+          unresolvedArtifacts: 0,
+        },
+      });
+      expect(report.commonFactDomainCoverage).toMatchObject({
+        availability: 'complete',
+        coverageComplete: true,
+        summary: {
+          translated: 91,
+          alreadyDisplayed: 88,
+          supplemental: 3,
+          uncertain: 1,
+          unassigned: 0,
+        },
+      });
+
+      const supplements = report.commonFactDomainCoverage?.groups.flatMap(
+        (group) => group.changes,
+      ) ?? [];
+      expect(supplements.map((change) => [
+        change.ownerName,
+        change.subjectName,
+        change.field,
+        change.certainty,
+      ])).toEqual([
+        ['天神塔', '雷霆一击', '费用', 'uncertain'],
+        ['船长', '第9波', '触发概率', 'confirmed'],
+        ['剑士', '第9波', '触发概率', 'confirmed'],
+      ]);
+      expect(supplements[0]).toMatchObject({
+        oldValue: '未找到',
+        newValue: '0点魔法（用户确认）',
+        certainty: 'uncertain',
+      });
+      const wolfLinkId = 'relation:f13722a6224feb2c7e1668ee';
+      expect(report.commonFactComparison?.changes.some((change) => change.subjectId === wolfLinkId)).toBe(false);
+      expect(report.commonFactComparison?.structureChanges.some((change) => change.recordId === wolfLinkId)).toBe(false);
+    } finally {
+      database.close();
+    }
+  }, 60_000);
 });

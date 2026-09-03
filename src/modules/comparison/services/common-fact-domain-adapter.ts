@@ -1,0 +1,645 @@
+import type {
+  CommonFactEntity,
+  CommonFactLayerDocument,
+  CommonFactRelation,
+} from '@/shared/types/common-fact-layer.js';
+import type {
+  ClassifiedTowerComparisonReport,
+  CommonFactComparisonReport,
+  CommonFactDomainChange,
+  CommonFactDomainCoverageReport,
+  CommonFactDomainId,
+  MonsterComparisonReport,
+  TowerComparisonReport,
+} from '../types/comparison.js';
+
+interface DomainOwner {
+  domain: CommonFactDomainId;
+  id: string;
+  name: string;
+}
+
+interface DisplayedChange {
+  domain: CommonFactDomainId;
+  ownerId: string;
+  ownerName: string;
+  subjectName: string;
+  field: string;
+  oldValue: string;
+  newValue: string;
+  kind: 'added' | 'removed' | 'modified' | 'uncertain';
+}
+
+interface BuildDomainCoverageInput {
+  baseline: CommonFactLayerDocument | null;
+  current: CommonFactLayerDocument | null;
+  commonReport: CommonFactComparisonReport;
+  towerReport: TowerComparisonReport;
+  classifiedTowerReport: ClassifiedTowerComparisonReport;
+  monsterReport: MonsterComparisonReport;
+}
+
+const PROPAGATING_RELATIONS = new Set([
+  'tower_has_skill',
+  'skill_has_level',
+  'skill_binds_ability',
+  'unit_has_weapon',
+  'unit_has_attack_variant',
+  'variant_enables_weapon',
+  'unit_retains_ability',
+  'pet_has_ability',
+  'pet_has_candy_level',
+]);
+
+function directOwner(entity: CommonFactEntity): DomainOwner | null {
+  const roles = new Set(entity.roles);
+  let domain: CommonFactDomainId | null = null;
+  if (roles.has('tower:hero') || roles.has('tower:英雄塔')) domain = 'hero_tower';
+  else if (roles.has('tower:growth') || roles.has('tower:成长塔')) domain = 'growth_tower';
+  else if (roles.has('tower:classified')) domain = 'classified_tower';
+  else if (roles.has('pet') || roles.has('pet_repository')) domain = 'pet';
+  else if (roles.has('monster') || roles.has('monster_repository')) domain = 'monster';
+  if (!domain) return null;
+  const repositoryName = roles.has('monster_repository')
+    ? '怪物公共规则'
+    : roles.has('pet_repository')
+      ? '宠物公共规则'
+      : '';
+  return {
+    domain,
+    id: entity.id,
+    name: repositoryName || entity.name || entity.nativeId || entity.id,
+  };
+}
+
+function ownerKey(owner: DomainOwner): string {
+  return `${owner.domain}:${owner.id}`;
+}
+
+function addOwner(
+  owners: Map<string, Map<string, DomainOwner>>,
+  subjectId: string,
+  owner: DomainOwner,
+): boolean {
+  const current = owners.get(subjectId) ?? new Map<string, DomainOwner>();
+  const key = ownerKey(owner);
+  if (current.has(key)) return false;
+  current.set(key, owner);
+  owners.set(subjectId, current);
+  return true;
+}
+
+function buildOwnership(documents: CommonFactLayerDocument[]) {
+  const entities = new Map<string, CommonFactEntity>();
+  const relations = new Map<string, CommonFactRelation>();
+  for (const document of documents) {
+    for (const entity of document.entities) entities.set(entity.id, entity);
+    for (const relation of document.relations) relations.set(relation.id, relation);
+  }
+  const owners = new Map<string, Map<string, DomainOwner>>();
+  for (const entity of entities.values()) {
+    const owner = directOwner(entity);
+    if (owner) addOwner(owners, entity.id, owner);
+  }
+
+  let changed = true;
+  for (let pass = 0; changed && pass < 8; pass += 1) {
+    changed = false;
+    for (const relation of relations.values()) {
+      if (!PROPAGATING_RELATIONS.has(relation.type)) continue;
+      for (const owner of owners.get(relation.fromEntityId)?.values() ?? []) {
+        if (addOwner(owners, relation.toEntityId, owner)) changed = true;
+      }
+    }
+  }
+  for (const relation of relations.values()) {
+    const relationOwners = owners.get(relation.fromEntityId)
+      ?? owners.get(relation.toEntityId);
+    for (const owner of relationOwners?.values() ?? []) {
+      addOwner(owners, relation.id, owner);
+    }
+  }
+  return { entities, relations, owners };
+}
+
+function snakeCase(value: string): string {
+  return value
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .replace(/[^a-zA-Z0-9_\u4e00-\u9fff]+/g, '_')
+    .toLowerCase();
+}
+
+function fieldConcept(value: string): string {
+  const field = snakeCase(value);
+  if (field.includes('association')) return 'pet_association';
+  if (field.includes('攻击方式') && field.includes('攻击力')) return 'damage';
+  const concepts: Array<[string, string[]]> = [
+    ['attack_interval', ['attack_interval', '攻击间隔', '攻击速度', '攻速']],
+    ['attack_type', ['attack_type', '攻击类型']],
+    ['attack_targets', ['targets', 'target_type', '攻击目标']],
+    ['damage_type', ['damage_type', '伤害类型']],
+    ['damage', ['damage', '伤害']],
+    ['attack', ['attack', '攻击力', '攻击']],
+    ['range', ['range', '射程', '范围']],
+    ['probability', ['probability', 'chance', '概率', '几率']],
+    ['cooldown', ['cooldown', '冷却']],
+    ['duration', ['duration', '持续时间']],
+    ['health', ['health', 'life', '生命']],
+    ['armor', ['armor', '护甲']],
+    ['speed', ['speed', '移动速度', '移速']],
+    ['skill_content', [
+      'effect',
+      'description',
+      '实际效果',
+      '技能内容',
+      '技能说明',
+      '说明',
+      '效果',
+    ]],
+    ['cost', ['cost', '费用', '金币']],
+    ['count', ['count', '数量', '个数']],
+    ['level', ['level', '等级']],
+    ['name', ['name', '名称']],
+  ];
+  for (const [concept, aliases] of concepts) {
+    if (aliases.some((alias) => field.includes(alias))) return concept;
+  }
+  const last = value.split(/[./]/).filter(Boolean).at(-1) ?? value;
+  return snakeCase(last);
+}
+
+function fieldLabel(value: string): string {
+  if (/^(skill|tower)\.mechanisms\./.test(value)) {
+    const mechanismLabels: Record<string, string> = {
+      combat: '战斗分支与伤害公式', resource_cost: '资源扣除公式与条件',
+      learning: '技能学习与附属能力', configuration: '配置参数与条件',
+    };
+    return mechanismLabels[value.split('.').at(-1) ?? ''] ?? '技能机制';
+  }
+  if (value === 'skill.mechanismRoles') return '技能机制分类';
+  const labels: Record<string, string> = {
+    attack_interval: '攻击间隔',
+    attack_type: '攻击类型',
+    attack_targets: '攻击目标',
+    damage_type: '伤害类型',
+    damage: '伤害',
+    attack: '攻击力',
+    range: '射程',
+    probability: '触发概率',
+    cooldown: '冷却时间',
+    duration: '持续时间',
+    health: '生命值',
+    armor: '护甲',
+    speed: '移动速度',
+    skill_content: '技能内容',
+    pet_association: '联动效果',
+    cost: '费用',
+    count: '数量',
+    level: '等级',
+    name: '名称',
+  };
+  const concept = fieldConcept(value);
+  if (labels[concept]) return labels[concept];
+  const last = value.split(/[./]/).filter(Boolean).at(-1) ?? value;
+  if (/^data[a-z]\d+$/i.test(last)) return `地图参数 ${last}`;
+  return last.replaceAll('_', ' ') || '内容';
+}
+
+function formatValue(value: unknown, missing: string): string {
+  if (value === undefined) return missing;
+  if (value === null) return '空值';
+  if (typeof value === 'boolean') return value ? '是' : '否';
+  if (typeof value === 'string') return value.trim() || '空文本';
+  if (typeof value === 'number' || typeof value === 'bigint') return String(value);
+  if (Array.isArray(value)) {
+    return value.map((item) => formatValue(item, missing)).join('；');
+  }
+  if (typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    const label = typeof record.label === 'string' ? record.label.trim() : '';
+    const effect = typeof record.effect === 'string' ? record.effect.trim() : '';
+    if (label || effect) return [label, effect].filter(Boolean).join('：');
+  }
+  return JSON.stringify(value);
+}
+
+function formatFactValue(fieldPath: string, value: unknown, missing: string): string {
+  if (fieldPath === 'skill.mechanismRoles' && Array.isArray(value)) {
+    const labels: Record<string, string> = {
+      learning: '学习', configuration: '配置', combat: '战斗执行',
+      resource_cost: '资源扣除', unclassified: '尚未分类',
+    };
+    return value.map((item) => labels[String(item)] ?? String(item)).join('、');
+  }
+  if (!/^(skill|tower)\.mechanisms\./.test(fieldPath) || !Array.isArray(value)) {
+    return formatValue(value, missing);
+  }
+  return `${value.length}条条件操作，公式和条件保留在来源记录中`;
+}
+
+function subjectLabel(
+  subjectKind: 'entity' | 'relation',
+  subjectId: string,
+  entities: Map<string, CommonFactEntity>,
+  relations: Map<string, CommonFactRelation>,
+): string {
+  if (subjectKind === 'relation') {
+    const relation = relations.get(subjectId);
+    const from = relation ? entities.get(relation.fromEntityId) : undefined;
+    const to = relation ? entities.get(relation.toEntityId) : undefined;
+    if (relation && (
+      relation.type === 'unit_retains_ability'
+      || relation.type === 'tower_has_skill'
+      || relation.type === 'pet_has_ability'
+    )) {
+      return to?.name || to?.nativeId || relation.type;
+    }
+    return from?.name || from?.nativeId || relation?.type || '关联数据';
+  }
+  const entity = entities.get(subjectId);
+  if (!entity) return subjectId;
+  if (entity.kind === 'skill_level') {
+    const parent = [...relations.values()].find(
+      (relation) => relation.type === 'skill_has_level' && relation.toEntityId === entity.id,
+    );
+    const skill = parent ? entities.get(parent.fromEntityId) : undefined;
+    if (skill) return `${skill.name || skill.nativeId} · ${entity.name || entity.nativeId}`;
+  }
+  if (entity.kind === 'weapon') {
+    const slot = entity.nativeId.split(':').at(-1);
+    return slot ? `攻击方式${slot}` : '攻击方式';
+  }
+  return entity.name || entity.nativeId || entity.id;
+}
+
+function normalizeValue(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[\s，。；、：:【】\[\]()（）'"`]/g, '');
+}
+
+function valueMatches(candidate: string, displayed: string): boolean {
+  const left = normalizeValue(candidate);
+  const right = normalizeValue(displayed);
+  if (left === right) return true;
+  if (!left || !right || left === '未出现' || right === '未出现') return false;
+  return left.length >= 2 && (right.includes(left) || left.includes(right));
+}
+
+function numericTokens(value: string): Set<string> {
+  return new Set(value.match(/\d+(?:\.\d+)?%?/g) ?? []);
+}
+
+function numericEvidenceMatches(candidate: string, displayed: string): boolean {
+  const candidateTokens = numericTokens(candidate);
+  const displayedTokens = numericTokens(displayed);
+  if (candidateTokens.size === 0 || displayedTokens.size === 0) return false;
+  const matches = [...displayedTokens].filter((token) => candidateTokens.has(token)).length;
+  return matches >= Math.min(2, displayedTokens.size);
+}
+
+function subjectMatches(left: string, right: string): boolean {
+  const normalizedLeft = normalizeValue(left);
+  const normalizedRight = normalizeValue(right);
+  if (normalizedLeft === normalizedRight
+    || normalizedLeft.includes(normalizedRight)
+    || normalizedRight.includes(normalizedLeft)) return true;
+  const leftBase = normalizeValue(left.replace(/[\[【].*$/u, ''));
+  const rightBase = normalizeValue(right.replace(/[\[【].*$/u, ''));
+  return leftBase.length >= 2 && leftBase === rightBase;
+}
+
+function candidatePriority(change: CommonFactDomainChange): number {
+  const path = change.sourceFieldPath.toLowerCase();
+  if (path.endsWith('displaytext')) return 100;
+  if (path.endsWith('.details')) return 95;
+  if (path.includes('actual_effect') || path.includes('actualeffect')) return 90;
+  if (path === 'skill.comparison.description') return 80;
+  if (path.includes('description')) return 70;
+  if (path.endsWith('percenttext')) return 60;
+  if (path.endsWith('numerator') || path.endsWith('denominator')) return 10;
+  return 50;
+}
+
+function mergeCandidates(changes: CommonFactDomainChange[]): CommonFactDomainChange[] {
+  const merged = new Map<string, CommonFactDomainChange>();
+  for (const change of changes) {
+    const key = [
+      change.domain,
+      normalizeValue(change.ownerName),
+      normalizeValue(change.subjectName),
+      fieldConcept(change.field),
+    ].join('|');
+    const existing = merged.get(key);
+    if (!existing
+      || candidatePriority(change) > candidatePriority(existing)
+      || candidatePriority(change) === candidatePriority(existing)
+        && existing.kind !== 'modified' && change.kind === 'modified') {
+      merged.set(key, change);
+    }
+  }
+  return [...merged.values()];
+}
+
+function monsterHasDisplayedChange(
+  candidate: CommonFactDomainChange,
+  displayed: DisplayedChange[],
+): boolean {
+  return displayed.some((change) =>
+    change.domain === 'monster'
+    && (change.ownerName === candidate.ownerName || change.ownerId === candidate.ownerId));
+}
+
+function isMonsterVariantDetail(
+  candidate: CommonFactDomainChange,
+  displayed: DisplayedChange[],
+): boolean {
+  if (candidate.domain !== 'monster' || !monsterHasDisplayedChange(candidate, displayed)) {
+    return false;
+  }
+  if (candidate.sourceFieldPath.startsWith('appearance.')) return false;
+  if (/(^|[.])(ability|skill)([.]|$)/i.test(candidate.sourceFieldPath)) return false;
+  return candidate.kind === 'added' || candidate.kind === 'removed';
+}
+
+function collectDisplayed(input: BuildDomainCoverageInput): DisplayedChange[] {
+  const result: DisplayedChange[] = [];
+  for (const tower of input.towerReport.towers) {
+    const domain = tower.category === '英雄塔' ? 'hero_tower' : 'growth_tower';
+    for (const change of tower.changes) {
+      result.push({
+        domain,
+        ownerId: '',
+        ownerName: tower.towerName,
+        subjectName: change.skillName ?? tower.towerName,
+        field: change.field,
+        oldValue: change.oldValue,
+        newValue: change.newValue,
+        kind: change.kind,
+      });
+    }
+  }
+  for (const tower of input.classifiedTowerReport.towers) {
+    for (const change of tower.changes) {
+      result.push({
+        domain: 'classified_tower',
+        ownerId: '',
+        ownerName: tower.towerName,
+        subjectName: change.subjectName,
+        field: change.field,
+        oldValue: change.oldValue,
+        newValue: change.newValue,
+        kind: change.kind,
+      });
+    }
+  }
+  for (const monster of input.monsterReport.monsters) {
+    for (const change of monster.changes) {
+      result.push({
+        domain: 'monster',
+        ownerId: `unit:${monster.key}`,
+        ownerName: monster.monsterName,
+        subjectName: monster.monsterName,
+        field: change.field,
+        oldValue: change.oldValue,
+        newValue: change.newValue,
+        kind: change.kind ?? 'modified',
+      });
+    }
+  }
+  return result;
+}
+
+function isAlreadyDisplayed(
+  candidate: CommonFactDomainChange,
+  displayed: DisplayedChange[],
+): boolean {
+  return displayed.some((change) => {
+    if (change.domain !== candidate.domain) return false;
+    const sameOwner = change.ownerId === candidate.ownerId
+      || change.ownerName === candidate.ownerName;
+    if (!sameOwner) return false;
+    const candidateConcept = fieldConcept(candidate.field);
+    const displayedConcept = fieldConcept(change.field);
+    if (candidate.domain === 'monster' && candidateConcept === displayedConcept) return true;
+    if (candidateConcept === displayedConcept
+      && subjectMatches(candidate.subjectName, change.subjectName)) return true;
+    const valuesMatch = (
+      valueMatches(candidate.oldValue, change.oldValue)
+      && valueMatches(candidate.newValue, change.newValue)
+    ) || (
+      numericEvidenceMatches(candidate.oldValue, change.oldValue)
+      && numericEvidenceMatches(candidate.newValue, change.newValue)
+    );
+    if (candidateConcept === 'probability'
+      && subjectMatches(candidate.subjectName, change.subjectName)
+      && valueMatches(candidate.newValue, change.newValue)
+      && /^(?:未出现|未找到|旧值缺失)$/u.test(candidate.oldValue)) {
+      return true;
+    }
+    if (!valuesMatch) return false;
+    return candidateConcept === displayedConcept
+      || candidateConcept === 'probability'
+      || candidateConcept === 'damage_type';
+  });
+}
+
+function isDisplayableFactPath(path: string): boolean {
+  const normalized = path.toLowerCase();
+  if (normalized === 'appearance.mode' || normalized === 'appearance.chance.status') {
+    return false;
+  }
+  return !normalized.includes('summoncontext.skillcasttiming');
+}
+
+function isMeaningfulStructureChange(
+  recordType: 'entity' | 'relation',
+  recordId: string,
+  relations: Map<string, CommonFactRelation>,
+): boolean {
+  if (recordType !== 'relation') return false;
+  const relation = relations.get(recordId);
+  return relation?.type === 'unit_retains_ability'
+    || relation?.type === 'tower_has_skill'
+    || relation?.type === 'pet_has_ability';
+}
+
+function emptyByDomain(): Record<CommonFactDomainId, number> {
+  return {
+    hero_tower: 0,
+    growth_tower: 0,
+    classified_tower: 0,
+    monster: 0,
+    pet: 0,
+    unassigned: 0,
+  };
+}
+
+export function buildCommonFactDomainCoverage(
+  input: BuildDomainCoverageInput,
+): CommonFactDomainCoverageReport {
+  if (!input.baseline || !input.current || input.commonReport.availability !== 'complete') {
+    return {
+      availability: input.commonReport.availability,
+      coverageComplete: false,
+      summary: {
+        translated: 0,
+        alreadyDisplayed: 0,
+        supplemental: 0,
+        uncertain: 0,
+        unassigned: 0,
+        rawChanges: input.commonReport.summary.rawChanges,
+        byDomain: emptyByDomain(),
+      },
+      groups: [],
+      issues: input.commonReport.issues,
+    };
+  }
+
+  const { entities, relations, owners } = buildOwnership([input.baseline, input.current]);
+  const candidates = new Map<string, CommonFactDomainChange>();
+  for (const change of input.commonReport.changes) {
+    if (change.comparisonClass === 'technical') continue;
+    if (!isDisplayableFactPath(change.fieldPath)) continue;
+    const subjectOwners = [...(owners.get(change.subjectId)?.values() ?? [])];
+    const resolvedOwners = subjectOwners.length > 0
+      ? subjectOwners
+      : [{
+        domain: 'unassigned' as const,
+        id: `unassigned:${change.subjectId}`,
+        name: change.subjectName,
+      }];
+    for (const owner of resolvedOwners) {
+      const candidate: CommonFactDomainChange = {
+        id: `${change.factId}:${ownerKey(owner)}`,
+        domain: owner.domain,
+        ownerId: owner.id,
+        ownerName: owner.name,
+        subjectName: subjectLabel(
+          change.subjectKind,
+          change.subjectId,
+          entities,
+          relations,
+        ),
+        field: fieldLabel(change.fieldPath),
+        sourceFieldPath: change.fieldPath,
+        oldValue: change.kind === 'added'
+          ? '未出现'
+          : formatFactValue(change.fieldPath, change.oldValue, '旧值缺失'),
+        newValue: change.kind === 'removed'
+          ? '未出现'
+          : formatFactValue(change.fieldPath, change.newValue, '新值缺失'),
+        kind: change.kind,
+        certainty: change.certainty,
+      };
+      if (/^(skill|tower)\.mechanisms\./.test(change.fieldPath)
+        && change.kind === 'modified' && candidate.oldValue === candidate.newValue) {
+        candidate.newValue += '（条件或参数已变化）';
+      }
+      const dedupeKey = [
+        candidate.domain,
+        candidate.ownerId,
+        candidate.subjectName,
+        fieldConcept(candidate.field),
+        normalizeValue(candidate.oldValue),
+        normalizeValue(candidate.newValue),
+        candidate.kind,
+      ].join('|');
+      const existing = candidates.get(dedupeKey);
+      if (!existing || existing.certainty === 'confirmed' && candidate.certainty === 'uncertain') {
+        candidates.set(dedupeKey, candidate);
+      }
+    }
+  }
+
+  for (const change of input.commonReport.structureChanges) {
+    const subjectOwners = [...(owners.get(change.recordId)?.values() ?? [])];
+    const resolvedOwners = subjectOwners.length > 0
+      ? subjectOwners
+      : [{
+        domain: 'unassigned' as const,
+        id: `unassigned:${change.recordId}`,
+        name: change.recordId,
+      }];
+    for (const owner of resolvedOwners) {
+      const candidate: CommonFactDomainChange = {
+        id: `structure:${change.recordType}:${change.recordId}:${ownerKey(owner)}`,
+        domain: owner.domain,
+        ownerId: owner.id,
+        ownerName: owner.name,
+        subjectName: subjectLabel(
+          change.recordType,
+          change.recordId,
+          entities,
+          relations,
+        ),
+        field: change.recordType === 'entity' ? '数据对象' : '技能关联',
+        sourceFieldPath: change.recordType === 'relation'
+          ? `structure.relation.${relations.get(change.recordId)?.type ?? 'unknown'}`
+          : 'structure.entity',
+        oldValue: change.kind === 'added'
+          ? '未出现'
+          : change.kind === 'removed'
+            ? '已出现'
+            : formatValue(change.oldValue, '旧结构'),
+        newValue: change.kind === 'removed'
+          ? '未出现'
+          : change.kind === 'added'
+            ? '已出现'
+            : formatValue(change.newValue, '新结构'),
+        kind: change.kind,
+        certainty: change.certainty,
+      };
+      if (isMeaningfulStructureChange(change.recordType, change.recordId, relations)) {
+        candidates.set(candidate.id, candidate);
+      }
+    }
+  }
+
+  const translated = mergeCandidates([...candidates.values()]).sort((left, right) =>
+    left.domain.localeCompare(right.domain)
+    || left.ownerName.localeCompare(right.ownerName, 'zh-CN')
+    || left.subjectName.localeCompare(right.subjectName, 'zh-CN')
+    || left.field.localeCompare(right.field, 'zh-CN'));
+  const displayed = collectDisplayed(input);
+  const supplemental = translated.filter(
+    (candidate) => !isAlreadyDisplayed(candidate, displayed)
+      && !isMonsterVariantDetail(candidate, displayed),
+  );
+  const byDomain = emptyByDomain();
+  for (const change of supplemental) byDomain[change.domain] += 1;
+  const grouped = new Map<string, CommonFactDomainChange[]>();
+  for (const change of supplemental) {
+    const key = `${change.domain}:${change.ownerId}`;
+    const rows = grouped.get(key) ?? [];
+    rows.push(change);
+    grouped.set(key, rows);
+  }
+  const groups = [...grouped.values()].map((changes) => ({
+    domain: changes[0].domain,
+    ownerId: changes[0].ownerId,
+    ownerName: changes[0].ownerName,
+    changes,
+  })).sort((left, right) =>
+    left.domain.localeCompare(right.domain)
+    || left.ownerName.localeCompare(right.ownerName, 'zh-CN'));
+  const unassigned = supplemental.filter((change) => change.domain === 'unassigned').length;
+  const issues = [...input.commonReport.issues];
+  if (unassigned > 0) issues.push(`有 ${unassigned} 条变化尚未归属到业务对象`);
+
+  return {
+    availability: 'complete',
+    coverageComplete: input.commonReport.coverageComplete && unassigned === 0,
+    summary: {
+      translated: translated.length,
+      alreadyDisplayed: translated.length - supplemental.length,
+      supplemental: supplemental.length,
+      uncertain: supplemental.filter((change) => change.certainty === 'uncertain').length,
+      unassigned,
+      rawChanges: input.commonReport.summary.rawChanges,
+      byDomain,
+    },
+    groups,
+    issues: [...new Set(issues)],
+  };
+}

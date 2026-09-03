@@ -1,0 +1,74 @@
+﻿{
+    "failureMessage":  "",
+    "finishedAt":  "2026-09-03T00:59:56.9193332Z",
+    "startedAt":  "2026-09-03T00:50:01.8060874Z",
+    "steps":  [
+                  {
+                      "branch":  "main",
+                      "dirty":  true,
+                      "name":  "Git 发布基线",
+                      "commit":  "5782bac739ee77cffc406802233b9bec377bfe4b",
+                      "changedPathCount":  111
+                  },
+                  {
+                      "exitCode":  0,
+                      "name":  "Git 差异格式检查",
+                      "durationSeconds":  0.162
+                  },
+                  {
+                      "exitCode":  0,
+                      "name":  "TypeScript 严格检查",
+                      "durationSeconds":  1.583
+                  },
+                  {
+                      "exitCode":  0,
+                      "name":  "新项目全部测试",
+                      "durationSeconds":  67.412
+                  },
+                  {
+                      "exitCode":  0,
+                      "name":  "Python 全部测试",
+                      "durationSeconds":  26.867
+                  },
+                  {
+                      "exitCode":  0,
+                      "name":  "全版本正反向对比审计",
+                      "durationSeconds":  439.883
+                  },
+                  {
+                      "exitCode":  0,
+                      "name":  "公共事实全版本防漏审计",
+                      "durationSeconds":  48.706
+                  },
+                  {
+                      "exitCode":  0,
+                      "name":  "全项目数据完整性审计",
+                      "durationSeconds":  3.047
+                  },
+                  {
+                      "exitCode":  0,
+                      "name":  "已确认证据缺口精确核对",
+                      "durationSeconds":  0.12
+                  },
+                  {
+                      "exitCode":  0,
+                      "name":  "高危依赖审计",
+                      "durationSeconds":  2.145
+                  },
+                  {
+                      "exitCode":  0,
+                      "name":  "应用完整构建",
+                      "durationSeconds":  4.801
+                  },
+                  "正式数据库只读保护：f63ca23a5da337c39707cd02a1ddf249e935263d11c4884e69f12c389c176005"
+              ],
+    "phase":  "PrePackage",
+    "schemaVersion":  1,
+    "passed":  true,
+    "gitState":  {
+                     "branch":  "main",
+                     "dirty":  true,
+                     "commit":  "5782bac739ee77cffc406802233b9bec377bfe4b",
+                     "changedPathCount":  111
+                 }
+}

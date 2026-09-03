@@ -1,7 +1,9 @@
 import importlib.util
 import json
+import sqlite3
 import sys
 import unittest
+from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -210,7 +212,12 @@ class NewContentExtremeParserTests(unittest.TestCase):
 
     def test_published_versions_do_not_report_known_content_as_fallback(self):
         artifact_roots = sorted((ROOT / "app_data" / "maps").glob("*/artifacts"))
-        self.assertEqual(len(artifact_roots), 15)
+        with closing(
+            sqlite3.connect(ROOT / "app_data" / "database" / "green-circle.db")
+        ) as database:
+            registered_map_ids = {row[0] for row in database.execute("SELECT id FROM maps")}
+        artifact_map_ids = {artifact_root.parent.name for artifact_root in artifact_roots}
+        self.assertEqual(artifact_map_ids, registered_map_ids)
 
         false_towers = []
         false_monsters = []

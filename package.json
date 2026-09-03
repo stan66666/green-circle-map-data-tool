@@ -13,14 +13,16 @@
     "release:gate": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release-gate.ps1 -Phase PrePackage",
     "release:friends": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/package-friends-release.ps1",
     "build": "npm run typecheck && npm run build:renderer && npm run build:electron",
-    "build:renderer": "vite build",
+    "build:renderer": "node scripts/prepare-renderer-output.mjs && vite build && npm run verify:renderer-output",
     "build:electron": "vite build --config vite.main.config.ts && vite build --config vite.preload.config.ts",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "verify:renderer-output": "node scripts/verify-renderer-output.mjs",
     "test": "vitest run",
     "test:new-content-extreme": "python -m unittest discover -s tests -p test_new_content_extreme.py && vitest run src/modules/comparison/services/__tests__/new-content-extreme.test.ts",
     "test:watch": "vitest",
     "migration:restore": "tsx scripts/migration/restore-database-backup.ts",
-    "audit:version-data": "cross-env TSX_TSCONFIG_PATH=tsconfig.electron.json tsx scripts/analysis/audit-version-data-integrity.ts"
+    "audit:version-data": "cross-env TSX_TSCONFIG_PATH=tsconfig.electron.json tsx scripts/analysis/audit-version-data-integrity.ts",
+    "audit:common-facts": "cross-env TSX_TSCONFIG_PATH=tsconfig.electron.json tsx scripts/analysis/audit-common-fact-release.ts"
   },
   "dependencies": {
     "@json2d/react-snake-lib": "^1.0.9-next.8",

@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import copy
 import importlib.util
+import json
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,6 +106,24 @@ class ReleaseEvidenceGateTests(unittest.TestCase):
         result = GATE.verify_report(report, self.baseline())
         self.assertFalse(result["passed"])
         self.assertTrue(any("latestConfirmedTowerDamageGapCount" in item for item in result["failures"]))
+
+    def test_version_audit_count_follows_baseline_version_group(self):
+        baseline = self.baseline()
+        baseline["versionGroups"]["all"] = ["V1", "V2"]
+        report = {
+            "summary": {
+                "failureCount": 0,
+                "warningCount": 0,
+                "mapVersionCount": 2,
+            },
+            "strongBanditCheck": {"passed": True},
+        }
+        with TemporaryDirectory() as temp_dir:
+            report_path = Path(temp_dir) / "version-audit.json"
+            report_path.write_text(json.dumps(report), encoding="utf-8")
+            failures = GATE.verify_version_audit(report_path, baseline)
+
+        self.assertEqual(failures, [])
 
 
 if __name__ == "__main__":

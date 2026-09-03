@@ -1,2 +1,5 @@
-import type { HeroTowerInput, HeroTowerQuery } from '../types/hero-tower.js';
-export const heroTowersClient = { list: (query?: HeroTowerQuery) => window.desktopApi.heroTowers.list(query), get: (id: string) => window.desktopApi.heroTowers.get(id), create: (input: HeroTowerInput) => window.desktopApi.heroTowers.create(input), update: (id: string, input: HeroTowerInput) => window.desktopApi.heroTowers.update(id, input), delete: (id: string, confirmed: boolean) => window.desktopApi.heroTowers.delete(id, confirmed) };
+import type { HeroTowerQuery } from '../types/hero-tower.js';
+
+export const heroTowersClient = {
+  list: (query?: HeroTowerQuery) => window.desktopApi.heroTowers.list(query),
+};

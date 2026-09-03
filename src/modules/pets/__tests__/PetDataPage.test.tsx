@@ -44,6 +44,8 @@ describe('宠物数据页面', () => {
     expect(screen.getByText('当前70%时提高到76%')).toBeInTheDocument();
     expect(screen.getAllByText('购买该宠物后立即生效，无需普通天赋或糖果升级')).toHaveLength(2);
     expect(screen.getByRole('img', { name: '浣熊头像' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '全部宠物 12' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /浣熊头像.*浣熊/u })).toHaveAttribute('aria-pressed', 'true');
     for (const forbidden of ['war3map.j', 'n037', 'A0DJ', '来源文件', '行号']) {
       expect(view.container.textContent).not.toContain(forbidden);
     }
@@ -54,6 +56,7 @@ describe('宠物数据页面', () => {
     await screen.findByRole('button', { name: /浣熊头像.*浣熊/u });
 
     await userEvent.click(screen.getByRole('button', { name: '随机宠物 1' }));
+    expect(screen.getByRole('button', { name: '随机宠物 1' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByRole('button', { name: /浣熊/u })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /青蛙/u }));
     expect(screen.getByText('腐蚀术')).toBeInTheDocument();

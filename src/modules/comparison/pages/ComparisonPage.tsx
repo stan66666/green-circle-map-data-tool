@@ -7,6 +7,7 @@ import {
   CircleCheck,
   CircleHelp,
   ClipboardCheck,
+  Database,
   Play,
   RefreshCw,
   SearchCheck,
@@ -27,6 +28,7 @@ import type {
   TowerComparisonStatus,
   AnnouncementAudit,
   AnnouncementCheckStatus,
+  CommonFactDomainCoverageReport,
 } from '../types/comparison.js';
 import { buildNewValueSegments } from '../utils/text-diff.js';
 import {
@@ -354,6 +356,104 @@ function AnnouncementAuditPanel({ audit, onNavigateToChange }: AnnouncementAudit
   );
 }
 
+const COMMON_FACT_DOMAIN_LABELS = {
+  hero_tower: '英雄塔',
+  growth_tower: '成长塔',
+  classified_tower: '分类塔',
+  monster: '怪物',
+  pet: '宠物',
+  unassigned: '待归属',
+} as const;
+
+function CommonFactCoveragePanel({
+  report,
+}: {
+  report: CommonFactDomainCoverageReport;
+}) {
+  if (report.availability !== 'complete') {
+    return (
+      <section className="common-fact-coverage common-fact-coverage-legacy" aria-label="全量补漏核对">
+        <Database size={19} aria-hidden="true" />
+        <div>
+          <strong>全量补漏核对</strong>
+          <span>
+            {report.availability === 'partial'
+              ? '只有一个版本具备公共事实层，本次继续使用原有对比结果。'
+              : '历史版本尚未接入公共事实层，本次继续使用原有对比结果。'}
+          </span>
+        </div>
+      </section>
+    );
+  }
+
+  const { summary } = report;
+  return (
+    <section
+      className={`common-fact-coverage${report.coverageComplete ? ' is-complete' : ' has-issues'}`}
+      aria-label="全量补漏核对"
+    >
+      <header className="common-fact-coverage-header">
+        <div>
+          <Database size={19} aria-hidden="true" />
+          <div>
+            <h2>全量补漏核对</h2>
+            <p>
+              {`底层检查 ${summary.rawChanges} 条原始变化，整理为 ${summary.translated} 条业务变化。`}
+            </p>
+          </div>
+        </div>
+        <strong>{report.coverageComplete ? '归属完整' : '需要核对'}</strong>
+      </header>
+
+      <div className="common-fact-coverage-summary">
+        <span>已在主对比展示 <strong>{summary.alreadyDisplayed}</strong></span>
+        <span>底层补充 <strong>{summary.supplemental}</strong></span>
+        <span>需要核对 <strong>{summary.uncertain}</strong></span>
+        <span>待归属 <strong>{summary.unassigned}</strong></span>
+      </div>
+
+      {summary.supplemental === 0 ? (
+        <p className="common-fact-coverage-empty">所有业务变化都已被主对比覆盖，没有另外的补充项。</p>
+      ) : (
+        <details className="common-fact-supplement" open={summary.supplemental <= 6}>
+          <summary>{`查看 ${summary.supplemental} 条主对比未展示的变化`}</summary>
+          <div className="common-fact-supplement-groups">
+            {report.groups.map((group) => (
+              <article key={`${group.domain}:${group.ownerId}`}>
+                <header>
+                  <span>{COMMON_FACT_DOMAIN_LABELS[group.domain]}</span>
+                  <h3>{group.ownerName}</h3>
+                  <strong>{`${group.changes.length} 项`}</strong>
+                </header>
+                <div>
+                  {group.changes.map((change) => (
+                    <div className="common-fact-supplement-row" key={change.id}>
+                      <span>{change.subjectName}</span>
+                      <strong>
+                        {change.field}
+                        {change.certainty === 'uncertain' && <em>需核对</em>}
+                      </strong>
+                      <p>
+                        <span className="comparison-old-value">{change.oldValue}</span>
+                        <ArrowLeftRight size={14} aria-hidden="true" />
+                        <span className="comparison-new-value">{change.newValue}</span>
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </details>
+      )}
+
+      {report.issues.length > 0 && (
+        <p className="common-fact-coverage-issues">{report.issues.join('；')}</p>
+      )}
+    </section>
+  );
+}
+
 export function ComparisonPage() {
   const state = useStore(comparisonStore);
   const [highlightedTargetKey, setHighlightedTargetKey] = useState<string | null>(null);
@@ -620,6 +720,9 @@ export function ComparisonPage() {
               <p>以下结果直接来自两张地图的实际数据，不受更新公告限制。</p>
             </div>
           </section>
+          {state.report.commonFactDomainCoverage && (
+            <CommonFactCoveragePanel report={state.report.commonFactDomainCoverage} />
+          )}
           <p className="comparison-version-pair" aria-label="当前对比版本">
             {`${state.report.baselineLabel} → ${state.report.currentLabel}`}
           </p>
@@ -741,6 +844,7 @@ export function ComparisonPage() {
                 key={filter}
                 type="button"
                 className={state.categoryFilter === filter ? 'is-active' : ''}
+                aria-pressed={state.categoryFilter === filter}
                 onClick={() => state.setCategoryFilter(filter)}
               >
                 {filter}
@@ -871,6 +975,7 @@ export function ComparisonPage() {
                     key={id}
                     type="button"
                     className={state.classifiedCategoryFilter === id ? 'is-active' : ''}
+                    aria-pressed={state.classifiedCategoryFilter === id}
                     onClick={() =>
                       state.setClassifiedCategoryFilter(
                         id as '全部' | ClassifiedTowerComparisonCategoryId,

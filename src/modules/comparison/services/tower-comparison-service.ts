@@ -165,6 +165,18 @@ function fieldLabel(
   fields: Record<string, string> = {},
   category?: PlayerTowerCategory,
 ): string {
+  const relatedUnit = key.match(/^related_unit:([^:]+):(.+)$/u);
+  if (relatedUnit) {
+    const prefix = `related_unit:${relatedUnit[1]}:`;
+    const nestedFields = Object.fromEntries(
+      Object.entries(fields)
+        .filter(([fieldKey]) => fieldKey.startsWith(prefix))
+        .map(([fieldKey, value]) => [fieldKey.slice(prefix.length), value]),
+    );
+    const rawUnitName = cleanText(nestedFields['unit.name'] ?? relatedUnit[1]);
+    const unitName = rawUnitName.replace(/(?:\(\)|（）)$/u, '+');
+    return `${unitName}·${fieldLabel(relatedUnit[2], nestedFields, category)}`;
+  }
   const familyVariant = key.match(
     /^family_summon:variant:([^:]+):(attack|attack_interval|attack_range|damage_area)$/u,
   );
@@ -256,6 +268,68 @@ function playerValue(key: string, value: unknown, side: 'old' | 'new'): string {
   return text || (side === 'old' ? '原有值' : '新值已改变');
 }
 
+interface ProbabilityChangeDetail {
+  oldValue: string;
+  newValue: string;
+}
+
+function probabilityEffectKey(key: string): string {
+  return key.replace(/probability$/iu, 'effect');
+}
+
+function probabilityClauseMap(
+  fields: Record<string, string>,
+  probabilityKey: string,
+): Map<string, string> | null {
+  const effect = cleanText(fields[probabilityEffectKey(probabilityKey)]);
+  if (isUnknown(effect)) return null;
+  const clauses = effect
+    .split(/[；;\r\n]+/u)
+    .map((clause) => clause.trim())
+    .filter((clause) =>
+      /(?:概率|几率)/u.test(clause) && /\d+(?:\.\d+)?[%％]/u.test(clause),
+    );
+  if (clauses.length === 0) return null;
+  return new Map(clauses.map((clause) => [
+    normalized(clause)
+      .replace(/\d+(?:\.\d+)?(?:[%％])?/gu, '#')
+      .replace(/\s+/gu, ''),
+    clause,
+  ]));
+}
+
+function playerProbabilityClause(value: string): string {
+  return cleanText(value)
+    .replace(/^\[([^\]]+)\]/u, '$1：')
+    .replace(/<上限(\d+)/gu, '（上限$1）')
+    .replace(/几率伤害为/gu, '几率使伤害变为');
+}
+
+function specificProbabilityChanges(
+  key: string,
+  oldFields: Record<string, string>,
+  newFields: Record<string, string>,
+): ProbabilityChangeDetail[] | null {
+  if (rawFieldName(key).toLocaleLowerCase('zh-CN') !== 'probability') return null;
+  const oldClauses = probabilityClauseMap(oldFields, key);
+  const newClauses = probabilityClauseMap(newFields, key);
+  if (!oldClauses || !newClauses) return null;
+
+  const changes: ProbabilityChangeDetail[] = [];
+  for (const [signature, oldClause] of oldClauses) {
+    const newClause = newClauses.get(signature);
+    if (!newClause || normalized(oldClause) === normalized(newClause)) continue;
+    const oldPercentages = oldClause.match(/\d+(?:\.\d+)?[%％]/gu) ?? [];
+    const newPercentages = newClause.match(/\d+(?:\.\d+)?[%％]/gu) ?? [];
+    if (oldPercentages.join('\u0000') === newPercentages.join('\u0000')) continue;
+    changes.push({
+      oldValue: playerProbabilityClause(oldClause),
+      newValue: playerProbabilityClause(newClause),
+    });
+  }
+  return changes;
+}
+
 function statusChange(
   scope: '塔' | '技能',
   skillName: string | null,
@@ -322,6 +396,39 @@ function compareFieldMaps(
   for (const key of changedKeys) {
     if (key === 'script.fingerprint' && hasSpecificSkillChange) continue;
     if (oldFields[key] === undefined || newFields[key] === undefined) continue;
+    const nestedAbility = key.match(/^ability:([^:]+):/u)?.[1];
+    const nestedName = nestedAbility
+      ? playerSkillName(labelFields[`ability:${nestedAbility}:name`] ?? skillName)
+      : skillName;
+    const probabilityChanges = specificProbabilityChanges(key, oldFields, newFields);
+    if (probabilityChanges !== null) {
+      for (const probabilityChange of probabilityChanges) {
+        const field = '具体概率';
+        const marker = [
+          field,
+          probabilityChange.oldValue,
+          probabilityChange.newValue,
+          'modified',
+        ].join('\u0000');
+        if (seen.has(marker)) continue;
+        seen.add(marker);
+        changes.push({
+          scope,
+          skillName: nestedName,
+          field,
+          oldValue: probabilityChange.oldValue,
+          newValue: probabilityChange.newValue,
+          kind: 'modified',
+          direction: classifyChangeDirection(
+            probabilityChange.oldValue,
+            probabilityChange.newValue,
+            field,
+          ),
+          note: null,
+        });
+      }
+      continue;
+    }
     const oldValue = playerValue(key, oldFields[key], 'old');
     const rawNew = playerValue(key, newFields[key], 'new');
     const evidenceComplete = scope === '塔' ? completeness.towerInventory : completeness.skillValues;
@@ -332,10 +439,6 @@ function compareFieldMaps(
     const marker = `${label}\u0000${oldValue}\u0000${newValue}\u0000${kind}`;
     if (seen.has(marker)) continue;
     seen.add(marker);
-    const nestedAbility = key.match(/^ability:([^:]+):/u)?.[1];
-    const nestedName = nestedAbility
-      ? playerSkillName(labelFields[`ability:${nestedAbility}:name`] ?? skillName)
-      : skillName;
     changes.push({
       scope,
       skillName: nestedName,
@@ -423,10 +526,47 @@ function moduleStatus(changes: PlayerFieldChange[]): TowerComparisonStatus {
 }
 
 function deduplicateTowerChanges(changes: PlayerFieldChange[]): PlayerFieldChange[] {
-  return deduplicateComparisonChanges(
+  const deduplicated = deduplicateComparisonChanges(
     changes,
     (change) => [change.scope, change.skillName ?? '', change.kind].join('\u0000'),
   );
+  const result: PlayerFieldChange[] = [];
+  const repeatedTalentIndexes = new Map<string, number>();
+  const repeatedTalentSlots = new Map<number, Set<number>>();
+  for (const change of deduplicated) {
+    const talent = change.kind === 'modified'
+      ? change.skillName?.match(/^天赋\[(\d+)\]$/u)
+      : null;
+    if (!talent) {
+      result.push(change);
+      continue;
+    }
+    const marker = [
+      change.scope,
+      change.field,
+      change.oldValue,
+      change.newValue,
+      change.kind,
+      change.direction,
+      change.note ?? '',
+    ].join('\u0000');
+    const existingIndex = repeatedTalentIndexes.get(marker);
+    if (existingIndex === undefined) {
+      const index = result.length;
+      result.push(change);
+      repeatedTalentIndexes.set(marker, index);
+      repeatedTalentSlots.set(index, new Set([Number(talent[1])]));
+      continue;
+    }
+    const slots = repeatedTalentSlots.get(existingIndex) ?? new Set<number>();
+    slots.add(Number(talent[1]));
+    repeatedTalentSlots.set(existingIndex, slots);
+    result[existingIndex] = {
+      ...result[existingIndex],
+      skillName: `天赋[${[...slots].sort((left, right) => left - right).join('、')}]`,
+    };
+  }
+  return result;
 }
 
 function compareCategory(

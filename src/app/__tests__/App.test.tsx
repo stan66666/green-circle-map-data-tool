@@ -52,17 +52,9 @@ function installApi(overrides?: Partial<DesktopApi['maps']>) {
     },
     growthTowers: {
       list: vi.fn(async () => []),
-      get: vi.fn(async () => null),
-      create: vi.fn(),
-      update: vi.fn(),
-      delete: vi.fn(),
     },
     heroTowers: {
       list: vi.fn(async () => []),
-      get: vi.fn(async () => null),
-      create: vi.fn(),
-      update: vi.fn(),
-      delete: vi.fn(),
     },
     towerPlayerProfiles: {
       get: vi.fn(async () => null),
@@ -176,6 +168,7 @@ describe('应用首页和导航', () => {
     expect(screen.getByRole('application', { name: '贪吃蛇棋盘' })).toBeInTheDocument();
     expect(screen.getByLabelText('屏幕方向键')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: '暂停' }));
+    expect(screen.getByRole('button', { name: '继续' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('status')).toHaveTextContent('已暂停');
     await userEvent.click(screen.getByRole('button', { name: '继续' }));
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
@@ -253,6 +246,13 @@ describe('应用首页和导航', () => {
     await user.click(screen.getByRole('button', { name: /科技风/u }));
     expect(document.documentElement.dataset.theme).toBe('technology');
     expect(document.querySelector('.technology-particle-field')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /减弱动效/u }));
+    expect(document.documentElement.dataset.motion).toBe('reduced');
+    expect(document.querySelector('.app-shell')).toHaveAttribute('data-motion', 'reduced');
+    expect(window.localStorage.getItem('green-circle.interface-motion')).toBe('reduced');
+    await user.click(screen.getByRole('button', { name: /标准动效/u }));
+    expect(document.documentElement.dataset.motion).toBe('standard');
+    expect(document.querySelector('.app-shell')).toHaveAttribute('data-motion', 'standard');
   });
 
   it('按钮按下时生成当前主题的动态反馈', () => {

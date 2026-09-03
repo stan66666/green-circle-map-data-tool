@@ -113,7 +113,11 @@
   .classified-tower-card,
   .pet-upgrade-effects article
 ) {
-  transition: transform 190ms ease, border-color 190ms ease, box-shadow 220ms ease, filter 220ms ease;
+  transition:
+    transform var(--motion-duration-base) var(--motion-ease-standard),
+    border-color var(--motion-duration-base) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-panel) var(--motion-ease-standard),
+    filter var(--motion-duration-panel) var(--motion-ease-standard);
 }
 
 .theme-anime :is(
@@ -149,7 +153,10 @@
 }
 
 .theme-anime :is(.metric-icon, .map-file-icon, .backup-row-icon, .tower-catalog-avatar) {
-  transition: transform 230ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 230ms ease, filter 230ms ease;
+  transition:
+    transform var(--motion-duration-panel) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-panel) var(--motion-ease-standard),
+    filter var(--motion-duration-panel) var(--motion-ease-standard);
 }
 
 .theme-anime :is(.metric-card, .tower-catalog-card, .backup-row):hover :is(.metric-icon, .map-file-icon, .backup-row-icon, .tower-catalog-avatar) {
@@ -262,7 +269,11 @@
   .pet-upgrade-effects article
 ) {
   background-size: 180% 100% !important;
-  transition: transform 190ms ease, border-color 190ms ease, box-shadow 230ms ease, background-position 420ms ease;
+  transition:
+    transform var(--motion-duration-base) var(--motion-ease-standard),
+    border-color var(--motion-duration-base) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-panel) var(--motion-ease-standard),
+    background-position var(--motion-duration-ambient) var(--motion-ease-standard);
 }
 
 .theme-technology :is(
@@ -285,7 +296,12 @@
 
 .theme-technology :is(.button, .button-primary, .button-secondary, .icon-button, .tower-profile-button):not(:disabled) {
   background-size: 190% 100% !important;
-  transition: transform 130ms ease, border-color 180ms ease, box-shadow 220ms ease, background-position 360ms ease, filter 180ms ease;
+  transition:
+    transform var(--motion-duration-fast) var(--motion-ease-standard),
+    border-color var(--motion-duration-base) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-panel) var(--motion-ease-standard),
+    background-position var(--motion-duration-slow) var(--motion-ease-standard),
+    filter var(--motion-duration-base) var(--motion-ease-standard);
 }
 
 .theme-technology :is(.button, .button-primary, .button-secondary, .icon-button, .tower-profile-button):hover:not(:disabled) {

@@ -1,0 +1,105 @@
+.theme-technology .common-fact-coverage {
+  color: #dcecf4;
+  background: rgb(5 14 21 / 96%);
+  border-color: rgb(71 185 219 / 42%);
+  border-left-color: var(--route-accent);
+  box-shadow: inset 0 1px rgb(131 225 248 / 8%), 0 12px 28px rgb(0 0 0 / 18%);
+}
+
+.theme-technology .common-fact-coverage-header {
+  background: rgb(7 21 30 / 92%);
+}
+
+.theme-technology .common-fact-coverage :is(
+  .common-fact-coverage-header p,
+  .common-fact-coverage-legacy span,
+  .common-fact-coverage-summary > span,
+  .common-fact-supplement-groups article > header span,
+  .common-fact-supplement-groups article > header strong,
+  .common-fact-supplement-row > span
+) {
+  color: #91aeba;
+}
+
+.theme-technology .common-fact-coverage-summary,
+.theme-technology .common-fact-coverage-summary > span,
+.theme-technology .common-fact-supplement-groups article,
+.theme-technology .common-fact-supplement-row {
+  border-color: rgb(71 185 219 / 25%);
+}
+
+.theme-technology .common-fact-supplement-groups article,
+.theme-technology .common-fact-supplement-groups article > div,
+.theme-technology .common-fact-supplement-row {
+  color: #dcecf4;
+  background: rgb(7 19 27 / 94%);
+  box-shadow: none;
+}
+
+.theme-technology .common-fact-supplement-groups article > header {
+  color: #e8f8ff;
+  background: rgb(19 48 61 / 82%);
+}
+
+.theme-technology .common-fact-supplement-row > strong,
+.theme-technology .common-fact-supplement-row .comparison-new-value {
+  color: #e7f8ff;
+}
+
+.theme-technology .common-fact-supplement-row .comparison-old-value {
+  color: #a9bdc7;
+  opacity: 1;
+}
+
+.theme-anime .common-fact-coverage {
+  color: #223b59;
+  background: rgb(250 253 255 / 94%);
+  border-color: rgb(126 181 223 / 58%);
+  border-left-color: var(--route-accent);
+  box-shadow: 0 8px 22px rgb(62 103 144 / 10%);
+}
+
+.theme-anime .common-fact-coverage-header {
+  background: linear-gradient(90deg, rgb(255 255 255 / 86%), rgb(241 248 255 / 78%));
+}
+
+.theme-anime .common-fact-coverage :is(
+  .common-fact-coverage-header p,
+  .common-fact-coverage-legacy span,
+  .common-fact-coverage-summary > span,
+  .common-fact-supplement-groups article > header span,
+  .common-fact-supplement-groups article > header strong,
+  .common-fact-supplement-row > span
+) {
+  color: #647d98;
+}
+
+.theme-anime .common-fact-coverage-summary,
+.theme-anime .common-fact-coverage-summary > span,
+.theme-anime .common-fact-supplement-groups article,
+.theme-anime .common-fact-supplement-row {
+  border-color: rgb(133 178 215 / 42%);
+}
+
+.theme-anime .common-fact-supplement-groups article,
+.theme-anime .common-fact-supplement-groups article > div,
+.theme-anime .common-fact-supplement-row {
+  color: #263f5c;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: none;
+}
+
+.theme-anime .common-fact-supplement-groups article > header {
+  color: #243d5a;
+  background: linear-gradient(90deg, rgb(230 245 255 / 88%), rgb(255 238 247 / 76%));
+}
+
+.theme-anime .common-fact-supplement-row > strong,
+.theme-anime .common-fact-supplement-row .comparison-new-value {
+  color: #203c5b;
+}
+
+.theme-anime .common-fact-supplement-row .comparison-old-value {
+  color: #6d8096;
+  opacity: 1;
+}

@@ -1,0 +1,142 @@
+"""Stage all registered history with the current parser; formal publication is separate."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+import parse_registered_map as parser
+from backfill_common_fact_layers import validate_common_layer
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DATABASE = ROOT / "app_data/database/green-circle.db"
+
+
+def guarded_stage(path: Path) -> Path:
+    resolved = path.resolve()
+    parent = (ROOT / ".packaging").resolve()
+    if not resolved.is_relative_to(parent) or resolved == parent:
+        raise ValueError("Stage must be a dedicated directory below .packaging")
+    return resolved
+
+
+def inventory():
+    baseline = json.loads((ROOT / "config/common-fact-release-baseline.json").read_text(encoding="utf-8"))
+    expected = {(row["version"], row["fileHash"]) for row in baseline["expectedMaps"]}
+    with sqlite3.connect(DATABASE.as_uri() + "?mode=ro", uri=True) as connection:
+        connection.row_factory = sqlite3.Row
+        maps = [dict(row) for row in connection.execute("SELECT * FROM maps WHERE COALESCE(data_role, 'user') != 'bundled_history'")]
+    if {(row["version"], row["file_hash"]) for row in maps} != expected or len(maps) != len(expected):
+        raise ValueError("Registered history identities differ from reviewed baseline")
+    for row in maps:
+        folder = Path(row["data_directory"]).resolve()
+        if folder != (ROOT / "app_data/maps" / row["id"]).resolve():
+            raise ValueError("Map data directory is outside the expected map workspace")
+        sources = list((folder / "source").glob("*.w3x"))
+        if len(sources) != 1 or parser.file_sha256(sources[0]) != row["file_hash"]:
+            raise ValueError(f"Original source hash mismatch: {row['version']}")
+        row["source"] = sources[0]
+    return sorted(maps, key=lambda row: tuple(map(int, row["version"].lstrip("Vv").split("."))))
+
+
+def stage_history(stage: Path, execute=False, resume=False):
+    stage = guarded_stage(stage)
+    maps = inventory()
+    print(json.dumps({"execute": execute, "stage": str(stage), "versions": [row["version"] for row in maps]}, ensure_ascii=False), flush=True)
+    if not execute:
+        return
+    stage.mkdir(parents=True, exist_ok=True)
+    code_hashes = {path.name: parser.file_sha256(path) for path in (ROOT / "tools").glob("*.py")}
+    report = {"schemaVersion": 1, "startedAt": datetime.now(timezone.utc).isoformat(), "parserVersion": parser.PARSER_VERSION, "codeHashes": code_hashes, "maps": []}
+    report_path = stage / "reparse-report.json"
+    if report_path.exists():
+        if not resume:
+            raise ValueError("Existing stage report requires --resume or a fresh stage directory")
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        if report.get("codeHashes") != code_hashes or report.get("parserVersion") != parser.PARSER_VERSION:
+            raise ValueError("Cannot resume with different source code")
+        completed = report.get("maps", [])
+        if [(item["mapId"], item["version"]) for item in completed] != [(row["id"], row["version"]) for row in maps[:len(completed)]]:
+            raise ValueError("Completed map identities do not match the current inventory")
+        for item, row in zip(completed, maps):
+            root = stage / row["id"] / "artifacts"
+            if parser.read_json(root / "manifest.json") != item["manifest"]:
+                raise ValueError("Completed manifest changed before resume")
+            if validate_common_layer(root, row["file_hash"]) != item["validatedGraph"]:
+                raise ValueError("Completed graph changed before resume")
+    else:
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for row in maps[len(report["maps"]):]:
+        result = parser.parse_registered_map(row["source"], stage / row["id"], row["file_hash"], row["id"], force=True)
+        layer = validate_common_layer(stage / row["id"] / "artifacts", row["file_hash"])
+        report["maps"].append({"version": row["version"], "mapId": row["id"], "manifest": result["manifest"], "validatedGraph": layer})
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Reparsed {row['version']} ({len(report['maps'])}/{len(maps)})", flush=True)
+        if any(parser.file_sha256(ROOT / "tools" / name) != value for name, value in code_hashes.items()):
+            raise ValueError("Parser source changed during staging; reparse with one consistent revision")
+    with sqlite3.connect(DATABASE.as_uri() + "?mode=ro", uri=True) as source:
+        with sqlite3.connect(stage / "staged.db") as destination:
+            source.backup(destination)
+            for row in maps:
+                destination.execute("UPDATE maps SET data_directory=? WHERE id=?", (str(stage / row["id"]), row["id"]))
+    report["finishedAt"] = datetime.now(timezone.utc).isoformat()
+    report["formalDatabaseSha256"] = parser.file_sha256(DATABASE)
+    (stage / "reparse-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def publish_history(stage: Path):
+    stage = guarded_stage(stage)
+    report = json.loads((stage / "reparse-report.json").read_text(encoding="utf-8"))
+    maps = inventory()
+    if not report.get("finishedAt") or report.get("parserVersion") != parser.PARSER_VERSION or len(report.get("maps", [])) != len(maps):
+        raise ValueError("Staged history is incomplete or from another parser")
+    if any(parser.file_sha256(ROOT / "tools" / name) != value for name, value in report["codeHashes"].items()):
+        raise ValueError("Parser source changed after staging")
+    if parser.file_sha256(DATABASE) != report["formalDatabaseSha256"]:
+        raise ValueError("Formal database changed since staging")
+    for row in maps:
+        artifact = stage / row["id"] / "artifacts"
+        manifest = parser.read_json(artifact / "manifest.json")
+        if manifest["mapId"] != row["id"] or manifest["mapSha256"] != row["file_hash"] or manifest["parserVersion"] != parser.PARSER_VERSION:
+            raise ValueError("Staged map identity mismatch")
+        validate_common_layer(artifact, row["file_hash"])
+    backup = stage / "formal-backup"
+    if backup.exists():
+        raise ValueError("A formal backup already exists; inspect before another publication")
+    backup.mkdir()
+    # All backups finish before the first formal artifact is touched.
+    for row in maps:
+        shutil.copytree(Path(row["data_directory"]) / "artifacts", backup / row["id"] / "artifacts")
+    touched = []
+    try:
+        for row in maps:
+            touched.append(row)
+            parser._publish_artifact(stage / row["id"] / "artifacts", Path(row["data_directory"]) / "artifacts")
+            print(f"Published {row['version']}", flush=True)
+    except BaseException:
+        for row in reversed(touched):
+            parser._publish_artifact(backup / row["id"] / "artifacts", Path(row["data_directory"]) / "artifacts")
+        raise
+    if parser.file_sha256(DATABASE) != report["formalDatabaseSha256"]:
+        raise ValueError("Formal database changed during publication; inspect before release")
+    (stage / "publication.json").write_text(json.dumps({"publishedAt": datetime.now(timezone.utc).isoformat(), "mapCount": len(maps), "databaseUnchanged": True}, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    arguments = argparse.ArgumentParser(description=__doc__)
+    arguments.add_argument("--stage", type=Path, required=True)
+    arguments.add_argument("--execute", action="store_true")
+    arguments.add_argument("--publish", action="store_true")
+    arguments.add_argument("--resume", action="store_true")
+    args = arguments.parse_args()
+    if args.publish:
+        if not args.execute:
+            arguments.error("Publication requires --execute")
+        publish_history(args.stage)
+    else:
+        stage_history(args.stage, args.execute, args.resume)

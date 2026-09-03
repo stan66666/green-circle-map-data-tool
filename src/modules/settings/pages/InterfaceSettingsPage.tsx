@@ -1,8 +1,10 @@
-import { Check, Cpu, Feather, Sparkles } from 'lucide-react';
+import { Activity, Check, Cpu, Feather, Pause, Sparkles } from 'lucide-react';
 
 import { useInterfaceSettingsStore } from '../store/interface-settings-store.js';
 import {
+  interfaceMotionOptions,
   interfaceThemeOptions,
+  type InterfaceMotionPreference,
   type InterfaceTheme,
 } from '../types/interface-settings.js';
 
@@ -12,9 +14,16 @@ const themeIcons = {
   technology: Cpu,
 } satisfies Record<InterfaceTheme, typeof Feather>;
 
+const motionIcons = {
+  standard: Activity,
+  reduced: Pause,
+} satisfies Record<InterfaceMotionPreference, typeof Activity>;
+
 export function InterfaceSettingsPage() {
   const theme = useInterfaceSettingsStore((state) => state.theme);
+  const motionPreference = useInterfaceSettingsStore((state) => state.motionPreference);
   const setTheme = useInterfaceSettingsStore((state) => state.setTheme);
+  const setMotionPreference = useInterfaceSettingsStore((state) => state.setMotionPreference);
 
   return (
     <section className="page settings-page">
@@ -56,7 +65,36 @@ export function InterfaceSettingsPage() {
           );
         })}
       </section>
-      <p className="settings-note">选择后立即应用到首页、地图、塔、怪物、对比和系统工具页面，并会在下次启动时保留。</p>
+
+      <section className="motion-settings-panel" aria-labelledby="motion-settings-title">
+        <div className="motion-settings-heading">
+          <span className="motion-settings-icon" aria-hidden="true"><Activity size={18} /></span>
+          <span>
+            <small>交互反馈</small>
+            <strong id="motion-settings-title">动效强度</strong>
+          </span>
+        </div>
+        <div className="motion-preference-control" role="group" aria-label="选择动效强度">
+          {interfaceMotionOptions.map((option) => {
+            const Icon = motionIcons[option.id];
+            const selected = option.id === motionPreference;
+            return (
+              <button
+                className={selected ? 'motion-preference-option is-selected' : 'motion-preference-option'}
+                key={option.id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setMotionPreference(option.id)}
+              >
+                <Icon size={17} aria-hidden="true" />
+                <span><strong>{option.name}</strong><small>{option.description}</small></span>
+                {selected && <Check size={16} aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+      <p className="settings-note">界面风格和动效强度会立即应用到所有页面，并在下次启动时保留。</p>
     </section>
   );
 }

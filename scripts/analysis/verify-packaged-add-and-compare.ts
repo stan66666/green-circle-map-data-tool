@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { openDatabase } from '../../src/database/connection/database.js';
+import { BackupService } from '../../src/modules/backup/services/backup-service.js';
 import { ClassifiedTowerService } from '../../src/modules/classified-towers/services/classified-tower-service.js';
 import { ComparisonService } from '../../src/modules/comparison/services/comparison-service.js';
 import { GrowthTowerRepository } from '../../src/modules/growth-towers/repository/growth-tower-repository.js';
@@ -126,7 +127,8 @@ async function main(): Promise<void> {
       legacyDatabase.close();
     }
 
-    const database = openDatabase(databasePath);
+    let database = openDatabase(databasePath);
+    let databaseClosed = false;
     try {
       const repository = new MapRepository(database);
       const baseline = repository.getById(baselineMapId, 'withArchived');
@@ -185,6 +187,21 @@ async function main(): Promise<void> {
         baselineMapId: baseline.id,
         currentMapId: added.id,
       });
+      const commonFacts = report.commonFactComparison;
+      const commonDomains = report.commonFactDomainCoverage;
+      const unexplainedArtifacts = commonFacts?.artifacts.filter(
+        (artifact) => artifact.kind !== 'unchanged' && artifact.semanticChangeCount === 0,
+      ) ?? [];
+      if (
+        !commonFacts
+        || commonFacts.availability !== 'complete'
+        || !commonFacts.coverageComplete
+        || !commonDomains
+        || commonDomains.availability !== 'complete'
+        || !commonDomains.coverageComplete
+        || commonDomains.summary.unassigned !== 0
+        || unexplainedArtifacts.length !== 0
+      ) throw new Error('朋友版公共事实层、变化解释或领域归属验收失败');
       const options = await comparison.listComparableMaps();
       const statuses = await artifactService.listStatuses();
       const classified = await new ClassifiedTowerService(repository).getComparableMapData(added.id);
@@ -195,13 +212,75 @@ async function main(): Promise<void> {
         statuses.map((status) => status.mapId).join(',') !== added.id
       ) throw new Error('朋友版基座与用户地图库隔离验收失败');
 
+      const artifactManifestPath = path.join(
+        mapsRoot,
+        added.id,
+        'artifacts',
+        'manifest.json',
+      );
+      const artifactManifestBeforeBackup = await readFile(artifactManifestPath, 'utf8');
+      const backupService = new BackupService({
+        database,
+        databasePath,
+        mapsDirectory: mapsRoot,
+        backupsDirectory: path.join(runtimeRoot, 'backups'),
+      });
+      const restoreBackup = await backupService.create();
+      const disposableBackup = await backupService.create();
+      await backupService.delete(disposableBackup.id);
+      const afterDelete = await backupService.list();
+      if (
+        afterDelete.issues.length > 0 ||
+        afterDelete.backups.some((backup) => backup.id === disposableBackup.id) ||
+        !afterDelete.backups.some((backup) => backup.id === restoreBackup.id)
+      ) throw new Error('朋友版备份删除生命周期验收失败');
+
+      await mapService.archiveMap(added.id, true);
+      await writeFile(artifactManifestPath, '{"tampered":true}', 'utf8');
+      const stagedRestore = await backupService.stageRestore(restoreBackup.id);
+      database.close();
+      databaseClosed = true;
+      const restoreResult = await backupService.applyStagedRestore(stagedRestore);
+      database = openDatabase(databasePath);
+      databaseClosed = false;
+
+      const restoredRepository = new MapRepository(database);
+      const restoredMap = restoredRepository.getById(added.id);
+      const restoredArtifactManifest = await readFile(artifactManifestPath, 'utf8');
+      const restoredComparison = new ComparisonService({
+        repository: restoredRepository,
+        expectedParserVersion: parserConfig.parserVersion,
+        expectedProfileSchemaVersion: parserConfig.profileSchemaVersion,
+      });
+      const restoredReport = await restoredComparison.compare({
+        baselineMapId: baseline.id,
+        currentMapId: added.id,
+      });
+      const integrity = database.prepare('PRAGMA integrity_check').get() as {
+        integrity_check?: string;
+      };
+      if (
+        !restoredMap ||
+        restoredMap.deletedAt !== null ||
+        restoredArtifactManifest !== artifactManifestBeforeBackup ||
+        JSON.stringify(restoredReport.summary) !== JSON.stringify(report.summary) ||
+        JSON.stringify(restoredReport.commonFactComparison?.summary) !==
+          JSON.stringify(commonFacts.summary) ||
+        JSON.stringify(restoredReport.commonFactDomainCoverage?.summary) !==
+          JSON.stringify(commonDomains.summary) ||
+        integrity.integrity_check !== 'ok' ||
+        database.prepare('PRAGMA foreign_key_check').all().length > 0 ||
+        restoreResult.restoredBackupId !== restoreBackup.id ||
+        !restoreResult.rescueBackupId
+      ) throw new Error('朋友版备份恢复后的数据库、地图工件或对比结果不一致');
+
       console.log(JSON.stringify({
         temporaryRoot,
         packagedRoot,
         baselineVersion: baseline.version,
         addedMapId: added.id,
         addedMapHash: added.fileHash,
-        visibleUserMapCount: mapService.listMaps().length,
+        visibleUserMapCount: restoredRepository.listUserMaps().length,
         internalBaselineCount: options.filter((map) => map.isInternalBaseline).length,
         parseStatus: parseResult.status,
         parseCounts: parseResult.counts,
@@ -209,16 +288,27 @@ async function main(): Promise<void> {
         comparisonSummary: report.summary,
         monsterSummary: report.monsterSummary,
         classifiedTowerSummary: report.classifiedTowerSummary,
+        commonFactSummary: commonFacts.summary,
+        commonFactDomainSummary: commonDomains.summary,
         packagedArtifactRefresh: refreshReport,
         legacyUpgrade: legacyUpgradeResult,
+        backupLifecycle: {
+          createdBackupId: restoreBackup.id,
+          deletedBackupId: disposableBackup.id,
+          restoredBackupId: restoreResult.restoredBackupId,
+          rescueBackupId: restoreResult.rescueBackupId,
+          restoredMapId: restoredMap.id,
+          databaseIntegrity: integrity.integrity_check,
+        },
       }, null, 2));
     } finally {
-      database.close();
+      if (!databaseClosed) database.close();
     }
   } catch (error) {
     console.error('[packaged-add-and-compare-failed]', JSON.stringify({
       temporaryRoot,
       message: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
     }));
     process.exitCode = 1;
   } finally {

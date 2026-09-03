@@ -13,9 +13,12 @@ interface ComparableAttack {
 interface ComparableMonster {
   internalId: string;
   name: string;
+  isSpecialMonster: boolean;
+  level: string;
   health: string;
   armorType: string;
   armorValue: string;
+  moveSpeed: string;
   attacks: Map<number, ComparableAttack>;
   waves: Set<number>;
   dataScopes: Set<MonsterDataScope>;
@@ -66,6 +69,83 @@ function signature(monster: ComparableMonster): string {
   });
 }
 
+function hasSharedWave(left: ComparableMonster, right: ComparableMonster): boolean {
+  return [...left.waves].some((waveNumber) => right.waves.has(waveNumber));
+}
+
+function hasSameVariantBody(left: ComparableMonster, right: ComparableMonster): boolean {
+  return (
+    left.isSpecialMonster === right.isSpecialMonster &&
+    left.level === right.level &&
+    left.health === right.health &&
+    left.armorType === right.armorType &&
+    left.armorValue === right.armorValue &&
+    left.moveSpeed === right.moveSpeed &&
+    [...left.attacks.keys()].sort().join(',') === [...right.attacks.keys()].sort().join(',')
+  );
+}
+
+function combinedValue(left: string, right: string): string {
+  const values = [left, right]
+    .flatMap((value) => value.split(' / '))
+    .map((value) => value.trim())
+    .filter(Boolean);
+  return [...new Set(values)].join(' / ');
+}
+
+function mergeInternalVariant(target: ComparableMonster, variant: ComparableMonster): void {
+  target.health = combinedValue(target.health, variant.health);
+  target.armorType = combinedValue(target.armorType, variant.armorType);
+  target.armorValue = combinedValue(target.armorValue, variant.armorValue);
+  for (const [slot, attack] of variant.attacks) {
+    const existing = target.attacks.get(slot);
+    target.attacks.set(slot, {
+      slot,
+      damage: existing ? combinedValue(existing.damage, attack.damage) : attack.damage,
+    });
+  }
+  for (const waveNumber of variant.waves) target.waves.add(waveNumber);
+  for (const scope of variant.dataScopes) target.dataScopes.add(scope);
+}
+
+function mergeCoWaveInternalVariants(
+  baseline: Map<string, ComparableMonster>,
+  current: Map<string, ComparableMonster>,
+): { baseline: number; current: number } {
+  let baselineMerged = 0;
+  let currentMerged = 0;
+  for (const [internalId, variant] of current) {
+    if (baseline.has(internalId)) continue;
+    const anchors = [...current.values()].filter((candidate) => (
+      candidate.internalId !== internalId &&
+      baseline.has(candidate.internalId) &&
+      candidate.name === variant.name &&
+      hasSharedWave(candidate, variant) &&
+      hasSameVariantBody(candidate, variant)
+    ));
+    if (anchors.length !== 1) continue;
+    mergeInternalVariant(anchors[0]!, variant);
+    current.delete(internalId);
+    currentMerged += 1;
+  }
+
+  for (const [internalId, variant] of baseline) {
+    if (current.has(internalId)) continue;
+    const anchors = [...baseline.values()].filter((candidate) => (
+      candidate.internalId !== internalId &&
+      current.has(candidate.internalId) &&
+      candidate.name === variant.name &&
+      hasSharedWave(candidate, variant) &&
+      hasSameVariantBody(candidate, variant)
+    ));
+    if (anchors.length !== 1) continue;
+    mergeInternalVariant(anchors[0]!, variant);
+    baseline.delete(internalId);
+    baselineMerged += 1;
+  }
+  return { baseline: baselineMerged, current: currentMerged };
+}
+
 function addMonster(
   result: Map<string, ComparableMonster>,
   rawMonster: unknown,
@@ -80,9 +160,12 @@ function addMonster(
   const candidate: ComparableMonster = {
     internalId,
     name: stringValue(item.name) || '中文名称未找到',
+    isSpecialMonster: item.isSpecialMonster === true,
+    level: stringValue(item.level),
     health: stringValue(item.health),
     armorType: stringValue(item.armorType),
     armorValue: stringValue(item.armorValue),
+    moveSpeed: stringValue(item.moveSpeed),
     attacks: attacks(item.attackForms),
     waves: new Set(waveNumbers),
     dataScopes: new Set([scope]),
@@ -140,6 +223,58 @@ function monsterIndex(value: unknown): Map<string, ComparableMonster> {
     }
   }
   return result;
+}
+
+interface ComparableMonsterIndexes {
+  baseline: Map<string, ComparableMonster>;
+  current: Map<string, ComparableMonster>;
+  baselineRawTotal: number;
+  currentRawTotal: number;
+  absorbedBaselineInternalVariants: number;
+  absorbedCurrentInternalVariants: number;
+}
+
+function comparableMonsterIndexes(
+  baselineRepository: unknown,
+  currentRepository: unknown,
+): ComparableMonsterIndexes {
+  const baseline = monsterIndex(baselineRepository);
+  const current = monsterIndex(currentRepository);
+  const baselineRawTotal = baseline.size;
+  const currentRawTotal = current.size;
+  const merged = mergeCoWaveInternalVariants(baseline, current);
+  return {
+    baseline,
+    current,
+    baselineRawTotal,
+    currentRawTotal,
+    absorbedBaselineInternalVariants: merged.baseline,
+    absorbedCurrentInternalVariants: merged.current,
+  };
+}
+
+export interface MonsterComparisonCoverage {
+  baselineRawTotal: number;
+  currentRawTotal: number;
+  baselinePlayerTotal: number;
+  currentPlayerTotal: number;
+  absorbedBaselineInternalVariants: number;
+  absorbedCurrentInternalVariants: number;
+}
+
+export function buildMonsterComparisonCoverage(
+  baselineRepository: unknown,
+  currentRepository: unknown,
+): MonsterComparisonCoverage {
+  const indexes = comparableMonsterIndexes(baselineRepository, currentRepository);
+  return {
+    baselineRawTotal: indexes.baselineRawTotal,
+    currentRawTotal: indexes.currentRawTotal,
+    baselinePlayerTotal: indexes.baseline.size,
+    currentPlayerTotal: indexes.current.size,
+    absorbedBaselineInternalVariants: indexes.absorbedBaselineInternalVariants,
+    absorbedCurrentInternalVariants: indexes.absorbedCurrentInternalVariants,
+  };
 }
 
 function displayed(value: string): string {
@@ -222,8 +357,10 @@ export function buildMonsterComparisonReport(
   baselineRepository: unknown,
   currentRepository: unknown,
 ): MonsterComparisonReport {
-  const baseline = monsterIndex(baselineRepository);
-  const current = monsterIndex(currentRepository);
+  const { baseline, current } = comparableMonsterIndexes(
+    baselineRepository,
+    currentRepository,
+  );
   const allIds = [...new Set([...baseline.keys(), ...current.keys()])];
   const compared = allIds.map((internalId) => {
     const oldMonster = baseline.get(internalId);

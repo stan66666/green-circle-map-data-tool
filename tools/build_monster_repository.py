@@ -111,6 +111,7 @@ PET_TALENT_NAMES = {
 # not overridden. These rows were checked against Units\AbilityData.slk from the
 # local War3Patch.mpq used by this map. Keep only fields needed by the pet pool.
 BASE_ABILITY_DEFAULTS: dict[str, dict[str, str]] = {
+    "AHbh": {"DataC1": "25", "DataC2": "25", "DataC3": "25", "DataC4": "25"},
     "ANrf": {
         "DataE1": "5",
         "DataE2": "10",
@@ -166,6 +167,10 @@ BASE_ABILITY_DEFAULTS: dict[str, dict[str, str]] = {
         "DataD4": "0",
     },
 }
+
+# Native aliases can differ from their base code (Aihn cannot use items, AInv can).
+# Verified in the same archive; AbilityMetaData inv1-5 maps to DataA-E.
+NATIVE_ALIAS_DEFAULTS = {"Aihn": {"code": "AInv", "DataC1": "0"}}
 
 # Native ability damage classifications are hard-coded by Warcraft and cannot be
 # changed through object-data fields. The base-code bindings below were checked
@@ -299,6 +304,11 @@ W3A_FIELD_PREFIX = {
     "Hbh2": "DataB",
     "Hbh3": "DataC",
     "Hbh4": "DataD",
+    "inv1": "DataA",
+    "inv2": "DataB",
+    "inv3": "DataC",
+    "inv4": "DataD",
+    "inv5": "DataE",
     "Ocr1": "DataA",
     "Ocr2": "DataB",
     "Ocr3": "DataC",
@@ -948,6 +958,9 @@ def _merge_ability_rows(
     for ability_id, custom_row in ability_data.items():
         base_code = custom_row.get("code", "")
         row = deepcopy(base_defaults.get(base_code, {}))
+        alias_defaults = NATIVE_ALIAS_DEFAULTS.get(ability_id, {})
+        if alias_defaults.get("code") == base_code:
+            row.update(alias_defaults)
         row.update(custom_row)
         for field, values in w3a_mods.get(ability_id, {}).items():
             prefix = W3A_FIELD_PREFIX.get(field)
@@ -1086,6 +1099,12 @@ def _actual_ability_effect_text(row: dict[str, str]) -> str:
         return f"普通攻击额外增加{bonus}点伤害，并使目标护甲降低{data_b[0]}点，持续{durations[0] if durations else '未找到'}秒。"
     if code == "AHbh" and data_a and data_c:
         return f"{data_a[0]}%概率触发，额外造成{data_c[0]}点伤害并眩晕{durations[0] if durations else '未找到'}秒。"
+    if code == "AInv" and data_a:
+        parts = [f"物品栏容量{data_a[0]}格"]
+        for field, label in (("DataB1", "死亡掉落物品"), ("DataC1", "使用物品"), ("DataD1", "拾取物品"), ("DataE1", "丢弃物品")):
+            value = row.get(field, "")
+            parts.append(("允许" if value == "1" else "不允许" if value == "0" else "未找到是否允许") + label)
+        return "；".join(parts) + "。"
     if code == "AOcr" and data_a and data_b:
         return f"{data_a[0]}%概率造成{data_b[0]}倍普通攻击伤害。"
     if code == "AHtb" and data_a:
@@ -1275,7 +1294,7 @@ def _ability_detail(
         "durationText": _level_series(data, "Dur", "秒"),
         "targetText": "；".join(target_values),
         "scriptDamageEffects": damage_effects,
-        "needsManualReview": not bool(name and description and actual_effect),
+        "needsManualReview": not bool(name and description and actual_effect) or "未找到" in actual_effect,
         "sourceFile": (
             "Warcraft base ability defaults / Units__AbilityData.slk / "
             "war3map.w3a / war3map.j / Units__*AbilityStrings.txt"

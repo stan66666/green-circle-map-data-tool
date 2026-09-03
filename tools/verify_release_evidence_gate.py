@@ -139,16 +139,20 @@ def verify_report(report: dict[str, Any], baseline: dict[str, Any]) -> dict[str,
     }
 
 
-def verify_version_audit(path: Path) -> list[str]:
+def verify_version_audit(path: Path, baseline: dict[str, Any]) -> list[str]:
     report = read_json(path)
     summary = report.get("summary") or {}
+    expected_version_count = len(versions_for_group(baseline, "all"))
     failures: list[str] = []
     if summary.get("failureCount") != 0:
         failures.append(f"全版本对比审计 FAIL={summary.get('failureCount')}")
     if summary.get("warningCount") != 0:
         failures.append(f"全版本对比审计 WARNING={summary.get('warningCount')}")
-    if summary.get("mapVersionCount") != 15:
-        failures.append(f"全版本对比地图数量不是 15：{summary.get('mapVersionCount')}")
+    if summary.get("mapVersionCount") != expected_version_count:
+        failures.append(
+            "全版本对比地图数量不一致："
+            f"期望 {expected_version_count}，实际 {summary.get('mapVersionCount')}"
+        )
     if report.get("strongBanditCheck", {}).get("passed") is not True:
         failures.append("强盗领主新增回归检查未通过")
     return failures
@@ -177,8 +181,9 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    result = verify_report(read_json(args.report), read_json(args.baseline))
-    result["failures"].extend(verify_version_audit(args.version_audit))
+    baseline = read_json(args.baseline)
+    result = verify_report(read_json(args.report), baseline)
+    result["failures"].extend(verify_version_audit(args.version_audit, baseline))
     result["passed"] = not result["failures"]
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

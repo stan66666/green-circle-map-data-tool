@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "mapCount": 16,
+  "maps": [
+    {
+      "version": "V8.2.4",
+      "operations": 1453,
+      "roles": {
+        "configuration": 948,
+        "combat": 70,
+        "resource_cost": 244,
+        "learning": 191
+      },
+      "thunderCost": "一级 16点魔法；二级 32点魔法；三级 48点魔法；四级 96点魔法",
+      "sourceHashesVerified": 102,
+      "passed": true
+    },
+    {
+      "version": "V8.2.9",
+      "operations": 1453,
+      "roles": {
+        "configuration": 948,
+        "combat": 70,
+        "resource_cost": 244,
+        "learning": 191
+      },
+      "thunderCost": "一级 16点魔法；二级 32点魔法；三级 48点魔法；四级 96点魔法",
+      "sourceHashesVerified": 102,
+      "passed": true
+    },
+    {
+      "version": "V8.5.4",
+      "operations": 1602,
+      "roles": {
+        "configuration": 1055,
+        "combat": 88,
+        "resource_cost": 264,
+        "learning": 195
+      },
+      "thunderCost": "一级 16点魔法；二级 32点魔法；三级 48点魔法；四级 96点魔法",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.5.8",
+      "operations": 1598,
+      "roles": {
+        "configuration": 1053,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.6.5",
+      "operations": 1598,
+      "roles": {
+        "configuration": 1053,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.7.0",
+      "operations": 1598,
+      "roles": {
+        "configuration": 1053,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.7.1",
+      "operations": 1598,
+      "roles": {
+        "configuration": 1053,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.7.2",
+      "operations": 1598,
+      "roles": {
+        "configuration": 1053,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.7.3",
+      "operations": 1598,
+      "roles": {
+        "configuration": 1053,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.7.4",
+      "operations": 1598,
+      "roles": {
+        "configuration": 1053,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.7.5",
+      "operations": 1598,
+      "roles": {
+        "configuration": 1053,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.7.6",
+      "operations": 1603,
+      "roles": {
+        "configuration": 1058,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.7.7",
+      "operations": 1603,
+      "roles": {
+        "configuration": 1058,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.7.8",
+      "operations": 1603,
+      "roles": {
+        "configuration": 1058,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.7.9",
+      "operations": 1603,
+      "roles": {
+        "configuration": 1058,
+        "combat": 88,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "未找到",
+      "sourceHashesVerified": 105,
+      "passed": true
+    },
+    {
+      "version": "V8.8.1",
+      "operations": 1605,
+      "roles": {
+        "configuration": 1058,
+        "combat": 90,
+        "resource_cost": 262,
+        "learning": 195
+      },
+      "thunderCost": "0点魔法（用户确认）",
+      "sourceHashesVerified": 105,
+      "passed": true
+    }
+  ],
+  "historicalThunderBoundaryPending": true
+}

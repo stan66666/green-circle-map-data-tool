@@ -5,6 +5,7 @@ export interface MapArtifactCompleteness {
   skillText: boolean;
   skillValues: boolean;
   monsterData?: boolean;
+  factCoverage?: boolean;
 }
 
 export interface MapArtifactReviewSummary {
@@ -35,6 +36,7 @@ export interface MapArtifactManifest {
   schemaVersion: number;
   profileSchemaVersion: number;
   parserVersion: string;
+  commonFactBuilderVersion?: string;
   mapId: string;
   mapSha256: string;
   mapVersion?: string;
@@ -49,6 +51,9 @@ export interface MapArtifactManifest {
     monsters?: number;
     waves?: number;
     announcementEntries?: number;
+    commonFactEntities?: number;
+    commonFactRelations?: number;
+    commonFacts?: number;
   };
   completeness: MapArtifactCompleteness;
   review?: MapArtifactReviewSummary;

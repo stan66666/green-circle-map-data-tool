@@ -46,17 +46,9 @@ export function createDesktopApi(invoke: IpcInvoke): DesktopApi {
     },
     growthTowers: {
       list: (query) => invoke(ipcChannels.growthTowersList, query) as ReturnType<DesktopApi['growthTowers']['list']>,
-      get: (id) => invoke(ipcChannels.growthTowersGet, id) as ReturnType<DesktopApi['growthTowers']['get']>,
-      create: (input) => invoke(ipcChannels.growthTowersCreate, input) as ReturnType<DesktopApi['growthTowers']['create']>,
-      update: (id, input) => invoke(ipcChannels.growthTowersUpdate, { id, input }) as ReturnType<DesktopApi['growthTowers']['update']>,
-      delete: (id, confirmed) => invoke(ipcChannels.growthTowersDelete, { id, confirmed }) as ReturnType<DesktopApi['growthTowers']['delete']>,
     },
     heroTowers: {
       list: (query) => invoke(ipcChannels.heroTowersList, query) as ReturnType<DesktopApi['heroTowers']['list']>,
-      get: (id) => invoke(ipcChannels.heroTowersGet, id) as ReturnType<DesktopApi['heroTowers']['get']>,
-      create: (input) => invoke(ipcChannels.heroTowersCreate, input) as ReturnType<DesktopApi['heroTowers']['create']>,
-      update: (id, input) => invoke(ipcChannels.heroTowersUpdate, { id, input }) as ReturnType<DesktopApi['heroTowers']['update']>,
-      delete: (id, confirmed) => invoke(ipcChannels.heroTowersDelete, { id, confirmed }) as ReturnType<DesktopApi['heroTowers']['delete']>,
     },
     towerPlayerProfiles: {
       get: (input) =>

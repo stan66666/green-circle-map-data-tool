@@ -1,4 +1,5 @@
 export type InterfaceTheme = 'minimal' | 'anime' | 'technology';
+export type InterfaceMotionPreference = 'standard' | 'reduced';
 
 export interface InterfaceThemeOption {
   id: InterfaceTheme;
@@ -21,5 +22,24 @@ export const interfaceThemeOptions: InterfaceThemeOption[] = [
     id: 'technology',
     name: '科技风',
     description: '蓝橙全息中枢、HUD 诊断模块和动态扫描界面。',
+  },
+];
+
+export interface InterfaceMotionOption {
+  id: InterfaceMotionPreference;
+  name: string;
+  description: string;
+}
+
+export const interfaceMotionOptions: InterfaceMotionOption[] = [
+  {
+    id: 'standard',
+    name: '标准动效',
+    description: '使用完整的页面、控件和背景反馈，并自动遵循系统的减少动画设置。',
+  },
+  {
+    id: 'reduced',
+    name: '减弱动效',
+    description: '保留必要的状态变化，关闭位移、涟漪和持续动画。',
   },
 ];

@@ -293,6 +293,53 @@ describe('纯中文塔版本差异', () => {
     );
   });
 
+  it('共用天赋池的概率变化显示具体条目并合并重复天赋位', () => {
+    const moon = tower('h097', '月之女神');
+    const oldEffect = [
+      '[精灵一击]增加12%概率释放2次',
+      '[精灵一击]增加8%概率会召唤一道流星',
+      '[怒吼之箭]增加10%概率',
+      '[大地之力]增加4%几率伤害为无视护甲<上限5',
+      '[火焰之箭]增加2%概率',
+      '[火焰之箭]增加4%概率<上限5',
+    ].join('；');
+    const newEffect = oldEffect.replace(
+      '[大地之力]增加4%几率伤害为无视护甲',
+      '[大地之力]增加2%几率伤害为无视护甲',
+    );
+    const talentSkills = (effect: string, probability: string) => [1, 2, 3].map((slot) => ({
+      skill_key: `talent-${slot}`,
+      name: `天赋[${slot}]`,
+      fields: { effect, probability },
+    }));
+    const oldActual = actualTower('h097', '月之女神');
+    oldActual.skills = talentSkills(oldEffect, '12%；8%；10%；4%；2%');
+    const newActual = actualTower('h097', '月之女神');
+    newActual.skills = talentSkills(newEffect, '12%；8%；10%；2%；4%');
+
+    const report = compare(
+      profiles([moon]),
+      profiles([moon]),
+      manifest(),
+      evidence([oldActual]),
+      evidence([newActual]),
+    );
+    const probabilityChanges = report.towers[0].changes.filter((change) =>
+      /概率/u.test(change.field),
+    );
+
+    expect(probabilityChanges).toEqual([
+      expect.objectContaining({
+        skillName: '天赋[1、2、3]',
+        field: '具体概率',
+        oldValue: '大地之力：增加4%几率使伤害变为无视护甲（上限5）',
+        newValue: '大地之力：增加2%几率使伤害变为无视护甲（上限5）',
+        direction: 'nerf',
+      }),
+    ]);
+    expect(JSON.stringify(probabilityChanges)).not.toContain('12%；8%；10%');
+  });
+
   it('清理 Warcraft 显示标记后不产生虚假变化', () => {
     const oldTower = tower('h001', '火焰塔');
     const newTower = tower('h001', '火焰塔');

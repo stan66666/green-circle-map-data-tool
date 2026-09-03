@@ -24,6 +24,8 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from import_map_version import parse_w3a_ability_mods
+from skill_mechanisms import build_contract, extract_mechanisms
+from skill_source_decisions import apply_source_decisions
 
 EXCLUDED_HERO_TOWER_IDS = {"h02S"}
 BUILDER_CONTROL_ABILITY_IDS = {"A03C", "A04B", "A04C", "A04D", "A072"}
@@ -2142,6 +2144,64 @@ def _script_probability_values(text: str) -> list[str]:
     return values
 
 
+def _dynamic_attack_type_rules(script_text: str) -> dict[str, dict[str, Any]]:
+    functions = _jass_functions(script_text)
+    function_by_line = {row["line"]: name for name, function in functions.items() for row in function["lines"]}
+    attack_names = {"ATTACK_TYPE_MELEE": "普通", "ATTACK_TYPE_PIERCE": "穿刺", "ATTACK_TYPE_MAGIC": "魔法", "ATTACK_TYPE_CHAOS": "混乱"}
+    wrappers = {
+        name for name, function in functions.items()
+        if any("EXSetAbilityDataString(EXGetUnitAbility(" in row["text"] for row in function["lines"])
+    }
+    labels: dict[str, dict[str, Any]] = {}
+    damage_calls: list[tuple[list[str], int]] = []
+    tooltips: list[tuple[list[str], int]] = []
+    for function in functions.values():
+        rows = function["lines"]
+        for index, row in enumerate(rows):
+            line = row["text"].strip()
+            attack = re.fullmatch(r"set\s+(\w+)\s*=\s*(ATTACK_TYPE_\w+)", line)
+            if attack and index + 1 < len(rows):
+                label = re.fullmatch(r'set\s+(\w+)\s*=\s*"(普通|穿刺|魔法|混乱)"', rows[index + 1]["text"].strip())
+                if label and attack.group(2) in attack_names:
+                    bucket = labels.setdefault(label.group(1), {"variables": set(), "types": [], "lines": []})
+                    bucket["variables"].add(attack.group(1))
+                    actual_type = attack_names[attack.group(2)]
+                    if actual_type not in bucket["types"]:
+                        bucket["types"].append(actual_type)
+                    bucket["lines"].extend([row["line"], rows[index + 1]["line"]])
+            damage = _balanced_call_arguments(line, "UnitDamagePointLoc")
+            if damage:
+                args = split_arguments(damage)
+                if len(args) == 7:
+                    damage_calls.append((args, row["line"]))
+            call = re.match(r"call\s+(\w+)\(", line)
+            if call and call.group(1) in wrappers:
+                args = split_arguments(_balanced_call_arguments(line, call.group(1)))
+                if len(args) == 5 and args[3] == "218" and "造成" in args[4] and "伤害" in args[4]:
+                    tooltips.append((args, row["line"]))
+    result = {}
+    for tooltip, tooltip_line in tooltips:
+        ability_id = _rawcode_from_jass_literal(tooltip[1])
+        if not ability_id:
+            continue
+        expression = re.sub(r'"(?:[^"\\]|\\.)*"', "", tooltip[4])
+        for label, bucket in labels.items():
+            if len(bucket["variables"]) != 1 or not re.search(rf"\b{re.escape(label)}\b", expression):
+                continue
+            variable = next(iter(bucket["variables"]))
+            matches = [(args, line) for args, line in damage_calls if args[0] == tooltip[0] and args[5] == variable]
+            damage_types = list(dict.fromkeys(args[6] for args, _line in matches))
+            names = {"DAMAGE_TYPE_NORMAL": "普通伤害", "DAMAGE_TYPE_ENHANCED": "强化伤害"}
+            if not matches or any(value not in names for value in damage_types):
+                continue
+            result[ability_id] = {
+                "damage_type": "攻击类型按配置：" + "、".join(bucket["types"]) + "；伤害类型按配置：" + "、".join(names[value] for value in damage_types),
+                "_source_lines": list(dict.fromkeys(str(line) for line in [tooltip_line, *bucket["lines"], *(line for _args, line in matches)])),
+                "_execution_functions": list(dict.fromkeys(function_by_line[line] for _args, line in matches)),
+            }
+    return result
+
+
 def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
     """提取能稳定绑定技能 ID 的实际脚本数值，不保存或展示脚本代码。"""
 
@@ -2336,6 +2396,16 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
                     if ability_id.startswith("A") and ability_id not in ability_ids:
                         ability_ids.append(ability_id)
         if not ability_ids:
+            for row in related_rows:
+                for literal in re.findall(
+                    r"GetUnitAbilityLevelSwapped\(\s*(\$[0-9A-Fa-f]{8})\s*,"
+                    r"\s*GetAttacker\(\)\s*\)",
+                    row["text"],
+                ):
+                    ability_id = _rawcode_from_jass_literal(literal)
+                    if ability_id.startswith("A") and ability_id not in ability_ids:
+                        ability_ids.append(ability_id)
+        if not ability_ids:
             continue
 
         event = event_labels.get(str(registration.get("event", "")), "")
@@ -2369,6 +2439,14 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
                         line,
                     )
                 ]
+                branch_ids.extend(
+                    _rawcode_from_jass_literal(literal)
+                    for literal in re.findall(
+                        r"GetUnitAbilityLevelSwapped\(\s*(\$[0-9A-Fa-f]{8})\s*,"
+                        r"\s*GetAttacker\(\)\s*\)",
+                        line,
+                    )
+                )
                 branch_ids = [
                     ability_id
                     for ability_id in branch_ids
@@ -2395,6 +2473,19 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
                         else list(default_action_ids)
                     )
                 row_ability_ids = active_branch_ids
+                resource_call = _balanced_call_arguments(line, "SetPlayerStateBJ")
+                if resource_call:
+                    resource_args = split_arguments(resource_call)
+                    if len(resource_args) == 3 and resource_args[1] in {"PLAYER_STATE_RESOURCE_GOLD", "PLAYER_STATE_RESOURCE_LUMBER"}:
+                        getter = _balanced_call_arguments(resource_args[2], "GetPlayerState")
+                        getter_args = split_arguments(getter) if getter else []
+                        prefix = f"GetPlayerState({getter})"
+                        if getter_args == resource_args[:2] and resource_args[2].startswith(prefix):
+                            amount = re.fullmatch(r"\s*-\s*(\d+(?:\.\d*)?)\s*", resource_args[2][len(prefix):])
+                            if amount:
+                                unit = "金币" if resource_args[1].endswith("GOLD") else "木材"
+                                for ability_id in row_ability_ids:
+                                    add(ability_id, "resource_cost", f"脚本扣除{_plain_number(amount.group(1))}{unit}", row["line"])
                 unit_matches = [
                     *re.findall(
                         r"CreateNUnitsAtLoc(?:FacingLocBJ)?\(\s*\d+\s*,\s*(\$[0-9A-Fa-f]{8})",
@@ -2493,6 +2584,11 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
         result[ability_id] = {}
         for field, values in fields.items():
             result[ability_id][field] = values if field.startswith("_") else "；".join(values)
+    for ability_id, fields in _dynamic_attack_type_rules(script_text).items():
+        result.setdefault(ability_id, {})["damage_type"] = fields["damage_type"]
+        result[ability_id]["_execution_functions"] = fields["_execution_functions"]
+        source_lines = result[ability_id].setdefault("_source_lines", [])
+        source_lines.extend(line for line in fields["_source_lines"] if line not in source_lines)
     return result
 
 
@@ -2536,7 +2632,7 @@ def extract_duration(text: str) -> str:
     values: list[str] = []
     for match in re.finditer(
         r"((?:持续(?:时间)?(?:随机)?|眩晕(?:时间)?(?:为)?|晕眩(?:时间)?(?:为)?|减速|沉默|定身|禁锢|无敌|存在)"
-        r"\s*[0-9.]+(?:\s*[-至]\s*[0-9.]+)?\s*(?:秒|[sS]|波|次))",
+        r"(?:敌人|敌方单位|目标)?\s*[0-9.]+(?:\s*[-至]\s*[0-9.]+)?\s*(?:秒|[sS]|波|次))",
         clean_player_text(text),
     ):
         value = re.sub(r"\s+", "", match.group(1))
@@ -2619,12 +2715,12 @@ def extract_damage_formulas(text: str) -> list[str]:
                 not formula
                 or ("伤害" in formula and "最大伤害" not in formula)
                 or ":" in formula
-                or re.search(r"冷却|几率|概率|范围|持续|重置|减少|增加", formula)
+                or re.search(r"冷却|几率|概率|范围|持续|重置|减少|增加|眩晕|晕眩|沉默|禁锢", formula)
                 or not re.search(r"\d|力量|敏捷|智力|属性|攻击力|魔法值|技能等级", formula)
             ):
                 continue
             add(formula)
-        plain_clause = re.sub(r"\[[^\]]+\]", "", clause)
+        plain_clause = re.sub(r"\[[^\]]+\](?:\s*[*/]\s*[0-9.]+)?", "", clause)
         match = re.search(
             r"(?:造成|受到|伤害(?:值)?(?:为|：))\s*(?:每秒|一次|额外)?\s*"
             r"([^，。；]{1,60}?)(?:点)?(?:无视护甲)?(?:普通|穿刺|魔法|混乱|通用|强化)?伤害",
@@ -2702,7 +2798,7 @@ def extract_effects(text: str) -> list[str]:
         if not value:
             continue
         if re.search(
-            r"增加|减少|提升|降低|提高|恢复|召唤|分裂|传送|遣返|"
+            r"增加|减少|扣除|削减|提升|降低|提高|恢复|召唤|分裂|传送|遣返|"
             r"眩晕|晕眩|减速|沉默|定身|禁锢|切换|重置|锁定|"
             r"吸收|复制|偷取|变身|获得|失效|无视护甲|"
             r"\d+(?:\.\d+)?倍(?:攻速|攻击速度)|"
@@ -2734,6 +2830,17 @@ def _level_values(
     return "；".join(
         f"{chinese_ordinal(level)}级 {value}{unit}" for level, value in rows
     )
+
+
+def _ability_targets(raw_fields: dict[str, Any]) -> str:
+    targets = {
+        key: value for key, value in raw_fields.items()
+        if re.fullmatch(r"targs\d+", key, flags=re.IGNORECASE)
+        and str(value).strip() not in {"", "_", "-"}
+    }
+    leveled = _level_values(targets, ("targs",))
+    legacy = _actual_value(raw_fields.get("targs"))
+    return clean_player_text(leveled or (legacy if legacy not in {"_", "-"} else ""))
 
 
 def _plain_number(value: Any) -> str:
@@ -3154,10 +3261,13 @@ def _actual_skill_fields(
             ("resource_cost", _level_values(ability_raw_fields, ("Cost", "Mana"), "点魔法")),
             ("duration", _level_values(ability_raw_fields, ("Dur", "HeroDur"), "秒")),
             ("range", _level_values(ability_raw_fields, ("Rng", "Area"))),
-            ("targets", _actual_value(ability_raw_fields.get("targs"))),
+            ("targets", _ability_targets(ability_raw_fields)),
         ):
             if value:
-                normalized = clean_player_text(value) if field == "targets" else value
+                normalized = (
+                    f"对象目标过滤（不代表脚本伤害目标）：{clean_player_text(value)}"
+                    if field == "targets" else value
+                )
                 _store_actual_field(fields, prefix, field, normalized, False)
                 object_candidates.setdefault(field, []).append(
                     (ability_index, normalized)
@@ -3201,6 +3311,12 @@ def _actual_skill_fields(
     for field, candidates in object_candidates.items():
         if field in script_resolved_fields:
             continue
+        # A secondary native ability is a component, not the main skill's formula.
+        if field == "damage" and ability_ids and all(index > 0 for index, _value in candidates):
+            primary_damage = _actual_value(fields.get(f"ability:{ability_ids[0]}:damage"))
+            if primary_damage:
+                fields[field] = primary_damage
+                continue
         if _actual_value(fields.get(field)) and field not in {"damage", "probability"}:
             continue
         if field in {"damage", "probability"}:
@@ -3789,6 +3905,7 @@ def _actual_tower_evidence(
                 "skill_key": skill_key,
                 "name": skill.get("name") or UNKNOWN,
                 "fields": fields,
+                "mechanism_contract": build_contract(source_ids, unit_catalog.get("skill_mechanisms") or {}),
                 "sources": _actual_skill_source_refs(
                     source_ids,
                     source_lookup,
@@ -3798,11 +3915,19 @@ def _actual_tower_evidence(
                 ),
             }
         )
+    runtime_functions = list(dict.fromkeys(
+        name for skill in skills
+        for name in script_rule_fields.get(skill["skill_key"], {}).get("_execution_functions", [])
+    ))
     return {
         "tower_key": str(tower.get("tower_id", "")),
         "tower_name": tower.get("tower_name") or UNKNOWN,
         "fields": dict(sorted(tower_fields.items())),
         "skills": skills,
+        "runtime_mechanisms": [
+            item for name in runtime_functions
+            for item in (unit_catalog.get("skill_mechanisms") or {}).get(f"runtime:{name}", [])
+        ],
     }
 
 
@@ -3818,6 +3943,24 @@ ACTUAL_SKILL_FIELDS = (
     "resource_cost",
     "targets",
 )
+
+ACTUAL_SKILL_FIELD_LABELS = {
+    "effect": "技能效果",
+    "damage": "伤害数值",
+    "damage_type": "伤害类型",
+    "cooldown": "冷却时间",
+    "range": "作用范围",
+    "probability": "触发概率",
+    "trigger": "触发条件",
+    "duration": "持续时间",
+    "resource_cost": "资源消耗",
+    "targets": "作用目标",
+}
+
+
+def _missing_field_review_note(field: str) -> str:
+    label = ACTUAL_SKILL_FIELD_LABELS.get(field, field)
+    return f"未解析到地图来源中的“{label}”实际值；当前技能说明仅证明该字段应存在，不能据此猜测数值。"
 
 
 def expected_actual_fields(descriptions: list[str]) -> list[str]:
@@ -3884,7 +4027,7 @@ def expected_actual_fields(descriptions: list[str]) -> list[str]:
     ):
         expected.add("targets")
     if re.search(
-        r"增加|减少|提升|降低|切换|召唤|晕眩|减速|传送|遣返|弹射|"
+        r"增加|减少|扣除|削减|提升|降低|切换|召唤|晕眩|减速|传送|遣返|弹射|"
         r"吸收|复制|偷取|重置|锁定|变身|获得|失效",
         text,
     ):
@@ -3985,6 +4128,7 @@ def _tower_database_module(
             for value in actual_data.values()
             if "来源冲突，需人工核对" in str(value)
         ]
+        review_notes.extend(_missing_field_review_note(field) for field in missing_fields)
         record = {
             "skill_id": skill_key,
             "name": profile_skill.get("name") or actual.get("name") or UNKNOWN,
@@ -4001,11 +4145,13 @@ def _tower_database_module(
             "related_units": _related_unit_records(fields),
             "sources": actual.get("sources") or [],
             "comparison_fields": dict(sorted(fields.items())),
+            "mechanism_contract": actual.get("mechanism_contract") or {"schemaVersion": 1, "roles": ["unclassified"], "mechanisms": [], "coverage": "unresolved"},
         }
         if profile_skill.get("detail_rows"):
             record["detail_rows"] = profile_skill["detail_rows"]
         if profile_skill.get("five_element_branches"):
             record["five_element_branches"] = profile_skill["five_element_branches"]
+        apply_source_decisions(record, str(profile.get("tower_id", "")), map_sha256, _object_damage_evidence)
         skills.append(record)
     return {
         "schema_version": 2,
@@ -4018,6 +4164,7 @@ def _tower_database_module(
             or ("英雄塔" if category == "hero" else "成长塔"),
             "stats": profile.get("stats") or {},
             "actual_fields": dict(sorted((evidence.get("fields") or {}).items())),
+            "runtime_mechanisms": evidence.get("runtime_mechanisms") or [],
         },
         "skills": skills,
     }
@@ -4134,6 +4281,10 @@ def build_modules(
         else ""
     )
     script_rule_fields = extract_script_rule_fields(script_text)
+    unit_catalog["skill_mechanisms"] = extract_mechanisms(
+        script_text, _jass_functions, split_arguments, _balanced_call_arguments,
+        shared_functions={name for fields in script_rule_fields.values() for name in fields.get("_execution_functions", [])},
+    )
     fumo_family_details = extract_fumo_family_summon_details(
         script_text,
         unit_catalog,

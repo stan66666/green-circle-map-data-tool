@@ -150,7 +150,11 @@ html[data-theme='technology'] #root,
   background: rgb(4 15 27 / 64%);
   border-color: transparent;
   clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  transition:
+    color var(--motion-duration-fast) var(--motion-ease-standard),
+    background-color var(--motion-duration-base) var(--motion-ease-standard),
+    border-color var(--motion-duration-base) var(--motion-ease-standard),
+    transform var(--motion-duration-fast) var(--motion-ease-standard);
 }
 
 .theme-technology .nav-button:nth-of-type(3n + 1) svg {
@@ -746,7 +750,7 @@ html[data-theme='technology'] .player-profile-dialog .skill-level-switch button.
     center,
     center,
     calc(50% + var(--tech-parallax-x, 0px)) calc(50% + var(--tech-parallax-y, 0px));
-  transition: background-position 180ms ease-out;
+  transition: background-position var(--motion-duration-base) var(--motion-ease-standard);
 }
 
 .theme-technology .main-content::before {
@@ -770,7 +774,7 @@ html[data-theme='technology'] .player-profile-dialog .skill-level-switch button.
   opacity: 0.48;
   filter: drop-shadow(0 0 18px rgb(56 216 255 / 20%));
   transform: translate(var(--tech-parallax-x, 0), var(--tech-parallax-y, 0));
-  transition: transform 180ms ease-out;
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard);
 }
 
 .technology-command-orbit::before,
@@ -1072,7 +1076,10 @@ html[data-theme='technology'] .player-profile-dialog .skill-level-switch button.
   background-image: linear-gradient(110deg, transparent 0 34%, rgb(56 216 255 / 11%) 44%, rgb(255 77 166 / 12%) 51%, transparent 62%);
   background-position: 160% 0;
   background-size: 260% 100%;
-  transition: background-position 320ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  transition:
+    background-position var(--motion-duration-slow) var(--motion-ease-standard),
+    border-color var(--motion-duration-base) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-panel) var(--motion-ease-standard);
 }
 
 .theme-technology :is(.button-primary, .tower-profile-button):hover:not(:disabled) {

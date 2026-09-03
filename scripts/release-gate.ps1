@@ -113,6 +113,11 @@ try {
         Invoke-NativeGateStep -Name "Python 全部测试" -Executable "python" -Arguments $arguments
         $arguments = @("run", "audit:version-data")
         Invoke-NativeGateStep -Name "全版本正反向对比审计" -Executable "npm.cmd" -Arguments $arguments
+        $arguments = @(
+            "run", "audit:common-facts", "--",
+            "--output", (Join-Path $reportRoot "common-fact-release-$timestamp.json")
+        )
+        Invoke-NativeGateStep -Name "公共事实全版本防漏审计" -Executable "npm.cmd" -Arguments $arguments
         New-Item -ItemType Directory -Path $auditRoot -Force | Out-Null
         $arguments = @(
             "tools/audit_project_data_completeness.py", "--output-dir", $auditRoot

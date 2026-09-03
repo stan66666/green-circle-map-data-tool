@@ -86,6 +86,7 @@ class CategoryAudit:
     expected_damage_type_count: int = 0
     missing_damage_type_count: int = 0
     manual_review_count: int = 0
+    manual_review_missing_note_count: int = 0
     map_hash_mismatch_count: int = 0
     anomalies: list[dict[str, Any]] = field(default_factory=list)
 
@@ -109,6 +110,7 @@ class CategoryAudit:
             "expectedDamageTypeCount": self.expected_damage_type_count,
             "missingDamageTypeCount": self.missing_damage_type_count,
             "manualReviewCount": self.manual_review_count,
+            "manualReviewMissingNoteCount": self.manual_review_missing_note_count,
             "mapHashMismatchCount": self.map_hash_mismatch_count,
             "anomalies": self.anomalies,
         }
@@ -195,6 +197,19 @@ def audit_tower_category(
                 )
             if skill.get("needs_manual_review"):
                 result.manual_review_count += 1
+                review_notes = skill.get("review_notes") or []
+                if not any(clean_text(note) for note in review_notes):
+                    result.manual_review_missing_note_count += 1
+                    result.anomalies.append(
+                        {
+                            "severity": "FAIL",
+                            "kind": "manual_review_without_reason",
+                            "towerId": tower_id,
+                            "towerName": tower_name,
+                            "skillId": skill_id,
+                            "skillName": skill_name,
+                        }
+                    )
 
             if "damage" in expected:
                 result.expected_damage_count += 1

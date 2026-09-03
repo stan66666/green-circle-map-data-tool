@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 import tempfile
 import unittest
@@ -223,16 +224,69 @@ class GeneratePlayerSkillDbTests(unittest.TestCase):
         self.assertNotIn("UnitDamage", text)
 
     def test_build_database_from_current_fixture(self):
-        current_dir = ROOT / "data" / "current"
-        if not (current_dir / "hero_skill_text" / "tower_skill_profiles").exists():
-            self.skipTest("current hero profiles are not available")
         with tempfile.TemporaryDirectory() as tmp:
-            database = generator.build_database(current_dir, Path(tmp))
+            root = Path(tmp)
+            current_dir = root / "current"
+            profile_dir = (
+                current_dir
+                / "hero_skill_text"
+                / "tower_skill_profiles"
+                / "h001_test"
+            )
+            raw_dir = current_dir / "raw"
+            skill_text_dir = current_dir / "skill_text_descriptions"
+            profile_dir.mkdir(parents=True)
+            raw_dir.mkdir(parents=True)
+            skill_text_dir.mkdir(parents=True)
+            (profile_dir / "skill_profile.json").write_text(
+                json.dumps(
+                    {
+                        "version": "fixture",
+                        "tower_id": "h001",
+                        "tower_name": "测试英雄塔",
+                        "child_ability_ids": ["A001"],
+                        "learned_ability_ids": [],
+                        "child_abilities": [
+                            {
+                                "ability_id": "A001",
+                                "ability_name": "测试技能",
+                                "description": "造成100点魔法伤害。",
+                                "raw_fields": {},
+                            }
+                        ],
+                        "confidence": "high",
+                        "needs_manual_review": False,
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            (raw_dir / "Units__CampaignUnitStrings.txt").write_text(
+                "[h001]\nName=测试英雄塔\nTip=测试提示\nUbertip=测试说明\n",
+                encoding="utf-8",
+            )
+            (raw_dir / "war3map.j").write_text("", encoding="utf-8")
+            (
+                skill_text_dir / "地图技能文字描述库.csv"
+            ).write_text(
+                "ability_id,field,text,source_file,source_line,is_dynamic\n"
+                "A001,ubertip,造成100点魔法伤害。,fixture.txt,1,否\n",
+                encoding="utf-8",
+            )
+            output_dir = root / "output"
 
-            self.assertGreaterEqual(database["tower_count"], 1)
-            self.assertGreaterEqual(database["skill_count"], 1)
-            self.assertTrue((Path(tmp) / "hero_tower_player_skill_db.json").exists())
-            self.assertTrue((Path(tmp) / "hero_tower_player_skill_descriptions.md").exists())
+            database = generator.build_database(current_dir, output_dir)
+
+            self.assertEqual(database["tower_count"], 1)
+            self.assertEqual(database["skill_count"], 1)
+            self.assertEqual(
+                database["towers"][0]["skills"][0]["game_prompt"],
+                "造成100点魔法伤害。",
+            )
+            self.assertTrue((output_dir / "hero_tower_player_skill_db.json").exists())
+            self.assertTrue(
+                (output_dir / "hero_tower_player_skill_descriptions.md").exists()
+            )
 
 
 if __name__ == "__main__":

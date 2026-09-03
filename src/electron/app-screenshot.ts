@@ -142,7 +142,7 @@ export function parseScreenshotRequest(
     route: routeValue,
     outputPath: path.resolve(workingDirectory, outputValue),
     waitText,
-    timeoutMs: 15_000,
+    timeoutMs: runComparison ? 45_000 : 15_000,
     openFirstTowerProfile,
     ...(runComparison ? { runComparison: true } : {}),
     ...(runHomeGame ? { runHomeGame: true } : {}),

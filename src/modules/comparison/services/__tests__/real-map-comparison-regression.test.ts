@@ -220,7 +220,8 @@ test('newest tower comparison and announcement keep one concise thunder effect r
 });
 
 describe('真实地图对比回归', () => {
-  it('所有版本都保留已核实英雄塔的完整中文技能', async () => {
+  it('样本版本使用当前解析器并保留已核实英雄塔的完整中文技能', async () => {
+    const parserConfig = await readJson<{ parserVersion: string }>(path.resolve('config/map-parser.json'));
     const expected = new Map<string, string[]>([
       ['h05Z', ['感化魔兽[需要消耗8木材]', '放逐随从', '选择技能[当前1]', '家族召唤']],
       ['h061', ['混乱[消耗14点敏捷]', '龙族[消耗8点力量]', '拷贝神技[消耗倍率乘90点智力]']],
@@ -241,7 +242,7 @@ describe('真实地图对比回归', () => {
 
     for (const mapId of Object.values(MAPS)) {
       const current = await artifact(mapId);
-      expect(current.manifest.parserVersion).toBe('37');
+      expect(current.manifest.parserVersion).toBe(parserConfig.parserVersion);
       for (const [towerId, skillNames] of expected) {
         const tower = current.profiles.hero_towers.find((item) => item.tower_id === towerId);
         expect(tower?.direct_only).toBe(false);
@@ -519,6 +520,27 @@ describe('真实地图对比回归', () => {
     expect(JSON.stringify(report)).not.toMatch(/n09J|monsterId|unitId|sourceLine/);
   });
 
+  it('V8.7.9 到 V8.8.1 把剑士强化分支显示为原怪物数值变化', async () => {
+    const report = buildMonsterComparisonReport(
+      await monsterRepository('5af54bd3-b387-4ed6-982d-5cc1d3e5d355'),
+      await monsterRepository('7961faf2-4336-4922-8a3f-540e8a8e1e68'),
+    );
+    const swordsmen = report.monsters.filter((monster) => monster.monsterName === '剑士');
+
+    expect(swordsmen).toHaveLength(1);
+    expect(swordsmen[0]).toMatchObject({
+      status: 'modified',
+      appearsInWaves: [9],
+      changes: [
+        { field: '攻击方式一攻击力', oldValue: '191-192', newValue: '191-192 / 1161-1162' },
+        { field: '攻击方式二攻击力', oldValue: '21-21', newValue: '21-21 / 481-481' },
+      ],
+    });
+    expect(report.monsters.some((monster) => (
+      monster.monsterName === '剑士' && monster.status === 'added'
+    ))).toBe(false);
+  });
+
   it('全部十二个版本的六十六组怪物对比都不会漏掉单边身份', async () => {
     const repositories = await Promise.all(ALL_VERSION_MAP_IDS.map(monsterRepository));
 
@@ -561,6 +583,49 @@ describe('真实地图对比回归', () => {
       modified: 0,
       unchanged: 207,
     });
+  });
+
+  it('V8.7.9 到 V8.8.1 显示渔人八种鱼人的攻击间隔加强', async () => {
+    const report = compare(
+      await artifact('5af54bd3-b387-4ed6-982d-5cc1d3e5d355'),
+      await artifact('7961faf2-4336-4922-8a3f-540e8a8e1e68'),
+    );
+    const fisher = report.towers.find((tower) => tower.towerName === '渔人');
+    const intervalChanges = fisher?.changes.filter((change) => (
+      change.field.endsWith('·攻击间隔')
+    ));
+
+    expect(fisher?.status).toBe('modified');
+    expect(intervalChanges).toHaveLength(8);
+    expect(intervalChanges).toEqual(expect.arrayContaining([
+      expect.objectContaining({ skillName: '甲', field: '甲·攻击间隔', oldValue: '1.6', newValue: '1.4' }),
+      expect.objectContaining({ skillName: '甲', field: '甲+·攻击间隔', oldValue: '1.6', newValue: '1.4' }),
+      expect.objectContaining({ skillName: '乙', field: '乙·攻击间隔', oldValue: '1.8', newValue: '1.6' }),
+      expect.objectContaining({ skillName: '乙', field: '乙+·攻击间隔', oldValue: '1.1', newValue: '1' }),
+      expect.objectContaining({ skillName: '丙', field: '丙·攻击间隔', oldValue: '1.8', newValue: '1.6' }),
+      expect.objectContaining({ skillName: '丙', field: '丙+·攻击间隔', oldValue: '1.1', newValue: '1' }),
+      expect.objectContaining({ skillName: '丁', field: '丁·攻击间隔', oldValue: '2.2', newValue: '2' }),
+      expect.objectContaining({ skillName: '丁', field: '丁+·攻击间隔', oldValue: '1.5', newValue: '1.4' }),
+    ]));
+  });
+
+  it('V8.7.9 到 V8.8.1 明确显示月之女神具体哪条天赋概率降低', async () => {
+    const report = compare(
+      await artifact('5af54bd3-b387-4ed6-982d-5cc1d3e5d355'),
+      await artifact('7961faf2-4336-4922-8a3f-540e8a8e1e68'),
+    );
+    const moon = report.towers.find((tower) => tower.towerName === '月之女神');
+    const probabilityChanges = moon?.changes.filter((change) => /概率/u.test(change.field));
+
+    expect(probabilityChanges).toEqual([
+      expect.objectContaining({
+        skillName: '天赋[1、2、3]',
+        field: '具体概率',
+        oldValue: '大地之力：增加4%几率使伤害变为无视护甲（上限5）',
+        newValue: '大地之力：增加2%几率使伤害变为无视护甲（上限5）',
+        direction: 'nerf',
+      }),
+    ]);
   });
 
 });

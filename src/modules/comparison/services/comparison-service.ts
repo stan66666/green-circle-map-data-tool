@@ -4,6 +4,7 @@ import path from 'node:path';
 
 import type { MapDeletionScope, MapRecord } from '@/modules/maps/types/map.js';
 import { ClassifiedTowerService } from '@/modules/classified-towers/services/classified-tower-service.js';
+import type { CommonFactLayerDocument } from '@/shared/types/common-fact-layer.js';
 import type {
   ActualMapEvidenceDocument,
   ActualTowerEvidence,
@@ -23,6 +24,11 @@ import { buildMonsterComparisonReport } from './monster-comparison-service.js';
 import { buildTowerComparisonReport } from './tower-comparison-service.js';
 import { buildAnnouncementAudit } from './announcement-audit-service.js';
 import { buildClassifiedTowerComparisonReport } from './classified-tower-comparison-service.js';
+import {
+  buildCommonFactComparisonReport,
+  createCommonFactLayerReader,
+} from './common-fact-comparison-service.js';
+import { buildCommonFactDomainCoverage } from './common-fact-domain-adapter.js';
 
 interface FreshMonsterRepositoryDocument {
   schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
@@ -203,6 +209,8 @@ function artifactPath(map: MapRecord, ...segments: string[]): string {
 }
 
 export class ComparisonService {
+  private readonly readCommonFacts = createCommonFactLayerReader();
+
   constructor(private readonly dependencies: ComparisonServiceDependencies) {}
 
   async listComparableMaps(): Promise<ComparableMapOption[]> {
@@ -217,49 +225,55 @@ export class ComparisonService {
     const latestActiveMapId = maps.find(
       (map) => map.deletedAt === null && (map.dataRole ?? 'user') === 'user',
     )?.id ?? null;
-    return Promise.all(
-      maps.map(async (map) => {
-        const manifest = asManifest(
-          await readJson(artifactPath(map, 'manifest.json')),
-        );
-        const matches =
-          manifest?.mapId === map.id && manifest.mapSha256 === map.fileHash;
-        let status: ComparableMapOption['status'] = 'not_parsed';
-        let parsedAt: string | null = null;
-        if (matches) {
-          try {
-            await this.assertMapReadyForComparison(map);
-            status = manifest.status;
-            parsedAt = manifest.parsedAt;
-          } catch {
-            status = 'not_parsed';
-          }
+    const options: ComparableMapOption[] = [];
+    // A fact graph is large; keep version-list validation bounded in memory.
+    for (const map of maps) {
+      const manifest = asManifest(
+        await readJson(artifactPath(map, 'manifest.json')),
+      );
+      const matches =
+        manifest?.mapId === map.id && manifest.mapSha256 === map.fileHash;
+      let status: ComparableMapOption['status'] = 'not_parsed';
+      let parsedAt: string | null = null;
+      if (matches) {
+        try {
+          await this.assertMapReadyForComparison(map);
+          status = manifest.status;
+          parsedAt = manifest.parsedAt;
+        } catch {
+          status = 'not_parsed';
         }
-        if (status === 'not_parsed') {
-          status = persistedParseState(
-            await readJson(path.join(map.dataDirectory, 'parse-status.json')),
-          ) ?? status;
-        }
-        return {
-          mapId: map.id,
-          mapName: map.dataRole === 'baseline' ? '内置数据基座' : map.name,
-          version: map.version,
-          fileModifiedAt: map.fileModifiedAt,
-          isLatest: map.id === latestActiveMapId && map.fileModifiedAt !== null,
-          isArchived: map.deletedAt !== null,
-          status,
-          parsedAt,
-          isInternalBaseline: map.dataRole === 'baseline',
-        };
-      }),
-    );
+      }
+      if (status === 'not_parsed') {
+        status = persistedParseState(
+          await readJson(path.join(map.dataDirectory, 'parse-status.json')),
+        ) ?? status;
+      }
+      options.push({
+        mapId: map.id,
+        mapName: map.dataRole === 'baseline' ? '内置数据基座' : map.name,
+        version: map.version,
+        fileModifiedAt: map.fileModifiedAt,
+        isLatest: map.id === latestActiveMapId && map.fileModifiedAt !== null,
+        isArchived: map.deletedAt !== null,
+        status,
+        parsedAt,
+        isInternalBaseline: map.dataRole === 'baseline',
+      });
+    }
+    return options;
   }
 
   async assertMapReadyForComparison(map: MapRecord): Promise<void> {
+    await this.readComparableData(map);
+  }
+
+  private async readComparableData(map: MapRecord) {
     try {
-      await this.readReadyArtifact(map);
-      await new ClassifiedTowerService(this.dependencies.repository)
+      const artifact = await this.readReadyArtifact(map);
+      const classifiedTowers = await new ClassifiedTowerService(this.dependencies.repository)
         .getComparableMapData(map.id);
+      return { artifact, classifiedTowers };
     } catch (error) {
       if (error instanceof ComparisonDataError) throw error;
       throw new ComparisonDataError(
@@ -284,12 +298,12 @@ export class ComparisonService {
       throw new Error('选择的地图不存在');
     }
 
-    await Promise.all([
-      this.assertMapReadyForComparison(baselineMap),
-      this.assertMapReadyForComparison(currentMap),
+    const [baselineData, currentData] = await Promise.all([
+      this.readComparableData(baselineMap),
+      this.readComparableData(currentMap),
     ]);
-    const baselineArtifact = await this.readReadyArtifact(baselineMap);
-    const currentArtifact = await this.readReadyArtifact(currentMap);
+    const baselineArtifact = baselineData.artifact;
+    const currentArtifact = currentData.artifact;
     const towerReport = buildTowerComparisonReport({
       baselineLabel: `${baselineMap.name} ${baselineMap.version}`.trim(),
       currentLabel: `${currentMap.name} ${currentMap.version}`.trim(),
@@ -304,16 +318,9 @@ export class ComparisonService {
       baselineArtifact.monsters,
       currentArtifact.monsters,
     );
-    const classifiedTowerService = new ClassifiedTowerService(
-      this.dependencies.repository,
-    );
-    const [baselineClassifiedTowers, currentClassifiedTowers] = await Promise.all([
-      classifiedTowerService.getComparableMapData(baselineMap.id),
-      classifiedTowerService.getComparableMapData(currentMap.id),
-    ]);
     const classifiedTowerReport = buildClassifiedTowerComparisonReport(
-      baselineClassifiedTowers,
-      currentClassifiedTowers,
+      baselineData.classifiedTowers,
+      currentData.classifiedTowers,
     );
     const announcementAudit = buildAnnouncementAudit({
       announcement: currentArtifact.announcement,
@@ -327,6 +334,18 @@ export class ComparisonService {
         currentMap.id,
       ),
     });
+    const commonFactComparison = buildCommonFactComparisonReport(
+      baselineArtifact.commonFacts,
+      currentArtifact.commonFacts,
+    );
+    const commonFactDomainCoverage = buildCommonFactDomainCoverage({
+      baseline: baselineArtifact.commonFacts,
+      current: currentArtifact.commonFacts,
+      commonReport: commonFactComparison,
+      towerReport,
+      classifiedTowerReport,
+      monsterReport,
+    });
     return {
       ...towerReport,
       monsterSummary: monsterReport.summary,
@@ -334,6 +353,8 @@ export class ComparisonService {
       classifiedTowerSummary: classifiedTowerReport.summary,
       classifiedTowers: classifiedTowerReport.towers,
       announcementAudit,
+      commonFactComparison,
+      commonFactDomainCoverage,
     };
   }
 
@@ -343,6 +364,7 @@ export class ComparisonService {
     evidence: ActualMapEvidenceDocument;
     monsters: FreshMonsterRepositoryDocument;
     announcement: UpdateAnnouncementDocument | null;
+    commonFacts: CommonFactLayerDocument | null;
   }> {
     const manifest = asManifest(
       await readJson(artifactPath(map, 'manifest.json')),
@@ -409,7 +431,27 @@ export class ComparisonService {
         '地图解析数据尚不完整，暂时不能进行正式对比',
       );
     }
-    return { manifest, profiles, evidence, monsters, announcement };
+    let commonFacts: CommonFactLayerDocument | null;
+    try {
+      commonFacts = await this.readCommonFacts(
+        artifactPath(map),
+        map.fileHash,
+      );
+    } catch (error) {
+      throw new ComparisonDataError(
+        map.id,
+        map.version || map.name,
+        `公共事实差异层校验失败：${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+    if (manifest.completeness.factCoverage && !commonFacts) {
+      throw new ComparisonDataError(
+        map.id,
+        map.version || map.name,
+        '地图声明具备公共事实差异层，但对应工件缺失',
+      );
+    }
+    return { manifest, profiles, evidence, monsters, announcement, commonFacts };
   }
 
   private async readTowerDatabase(

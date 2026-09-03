@@ -27,9 +27,10 @@ if str(TOOL_ROOT) not in sys.path:
     sys.path.insert(0, str(TOOL_ROOT))
 
 
-PARSER_VERSION = "37"
+PARSER_VERSION = "42"
 PROFILE_SCHEMA_VERSION = 4
 TOWER_DATABASE_SCHEMA_VERSION = 2
+COMMON_FACT_BUILDER_VERSION = "5"
 REQUIRED_RAW_FILES = (
     "war3map.j",
     "Units__AbilityData.slk",
@@ -527,6 +528,7 @@ def run_extraction_pipeline(
     player_modules = _load_tool("build_player_tower_modules")
     monster_repository = _load_tool("build_monster_repository")
     pet_repository = _load_tool("build_pet_repository")
+    common_fact_layer = _load_tool("build_common_fact_layer")
     announcement_extractor = _load_tool("extract_update_announcement")
 
     working_root = artifact_root.parent / "working"
@@ -565,6 +567,11 @@ def run_extraction_pipeline(
         expected_sha256,
         artifact_root / "pets",
     )
+    common_fact_report = common_fact_layer.build_common_fact_layer(
+        artifact_root,
+        expected_sha256,
+        artifact_root / "common_facts",
+    )
     _copy_runtime_artifacts(version_dir, artifact_root)
     announcement_report = announcement_extractor.extract_update_announcement(
         artifact_root / "raw",
@@ -580,6 +587,9 @@ def run_extraction_pipeline(
 
     raw_names = {path.name for path in (artifact_root / "raw").glob("*") if path.is_file()}
     completeness = runtime_completeness(player_report, monster_report, raw_names)
+    completeness["factCoverage"] = bool(
+        common_fact_report.get("coverageComplete")
+    )
     report = {
         "hero_tower_count": int(player_report.get("hero_tower_count", 0)),
         "growth_tower_count": int(player_report.get("growth_tower_count", 0)),
@@ -601,6 +611,7 @@ def run_extraction_pipeline(
             "playerProfiles": player_report,
             "monsterRepository": monster_report,
             "petRepository": pet_report,
+            "commonFactLayer": common_fact_report,
             "updateAnnouncement": announcement_report,
             "unknownContent": review_report,
         },
@@ -674,6 +685,14 @@ def _audit_tower_database(
                 or not isinstance(module.get("skills"), list)
             ):
                 raise ValueError("塔数据仓库模块结构或身份不一致")
+            for skill in module.get("skills") or []:
+                if not isinstance(skill, dict):
+                    raise ValueError("塔数据仓库技能结构无效")
+                review_notes = skill.get("review_notes") or []
+                if skill.get("needs_manual_review") and not any(
+                    str(note).strip() for note in review_notes
+                ):
+                    raise ValueError("塔技能标记为需要人工核对，但缺少具体核对原因")
             actual_ids.append(tower_id)
         if actual_ids != expected_ids:
             raise ValueError("塔数据仓库与玩家塔清单不一致")
@@ -729,6 +748,34 @@ def audit_artifact(
         or not isinstance(pet_repository.get("pets"), list)
     ):
         raise ValueError("宠物数据仓库结构无效")
+
+    common_fact_report = (
+        (pipeline_report.get("pipeline") or {}).get("commonFactLayer")
+        if isinstance(pipeline_report.get("pipeline"), dict)
+        else None
+    )
+    if common_fact_report is not None:
+        common_fact_tool = _load_tool("build_common_fact_layer")
+        common_root = artifact_root / "common_facts"
+        common_manifest = read_json(common_root / "manifest.json")
+        graph_path = common_root / "common_fact_layer.json.gz"
+        if common_manifest is None or not graph_path.is_file():
+            raise ValueError("公共事实层工件缺失或格式无效")
+        if common_manifest.get("mapSha256") != expected_sha256:
+            raise ValueError("公共事实层对应的地图 SHA-256 不一致")
+        if common_manifest.get("graphFile") != graph_path.name:
+            raise ValueError("公共事实层压缩图路径无效")
+        if common_manifest.get("archiveSha256") != file_sha256(graph_path):
+            raise ValueError("公共事实层压缩图内容校验失败")
+        common_document = common_fact_tool.read_gzip_json(graph_path)
+        common_fact_tool.validate_document(common_document, expected_sha256)
+        graph_sha256 = hashlib.sha256(
+            common_fact_tool.canonical_json(common_document).encode("utf-8")
+        ).hexdigest()
+        if common_manifest.get("graphSha256") != graph_sha256:
+            raise ValueError("公共事实层解压内容校验失败")
+        if not common_manifest.get("sourceCoverageComplete"):
+            raise ValueError("公共事实层存在未交代的源工件")
 
     announcement_path = artifact_root / "announcements" / "update_announcement.json"
     announcement = read_json(announcement_path)
@@ -820,6 +867,16 @@ def audit_artifact(
             "skillValues": False,
             "monsterData": False,
         }
+    audit_completeness = {
+        "towerInventory": bool(completeness.get("towerInventory")),
+        "skillText": bool(completeness.get("skillText")),
+        "skillValues": bool(completeness.get("skillValues")),
+        "monsterData": bool(completeness.get("monsterData")),
+    }
+    if "factCoverage" in completeness:
+        audit_completeness["factCoverage"] = bool(
+            completeness.get("factCoverage")
+        )
     audit = {
         "heroTowerCount": len(hero_ids),
         "growthTowerCount": len(growth_ids),
@@ -831,12 +888,7 @@ def audit_artifact(
         "swordMasterInHero": False,
         "duplicateHeroTowerIds": 0,
         "duplicateGrowthTowerIds": 0,
-        "completeness": {
-            "towerInventory": bool(completeness.get("towerInventory")),
-            "skillText": bool(completeness.get("skillText")),
-            "skillValues": bool(completeness.get("skillValues")),
-            "monsterData": bool(completeness.get("monsterData")),
-        },
+        "completeness": audit_completeness,
     }
     write_json(artifact_root / "audit" / "integrity.json", audit)
     return audit
@@ -848,6 +900,7 @@ def _cache_matches(
     expected_sha256: str,
     parser_version: str,
     profile_schema_version: int,
+    common_fact_builder_version: str | None = None,
 ) -> bool:
     return bool(
         manifest
@@ -856,6 +909,10 @@ def _cache_matches(
         and manifest.get("mapSha256") == expected_sha256
         and manifest.get("parserVersion") == parser_version
         and manifest.get("profileSchemaVersion") == profile_schema_version
+        and (
+            common_fact_builder_version is None
+            or manifest.get("commonFactBuilderVersion") == common_fact_builder_version
+        )
     )
 
 
@@ -919,20 +976,15 @@ def _publish_artifact(staged_artifact: Path, final_artifact: Path) -> None:
             if backup.exists():
                 shutil.rmtree(backup)
         return
+    publication = final_artifact.parent / f".artifacts-publish-{uuid.uuid4().hex}"
     try:
-        try:
-            os.replace(staged_artifact, final_artifact)
-        except OSError:
-            shutil.copytree(staged_artifact, final_artifact)
-            shutil.rmtree(staged_artifact)
-    except BaseException:
-        if final_artifact.exists():
-            shutil.rmtree(final_artifact)
-        if had_previous and backup.exists() and not final_artifact.exists():
-            os.replace(backup, final_artifact)
-        raise
-    if backup.exists():
-        shutil.rmtree(backup)
+        # A moved Windows temp tree retains its private ACL. Create the published
+        # tree under the repository so it inherits the repository permissions.
+        shutil.copytree(staged_artifact, publication)
+        os.replace(publication, final_artifact)
+    finally:
+        if publication.exists():
+            shutil.rmtree(publication)
 
 
 def parse_registered_map(
@@ -966,6 +1018,7 @@ def parse_registered_map(
         actual_sha256,
         parser_version,
         profile_schema_version,
+        COMMON_FACT_BUILDER_VERSION if pipeline is run_extraction_pipeline else None,
     ):
         return {"cache_hit": True, "manifest": current_manifest}
 
@@ -1007,6 +1060,29 @@ def parse_registered_map(
         if version_match:
             map_version = f"V{version_match.group(1)}"
 
+        manifest_counts = {
+            "heroTowers": audit["heroTowerCount"],
+            "growthTowers": audit["growthTowerCount"],
+            "classifiedTowers": audit["classifiedTowerCount"],
+            "skills": audit["skillCount"],
+            "monsters": audit["monsterCount"],
+            "waves": audit["waveCount"],
+            "announcementEntries": audit["announcementEntryCount"],
+        }
+        common_fact_report = (
+            (pipeline_report.get("pipeline") or {}).get("commonFactLayer")
+            if isinstance(pipeline_report.get("pipeline"), dict)
+            else None
+        )
+        if isinstance(common_fact_report, dict):
+            manifest_counts.update(
+                {
+                    "commonFactEntities": int(common_fact_report.get("entities", 0)),
+                    "commonFactRelations": int(common_fact_report.get("relations", 0)),
+                    "commonFacts": int(common_fact_report.get("facts", 0)),
+                }
+            )
+
         manifest = {
             "schemaVersion": 1,
             "profileSchemaVersion": profile_schema_version,
@@ -1016,18 +1092,15 @@ def parse_registered_map(
             "sourceFile": map_path.name,
             "parsedAt": timestamp,
             "status": status,
-            "counts": {
-                "heroTowers": audit["heroTowerCount"],
-                "growthTowers": audit["growthTowerCount"],
-                "classifiedTowers": audit["classifiedTowerCount"],
-                "skills": audit["skillCount"],
-                "monsters": audit["monsterCount"],
-                "waves": audit["waveCount"],
-                "announcementEntries": audit["announcementEntryCount"],
-            },
+            "counts": manifest_counts,
             "completeness": completeness,
             "review": review.get("summary", {}),
         }
+        if isinstance(common_fact_report, dict):
+            manifest["commonFactBuilderVersion"] = str(
+                common_fact_report.get("builderVersion")
+                or COMMON_FACT_BUILDER_VERSION
+            )
         if map_version:
             manifest["mapVersion"] = map_version
         write_json(staged_artifact / "manifest.json", manifest)

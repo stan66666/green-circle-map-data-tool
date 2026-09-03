@@ -28,6 +28,8 @@ $runtimeToolNames = @(
     $runtimeModules
     "analyze_w3x"
     "extract_tower_profiles"
+    "skill_mechanisms"
+    "skill_source_decisions"
 ) | Sort-Object -Unique
 foreach ($runtimeToolName in $runtimeToolNames) {
     $runtimeToolPath = Join-Path $toolsRoot "$runtimeToolName.py"

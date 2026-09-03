@@ -93,7 +93,7 @@ describe('Electron 应用内截图', () => {
         ],
         'C:\\project',
       ),
-    ).toMatchObject({ route: 'comparison', runComparison: true });
+    ).toMatchObject({ route: 'comparison', runComparison: true, timeoutMs: 45_000 });
     expect(() =>
       parseScreenshotRequest(
         [

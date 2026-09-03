@@ -84,6 +84,39 @@ class ProjectDataCompletenessAuditTests(unittest.TestCase):
             },
         )
 
+    def test_manual_review_without_reason_is_a_failure(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            folder = Path(temp_dir)
+            module = {
+                "map_sha256": "abc",
+                "tower": {"tower_id": "h001", "tower_name": "测试塔"},
+                "skills": [
+                    {
+                        "skill_id": "A001",
+                        "name": "待核对技能",
+                        "descriptions": ["需要消耗魔法。"],
+                        "expected_fields": ["resource_cost"],
+                        "actual_data": {"resource_cost": "未找到"},
+                        "sources": [{"source_file": "ability.txt", "source_line": 10}],
+                        "needs_manual_review": True,
+                        "review_notes": [],
+                    }
+                ],
+            }
+            (folder / "h001.json").write_text(
+                json.dumps(module, ensure_ascii=False), encoding="utf-8"
+            )
+
+            result = AUDIT.audit_tower_category(folder, "hero", "abc")
+
+            self.assertEqual(result.manual_review_missing_note_count, 1)
+            self.assertTrue(
+                any(
+                    issue["kind"] == "manual_review_without_reason"
+                    and issue["severity"] == "FAIL"
+                    for issue in result.anomalies
+                )
+            )
     def test_classified_numeric_damage_without_structured_value_is_confirmed_gap(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             folder = Path(temp_dir)

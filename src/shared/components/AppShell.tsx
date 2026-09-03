@@ -16,6 +16,7 @@ interface AppShellProps {
 
 export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
   const theme = useInterfaceSettingsStore((state) => state.theme);
+  const motionPreference = useInterfaceSettingsStore((state) => state.motionPreference);
   const summary = useMapsStore((state) => state.summary);
   const loading = useMapsStore((state) => state.loading);
   const latestMap = summary?.recentMaps[0];
@@ -43,7 +44,11 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
     });
 
   return (
-    <div className={`app-shell route-${activeRoute} theme-${theme}`} data-theme={theme}>
+    <div
+      className={`app-shell route-${activeRoute} theme-${theme}`}
+      data-motion={motionPreference}
+      data-theme={theme}
+    >
       <aside className="sidebar">
         <div className="brand">
           <span className="brand-mark" aria-hidden="true">
@@ -119,7 +124,11 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
           </div>
         </header>
         <main className="main-content">
-          <ThemeMotionLayer activeRoute={activeRoute} theme={theme} />
+          <ThemeMotionLayer
+            activeRoute={activeRoute}
+            motionPreference={motionPreference}
+            theme={theme}
+          />
           {theme === 'technology' && (
             <TechnologyCommandLayer />
           )}

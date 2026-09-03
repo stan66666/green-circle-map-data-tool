@@ -87,5 +87,7 @@ describe('预加载桥接', () => {
     expect(Object.keys(api.monsters)).toEqual(['listMaps', 'getMapData']);
     expect(Object.keys(api.pets)).toEqual(['listMaps', 'getMapData']);
     expect(Object.keys(api.classifiedTowers)).toEqual(['listMaps', 'getMapData']);
+    expect(Object.keys(api.growthTowers)).toEqual(['list']);
+    expect(Object.keys(api.heroTowers)).toEqual(['list']);
   });
 });

@@ -13,7 +13,10 @@ import { DatabaseSync } from 'node:sqlite';
 import { ClassifiedTowerService } from '../../src/modules/classified-towers/services/classified-tower-service.js';
 import { buildClassifiedTowerComparisonReport } from '../../src/modules/comparison/services/classified-tower-comparison-service.js';
 import { ComparisonService } from '../../src/modules/comparison/services/comparison-service.js';
-import { buildMonsterComparisonReport } from '../../src/modules/comparison/services/monster-comparison-service.js';
+import {
+  buildMonsterComparisonCoverage,
+  buildMonsterComparisonReport,
+} from '../../src/modules/comparison/services/monster-comparison-service.js';
 import { buildTowerComparisonReport } from '../../src/modules/comparison/services/tower-comparison-service.js';
 import type {
   ActualMapEvidenceDocument,
@@ -590,7 +593,13 @@ function displayNames(ids: string[], names: Map<string, string>): string[] {
 }
 
 const projectRoot = process.cwd();
-const databasePath = path.join(projectRoot, 'app_data', 'database', 'green-circle.db');
+function auditArgument(name: string, fallback: string): string {
+  const inline = process.argv.find((value) => value.startsWith(`--${name}=`));
+  if (inline) return inline.slice(name.length + 3);
+  const index = process.argv.indexOf(`--${name}`);
+  return index >= 0 && process.argv[index + 1] ? process.argv[index + 1]! : fallback;
+}
+const databasePath = path.resolve(projectRoot, auditArgument('database', 'app_data/database/green-circle.db'));
 const databaseSha256Before = sha256File(databasePath);
 const database = new DatabaseSync(databasePath, { readOnly: true, timeout: 5_000 });
 database.exec('PRAGMA foreign_keys = ON');
@@ -655,6 +664,10 @@ for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
       baseline.monsterRepository,
       current.monsterRepository,
     );
+    const monsterCoverage = buildMonsterComparisonCoverage(
+      baseline.monsterRepository,
+      current.monsterRepository,
+    );
     const classifiedReport = buildClassifiedTowerComparisonReport(
       classifiedViews.get(baseline.map.id)!,
       classifiedViews.get(current.map.id)!,
@@ -691,8 +704,22 @@ for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
     const expectedGrowthAdded = difference(current.growthIds, baseline.growthIds);
     const expectedGrowthRemoved = difference(baseline.growthIds, current.growthIds);
 
-    requireEqual(issues, pairName, '怪物新增无遗漏', monsterReport.summary.added, expectedMonsterAdded.length);
-    requireEqual(issues, pairName, '怪物删除无遗漏', monsterReport.summary.removed, expectedMonsterRemoved.length);
+    requireEqual(
+      issues,
+      pairName,
+      '怪物新增无遗漏',
+      monsterReport.summary.added + monsterCoverage.absorbedCurrentInternalVariants,
+      expectedMonsterAdded.length,
+    );
+    requireEqual(
+      issues,
+      pairName,
+      '怪物删除无遗漏',
+      monsterReport.summary.removed + monsterCoverage.absorbedBaselineInternalVariants,
+      expectedMonsterRemoved.length,
+    );
+    requireEqual(issues, pairName, '旧版怪物原始身份覆盖', monsterCoverage.baselineRawTotal, baseline.monsterIds.size);
+    requireEqual(issues, pairName, '新版怪物原始身份覆盖', monsterCoverage.currentRawTotal, current.monsterIds.size);
     requireEqual(issues, pairName, '英雄成长塔新增无遗漏', towerReport.summary.added, expectedTowerAdded.length);
     requireEqual(issues, pairName, '英雄成长塔删除无遗漏', towerReport.summary.removed, expectedTowerRemoved.length);
     requireEqual(
@@ -788,8 +815,18 @@ for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
         .filter((tower) => tower.status === 'removed')
         .map((tower) => `${tower.categoryLabel}·${tower.towerName}`),
       monsters: monsterReport.summary,
-      monsterAdded: displayNames(expectedMonsterAdded, current.monsterNames),
-      monsterRemoved: displayNames(expectedMonsterRemoved, baseline.monsterNames),
+      monsterAdded: monsterReport.monsters
+        .filter((monster) => monster.status === 'added')
+        .map((monster) => monster.monsterName),
+      monsterRemoved: monsterReport.monsters
+        .filter((monster) => monster.status === 'removed')
+        .map((monster) => monster.monsterName),
+      monsterRawAdded: displayNames(expectedMonsterAdded, current.monsterNames),
+      monsterRawRemoved: displayNames(expectedMonsterRemoved, baseline.monsterNames),
+      monsterInternalVariants: {
+        baseline: monsterCoverage.absorbedBaselineInternalVariants,
+        current: monsterCoverage.absorbedCurrentInternalVariants,
+      },
     });
   }
 }
@@ -818,6 +855,10 @@ for (const pair of entryPointPairs) {
     baselineMapId: pair.baseline.map.id,
     currentMapId: pair.current.map.id,
   });
+  const monsterCoverage = buildMonsterComparisonCoverage(
+    pair.baseline.monsterRepository,
+    pair.current.monsterRepository,
+  );
   const direct = pairAudits.find((candidate) => candidate.pair === pairName);
   requireEqual(issues, pairName, '实际入口存在底层对比基准', Boolean(direct), true);
   if (direct) {
@@ -856,14 +897,14 @@ for (const pair of entryPointPairs) {
     pairName,
     '实际入口只使用所选旧版怪物',
     forward.monsterSummary.baselineTotal,
-    pair.baseline.monsterIds.size,
+    monsterCoverage.baselinePlayerTotal,
   );
   requireEqual(
     issues,
     pairName,
     '实际入口只使用所选新版怪物',
     forward.monsterSummary.currentTotal,
-    pair.current.monsterIds.size,
+    monsterCoverage.currentPlayerTotal,
   );
   requireEqual(
     issues,
@@ -921,8 +962,7 @@ requireEqual(issues, '正式数据库', 'integrity_check', integrityCheck, 'ok')
 requireEqual(issues, '正式数据库', 'foreign_key_check', foreignKeyIssues, 0);
 
 const adjacentPairs = pairAudits.filter((pair) => pair.adjacent);
-const report = {
-  generatedAt: new Date().toISOString(),
+const reportBody = {
   database: {
     path: databasePath,
     sha256Before: databaseSha256Before,
@@ -961,10 +1001,25 @@ const report = {
   issues,
 };
 
-const outputDirectory = path.join(projectRoot, 'docs', 'audits');
+const outputDirectory = path.resolve(projectRoot, auditArgument('output-directory', 'docs/audits'));
 mkdirSync(outputDirectory, { recursive: true });
 const jsonPath = path.join(outputDirectory, 'version-data-integrity.json');
 const markdownPath = path.join(outputDirectory, 'version-data-integrity.md');
+let generatedAt = new Date().toISOString();
+if (existsSync(jsonPath)) {
+  try {
+    const existing = JSON.parse(readFileSync(jsonPath, 'utf8')) as Record<string, unknown>;
+    const existingGeneratedAt = text(existing.generatedAt);
+    const { generatedAt: _ignored, ...existingBody } = existing;
+    if (
+      existingGeneratedAt &&
+      JSON.stringify(existingBody) === JSON.stringify(reportBody)
+    ) generatedAt = existingGeneratedAt;
+  } catch {
+    // Invalid previous output is replaced by the current complete report.
+  }
+}
+const report = { generatedAt, ...reportBody };
 writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 
 const markdown = [

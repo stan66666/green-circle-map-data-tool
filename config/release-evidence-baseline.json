@@ -17,7 +17,8 @@
       "V8.7.6",
       "V8.7.7",
       "V8.7.8",
-      "V8.7.9"
+      "V8.7.9",
+      "V8.8.1"
     ],
     "source_needs_review": [
       "V8.2.4",
@@ -41,11 +42,14 @@
       "V8.7.7",
       "V8.7.8",
       "V8.7.9"
+    ],
+    "sword_variant_pet_pool": [
+      "V8.8.1"
     ]
   },
   "requiredSummaryValues": {
-    "versionCount": 15,
-    "latestVersion": "V8.7.9",
+    "versionCount": 16,
+    "latestVersion": "V8.8.1",
     "latestConfirmedTowerDamageGapCount": 0,
     "latestUnresolvedTowerDamageCount": 0,
     "latestMissingDamageWithScriptSourceCount": 0,
@@ -143,6 +147,36 @@
         {"monsterId": "e009", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
         {"monsterId": "enec", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
         {"monsterId": "h07X", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "hcth", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n07C", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n08T", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n091", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "n09H", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nalb", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nchg", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "ncpn", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nder", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nplb", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "nzom", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o005", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o006", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o009", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "o00E", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "ohun", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "oosc", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "u007", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"}
+      ]
+    },
+    {
+      "path": "petCastPointMissing",
+      "versionGroup": "sword_variant_pet_pool",
+      "identityFields": ["monsterId", "sourceStatus"],
+      "expected": [
+        {"monsterId": "e004", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "e009", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "enec", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "h07X", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
+        {"monsterId": "h09I", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
         {"monsterId": "hcth", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
         {"monsterId": "n07C", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
         {"monsterId": "n08T", "sourceStatus": "map_and_verified_standard_defaults_do_not_declare_field"},
