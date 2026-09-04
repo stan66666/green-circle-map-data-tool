@@ -60,6 +60,50 @@ function Invoke-NativeGateStep {
     }
 }
 
+function Invoke-NativeGateStepWithRetry {
+    param(
+        [string]$Name,
+        [string]$Executable,
+        [string[]]$Arguments,
+        [int]$MaxAttempts = 3,
+        [int]$DelaySeconds = 5
+    )
+    $started = Get-Date
+    $attempts = @()
+    $exitCode = 1
+    for ($attempt = 1; $attempt -le $MaxAttempts; $attempt++) {
+        $attemptStarted = Get-Date
+        Write-Host "[发布门禁] $Name（尝试 $attempt/$MaxAttempts）" -ForegroundColor Cyan
+        & $Executable @Arguments
+        $exitCode = $LASTEXITCODE
+        $attempts += @{
+            attempt = $attempt
+            exitCode = $exitCode
+            durationSeconds = [Math]::Round(((Get-Date) - $attemptStarted).TotalSeconds, 3)
+        }
+        if ($exitCode -eq 0) {
+            Add-GateStep -Step @{
+                name = $Name
+                exitCode = 0
+                durationSeconds = [Math]::Round(((Get-Date) - $started).TotalSeconds, 3)
+                attempts = $attempts
+            }
+            return
+        }
+        if ($attempt -lt $MaxAttempts) {
+            Write-Warning "$Name 第 $attempt 次失败，$DelaySeconds 秒后重试"
+            Start-Sleep -Seconds $DelaySeconds
+        }
+    }
+    Add-GateStep -Step @{
+        name = $Name
+        exitCode = $exitCode
+        durationSeconds = [Math]::Round(((Get-Date) - $started).TotalSeconds, 3)
+        attempts = $attempts
+    }
+    throw "$Name 连续 $MaxAttempts 次失败，最后退出码 $exitCode"
+}
+
 function Get-GitReleaseState {
     $commit = (& git rev-parse --verify HEAD).Trim()
     if ($LASTEXITCODE -ne 0 -or -not $commit) {
@@ -111,6 +155,18 @@ try {
             "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"
         )
         Invoke-NativeGateStep -Name "Python 全部测试" -Executable "python" -Arguments $arguments
+        $arguments = @(
+            "audit",
+            "--audit-level=high",
+            "--fetch-timeout=600000",
+            "--fetch-retries=2"
+        )
+        Invoke-NativeGateStepWithRetry `
+            -Name "高危依赖审计" `
+            -Executable "npm.cmd" `
+            -Arguments $arguments `
+            -MaxAttempts 3 `
+            -DelaySeconds 5
         $arguments = @("run", "audit:version-data")
         Invoke-NativeGateStep -Name "全版本正反向对比审计" -Executable "npm.cmd" -Arguments $arguments
         $arguments = @(
@@ -131,13 +187,6 @@ try {
             "--output", (Join-Path $reportRoot "release-evidence-$timestamp.json")
         )
         Invoke-NativeGateStep -Name "已确认证据缺口精确核对" -Executable "python" -Arguments $arguments
-        $arguments = @(
-            "audit",
-            "--audit-level=high",
-            "--fetch-timeout=600000",
-            "--fetch-retries=2"
-        )
-        Invoke-NativeGateStep -Name "高危依赖审计" -Executable "npm.cmd" -Arguments $arguments
         $arguments = @("run", "build")
         Invoke-NativeGateStep -Name "应用完整构建" -Executable "npm.cmd" -Arguments $arguments
         $databaseHashAfter = & (Join-Path $PSScriptRoot "get-shared-file-hash.ps1") -LiteralPath $databasePath

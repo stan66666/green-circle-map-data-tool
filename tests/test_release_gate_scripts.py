@@ -88,6 +88,9 @@ try {
             self.assertIn(required, script)
         self.assertEqual(script.count('"get-shared-file-hash.ps1"'), 2)
         self.assertIn('$databaseHashBefore -ne $databaseHashAfter', script)
+        self.assertIn('Invoke-NativeGateStepWithRetry', script)
+        self.assertIn('-MaxAttempts 3', script)
+        self.assertLess(script.index('"高危依赖审计"'), script.index('"全版本正反向对比审计"'))
 
     def test_packaged_gate_exercises_complete_backup_lifecycle(self):
         script = (
