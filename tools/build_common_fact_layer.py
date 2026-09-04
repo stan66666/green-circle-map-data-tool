@@ -23,7 +23,7 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_VERSION = 1
 IDENTITY_VERSION = 1
-BUILDER_VERSION = "5"
+BUILDER_VERSION = "6"
 SEMANTIC_COVERAGE_STATUS = "diff_ready"
 
 FACT_STATUSES = {"confirmed", "inferred", "conflicting", "unresolved", "unsupported"}
@@ -1093,6 +1093,74 @@ def add_retained_abilities(
         )
 
 
+def add_conditional_capture_abilities(
+    builder: GraphBuilder,
+    role_entity_id: str,
+    rule: Any,
+    source_ids: list[str],
+) -> None:
+    if not isinstance(rule, dict):
+        return
+    for item in rule.get("conditionalBonusSkills") or []:
+        if not isinstance(item, dict):
+            continue
+        unit_id = compact(item.get("targetUnitId"))
+        ability_id = compact(item.get("abilityId"))
+        if not unit_id or not ability_id:
+            continue
+        item_source_ids = list(source_ids)
+        if compact(item.get("sourceFile")):
+            item_source_ids.append(
+                builder.add_source(
+                    source_type="script_capture_bonus_skill",
+                    source_file=compact(item.get("sourceFile")),
+                    source_line=item.get("sourceLine"),
+                )
+            )
+        unit_entity_id = f"unit:{unit_id}"
+        ability_entity_id = f"ability:{ability_id}"
+        item_status = review_status(bool(item.get("needsManualReview")))
+        builder.add_entity(
+            unit_entity_id,
+            kind="unit",
+            native_id=unit_id,
+            name=item.get("targetName"),
+            roles=["monster"],
+            source_ids=item_source_ids,
+            status=item_status,
+        )
+        builder.add_entity(
+            ability_entity_id,
+            kind="ability",
+            native_id=ability_id,
+            name=item.get("abilityName"),
+            roles=["conditional_capture_ability"],
+            source_ids=item_source_ids,
+            status=item_status,
+        )
+        relation_id = builder.add_relation(
+            relation_type="unit_gains_capture_ability",
+            from_entity_id=unit_entity_id,
+            to_entity_id=ability_entity_id,
+            qualifier=role_entity_id.removeprefix("summon-role:"),
+            source_ids=item_source_ids,
+            status=item_status,
+        )
+        builder.add_flat_facts(
+            subject_kind="relation",
+            subject_id=relation_id,
+            prefix="captureBonus",
+            value={
+                "role": item.get("role"),
+                "chance": item.get("chance"),
+                "effectText": item.get("effectText"),
+                "mayDuplicateRandomSkill": item.get("mayDuplicateRandomSkill"),
+                "distinctSkillChanceText": item.get("distinctSkillChanceText"),
+            },
+            source_ids=item_source_ids,
+        )
+
+
 def add_attack_variants(
     builder: GraphBuilder,
     unit_entity_id: str,
@@ -1273,11 +1341,21 @@ def load_monsters(builder: GraphBuilder, artifact_root: Path, expected_sha256: s
         roles=["monster_repository"],
         source_ids=source_ids,
     )
+    capture_rules = repository.get("captureRules") or {}
+    comparable_capture_rules = {
+        role: {
+            key: value
+            for key, value in rule.items()
+            if key != "conditionalBonusSkills"
+        }
+        for role, rule in capture_rules.items()
+        if isinstance(rule, dict)
+    } if isinstance(capture_rules, dict) else {}
     builder.add_flat_facts(
         subject_kind="entity",
         subject_id=root_entity_id,
         prefix="captureRules",
-        value=repository.get("captureRules") or {},
+        value=comparable_capture_rules,
         source_ids=source_ids,
     )
     builder.add_flat_facts(
@@ -1351,6 +1429,12 @@ def load_monsters(builder: GraphBuilder, artifact_root: Path, expected_sha256: s
             name=role_name,
             roles=["summon_role"],
             source_ids=source_ids,
+        )
+        add_conditional_capture_abilities(
+            builder,
+            role_entity_id,
+            capture_rules.get(role_name) if isinstance(capture_rules, dict) else None,
+            source_ids,
         )
         for record in repository.get(role_key) or []:
             if isinstance(record, dict):

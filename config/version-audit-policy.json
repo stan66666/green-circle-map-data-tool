@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "defaultMode": "rolling",
+  "rollingWindowSize": 5,
+  "dateBasis": "fileModifiedAt_then_createdAt",
+  "regressionPairs": [
+    {
+      "baselineVersion": "V8.5.8",
+      "currentVersion": "V8.6.5",
+      "reason": "强盗领主新增不能因怪物身份归并而漏报"
+    },
+    {
+      "baselineVersion": "V8.7.9",
+      "currentVersion": "V8.8.1",
+      "reason": "剑士同名内部分支不能误报为新增怪物"
+    },
+    {
+      "baselineVersion": "V8.8.1",
+      "currentVersion": "V8.8.2",
+      "reason": "剑士、不死族巫师和小熊猫的驯化双技能必须进入对比"
+    }
+  ]
+}

@@ -86,6 +86,16 @@ interface InternalRandomTalent {
   needsManualReview?: unknown;
 }
 
+interface InternalConditionalBonusSkill {
+  targetName?: unknown;
+  abilityName?: unknown;
+  chance?: unknown;
+  effectText?: unknown;
+  distinctSkillChanceText?: unknown;
+  ability?: unknown;
+  needsManualReview?: unknown;
+}
+
 interface InternalMonster {
   name?: unknown;
   isSpecialMonster?: unknown;
@@ -132,6 +142,7 @@ interface InternalCaptureRule {
   maximumTargetLevel?: unknown;
   maximumPets?: unknown;
   randomSkillPool?: unknown;
+  conditionalBonusSkills?: unknown;
   randomTalents?: unknown;
   commonTraits?: unknown;
   captureCostText?: unknown;
@@ -395,6 +406,27 @@ function captureRule(value: unknown): MonsterCaptureRuleView {
           };
         })
       : [],
+    conditionalBonusSkills: Array.isArray(rule.conditionalBonusSkills)
+      ? rule.conditionalBonusSkills.map((item, index) => {
+          const skill = item && typeof item === 'object'
+            ? item as InternalConditionalBonusSkill
+            : {};
+          const chance = skill.chance && typeof skill.chance === 'object'
+            ? skill.chance as { displayText?: unknown }
+            : {};
+          const key = `conditional-bonus-skill-${index + 1}`;
+          return {
+            key,
+            targetName: text(skill.targetName) || '怪物名称未找到',
+            abilityName: text(skill.abilityName) || '技能名称未找到',
+            chanceText: text(chance.displayText) || '额外技能概率需要核对',
+            effectText: text(skill.effectText),
+            distinctSkillChanceText: text(skill.distinctSkillChanceText),
+            ability: ability(skill.ability, `${key}-ability`),
+            needsManualReview: skill.needsManualReview === true,
+          };
+        })
+      : [],
     randomTalents: Array.isArray(rule.randomTalents)
       ? rule.randomTalents.map((item, index) => {
           const talent = item && typeof item === 'object' ? item as InternalRandomTalent : {};
@@ -421,7 +453,7 @@ function captureRule(value: unknown): MonsterCaptureRuleView {
 
 function toView(document: InternalRepository, expectedHash: string): MonsterDataView {
   if (
-    (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7 && document.schemaVersion !== 8 && document.schemaVersion !== 9) ||
+    (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7 && document.schemaVersion !== 8 && document.schemaVersion !== 9 && document.schemaVersion !== 10) ||
     document.mapSha256 !== expectedHash ||
     document.generatedFrom !== 'fresh_map_unpack' ||
     !Array.isArray(document.waves) ||
@@ -503,7 +535,7 @@ export class MonsterDataService {
           path.join(map.dataDirectory, 'artifacts', 'monsters', 'monster_repository.json'),
         ));
         if (
-          (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7 && document.schemaVersion !== 8 && document.schemaVersion !== 9) ||
+          (document.schemaVersion !== 3 && document.schemaVersion !== 4 && document.schemaVersion !== 5 && document.schemaVersion !== 6 && document.schemaVersion !== 7 && document.schemaVersion !== 8 && document.schemaVersion !== 9 && document.schemaVersion !== 10) ||
           document.mapSha256 !== map.fileHash ||
           document.generatedFrom !== 'fresh_map_unpack'
         ) {

@@ -31,7 +31,7 @@ import {
 import { buildCommonFactDomainCoverage } from './common-fact-domain-adapter.js';
 
 interface FreshMonsterRepositoryDocument {
-  schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
   mapSha256: string;
   generatedFrom: 'fresh_map_unpack';
   waves: unknown[];
@@ -154,7 +154,8 @@ function asMonsterRepository(value: unknown): FreshMonsterRepositoryDocument | n
       repository.schemaVersion !== 6 &&
       repository.schemaVersion !== 7 &&
       repository.schemaVersion !== 8 &&
-      repository.schemaVersion !== 9) ||
+      repository.schemaVersion !== 9 &&
+      repository.schemaVersion !== 10) ||
     typeof repository.mapSha256 !== 'string' ||
     repository.generatedFrom !== 'fresh_map_unpack' ||
     !Array.isArray(repository.waves)

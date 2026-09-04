@@ -135,6 +135,17 @@ export interface MonsterRandomTalentView {
   needsManualReview: boolean;
 }
 
+export interface MonsterConditionalBonusSkillView {
+  key: string;
+  targetName: string;
+  abilityName: string;
+  chanceText: string;
+  effectText: string;
+  distinctSkillChanceText: string;
+  ability: MonsterAbilityView;
+  needsManualReview: boolean;
+}
+
 export interface MonsterCaptureRuleView {
   name: string;
   tooltip: string;
@@ -142,6 +153,7 @@ export interface MonsterCaptureRuleView {
   maximumTargetLevel: number;
   maximumPets: number;
   randomSkills: MonsterRandomSkillView[];
+  conditionalBonusSkills: MonsterConditionalBonusSkillView[];
   randomTalents: MonsterRandomTalentView[];
   commonTraits: string[];
   captureCostText: string;

@@ -89,11 +89,11 @@ class BackfillCommonFactLayersTests(unittest.TestCase):
             integrity = BACKFILL.read_json(artifact_root / "audit" / "integrity.json")
             pipeline = BACKFILL.read_json(artifact_root / "audit" / "pipeline_report.json")
             self.assertTrue(manifest["completeness"]["factCoverage"])
-            self.assertEqual(manifest["commonFactBuilderVersion"], "5")
+            self.assertEqual(manifest["commonFactBuilderVersion"], "6")
             self.assertEqual(manifest["counts"]["commonFacts"], layer["facts"])
             self.assertTrue(integrity["completeness"]["factCoverage"])
             self.assertTrue(pipeline["completeness"]["factCoverage"])
-            self.assertEqual(pipeline["pipeline"]["commonFactLayer"]["builderVersion"], "5")
+            self.assertEqual(pipeline["pipeline"]["commonFactLayer"]["builderVersion"], "6")
 
             current = BACKFILL.run(maps_root, set(), False)
             self.assertEqual(current["maps"][0]["action"], "none")

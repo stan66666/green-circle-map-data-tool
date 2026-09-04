@@ -91,6 +91,8 @@ export class PythonMapArtifactRunner implements MapArtifactRunner {
       input.expectedSha256,
       '--map-id',
       input.mapId,
+      '--map-version',
+      input.mapVersion,
       '--parser-version',
       input.parserVersion,
       '--profile-schema-version',

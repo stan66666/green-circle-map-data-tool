@@ -28,6 +28,7 @@ describe('固定 Python 地图解析入口', () => {
 
     const result = await runner.run({
       mapId: 'map-1',
+      mapVersion: 'V8.8.2',
       mapPath: 'C:\\maps\\new map.w3x',
       outputDirectory: 'C:\\data\\map-1',
       expectedSha256: 'a'.repeat(64),
@@ -49,6 +50,8 @@ describe('固定 Python 地图解析入口', () => {
         'a'.repeat(64),
         '--map-id',
         'map-1',
+        '--map-version',
+        'V8.8.2',
         '--parser-version',
         'parser-1',
         '--profile-schema-version',
@@ -69,6 +72,7 @@ describe('固定 Python 地图解析入口', () => {
     await expect(
       runner.run({
         mapId: 'map-1',
+        mapVersion: 'V8.8.2',
         mapPath: 'C:\\maps\\map.w3x',
         outputDirectory: 'C:\\data\\map-1',
         expectedSha256: 'a'.repeat(64),

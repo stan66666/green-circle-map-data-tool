@@ -780,6 +780,51 @@ endfunction
         self.assertEqual([item["name"] for item in pool], ["技能一", "技能二"])
         self.assertEqual([item["chanceText"] for item in pool], ["2种结果等概率随机，每种1/2"] * 2)
 
+    def test_extracts_target_specific_bonus_skill_after_normal_random_skill(self):
+        action = {
+            "startLine": 100,
+            "lines": [
+                "function CaptureAction takes nothing returns nothing",
+                "if GetRandomInt(1,3)==1 and GetUnitTypeId(GetSpellTargetUnit())==$68303758 then",
+                "call UnitAddAbilityBJ($41304D4B,GetSpellTargetUnit())",
+                "endif",
+                "endfunction",
+            ],
+        }
+        pool = [
+            {"name": "雷霆一击", "abilities": [{"abilityId": "A0MK"}]},
+            {"name": "火焰雨", "abilities": [{"abilityId": "A0ML"}]},
+            {"name": "醉酒云雾", "abilities": [{"abilityId": "A0U7"}]},
+        ]
+
+        rows = self.builder._conditional_bonus_skills(
+            "beastmaster",
+            action,
+            pool,
+            {"A0MK": {"code": "AIat", "levels": "1", "DataA1": "10"}},
+            {"A0MK": {"Tip": "雷霆一击", "Ubertip": "造成范围伤害。"}},
+            {},
+            {},
+            {},
+        )
+
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["targetUnitId"], "h07X")
+        self.assertEqual(rows[0]["abilityId"], "A0MK")
+        self.assertEqual(rows[0]["abilityName"], "雷霆一击")
+        self.assertEqual(rows[0]["chance"]["numerator"], 1)
+        self.assertEqual(rows[0]["chance"]["denominator"], 3)
+        self.assertEqual(rows[0]["sourceLine"], 101)
+        self.assertIn("2/9", rows[0]["distinctSkillChanceText"])
+
+        self.assertEqual(
+            self.builder._conditional_bonus_skills(
+                "beastmaster", {**action, "lines": ["function CaptureAction takes nothing returns nothing", "endfunction"]},
+                pool, {}, {}, {}, {}, {},
+            ),
+            [],
+        )
+
     def test_script_damage_types_are_expressed_by_armor_handling(self):
         self.assertEqual(
             self.builder.SCRIPT_DAMAGE_TYPE_ZH["DAMAGE_TYPE_ENHANCED"],

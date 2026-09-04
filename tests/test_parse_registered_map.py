@@ -299,6 +299,29 @@ class ParseRegisteredMapTests(unittest.TestCase):
 
             self.assertEqual(result["manifest"]["mapVersion"], "V8.7.4")
 
+    def test_registered_map_version_takes_priority_over_embedded_metadata(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            map_path, map_hash = self.make_map(root)
+
+            def pipeline(_map_path: Path, artifact_root: Path, supplied_hash: str):
+                report = write_fake_artifact(artifact_root, supplied_hash)
+                report["pipeline"] = {
+                    "import": {"map_info": {"detected_version": "8.7.9"}}
+                }
+                return report
+
+            result = self.parser.parse_registered_map(
+                map_path,
+                root / "map-data",
+                map_hash,
+                "map-1",
+                map_version="8.8.2",
+                pipeline=pipeline,
+            )
+
+            self.assertEqual(result["manifest"]["mapVersion"], "V8.8.2")
+
     def test_force_reparse_bypasses_matching_cache(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

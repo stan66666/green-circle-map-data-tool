@@ -77,6 +77,22 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/cleanup-project-
 
 脚本只处理可重新生成的临时产物和过期分享包，默认保留最新两个分享版本。`app_data`、`data`、`docs`、`maps_inbox`、`src` 和 `tools` 始终受保护，执行记录保存到 `app_data/logs/`。
 
+## 发布审计
+
+常规测试和分享包发布默认按地图修改日期检查最新 5 个版本，并追加固定历史回归对：
+
+```powershell
+npm.cmd run release:gate
+```
+
+只有解析器、公共事实模型或对比底层发生重大变更时，才手动执行全历史模式：
+
+```powershell
+npm.cmd run release:gate:full
+```
+
+滚动窗口大小、日期依据和固定回归对统一配置在 `config/version-audit-policy.json`。
+
 ## 数据位置
 
 - 开发数据库：`app_data/database/green-circle.db`

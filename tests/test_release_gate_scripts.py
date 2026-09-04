@@ -66,6 +66,9 @@ try {
         self.assertLess(script.index('-Phase PrePackage'), script.index('Compress-Archive'))
         self.assertLess(script.index('-Phase PackagedApp'), script.index('Compress-Archive'))
         self.assertGreater(script.index('-Phase Archive'), script.index('Compress-Archive'))
+        self.assertIn('"关键文件SHA256.txt") -Encoding UTF8', script)
+        self.assertIn('"$archivePath.sha256.txt" -Encoding UTF8', script)
+        self.assertNotIn('-Encoding ASCII', script)
 
     def test_prepackage_gate_contains_required_quality_checks(self):
         script = (ROOT / "scripts" / "release-gate.ps1").read_text(
@@ -75,9 +78,11 @@ try {
             '"TypeScript 严格检查"',
             '"新项目全部测试"',
             'unittest", "discover"',
-            '"全版本正反向对比审计"',
-            '"公共事实全版本防漏审计"',
+            '"版本正反向对比审计"',
+            '"公共事实版本防漏审计"',
             '"audit:common-facts"',
+            '"--mode", $auditModeArgument',
+            '"--expected-audit-mode", $auditModeArgument',
             'tools/audit_project_data_completeness.py',
             'tools/verify_release_evidence_gate.py',
             '"高危依赖审计"',
@@ -90,7 +95,18 @@ try {
         self.assertIn('$databaseHashBefore -ne $databaseHashAfter', script)
         self.assertIn('Invoke-NativeGateStepWithRetry', script)
         self.assertIn('-MaxAttempts 3', script)
-        self.assertLess(script.index('"高危依赖审计"'), script.index('"全版本正反向对比审计"'))
+        self.assertLess(script.index('"高危依赖审计"'), script.index('"版本正反向对比审计"'))
+
+    def test_release_gate_defaults_to_rolling_and_preserves_full_history_mode(self):
+        script = (ROOT / "scripts" / "release-gate.ps1").read_text(
+            encoding="utf-8-sig"
+        )
+        package = (ROOT / "package.json").read_text(encoding="utf-8")
+        self.assertIn('[string]$AuditMode = "Rolling"', script)
+        self.assertIn('"FullHistory"', script)
+        self.assertIn('release:gate:full', package)
+        self.assertIn('audit:version-data:full', package)
+        self.assertIn('audit:common-facts:full', package)
 
     def test_packaged_gate_exercises_complete_backup_lifecycle(self):
         script = (

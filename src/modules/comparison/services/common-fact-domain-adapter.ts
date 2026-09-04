@@ -47,6 +47,7 @@ const PROPAGATING_RELATIONS = new Set([
   'unit_has_attack_variant',
   'variant_enables_weapon',
   'unit_retains_ability',
+  'unit_gains_capture_ability',
   'pet_has_ability',
   'pet_has_candy_level',
 ]);
@@ -446,6 +447,10 @@ function isAlreadyDisplayed(
 
 function isDisplayableFactPath(path: string): boolean {
   const normalized = path.toLowerCase();
+  if (normalized.startsWith('ability.monster.')
+    || normalized.startsWith('capturebonus.')) {
+    return false;
+  }
   if (normalized === 'appearance.mode' || normalized === 'appearance.chance.status') {
     return false;
   }
@@ -455,12 +460,12 @@ function isDisplayableFactPath(path: string): boolean {
 function isMeaningfulStructureChange(
   recordType: 'entity' | 'relation',
   recordId: string,
+  kind: 'added' | 'removed' | 'modified',
   relations: Map<string, CommonFactRelation>,
 ): boolean {
-  if (recordType !== 'relation') return false;
+  if (recordType !== 'relation' || kind === 'modified') return false;
   const relation = relations.get(recordId);
-  return relation?.type === 'unit_retains_ability'
-    || relation?.type === 'tower_has_skill'
+  return relation?.type === 'tower_has_skill'
     || relation?.type === 'pet_has_ability';
 }
 
@@ -590,7 +595,12 @@ export function buildCommonFactDomainCoverage(
         kind: change.kind,
         certainty: change.certainty,
       };
-      if (isMeaningfulStructureChange(change.recordType, change.recordId, relations)) {
+      if (isMeaningfulStructureChange(
+        change.recordType,
+        change.recordId,
+        change.kind,
+        relations,
+      )) {
         candidates.set(candidate.id, candidate);
       }
     }

@@ -4,6 +4,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 # SQLite can keep a writable handle open even when this operation only reads.
 $stream = [System.IO.File]::Open(
     $LiteralPath,

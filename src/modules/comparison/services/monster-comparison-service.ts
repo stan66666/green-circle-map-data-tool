@@ -10,6 +10,29 @@ interface ComparableAttack {
   damage: string;
 }
 
+interface ComparableAppearance {
+  waveNumber: number;
+  scenario: number;
+  numerator: number;
+  denominator: number;
+}
+
+interface ComparableAbility {
+  abilityId: string;
+  name: string;
+  detail: string;
+}
+
+interface ComparableCaptureSkill {
+  abilityId: string;
+  name: string;
+  roleDetails: Map<string, {
+    chanceText: string;
+    effectText: string;
+    distinctSkillChanceText: string;
+  }>;
+}
+
 interface ComparableMonster {
   internalId: string;
   name: string;
@@ -21,6 +44,10 @@ interface ComparableMonster {
   moveSpeed: string;
   attacks: Map<number, ComparableAttack>;
   waves: Set<number>;
+  appearances: Map<string, ComparableAppearance>;
+  retainedAbilities: Map<string, ComparableAbility>;
+  conditionalCaptureSkills: Map<string, ComparableCaptureSkill>;
+  internalVariants: Map<string, ComparableMonster>;
   dataScopes: Set<MonsterDataScope>;
 }
 
@@ -58,6 +85,28 @@ function attacks(value: unknown): Map<number, ComparableAttack> {
   return result;
 }
 
+function abilityDetail(value: Record<string, unknown>): string {
+  return stringValue(value.actualEffectText)
+    || stringValue(value.description)
+    || '技能效果需要核对';
+}
+
+function abilities(value: unknown): Map<string, ComparableAbility> {
+  const result = new Map<string, ComparableAbility>();
+  if (!Array.isArray(value)) return result;
+  for (const raw of value) {
+    const item = record(raw);
+    const abilityId = stringValue(item?.abilityId);
+    if (!item || !abilityId) continue;
+    result.set(abilityId, {
+      abilityId,
+      name: stringValue(item.name) || '技能名称未找到',
+      detail: abilityDetail(item),
+    });
+  }
+  return result;
+}
+
 function signature(monster: ComparableMonster): string {
   return JSON.stringify({
     health: monster.health,
@@ -66,6 +115,9 @@ function signature(monster: ComparableMonster): string {
     attacks: [...monster.attacks.values()]
       .sort((left, right) => left.slot - right.slot)
       .map((attack) => [attack.slot, attack.damage]),
+    retainedAbilities: [...monster.retainedAbilities.values()]
+      .sort((left, right) => left.abilityId.localeCompare(right.abilityId))
+      .map((ability) => [ability.abilityId, ability.name, ability.detail]),
   });
 }
 
@@ -75,35 +127,18 @@ function hasSharedWave(left: ComparableMonster, right: ComparableMonster): boole
 
 function hasSameVariantBody(left: ComparableMonster, right: ComparableMonster): boolean {
   return (
-    left.isSpecialMonster === right.isSpecialMonster &&
-    left.level === right.level &&
-    left.health === right.health &&
-    left.armorType === right.armorType &&
-    left.armorValue === right.armorValue &&
-    left.moveSpeed === right.moveSpeed &&
-    [...left.attacks.keys()].sort().join(',') === [...right.attacks.keys()].sort().join(',')
+    left.isSpecialMonster === right.isSpecialMonster
+    && left.level === right.level
+    && left.health === right.health
+    && left.armorType === right.armorType
+    && left.armorValue === right.armorValue
+    && left.moveSpeed === right.moveSpeed
+    && [...left.attacks.keys()].sort().join(',') === [...right.attacks.keys()].sort().join(',')
   );
 }
 
-function combinedValue(left: string, right: string): string {
-  const values = [left, right]
-    .flatMap((value) => value.split(' / '))
-    .map((value) => value.trim())
-    .filter(Boolean);
-  return [...new Set(values)].join(' / ');
-}
-
 function mergeInternalVariant(target: ComparableMonster, variant: ComparableMonster): void {
-  target.health = combinedValue(target.health, variant.health);
-  target.armorType = combinedValue(target.armorType, variant.armorType);
-  target.armorValue = combinedValue(target.armorValue, variant.armorValue);
-  for (const [slot, attack] of variant.attacks) {
-    const existing = target.attacks.get(slot);
-    target.attacks.set(slot, {
-      slot,
-      damage: existing ? combinedValue(existing.damage, attack.damage) : attack.damage,
-    });
-  }
+  target.internalVariants.set(variant.internalId, variant);
   for (const waveNumber of variant.waves) target.waves.add(waveNumber);
   for (const scope of variant.dataScopes) target.dataScopes.add(scope);
 }
@@ -117,11 +152,11 @@ function mergeCoWaveInternalVariants(
   for (const [internalId, variant] of current) {
     if (baseline.has(internalId)) continue;
     const anchors = [...current.values()].filter((candidate) => (
-      candidate.internalId !== internalId &&
-      baseline.has(candidate.internalId) &&
-      candidate.name === variant.name &&
-      hasSharedWave(candidate, variant) &&
-      hasSameVariantBody(candidate, variant)
+      candidate.internalId !== internalId
+      && baseline.has(candidate.internalId)
+      && candidate.name === variant.name
+      && hasSharedWave(candidate, variant)
+      && hasSameVariantBody(candidate, variant)
     ));
     if (anchors.length !== 1) continue;
     mergeInternalVariant(anchors[0]!, variant);
@@ -132,11 +167,11 @@ function mergeCoWaveInternalVariants(
   for (const [internalId, variant] of baseline) {
     if (current.has(internalId)) continue;
     const anchors = [...baseline.values()].filter((candidate) => (
-      candidate.internalId !== internalId &&
-      current.has(candidate.internalId) &&
-      candidate.name === variant.name &&
-      hasSharedWave(candidate, variant) &&
-      hasSameVariantBody(candidate, variant)
+      candidate.internalId !== internalId
+      && current.has(candidate.internalId)
+      && candidate.name === variant.name
+      && hasSharedWave(candidate, variant)
+      && hasSameVariantBody(candidate, variant)
     ));
     if (anchors.length !== 1) continue;
     mergeInternalVariant(anchors[0]!, variant);
@@ -146,11 +181,30 @@ function mergeCoWaveInternalVariants(
   return { baseline: baselineMerged, current: currentMerged };
 }
 
+function addAppearance(
+  monster: ComparableMonster,
+  item: Record<string, unknown>,
+  waveNumber: number,
+  scenario: number,
+): void {
+  const chance = record(item.appearanceChance);
+  const numerator = positiveInteger(chance?.numerator);
+  const denominator = positiveInteger(chance?.denominator);
+  if (chance?.status !== 'exact' || numerator === null || denominator === null) return;
+  monster.appearances.set(`${waveNumber}:${scenario}`, {
+    waveNumber,
+    scenario,
+    numerator,
+    denominator,
+  });
+}
+
 function addMonster(
   result: Map<string, ComparableMonster>,
   rawMonster: unknown,
   scope: MonsterDataScope,
   waveNumbers: number[],
+  scenario = 1,
 ): void {
   const item = record(rawMonster);
   if (!item) return;
@@ -168,8 +222,15 @@ function addMonster(
     moveSpeed: stringValue(item.moveSpeed),
     attacks: attacks(item.attackForms),
     waves: new Set(waveNumbers),
+    appearances: new Map(),
+    retainedAbilities: abilities(item.retainedAbilities),
+    conditionalCaptureSkills: new Map(),
+    internalVariants: new Map(),
     dataScopes: new Set([scope]),
   };
+  if (waveNumbers.length === 1) {
+    addAppearance(candidate, item, waveNumbers[0]!, scenario);
+  }
   const existing = result.get(internalId);
   if (!existing) {
     result.set(internalId, candidate);
@@ -179,24 +240,62 @@ function addMonster(
     throw new Error(`同一怪物身份“${candidate.name}”存在互相冲突的数值`);
   }
   for (const waveNumber of waveNumbers) existing.waves.add(waveNumber);
+  for (const [key, appearance] of candidate.appearances) {
+    existing.appearances.set(key, appearance);
+  }
   existing.dataScopes.add(scope);
+}
+
+function roleLabel(value: string): string {
+  if (value === 'beastmaster') return '兽王';
+  if (value === 'fumo') return '伏魔';
+  return value || '驯化';
+}
+
+function addConditionalCaptureSkills(
+  result: Map<string, ComparableMonster>,
+  captureRules: unknown,
+): void {
+  const rules = record(captureRules);
+  if (!rules) return;
+  for (const [role, rawRule] of Object.entries(rules)) {
+    const rule = record(rawRule);
+    if (!Array.isArray(rule?.conditionalBonusSkills)) continue;
+    for (const raw of rule.conditionalBonusSkills) {
+      const item = record(raw);
+      const targetUnitId = stringValue(item?.targetUnitId);
+      const abilityId = stringValue(item?.abilityId);
+      const monster = result.get(targetUnitId);
+      if (!item || !monster || !abilityId) continue;
+      const chance = record(item.chance);
+      const existing = monster.conditionalCaptureSkills.get(abilityId);
+      const detail = {
+        chanceText: stringValue(chance?.displayText) || '额外技能概率需要核对',
+        effectText: stringValue(item.effectText),
+        distinctSkillChanceText: stringValue(item.distinctSkillChanceText),
+      };
+      if (existing) {
+        existing.roleDetails.set(roleLabel(role), detail);
+        continue;
+      }
+      monster.conditionalCaptureSkills.set(abilityId, {
+        abilityId,
+        name: stringValue(item.abilityName) || '技能名称未找到',
+        roleDetails: new Map([[roleLabel(role), detail]]),
+      });
+    }
+  }
 }
 
 function monsterIndex(value: unknown): Map<string, ComparableMonster> {
   const root = record(value);
+  const schemaVersion = typeof root?.schemaVersion === 'number' ? root.schemaVersion : 0;
   if (
-    !root ||
-    (root.schemaVersion !== 1 &&
-      root.schemaVersion !== 2 &&
-      root.schemaVersion !== 3 &&
-      root.schemaVersion !== 4 &&
-      root.schemaVersion !== 5 &&
-      root.schemaVersion !== 6 &&
-      root.schemaVersion !== 7 &&
-      root.schemaVersion !== 8 &&
-      root.schemaVersion !== 9) ||
-    root.generatedFrom !== 'fresh_map_unpack' ||
-    !Array.isArray(root.waves)
+    !root
+    || schemaVersion < 1
+    || schemaVersion > 10
+    || root.generatedFrom !== 'fresh_map_unpack'
+    || !Array.isArray(root.waves)
   ) {
     throw new Error('怪物对比数据不是当前地图重新生成的有效仓库');
   }
@@ -205,9 +304,10 @@ function monsterIndex(value: unknown): Map<string, ComparableMonster> {
   for (const rawWave of root.waves) {
     const wave = record(rawWave);
     const waveNumber = positiveInteger(wave?.waveNumber);
+    const scenario = positiveInteger(wave?.scenario) ?? 1;
     if (!wave || waveNumber === null || !Array.isArray(wave.candidates)) continue;
     for (const rawMonster of wave.candidates) {
-      addMonster(result, rawMonster, '波次怪物', [waveNumber]);
+      addMonster(result, rawMonster, '波次怪物', [waveNumber], scenario);
     }
   }
 
@@ -222,6 +322,7 @@ function monsterIndex(value: unknown): Map<string, ComparableMonster> {
       addMonster(result, rawMonster, scope, positiveIntegers(item?.appearsInWaves));
     }
   }
+  addConditionalCaptureSkills(result, root.captureRules);
   return result;
 }
 
@@ -286,9 +387,15 @@ function addChange(
   field: string,
   oldValue: string,
   newValue: string,
+  kind?: MonsterFieldChange['kind'],
 ): void {
   if (oldValue === newValue) return;
-  changes.push({ field, oldValue: displayed(oldValue), newValue: displayed(newValue) });
+  changes.push({
+    field,
+    oldValue: displayed(oldValue),
+    newValue: displayed(newValue),
+    ...(kind ? { kind } : {}),
+  });
 }
 
 const attackNumbers: Record<number, string> = {
@@ -298,11 +405,168 @@ const attackNumbers: Record<number, string> = {
   4: '四',
 };
 
+function gcd(left: number, right: number): number {
+  let a = Math.abs(left);
+  let b = Math.abs(right);
+  while (b !== 0) [a, b] = [b, a % b];
+  return a || 1;
+}
+
+function addFractions(
+  left: { numerator: number; denominator: number } | undefined,
+  right: { numerator: number; denominator: number },
+): { numerator: number; denominator: number } {
+  if (!left) return { numerator: right.numerator, denominator: right.denominator };
+  const numerator = left.numerator * right.denominator + right.numerator * left.denominator;
+  const denominator = left.denominator * right.denominator;
+  const divisor = gcd(numerator, denominator);
+  return { numerator: numerator / divisor, denominator: denominator / divisor };
+}
+
+function aggregateAppearances(monster: ComparableMonster): Map<string, ComparableAppearance> {
+  const totals = new Map<string, ComparableAppearance>();
+  for (const candidate of [monster, ...monster.internalVariants.values()]) {
+    for (const [key, appearance] of candidate.appearances) {
+      const total = addFractions(totals.get(key), appearance);
+      totals.set(key, { ...appearance, ...total });
+    }
+  }
+  return totals;
+}
+
+function chanceText(value: ComparableAppearance | undefined): string {
+  if (!value) return '未出现';
+  const percent = value.numerator / value.denominator * 100;
+  const percentText = `${percent.toFixed(2).replace(/\.00$/u, '').replace(/(\.\d)0$/u, '$1')}%`;
+  return value.denominator === 1
+    ? percentText
+    : `${percentText}（${value.numerator}/${value.denominator}）`;
+}
+
+function compareAppearances(
+  changes: MonsterFieldChange[],
+  baseline: ComparableMonster,
+  current: ComparableMonster,
+): void {
+  const oldAppearances = aggregateAppearances(baseline);
+  const newAppearances = aggregateAppearances(current);
+  const keys = [...new Set([...oldAppearances.keys(), ...newAppearances.keys()])]
+    .sort((left, right) => {
+      const [leftWave, leftScenario] = left.split(':').map(Number);
+      const [rightWave, rightScenario] = right.split(':').map(Number);
+      return leftWave! - rightWave! || leftScenario! - rightScenario!;
+    });
+  const waveCounts = new Map<number, number>();
+  for (const key of keys) {
+    const wave = Number(key.split(':')[0]);
+    waveCounts.set(wave, (waveCounts.get(wave) ?? 0) + 1);
+  }
+  for (const key of keys) {
+    const oldValue = oldAppearances.get(key);
+    const newValue = newAppearances.get(key);
+    const sample = newValue ?? oldValue!;
+    const scenarioText = (waveCounts.get(sample.waveNumber) ?? 0) > 1
+      ? `可能阵容${sample.scenario}`
+      : '';
+    addChange(
+      changes,
+      `第${sample.waveNumber}波${scenarioText}出现概率`,
+      chanceText(oldValue),
+      chanceText(newValue),
+    );
+  }
+}
+
+function retainedAbilityText(value: ComparableAbility): string {
+  return `随怪物单位固定自带；${value.detail}`;
+}
+
+function compareRetainedAbilities(
+  changes: MonsterFieldChange[],
+  baseline: ComparableMonster,
+  current: ComparableMonster,
+): void {
+  const ids = [...new Set([
+    ...baseline.retainedAbilities.keys(),
+    ...current.retainedAbilities.keys(),
+  ])].sort();
+  for (const id of ids) {
+    const oldAbility = baseline.retainedAbilities.get(id);
+    const newAbility = current.retainedAbilities.get(id);
+    const name = newAbility?.name || oldAbility?.name || '技能名称未找到';
+    addChange(
+      changes,
+      `原生自带技能 · ${name}`,
+      oldAbility ? retainedAbilityText(oldAbility) : '未固定自带',
+      newAbility ? retainedAbilityText(newAbility) : '未固定自带',
+      oldAbility ? (newAbility ? 'modified' : 'removed') : 'added',
+    );
+  }
+}
+
+function captureSkillText(value: ComparableCaptureSkill): string {
+  const details = [...value.roleDetails.entries()]
+    .sort(([left], [right]) => left.localeCompare(right, 'zh-CN'));
+  const effectTexts = [...new Set(details
+    .map(([, detail]) => detail.effectText.replace(/[。；]+$/u, ''))
+    .filter(Boolean))];
+  const roleTexts = details.map(([role, detail]) => {
+    const chance = detail.chanceText.replace(/[。；]+$/u, '');
+    const distinct = detail.distinctSkillChanceText.replace(/[。；]+$/u, '');
+    const roleEffect = effectTexts.length > 1
+      ? detail.effectText.replace(/[。；]+$/u, '')
+      : '';
+    return `${role}：${[chance, distinct, roleEffect].filter(Boolean).join('；')}`;
+  });
+  return [...(effectTexts.length === 1 ? effectTexts : []), ...roleTexts].join('；') + '。';
+}
+
+function compareConditionalCaptureSkills(
+  changes: MonsterFieldChange[],
+  baseline: ComparableMonster,
+  current: ComparableMonster,
+): void {
+  const ids = [...new Set([
+    ...baseline.conditionalCaptureSkills.keys(),
+    ...current.conditionalCaptureSkills.keys(),
+  ])].sort();
+  for (const id of ids) {
+    const oldSkill = baseline.conditionalCaptureSkills.get(id);
+    const newSkill = current.conditionalCaptureSkills.get(id);
+    const name = newSkill?.name || oldSkill?.name || '技能名称未找到';
+    addChange(
+      changes,
+      `驯化额外技能 · ${name}`,
+      oldSkill ? captureSkillText(oldSkill) : '没有该额外技能判定',
+      newSkill ? captureSkillText(newSkill) : '没有该额外技能判定',
+      oldSkill ? (newSkill ? 'modified' : 'removed') : 'added',
+    );
+  }
+}
+
+function variantText(value: ComparableMonster): string {
+  const appearances = [...value.appearances.values()]
+    .sort((left, right) => left.waveNumber - right.waveNumber || left.scenario - right.scenario)
+    .map((appearance) => `第${appearance.waveNumber}波 ${chanceText(appearance)}`);
+  const damage = [...value.attacks.values()]
+    .sort((left, right) => left.slot - right.slot)
+    .map((attack) => `攻击方式${attackNumbers[attack.slot] ?? attack.slot} ${attack.damage}`);
+  return [...appearances, ...damage].join('，') || '存在同名内部分支';
+}
+
+function internalVariantsText(monster: ComparableMonster): string {
+  return [...monster.internalVariants.values()]
+    .sort((left, right) => left.internalId.localeCompare(right.internalId))
+    .map(variantText)
+    .join('；');
+}
+
 function compareMonster(
   baseline: ComparableMonster,
   current: ComparableMonster,
 ): Omit<PlayerMonsterComparison, 'key'> {
   const changes: MonsterFieldChange[] = [];
+  addChange(changes, '名称', baseline.name, current.name);
   addChange(changes, '生命', baseline.health, current.health);
   addChange(changes, '护甲类型', baseline.armorType, current.armorType);
   addChange(changes, '护甲值', baseline.armorValue, current.armorValue);
@@ -325,6 +589,15 @@ function compareMonster(
       current.attacks.get(slot)?.damage ?? '',
     );
   }
+  compareAppearances(changes, baseline, current);
+  compareRetainedAbilities(changes, baseline, current);
+  compareConditionalCaptureSkills(changes, baseline, current);
+  addChange(
+    changes,
+    '同名怪物分支',
+    internalVariantsText(baseline) || '没有额外同名分支',
+    internalVariantsText(current) || '没有额外同名分支',
+  );
 
   return {
     monsterName: current.name || baseline.name,
@@ -361,13 +634,13 @@ export function buildMonsterComparisonReport(
     baselineRepository,
     currentRepository,
   );
-  const allIds = [...new Set([...baseline.keys(), ...current.keys()])];
-  const compared = allIds.map((internalId) => {
+  const allIds = [...new Set([...baseline.keys(), ...current.keys()])].sort();
+  const compared = allIds.map((internalId, identityIndex) => {
     const oldMonster = baseline.get(internalId);
     const newMonster = current.get(internalId);
-    if (!oldMonster) return oneSidedMonster(newMonster!, 'added');
-    if (!newMonster) return oneSidedMonster(oldMonster, 'removed');
-    return compareMonster(oldMonster, newMonster);
+    if (!oldMonster) return { key: `monster-${identityIndex + 1}`, ...oneSidedMonster(newMonster!, 'added') };
+    if (!newMonster) return { key: `monster-${identityIndex + 1}`, ...oneSidedMonster(oldMonster, 'removed') };
+    return { key: `monster-${identityIndex + 1}`, ...compareMonster(oldMonster, newMonster) };
   });
   const statusPriority: Record<PlayerMonsterComparison['status'], number> = {
     added: 0,
@@ -376,13 +649,10 @@ export function buildMonsterComparisonReport(
     unchanged: 3,
   };
   compared.sort((left, right) => (
-    statusPriority[left.status] - statusPriority[right.status] ||
-    left.monsterName.localeCompare(right.monsterName, 'zh-CN')
+    statusPriority[left.status] - statusPriority[right.status]
+    || left.monsterName.localeCompare(right.monsterName, 'zh-CN')
   ));
-  const monsters = compared.map((monster, index) => ({
-    key: `monster-${index + 1}`,
-    ...monster,
-  }));
+  const monsters = compared;
 
   return {
     summary: {

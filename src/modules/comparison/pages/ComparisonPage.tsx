@@ -213,6 +213,7 @@ function ChangeMagnitude({ change }: { change: DisplayChange }) {
 
 function announcementStatusText(status: AnnouncementCheckStatus): string {
   if (status === 'matched') return '公告提及，且找到实际改动';
+  if (status === 'partially_matched') return '公告部分对应，仍有提及对象需要核对';
   if (status === 'carried_over') return '旧版已经写过，属于沿用公告';
   if (status === 'mentioned_no_change') {
     return '公告提及，但所选版本未发现对应实际改动';

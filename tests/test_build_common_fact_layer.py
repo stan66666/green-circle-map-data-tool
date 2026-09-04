@@ -113,7 +113,7 @@ def write_fixture(root: Path, map_hash: str = "a" * 64) -> Path:
     write_json(database_root / "index.json", index)
 
     monster = {
-        "schemaVersion": 9,
+        "schemaVersion": 10,
         "mapSha256": map_hash,
         "generatedFrom": "fresh_map_unpack",
         "sourceFiles": ["war3map.j"],
@@ -157,7 +157,26 @@ def write_fixture(root: Path, map_hash: str = "a" * 64) -> Path:
                 ],
             }
         ],
-        "captureRules": {"enabled": True},
+        "captureRules": {
+            "beastmaster": {
+                "enabled": True,
+                "conditionalBonusSkills": [
+                    {
+                        "role": "beastmaster",
+                        "targetUnitId": "m001",
+                        "targetName": "剑士",
+                        "abilityId": "A004",
+                        "abilityName": "雷霆一击",
+                        "chance": {"status": "exact", "numerator": 1, "denominator": 3, "displayText": "额外技能判定 33.33%（1/3）"},
+                        "effectText": "驯化后额外获得雷霆一击。",
+                        "distinctSkillChanceText": "获得两个不同技能的实际概率为31.48%（17/54）。",
+                        "sourceFile": "war3map.j",
+                        "sourceLine": 20,
+                        "needsManualReview": False,
+                    }
+                ],
+            }
+        },
         "beastmasterPets": [],
         "fumoPets": [],
         "audit": {"uniqueMonsterCount": 1},
@@ -212,7 +231,7 @@ class BuildCommonFactLayerTests(unittest.TestCase):
             document = module.read_gzip_json(graph_path)
 
             self.assertTrue(report["coverageComplete"])
-            self.assertEqual(report["builderVersion"], "5")
+            self.assertEqual(report["builderVersion"], "6")
             self.assertEqual(report["semanticCoverageStatus"], "diff_ready")
             self.assertEqual(report["sourceArtifacts"], 5)
             self.assertGreater(report["rawCoverageFacts"], 0)
@@ -223,6 +242,10 @@ class BuildCommonFactLayerTests(unittest.TestCase):
             self.assertIn("pet-level:p001:MAX:1", {item["id"] for item in document["entities"]})
             self.assertIn(
                 "pet_affects_tower",
+                {item["type"] for item in document["relations"]},
+            )
+            self.assertIn(
+                "unit_gains_capture_ability",
                 {item["type"] for item in document["relations"]},
             )
             self.assertTrue(

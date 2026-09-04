@@ -219,7 +219,7 @@ $hashTargets = @(
 $hashTargets | ForEach-Object {
     $hash = Get-FileHash -Algorithm SHA256 -LiteralPath $_
     "{0}  {1}" -f $hash.Hash.ToLowerInvariant(), (Resolve-Path -Relative $_)
-} | Set-Content -LiteralPath (Join-Path $portableRoot "关键文件SHA256.txt") -Encoding ASCII
+} | Set-Content -LiteralPath (Join-Path $portableRoot "关键文件SHA256.txt") -Encoding UTF8
 
 & (Join-Path $PSScriptRoot "release-gate.ps1") `
     -Phase PackagedApp `
@@ -237,7 +237,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 $archiveHash = Get-FileHash -Algorithm SHA256 -LiteralPath $archivePath
 "{0}  {1}" -f $archiveHash.Hash.ToLowerInvariant(), (Split-Path -Leaf $archivePath) |
-    Set-Content -LiteralPath "$archivePath.sha256.txt" -Encoding ASCII
+    Set-Content -LiteralPath "$archivePath.sha256.txt" -Encoding UTF8
 
 [pscustomobject]@{
     portableRoot = $portableRoot

@@ -70,10 +70,7 @@ function comparableFactChanged(
   current: CommonFactRecord | undefined,
 ): boolean {
   if (!baseline || !current) return true;
-  return !sameValue(factValue(baseline), factValue(current))
-    || baseline.status !== current.status
-    || baseline.comparisonClass !== current.comparisonClass
-    || baseline.displayPolicy !== current.displayPolicy;
+  return !sameValue(factValue(baseline), factValue(current));
 }
 
 function changeKind(
@@ -86,7 +83,11 @@ function changeKind(
 }
 
 function recordProjection(record: CommonFactEntity | CommonFactRelation): unknown {
-  const { sourceIds: _sourceIds, ...stable } = record;
+  const { sourceIds: _sourceIds, status: _status, ...stable } = record;
+  if ('roles' in stable) {
+    const { roles: _roles, ...entityIdentity } = stable;
+    return entityIdentity;
+  }
   return stable;
 }
 

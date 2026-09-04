@@ -27,10 +27,10 @@ if str(TOOL_ROOT) not in sys.path:
     sys.path.insert(0, str(TOOL_ROOT))
 
 
-PARSER_VERSION = "42"
+PARSER_VERSION = "43"
 PROFILE_SCHEMA_VERSION = 4
 TOWER_DATABASE_SCHEMA_VERSION = 2
-COMMON_FACT_BUILDER_VERSION = "5"
+COMMON_FACT_BUILDER_VERSION = "6"
 REQUIRED_RAW_FILES = (
     "war3map.j",
     "Units__AbilityData.slk",
@@ -517,7 +517,10 @@ def build_unknown_content_review(
 
 
 def run_extraction_pipeline(
-    map_path: Path, artifact_root: Path, expected_sha256: str
+    map_path: Path,
+    artifact_root: Path,
+    expected_sha256: str,
+    map_version: str = "",
 ) -> dict[str, Any]:
     importer = _load_tool("import_map_version")
     output_layout = _load_tool("tower_output_layout")
@@ -556,6 +559,7 @@ def run_extraction_pipeline(
         map_path,
         player_root,
         artifact_root / "tower_database",
+        map_version,
     )
     monster_report = monster_repository.build_monster_repository(
         version_dir,
@@ -995,6 +999,7 @@ def parse_registered_map(
     *,
     parser_version: str = PARSER_VERSION,
     profile_schema_version: int = PROFILE_SCHEMA_VERSION,
+    map_version: str = "",
     force: bool = False,
     pipeline: Pipeline = run_extraction_pipeline,
     now: Callable[[], str] | None = None,
@@ -1028,7 +1033,16 @@ def parse_registered_map(
     staged_artifact = staging_root / "artifacts"
     staged_artifact.mkdir(parents=True)
     try:
-        pipeline_report = pipeline(map_path, staged_artifact, actual_sha256)
+        pipeline_report = (
+            pipeline(
+                map_path,
+                staged_artifact,
+                actual_sha256,
+                map_version=map_version,
+            )
+            if pipeline is run_extraction_pipeline
+            else pipeline(map_path, staged_artifact, actual_sha256)
+        )
         audit = audit_artifact(staged_artifact, actual_sha256, pipeline_report)
         completeness = audit["completeness"]
         review = pipeline_report.get("review") or {
@@ -1055,10 +1069,15 @@ def parse_registered_map(
             .get("map_info", {})
             .get("detected_version", "")
         ).strip()
-        map_version = ""
+        resolved_map_version = ""
+        registered_match = re.fullmatch(
+            r"V?(\d+(?:\.\d+){1,4})", str(map_version or "").strip(), re.I
+        )
+        if registered_match:
+            resolved_map_version = f"V{registered_match.group(1)}"
         version_match = re.fullmatch(r"V?(\d+(?:\.\d+){1,4})", detected_version, re.I)
-        if version_match:
-            map_version = f"V{version_match.group(1)}"
+        if not resolved_map_version and version_match:
+            resolved_map_version = f"V{version_match.group(1)}"
 
         manifest_counts = {
             "heroTowers": audit["heroTowerCount"],
@@ -1101,8 +1120,8 @@ def parse_registered_map(
                 common_fact_report.get("builderVersion")
                 or COMMON_FACT_BUILDER_VERSION
             )
-        if map_version:
-            manifest["mapVersion"] = map_version
+        if resolved_map_version:
+            manifest["mapVersion"] = resolved_map_version
         write_json(staged_artifact / "manifest.json", manifest)
         write_json(staged_artifact / "version_info.json", manifest)
         _publish_artifact(staged_artifact, final_artifact)
@@ -1118,6 +1137,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--output-directory", required=True)
     parser.add_argument("--expected-sha256", required=True)
     parser.add_argument("--map-id", required=True)
+    parser.add_argument("--map-version", default="")
     parser.add_argument("--parser-version", default=PARSER_VERSION)
     parser.add_argument(
         "--profile-schema-version", type=int, default=PROFILE_SCHEMA_VERSION
@@ -1135,6 +1155,7 @@ def main(argv: list[str] | None = None) -> int:
         args.map_id,
         parser_version=args.parser_version,
         profile_schema_version=args.profile_schema_version,
+        map_version=args.map_version,
         force=args.force,
     )
     print(json.dumps(result, ensure_ascii=False))

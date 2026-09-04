@@ -18,7 +18,8 @@
       "V8.7.7",
       "V8.7.8",
       "V8.7.9",
-      "V8.8.1"
+      "V8.8.1",
+      "V8.8.2"
     ],
     "source_needs_review": [
       "V8.2.4",
@@ -41,15 +42,16 @@
       "V8.7.6",
       "V8.7.7",
       "V8.7.8",
-      "V8.7.9"
+      "V8.7.9",
+      "V8.8.2"
     ],
     "sword_variant_pet_pool": [
       "V8.8.1"
     ]
   },
   "requiredSummaryValues": {
-    "versionCount": 16,
-    "latestVersion": "V8.8.1",
+    "versionCount": 17,
+    "latestVersion": "V8.8.2",
     "latestConfirmedTowerDamageGapCount": 0,
     "latestUnresolvedTowerDamageCount": 0,
     "latestMissingDamageWithScriptSourceCount": 0,

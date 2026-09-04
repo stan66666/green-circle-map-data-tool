@@ -101,10 +101,39 @@ describe('公共事实第四层发布审计', () => {
     expect(audit.passed).toBe(true);
     expect(audit.summary).toMatchObject({
       mapCount: 2,
+      comparisonMapCount: 2,
       pairCount: 1,
       completePairCount: 1,
       failureCount: 0,
     });
+  });
+
+  it('只比较滚动窗口，同时继续核对全部正式地图的构建状态', async () => {
+    const history = [
+      map('one', 'V1', '2026-01-01T00:00:00.000Z'),
+      map('two', 'V2', '2026-02-01T00:00:00.000Z'),
+      map('three', 'V3', '2026-03-01T00:00:00.000Z'),
+    ];
+    const compared: string[] = [];
+    const audit = await buildCommonFactReleaseAudit({
+      maps: history,
+      comparisonMaps: history.slice(-2),
+      requiredBuilderVersion: '2',
+      allowedUncertaintySignatures: new Set(),
+      compare: async (baselineMapId, currentMapId) => {
+        compared.push(`${baselineMapId}->${currentMapId}`);
+        return completeReport();
+      },
+    });
+
+    expect(audit.passed).toBe(true);
+    expect(audit.summary).toMatchObject({
+      mapCount: 3,
+      comparisonMapCount: 2,
+      pairCount: 1,
+    });
+    expect(audit.comparisonVersions).toEqual(['V2', 'V3']);
+    expect(compared).toEqual(['two->three']);
   });
 
   it('地图未声明事实覆盖时阻止发布', async () => {

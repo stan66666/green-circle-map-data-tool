@@ -859,6 +859,10 @@ html[data-theme='anime'] .player-profile-dialog :is(
   color: #18785d !important;
 }
 
+.theme-anime .comparison-page .announcement-check-partially_matched .announcement-check-status {
+  color: #9a6400 !important;
+}
+
 .theme-anime .comparison-page .announcement-check-mentioned_no_change .announcement-check-status {
   color: #9a6400 !important;
 }

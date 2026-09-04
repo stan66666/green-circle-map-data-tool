@@ -32,6 +32,12 @@ import type {
 } from '../../src/modules/comparison/types/comparison.js';
 import { MapRepository } from '../../src/modules/maps/repository/map-repository.js';
 import type { MapRecord } from '../../src/modules/maps/types/map.js';
+import {
+  buildVersionAuditPlan,
+  parseVersionAuditMode,
+  validateVersionAuditPolicy,
+  type VersionAuditPolicy,
+} from './version-audit-policy.js';
 
 type JsonObject = Record<string, unknown>;
 
@@ -264,7 +270,7 @@ function monsterStatusNames(
 ): string[] {
   return sorted(report.monsters
     .filter((monster) => monster.status === status)
-    .map((monster) => monster.monsterName));
+    .map((monster) => monster.key));
 }
 
 function monsterChangeFingerprint(
@@ -274,7 +280,7 @@ function monsterChangeFingerprint(
   return sorted(report.monsters
     .filter((monster) => monster.status === 'modified')
     .flatMap((monster) => monster.changes.map((change) => [
-      monster.monsterName,
+      monster.key,
       change.field,
       reverseToForward ? change.newValue : change.oldValue,
       reverseToForward ? change.oldValue : change.newValue,
@@ -607,11 +613,18 @@ const mapRepository = new MapRepository(database);
 const classifiedTowerService = new ClassifiedTowerService(mapRepository);
 const issues: AuditIssue[] = [];
 
-const maps = mapRepository.listMaps('withArchived').sort((left, right) => {
-  const leftDate = left.fileModifiedAt || left.createdAt;
-  const rightDate = right.fileModifiedAt || right.createdAt;
-  return leftDate.localeCompare(rightDate) || left.version.localeCompare(right.version);
-});
+const policyPath = path.resolve(
+  projectRoot,
+  auditArgument('policy', 'config/version-audit-policy.json'),
+);
+const auditPolicy = validateVersionAuditPolicy(readJson<VersionAuditPolicy>(policyPath));
+const auditMode = parseVersionAuditMode(auditArgument('mode', auditPolicy.defaultMode));
+const auditPlan = buildVersionAuditPlan(
+  mapRepository.listMaps('withArchived'),
+  auditPolicy,
+  auditMode,
+);
+const maps = auditPlan.orderedMaps;
 if (maps.length < 12) {
   addIssue(
     issues,
@@ -637,6 +650,8 @@ requireEqual(
 );
 
 const versions = maps.map((map) => loadVersion(map, issues));
+const versionsById = new Map(versions.map((version) => [version.map.id, version]));
+const versionIndexById = new Map(versions.map((version, index) => [version.map.id, index]));
 const classifiedViews = new Map<string, Awaited<ReturnType<ClassifiedTowerService['getComparableMapData']>>>();
 for (const version of versions) {
   const view = await classifiedTowerService.getComparableMapData(version.map.id);
@@ -646,10 +661,11 @@ for (const version of versions) {
 }
 
 const pairAudits: Array<Record<string, unknown>> = [];
-for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
-  for (let newIndex = oldIndex + 1; newIndex < versions.length; newIndex += 1) {
-    const baseline = versions[oldIndex]!;
-    const current = versions[newIndex]!;
+for (const plannedPair of auditPlan.pairs) {
+    const baseline = versionsById.get(plannedPair.baseline.id)!;
+    const current = versionsById.get(plannedPair.current.id)!;
+    const oldIndex = versionIndexById.get(baseline.map.id)!;
+    const newIndex = versionIndexById.get(current.map.id)!;
     const towerReport = buildTowerComparisonReport({
       baselineLabel: baseline.map.version,
       currentLabel: current.map.version,
@@ -799,6 +815,10 @@ for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
     pairAudits.push({
       pair: pairName,
       adjacent: newIndex === oldIndex + 1,
+      auditSources: plannedPair.sources,
+      ...(plannedPair.regressionReason
+        ? { regressionReason: plannedPair.regressionReason }
+        : {}),
       reverseVerified: true,
       towers: towerReport.summary,
       towerAdded: towerReport.towers
@@ -828,7 +848,6 @@ for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
         current: monsterCoverage.absorbedCurrentInternalVariants,
       },
     });
-  }
 }
 
 const strongBanditPair = pairAudits.find((pair) => pair.pair === 'V8.5.8 → V8.6.5');
@@ -840,13 +859,11 @@ const entryPointPairs: Array<{
   baseline: LoadedVersion;
   current: LoadedVersion;
 }> = [];
-for (let oldIndex = 0; oldIndex < versions.length - 1; oldIndex += 1) {
-  for (let newIndex = oldIndex + 1; newIndex < versions.length; newIndex += 1) {
-    entryPointPairs.push({
-      baseline: versions[oldIndex]!,
-      current: versions[newIndex]!,
-    });
-  }
+for (const plannedPair of auditPlan.pairs) {
+  entryPointPairs.push({
+    baseline: versionsById.get(plannedPair.baseline.id)!,
+    current: versionsById.get(plannedPair.current.id)!,
+  });
 }
 const entryPointAudits: Array<Record<string, unknown>> = [];
 for (const pair of entryPointPairs) {
@@ -962,6 +979,14 @@ requireEqual(issues, '正式数据库', 'integrity_check', integrityCheck, 'ok')
 requireEqual(issues, '正式数据库', 'foreign_key_check', foreignKeyIssues, 0);
 
 const adjacentPairs = pairAudits.filter((pair) => pair.adjacent);
+const rollingPairs = pairAudits.filter((pair) =>
+  list(pair.auditSources).map(text).includes('rolling-window'));
+const fixedRegressionPairs = pairAudits.filter((pair) =>
+  list(pair.auditSources).map(text).includes('fixed-regression'));
+const comparisonMapIds = new Set(auditPlan.pairs.flatMap((pair) => [
+  pair.baseline.id,
+  pair.current.id,
+]));
 const reportBody = {
   database: {
     path: databasePath,
@@ -972,13 +997,25 @@ const reportBody = {
   },
   summary: {
     mapVersionCount: versions.length,
+    comparisonMapVersionCount: comparisonMapIds.size,
+    rollingWindowVersionCount: auditPlan.rollingWindow.length,
     pairCount: pairAudits.length,
+    rollingPairCount: rollingPairs.length,
+    fixedRegressionPairCount: fixedRegressionPairs.length,
     directedPairCount: pairAudits.length * 2,
     adjacentPairCount: adjacentPairs.length,
     entryPointPairCount: entryPointAudits.length,
     entryPointComparisonCount: entryPointAudits.length,
     failureCount: issues.filter((issue) => issue.severity === 'FAIL').length,
     warningCount: issues.filter((issue) => issue.severity === 'WARNING').length,
+  },
+  auditPolicy: {
+    mode: auditMode,
+    policyPath,
+    dateBasis: auditPolicy.dateBasis,
+    rollingWindowSize: auditPolicy.rollingWindowSize,
+    rollingWindowVersions: auditPlan.rollingWindow.map((map) => map.version),
+    fixedRegressionPairs: auditPolicy.regressionPairs,
   },
   versions: versions.map((version) => ({
     version: version.map.version,
@@ -991,6 +1028,8 @@ const reportBody = {
     artifactFingerprint: version.artifactFingerprint,
   })),
   adjacentPairs,
+  rollingPairs,
+  fixedRegressionPairs,
   entryPointAudits,
   allPairs: pairAudits,
   strongBanditCheck: {
@@ -1025,8 +1064,12 @@ writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 const markdown = [
   '# 地图版本数据完整性审计',
   '',
-  `- 地图版本：${report.summary.mapVersionCount}`,
-  `- 全版本无向组合：${report.summary.pairCount} 组`,
+  `- 正式地图库版本：${report.summary.mapVersionCount}`,
+  `- 审计模式：${report.auditPolicy.mode}`,
+  `- 最新日期滚动窗口：${report.auditPolicy.rollingWindowVersions.join('、')}`,
+  `- 滚动窗口组合：${report.summary.rollingPairCount} 组`,
+  `- 固定历史回归：${report.summary.fixedRegressionPairCount} 组`,
+  `- 本次去重后组合：${report.summary.pairCount} 组`,
   `- 正反向字段回归：${report.summary.directedPairCount} 次`,
   `- 相邻版本：${report.summary.adjacentPairCount} 组`,
   `- 软件实际入口：${report.summary.entryPointPairCount} 组、${report.summary.entryPointComparisonCount} 次`,
@@ -1078,6 +1121,7 @@ console.log(JSON.stringify({
   jsonPath,
   markdownPath,
   summary: report.summary,
+  auditPolicy: report.auditPolicy,
   strongBanditCheck: report.strongBanditCheck,
 }, null, 2));
 

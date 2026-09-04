@@ -40,7 +40,7 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
             for row in repository["fumoPets"]
         }
 
-        self.assertEqual(repository["schemaVersion"], 9)
+        self.assertEqual(repository["schemaVersion"], 10)
         self.assertEqual(
             repository["audit"]["petBasicAttackStatusCounts"],
             {"attacks": 122, "wandering": 47, "chance_wandering": 13},
@@ -247,7 +247,7 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
 
             parser_config = json.loads((ROOT / "config/map-parser.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["parserVersion"], parser_config["parserVersion"])
-            self.assertEqual(repository["schemaVersion"], 9)
+            self.assertEqual(repository["schemaVersion"], 10)
             self.assertEqual(repository["mapSha256"], manifest["mapSha256"])
             self.assertEqual(missing, [])
             self.assertEqual(unresolved_special_chances, [])

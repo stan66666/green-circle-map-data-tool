@@ -12,7 +12,8 @@ const wandering = { status: 'wandering' as const, label: '逛街' };
 const chanceWandering = { status: 'chance_wandering' as const, label: '概率逛街' };
 const retainedAbility = { key: 'ability-1', name: '硬化皮肤', description: '减少受到的伤害。', actualEffectText: '每次受到攻击最多减少12点伤害。', tooltipNote: '', relationText: '', nativeDamageTypeText: '', nativeDamageBehaviorText: '', nativeDamageSourceText: '', levelCount: 1, cooldownText: '', rangeText: '', areaText: '', durationText: '', targetText: '自身', scriptDamageEffects: [], needsManualReview: false };
 const randomSkill = { key: 'skill-1', name: '风暴之锤', chanceText: '1/18', description: '向目标投掷魔法锤。', abilities: [{ ...retainedAbility, key: 'random-ability-1', name: '风暴之锤', description: '旧说明：造成100点伤害。', actualEffectText: '1至3级技能本体伤害为100/225/350。', tooltipNote: '游戏内原说明可能保留旧数值。', relationText: '命中带有醉酒云雾状态的目标时，会额外触发一段伤害。', scriptDamageEffects: [{ formula: '随从等级 × 30至90随机值 × 主塔当前魔法', levelDamageText: '1至3级追加伤害范围：主塔当前魔法 × 30至90/60至180/90至270。', attackType: '英雄', damageType: '不无视护甲', condition: '技能释放时追加', areaText: '120', delayText: '0.2秒' }, { formula: '随从等级 × 20至40随机值 × 主塔当前魔法', levelDamageText: '1至3级追加伤害范围：主塔当前魔法 × 20至40/40至80/60至120。', attackType: '英雄', damageType: '无视护甲', condition: '目标带有醉酒云雾时再追加', areaText: '120', delayText: '0.1秒' }] }], needsManualReview: false };
-const baseRule = { name: '驯化野兽', tooltip: '最多驯化三个敌人。', boundTowerNames: ['兽王塔'], maximumTargetLevel: 12, maximumPets: 3, randomSkills: [randomSkill], randomTalents: [{ key: 'talent-1', name: '一级加攻天赋', effect: '攻击力增加8000', chanceText: '概率随训兽等级变化', needsManualReview: false }], commonTraits: ['无敌'], captureCostText: '消耗魔法', upkeepText: '每2秒消耗魔法', growthText: '可训练到5级', statScalingText: '随训兽等级提高', controlText: '每2秒下达攻击命令', attackChoiceText: '首次驯化确定攻击方案', baseAttackNote: '基础攻击按怪物单位数据列出。', needsManualReview: false };
+const conditionalBonusSkill = { key: 'bonus-1', targetName: '剑士', abilityName: '雷霆一击', chanceText: '额外技能判定 33.33%（1/3）', effectText: '驯化成功后额外获得雷霆一击。', distinctSkillChanceText: '获得两个不同技能的实际概率为31.48%（17/54）。', ability: { ...retainedAbility, key: 'bonus-ability-1', name: '雷霆一击', description: '造成范围伤害。', actualEffectText: '造成100点伤害。' }, needsManualReview: false };
+const baseRule = { name: '驯化野兽', tooltip: '最多驯化三个敌人。', boundTowerNames: ['兽王塔'], maximumTargetLevel: 12, maximumPets: 3, randomSkills: [randomSkill], conditionalBonusSkills: [conditionalBonusSkill], randomTalents: [{ key: 'talent-1', name: '一级加攻天赋', effect: '攻击力增加8000', chanceText: '概率随训兽等级变化', needsManualReview: false }], commonTraits: ['无敌'], captureCostText: '消耗魔法', upkeepText: '每2秒消耗魔法', growthText: '可训练到5级', statScalingText: '随训兽等级提高', controlText: '每2秒下达攻击命令', attackChoiceText: '首次驯化确定攻击方案', baseAttackNote: '基础攻击按怪物单位数据列出。', needsManualReview: false };
 
 function installApi() {
   window.desktopApi = {
@@ -101,6 +102,7 @@ describe('怪物数据页面', () => {
     expect(screen.queryByText('查看保留能力（0项）')).not.toBeInTheDocument();
     expect(screen.getByText('驯化野兽')).toBeInTheDocument();
     expect(screen.getByText('查看随机技能池（1种）')).toBeInTheDocument();
+    expect(screen.getByText('查看特定怪物额外技能（1项）')).toBeInTheDocument();
     expect(screen.getByText('查看保留能力（1项）')).toBeInTheDocument();
     expect(screen.queryByText('固定宝宝攻击方案')).not.toBeInTheDocument();
     expect(screen.queryByText('首次驯化攻击方案1')).not.toBeInTheDocument();
@@ -128,6 +130,11 @@ describe('怪物数据页面', () => {
     expect(screen.queryByText('实际效果尚未重新核对')).not.toBeInTheDocument();
     expect(screen.queryByText('查看游戏内原说明')).not.toBeInTheDocument();
     expect(screen.queryByText(/加强伤害|地图指定状态/u)).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('查看特定怪物额外技能（1项）'));
+    expect(screen.getByText('剑士 · 雷霆一击')).toBeInTheDocument();
+    expect(screen.getByText('额外技能判定 33.33%（1/3）')).toBeInTheDocument();
+    expect(screen.getByText('获得两个不同技能的实际概率为31.48%（17/54）。')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('tab', { name: '伏魔宝宝' }));
     expect(screen.getByText('感化魔兽')).toBeInTheDocument();

@@ -210,4 +210,73 @@ describe('announcement audit service', () => {
       }),
     ]);
   });
+
+  it('双技能公告只接受对应机制变化并识别简称', () => {
+    const result = buildAnnouncementAudit({
+      announcement: {
+        schemaVersion: 1,
+        mapSha256: 'a'.repeat(64),
+        sourceFile: 'war3map.w3i',
+        sourceField: 'loadingScreenText',
+        sourceFileSha256: 'b'.repeat(64),
+        w3iFormatVersion: 25,
+        noticeFound: true,
+        title: '更新简介',
+        rawText: '1.调整怪物9波剑士、22波巫师、33波熊猫有几率双技能',
+        entries: [{ index: 1, text: '调整怪物9波剑士、22波巫师、33波熊猫有几率双技能' }],
+      },
+      towerReport: { ...towerReport, towers: [], summary: { total: 0, added: 0, removed: 0, modified: 0, uncertain: 0, unchanged: 0 } },
+      monsterReport: {
+        summary: { baselineTotal: 3, currentTotal: 3, comparable: 3, added: 0, removed: 0, modified: 3, unchanged: 0 },
+        monsters: ['剑士', '不死族巫师', '小熊猫'].map((monsterName, index) => ({
+          key: `monster-${index + 1}`,
+          monsterName,
+          appearsInWaves: [],
+          dataScopes: ['波次怪物' as const],
+          status: 'modified' as const,
+          changes: [
+            { field: '攻击方式一攻击力', oldValue: '10', newValue: '20' },
+            { field: `驯化额外技能 · 技能${index + 1}`, oldValue: '旧版本没有', newValue: '额外技能判定 1/3' },
+          ],
+        })),
+      },
+      isLikelyAdjacentVersion: true,
+    });
+
+    expect(result.checks[0]).toMatchObject({
+      status: 'matched',
+      mentionedEntities: ['剑士', '不死族巫师', '小熊猫'],
+    });
+    expect(result.checks[0]?.actualChanges).toHaveLength(3);
+    expect(result.checks[0]?.actualChanges.every((change) => change.field.includes('驯化额外技能'))).toBe(true);
+  });
+
+  it('不会用普通攻击变化冒充双技能变化', () => {
+    const result = buildAnnouncementAudit({
+      announcement: {
+        schemaVersion: 1,
+        mapSha256: 'a'.repeat(64),
+        sourceFile: 'war3map.w3i',
+        sourceField: 'loadingScreenText',
+        sourceFileSha256: 'b'.repeat(64),
+        w3iFormatVersion: 25,
+        noticeFound: true,
+        title: '更新简介',
+        rawText: '1.剑士有几率双技能',
+        entries: [{ index: 1, text: '剑士有几率双技能' }],
+      },
+      towerReport: { ...towerReport, towers: [], summary: { total: 0, added: 0, removed: 0, modified: 0, uncertain: 0, unchanged: 0 } },
+      monsterReport: {
+        summary: { baselineTotal: 1, currentTotal: 1, comparable: 1, added: 0, removed: 0, modified: 1, unchanged: 0 },
+        monsters: [{
+          key: 'monster-1', monsterName: '剑士', appearsInWaves: [9], dataScopes: ['波次怪物'], status: 'modified',
+          changes: [{ field: '攻击方式一攻击力', oldValue: '10', newValue: '20' }],
+        }],
+      },
+      isLikelyAdjacentVersion: true,
+    });
+
+    expect(result.checks[0]?.status).toBe('mentioned_no_change');
+    expect(result.checks[0]?.actualChanges).toEqual([]);
+  });
 });

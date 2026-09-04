@@ -4101,6 +4101,7 @@ def _tower_database_module(
     category: str,
     profile: dict[str, Any],
     evidence: dict[str, Any],
+    map_version: str = "",
 ) -> dict[str, Any]:
     evidence_skills = {
         str(item.get("skill_key", "")): item for item in evidence.get("skills") or []
@@ -4151,7 +4152,13 @@ def _tower_database_module(
             record["detail_rows"] = profile_skill["detail_rows"]
         if profile_skill.get("five_element_branches"):
             record["five_element_branches"] = profile_skill["five_element_branches"]
-        apply_source_decisions(record, str(profile.get("tower_id", "")), map_sha256, _object_damage_evidence)
+        apply_source_decisions(
+            record,
+            str(profile.get("tower_id", "")),
+            map_sha256,
+            _object_damage_evidence,
+            map_version,
+        )
         skills.append(record)
     return {
         "schema_version": 2,
@@ -4179,6 +4186,7 @@ def write_tower_database(
     growth_evidence: list[dict[str, Any]],
     classified_profiles: list[dict[str, Any]] | None = None,
     classified_evidence: list[dict[str, Any]] | None = None,
+    map_version: str = "",
 ) -> dict[str, Any]:
     output_root = Path(output_root)
     hero_dir = output_root / "hero_towers"
@@ -4214,7 +4222,9 @@ def write_tower_database(
             evidence = evidence_by_id.get(tower_id)
             if not tower_id or evidence is None:
                 raise ValueError("塔数据仓库与实际证据清单不一致")
-            payload = _tower_database_module(map_sha256, category, profile, evidence)
+            payload = _tower_database_module(
+                map_sha256, category, profile, evidence, map_version
+            )
             serialized = json.dumps(
                 payload, ensure_ascii=False, indent=2, sort_keys=True
             ) + "\n"
@@ -4267,6 +4277,7 @@ def build_modules(
     map_path: Path,
     output_root: Path,
     tower_database_root: Path | None = None,
+    map_version: str = "",
 ) -> dict[str, Any]:
     current_dir = Path(current_dir)
     output_root = Path(output_root)
@@ -4533,6 +4544,7 @@ def build_modules(
         actual_growth,
         structured_classified,
         actual_classified,
+        map_version,
     )
     report.update(database_report)
     return report

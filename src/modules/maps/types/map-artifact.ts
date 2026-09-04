@@ -34,6 +34,7 @@ export interface MapParseSummary {
 
 export interface MapArtifactRunInput {
   mapId: string;
+  mapVersion: string;
   mapPath: string;
   outputDirectory: string;
   expectedSha256: string;

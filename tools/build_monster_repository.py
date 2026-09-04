@@ -19,7 +19,7 @@ import analyze_w3x as analyzer
 from import_map_version import parse_w3a_ability_mods
 
 
-SCHEMA_VERSION = 9
+SCHEMA_VERSION = 10
 CAPTURE_ABILITY_IDS = {
     "beastmaster": "A0MN",
     "fumo": "A0NF",
@@ -914,6 +914,9 @@ def merge_unit_weapon_defaults(
 def _clean_ability_name(value: str) -> str:
     cleaned = analyzer.strip_war3_color(value)
     cleaned = cleaned.split(",", 1)[0].strip()
+    cleaned = re.sub(
+        r"\s*\([^)]\)\s*-\s*\[等级\s*\d+\]\s*$", "", cleaned
+    ).strip()
     return re.sub(r"^[\W\d_]+", "", cleaned, flags=re.UNICODE).strip()
 
 
@@ -2013,6 +2016,134 @@ def _random_skill_pool(
     return result
 
 
+def _conditional_bonus_skills(
+    role: str,
+    action: dict[str, Any] | None,
+    random_skill_pool: list[dict[str, Any]],
+    ability_data: dict[str, dict[str, str]],
+    ability_txt: dict[str, dict[str, str]],
+    damage_effects: dict[str, list[dict[str, str]]],
+    ui_rows: dict[str, dict[str, str]],
+    unit_txt: dict[str, dict[str, str]],
+) -> list[dict[str, Any]]:
+    """Extract target-unit bonus skills granted after the normal random roll."""
+
+    if not action:
+        return []
+    pool_ability_ids = {
+        str(ability.get("abilityId") or "")
+        for item in random_skill_pool
+        for ability in item.get("abilities") or []
+        if isinstance(ability, dict)
+    }
+    pool_names = {
+        str(ability.get("abilityId") or ""): str(item.get("name") or "")
+        for item in random_skill_pool
+        for ability in item.get("abilities") or []
+        if isinstance(ability, dict)
+    }
+    pool_size = len(random_skill_pool)
+    result: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for index, line in enumerate(action["lines"]):
+        if "GetRandomInt" not in line or "GetUnitTypeId(GetSpellTargetUnit())" not in line:
+            continue
+        chance_match = re.search(
+            r"GetRandomInt\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)\s*==\s*(-?\d+)",
+            line,
+        )
+        unit_match = re.search(
+            r"GetUnitTypeId\(GetSpellTargetUnit\(\)\)\s*==\s*(\$[0-9A-Fa-f]{8})",
+            line,
+        )
+        if not chance_match or not unit_match:
+            continue
+        lower, upper, expected = (int(value) for value in chance_match.groups())
+        if upper < lower or not lower <= expected <= upper:
+            continue
+        ability_match = None
+        ability_line = None
+        for next_index in range(index + 1, min(index + 5, len(action["lines"]))):
+            candidate = re.search(
+                r"UnitAddAbilityBJ\((\$[0-9A-Fa-f]{8}),GetSpellTargetUnit\(\)\)",
+                action["lines"][next_index],
+            )
+            if candidate:
+                ability_match = candidate
+                ability_line = action["startLine"] + next_index
+                break
+            if action["lines"][next_index].strip().startswith(("if ", "else", "endif")):
+                break
+        if not ability_match:
+            continue
+
+        target_unit_id = analyzer.rawcode_from_int_literal(unit_match.group(1))
+        ability_id = analyzer.rawcode_from_int_literal(ability_match.group(1))
+        identity = (target_unit_id, ability_id)
+        if identity in seen:
+            continue
+        seen.add(identity)
+        probability = Fraction(1, upper - lower + 1)
+        percent = float(probability * 100)
+        percent_text = f"{percent:.2f}".rstrip("0").rstrip(".") + "%"
+        fraction_text = f"{probability.numerator}/{probability.denominator}"
+        ability = _ability_detail(
+            ability_id,
+            ability_data,
+            ability_txt,
+            preferred_name=pool_names.get(ability_id, ""),
+            script_damage_effects=damage_effects.get(ability_id, []),
+        )
+        target_name = analyzer.unit_display_name(
+            target_unit_id, ui_rows.get(target_unit_id, {}), unit_txt
+        )
+        may_duplicate = ability_id in pool_ability_ids
+        distinct_probability = (
+            probability * Fraction(pool_size - 1, pool_size)
+            if may_duplicate and pool_size > 0
+            else probability
+        )
+        distinct_percent = float(distinct_probability * 100)
+        distinct_percent_text = (
+            f"{distinct_percent:.2f}".rstrip("0").rstrip(".") + "%"
+        )
+        distinct_fraction_text = (
+            f"{distinct_probability.numerator}/{distinct_probability.denominator}"
+        )
+        result.append(
+            {
+                "role": role,
+                "targetUnitId": target_unit_id,
+                "targetName": target_name,
+                "abilityId": ability_id,
+                "abilityName": ability["name"],
+                "chance": {
+                    "status": "exact",
+                    "numerator": probability.numerator,
+                    "denominator": probability.denominator,
+                    "percentText": percent_text,
+                    "displayText": f"额外技能判定 {percent_text}（{fraction_text}）",
+                },
+                "effectText": (
+                    f"驯化成功并获得常规随机技能后，再独立判定；命中时额外获得“{ability['name']}”。"
+                ),
+                "mayDuplicateRandomSkill": may_duplicate,
+                "distinctSkillChanceText": (
+                    f"获得两个不同技能的实际概率为{distinct_percent_text}（{distinct_fraction_text}）；"
+                    f"若常规随机技能已经是“{ability['name']}”，重复添加不会形成第二个不同技能。"
+                    if may_duplicate and pool_size > 0
+                    else f"获得两个不同技能的概率为{percent_text}（{fraction_text}）。"
+                ),
+                "ability": ability,
+                "sourceFile": "war3map.j",
+                "sourceLine": action["startLine"] + index,
+                "abilitySourceLine": ability_line,
+                "needsManualReview": ability["needsManualReview"],
+            }
+        )
+    return result
+
+
 def _talent_chance_text(role: str, condition: str, nested: bool) -> str:
     if role == "beastmaster" and "GetPlayerTechCountSimple" in condition:
         return "概率随训兽等级变化"
@@ -2097,6 +2228,16 @@ def _capture_rule(
     random_skill_pool = _random_skill_pool(
         role, action, ability_data, ability_txt, damage_effects
     )
+    conditional_bonus_skills = _conditional_bonus_skills(
+        role,
+        action,
+        random_skill_pool,
+        ability_data,
+        ability_txt,
+        damage_effects,
+        ui_rows,
+        unit_txt,
+    )
     random_talents = _random_talents(role, action, ability_data)
     choice_pairs = _upgrade_choice_pairs(action)
     fixed_upgrades = _fixed_weapon_upgrades(action, upgrade_rows, choice_pairs)
@@ -2128,6 +2269,7 @@ def _capture_rule(
         "excludedMonsterIds": sorted(CAPTURE_EXCLUDED_UNIT_IDS),
         "randomSkills": [item["name"] for item in random_skill_pool],
         "randomSkillPool": random_skill_pool,
+        "conditionalBonusSkills": conditional_bonus_skills,
         "randomTalents": random_talents,
         "commonTraits": [COMMON_TRAIT_TEXT[ability] for ability in ("Aloc", "Avul")],
         "captureCostText": (
@@ -2391,6 +2533,12 @@ def build_monster_repository(
             capture_rules["beastmaster"]["randomTalents"]
         ),
         "fumoRandomTalentCount": len(capture_rules["fumo"]["randomTalents"]),
+        "beastmasterConditionalBonusSkillCount": len(
+            capture_rules["beastmaster"]["conditionalBonusSkills"]
+        ),
+        "fumoConditionalBonusSkillCount": len(
+            capture_rules["fumo"]["conditionalBonusSkills"]
+        ),
         "upgradeDataLoaded": bool(upgrade_rows),
         "allWaveNumbersPresent": not missing_waves and max_wave > 0,
         "captureRulesLocated": all(

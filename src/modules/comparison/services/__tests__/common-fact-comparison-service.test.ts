@@ -171,6 +171,34 @@ describe('公共事实统一差异引擎', () => {
     expect(report.summary.uncertain).toBe(1);
   });
 
+  it('只改变核对状态时不冒充地图玩法变化', () => {
+    const baseline = document('1'.repeat(64), 100, 100);
+    const current = document('1'.repeat(64), 100, 100);
+    current.entities.find((item) => item.id === 'unit:h001')!.status = 'conflicting';
+    current.facts.find(
+      (item) => item.fieldPath === 'tower.actual.attack',
+    )!.status = 'unresolved';
+
+    const report = buildCommonFactComparisonReport(baseline, current);
+
+    expect(report.summary.semanticChanges).toBe(0);
+    expect(report.summary.structureChanges).toBe(0);
+    expect(report.changes).toEqual([]);
+  });
+
+  it('只增加解析归属标签时不冒充实体变化', () => {
+    const baseline = document('1'.repeat(64), 100, 100);
+    const current = document('1'.repeat(64), 100, 100);
+    current.entities.find((item) => item.id === 'unit:h001')!.roles.push(
+      'conditional_capture_target',
+    );
+
+    const report = buildCommonFactComparisonReport(baseline, current);
+
+    expect(report.summary.structureChanges).toBe(0);
+    expect(report.structureChanges).toEqual([]);
+  });
+
   it('源文件哈希变化却没有原始字段事实时明确报漏项', () => {
     const baseline = document('1'.repeat(64), 100, 100);
     const current = document('2'.repeat(64), 100, 100);

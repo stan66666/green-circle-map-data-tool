@@ -5283,6 +5283,10 @@ th,
   box-shadow: inset 3px 0 #3fa774;
 }
 
+.announcement-check-partially_matched {
+  box-shadow: inset 3px 0 #d6a547;
+}
+
 .announcement-check-mentioned_no_change {
   box-shadow: inset 3px 0 #b98d43;
 }
@@ -5334,6 +5338,10 @@ th,
 
 .announcement-check-matched .announcement-check-status {
   color: #71c99b;
+}
+
+.announcement-check-partially_matched .announcement-check-status {
+  color: #e3bd6b;
 }
 
 .announcement-check-mentioned_no_change .announcement-check-status {

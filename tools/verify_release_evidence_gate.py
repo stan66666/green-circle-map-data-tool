@@ -139,20 +139,124 @@ def verify_report(report: dict[str, Any], baseline: dict[str, Any]) -> dict[str,
     }
 
 
-def verify_version_audit(path: Path, baseline: dict[str, Any]) -> list[str]:
+def verify_version_audit(
+    path: Path,
+    baseline: dict[str, Any],
+    policy: dict[str, Any],
+    expected_mode: str,
+) -> list[str]:
     report = read_json(path)
     summary = report.get("summary") or {}
+    audit_policy = report.get("auditPolicy") or {}
     expected_version_count = len(versions_for_group(baseline, "all"))
     failures: list[str] = []
     if summary.get("failureCount") != 0:
-        failures.append(f"全版本对比审计 FAIL={summary.get('failureCount')}")
+        failures.append(f"版本对比审计 FAIL={summary.get('failureCount')}")
     if summary.get("warningCount") != 0:
-        failures.append(f"全版本对比审计 WARNING={summary.get('warningCount')}")
+        failures.append(f"版本对比审计 WARNING={summary.get('warningCount')}")
     if summary.get("mapVersionCount") != expected_version_count:
         failures.append(
-            "全版本对比地图数量不一致："
+            "版本对比地图总数不一致："
             f"期望 {expected_version_count}，实际 {summary.get('mapVersionCount')}"
         )
+    if audit_policy.get("mode") != expected_mode:
+        failures.append(
+            f"版本审计模式不一致：期望 {expected_mode}，实际 {audit_policy.get('mode')}"
+        )
+    window_size = policy.get("rollingWindowSize")
+    report_versions = [item.get("version") for item in report.get("versions") or []]
+    expected_versions = versions_for_group(baseline, "all")
+    if len(report_versions) != expected_version_count or set(report_versions) != set(
+        expected_versions
+    ):
+        failures.append(
+            f"版本审计清单不一致：期望 {expected_versions!r}，实际 {report_versions!r}"
+        )
+    expected_window = report_versions[-window_size:] if isinstance(window_size, int) else []
+    actual_window = audit_policy.get("rollingWindowVersions") or []
+    if actual_window != expected_window:
+        failures.append(
+            f"最新日期滚动窗口不一致：期望 {expected_window!r}，实际 {actual_window!r}"
+        )
+    if audit_policy.get("rollingWindowSize") != window_size:
+        failures.append(
+            "滚动窗口大小不一致："
+            f"期望 {window_size}，实际 {audit_policy.get('rollingWindowSize')}"
+        )
+
+    all_pairs = report.get("allPairs") or []
+    pair_lookup = {item.get("pair"): item for item in all_pairs}
+    regression_pairs = policy.get("regressionPairs") or []
+    if audit_policy.get("fixedRegressionPairs") != regression_pairs:
+        failures.append("版本审计报告中的固定历史回归策略与配置不一致")
+    for configured in regression_pairs:
+        label = f"{configured.get('baselineVersion')} → {configured.get('currentVersion')}"
+        pair = pair_lookup.get(label)
+        if not pair:
+            failures.append(f"缺少固定历史回归对：{label}")
+        elif expected_mode == "rolling" and "fixed-regression" not in (
+            pair.get("auditSources") or []
+        ):
+            failures.append(f"固定历史回归对未标记来源：{label}")
+
+    if expected_mode == "rolling" and isinstance(window_size, int):
+        rolling_pair_count = window_size * (window_size - 1) // 2
+        expected_pair_labels = {
+            f"{expected_window[old]} → {expected_window[new]}"
+            for old in range(len(expected_window) - 1)
+            for new in range(old + 1, len(expected_window))
+        }
+        expected_pair_labels.update(
+            f"{item.get('baselineVersion')} → {item.get('currentVersion')}"
+            for item in regression_pairs
+        )
+        expected_comparison_versions = {
+            version
+            for label in expected_pair_labels
+            for version in label.split(" → ")
+        }
+        expected_fixed_count = len(regression_pairs)
+        expected_values = {
+            "rollingWindowVersionCount": window_size,
+            "rollingPairCount": rolling_pair_count,
+            "fixedRegressionPairCount": expected_fixed_count,
+            "pairCount": len(expected_pair_labels),
+            "directedPairCount": len(expected_pair_labels) * 2,
+            "entryPointPairCount": len(expected_pair_labels),
+            "entryPointComparisonCount": len(expected_pair_labels),
+            "comparisonMapVersionCount": len(expected_comparison_versions),
+        }
+    else:
+        full_pair_count = expected_version_count * (expected_version_count - 1) // 2
+        expected_pair_labels = {
+            f"{report_versions[old]} → {report_versions[new]}"
+            for old in range(len(report_versions) - 1)
+            for new in range(old + 1, len(report_versions))
+        }
+        expected_values = {
+            "rollingWindowVersionCount": window_size,
+            "rollingPairCount": 0,
+            "fixedRegressionPairCount": 0,
+            "pairCount": full_pair_count,
+            "directedPairCount": full_pair_count * 2,
+            "entryPointPairCount": full_pair_count,
+            "entryPointComparisonCount": full_pair_count,
+            "comparisonMapVersionCount": expected_version_count,
+        }
+    actual_pair_labels = [item.get("pair") for item in all_pairs]
+    if len(actual_pair_labels) != len(set(actual_pair_labels)):
+        failures.append("版本审计报告包含重复版本对")
+    if set(actual_pair_labels) != expected_pair_labels:
+        failures.append(
+            "版本审计组合清单不一致："
+            f"缺少 {sorted(expected_pair_labels - set(actual_pair_labels))!r}；"
+            f"新增 {sorted(set(actual_pair_labels) - expected_pair_labels)!r}"
+        )
+    for field, expected in expected_values.items():
+        if summary.get(field) != expected:
+            failures.append(
+                f"版本审计字段 {field} 不一致：期望 {expected}，实际 {summary.get(field)}"
+            )
     if report.get("strongBanditCheck", {}).get("passed") is not True:
         failures.append("强盗领主新增回归检查未通过")
     return failures
@@ -175,6 +279,16 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=ROOT / "docs" / "audits" / "version-data-integrity.json",
     )
+    parser.add_argument(
+        "--audit-policy",
+        type=Path,
+        default=ROOT / "config" / "version-audit-policy.json",
+    )
+    parser.add_argument(
+        "--expected-audit-mode",
+        choices=("rolling", "full-history"),
+        default="rolling",
+    )
     parser.add_argument("--output", type=Path)
     return parser.parse_args()
 
@@ -183,7 +297,14 @@ def main() -> int:
     args = parse_args()
     baseline = read_json(args.baseline)
     result = verify_report(read_json(args.report), baseline)
-    result["failures"].extend(verify_version_audit(args.version_audit, baseline))
+    result["failures"].extend(
+        verify_version_audit(
+            args.version_audit,
+            baseline,
+            read_json(args.audit_policy),
+            args.expected_audit_mode,
+        )
+    )
     result["passed"] = not result["failures"]
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

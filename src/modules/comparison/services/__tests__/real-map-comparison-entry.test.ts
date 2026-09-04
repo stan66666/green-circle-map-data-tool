@@ -5,10 +5,16 @@ import parserConfig from '../../../../../config/map-parser.json' with { type: 'j
 import { MapRepository } from '../../../maps/repository/map-repository.js';
 import { ComparisonService } from '../comparison-service.js';
 
+function databasePath(): string {
+  return process.env.GREEN_CIRCLE_TEST_DATABASE
+    ? path.resolve(process.env.GREEN_CIRCLE_TEST_DATABASE)
+    : path.join(process.cwd(), 'app_data', 'database', 'green-circle.db');
+}
+
 describe('真实地图总对比入口回归', () => {
   it('正式库地图列表保留全部可选版本且不执行全量对比读取', async () => {
     const database = new DatabaseSync(
-      path.join(process.cwd(), 'app_data', 'database', 'green-circle.db'),
+      databasePath(),
       { readOnly: true },
     );
     try {
@@ -33,7 +39,7 @@ describe('真实地图总对比入口回归', () => {
 
   it('可以对比正式库中最近两张已解析地图', async () => {
     const database = new DatabaseSync(
-      path.join(process.cwd(), 'app_data', 'database', 'green-circle.db'),
+      databasePath(),
       { readOnly: true },
     );
 
@@ -57,7 +63,7 @@ describe('真实地图总对比入口回归', () => {
 
   it('正式入口会显示 V8.5.8 到 V8.6.5 的三种新增怪物', async () => {
     const database = new DatabaseSync(
-      path.join(process.cwd(), 'app_data', 'database', 'green-circle.db'),
+      databasePath(),
       { readOnly: true },
     );
 
@@ -87,7 +93,7 @@ describe('真实地图总对比入口回归', () => {
 
   it('V8.7.9 到 V8.8.1 的公共事实补漏结果完整且区分推断数据', async () => {
     const database = new DatabaseSync(
-      path.join(process.cwd(), 'app_data', 'database', 'green-circle.db'),
+      databasePath(),
       { readOnly: true },
     );
 
@@ -116,8 +122,8 @@ describe('真实地图总对比入口回归', () => {
         coverageComplete: true,
         summary: {
           translated: 91,
-          alreadyDisplayed: 88,
-          supplemental: 3,
+          alreadyDisplayed: 90,
+          supplemental: 1,
           uncertain: 1,
           unassigned: 0,
         },
@@ -133,8 +139,6 @@ describe('真实地图总对比入口回归', () => {
         change.certainty,
       ])).toEqual([
         ['天神塔', '雷霆一击', '费用', 'uncertain'],
-        ['船长', '第9波', '触发概率', 'confirmed'],
-        ['剑士', '第9波', '触发概率', 'confirmed'],
       ]);
       expect(supplements[0]).toMatchObject({
         oldValue: '未找到',
@@ -144,6 +148,62 @@ describe('真实地图总对比入口回归', () => {
       const wolfLinkId = 'relation:f13722a6224feb2c7e1668ee';
       expect(report.commonFactComparison?.changes.some((change) => change.subjectId === wolfLinkId)).toBe(false);
       expect(report.commonFactComparison?.structureChanges.some((change) => change.recordId === wolfLinkId)).toBe(false);
+    } finally {
+      database.close();
+    }
+  }, 60_000);
+
+  it('V8.8.1 到 V8.8.2 会显示三种驯化双技能且不制造内部单位噪声', async () => {
+    const database = new DatabaseSync(databasePath(), { readOnly: true });
+    try {
+      database.exec('PRAGMA foreign_keys = ON;');
+      const repository = new MapRepository(database);
+      const report = await new ComparisonService({ repository }).compare({
+        baselineMapId: '7961faf2-4336-4922-8a3f-540e8a8e1e68',
+        currentMapId: '017fa366-23ee-4d51-9cfd-d238667d3cf1',
+      });
+
+      expect(report.monsterSummary).toMatchObject({
+        baselineTotal: 207,
+        currentTotal: 207,
+        added: 0,
+        removed: 0,
+      });
+      const changedMonsters = report.monsters.filter((monster) => monster.status === 'modified');
+      for (const [monsterName, abilityName] of [
+        ['剑士', '雷霆一击'],
+        ['不死族巫师', '火焰雨'],
+        ['小熊猫', '醉酒云雾'],
+      ] as const) {
+        const monster = changedMonsters.find((item) => item.monsterName === monsterName);
+        expect(monster?.changes).toEqual(expect.arrayContaining([
+          expect.objectContaining({ field: `驯化额外技能 · ${abilityName}` }),
+        ]));
+      }
+      const sword = changedMonsters.find((monster) => monster.monsterName === '剑士');
+      expect(sword?.changes).toEqual(expect.arrayContaining([
+        expect.objectContaining({
+          field: '第9波出现概率',
+          oldValue: '31.25%（5/16）',
+          newValue: '37.5%（3/8）',
+        }),
+      ]));
+      expect(JSON.stringify(sword?.changes)).not.toMatch(/\d+-\d+\s*\/\s*\d+-\d+/u);
+
+      const dualSkillAnnouncement = report.announcementAudit?.checks.find((check) =>
+        /双技能/u.test(check.text));
+      expect(dualSkillAnnouncement).toMatchObject({ status: 'matched' });
+      expect(dualSkillAnnouncement?.actualChanges).toHaveLength(3);
+      expect(dualSkillAnnouncement?.actualChanges.every((change) =>
+        change.field.startsWith('驯化额外技能 · '))).toBe(true);
+
+      const supplements = report.commonFactDomainCoverage?.groups.flatMap(
+        (group) => group.changes,
+      ) ?? [];
+      expect(supplements.some((change) =>
+        change.oldValue === '不适用（配置/升级按钮）' && change.newValue === '未找到')).toBe(false);
+      expect(report.commonFactComparison?.structureChanges.filter((change) =>
+        change.kind === 'modified')).toEqual([]);
     } finally {
       database.close();
     }

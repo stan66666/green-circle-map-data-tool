@@ -314,6 +314,7 @@ export class MapArtifactService {
     try {
       const manifest = await this.dependencies.runner.run({
         mapId: map.id,
+        mapVersion: map.version,
         mapPath: map.repositoryFilePath ?? map.filePath,
         outputDirectory: map.dataDirectory,
         expectedSha256: map.fileHash,

@@ -52,6 +52,7 @@ export interface CommonFactReleaseAuditReport {
   passed: boolean;
   summary: {
     mapCount: number;
+    comparisonMapCount: number;
     pairCount: number;
     completePairCount: number;
     rawChanges: number;
@@ -71,6 +72,7 @@ export interface CommonFactReleaseAuditReport {
     commonFactBuilderVersion: string | null;
     artifactReadError?: string;
   }>;
+  comparisonVersions: string[];
   pairs: CommonFactReleasePair[];
   uncertainties: CommonFactReleaseUncertainty[];
   failures: string[];
@@ -78,6 +80,7 @@ export interface CommonFactReleaseAuditReport {
 
 interface AuditInput {
   maps: CommonFactReleaseMap[];
+  comparisonMaps?: CommonFactReleaseMap[];
   requiredBuilderVersion: string;
   expectedMapSignatures?: ReadonlySet<string>;
   allowedUncertaintySignatures?: ReadonlySet<string>;
@@ -168,11 +171,13 @@ export async function buildCommonFactReleaseAudit(
   input: AuditInput,
 ): Promise<CommonFactReleaseAuditReport> {
   const maps = [...input.maps].sort(chronological);
+  const comparisonMaps = [...(input.comparisonMaps ?? maps)].sort(chronological);
   const failures: string[] = [];
   const pairs: CommonFactReleasePair[] = [];
   const uncertainties: CommonFactReleaseUncertainty[] = [];
 
   if (maps.length < 2) failures.push('正式地图库少于两个版本，无法执行相邻版本闭环审计');
+  if (comparisonMaps.length < 2) failures.push('公共事实审计范围少于两个版本');
   if (input.expectedMapSignatures) {
     const actualMapSignatures = new Set(maps.map(commonFactReleaseMapSignature));
     for (const signature of actualMapSignatures) {
@@ -200,9 +205,19 @@ export async function buildCommonFactReleaseAudit(
     }
   }
 
-  for (let index = 1; index < maps.length; index += 1) {
-    const baseline = maps[index - 1];
-    const current = maps[index];
+  const registeredMapIds = new Set(maps.map((map) => map.id));
+  if (new Set(comparisonMaps.map((map) => map.id)).size !== comparisonMaps.length) {
+    failures.push('公共事实审计范围包含重复地图');
+  }
+  for (const map of comparisonMaps) {
+    if (!registeredMapIds.has(map.id)) {
+      failures.push(`${map.version || map.name} 不属于正式地图库，不能进入公共事实审计范围`);
+    }
+  }
+
+  for (let index = 1; index < comparisonMaps.length; index += 1) {
+    const baseline = comparisonMaps[index - 1];
+    const current = comparisonMaps[index];
     const label = `${baseline.version || baseline.name} → ${current.version || current.name}`;
     try {
       const report = await input.compare(baseline.id, current.id);
@@ -325,6 +340,7 @@ export async function buildCommonFactReleaseAudit(
     passed: uniqueFailures.length === 0,
     summary: {
       mapCount: maps.length,
+      comparisonMapCount: comparisonMaps.length,
       pairCount: pairs.length,
       completePairCount: pairs.filter((pair) => pair.coverageComplete).length,
       rawChanges: pairs.reduce((total, pair) => total + pair.rawChanges, 0),
@@ -347,6 +363,7 @@ export async function buildCommonFactReleaseAudit(
       commonFactBuilderVersion: map.commonFactBuilderVersion,
       ...(map.artifactReadError ? { artifactReadError: map.artifactReadError } : {}),
     })),
+    comparisonVersions: comparisonMaps.map((map) => map.version),
     pairs,
     uncertainties,
     failures: uniqueFailures,

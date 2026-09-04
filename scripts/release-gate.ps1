@@ -5,6 +5,8 @@
     [string]$PackagedRoot,
     [string]$VerificationMap,
     [string]$ArchivePath,
+    [ValidateSet("Rolling", "FullHistory")]
+    [string]$AuditMode = "Rolling",
     [switch]$AllowDirtyWorktree
 )
 
@@ -17,6 +19,7 @@ $timestamp = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH-mm-ss-fffZ")
 $reportPath = Join-Path $reportRoot "release-gate-$($Phase.ToLowerInvariant())-$timestamp.json"
 $script:steps = @()
 $databasePath = Join-Path $projectRoot "app_data\database\green-circle.db"
+$auditModeArgument = if ($AuditMode -eq "FullHistory") { "full-history" } else { "rolling" }
 
 New-Item -ItemType Directory -Path $reportRoot -Force | Out-Null
 
@@ -25,6 +28,7 @@ function Save-GateReport {
     @{
         schemaVersion = 1
         phase = $Phase
+        auditMode = $auditModeArgument
         passed = $Passed
         startedAt = $script:startedAt
         finishedAt = (Get-Date).ToUniversalTime().ToString("o")
@@ -167,13 +171,14 @@ try {
             -Arguments $arguments `
             -MaxAttempts 3 `
             -DelaySeconds 5
-        $arguments = @("run", "audit:version-data")
-        Invoke-NativeGateStep -Name "全版本正反向对比审计" -Executable "npm.cmd" -Arguments $arguments
+        $arguments = @("run", "audit:version-data", "--", "--mode", $auditModeArgument)
+        Invoke-NativeGateStep -Name "版本正反向对比审计" -Executable "npm.cmd" -Arguments $arguments
         $arguments = @(
             "run", "audit:common-facts", "--",
+            "--mode", $auditModeArgument,
             "--output", (Join-Path $reportRoot "common-fact-release-$timestamp.json")
         )
-        Invoke-NativeGateStep -Name "公共事实全版本防漏审计" -Executable "npm.cmd" -Arguments $arguments
+        Invoke-NativeGateStep -Name "公共事实版本防漏审计" -Executable "npm.cmd" -Arguments $arguments
         New-Item -ItemType Directory -Path $auditRoot -Force | Out-Null
         $arguments = @(
             "tools/audit_project_data_completeness.py", "--output-dir", $auditRoot
@@ -184,6 +189,8 @@ try {
             "--report", (Join-Path $auditRoot "project_data_completeness.json"),
             "--baseline", "config/release-evidence-baseline.json",
             "--version-audit", "docs/audits/version-data-integrity.json",
+            "--audit-policy", "config/version-audit-policy.json",
+            "--expected-audit-mode", $auditModeArgument,
             "--output", (Join-Path $reportRoot "release-evidence-$timestamp.json")
         )
         Invoke-NativeGateStep -Name "已确认证据缺口精确核对" -Executable "python" -Arguments $arguments

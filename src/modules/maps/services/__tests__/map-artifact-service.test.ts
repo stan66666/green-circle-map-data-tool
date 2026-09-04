@@ -204,6 +204,7 @@ describe('地图解析工件服务', () => {
 
     expect(run).toHaveBeenCalledWith({
       mapId: 'map-1',
+      mapVersion: '1.0',
       mapPath: 'C:\\app_data\\maps\\map-1\\source\\test.w3x',
       outputDirectory: directory,
       expectedSha256: 'a'.repeat(64),

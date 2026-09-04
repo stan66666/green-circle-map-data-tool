@@ -8,7 +8,10 @@ import type {
   UpdateAnnouncementDocument,
 } from '../../types/map-artifact.js';
 import { buildTowerComparisonReport } from '../tower-comparison-service.js';
-import { buildMonsterComparisonReport } from '../monster-comparison-service.js';
+import {
+  buildMonsterComparisonCoverage,
+  buildMonsterComparisonReport,
+} from '../monster-comparison-service.js';
 import { buildAnnouncementAudit } from '../announcement-audit-service.js';
 
 const MAPS = {
@@ -36,6 +39,8 @@ const ALL_VERSION_MAP_IDS = [
   'f209a262-4f72-4c9b-b7f4-75af2a9c8036',
   '819987a4-bede-4d98-b56d-75c2f149c7f0',
   '5af54bd3-b387-4ed6-982d-5cc1d3e5d355',
+  '7961faf2-4336-4922-8a3f-540e8a8e1e68',
+  '017fa366-23ee-4d51-9cfd-d238667d3cf1',
 ] as const;
 
 interface Artifact {
@@ -467,21 +472,28 @@ describe('真实地图对比回归', () => {
     expect(report.summary).toMatchObject({ total: 52, modified: 0, added: 0, removed: 0, uncertain: 0, unchanged: 52 });
   });
 
-  it('真实怪物对比只报告弓箭手两种攻击方式的攻击力变化', async () => {
+  it('真实怪物对比同时报告弓箭手攻击力和五个已解析概率变化', async () => {
     const report = buildMonsterComparisonReport(
       await monsterRepository(MAPS.oldest),
       await monsterRepository(MAPS.baseline),
     );
     const changed = report.monsters.filter((monster) => monster.status === 'modified');
 
-    expect(changed).toHaveLength(1);
-    expect(changed[0]).toMatchObject({
+    expect(new Set(changed.map((monster) => monster.monsterName))).toEqual(new Set([
+      '地狱火', '弓箭手', '女妖', '骑士', '强盗领主',
+    ]));
+    expect(changed.find((monster) => monster.monsterName === '弓箭手')).toMatchObject({
       monsterName: '弓箭手',
       changes: [
         { field: '攻击方式一攻击力', oldValue: '2-2', newValue: '3000-3000' },
         { field: '攻击方式二攻击力', oldValue: '2-2', newValue: '3000-3000' },
+        { field: '第21波出现概率', oldValue: '3.33%（1/30）', newValue: '13.33%（2/15）' },
       ],
     });
+    for (const name of ['地狱火', '女妖', '骑士', '强盗领主']) {
+      expect(changed.find((monster) => monster.monsterName === name)?.changes)
+        .toEqual([expect.objectContaining({ field: expect.stringMatching(/出现概率$/u) })]);
+    }
     expect(JSON.stringify(report)).not.toMatch(
       /monsterId|unitId|sourceLine|war3map\.j|攻击类型|攻击间隔|移动速度|范围/,
     );
@@ -520,7 +532,7 @@ describe('真实地图对比回归', () => {
     expect(JSON.stringify(report)).not.toMatch(/n09J|monsterId|unitId|sourceLine/);
   });
 
-  it('V8.7.9 到 V8.8.1 把剑士强化分支显示为原怪物数值变化', async () => {
+  it('V8.7.9 到 V8.8.1 单列剑士同名分支并汇总出现概率', async () => {
     const report = buildMonsterComparisonReport(
       await monsterRepository('5af54bd3-b387-4ed6-982d-5cc1d3e5d355'),
       await monsterRepository('7961faf2-4336-4922-8a3f-540e8a8e1e68'),
@@ -532,8 +544,12 @@ describe('真实地图对比回归', () => {
       status: 'modified',
       appearsInWaves: [9],
       changes: [
-        { field: '攻击方式一攻击力', oldValue: '191-192', newValue: '191-192 / 1161-1162' },
-        { field: '攻击方式二攻击力', oldValue: '21-21', newValue: '21-21 / 481-481' },
+        { field: '第9波出现概率', oldValue: '6.25%（1/16）', newValue: '31.25%（5/16）' },
+        {
+          field: '同名怪物分支',
+          oldValue: '没有额外同名分支',
+          newValue: '第9波 25%（1/4），攻击方式一 1161-1162，攻击方式二 481-481',
+        },
       ],
     });
     expect(report.monsters.some((monster) => (
@@ -541,7 +557,7 @@ describe('真实地图对比回归', () => {
     ))).toBe(false);
   });
 
-  it('全部十二个版本的六十六组怪物对比都不会漏掉单边身份', async () => {
+  it('全部十七个版本的一百三十六组怪物对比都不会漏掉单边身份', async () => {
     const repositories = await Promise.all(ALL_VERSION_MAP_IDS.map(monsterRepository));
 
     for (let oldIndex = 0; oldIndex < repositories.length - 1; oldIndex += 1) {
@@ -554,16 +570,22 @@ describe('真实地图对比回归', () => {
         );
         const expectedAdded = [...current].filter((id) => !baseline.has(id)).length;
         const expectedRemoved = [...baseline].filter((id) => !current.has(id)).length;
+        const coverage = buildMonsterComparisonCoverage(
+          repositories[oldIndex],
+          repositories[newIndex],
+        );
+        const playerAdded = expectedAdded - coverage.absorbedCurrentInternalVariants;
+        const playerRemoved = expectedRemoved - coverage.absorbedBaselineInternalVariants;
 
         expect(report.summary).toMatchObject({
-          baselineTotal: baseline.size,
-          currentTotal: current.size,
-          comparable: baseline.size - expectedRemoved,
-          added: expectedAdded,
-          removed: expectedRemoved,
+          baselineTotal: coverage.baselinePlayerTotal,
+          currentTotal: coverage.currentPlayerTotal,
+          comparable: coverage.baselinePlayerTotal - playerRemoved,
+          added: playerAdded,
+          removed: playerRemoved,
         });
-        expect(report.monsters.filter((monster) => monster.status === 'added')).toHaveLength(expectedAdded);
-        expect(report.monsters.filter((monster) => monster.status === 'removed')).toHaveLength(expectedRemoved);
+        expect(report.monsters.filter((monster) => monster.status === 'added')).toHaveLength(playerAdded);
+        expect(report.monsters.filter((monster) => monster.status === 'removed')).toHaveLength(playerRemoved);
       }
     }
   });

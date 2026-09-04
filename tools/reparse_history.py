@@ -72,7 +72,14 @@ def stage_history(stage: Path, execute=False, resume=False):
     else:
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for row in maps[len(report["maps"]):]:
-        result = parser.parse_registered_map(row["source"], stage / row["id"], row["file_hash"], row["id"], force=True)
+        result = parser.parse_registered_map(
+            row["source"],
+            stage / row["id"],
+            row["file_hash"],
+            row["id"],
+            map_version=row["version"],
+            force=True,
+        )
         layer = validate_common_layer(stage / row["id"] / "artifacts", row["file_hash"])
         report["maps"].append({"version": row["version"], "mapId": row["id"], "manifest": result["manifest"], "validatedGraph": layer})
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

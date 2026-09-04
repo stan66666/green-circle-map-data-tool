@@ -109,21 +109,105 @@ class ReleaseEvidenceGateTests(unittest.TestCase):
 
     def test_version_audit_count_follows_baseline_version_group(self):
         baseline = self.baseline()
-        baseline["versionGroups"]["all"] = ["V1", "V2"]
+        baseline["versionGroups"]["all"] = ["V1", "V2", "V3", "V4", "V5"]
+        policy = {
+            "rollingWindowSize": 5,
+            "regressionPairs": [
+                {
+                    "baselineVersion": "V1",
+                    "currentVersion": "V2",
+                    "reason": "固定回归",
+                }
+            ],
+        }
+        pair_labels = [
+            f"V{old} → V{new}"
+            for old in range(1, 5)
+            for new in range(old + 1, 6)
+        ]
         report = {
             "summary": {
                 "failureCount": 0,
                 "warningCount": 0,
-                "mapVersionCount": 2,
+                "mapVersionCount": 5,
+                "comparisonMapVersionCount": 5,
+                "rollingWindowVersionCount": 5,
+                "rollingPairCount": 10,
+                "fixedRegressionPairCount": 1,
+                "pairCount": 10,
+                "directedPairCount": 20,
+                "entryPointPairCount": 10,
+                "entryPointComparisonCount": 10,
             },
+            "auditPolicy": {
+                "mode": "rolling",
+                "rollingWindowSize": 5,
+                "rollingWindowVersions": ["V1", "V2", "V3", "V4", "V5"],
+                "fixedRegressionPairs": policy["regressionPairs"],
+            },
+            "versions": [{"version": f"V{number}"} for number in range(1, 6)],
+            "allPairs": [
+                {
+                    "pair": label,
+                    "auditSources": [
+                        "rolling-window",
+                        *(["fixed-regression"] if label == "V1 → V2" else []),
+                    ],
+                }
+                for label in pair_labels
+            ],
             "strongBanditCheck": {"passed": True},
         }
         with TemporaryDirectory() as temp_dir:
             report_path = Path(temp_dir) / "version-audit.json"
             report_path.write_text(json.dumps(report), encoding="utf-8")
-            failures = GATE.verify_version_audit(report_path, baseline)
+            failures = GATE.verify_version_audit(
+                report_path,
+                baseline,
+                policy,
+                "rolling",
+            )
 
         self.assertEqual(failures, [])
+
+    def test_version_audit_rejects_missing_fixed_regression_pair(self):
+        baseline = self.baseline()
+        policy = {
+            "rollingWindowSize": 2,
+            "regressionPairs": [
+                {
+                    "baselineVersion": "V0",
+                    "currentVersion": "V1",
+                    "reason": "固定回归",
+                }
+            ],
+        }
+        report = {
+            "summary": {
+                "failureCount": 0,
+                "warningCount": 0,
+                "mapVersionCount": 1,
+            },
+            "auditPolicy": {
+                "mode": "rolling",
+                "rollingWindowSize": 2,
+                "rollingWindowVersions": ["V1"],
+                "fixedRegressionPairs": policy["regressionPairs"],
+            },
+            "versions": [{"version": "V1"}],
+            "allPairs": [],
+            "strongBanditCheck": {"passed": True},
+        }
+        with TemporaryDirectory() as temp_dir:
+            report_path = Path(temp_dir) / "version-audit.json"
+            report_path.write_text(json.dumps(report), encoding="utf-8")
+            failures = GATE.verify_version_audit(
+                report_path,
+                baseline,
+                policy,
+                "rolling",
+            )
+        self.assertTrue(any("缺少固定历史回归对" in item for item in failures))
 
 
 if __name__ == "__main__":

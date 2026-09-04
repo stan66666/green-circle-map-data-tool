@@ -56,6 +56,10 @@ async function main(): Promise<void> {
   const stage = path.resolve(argument('stage'));
   const auditPath = path.resolve(argument('audit'));
   const outputPath = path.resolve(argument('output'));
+  const releaseBaseline = JSON.parse(
+    await readFile('config/common-fact-release-baseline.json', 'utf8'),
+  ) as { expectedMaps: Array<{ version: string; fileHash: string }> };
+  const expectedMapCount = releaseBaseline.expectedMaps.length;
   const cohortText = await readFile('docs/audits/common-fact-uncertainty-groups.json', 'utf8');
   const cohort = JSON.parse(cohortText) as Cohort;
   const sourceReview = JSON.parse(await readFile('docs/audits/common-fact-uncertainty-source-resolution.json', 'utf8')) as {
@@ -64,9 +68,13 @@ async function main(): Promise<void> {
   };
   if (digest(cohortText) !== sourceReview.cohortSha256) throw new Error('Frozen cohort hash changed');
   const staging = JSON.parse(await readFile(path.join(stage, 'reparse-report.json'), 'utf8')) as StageReport;
-  if (!staging.finishedAt || staging.maps.length !== 16) throw new Error('Stage is incomplete');
+  if (!staging.finishedAt || staging.maps.length !== expectedMapCount) {
+    throw new Error('Stage is incomplete');
+  }
   const audit = JSON.parse(await readFile(auditPath, 'utf8')) as CommonFactReleaseAuditReport;
-  if (audit.summary.completePairCount !== 15 || audit.summary.unassignedChanges || audit.summary.unexplainedArtifacts) {
+  if (audit.summary.completePairCount !== expectedMapCount - 1
+    || audit.summary.unassignedChanges
+    || audit.summary.unexplainedArtifacts) {
     throw new Error('Current comparison coverage is incomplete');
   }
   const old = new Map(cohort.groups.flatMap((group) => group.records.map((record) => [record.signature, { ...record, groupId: group.id, metadata: group.metadata }] as const)));

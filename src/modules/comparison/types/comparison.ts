@@ -114,6 +114,7 @@ export interface ClassifiedTowerComparisonSummary extends TowerComparisonSummary
 
 export type AnnouncementCheckStatus =
   | 'matched'
+  | 'partially_matched'
   | 'carried_over'
   | 'mentioned_no_change'
   | 'unresolved';

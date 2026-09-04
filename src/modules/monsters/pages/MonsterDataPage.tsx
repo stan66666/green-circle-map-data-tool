@@ -81,6 +81,21 @@ function CaptureRule({ title, rule }: { title: string; rule: MonsterCaptureRuleV
           ))}
         </div>
       </details>
+      {rule.conditionalBonusSkills.length > 0 && (
+        <details className="monster-rule-details">
+          <summary>{`查看特定怪物额外技能（${rule.conditionalBonusSkills.length}项）`}</summary>
+          <div className="monster-random-skill-list">
+            {rule.conditionalBonusSkills.map((skill) => (
+              <article className={skill.needsManualReview ? 'needs-review' : undefined} key={skill.key}>
+                <header><strong>{`${skill.targetName} · ${skill.abilityName}`}</strong><span>{skill.chanceText}</span></header>
+                <p>{skill.effectText}</p>
+                <small>{skill.distinctSkillChanceText}</small>
+                <MonsterAbilityDetails abilities={[skill.ability]} emptyText="技能效果需要核对" />
+              </article>
+            ))}
+          </div>
+        </details>
+      )}
       <details className="monster-rule-details">
         <summary>{`查看额外随机天赋（${rule.randomTalents.length}种）`}</summary>
         <div className="monster-talent-list">

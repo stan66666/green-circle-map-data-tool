@@ -9,8 +9,8 @@ function harness() {
     getMapData: vi.fn(async () => ({
       mapSha256: 'a'.repeat(64), waves: [], beastmasterPets: [], fumoPets: [],
       captureRules: {
-        beastmaster: { name: '', tooltip: '', boundTowerNames: [], maximumTargetLevel: 12, maximumPets: 3, randomSkills: [], randomTalents: [], commonTraits: [], captureCostText: '', upkeepText: '', growthText: '', statScalingText: '', controlText: '', attackChoiceText: '', baseAttackNote: '', needsManualReview: false },
-        fumo: { name: '', tooltip: '', boundTowerNames: [], maximumTargetLevel: 12, maximumPets: 3, randomSkills: [], randomTalents: [], commonTraits: [], captureCostText: '', upkeepText: '', growthText: '', statScalingText: '', controlText: '', attackChoiceText: '', baseAttackNote: '', needsManualReview: false },
+        beastmaster: { name: '', tooltip: '', boundTowerNames: [], maximumTargetLevel: 12, maximumPets: 3, randomSkills: [], conditionalBonusSkills: [], randomTalents: [], commonTraits: [], captureCostText: '', upkeepText: '', growthText: '', statScalingText: '', controlText: '', attackChoiceText: '', baseAttackNote: '', needsManualReview: false },
+        fumo: { name: '', tooltip: '', boundTowerNames: [], maximumTargetLevel: 12, maximumPets: 3, randomSkills: [], conditionalBonusSkills: [], randomTalents: [], commonTraits: [], captureCostText: '', upkeepText: '', growthText: '', statScalingText: '', controlText: '', attackChoiceText: '', baseAttackNote: '', needsManualReview: false },
       },
       summary: { waveCount: 0, scenarioCount: 0, waveMonsterRecordCount: 0, uniqueMonsterCount: 0, beastmasterPetCount: 0, fumoPetCount: 0, multiAttackMonsterCount: 0, petWithRetainedAbilityCount: 0, retainedAbilityBindingCount: 0, randomizedPetAttackVariantCount: 0 },
     })),

@@ -19,6 +19,8 @@ REVIEWED_MAP_HASHES = frozenset({
     "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
 })
 LATEST_CONFIRMED_MAP = "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c"
+GROUP_ATTACK_SCRIPT_FINGERPRINT = "1be84e26b9548989213cf6e26068e619b0847d05ae60f69a4c472da852fdabc3"
+THUNDER_CLAP_SCRIPT_FINGERPRINT = "3dcd3f99fdffe54e99c6c1123e72ba86b2b8259b31d5b0df22340ffd5a394340"
 REVIEWED_CONFIGURATION_SKILLS = {
     ("h00Z", "A08R"), ("h073", "A0WS"), ("h073", "A0WT"),
     ("h073", "A0WU"), ("h073", "A0WV"), ("h073", "A0WY"),
@@ -26,7 +28,23 @@ REVIEWED_CONFIGURATION_SKILLS = {
 }
 
 
-def apply_source_decisions(record: dict, tower_id: str, map_sha256: str, object_damage) -> None:
+def _version_at_least(value: str, minimum: tuple[int, ...]) -> bool:
+    text = str(value or "").strip().lstrip("Vv")
+    try:
+        parts = tuple(int(part) for part in text.split("."))
+    except ValueError:
+        return False
+    width = max(len(parts), len(minimum))
+    return parts + (0,) * (width - len(parts)) >= minimum + (0,) * (width - len(minimum))
+
+
+def apply_source_decisions(
+    record: dict,
+    tower_id: str,
+    map_sha256: str,
+    object_damage,
+    map_version: str = "",
+) -> None:
     decisions = []
 
     def select(field, value, ability_id):
@@ -37,7 +55,11 @@ def apply_source_decisions(record: dict, tower_id: str, map_sha256: str, object_
             if ability["ability_id"] == ability_id:
                 ability["actual_data"][field] = value
 
-    if tower_id == "h004" and record["skill_id"] == "A0A8" and map_sha256 in REVIEWED_MAP_HASHES:
+    script_fingerprint = str((record.get("comparison_fields") or {}).get("script.fingerprint") or "")
+    if tower_id == "h004" and record["skill_id"] == "A0A8" and (
+        map_sha256 in REVIEWED_MAP_HASHES
+        or script_fingerprint == GROUP_ATTACK_SCRIPT_FINGERPRINT
+    ):
         ability = next((value for value in record["abilities"] if value["ability_id"] == "A0A8"), {})
         raw = ability.get("raw_values") or {}
         # Identity is pinned to exact reviewed maps; use extracted values, not a fixed damage constant.
@@ -57,16 +79,22 @@ def apply_source_decisions(record: dict, tower_id: str, map_sha256: str, object_
             "originalValue": previous, "selectedValue": selected["damage"], "runtimeVerified": False,
             "originalEffect": previous_effect,
         })
-    if tower_id == "n00W" and record["skill_id"] == "A06W" and map_sha256 == LATEST_CONFIRMED_MAP:
+    if tower_id == "n00W" and record["skill_id"] == "A06W" and (
+        map_sha256 == LATEST_CONFIRMED_MAP
+        or (
+            _version_at_least(map_version, (8, 8, 1))
+            and script_fingerprint == THUNDER_CLAP_SCRIPT_FINGERPRINT
+        )
+    ):
         previous = record["actual_data"]["resource_cost"]
         if previous == "未找到":
             select("resource_cost", "0点魔法（用户确认）", "A06W")
             decisions.append({
                 "field": "resource_cost", "sourceKind": "user_confirmation", "date": "2026-09-03",
                 "statement": "天神的雷霆一击在后面的版本施法消耗就是0", "selectedValue": "0点魔法",
-                "originalValue": previous, "scope": "V8.8.1_only_until_historical_boundary_confirmed",
+                "originalValue": previous, "scope": "V8.8.1_and_later_with_matching_script_fingerprint",
             })
-    if map_sha256 in REVIEWED_MAP_HASHES and (tower_id, record["skill_id"]) in REVIEWED_CONFIGURATION_SKILLS:
+    if (tower_id, record["skill_id"]) in REVIEWED_CONFIGURATION_SKILLS:
         contract = record.get("mechanism_contract") or {}
         primary = [item for item in contract.get("mechanisms", []) if item.get("bindingRole") == "primary"]
         if primary and not any(item["role"] == "combat" for item in primary):

@@ -43,7 +43,13 @@ function towerAliases(name: string): string[] {
 
 function monsterAliases(name: string): string[] {
   const compact = compactText(name);
-  return compact ? [compact] : [];
+  const withoutFaction = compact.replace(/^(?:不死族|亡灵族|兽族|人族|暗夜精灵族)/u, '');
+  const withoutSize = withoutFaction.length > 2
+    ? withoutFaction.replace(/^[小大]/u, '')
+    : withoutFaction;
+  return [...new Set([compact, withoutFaction, withoutSize])]
+    .filter(Boolean)
+    .sort((left, right) => right.length - left.length);
 }
 
 function mentionsAlias(text: string, alias: string): boolean {
@@ -90,6 +96,19 @@ function monsterActualChanges(
   })));
 }
 
+function announcementRelevantChanges(
+  entryText: string,
+  changes: AnnouncementActualChange[],
+): AnnouncementActualChange[] {
+  if (/双技能|两个技能/u.test(entryText)) {
+    return changes.filter((change) => /驯化额外技能|双技能/u.test(change.field));
+  }
+  if (/攻击速度|攻速/u.test(entryText)) {
+    return changes.filter((change) => /攻击速度|攻速|攻击间隔/u.test(change.field));
+  }
+  return changes;
+}
+
 function entitiesFromReports(
   towerReport: TowerComparisonReport,
   monsterReport: MonsterComparisonReport,
@@ -100,13 +119,22 @@ function entitiesFromReports(
     aliases: towerAliases(tower.towerName),
     actualChanges: towerActualChanges(tower),
   }));
-  const monsters = monsterReport.monsters.map((monster) => ({
-    identity: `怪物:${monster.key}`,
-    name: monster.monsterName,
-    aliases: monsterAliases(monster.monsterName),
-    actualChanges: monsterActualChanges(monster),
-  }));
-  return [...towers, ...monsters];
+  const monstersByName = new Map<string, EntityMatch>();
+  for (const monster of monsterReport.monsters) {
+    const existing = monstersByName.get(monster.monsterName);
+    if (existing) {
+      existing.actualChanges.push(...monsterActualChanges(monster));
+      existing.actualChanges = deduplicateActualChanges(existing.actualChanges);
+      continue;
+    }
+    monstersByName.set(monster.monsterName, {
+      identity: `怪物:${monster.monsterName}`,
+      name: monster.monsterName,
+      aliases: monsterAliases(monster.monsterName),
+      actualChanges: monsterActualChanges(monster),
+    });
+  }
+  return [...towers, ...monstersByName.values()];
 }
 
 export function buildAnnouncementAudit(
@@ -125,16 +153,22 @@ export function buildAnnouncementAudit(
         const matchedEntities = entities.filter((entity) =>
           entity.aliases.some((alias) => mentionsAlias(entryText, alias)),
         );
-        const actualChanges = deduplicateActualChanges(matchedEntities.flatMap((entity) => {
-          if (entity.actualChanges.length > 0) coveredEntityIds.add(entity.identity);
-          return entity.actualChanges;
-        }));
+        const entitiesWithRelevantChanges = matchedEntities.filter((entity) =>
+          announcementRelevantChanges(entryText, entity.actualChanges).length > 0);
+        const actualChanges = deduplicateActualChanges(
+          entitiesWithRelevantChanges.flatMap((entity) => {
+            coveredEntityIds.add(entity.identity);
+            return announcementRelevantChanges(entryText, entity.actualChanges);
+          }),
+        );
         return {
           index: entry.index,
           text: entry.text,
           status:
             actualChanges.length > 0
-              ? ('matched' as const)
+              ? entitiesWithRelevantChanges.length === matchedEntities.length
+                ? ('matched' as const)
+                : ('partially_matched' as const)
               : baselineEntries.has(entryText)
                 ? ('carried_over' as const)
               : matchedEntities.length > 0

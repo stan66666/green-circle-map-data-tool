@@ -14,13 +14,13 @@ def read(path):
 
 def verify(stage: Path):
     report = read(stage / "reparse-report.json")
-    if not report.get("finishedAt") or len(report["maps"]) != 16:
-        raise ValueError("All sixteen maps must finish staging first")
+    if not report.get("finishedAt") or len(report["maps"]) != 17:
+        raise ValueError("All seventeen maps must finish staging first")
     results = []
     for entry in report["maps"]:
         root = stage / entry["mapId"] / "artifacts"
         manifest = read(root / "manifest.json")
-        if manifest["parserVersion"] != "42" or manifest["commonFactBuilderVersion"] != "5":
+        if manifest["parserVersion"] != "43" or manifest["commonFactBuilderVersion"] != "6":
             raise ValueError("Unexpected parser or common builder")
         module_paths = sorted((root / "tower_database").glob("*/*.json"))
         modules = {value["tower"]["tower_id"]: value for path in module_paths if "tower" in (value := read(path))}
@@ -35,7 +35,7 @@ def verify(stage: Path):
         thunder = skill("n00W", "A06W")["actual_data"]["resource_cost"]
         if entry["version"] in {"V8.2.4", "V8.2.9", "V8.5.4"}:
             assert thunder == "一级 16点魔法；二级 32点魔法；三级 48点魔法；四级 96点魔法"
-        elif entry["version"] == "V8.8.1":
+        elif entry["version"] in {"V8.8.1", "V8.8.2"}:
             assert thunder == "0点魔法（用户确认）"
         else:
             assert thunder == "未找到", "Historical boundary must not be guessed"
@@ -65,7 +65,7 @@ def verify(stage: Path):
         graph = json.loads(payload)
         for source in graph["sourceArtifacts"]:
             assert hashlib.sha256((root / source["path"]).read_bytes()).hexdigest() == source["sha256"]
-        if entry["version"] == "V8.8.1":
+        if entry["version"] in {"V8.8.1", "V8.8.2"}:
             phoenix = modules["h073"]["tower"]["runtime_mechanisms"]
             assert sum(record["role"] == "combat" for record in phoenix) == 18
             dog = skill("h086", "A0WN")["mechanism_contract"]["mechanisms"]

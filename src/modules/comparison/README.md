@@ -23,9 +23,9 @@ npm run audit:common-facts
 
 `config/common-fact-release-baseline.json` 固定正式版本身份、构建器版本和历史不确定变化的身份/状态摘要。新版本、历史版本丢失、未归属变化、只有原始变化却没有业务解释的工件、缺失或损坏的公共事实图都会阻止发布。疑点增加或消失也必须复核，不能只放宽数量阈值。
 
-当前基线包含16个版本、15组相邻版本，以及313条不确定变化签名。原273条冻结证据中187条保留、86条因来源修正或状态明确退出；另有124条新增条件机制记录及2条历史未知到用户确认的消耗记录进入基线。它们不是313个独立技能错误，也不代表已经确认正确；仍保留推断、冲突或待确认状态。逐项对账见 `docs/audits/common-fact-closeout-reconciliation.json` 及同名说明，当前门禁报告见 `docs/audits/common-fact-release.json`，报告时间和 `passed` 必须一起核对。
+当前正式基线包含17个版本。常规门禁按地图修改日期取最新5版，公共事实检查其中4组相邻版本并锁定7条不确定变化签名；全历史模式仍锁定16组相邻版本和313条不确定变化签名。它们不等于独立技能错误，也不代表已经确认正确；仍保留推断、冲突或待确认状态。逐项对账见 `docs/audits/common-fact-closeout-reconciliation.json` 及同名说明，当前门禁报告见 `docs/audits/common-fact-release.json`，报告时间、审计模式和 `passed` 必须一起核对。
 
-原有 `npm run audit:version-data` 的120组全版本组合及正反向回归继续保留。第四层相邻版本审计并不替代它。成品门禁还会检查真实添加、解析、对比以及备份恢复后的公共事实摘要一致性。
+`npm run audit:version-data` 默认执行最新5版的10组完整组合，并追加 `config/version-audit-policy.json` 中的固定历史回归对；`npm run audit:version-data:full` 才执行全部历史组合。公共事实对应使用 `audit:common-facts` 与 `audit:common-facts:full`。成品门禁还会检查真实添加、解析、对比以及备份恢复后的公共事实摘要一致性。
 
 ## 读取与边界
 

@@ -34,6 +34,7 @@ function repository(
   candidates: unknown[],
   beastmasterPets: unknown[] = [],
   fumoPets: unknown[] = [],
+  captureRules: Record<string, unknown> = {},
 ) {
   return {
     schemaVersion: 1,
@@ -49,6 +50,7 @@ function repository(
     ],
     beastmasterPets,
     fumoPets,
+    captureRules,
   };
 }
 
@@ -167,7 +169,7 @@ describe('怪物数值对比', () => {
     ]);
   });
 
-  it('把同名同波次的新增内部原始码并入原怪物数值变化', () => {
+  it('保留同名同波次内部变体但不把其攻击力拼进主体', () => {
     const baseline = repository([monster('h07X', '剑士')]);
     const current = repository([
       monster('h07X', '剑士'),
@@ -201,9 +203,9 @@ describe('怪物数值对比', () => {
         monsterName: '剑士',
         status: 'modified',
         changes: [{
-          field: '攻击方式一攻击力',
-          oldValue: '10-12',
-          newValue: '10-12 / 100-120',
+          field: '同名怪物分支',
+          oldValue: '没有额外同名分支',
+          newValue: '攻击方式一 100-120',
         }],
       }),
     ]);
@@ -215,6 +217,73 @@ describe('怪物数值对比', () => {
       absorbedBaselineInternalVariants: 0,
       absorbedCurrentInternalVariants: 1,
     });
+  });
+
+  it('汇总同波同名分支概率并分别报告固定技能和驯化额外技能', () => {
+    const retained = [{
+      abilityId: 'A0MK',
+      name: '雷霆一击',
+      actualEffectText: '造成伤害并减速。',
+    }];
+    const baseline = repository([
+      monster('h07X', '剑士', {
+        appearanceChance: { status: 'exact', numerator: 1, denominator: 16 },
+        retainedAbilities: retained,
+      }),
+      monster('h09I', '剑士', {
+        appearanceChance: { status: 'exact', numerator: 1, denominator: 4 },
+        attackForms: [{ slot: 1, damage: '100-120' }],
+      }),
+    ]);
+    const bonus = {
+      targetUnitId: 'h07X',
+      abilityId: 'A0MK',
+      abilityName: '雷霆一击',
+      chance: { displayText: '额外技能判定 33.33%（1/3）' },
+      effectText: '驯化成功后额外获得雷霆一击。',
+      distinctSkillChanceText: '获得两个不同技能的实际概率为31.48%（17/54）。',
+    };
+    const current = repository([
+      monster('h07X', '剑士', {
+        appearanceChance: { status: 'exact', numerator: 3, denominator: 8 },
+        retainedAbilities: [],
+      }),
+    ], [], [], {
+      beastmaster: { conditionalBonusSkills: [{ ...bonus, role: 'beastmaster' }] },
+      fumo: { conditionalBonusSkills: [{ ...bonus, role: 'fumo' }] },
+    });
+
+    const sword = buildMonsterComparisonReport(baseline, current).monsters[0]!;
+
+    expect(sword.monsterName).toBe('剑士');
+    expect(sword.changes).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        field: '第1波出现概率',
+        oldValue: '31.25%（5/16）',
+        newValue: '37.5%（3/8）',
+      }),
+      expect.objectContaining({
+        field: '原生自带技能 · 雷霆一击',
+        newValue: '未固定自带',
+      }),
+      expect.objectContaining({
+        field: '驯化额外技能 · 雷霆一击',
+        oldValue: '没有该额外技能判定',
+      }),
+    ]));
+    const captureChange = sword.changes.find((change) =>
+      change.field === '驯化额外技能 · 雷霆一击');
+    expect(captureChange?.newValue).toContain('兽王：额外技能判定 33.33%（1/3）');
+    expect(captureChange?.newValue).toContain('伏魔：额外技能判定 33.33%（1/3）');
+    expect(captureChange?.newValue.match(/驯化成功后额外获得雷霆一击/u)).toHaveLength(1);
+    expect(JSON.stringify(sword.changes)).not.toContain('10-12 / 100-120');
+
+    const reverseSword = buildMonsterComparisonReport(current, baseline).monsters[0]!;
+    for (const field of ['原生自带技能 · 雷霆一击', '驯化额外技能 · 雷霆一击']) {
+      const forward = sword.changes.find((change) => change.field === field)!;
+      const reverse = reverseSword.changes.find((change) => change.field === field)!;
+      expect([reverse.newValue, reverse.oldValue]).toEqual([forward.oldValue, forward.newValue]);
+    }
   });
 
   it('同名同波次但主体数值不同的单位仍按真正新增处理', () => {
@@ -239,6 +308,24 @@ describe('怪物数值对比', () => {
       expect.objectContaining({ monsterName: '地狱火', status: 'added' }),
       expect.objectContaining({ monsterName: '地狱火', status: 'unchanged' }),
     ]));
+  });
+
+  it('内部身份不随排序和显示名称变化，并单独报告改名', () => {
+    const baseline = repository([monster('u001', '旧名称')]);
+    const current = repository([monster('u001', '新名称')]);
+
+    const report = buildMonsterComparisonReport(baseline, current);
+
+    expect(report.monsters[0]).toMatchObject({
+      key: 'monster-1',
+      monsterName: '新名称',
+      status: 'modified',
+      changes: [expect.objectContaining({
+        field: '名称',
+        oldValue: '旧名称',
+        newValue: '新名称',
+      })],
+    });
   });
 
   it('会把只存在于宝宝数据中的后续新增怪物纳入对比', () => {
