@@ -131,7 +131,12 @@ try {
             "--output", (Join-Path $reportRoot "release-evidence-$timestamp.json")
         )
         Invoke-NativeGateStep -Name "已确认证据缺口精确核对" -Executable "python" -Arguments $arguments
-        $arguments = @("audit", "--audit-level=high")
+        $arguments = @(
+            "audit",
+            "--audit-level=high",
+            "--fetch-timeout=600000",
+            "--fetch-retries=2"
+        )
         Invoke-NativeGateStep -Name "高危依赖审计" -Executable "npm.cmd" -Arguments $arguments
         $arguments = @("run", "build")
         Invoke-NativeGateStep -Name "应用完整构建" -Executable "npm.cmd" -Arguments $arguments

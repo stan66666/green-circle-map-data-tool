@@ -81,6 +81,8 @@ try {
             'tools/audit_project_data_completeness.py',
             'tools/verify_release_evidence_gate.py',
             '"高危依赖审计"',
+            '"--fetch-timeout=600000"',
+            '"--fetch-retries=2"',
             '"应用完整构建"',
         ):
             self.assertIn(required, script)
