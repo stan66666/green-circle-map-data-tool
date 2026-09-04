@@ -136,13 +136,15 @@ export function PetDataPage() {
           <div className="pet-filter-control" role="group" aria-label="宠物来源">
             {filters.map((filter) => (
               <button
+                aria-label={`${filter.label} ${filterCount(filter.value)}`}
                 aria-pressed={state.sourceFilter === filter.value}
                 className={state.sourceFilter === filter.value ? 'is-active' : undefined}
                 key={filter.value}
                 onClick={() => state.setSourceFilter(filter.value)}
                 type="button"
               >
-                {`${filter.label} ${filterCount(filter.value)}`}
+                <span>{filter.label}</span>
+                <strong>{filterCount(filter.value)}</strong>
               </button>
             ))}
           </div>
@@ -173,14 +175,14 @@ export function PetDataPage() {
                 </header>
 
                 <dl className="pet-body-facts">
-                  <div><dt>生命</dt><dd>{selectedPet.body.health}</dd></div>
-                  <div><dt>护甲</dt><dd>{`${selectedPet.body.armorType} ${selectedPet.body.armorValue}`}</dd></div>
-                  <div><dt>攻击</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackDamage : '不攻击'}</dd></div>
-                  <div><dt>攻击类型</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackType : '不攻击'}</dd></div>
-                  <div><dt>攻击间隔</dt><dd>{selectedPet.body.attackEnabled ? `${selectedPet.body.attackInterval}秒` : '不攻击'}</dd></div>
-                  <div><dt>射程</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackRange : '不攻击'}</dd></div>
-                  <div><dt>移动速度</dt><dd>{selectedPet.body.moveSpeed}</dd></div>
-                  <div><dt>攻击目标</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackTargets : '不攻击'}</dd></div>
+                  <div data-fact="health"><dt>生命</dt><dd>{selectedPet.body.health}</dd></div>
+                  <div data-fact="armor"><dt>护甲</dt><dd>{`${selectedPet.body.armorType} ${selectedPet.body.armorValue}`}</dd></div>
+                  <div data-fact="attack"><dt>攻击</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackDamage : '不攻击'}</dd></div>
+                  <div data-fact="attack-type"><dt>攻击类型</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackType : '不攻击'}</dd></div>
+                  <div data-fact="interval"><dt>攻击间隔</dt><dd>{selectedPet.body.attackEnabled ? `${selectedPet.body.attackInterval}秒` : '不攻击'}</dd></div>
+                  <div data-fact="range"><dt>射程</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackRange : '不攻击'}</dd></div>
+                  <div data-fact="speed"><dt>移动速度</dt><dd>{selectedPet.body.moveSpeed}</dd></div>
+                  <div data-fact="targets"><dt>攻击目标</dt><dd>{selectedPet.body.attackEnabled ? selectedPet.body.attackTargets : '不攻击'}</dd></div>
                 </dl>
 
                 <section className="pet-skill-summary">

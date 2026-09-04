@@ -1,0 +1,864 @@
+/* Comparison and tower-dossier reading surfaces. Motion stays in the shared system. */
+.comparison-page {
+  --change-buff: #89d3af;
+  --change-nerf: #f2a3a1;
+  --change-mixed: #d4b5ed;
+  --change-neutral: #bdc9d2;
+  --change-added: #91c8eb;
+  --change-removed: #d3bdaf;
+  --change-uncertain: #e9c775;
+  --reading-text: var(--portal-text, #e4eae7);
+  --reading-muted: var(--portal-muted, #a3b1aa);
+  --reading-line: var(--portal-line, #36433d);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.theme-anime .comparison-page {
+  --change-buff: #17644c;
+  --change-nerf: #a43c4d;
+  --change-mixed: #725298;
+  --change-neutral: #4b6278;
+  --change-added: #285f8f;
+  --change-removed: #76584a;
+  --change-uncertain: #84621a;
+  --reading-text: #233747;
+  --reading-muted: #586b7a;
+  --reading-line: #d0dce3;
+  --reading-surface: #fcfdff;
+  --reading-soft: #f1f6fa;
+}
+
+.theme-technology .comparison-page {
+  --reading-text: #e5eaee;
+  --reading-muted: #a6b1bc;
+  --reading-line: #343b43;
+  --reading-surface: #171b20;
+  --reading-soft: #1e242b;
+}
+
+.comparison-page [data-change-tone='buff'] { --change-ink: var(--change-buff); }
+.comparison-page [data-change-tone='nerf'] { --change-ink: var(--change-nerf); }
+.comparison-page [data-change-tone='mixed'] { --change-ink: var(--change-mixed); }
+.comparison-page [data-change-tone='neutral'] { --change-ink: var(--change-neutral); }
+.comparison-page [data-change-tone='added'] { --change-ink: var(--change-added); }
+.comparison-page [data-change-tone='removed'] { --change-ink: var(--change-removed); }
+.comparison-page [data-change-tone='uncertain'] { --change-ink: var(--change-uncertain); }
+
+.app-shell .comparison-page,
+.app-shell .comparison-page * { text-shadow: none !important; }
+
+.app-shell .comparison-page > .page-header {
+  min-height: 64px;
+  padding: 12px 18px;
+}
+
+.app-shell .comparison-page > .page-header h1 { font-size: 24px; }
+.app-shell .comparison-page > .page-header :is(h1, .page-kicker) { text-shadow: none; }
+.app-shell .comparison-page > .page-header::after { display: none; }
+
+.app-shell .comparison-page .comparison-controls {
+  grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+.app-shell .comparison-page .comparison-map-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px 10px;
+  min-width: 0;
+}
+
+.app-shell .comparison-page .comparison-map-field > label {
+  grid-area: 1 / 1;
+  color: var(--reading-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.app-shell .comparison-page .comparison-map-field > select {
+  grid-area: 2 / 1 / auto / -1;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+.app-shell .comparison-page .comparison-map-field > .parse-status {
+  grid-area: 1 / 2;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  background: none !important;
+  box-shadow: none;
+  font-size: 11px;
+}
+
+.app-shell .comparison-page .comparison-map-meta {
+  grid-column: 1 / -1;
+  color: var(--reading-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.app-shell .comparison-page .comparison-map-field > .button { grid-column: 1 / -1; }
+.comparison-map-arrow { width: 18px; color: var(--reading-muted); }
+.app-shell .comparison-page .comparison-run { min-height: 38px; align-self: center; }
+
+.app-shell .comparison-page .comparison-table {
+  table-layout: fixed;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.app-shell .comparison-page .comparison-table :is(th, td) {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--reading-line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .comparison-page .comparison-table th {
+  color: var(--reading-muted) !important;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.app-shell .comparison-page :is(.comparison-change-field, .comparison-table td:first-child) {
+  color: var(--reading-text) !important;
+  font-weight: 600;
+}
+
+.app-shell .comparison-page .comparison-table td small {
+  color: var(--reading-muted) !important;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.app-shell .comparison-page :is(.comparison-old-value, .comparison-uncertain-old-value) {
+  color: var(--reading-muted) !important;
+  font-weight: 400;
+}
+
+.app-shell .comparison-page .comparison-new-value {
+  color: var(--reading-text) !important;
+  font-weight: 400;
+}
+
+.app-shell .comparison-page .comparison-new-fragment {
+  color: var(--change-ink, var(--change-neutral)) !important;
+  background: color-mix(in srgb, var(--change-ink, var(--change-neutral)) 10%, transparent) !important;
+  padding: 1px 2px;
+  border: 0;
+  border-radius: 2px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--change-ink, var(--change-neutral)) 38%, transparent);
+  text-underline-offset: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+html[data-theme] .app-shell .comparison-page .comparison-new-value[data-change-tone] .comparison-new-fragment {
+  color: var(--change-ink) !important;
+  background: color-mix(in srgb, var(--change-ink) 10%, transparent) !important;
+}
+
+.app-shell .comparison-page .comparison-change-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  border: 1px solid color-mix(in srgb, var(--change-ink) 24%, transparent);
+  border-radius: 4px;
+  color: var(--change-ink) !important;
+  background: color-mix(in srgb, var(--change-ink) 7%, transparent) !important;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+.comparison-change-badge > svg { flex: 0 0 13px; }
+html[data-theme] .app-shell .comparison-page .comparison-change-badge[data-change-tone] {
+  color: var(--change-ink) !important;
+  background: color-mix(in srgb, var(--change-ink) 7%, transparent) !important;
+  border-color: color-mix(in srgb, var(--change-ink) 24%, transparent) !important;
+}
+.app-shell .comparison-page .comparison-magnitude-list { gap: 5px; align-items: start; }
+.app-shell .comparison-page .comparison-magnitude-list > span {
+  padding: 0;
+  border: 0;
+  background: none !important;
+  color: var(--reading-text) !important;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.app-shell .comparison-page .comparison-uncertain-value {
+  color: var(--change-uncertain) !important;
+  background: none !important;
+}
+
+.app-shell .comparison-page .announcement-linked-results {
+  display: grid;
+  gap: 9px;
+  margin: 11px 0 0 37px;
+  padding: 10px 11px;
+  color: var(--reading-text);
+  background: color-mix(in srgb, var(--reading-soft, #121916) 72%, transparent);
+  border: 1px solid var(--reading-line);
+  border-radius: 5px;
+}
+
+.app-shell .comparison-page .announcement-linked-summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--reading-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.app-shell .comparison-page .announcement-linked-summary > svg {
+  flex: 0 0 15px;
+  color: var(--route-accent);
+}
+
+.app-shell .comparison-page .announcement-linked-summary > span {
+  color: var(--reading-text);
+  font-weight: 600;
+}
+
+.app-shell .comparison-page .announcement-linked-summary strong {
+  color: var(--route-accent);
+  font-size: 13px;
+}
+
+.app-shell .comparison-page .announcement-linked-summary small {
+  margin-left: auto;
+  color: var(--reading-muted);
+  font-size: 11px;
+}
+
+.app-shell .comparison-page .announcement-linked-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.app-shell .comparison-page .announcement-linked-targets button {
+  display: inline-grid;
+  grid-template-columns: auto auto 13px;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 9px;
+  color: var(--reading-text);
+  background: var(--reading-surface, #0b100e);
+  border: 1px solid var(--reading-line);
+  border-radius: 4px;
+  font: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.app-shell .comparison-page .announcement-linked-targets button > span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.app-shell .comparison-page .announcement-linked-targets button > small {
+  color: var(--reading-muted);
+  font-size: 10px;
+}
+
+.app-shell .comparison-page .announcement-linked-targets button > svg {
+  color: var(--route-accent);
+}
+
+.app-shell .comparison-page .announcement-linked-targets button:hover,
+.app-shell .comparison-page .announcement-linked-targets button:focus-visible {
+  color: var(--reading-text);
+  background: color-mix(in srgb, var(--route-accent) 9%, var(--reading-surface, #0b100e));
+  border-color: color-mix(in srgb, var(--route-accent) 58%, var(--reading-line));
+  outline: none;
+}
+
+.app-shell .comparison-page .announcement-linked-targets button:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--route-accent) 22%, transparent);
+}
+
+.theme-minimal .comparison-page .announcement-linked-results {
+  color: #eeeeee;
+  background: #0a0a0a;
+  border-color: #333333;
+  border-radius: 1px;
+}
+
+.theme-minimal .comparison-page .announcement-linked-summary {
+  color: #9e9e9e;
+}
+
+.theme-minimal .comparison-page .announcement-linked-summary :is(span, strong) {
+  color: #eeeeee;
+}
+
+.theme-minimal .comparison-page .announcement-linked-summary small {
+  color: #969696;
+}
+
+.theme-minimal .comparison-page .announcement-linked-targets button {
+  color: #ededed;
+  background: #111111;
+  border-color: #3d3d3d;
+  border-radius: 1px;
+}
+
+.theme-minimal .comparison-page .announcement-linked-targets button > small {
+  color: #a2a2a2;
+}
+
+.theme-minimal .comparison-page .announcement-linked-targets button:hover,
+.theme-minimal .comparison-page .announcement-linked-targets button:focus-visible {
+  color: #ffffff;
+  background: #1a1a1a;
+  border-color: #8b8b8b;
+}
+
+.theme-anime .comparison-page .announcement-linked-results {
+  background: #f3f8fc;
+  border-color: #c7d8e4;
+}
+
+.theme-anime .comparison-page .announcement-linked-targets button {
+  color: #29445e;
+  background: #ffffff;
+  border-color: #b8cede;
+}
+
+.theme-anime .comparison-page .announcement-linked-targets button > small {
+  color: #657d92;
+}
+
+.theme-technology .comparison-page .announcement-linked-results {
+  background: #12171c;
+  border-color: #323b43;
+}
+
+.theme-technology .comparison-page .announcement-linked-targets button {
+  color: #e5eaee;
+  background: #191f25;
+  border-color: #39444d;
+}
+
+.theme-technology .comparison-page .announcement-linked-targets button > small {
+  color: #9caab5;
+}
+
+.app-shell .comparison-page .announcement-check-main > div > strong { font-size: 14px; }
+.app-shell .comparison-page .announcement-check-status { font-size: 11px; }
+.app-shell .comparison-page .announcement-audit-header p { font-size: 12px; color: var(--reading-muted); }
+
+.app-shell:is(.theme-anime, .theme-technology) .comparison-page :is(
+  .announcement-audit, .tower-comparison-module, .common-fact-coverage,
+  .comparison-controls, .comparison-overview, .comparison-summary, .comparison-filters,
+  .comparison-change-navigation, .actual-comparison-title
+) {
+  color: var(--reading-text) !important;
+  background: var(--reading-surface) !important;
+  border-color: var(--reading-line) !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  clip-path: none;
+}
+
+.app-shell:is(.theme-anime, .theme-technology) .comparison-page :is(
+  .tower-comparison-module > header, .announcement-audit-header, .comparison-table th
+) {
+  background: var(--reading-soft) !important;
+  border-color: var(--reading-line) !important;
+  box-shadow: none !important;
+}
+
+.app-shell:is(.theme-anime, .theme-technology) .comparison-page :is(.comparison-table td, .comparison-table-wrap) {
+  background: var(--reading-surface) !important;
+  box-shadow: none !important;
+}
+
+.app-shell:is(.theme-anime, .theme-technology) .comparison-page .tower-comparison-module > header h2 {
+  color: var(--reading-text) !important;
+  font-size: 17px;
+  text-shadow: none;
+}
+.app-shell .comparison-page .tower-comparison-avatar {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid var(--reading-line) !important;
+  border-radius: 5px;
+  box-shadow: none !important;
+}
+.app-shell .comparison-page .tower-comparison-avatar img { object-fit: contain; }
+.app-shell .comparison-page .tower-change-status { font-size: 11px; }
+.app-shell .comparison-page .tower-change-status strong { color: var(--change-ink) !important; }
+.app-shell .comparison-page .tower-change-status span { color: var(--reading-muted) !important; }
+.app-shell .comparison-page .comparison-filters label { color: var(--reading-muted) !important; }
+.app-shell:is(.theme-anime, .theme-technology) .comparison-page .comparison-map-field > select {
+  color: var(--reading-text) !important;
+  background: var(--reading-soft) !important;
+  border-color: var(--reading-line) !important;
+}
+.app-shell .comparison-page .comparison-summary strong { font-size: 19px; }
+.app-shell .comparison-page :is(.comparison-view-tabs, .comparison-filters) button:hover { transform: none; }
+
+/* The total result owns the hierarchy; module tabs only select its detail branch. */
+.app-shell .comparison-page .comparison-total-overview,
+.app-shell .comparison-page .comparison-module-navigation {
+  position: relative;
+  margin-top: 10px;
+  color: var(--reading-text);
+  background: var(--reading-surface, #0b0f0d);
+  border: 1px solid var(--reading-line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.app-shell .comparison-page .comparison-total-overview > header,
+.app-shell .comparison-page .comparison-module-navigation > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 14px;
+  background: var(--reading-soft, #111713);
+  border-bottom: 1px solid var(--reading-line);
+}
+
+.app-shell .comparison-page .comparison-total-overview > header > div,
+.app-shell .comparison-page .comparison-total-overview > header > div > div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.app-shell .comparison-page .comparison-total-overview > header > div {
+  gap: 10px;
+}
+
+.app-shell .comparison-page .comparison-total-overview > header > div > div {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+
+.app-shell .comparison-page .comparison-total-overview > header svg {
+  flex: 0 0 19px;
+  color: var(--route-accent);
+}
+
+.app-shell .comparison-page .comparison-total-overview > header span,
+.app-shell .comparison-page .comparison-module-navigation > header span {
+  color: var(--reading-muted);
+  font-size: 11px;
+}
+
+.app-shell .comparison-page .comparison-total-overview h2 {
+  margin: 0;
+  color: var(--reading-text);
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+.app-shell .comparison-page .comparison-total-overview > header > strong {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  color: var(--reading-text);
+  background: color-mix(in srgb, var(--route-accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--route-accent) 28%, var(--reading-line));
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.app-shell .comparison-page .comparison-module-navigation > header > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  min-width: 0;
+}
+
+.app-shell .comparison-page .comparison-module-navigation > header strong {
+  color: var(--reading-text);
+  font-size: 13px;
+}
+
+.app-shell .comparison-page .comparison-module-navigation > header > small {
+  flex: 0 0 auto;
+  color: var(--route-accent);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.app-shell .comparison-page .comparison-module-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.app-shell .comparison-page .comparison-module-tabs > button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 8px 13px;
+  color: var(--reading-muted);
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--reading-line);
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+}
+
+.app-shell .comparison-page .comparison-module-tabs > button:last-child {
+  border-right: 0;
+}
+
+.app-shell .comparison-page .comparison-module-tabs > button > span {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.app-shell .comparison-page .comparison-module-tabs > button > small {
+  color: var(--reading-muted);
+  font-size: 10px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.app-shell .comparison-page .comparison-module-tabs > button:hover,
+.app-shell .comparison-page .comparison-module-tabs > button:focus-visible {
+  color: var(--reading-text);
+  background: color-mix(in srgb, var(--route-accent) 6%, transparent);
+  outline: none;
+}
+
+.app-shell .comparison-page .comparison-module-tabs > button:focus-visible {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--route-accent) 36%, transparent);
+}
+
+.app-shell .comparison-page .comparison-module-tabs > button.is-active {
+  color: var(--reading-text);
+  background: color-mix(in srgb, var(--route-accent) 10%, transparent);
+  box-shadow: inset 0 3px var(--route-accent);
+}
+
+.app-shell .comparison-page .comparison-module-tabs > button.is-active > small {
+  color: color-mix(in srgb, var(--route-accent) 72%, var(--reading-text));
+}
+
+.app-shell .comparison-page .comparison-change-navigator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.app-shell .comparison-page .comparison-change-navigator-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--reading-line);
+}
+
+.app-shell .comparison-page .comparison-change-navigator-heading strong {
+  color: var(--reading-text);
+  font-size: 12px;
+}
+
+.app-shell .comparison-page .comparison-change-navigator-heading span {
+  color: var(--reading-muted);
+  font-size: 10px;
+}
+
+.theme-minimal .comparison-page :is(.comparison-total-overview, .comparison-module-navigation) {
+  color: #eeeeee;
+  background: #070707;
+  border-color: #343434;
+  border-radius: 1px;
+}
+
+.theme-minimal .comparison-page :is(.comparison-total-overview, .comparison-module-navigation) > header {
+  background: #0d0d0d;
+  border-color: #343434;
+}
+
+.theme-minimal .comparison-page .comparison-module-tabs > button {
+  border-color: #343434;
+}
+
+.theme-minimal .comparison-page .comparison-module-tabs > button.is-active {
+  color: #ffffff;
+  background: #151515;
+  box-shadow: inset 0 3px #ffffff;
+}
+
+.theme-anime .comparison-page :is(.comparison-total-overview, .comparison-module-navigation) {
+  color: #233747;
+  background: #fcfdff;
+  border-color: #c9d7e1;
+  box-shadow: 0 7px 18px rgb(61 94 122 / 8%);
+}
+
+.theme-anime .comparison-page :is(.comparison-total-overview, .comparison-module-navigation) > header {
+  background: #f1f6fa;
+  border-color: #c9d7e1;
+}
+
+.theme-anime .comparison-page .comparison-module-tabs > button.is-active {
+  color: #283d51;
+  background: color-mix(in srgb, var(--route-accent) 9%, #ffffff);
+}
+
+.theme-technology .comparison-page :is(.comparison-total-overview, .comparison-module-navigation) {
+  color: #e5eaee;
+  background: #11161b;
+  border-color: #343d45;
+  border-radius: 2px;
+  box-shadow: inset 0 1px rgb(255 255 255 / 3%);
+}
+
+.theme-technology .comparison-page :is(.comparison-total-overview, .comparison-module-navigation) > header {
+  background: #171d23;
+  border-color: #343d45;
+}
+
+.theme-technology .comparison-page .comparison-module-tabs > button.is-active {
+  color: #f3f7f9;
+  background: color-mix(in srgb, var(--route-accent) 8%, #171d23);
+}
+
+/* Portal dialogs use their own theme tokens; the minimal palette stays untouched. */
+html[data-theme] .dialog-panel.player-profile-dialog {
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0;
+}
+html[data-theme] .dialog-panel.player-profile-dialog * { text-shadow: none !important; }
+html[data-theme] .dialog-panel.player-profile-dialog .player-profile-portrait {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 5px;
+  clip-path: none;
+  box-shadow: none !important;
+}
+html[data-theme] .dialog-panel.player-profile-dialog .player-profile-portrait img { object-fit: contain; }
+html[data-theme] .dialog-panel.player-profile-dialog .player-profile-header h2 { font-size: 23px; text-shadow: none; }
+html[data-theme] .dialog-panel.player-profile-dialog .player-profile-header p { font-size: 11px; overflow-wrap: anywhere; }
+html[data-theme] .dialog-panel.player-profile-dialog .profile-section-heading h3 { font-size: 16px; }
+html[data-theme] .dialog-panel.player-profile-dialog .player-skill-heading h4 {
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+html[data-theme] .dialog-panel.player-profile-dialog :is(.profile-stat-grid, .skill-fact-grid) dt {
+  font-size: 11px;
+  line-height: 1.5;
+}
+html[data-theme] .dialog-panel.player-profile-dialog :is(.profile-stat-grid, .skill-fact-grid) dd {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+html[data-theme] .dialog-panel.player-profile-dialog .profile-stat-grid [data-fact-emphasis='primary'] dd {
+  font-size: 17px;
+  font-weight: 650;
+}
+html[data-theme] .dialog-panel.player-profile-dialog .skill-fact-grid [data-fact-wide] { grid-column: 1 / -1; }
+html[data-theme] .dialog-panel.player-profile-dialog :is(.skill-summary-list, .skill-description p) {
+  font-size: 13px;
+  line-height: 1.85;
+}
+html[data-theme] .dialog-panel.player-profile-dialog .skill-summary-list li + li { margin-top: 7px; }
+html[data-theme] .dialog-panel.player-profile-dialog :is(.skill-description > strong, .profile-description > strong, .skill-related) {
+  font-size: 11px;
+  line-height: 1.6;
+}
+html[data-theme] .dialog-panel.player-profile-dialog .skill-detail-grid {
+  gap: 0;
+  border: 1px solid var(--portal-line);
+  border-radius: 4px;
+}
+html[data-theme] .dialog-panel.player-profile-dialog .skill-detail-grid > div {
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--portal-line);
+}
+html[data-theme] .dialog-panel.player-profile-dialog .skill-detail-grid dt { font-size: 11px; }
+html[data-theme] .dialog-panel.player-profile-dialog .skill-detail-grid dd { font-size: 13px; line-height: 1.8; }
+
+html[data-theme='anime'] .dialog-panel.player-profile-dialog {
+  --portal-bg: #fcfdff;
+  --portal-cell: #f1f6fa;
+  --portal-text: #233747;
+  --portal-muted: #586b7a;
+  --portal-line: #d0dce3;
+  --portal-accent: #ad4e6a;
+  --profile-number: #92445e;
+  border-radius: 7px;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog {
+  --portal-bg: #171b20;
+  --portal-cell: #1e242b;
+  --portal-text: #e5eaee;
+  --portal-muted: #a6b1bc;
+  --portal-line: #343b43;
+  --portal-accent: #91c4d2;
+  --profile-number: #b9d4df;
+  border-radius: 6px;
+  clip-path: none;
+  border-color: var(--portal-line) !important;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 50%) !important;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog :is(
+  .player-profile-body, .profile-skills, .player-skill-section, .profile-overview, .skill-description
+) {
+  color: var(--portal-text) !important;
+  background: var(--portal-bg) !important;
+  box-shadow: none !important;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog :is(
+  .player-profile-header, .dialog-actions, .profile-stat-grid > div, .skill-fact-grid > div, .skill-detail-grid > div
+) {
+  color: var(--portal-text) !important;
+  background: var(--portal-cell) !important;
+  border-color: var(--portal-line) !important;
+  box-shadow: none !important;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog .profile-overview {
+  padding: 0 16px 0 0;
+  border: 0 !important;
+  border-right: 1px solid var(--portal-line);
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog .player-skill-section {
+  padding: 16px 0 20px;
+  border: 0 !important;
+  border-top: 1px solid var(--portal-line) !important;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog .skill-description {
+  padding: 12px 0;
+  border: 0 !important;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog .profile-description {
+  background: none !important;
+  padding: 12px 0;
+  border: 0 !important;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog .profile-section-heading {
+  background: none !important;
+  padding-inline: 0;
+  border: 0 !important;
+  clip-path: none;
+  box-shadow: none !important;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog :is(.profile-panel-heading, .profile-section-heading) small,
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog > .player-profile-header::after { display: none; }
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog :is(.skill-description, .skill-summary-list, .profile-description) {
+  font-weight: 400;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog :is(.skill-detail-grid dt, .skill-related) {
+  color: var(--portal-muted) !important;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog .skill-detail-grid dd { color: var(--portal-text) !important; }
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog .player-skill-section h4 {
+  color: var(--portal-text) !important;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog .skill-value-highlight {
+  margin: 0 1px;
+  padding: 0 1px;
+  border-radius: 0;
+  color: var(--profile-number) !important;
+  background: none !important;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog [data-fact-emphasis='primary'] {
+  border-left: 2px solid var(--portal-accent);
+}
+html[data-theme='anime'] .dialog-panel.player-profile-dialog > .player-profile-header {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #d97794, #ddb858, #67b49c, #71abd0, #ae96c8) 1;
+}
+html[data-theme='anime'] .dialog-panel.player-profile-dialog .player-skill-heading h4::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: #c57694;
+  content: '';
+}
+
+@media (max-width: 1100px) {
+  .app-shell .comparison-page .announcement-linked-summary {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .app-shell .comparison-page .announcement-linked-summary small {
+    flex-basis: 100%;
+    margin-left: 22px;
+  }
+}
+@media (max-width: 860px) {
+  .app-shell .comparison-page .comparison-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .comparison-map-arrow { display: none; }
+  .app-shell .comparison-page .comparison-run { grid-column: 1 / -1; justify-self: end; }
+  .app-shell .comparison-page .comparison-change-navigator { grid-template-columns: minmax(0, 1fr); }
+  .app-shell .comparison-page .comparison-change-stepper { justify-content: flex-end; }
+  html:is([data-theme='anime'], [data-theme='technology']) .dialog-panel.player-profile-dialog .profile-overview {
+    padding: 0 0 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--portal-line);
+  }
+}
+@media (max-width: 540px) {
+  .app-shell .comparison-page .comparison-controls { grid-template-columns: minmax(0, 1fr); }
+  .app-shell .comparison-page .announcement-linked-results { margin-left: 0; }
+  .app-shell .comparison-page .announcement-linked-targets button { width: 100%; }
+  .app-shell .comparison-page .comparison-total-overview > header,
+  .app-shell .comparison-page .comparison-module-navigation > header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .app-shell .comparison-page .comparison-module-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .comparison-page .comparison-module-tabs > button {
+    border-right: 0;
+    border-bottom: 1px solid var(--reading-line);
+  }
+  .app-shell .comparison-page .comparison-module-tabs > button:last-child {
+    border-bottom: 0;
+  }
+}

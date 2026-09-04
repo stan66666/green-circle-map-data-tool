@@ -5,6 +5,7 @@ import type {
   MapComparisonReport,
 } from '../../modules/comparison/types/comparison.js';
 import { ComparisonDataError } from '../../modules/comparison/services/comparison-service.js';
+import { ComparisonTaskError } from '../../modules/comparison/services/background-comparison-service.js';
 import { ipcChannels } from './channels.js';
 
 interface IpcRegistrar {
@@ -58,6 +59,13 @@ async function safely<T>(
   try {
     return { ok: true, data: await run() };
   } catch (error) {
+    if (error instanceof ComparisonTaskError) {
+      log({ operation, code: error.code, errorMessage: error.message });
+      return {
+        ok: false,
+        error: { code: error.code, message: error.safeMessage, retryable: true, safeContext: {} },
+      };
+    }
     if (error instanceof ComparisonDataError) {
       log({
         operation,

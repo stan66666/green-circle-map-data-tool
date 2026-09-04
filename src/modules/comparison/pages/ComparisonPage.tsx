@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
+  ArrowRight,
   ArrowLeftRight,
   ChevronLeft,
   ChevronRight,
@@ -9,11 +10,15 @@ import {
   ClipboardCheck,
   Database,
   Play,
+  Minus,
+  Plus,
   RefreshCw,
   SearchCheck,
   Shield,
   Swords,
   TriangleAlert,
+  TrendingDown,
+  TrendingUp,
 } from 'lucide-react';
 import { useStore } from 'zustand';
 
@@ -29,13 +34,15 @@ import type {
   AnnouncementAudit,
   AnnouncementCheckStatus,
   CommonFactDomainCoverageReport,
+  MapComparisonReport,
+  AnnouncementActualChange,
 } from '../types/comparison.js';
 import { buildNewValueSegments } from '../utils/text-diff.js';
 import {
   buildChangeMagnitude,
   classifyChangeDirection,
 } from '../utils/change-magnitude.js';
-import { buildMapDisplayLabel } from '@/modules/maps/utils/map-display.js';
+import { buildMapDisplayLabel, formatMapModifiedAt } from '@/modules/maps/utils/map-display.js';
 import { getTowerPortraitUrlByName } from '@/shared/components/towers/tower-portraits.js';
 
 function TowerComparisonIdentity({
@@ -89,19 +96,17 @@ function changeStatusText(
     unchanged: '无变化',
   };
   if (status === 'modified') {
-    const directions = new Set(
-      changes
-        .map((change) => change.direction)
-        .filter((direction) => direction !== 'neutral'),
-    );
-    if (directions.has('mixed') || (directions.has('buff') && directions.has('nerf'))) {
-      return '有加强也有削弱';
-    }
-    if (directions.has('buff')) return '加强';
-    if (directions.has('nerf')) return '削弱';
-    return '内容有变化';
+    return directionText(summaryDirection(changes)) ?? '内容有变化';
   }
   return labels[status];
+}
+
+function summaryDirection(changes: Array<{ direction: PlayerChangeDirection }>): PlayerChangeDirection {
+  const directions = new Set(changes.map((change) => change.direction));
+  if (directions.has('mixed') || (directions.has('buff') && directions.has('nerf'))) return 'mixed';
+  if (directions.has('buff')) return 'buff';
+  if (directions.has('nerf')) return 'nerf';
+  return 'neutral';
 }
 
 function monsterStatusText(status: 'added' | 'removed' | 'modified' | 'unchanged'): string {
@@ -138,13 +143,41 @@ function directionText(direction: PlayerChangeDirection): string | null {
   return null;
 }
 
+type ChangeTone = PlayerChangeDirection | 'added' | 'removed' | 'uncertain';
+
+function changeTone(change: DisplayChange): ChangeTone {
+  const kind = changeKind(change);
+  return kind === 'modified' ? changeDirection(change) : kind;
+}
+
+function ChangeBadge({ tone }: { tone: ChangeTone }) {
+  const labels = {
+    buff: '加强', nerf: '削弱', mixed: '有加强也有削弱', neutral: '内容有变化',
+    added: '新增', removed: '删除', uncertain: '当前无法确认',
+  };
+  const Icon = {
+    buff: TrendingUp, nerf: TrendingDown, mixed: ArrowLeftRight, neutral: ArrowRight,
+    added: Plus, removed: Minus, uncertain: CircleHelp,
+  }[tone];
+  return (
+    <strong className={`comparison-change-badge comparison-direction-${tone}`} data-change-tone={tone}>
+      <Icon size={13} aria-hidden="true" />{labels[tone]}
+    </strong>
+  );
+}
+
+function compactMapLabel(map: ComparableMapOption): string {
+  if (map.isInternalBaseline) return `内置数据基座 · ${map.version}`;
+  return `${map.version || '版本待识别'}${map.isLatest ? '（最新地图）' : ''} · ${map.mapName}${map.isArchived ? ' · 历史保留' : ''}`;
+}
+
 function NewComparisonValue({ change }: { change: DisplayChange }) {
   if (!isConfirmedChange(change)) {
-    return <span className="comparison-uncertain-value">{change.newValue}</span>;
+    return <span className="comparison-uncertain-value" data-change-tone="uncertain">{change.newValue}</span>;
   }
 
   return (
-    <span className="comparison-new-value">
+    <span className="comparison-new-value" data-change-tone={changeTone(change)}>
       {buildNewValueSegments(change.oldValue, change.newValue).map((segment, index) => (
         <span
           className={segment.changed ? 'comparison-new-fragment' : undefined}
@@ -159,11 +192,7 @@ function NewComparisonValue({ change }: { change: DisplayChange }) {
 
 function ChangeMagnitude({ change }: { change: DisplayChange }) {
   const kind = changeKind(change);
-  if (kind === 'added') return <span className="comparison-magnitude-state">新增</span>;
-  if (kind === 'removed') return <span className="comparison-magnitude-state">删除</span>;
-  if (kind === 'uncertain') {
-    return <span className="comparison-magnitude-uncertain">当前无法确认</span>;
-  }
+  if (kind !== 'modified') return <ChangeBadge tone={kind} />;
   const magnitudes = buildChangeMagnitude(
     change.oldValue,
     change.newValue,
@@ -172,15 +201,11 @@ function ChangeMagnitude({ change }: { change: DisplayChange }) {
   const direction = changeDirection(change);
   const label = directionText(direction);
   if (magnitudes.length === 0 && !label) {
-    return <span className="comparison-magnitude-text">内容有变化</span>;
+    return <ChangeBadge tone="neutral" />;
   }
   return (
-    <div className="comparison-magnitude-list">
-      {label && (
-        <strong className={`comparison-direction comparison-direction-${direction}`}>
-          {label}
-        </strong>
-      )}
+    <div className="comparison-magnitude-list" data-change-tone={direction}>
+      <ChangeBadge tone={direction} />
       {magnitudes.map((magnitude) => <span key={magnitude}>{magnitude}</span>)}
     </div>
   );
@@ -251,6 +276,35 @@ interface AnnouncementAuditPanelProps {
   onNavigateToChange(kind: AnnouncementTargetKind, name: string): void;
 }
 
+interface AnnouncementLinkedTarget {
+  key: string;
+  kind: AnnouncementTargetKind;
+  entityType: AnnouncementActualChange['entityType'];
+  name: string;
+  changeCount: number;
+}
+
+function linkedAnnouncementTargets(changes: AnnouncementActualChange[]): AnnouncementLinkedTarget[] {
+  const targets = new Map<string, AnnouncementLinkedTarget>();
+  for (const change of changes) {
+    const kind: AnnouncementTargetKind = change.entityType === '怪物' ? 'monster' : 'tower';
+    const key = `${change.entityType}:${change.entityName}`;
+    const existing = targets.get(key);
+    if (existing) {
+      existing.changeCount += 1;
+    } else {
+      targets.set(key, {
+        key,
+        kind,
+        entityType: change.entityType,
+        name: change.entityName,
+        changeCount: 1,
+      });
+    }
+  }
+  return [...targets.values()];
+}
+
 function AnnouncementAuditPanel({ audit, onNavigateToChange }: AnnouncementAuditPanelProps) {
   const hasUnannouncedChanges =
     audit.unannouncedTowerNames.length > 0 ||
@@ -299,17 +353,27 @@ function AnnouncementAuditPanel({ audit, onNavigateToChange }: AnnouncementAudit
                 </div>
               </div>
               {check.actualChanges.length > 0 && (
-                <div className="announcement-actual-changes">
-                  {check.actualChanges.map((change, index) => (
-                    <div key={`${change.entityType}:${change.entityName}:${change.field}:${index}`}>
-                      <span>
-                        {change.entityName}
-                        {change.skillName ? ` · ${change.skillName}` : ''}
-                        {` · ${change.field}`}
-                      </span>
-                      <strong>{`${change.oldValue} → ${change.newValue}`}</strong>
-                    </div>
-                  ))}
+                <div className="announcement-linked-results">
+                  <div className="announcement-linked-summary">
+                    <SearchCheck size={15} aria-hidden="true" />
+                    <span>已关联 <strong>{check.actualChanges.length}</strong> 项实际变化</span>
+                    <small>详细数值统一在下方展示</small>
+                  </div>
+                  <div className="announcement-linked-targets">
+                    {linkedAnnouncementTargets(check.actualChanges).map((target) => (
+                      <button
+                        type="button"
+                        key={target.key}
+                        aria-label={`定位到${target.name}的${target.changeCount}项实际变化`}
+                        title={`定位到${target.name}的实际变化`}
+                        onClick={() => onNavigateToChange(target.kind, target.name)}
+                      >
+                        <span>{target.name}</span>
+                        <small>{`${target.entityType} · ${target.changeCount}项`}</small>
+                        <ArrowDown size={13} aria-hidden="true" />
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </li>
@@ -365,11 +429,13 @@ const COMMON_FACT_DOMAIN_LABELS = {
   unassigned: '待归属',
 } as const;
 
-function CommonFactCoveragePanel({
+const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
   report,
 }: {
   report: CommonFactDomainCoverageReport;
 }) {
+  const [expanded, setExpanded] = useState(report.summary.supplemental <= 6);
+  useEffect(() => setExpanded(report.summary.supplemental <= 6), [report]);
   if (report.availability !== 'complete') {
     return (
       <section className="common-fact-coverage common-fact-coverage-legacy" aria-label="全量补漏核对">
@@ -415,9 +481,13 @@ function CommonFactCoveragePanel({
       {summary.supplemental === 0 ? (
         <p className="common-fact-coverage-empty">所有业务变化都已被主对比覆盖，没有另外的补充项。</p>
       ) : (
-        <details className="common-fact-supplement" open={summary.supplemental <= 6}>
+        <details
+          className="common-fact-supplement"
+          open={expanded}
+          onToggle={(event) => setExpanded(event.currentTarget.open)}
+        >
           <summary>{`查看 ${summary.supplemental} 条主对比未展示的变化`}</summary>
-          <div className="common-fact-supplement-groups">
+          {expanded && <div className="common-fact-supplement-groups">
             {report.groups.map((group) => (
               <article key={`${group.domain}:${group.ownerId}`}>
                 <header>
@@ -427,7 +497,7 @@ function CommonFactCoveragePanel({
                 </header>
                 <div>
                   {group.changes.map((change) => (
-                    <div className="common-fact-supplement-row" key={change.id}>
+                    <div className="common-fact-supplement-row" data-change-tone={change.certainty === 'uncertain' ? 'uncertain' : change.kind === 'modified' ? 'neutral' : change.kind} key={change.id}>
                       <span>{change.subjectName}</span>
                       <strong>
                         {change.field}
@@ -436,14 +506,18 @@ function CommonFactCoveragePanel({
                       <p>
                         <span className="comparison-old-value">{change.oldValue}</span>
                         <ArrowLeftRight size={14} aria-hidden="true" />
-                        <span className="comparison-new-value">{change.newValue}</span>
+                        <NewComparisonValue change={{
+                          ...change,
+                          kind: change.certainty === 'uncertain' ? 'uncertain' : change.kind,
+                          direction: 'neutral',
+                        }} />
                       </p>
                     </div>
                   ))}
                 </div>
               </article>
             ))}
-          </div>
+          </div>}
         </details>
       )}
 
@@ -452,7 +526,7 @@ function CommonFactCoveragePanel({
       )}
     </section>
   );
-}
+});
 
 export function ComparisonPage() {
   const state = useStore(comparisonStore);
@@ -609,6 +683,25 @@ export function ComparisonPage() {
     (total, tower) => total + tower.changes.length,
     0,
   ) ?? 0;
+  const towerChangeCount = state.report?.towers.reduce(
+    (total, tower) => total + tower.changes.length,
+    0,
+  ) ?? 0;
+  const changedTowerCount = state.report?.towers.filter(
+    (tower) => tower.status !== 'unchanged',
+  ).length ?? 0;
+  const changedClassifiedTowerCount = state.report?.classifiedTowers.filter(
+    (tower) => tower.status !== 'unchanged',
+  ).length ?? 0;
+  const changedMonsterCount = state.report?.monsters.filter(
+    (monster) => monster.status !== 'unchanged',
+  ).length ?? 0;
+  const totalChangeCount = towerChangeCount + classifiedTowerChangeCount + monsterChangeCount;
+  const changedModuleCount = [
+    changedTowerCount,
+    changedClassifiedTowerCount,
+    changedMonsterCount,
+  ].filter((count) => count > 0).length;
   const oldValueHeading = `旧值 · ${baseline?.version || '旧版本'}`;
   const newValueHeading = `新值 · ${current?.version || '新版本'}`;
 
@@ -648,6 +741,8 @@ export function ComparisonPage() {
           <label htmlFor="baseline-map">旧地图</label>
           <select
             id="baseline-map"
+            title={baseline ? buildMapDisplayLabel(baseline) : undefined}
+            aria-describedby={baseline ? 'baseline-map-meta' : undefined}
             disabled={state.loading && state.maps.length === 0}
             value={state.baselineMapId}
             onChange={(event) => state.selectBaseline(event.target.value)}
@@ -655,18 +750,14 @@ export function ComparisonPage() {
             <option value="">{state.loading && state.maps.length === 0 ? '正在加载地图' : '请选择旧地图'}</option>
             {baselineOptions.map((map) => (
               <option key={map.mapId} value={map.mapId}>
-                {map.isInternalBaseline ? `内置数据基座 · ${map.version}` : buildMapDisplayLabel({
-                  mapName: map.mapName,
-                  version: map.version,
-                  fileModifiedAt: map.fileModifiedAt,
-                  isLatest: map.isLatest,
-                })}{map.isArchived ? ' · 历史保留' : ''}
+                {compactMapLabel(map)}
               </option>
             ))}
           </select>
           <span className={`parse-status parse-status-${baseline?.status ?? 'empty'}`}>
             {statusText(baseline)}{baseline?.isArchived ? ' · 历史保留' : ''}
           </span>
+          {baseline && <small className="comparison-map-meta" id="baseline-map-meta">{formatMapModifiedAt(baseline.fileModifiedAt)}</small>}
           {baseline && baseline.status !== 'parsing' && !isComparableStatus(baseline.status) && (
             <button
               className="button button-secondary"
@@ -680,12 +771,14 @@ export function ComparisonPage() {
           )}
         </div>
 
-        <ArrowLeftRight className="comparison-direction" aria-hidden="true" />
+        <ArrowRight className="comparison-map-arrow" aria-hidden="true" />
 
         <div className="comparison-map-field">
           <label htmlFor="current-map">新地图</label>
           <select
             id="current-map"
+            title={current ? buildMapDisplayLabel(current) : undefined}
+            aria-describedby={current ? 'current-map-meta' : undefined}
             disabled={state.loading && state.maps.length === 0}
             value={state.currentMapId}
             onChange={(event) => state.selectCurrent(event.target.value)}
@@ -693,18 +786,14 @@ export function ComparisonPage() {
             <option value="">{state.loading && state.maps.length === 0 ? '正在加载地图' : '请选择新地图'}</option>
             {currentOptions.map((map) => (
               <option key={map.mapId} value={map.mapId}>
-                {buildMapDisplayLabel({
-                  mapName: map.mapName,
-                  version: map.version,
-                  fileModifiedAt: map.fileModifiedAt,
-                  isLatest: map.isLatest,
-                })}{map.isArchived ? ' · 历史保留' : ''}
+                {compactMapLabel(map)}
               </option>
             ))}
           </select>
           <span className={`parse-status parse-status-${current?.status ?? 'empty'}`}>
             {statusText(current)}{current?.isArchived ? ' · 历史保留' : ''}
           </span>
+          {current && <small className="comparison-map-meta" id="current-map-meta">{formatMapModifiedAt(current.fileModifiedAt)}</small>}
           {current && current.status !== 'parsing' && !isComparableStatus(current.status) && (
             <button
               className="button button-secondary"
@@ -742,39 +831,67 @@ export function ComparisonPage() {
               <p>以下结果直接来自两张地图的实际数据，不受更新公告限制。</p>
             </div>
           </section>
-          {state.report.commonFactDomainCoverage && (
-            <CommonFactCoveragePanel report={state.report.commonFactDomainCoverage} />
-          )}
           <p className="comparison-version-pair" aria-label="当前对比版本">
             {`${state.report.baselineLabel} → ${state.report.currentLabel}`}
           </p>
-          <section className="comparison-view-tabs" aria-label="对比数据类型">
-            <button
-              type="button"
-              className={state.viewMode === 'classified' ? 'is-active' : ''}
-              aria-pressed={state.viewMode === 'classified'}
-              onClick={() => state.setViewMode('classified')}
-            >
-              分类塔
-            </button>
-            <button
-              type="button"
-              className={state.viewMode === 'towers' ? 'is-active' : ''}
-              aria-pressed={state.viewMode === 'towers'}
-              onClick={() => state.setViewMode('towers')}
-            >
-              塔数据
-            </button>
-            <button
-              type="button"
-              className={state.viewMode === 'monsters' ? 'is-active' : ''}
-              aria-pressed={state.viewMode === 'monsters'}
-              onClick={() => state.setViewMode('monsters')}
-            >
-              怪物数据
-            </button>
+          <section className="comparison-total-overview" aria-label="总对比结果">
+            <header>
+              <div>
+                <SearchCheck size={19} aria-hidden="true" />
+                <div>
+                  <span>总对比结果</span>
+                  <h2>{`${navigationTargets.length} 个变化对象，${totalChangeCount} 项差异`}</h2>
+                </div>
+              </div>
+              <strong>{changedModuleCount === 0 ? '三个模块均无变化' : `${changedModuleCount} / 3 个模块发现变化`}</strong>
+            </header>
+          </section>
+          <section className="comparison-module-navigation" aria-label="对比模块分支">
+            <header>
+              <div>
+                <strong>模块分支</strong>
+                <span>分类塔、塔数据、怪物数据</span>
+              </div>
+              <small>{`当前：${state.viewMode === 'classified' ? '分类塔' : state.viewMode === 'towers' ? '塔数据' : '怪物数据'}`}</small>
+            </header>
+            <nav className="comparison-view-tabs comparison-module-tabs" aria-label="对比数据类型">
+              <button
+                type="button"
+                className={state.viewMode === 'classified' ? 'is-active' : ''}
+                aria-label="分类塔"
+                aria-pressed={state.viewMode === 'classified'}
+                onClick={() => state.setViewMode('classified')}
+              >
+                <span>分类塔</span>
+                <small>{`${changedClassifiedTowerCount} 座变化 · ${classifiedTowerChangeCount} 项`}</small>
+              </button>
+              <button
+                type="button"
+                className={state.viewMode === 'towers' ? 'is-active' : ''}
+                aria-label="塔数据"
+                aria-pressed={state.viewMode === 'towers'}
+                onClick={() => state.setViewMode('towers')}
+              >
+                <span>塔数据</span>
+                <small>{`${changedTowerCount} 座变化 · ${towerChangeCount} 项`}</small>
+              </button>
+              <button
+                type="button"
+                className={state.viewMode === 'monsters' ? 'is-active' : ''}
+                aria-label="怪物数据"
+                aria-pressed={state.viewMode === 'monsters'}
+                onClick={() => state.setViewMode('monsters')}
+              >
+                <span>怪物数据</span>
+                <small>{`${changedMonsterCount} 种变化 · ${monsterChangeCount} 项`}</small>
+              </button>
+            </nav>
           </section>
           <section className="comparison-change-navigator" aria-label="变化快速导航">
+            <header className="comparison-change-navigator-heading">
+              <strong>全局变化索引</strong>
+              <span>覆盖三个模块的变化对象</span>
+            </header>
             <div className="comparison-change-scope-list">
               {([
                 ['all', '全部', '查看全部变化'],
@@ -839,6 +956,9 @@ export function ComparisonPage() {
               </button>
             </div>
           </section>
+          {state.report.commonFactDomainCoverage && (
+            <CommonFactCoveragePanel report={state.report.commonFactDomainCoverage} />
+          )}
           {state.viewMode === 'towers' ? (
             <>
           <section className="comparison-overview" aria-label="本次对比结果">
@@ -902,7 +1022,7 @@ export function ComparisonPage() {
                     towerName={tower.towerName}
                     category={tower.category}
                   />
-                  <div className="tower-change-status">
+                  <div className="tower-change-status" data-change-tone={tower.status === 'modified' ? summaryDirection(tower.changes) : tower.status === 'unchanged' ? 'neutral' : tower.status}>
                     <strong>{changeStatusText(tower.status, tower.changes)}</strong>
                     {tower.changes.length > 0 && (
                       <span>{tower.changes.length} 项变化</span>
@@ -927,6 +1047,7 @@ export function ComparisonPage() {
                         {tower.changes.map((change, index) => (
                           <tr
                             className={isConfirmedChange(change) ? 'confirmed-change-row' : 'uncertain-change-row'}
+                            data-change-tone={changeTone(change)}
                             key={`${change.field}:${change.skillName ?? 'tower'}:${index}`}
                           >
                             <td>{change.skillName ?? '塔本体'}</td>
@@ -1039,7 +1160,7 @@ export function ComparisonPage() {
                         <span>{`${tower.categoryLabel} · ${tower.subgroup}`}</span>
                         <h2>{tower.towerName}</h2>
                       </div>
-                      <div className="tower-change-status">
+                      <div className="tower-change-status" data-change-tone={tower.status === 'modified' ? summaryDirection(tower.changes) : tower.status === 'unchanged' ? 'neutral' : tower.status}>
                         <strong>{changeStatusText(tower.status, tower.changes)}</strong>
                         {tower.changes.length > 0 && <span>{tower.changes.length} 项变化</span>}
                       </div>
@@ -1060,7 +1181,7 @@ export function ComparisonPage() {
                           </thead>
                           <tbody>
                             {tower.changes.map((change, index) => (
-                              <tr className="confirmed-change-row" key={`${change.subjectName}:${change.field}:${index}`}>
+                              <tr className="confirmed-change-row" data-change-tone={changeTone(change)} key={`${change.subjectName}:${change.field}:${index}`}>
                                 <td>{change.subjectName}</td>
                                 <td className="comparison-change-field">{change.field}</td>
                                 <td><span className="comparison-old-value">{change.oldValue}</span></td>
@@ -1132,7 +1253,7 @@ export function ComparisonPage() {
                         </span>
                         <h2>{monster.monsterName}</h2>
                       </div>
-                      <div className="tower-change-status">
+                      <div className="tower-change-status" data-change-tone={monster.status === 'added' || monster.status === 'removed' ? monster.status : 'neutral'}>
                         <strong>{monsterStatusText(monster.status)}</strong>
                         {monster.changes.length > 0 && (
                           <span>{monster.changes.length} 项变化</span>
@@ -1154,7 +1275,7 @@ export function ComparisonPage() {
                           </thead>
                           <tbody>
                             {monster.changes.map((change, index) => (
-                              <tr className="confirmed-change-row" key={`${change.field}:${index}`}>
+                              <tr className="confirmed-change-row" data-change-tone={changeTone(change)} key={`${change.field}:${index}`}>
                                 <td className="comparison-change-field">{change.field}</td>
                                 <td><span className="comparison-old-value">{change.oldValue}</span></td>
                                 <td><NewComparisonValue change={change} /></td>

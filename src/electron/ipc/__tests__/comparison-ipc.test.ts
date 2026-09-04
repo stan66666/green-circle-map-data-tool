@@ -1,5 +1,6 @@
 import { ipcChannels } from '../channels.js';
 import { registerComparisonIpc } from '../comparison-ipc.js';
+import { ComparisonTaskError } from '../../../modules/comparison/services/background-comparison-service.js';
 
 function harness() {
   const handlers = new Map<string, (event: unknown, ...args: unknown[]) => unknown>();
@@ -39,6 +40,20 @@ function harness() {
 }
 
 describe('地图数据对比 IPC', () => {
+  it('returns a retryable timeout rather than leaving the renderer waiting', async () => {
+    const value = harness();
+    value.service.compare.mockRejectedValue(new ComparisonTaskError(
+      'COMPARISON_TIMEOUT', '地图对比超时，可以重新对比', 'internal worker timeout',
+    ));
+    registerComparisonIpc(value);
+    const result = await value.handlers.get(ipcChannels.comparisonCompare)?.({}, {
+      baselineMapId: 'map-old', currentMapId: 'map-new',
+    });
+    expect(result).toMatchObject({ ok: false, error: {
+      code: 'COMPARISON_TIMEOUT', message: '地图对比超时，可以重新对比', retryable: true,
+    } });
+    expect(JSON.stringify(result)).not.toContain('internal');
+  });
   it('运行时校验两张地图编号并调用对比服务', async () => {
     const value = harness();
     registerComparisonIpc(value);

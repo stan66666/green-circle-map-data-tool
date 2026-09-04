@@ -863,14 +863,6 @@ html[data-theme='anime'] .player-profile-dialog :is(
   color: #9a6400 !important;
 }
 
-.theme-anime .comparison-page .announcement-actual-changes span {
-  color: #465f79 !important;
-}
-
-.theme-anime .comparison-page .announcement-actual-changes strong {
-  color: #9f3341 !important;
-}
-
 .theme-anime .comparison-page .comparison-view-tabs {
   padding: 5px;
   background: rgb(248 252 255 / 96%) !important;

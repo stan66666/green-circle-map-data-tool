@@ -34,7 +34,13 @@ interface TowerPlayerProfileDialogProps {
 }
 
 function Fact({ label, value }: { label: string; value: string }) {
-  return <div><dt>{label}</dt><dd>{value}</dd></div>;
+  const primary = ['基础攻击', '生命值', '伤害'].includes(label);
+  const wide = ['效果', '伤害', '触发'].includes(label);
+  return (
+    <div data-fact-emphasis={primary ? 'primary' : undefined} data-fact-wide={wide || undefined}>
+      <dt>{label}</dt><dd>{value}</dd>
+    </div>
+  );
 }
 
 function HighlightedSkillText({ value }: { value: string }) {
@@ -370,7 +376,7 @@ function PlayerSkillSection({
       {(skill.detailRows?.length ?? 0) > 0 && (
         <dl className="skill-detail-grid" aria-label={`${skill.name}地图实际数据`}>
           {skill.detailRows?.map((row) => (
-            <div key={row.label}>
+            <div key={row.label} data-fact-emphasis={/伤害|吸收|暴击/u.test(row.label) ? 'primary' : undefined}>
               <dt>{row.label}</dt>
               <dd><HighlightedSkillText value={row.value} /></dd>
             </div>
@@ -458,7 +464,7 @@ export function TowerPlayerProfileDialog({
               <h2>{profile?.towerName ?? (category === 'growth' ? tower.name.replace(/\s*(?:1\s*级|一级)$/u, '') : tower.name)}</h2>
             </div>
           </div>
-          <button className="icon-button" type="button" aria-label="关闭详情" onClick={onClose}>
+          <button className="icon-button" type="button" aria-label="关闭详情" title="关闭详情" onClick={onClose}>
             <X size={18} />
           </button>
         </header>

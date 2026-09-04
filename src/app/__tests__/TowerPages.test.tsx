@@ -233,6 +233,8 @@ describe('成长塔与英雄塔页面', () => {
     expect(await within(details).findByText(heroProfile.directOnlyNote)).toBeInTheDocument();
     expect(within(details).getByRole('heading', { name: '回收' })).toBeInTheDocument();
     expect(within(details).getByText('家族召唤·加强天赋')).toBeInTheDocument();
+    expect(within(details).getByText('基础攻击').parentElement).toHaveAttribute('data-fact-emphasis', 'primary');
+    expect(within(details).getByText('攻击间隔').parentElement).not.toHaveAttribute('data-fact-emphasis');
     expect(within(details).getByLabelText('回收地图实际数据')).toHaveTextContent('攻击力增加8000');
     expect(within(details).queryByText('按游戏内说明执行')).not.toBeInTheDocument();
     expect(profileGet).toHaveBeenCalledWith({

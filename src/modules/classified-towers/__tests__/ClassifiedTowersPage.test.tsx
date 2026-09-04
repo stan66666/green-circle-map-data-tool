@@ -62,6 +62,7 @@ describe('分类塔页面', () => {
     expect(within(card as HTMLElement).getByText('1级')).toBeInTheDocument();
     expect(within(card as HTMLElement).getByText('满级')).toBeInTheDocument();
     expect(within(card as HTMLElement).getByText('3000')).toBeInTheDocument();
+    expect(within(card as HTMLElement).getByText('3000').closest('[data-fact]')).toHaveAttribute('data-fact', 'attack');
 
     await user.selectOptions(screen.getByRole('combobox', { name: '塔类别' }), 'support');
     expect(screen.getByRole('heading', { name: '萨满塔' })).toBeInTheDocument();

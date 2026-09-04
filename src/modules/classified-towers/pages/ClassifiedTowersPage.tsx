@@ -26,11 +26,11 @@ function TowerBody({ tower }: { tower: ClassifiedTower }) {
       {tower.bodyLevels.map((level) => (
         <div className="classified-tower-level" key={`${tower.key}:${level.level}`}>
           <strong>{level.level}</strong>
-          <span><small>攻击</small>{level.attack}</span>
-          <span><small>类型</small>{level.attackType}</span>
-          <span><small>间隔</small>{level.attackInterval}</span>
-          <span><small>范围</small>{level.range}</span>
-          {level.cost !== '未找到' && <span><small>费用</small>{level.cost}</span>}
+          <span data-fact="attack"><small>攻击</small>{level.attack}</span>
+          <span data-fact="attack-type"><small>类型</small>{level.attackType}</span>
+          <span data-fact="interval"><small>间隔</small>{level.attackInterval}</span>
+          <span data-fact="range"><small>范围</small>{level.range}</span>
+          {level.cost !== '未找到' && <span data-fact="cost"><small>费用</small>{level.cost}</span>}
         </div>
       ))}
     </div>
@@ -203,4 +203,3 @@ export function ClassifiedTowersPage() {
     </section>
   );
 }
-

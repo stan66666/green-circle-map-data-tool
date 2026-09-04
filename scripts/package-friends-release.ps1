@@ -71,6 +71,7 @@ foreach ($sourceFile in $parserBuildInfo.sourceFiles.PSObject.Properties) {
 
 $requiredPaths = @(
     (Join-Path $projectRoot "dist\electron\main.js"),
+    (Join-Path $projectRoot "dist\electron\comparison-worker.js"),
     (Join-Path $projectRoot "dist\electron\preload.cjs"),
     (Join-Path $projectRoot "dist\renderer\index.html"),
     (Join-Path $projectRoot "node_modules\electron\dist\electron.exe"),

@@ -23,6 +23,20 @@ function harness() {
 }
 
 describe('备份恢复 IPC', () => {
+  it('waits for background readers to stop before replacing the database and maps', async () => {
+    const value = harness();
+    let stopReaders!: () => void;
+    value.closeDatabase.mockImplementation(() => new Promise<void>(resolve => { stopReaders = resolve; }));
+    registerBackupIpc(value);
+    const task = value.handlers.get(ipcChannels.backupRestore)?.({}, value.backup.id);
+    await Promise.resolve();
+    expect(value.closeDatabase).toHaveBeenCalledOnce();
+    expect(value.service.applyStagedRestore).not.toHaveBeenCalled();
+    stopReaders();
+    await task;
+    expect(value.service.applyStagedRestore).toHaveBeenCalledOnce();
+  });
+
   it('只注册固定通道并通过服务执行恢复', async () => {
     const value = harness();
     registerBackupIpc(value);

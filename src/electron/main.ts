@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { app, BrowserWindow, dialog, ipcMain, type IpcMainInvokeEvent } from 'electron';
 
 import parserConfig from '../../config/map-parser.json' with { type: 'json' };
@@ -23,7 +23,7 @@ import { MapArtifactService } from '../modules/maps/services/map-artifact-servic
 import { PythonMapArtifactRunner } from '../modules/maps/services/map-artifact-runner.js';
 import { refreshPackagedMapArtifacts } from '../modules/maps/services/packaged-artifact-refresh-service.js';
 import { synchronizePackagedBaseline } from '../modules/maps/services/packaged-map-role-service.js';
-import { ComparisonService } from '../modules/comparison/services/comparison-service.js';
+import { BackgroundComparisonService } from '../modules/comparison/services/background-comparison-service.js';
 import { MonsterDataService } from '../modules/monsters/services/monster-data-service.js';
 import { PetDataService } from '../modules/pets/services/pet-data-service.js';
 import { ClassifiedTowerService } from '../modules/classified-towers/services/classified-tower-service.js';
@@ -52,6 +52,7 @@ import {
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 let mainWindow: BrowserWindow | null = null;
 let database: ReturnType<typeof openDatabase> | null = null;
+let comparisonService: BackgroundComparisonService | null = null;
 const screenshotMode = process.argv.includes('--capture-screenshot');
 const screenshotProfile = screenshotMode
   ? path.join(os.tmpdir(), `green-circle-screenshot-${process.pid}`)
@@ -233,11 +234,21 @@ app.whenReady().then(async () => {
     const parserExecutable = app.isPackaged
       ? path.join(process.resourcesPath, 'parser', 'green-circle-parser.exe')
       : process.env.GREEN_CIRCLE_PYTHON ?? 'python';
-    const comparisonService = new ComparisonService({
+    const writeComparisonLog = createRuntimeJsonlLogger(
+      path.join(runtimeRoot, 'logs', 'comparison.jsonl'),
+      'comparison',
+    );
+    const logComparison = (entry: Readonly<Record<string, unknown>>) => {
+      void writeComparisonLog(entry).catch((error: unknown) => console.error('[comparison-log]', error));
+    };
+    const backgroundComparison = new BackgroundComparisonService({
       repository,
       expectedParserVersion: parserConfig.parserVersion,
       expectedProfileSchemaVersion: parserConfig.profileSchemaVersion,
+      workerUrl: pathToFileURL(path.join(currentDirectory, 'comparison-worker.js')),
+      log: logComparison,
     });
+    comparisonService = backgroundComparison;
     const writeMapArtifactLog = createRuntimeJsonlLogger(
       path.join(runtimeRoot, 'logs', 'map-artifacts.jsonl'),
       'map-artifacts',
@@ -279,7 +290,7 @@ app.whenReady().then(async () => {
       log: logMapArtifact,
       onArtifactReady: (map) => towerCatalogSyncService.syncMap(map).then(() => undefined),
       validateReadyArtifact: (map) =>
-        comparisonService.assertMapReadyForComparison(map),
+        backgroundComparison.assertMapReadyForComparison(map),
     });
     const monsterDataService = new MonsterDataService(repository);
     const petDataService = new PetDataService(repository);
@@ -314,8 +325,8 @@ app.whenReady().then(async () => {
     });
     registerComparisonIpc({
       ipc: ipcMain,
-      service: comparisonService,
-      log: (entry) => console.error('[comparison-ipc]', entry),
+      service: backgroundComparison,
+      log: logComparison,
     });
     registerMonsterIpc({
       ipc: ipcMain,
@@ -335,7 +346,8 @@ app.whenReady().then(async () => {
     registerBackupIpc({
       ipc: ipcMain,
       service: backupService,
-      closeDatabase: () => {
+      closeDatabase: async () => {
+        await backgroundComparison.dispose();
         database?.exec('PRAGMA wal_checkpoint(TRUNCATE);');
         database?.close();
         database = null;
@@ -361,6 +373,11 @@ app.whenReady().then(async () => {
       log: (entry) => console.error('[tower-player-profiles]', entry),
     });
     await createMainWindow(screenshotRequest);
+    mainWindow?.on('unresponsive', () => logComparison({ event: 'window-unresponsive' }));
+    mainWindow?.on('responsive', () => logComparison({ event: 'window-responsive' }));
+    mainWindow?.webContents.on('render-process-gone', (_event, details) => {
+      logComparison({ event: 'renderer-exited', reason: details.reason, exitCode: details.exitCode });
+    });
     if (screenshotRequest && mainWindow) {
       const result = await captureAppScreenshot(mainWindow, screenshotRequest);
       console.log(JSON.stringify({ screenshot: screenshotRequest.outputPath, ...result }));
@@ -394,6 +411,8 @@ app.on('window-all-closed', () => {
 });
 
 app.on('before-quit', () => {
+  void comparisonService?.dispose();
+  comparisonService = null;
   database?.close();
   database = null;
 });

@@ -253,7 +253,7 @@ export async function captureAppScreenshot(
 
     const openClassifiedScript = `(() => {
       const button = [...document.querySelectorAll('button')].find((item) =>
-        item.textContent?.trim() === '分类塔',
+        item.getAttribute('aria-label') === '分类塔',
       );
       if (!(button instanceof HTMLButtonElement)) return false;
       button.click();
@@ -265,9 +265,9 @@ export async function captureAppScreenshot(
       if (runtime.now() > deadline) throw new Error('截图切换分类塔结果超时');
     }
     await window.webContents.executeJavaScript(`(() => {
-      const summary = document.querySelector('.classified-comparison-summary');
-      if (!(summary instanceof HTMLElement)) return false;
-      summary.scrollIntoView({ block: 'start' });
+      const overview = document.querySelector('.comparison-total-overview');
+      if (!(overview instanceof HTMLElement)) return false;
+      overview.scrollIntoView({ block: 'center' });
       return true;
     })()`);
   }

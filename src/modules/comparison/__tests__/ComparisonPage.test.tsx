@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import type { DesktopApi } from '@/shared/types/desktop-api.js';
@@ -280,6 +280,54 @@ beforeEach(() => {
 });
 
 describe('纯中文地图对比页面', () => {
+  it('公告核对聚合关联对象且不重复展示实际数值', async () => {
+    const api = installApi();
+    const response = await api.compare();
+    const check = response.data.announcementAudit.checks[0]!;
+    if (check.status !== 'matched') throw new Error('Expected a matched announcement fixture');
+    check.actualChanges.push({
+      entityType: '英雄塔', entityName: '水魔', skillName: '水流冲击',
+      field: '范围', oldValue: '300', newValue: '350',
+    });
+    api.compare.mockResolvedValue(response);
+    render(<ComparisonPage />);
+    await userEvent.click(await screen.findByRole('button', { name: '解析新地图' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: '开始对比' })).toBeEnabled());
+    await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
+    const panel = await screen.findByRole('region', { name: '公告核对结果' });
+    expect(panel).toHaveTextContent('已关联 2 项实际变化');
+    expect(within(panel).getByRole('button', { name: '定位到水魔的2项实际变化' })).toBeInTheDocument();
+    expect(within(panel).queryByLabelText('100 → 120')).not.toBeInTheDocument();
+    const towerModule = screen.getByRole('heading', { name: '水魔' }).closest('article')!;
+    const changeRow = within(towerModule).getByText('实际伤害').closest('tr')!;
+    expect(within(changeRow).getByText('100')).toHaveClass('comparison-old-value');
+    expect(within(changeRow).getByText('120')).toHaveClass('comparison-new-fragment');
+  });
+
+  it('mounts large supplemental results only while expanded', async () => {
+    const api = installApi();
+    const response = await api.compare();
+    const coverage = response.data.commonFactDomainCoverage;
+    coverage.summary.supplemental = 7;
+    const group = coverage.groups[0];
+    if (group.domain !== 'monster') throw new Error('Expected the monster fixture');
+    coverage.groups = [{ ...group, changes: Array.from({ length: 7 }, (_, index) => ({
+      ...group.changes[0], id: `supplement-${index}`,
+    })) }];
+    api.compare.mockResolvedValue(response);
+    const view = render(<ComparisonPage />);
+    await screen.findByRole('heading', { name: '地图数据对比' });
+    await userEvent.click(await screen.findByRole('button', { name: '解析新地图' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: '开始对比' })).toBeEnabled());
+    await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
+    const toggle = await screen.findByText('查看 7 条主对比未展示的变化');
+    expect(view.container.querySelectorAll('.common-fact-supplement-row')).toHaveLength(0);
+    await userEvent.click(toggle);
+    await waitFor(() => expect(view.container.querySelectorAll('.common-fact-supplement-row')).toHaveLength(7));
+    await userEvent.click(toggle);
+    await waitFor(() => expect(view.container.querySelectorAll('.common-fact-supplement-row')).toHaveLength(0));
+  });
+
   it('shows loading and makes selectors available when the map list arrives', async () => {
     const api = installApi();
     let resolveMaps!: (value: Awaited<ReturnType<typeof api.listMaps>>) => void;
@@ -313,16 +361,18 @@ describe('纯中文地图对比页面', () => {
     expect(screen.getByLabelText('新地图')).toBeInTheDocument();
     expect(
       screen.getAllByRole('option', {
-        name: '2.0（最新地图） · 2026-07-13 16:07 · 新地图',
+        name: '2.0（最新地图） · 新地图',
       }),
     ).toHaveLength(1);
     expect(
       screen.getAllByRole('option', {
-        name: '1.0 · 2026-07-02 14:46 · 旧地图 · 历史保留',
+        name: '1.0 · 旧地图 · 历史保留',
       }),
     ).toHaveLength(2);
 
     await userEvent.selectOptions(screen.getByLabelText('新地图'), 'new');
+    expect(screen.getByLabelText('新地图')).toHaveAccessibleDescription('2026-07-13 16:07');
+    expect(screen.getByLabelText('新地图')).toHaveAttribute('title', '2.0（最新地图） · 2026-07-13 16:07 · 新地图');
     expect(screen.getByText('尚未解析')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '解析新地图' })).toBeInTheDocument();
   });
@@ -361,7 +411,8 @@ describe('纯中文地图对比页面', () => {
     expect(screen.getByRole('checkbox', { name: '只看有变化' })).toBeChecked();
     expect(screen.queryByRole('heading', { name: '剑圣' })).not.toBeInTheDocument();
 
-    const oldValue = screen.getByText('100');
+    const towerContent = within(screen.getByRole('heading', { name: '水魔' }).closest('article')!);
+    const oldValue = towerContent.getByText('100');
     expect(oldValue.tagName).toBe('SPAN');
     expect(oldValue).toHaveClass('comparison-old-value');
     expect(screen.getByText('提升 20（20%）')).toBeInTheDocument();
@@ -370,7 +421,10 @@ describe('纯中文地图对比页面', () => {
     expect(screen.getAllByText('削弱').length).toBeGreaterThan(0);
     expect(screen.getByText('有加强也有削弱')).toBeInTheDocument();
     expect(screen.getByText('内容有变化')).toBeInTheDocument();
-    expect(screen.getByText('120')).toHaveClass('comparison-new-fragment');
+    expect(towerContent.getByText('120')).toHaveClass('comparison-new-fragment');
+    expect(towerContent.getByText('120').closest('[data-change-tone]')).toHaveAttribute('data-change-tone', 'buff');
+    expect(towerContent.getByText('7秒').closest('[data-change-tone]')).toHaveAttribute('data-change-tone', 'nerf');
+    expect(towerContent.getByText('强化').closest('[data-change-tone]')).toHaveAttribute('data-change-tone', 'neutral');
     expect(screen.getByText('强化')).toHaveClass('comparison-new-fragment');
     expect(screen.getByText('3 项变化')).toBeInTheDocument();
 
@@ -459,13 +513,28 @@ describe('纯中文地图对比页面', () => {
     expect(await screen.findByRole('heading', { name: '公告核对' })).toBeInTheDocument();
     expect(screen.getByText('水魔加强')).toBeInTheDocument();
     expect(screen.getByText('公告提及，且找到实际改动')).toBeInTheDocument();
-    expect(screen.getByText('水魔 · 水流冲击 · 实际伤害')).toBeInTheDocument();
-    expect(screen.getByText('100 → 120')).toBeInTheDocument();
+    const announcementPanel = screen.getByRole('region', { name: '公告核对结果' });
+    expect(announcementPanel).toHaveTextContent('已关联 1 项实际变化');
+    expect(within(announcementPanel).getByRole('button', { name: '定位到水魔的1项实际变化' })).toBeInTheDocument();
+    expect(within(announcementPanel).queryByLabelText('100 → 120')).not.toBeInTheDocument();
+    const towerModule = screen.getByRole('heading', { name: '水魔' }).closest('article')!;
+    const changeRow = within(towerModule).getByText('实际伤害').closest('tr')!;
+    expect(within(changeRow).getByText('100')).toHaveClass('comparison-old-value');
+    expect(within(changeRow).getByText('120')).toHaveClass('comparison-new-fragment');
+    expect(changeRow).toHaveAttribute('data-change-tone', 'buff');
     expect(screen.getByText('公告未提及的实际改动')).toBeInTheDocument();
     expect(screen.getByText('弓箭手')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: '地图真实全量对比' }),
     ).toBeInTheDocument();
+    const totalResult = screen.getByRole('region', { name: '总对比结果' });
+    expect(totalResult).toHaveTextContent('5 个变化对象，7 项差异');
+    expect(totalResult).toHaveTextContent('3 / 3 个模块发现变化');
+    const moduleBranches = screen.getByRole('region', { name: '对比模块分支' });
+    expect(within(moduleBranches).getByRole('button', { name: '分类塔' })).toHaveTextContent('1 座变化 · 1 项');
+    expect(within(moduleBranches).getByRole('button', { name: '塔数据' })).toHaveTextContent('2 座变化 · 4 项');
+    expect(within(moduleBranches).getByRole('button', { name: '怪物数据' })).toHaveTextContent('2 种变化 · 2 项');
+    expect(screen.getByRole('region', { name: '变化快速导航' })).toHaveTextContent('全局变化索引');
     expect(screen.getByRole('heading', { name: '水魔' })).toBeInTheDocument();
   });
 
@@ -505,6 +574,16 @@ describe('纯中文地图对比页面', () => {
     await userEvent.click(screen.getByRole('button', { name: '解析新地图' }));
     await waitFor(() => expect(api.parse).toHaveBeenCalledWith('new'));
     await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: '定位到水魔的1项实际变化' }),
+    );
+    expect(screen.getByRole('button', { name: '塔数据' })).toHaveAttribute('aria-pressed', 'true');
+    const matchedTowerModule = (await screen.findByRole('heading', { name: '水魔' })).closest('article');
+    await waitFor(() => {
+      expect(matchedTowerModule).toHaveClass('is-announcement-target');
+      expect(matchedTowerModule).toHaveFocus();
+    });
 
     await userEvent.click(
       await screen.findByRole('button', { name: '查看弓箭手的具体改动' }),

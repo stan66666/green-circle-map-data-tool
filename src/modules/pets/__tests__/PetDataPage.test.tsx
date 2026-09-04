@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import type { DesktopApi } from '@/shared/types/desktop-api.js';
@@ -32,7 +32,7 @@ describe('宠物数据页面', () => {
     const view = render(<PetDataPage />);
 
     expect(await screen.findByRole('heading', { name: '宠物数据' })).toBeInTheDocument();
-    expect(screen.getByText('12')).toBeInTheDocument();
+    expect(within(screen.getByLabelText('宠物数量')).getByText('12')).toBeInTheDocument();
     expect(screen.getByText('糖果只强化宠物本体技能，不提高英雄塔特效。')).toBeInTheDocument();
     expect(screen.getByText('29-29')).toBeInTheDocument();
     expect(screen.getByText('普通攻击有25%概率眩晕2秒')).toBeInTheDocument();
@@ -45,6 +45,7 @@ describe('宠物数据页面', () => {
     expect(screen.getAllByText('购买该宠物后立即生效，无需普通天赋或糖果升级')).toHaveLength(2);
     expect(screen.getByRole('img', { name: '浣熊头像' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '全部宠物 12' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('29-29').closest('[data-fact]')).toHaveAttribute('data-fact', 'attack');
     expect(screen.getByRole('button', { name: /浣熊头像.*浣熊/u })).toHaveAttribute('aria-pressed', 'true');
     for (const forbidden of ['war3map.j', 'n037', 'A0DJ', '来源文件', '行号']) {
       expect(view.container.textContent).not.toContain(forbidden);

@@ -11,7 +11,7 @@ interface IpcRegistrar {
 interface Dependencies {
   ipc: IpcRegistrar;
   service: Pick<BackupService, 'list' | 'create' | 'delete' | 'stageRestore' | 'applyStagedRestore'>;
-  closeDatabase: () => void;
+  closeDatabase: () => void | Promise<void>;
   restartApplication: () => void;
   log: (entry: Readonly<Record<string, unknown>>) => void;
 }
@@ -44,7 +44,7 @@ export function registerBackupIpc({ ipc, service, closeDatabase, restartApplicat
     const result = await safe<BackupRestoreResult>('backup.restore', async () => {
       if (typeof id !== 'string') throw new Error('备份编号无效');
       staged = await service.stageRestore(id);
-      closeDatabase();
+      await closeDatabase();
       databaseClosed = true;
       return await service.applyStagedRestore(staged);
     }, log);

@@ -59,6 +59,33 @@ function harness(overrides: Partial<ComparisonClient> = {}) {
 }
 
 describe('地图对比 Store', () => {
+  it('discards a completed report if the selected maps changed during background work', async () => {
+    let finish!: (value: MapComparisonReport) => void;
+    const { store } = harness({ compare: () => new Promise(resolve => { finish = resolve; }) });
+    await store.getState().initialize();
+    const task = store.getState().compare();
+    store.getState().selectBaseline('different-map');
+    finish(report);
+    await task;
+    expect(store.getState()).toMatchObject({ baselineMapId: 'different-map', comparing: false, report: null });
+  });
+
+  it('ignores a result from before reset without clearing a newer busy state', async () => {
+    const finishes: Array<(value: MapComparisonReport) => void> = [];
+    const { store } = harness({ compare: () => new Promise(resolve => { finishes.push(resolve); }) });
+    await store.getState().initialize();
+    const oldTask = store.getState().compare();
+    store.getState().reset();
+    await store.getState().initialize();
+    const newTask = store.getState().compare();
+    finishes[0](report);
+    await oldTask;
+    expect(store.getState()).toMatchObject({ comparing: true, report: null });
+    finishes[1](report);
+    await newTask;
+    expect(store.getState()).toMatchObject({ comparing: false, report });
+  });
+
   it('coalesces overlapping list requests and preserves selections made while loading', async () => {
     let resolveMaps!: (maps: ComparableMapOption[]) => void;
     const listMaps = vi.fn(() => new Promise<ComparableMapOption[]>((resolve) => {

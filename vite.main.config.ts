@@ -12,13 +12,16 @@ export default defineConfig({
     sourcemap: true,
     minify: false,
     lib: {
-      entry: path.join(rootDirectory, 'src/electron/main.ts'),
+      entry: {
+        main: path.join(rootDirectory, 'src/electron/main.ts'),
+        'comparison-worker': path.join(rootDirectory, 'src/electron/comparison-worker.ts'),
+      },
       formats: ['es'],
     },
     rollupOptions: {
       external: [/^node:/, 'electron'],
       output: {
-        entryFileNames: 'main.js',
+        entryFileNames: '[name].js',
       },
     },
   },

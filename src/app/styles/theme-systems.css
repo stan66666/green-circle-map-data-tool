@@ -5340,29 +5340,6 @@ th,
   color: #d2aa61;
 }
 
-.announcement-actual-changes {
-  margin: 11px 0 0 37px;
-  border-top: 1px solid #26342e;
-}
-
-.announcement-actual-changes > div {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.35fr);
-  gap: 16px;
-  padding: 9px 0;
-  border-bottom: 1px solid #1d2823;
-}
-
-.announcement-actual-changes span {
-  color: #9eafa6;
-}
-
-.announcement-actual-changes strong {
-  color: #e9c2be;
-  font-weight: 650;
-  overflow-wrap: anywhere;
-}
-
 .unannounced-changes {
   padding: 14px 18px 16px;
   background: #0b100e;
@@ -5442,10 +5419,6 @@ th,
     gap: 7px;
   }
 
-  .announcement-actual-changes > div {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
 }
 
 /* Final theme authority. These rules intentionally sit last so themes cannot leak into each other. */

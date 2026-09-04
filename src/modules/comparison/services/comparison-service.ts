@@ -37,7 +37,7 @@ interface FreshMonsterRepositoryDocument {
   waves: unknown[];
 }
 
-interface ComparisonRepository {
+export interface ComparisonRepository {
   listMaps(scope?: MapDeletionScope): MapRecord[];
   getByIds(
     ids: string[],
@@ -45,7 +45,7 @@ interface ComparisonRepository {
   ): Map<string, MapRecord>;
 }
 
-interface ComparisonServiceDependencies {
+export interface ComparisonServiceDependencies {
   repository: ComparisonRepository;
   expectedParserVersion?: string;
   expectedProfileSchemaVersion?: number;

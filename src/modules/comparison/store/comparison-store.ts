@@ -86,6 +86,7 @@ const monsterStatusPriority: Record<PlayerMonsterComparison['status'], number> =
 export function createComparisonStore(
   dependencies: Dependencies = { client: comparisonClient },
 ) {
+  let comparisonSequence = 0;
   let pendingMapList: Promise<ComparableMapOption[]> | null = null;
   function listMaps(): Promise<ComparableMapOption[]> {
     if (pendingMapList) return pendingMapList;
@@ -165,14 +166,20 @@ export function createComparisonStore(
         return;
       }
       set({ comparing: true, error: null, report: null });
+      const sequence = ++comparisonSequence;
+      const selectionMatches = () => get().baselineMapId === baselineMapId && get().currentMapId === currentMapId;
       try {
         const report = await dependencies.client.compare({
           baselineMapId,
           currentMapId,
         });
-        set({ comparing: false, report });
+        if (sequence === comparisonSequence) {
+          set({ comparing: false, report: selectionMatches() ? report : null });
+        }
       } catch (error) {
-        set({ comparing: false, report: null, error: message(error) });
+        if (sequence === comparisonSequence) {
+          set({ comparing: false, report: null, error: selectionMatches() ? message(error) : null });
+        }
       }
     },
     setCategoryFilter: (categoryFilter) => set({ categoryFilter }),
@@ -221,7 +228,10 @@ export function createComparisonStore(
           return statusOrder || left.towerName.localeCompare(right.towerName, 'zh-CN');
         });
     },
-    reset: () => set({ ...initialState }),
+    reset: () => {
+      comparisonSequence += 1;
+      set({ ...initialState });
+    },
   }));
 }
 
