@@ -269,7 +269,10 @@ html[data-theme] .app-shell .comparison-page .comparison-change-badge[data-chang
   font: inherit;
   line-height: 1.2;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-ease-standard),
+    border-color var(--motion-duration-fast) var(--motion-ease-standard),
+    color var(--motion-duration-fast) var(--motion-ease-standard);
 }
 
 .app-shell .comparison-page .announcement-linked-targets button > span {
