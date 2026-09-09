@@ -1,6 +1,6 @@
 import type { PlayerChangeDirection } from '../types/comparison.js';
 
-const NUMBER_PATTERN = /\d+(?:\.\d+)?(?:[%％])?/gu;
+const NUMBER_PATTERN = /(?<![\d.])[+\-−]?\d+(?:\.\d+)?(?:[%％])?/gu;
 
 interface NumericToken {
   value: number;
@@ -11,7 +11,7 @@ interface NumericToken {
 
 function numericTokens(value: string): NumericToken[] {
   return Array.from(value.matchAll(NUMBER_PATTERN), (match) => ({
-    value: Number.parseFloat(match[0]),
+    value: Number.parseFloat(match[0].replace('−', '-')),
     isPercent: /[%％]$/u.test(match[0]),
     index: match.index,
     length: match[0].length,
@@ -141,7 +141,7 @@ export function buildChangeMagnitude(
     const deltaText = oldToken.isPercent
       ? `${absoluteDelta} 个百分点`
       : absoluteDelta;
-    const percentage = oldToken.value === 0
+    const percentage = oldToken.value <= 0
       ? ''
       : `（${formatPercentage(Math.abs(delta / oldToken.value) * 100)}%）`;
     const text = `${changeWord} ${deltaText}${percentage}`;

@@ -1,4 +1,5 @@
 {
-  "parserVersion": "43",
+  "parserVersion": "44",
+  "readCompatibleParserVersions": ["43"],
   "profileSchemaVersion": 4
 }

@@ -1,0 +1,148 @@
+{
+  "towerId": "n03I",
+  "towerName": "五行塔",
+  "mapVersion": "V8.8.2",
+  "mapFile": "qcloud_20195651.w3x",
+  "mapSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+  "unitUiSource": "app_data\\maps\\017fa366-23ee-4d51-9cfd-d238667d3cf1\\artifacts\\raw\\Units__UnitUI.slk",
+  "unitUiSha256": "527ef405445694b9ad36bb68fe9e5a60933222329a3dd8d0a0e6d563d8e64c45",
+  "unitUi": {
+    "unitUIID": "n03I",
+    "name": "custom_n03I",
+    "armor": "Stone",
+    "blend": "0.15",
+    "blue": "255",
+    "elevPts": "4",
+    "elevRad": "50.0",
+    "file": "units\\nightelf\\HeroDemonHunter\\HeroDemonHunter.mdl",
+    "green": "255",
+    "modelScale": "0.8",
+    "nbmmIcon": "1",
+    "red": "255",
+    "run": "200.0",
+    "scale": "1.5",
+    "scaleBull": "1",
+    "shadowOnWater": "1",
+    "teamColor": "-1",
+    "uberSplat": "HSMA",
+    "unitSound": "HeroDemonHunter",
+    "walk": "200.0"
+  },
+  "model": {
+    "path": "units\\nightelf\\HeroDemonHunter\\HeroDemonHunter.mdx",
+    "archive": "war3.mpq",
+    "sha256": "83a5c1538397b5acbdfe126ac035a49952a53aa31841b97e6d74e07aabf731cb",
+    "output": "model.mdx",
+    "dimensions": null
+  },
+  "notes": [
+    "Static illustration from the original model, not AI art.",
+    "Teal player team color (02) is used only as a presentation choice, not a fixed tower property.",
+    "Map trigger-added visual effects have not been reproduced."
+  ],
+  "textures": [
+    {
+      "path": "Textures\\Zap1.blp",
+      "archive": "War3x.mpq",
+      "sha256": "eee0fa72bdc07c8c64d74afdf8f8dc1b7232f226d2b78f0307cb46dd7cef38fa",
+      "output": "textures/6.png",
+      "dimensions": [
+        128,
+        64
+      ]
+    },
+    {
+      "path": "Textures\\Clouds8x8Mod.blp",
+      "archive": "War3x.mpq",
+      "sha256": "03026ad2ef7ff5287c926fb44e97aae9fd9ab298cfc9ae1c509c35cc461a3ac1",
+      "output": "textures/7.png",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Textures\\HeroDemonHunter.blp",
+      "archive": "war3.mpq",
+      "sha256": "5c7138b3a2fd09b7a2853e1814c6e9341354f5099ff2bb791204b0d3627ea520",
+      "output": "textures/0.png",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+      "archive": "war3.mpq",
+      "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+      "output": "textures/1.png",
+      "dimensions": [
+        8,
+        8
+      ]
+    },
+    {
+      "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+      "archive": "war3.mpq",
+      "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+      "output": "textures/2.png",
+      "dimensions": [
+        32,
+        32
+      ]
+    },
+    {
+      "path": "Textures\\Black32.blp",
+      "archive": "war3.mpq",
+      "sha256": "e4598a894b0fcc2c30a24d1f54059e022acb064286b5fcc32883764ab4560e4f",
+      "output": "textures/3.png",
+      "dimensions": [
+        32,
+        32
+      ]
+    },
+    {
+      "path": "Textures\\Shadow.blp",
+      "archive": "war3.mpq",
+      "sha256": "25c09333782be211d1ae36bc27edbf73eada9e5619ff0d3110524220f7320297",
+      "output": "textures/4.png",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "Textures\\Dust5ABlack.blp",
+      "archive": "war3.mpq",
+      "sha256": "ec7214bb551df15c769faa89fea905b32356eea6f827ec538d99ed5704a8b0dc",
+      "output": "textures/5.png",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "Textures\\Clouds8x8FadeWhite.blp",
+      "archive": "war3.mpq",
+      "sha256": "d901c825321da79c709a510015ee6d754ea5a9a0495ad70bd7a43837b48e3bd6",
+      "output": "textures/8.png",
+      "dimensions": [
+        256,
+        256
+      ]
+    }
+  ],
+  "render": {
+    "parser": "war3-model 4.0.1",
+    "renderer": "Three.js",
+    "sequence": "Stand",
+    "frame": 767,
+    "angleDegrees": -25,
+    "elevationDegrees": 12,
+    "outputPixels": [
+      640,
+      720
+    ],
+    "role": "Independent visual trial; not wired into the application"
+  }
+}

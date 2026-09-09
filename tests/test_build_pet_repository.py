@@ -17,18 +17,17 @@ def load_builder():
 
 
 class BuildPetRepositoryTests(unittest.TestCase):
-    def test_repository_scope_is_exactly_the_approved_twelve_pets(self):
+    def test_repository_scope_includes_all_three_random_pet_forms(self):
         builder = load_builder()
 
         self.assertEqual(
             [spec.unit_id for spec in builder.PET_SPECS],
             [
                 "n037", "n038", "n05P", "n03G", "n03A", "n039",
-                "n03E", "n03J", "n05A", "n05B", "n06G", "n085",
+                "n03E", "n03J", "n05A", "n05B", "n06G", "n085", "n086", "n08F",
             ],
         )
-        self.assertNotIn("n086", {spec.unit_id for spec in builder.PET_SPECS})
-        self.assertNotIn("n08F", {spec.unit_id for spec in builder.PET_SPECS})
+        self.assertEqual(sum(len(specs) for specs in builder.RANDOM_BRANCH_SPECS.values()), 6)
         self.assertEqual(builder.FROG_INCLUDED_ABILITY_ID, "A0RF")
         self.assertNotEqual(builder.FROG_INCLUDED_ABILITY_ID, "A0RL")
 
@@ -406,10 +405,9 @@ endif
         self.assertEqual(by_name["小狼"]["effectStageLabel"], "基础技能")
         self.assertEqual(by_name["马"]["effectStageLabel"], "购买后生效")
         self.assertEqual(by_name["浣熊"]["effectStageLabel"], "普通天赋")
-        self.assertEqual(
-            by_name["青蛙"]["conditionalEffect"],
-            "捕获青蛙后，腐蚀术与爆冰术随机二选一；本页只统计腐蚀术分支。",
-        )
+        self.assertIn("随机二选一", by_name["青蛙"]["conditionalEffect"])
+        self.assertEqual([branch["abilityId"] for branch in by_name["青蛙"]["skillBranches"]], ["A0RF", "A0RL"])
+        self.assertTrue(by_name["青蛙"]["needsManualReview"])
 
 
 if __name__ == "__main__":

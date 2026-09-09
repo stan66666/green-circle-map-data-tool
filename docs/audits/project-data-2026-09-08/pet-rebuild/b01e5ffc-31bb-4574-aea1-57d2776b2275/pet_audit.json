@@ -1,0 +1,15 @@
+{
+  "petCount": 12,
+  "merchantPetCount": 11,
+  "randomPetCount": 1,
+  "manualReviewCount": 0,
+  "associationLinkCount": 18,
+  "excludedUnitIds": [
+    "n086",
+    "n08F"
+  ],
+  "excludedFrogAbilityIds": [
+    "A0RL"
+  ],
+  "scriptEvidenceComplete": true
+}

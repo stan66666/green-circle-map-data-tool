@@ -52,6 +52,7 @@ VOLATILE_COMPARE_KEYS = {
     "source_type",
     "sourcetype",
     "sources",
+    "sourceevidence",
     "audit",
     "review",
     "review_notes",
@@ -1499,7 +1500,7 @@ def load_pets(builder: GraphBuilder, artifact_root: Path, expected_sha256: str) 
             source_ids=pet_source_ids,
             status=pet_status,
         )
-        excluded = {"unitId", "name", "abilityId", "candyLevels", "towerAssociations"}
+        excluded = {"unitId", "name", "abilityId", "candyLevels", "towerAssociations", "sourceEvidence", "skillBranches"}
         builder.add_flat_facts(
             subject_kind="entity",
             subject_id=pet_entity_id,
@@ -1507,6 +1508,24 @@ def load_pets(builder: GraphBuilder, artifact_root: Path, expected_sha256: str) 
             value={key: value for key, value in pet.items() if key not in excluded},
             source_ids=pet_source_ids,
         )
+        for branch in pet.get("skillBranches") or []:
+            branch_id = compact(branch.get("abilityId"))
+            if not branch_id:
+                continue
+            branch_sources = list(pet_source_ids)
+            for evidence in branch.get("sourceEvidence") or []:
+                branch_sources.append(builder.add_source(
+                    source_type="pet_branch_evidence", source_file=evidence.get("sourceFile", ""),
+                    source_line=evidence.get("sourceLine", ""), evidence_id=evidence.get("objectId") or branch_id,
+                ))
+            branch_status = review_status(bool(branch.get("needsManualReview")), ["随机宠物分支存在未确认说明或脚本行为"] if branch.get("needsManualReview") else [])
+            builder.add_entity(f"ability:{branch_id}", kind="ability", native_id=branch_id, name=branch.get("skillName"), roles=["pet_ability"], source_ids=branch_sources, status=branch_status)
+            builder.add_relation(relation_type="pet_has_ability", from_entity_id=pet_entity_id, to_entity_id=f"ability:{branch_id}", qualifier=branch_id, source_ids=branch_sources, status=branch_status)
+            builder.add_flat_facts(
+                subject_kind="entity", subject_id=pet_entity_id, prefix=f"pet.branch:{branch_id}",
+                value={key: value for key, value in branch.items() if key not in {"sourceEvidence", "objectData", "abilityId"}},
+                source_ids=branch_sources, status=branch_status,
+            )
         ability_id = compact(pet.get("abilityId"))
         if ability_id:
             ability_entity_id = f"ability:{ability_id}"

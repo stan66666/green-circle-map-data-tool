@@ -1,0 +1,39 @@
+.app-shell .comparison-page .comparison-change-scope-list {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+}
+
+.app-shell .comparison-page .comparison-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--reading-text);
+  font-size: 12px;
+}
+
+.app-shell .comparison-page .comparison-search input {
+  flex: 1 1 200px;
+  width: 100%;
+  min-width: 0;
+  max-width: 460px;
+  padding: 9px 12px;
+  border: 1px solid var(--reading-line);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+}
+
+.app-shell .comparison-page .comparison-search input:focus-visible,
+.app-shell .comparison-page .common-fact-supplement-groups article:focus-visible {
+  outline: 2px solid var(--route-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .app-shell .comparison-page .comparison-search,
+  .app-shell .comparison-page .comparison-change-stepper {
+    grid-column: 1 / -1;
+  }
+}

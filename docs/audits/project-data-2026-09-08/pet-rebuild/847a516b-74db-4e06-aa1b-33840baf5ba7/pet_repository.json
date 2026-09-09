@@ -1,0 +1,899 @@
+{
+  "schemaVersion": 2,
+  "mapSha256": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+  "generatedFrom": "fresh_map_unpack",
+  "sourceFiles": [
+    "war3map.j",
+    "Units__UnitBalance.slk",
+    "Units__UnitWeapons.slk",
+    "Units__AbilityData.slk",
+    "Units__UpgradeData.slk",
+    "Units__ItemStrings.txt",
+    "Units__CampaignAbilityStrings.txt",
+    "Units__CampaignUnitStrings.txt",
+    "war3map.w3a"
+  ],
+  "commonRules": {
+    "ordinaryTalentRequired": true,
+    "maximumLevel": 4,
+    "targetDeathChanceText": "每次使用有1/30概率使目标小精灵死亡，本次不升级",
+    "extraLevelChanceText": "升级成功后，若未满级，另有15%概率再升1级",
+    "stages": [
+      {
+        "level": "未升级",
+        "randomChance": "首次未触发死亡时必定成功",
+        "pity": "首次保底"
+      },
+      {
+        "level": "1级",
+        "randomChance": "20%",
+        "pity": "最多5次"
+      },
+      {
+        "level": "2级",
+        "randomChance": "10%",
+        "pity": "最多10次"
+      },
+      {
+        "level": "3级",
+        "randomChance": "约5.88%",
+        "pity": "最多15次"
+      }
+    ],
+    "scriptEvidenceComplete": true,
+    "heroEffectNote": "糖果只强化宠物本体技能，不提高宠物关联的英雄塔特效。",
+    "associationActivationNote": "商店宠物购买成功后会立即启用固定塔联动，不需要再开启宠物；普通天赋只在页面明确标出的少数联动中追加效果。",
+    "randomCaptureAssociationNote": "随机捕获成功时会从14种主塔强化中独立随机1种并立即生效，与抓到的宠物外形不固定绑定。"
+  },
+  "pets": [
+    {
+      "order": 1,
+      "unitId": "n037",
+      "name": "浣熊",
+      "sourceType": "宠物商店",
+      "abilityId": "A0DJ",
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "100",
+        "attackDamage": "29-29",
+        "attackType": "通用",
+        "attackInterval": "0.6",
+        "attackRange": "300",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "普通天赋",
+      "skillName": "重击",
+      "ordinaryTalentEffect": "普通攻击有25%概率眩晕2秒",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "普通攻击有25%概率眩晕2.5秒"
+        },
+        {
+          "level": "2级",
+          "effect": "普通攻击有25%概率眩晕3.5秒"
+        },
+        {
+          "level": "3级",
+          "effect": "普通攻击有25%概率眩晕5秒"
+        },
+        {
+          "level": "MAX",
+          "effect": "普通攻击有25%概率眩晕8秒"
+        }
+      ],
+      "conditionalEffect": "",
+      "towerAssociations": [
+        {
+          "towerName": "天神塔",
+          "towerCategory": "成长塔",
+          "direction": "宠物强化塔",
+          "effect": "增加攻击上限",
+          "activationCondition": "购买浣熊后立即作用于购买者的天神塔；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "增加攻击上限",
+              "effect": "攻击上限额外增加：技能等级 × 50"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I01Z"
+        },
+        {
+          "towerName": "图腾",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "普通攻击伤害下限",
+          "activationCondition": "购买浣熊后立即改变全场图腾的随机伤害下限；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "普通攻击伤害下限",
+              "effect": "随机伤害下限增加6个百分点；当前70%时变为76%"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I01Z"
+        }
+      ],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 2,
+      "unitId": "n038",
+      "name": "海龟",
+      "sourceType": "宠物商店",
+      "abilityId": "A09Y",
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "100",
+        "attackDamage": "65-65",
+        "attackType": "通用",
+        "attackInterval": "0.3",
+        "attackRange": "300",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "普通天赋",
+      "skillName": "冰霜攻击",
+      "ordinaryTalentEffect": "冰霜减速持续10秒",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "冰霜减速持续15秒"
+        },
+        {
+          "level": "2级",
+          "effect": "冰霜减速持续25秒"
+        },
+        {
+          "level": "3级",
+          "effect": "冰霜减速持续40秒"
+        },
+        {
+          "level": "MAX",
+          "effect": "冰霜减速持续60秒"
+        }
+      ],
+      "conditionalEffect": "",
+      "towerAssociations": [
+        {
+          "towerName": "风行塔",
+          "towerCategory": "成长塔",
+          "direction": "宠物强化塔",
+          "effect": "疯狂箭召唤物",
+          "activationCondition": "购买海龟后立即作用于购买者的风行塔；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "疯狂箭召唤物",
+              "effect": "持续时间3.1秒 -> 5.1秒"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I020"
+        }
+      ],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 3,
+      "unitId": "n05P",
+      "name": "小牛",
+      "sourceType": "宠物商店",
+      "abilityId": "A0QT",
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "180",
+        "attackDamage": "120-120",
+        "attackType": "通用",
+        "attackInterval": "0.6",
+        "attackRange": "120",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "基础技能",
+      "skillName": "嗜血术",
+      "ordinaryTalentEffect": "增加150%攻击速度，持续1秒，冷却10秒",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "增加150%攻击速度，持续1.1秒，冷却10秒"
+        },
+        {
+          "level": "2级",
+          "effect": "增加150%攻击速度，持续1.2秒，冷却10秒"
+        },
+        {
+          "level": "3级",
+          "effect": "增加150%攻击速度，持续1.3秒，冷却10秒"
+        },
+        {
+          "level": "MAX",
+          "effect": "增加150%攻击速度，持续1.5秒，冷却10秒"
+        }
+      ],
+      "conditionalEffect": "",
+      "towerAssociations": [
+        {
+          "towerName": "神牛",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "神速升华、神灵升华",
+          "activationCondition": "购买小牛后立即获得基础加成；普通天赋会把联动加成由0.03提高到0.06",
+          "details": [
+            {
+              "label": "神速升华",
+              "effect": "购买后每次击杀的敏捷进度：技能等级 × 0.15 + 0.03；普通天赋后改为+0.06"
+            },
+            {
+              "label": "神灵升华",
+              "effect": "购买后每次击杀的智力进度：技能等级 × 0.25 + 0.03；普通天赋后改为+0.06"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I02B"
+        }
+      ],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 4,
+      "unitId": "n03G",
+      "name": "小猪",
+      "sourceType": "宠物商店",
+      "abilityId": "A0DM",
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "150",
+        "attackDamage": "202-202",
+        "attackType": "通用",
+        "attackInterval": "1.4",
+        "attackRange": "300",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "普通天赋",
+      "skillName": "战鼓光环",
+      "ordinaryTalentEffect": "周围友军增加26%攻击力，范围400",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "周围友军增加30%攻击力，范围400"
+        },
+        {
+          "level": "2级",
+          "effect": "周围友军增加35%攻击力，范围400"
+        },
+        {
+          "level": "3级",
+          "effect": "周围友军增加42%攻击力，范围400"
+        },
+        {
+          "level": "MAX",
+          "effect": "周围友军增加50%攻击力，范围400"
+        }
+      ],
+      "conditionalEffect": "",
+      "towerAssociations": [],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 5,
+      "unitId": "n03A",
+      "name": "小狼",
+      "sourceType": "宠物商店",
+      "abilityId": "A0QS",
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "270",
+        "attackDamage": "13-13",
+        "attackType": "通用",
+        "attackInterval": "0.25",
+        "attackRange": "300",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "基础技能",
+      "skillName": "致命一击",
+      "ordinaryTalentEffect": "普通攻击有10%概率造成6倍伤害",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "普通攻击有10%概率造成7倍伤害"
+        },
+        {
+          "level": "2级",
+          "effect": "普通攻击有10%概率造成9倍伤害"
+        },
+        {
+          "level": "3级",
+          "effect": "普通攻击有10%概率造成12倍伤害"
+        },
+        {
+          "level": "MAX",
+          "effect": "普通攻击有10%概率造成18倍伤害"
+        }
+      ],
+      "conditionalEffect": "",
+      "towerAssociations": [
+        {
+          "towerName": "战神",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "狙击枪",
+          "activationCondition": "购买小狼后立即把全场战神的狙击触发间隔改为1秒；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "狙击枪",
+              "effect": "脚本触发间隔2秒 -> 1秒"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I022"
+        },
+        {
+          "towerName": "狂狼塔",
+          "towerCategory": "成长塔",
+          "direction": "宠物强化塔",
+          "effect": "攻击速度研究",
+          "activationCondition": "购买小狼后立即给购买者增加3级狂狼攻击速度研究；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "攻击速度研究",
+              "effect": "立即增加3级；每级+13%，合计+39%攻击速度"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I022"
+        },
+        {
+          "towerName": "风行塔",
+          "towerCategory": "成长塔",
+          "direction": "宠物强化塔",
+          "effect": "普通天赋联动",
+          "activationCondition": "给小狼开启普通天赋时生效；当时必须已有风行塔，未找到后建补发链路",
+          "details": [
+            {
+              "label": "普通天赋联动",
+              "effect": "当时已存在的风行塔增加80%攻击速度"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": ""
+        }
+      ],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 6,
+      "unitId": "n039",
+      "name": "小鬼",
+      "sourceType": "宠物商店",
+      "abilityId": "A0DK",
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "500",
+        "attackDamage": "14-14",
+        "attackType": "通用",
+        "attackInterval": "0.5",
+        "attackRange": "600",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "普通天赋",
+      "skillName": "减速光环",
+      "ordinaryTalentEffect": "降低周围敌人25%移动速度，范围180",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "降低周围敌人27%移动速度，范围180"
+        },
+        {
+          "level": "2级",
+          "effect": "降低周围敌人29%移动速度，范围180"
+        },
+        {
+          "level": "3级",
+          "effect": "降低周围敌人32%移动速度，范围180"
+        },
+        {
+          "level": "MAX",
+          "effect": "降低周围敌人36%移动速度，范围180"
+        }
+      ],
+      "conditionalEffect": "场上有鬼时，普通天赋从27%开始；糖果四级依次为29%/32%/36%/40%。",
+      "towerAssociations": [
+        {
+          "towerName": "巫妖塔",
+          "towerCategory": "成长塔",
+          "direction": "宠物强化塔",
+          "effect": "巫术",
+          "activationCondition": "购买小鬼后立即作用于购买者的巫妖塔；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "巫术",
+              "effect": "伤害基础值：技能等级的平方 × 500 -> 技能等级的平方 × 600（提升20%）"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I021"
+        },
+        {
+          "towerName": "鬼",
+          "towerCategory": "英雄塔",
+          "direction": "英雄强化宠物",
+          "effect": "小鬼减速光环",
+          "activationCondition": "场上有鬼英雄，并给小鬼开启普通天赋时生效",
+          "details": [
+            {
+              "label": "小鬼减速光环",
+              "effect": "普通天赋由2级提高到3级，减速25% -> 27%"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": ""
+        }
+      ],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 7,
+      "unitId": "n03E",
+      "name": "企鹅",
+      "sourceType": "宠物商店",
+      "abilityId": "A0DL",
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "100",
+        "attackDamage": "171-171",
+        "attackType": "通用",
+        "attackInterval": "1.2",
+        "attackRange": "200",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "普通天赋",
+      "skillName": "战争践踏",
+      "ordinaryTalentEffect": "造成50点伤害并眩晕2秒，冷却4秒，范围210",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "造成75点伤害并眩晕2秒，冷却3.8秒，范围210"
+        },
+        {
+          "level": "2级",
+          "effect": "造成75点伤害并眩晕2秒，冷却3.5秒，范围210"
+        },
+        {
+          "level": "3级",
+          "effect": "造成75点伤害并眩晕2秒，冷却3.1秒，范围210"
+        },
+        {
+          "level": "MAX",
+          "effect": "造成75点伤害并眩晕2秒，冷却2.6秒，范围210"
+        }
+      ],
+      "conditionalEffect": "",
+      "towerAssociations": [
+        {
+          "towerName": "先知",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "最低攻击",
+          "activationCondition": "购买企鹅后立即作用于购买者的先知；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "最低攻击",
+              "effect": "最低攻击系数额外增加6个百分点；公式为（基础值 + 智力 × 5）×（1 + 6% + 强化最小攻击等级 × 5%）"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I023"
+        }
+      ],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 8,
+      "unitId": "n03J",
+      "name": "鹰",
+      "sourceType": "宠物商店",
+      "abilityId": "A020",
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "200",
+        "attackDamage": "37-37",
+        "attackType": "通用",
+        "attackInterval": "0.3",
+        "attackRange": "300",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "普通天赋",
+      "skillName": "腐蚀攻击",
+      "ordinaryTalentEffect": "降低目标100点护甲，持续5秒",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "降低目标110点护甲，持续5秒"
+        },
+        {
+          "level": "2级",
+          "effect": "降低目标125点护甲，持续5秒"
+        },
+        {
+          "level": "3级",
+          "effect": "降低目标140点护甲，持续5秒"
+        },
+        {
+          "level": "MAX",
+          "effect": "降低目标160点护甲，持续5秒"
+        }
+      ],
+      "conditionalEffect": "",
+      "towerAssociations": [
+        {
+          "towerName": "炼金",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "功勋",
+          "activationCondition": "购买鹰后立即作用于购买者的炼金；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "功勋",
+              "effect": "每次攻击额外恢复0.5点魔法；基础项1 -> 1.5"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I025"
+        },
+        {
+          "towerName": "幻影",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "召唤影子",
+          "activationCondition": "购买鹰后立即作用于购买者的幻影；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "召唤影子",
+              "effect": "影子伤害系数：智力 × 1.5 -> 智力 × 3"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I025"
+        },
+        {
+          "towerName": "龙鹰",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "随机技能强化",
+          "activationCondition": "购买鹰时从全场龙鹰的4个候选技能中随机强化1个；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "随机技能强化",
+              "effect": "天雷、轰雷、引雷、激电中随机1个，伤害计算等级额外+1；游戏说明称伤害增加10%"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I025"
+        }
+      ],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 9,
+      "unitId": "n05A",
+      "name": "绵羊",
+      "sourceType": "宠物商店",
+      "abilityId": "A0HQ",
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "200",
+        "attackDamage": "10-10",
+        "attackType": "通用",
+        "attackInterval": "0.7",
+        "attackRange": "300",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "普通天赋",
+      "skillName": "雷霆一击",
+      "ordinaryTalentEffect": "造成100点伤害；降低60%移动速度和50%攻击速度，持续2.5秒，冷却4秒",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "造成140点伤害；降低60%移动速度和50%攻击速度，持续2.5秒，冷却3.8秒"
+        },
+        {
+          "level": "2级",
+          "effect": "造成150点伤害；降低60%移动速度和50%攻击速度，持续2.5秒，冷却3.4秒"
+        },
+        {
+          "level": "3级",
+          "effect": "造成150点伤害；降低60%移动速度和50%攻击速度，持续2.5秒，冷却2.8秒"
+        },
+        {
+          "level": "MAX",
+          "effect": "造成150点伤害；降低60%移动速度和50%攻击速度，持续3秒，冷却2秒"
+        }
+      ],
+      "conditionalEffect": "",
+      "towerAssociations": [
+        {
+          "towerName": "邪冰",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "究极闪冰术",
+          "activationCondition": "购买绵羊后，已有的究极闪冰术召唤物立即强化；以后新召唤物也会读取该强化；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "究极闪冰术",
+              "effect": "召唤物的闪冰术伤害55000 -> 70000，弹射数量5 -> 7"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I026"
+        },
+        {
+          "towerName": "图腾",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "攻击速度",
+          "activationCondition": "获得绵羊联动时必须已有图腾；只强化当时的图腾，未找到后建图腾补发；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "攻击速度",
+              "effect": "额外增加9%攻击速度"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I026"
+        },
+        {
+          "towerName": "先知",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "命运",
+          "activationCondition": "购买绵羊后立即作用于购买者的先知；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "命运",
+              "effect": "每级触发最大攻击的概率由6%提高到8%"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": ""
+        }
+      ],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 10,
+      "unitId": "n05B",
+      "name": "小鱼人",
+      "sourceType": "宠物商店",
+      "abilityId": null,
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "200",
+        "attackDamage": "22-22",
+        "attackType": "通用",
+        "attackInterval": "0.6",
+        "attackRange": "300",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "普通天赋",
+      "skillName": "攻击强化",
+      "ordinaryTalentEffect": "宠物增加300点攻击力",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "宠物累计增加200点攻击力"
+        },
+        {
+          "level": "2级",
+          "effect": "宠物累计增加600点攻击力"
+        },
+        {
+          "level": "3级",
+          "effect": "宠物累计增加1200点攻击力"
+        },
+        {
+          "level": "MAX",
+          "effect": "宠物累计增加2000点攻击力"
+        }
+      ],
+      "conditionalEffect": "计入普通天赋后，总增攻依次为500/900/1500/2300点。",
+      "towerAssociations": [
+        {
+          "towerName": "渔人",
+          "towerCategory": "英雄塔",
+          "direction": "宠物强化塔",
+          "effect": "召唤大鱼概率、大鱼数量上限",
+          "activationCondition": "购买者立即获得召唤概率加成；全场仅前2次获得小鱼人各增加2个全局上限；普通天赋再增加1个全局上限",
+          "details": [
+            {
+              "label": "召唤大鱼概率",
+              "effect": "购买者的召唤概率阈值增加4个百分点"
+            },
+            {
+              "label": "大鱼数量上限",
+              "effect": "全场前2次获得小鱼人时，每次使全局上限+2；普通天赋再使全局上限+1"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I027"
+        }
+      ],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 11,
+      "unitId": "n06G",
+      "name": "马",
+      "sourceType": "宠物商店",
+      "abilityId": null,
+      "body": {
+        "attackEnabled": false,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "350",
+        "attackDamage": "不攻击",
+        "attackType": "不攻击",
+        "attackInterval": "不攻击",
+        "attackRange": "不攻击",
+        "attackTargets": "不攻击"
+      },
+      "effectStageLabel": "购买后生效",
+      "skillName": "金币补贴",
+      "ordinaryTalentEffect": "开启金币补贴：每2秒发放当前玩家数金币；重复获得不会翻倍",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "本匹小马累计使全场每次补贴+1金币"
+        },
+        {
+          "level": "2级",
+          "effect": "本匹小马累计使全场每次补贴+2金币"
+        },
+        {
+          "level": "3级",
+          "effect": "本匹小马累计使全场每次补贴+3金币"
+        },
+        {
+          "level": "MAX",
+          "effect": "本匹小马累计使全场每次补贴+4金币"
+        }
+      ],
+      "conditionalEffect": "每次补贴 = 当前玩家数 + 全场小马糖果累计升级次数；金币发给杀敌数最后一名玩家。",
+      "towerAssociations": [
+        {
+          "towerName": "人马塔",
+          "towerCategory": "成长塔",
+          "direction": "宠物强化塔",
+          "effect": "雷踏无视护甲伤害",
+          "activationCondition": "购买马后立即生效；伤害倍率只作用于购买者的人马塔，雷踏范围为全场共享；无需普通天赋或糖果升级",
+          "details": [
+            {
+              "label": "雷踏无视护甲伤害",
+              "effect": "伤害倍率1 -> 1.1（提升10%）"
+            }
+          ],
+          "needsManualReview": false,
+          "sourceFile": "war3map.j",
+          "sourceItemId": "I00O"
+        }
+      ],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    },
+    {
+      "order": 12,
+      "unitId": "n085",
+      "name": "青蛙",
+      "sourceType": "随机宠物",
+      "abilityId": "A0RF",
+      "body": {
+        "attackEnabled": true,
+        "health": "15",
+        "armorType": "抗性",
+        "armorValue": "0",
+        "moveSpeed": "100",
+        "attackDamage": "29-29",
+        "attackType": "通用",
+        "attackInterval": "0.5",
+        "attackRange": "300",
+        "attackTargets": "地面、敌人、空中"
+      },
+      "effectStageLabel": "普通天赋",
+      "skillName": "腐蚀术",
+      "ordinaryTalentEffect": "降低目标140点护甲，持续120秒",
+      "candyLevels": [
+        {
+          "level": "1级",
+          "effect": "降低目标160点护甲，持续120秒"
+        },
+        {
+          "level": "2级",
+          "effect": "降低目标180点护甲，持续120秒"
+        },
+        {
+          "level": "3级",
+          "effect": "降低目标200点护甲，持续120秒"
+        },
+        {
+          "level": "MAX",
+          "effect": "降低目标240点护甲，持续120秒"
+        }
+      ],
+      "conditionalEffect": "捕获青蛙后，腐蚀术与爆冰术随机二选一；本页只统计腐蚀术分支。",
+      "towerAssociations": [],
+      "candyEnhancesLinkedHero": false,
+      "needsManualReview": false
+    }
+  ],
+  "audit": {
+    "petCount": 12,
+    "merchantPetCount": 11,
+    "randomPetCount": 1,
+    "manualReviewCount": 0,
+    "associationLinkCount": 18,
+    "excludedUnitIds": [
+      "n086",
+      "n08F"
+    ],
+    "excludedFrogAbilityIds": [
+      "A0RL"
+    ],
+    "scriptEvidenceComplete": true
+  }
+}

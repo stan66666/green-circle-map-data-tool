@@ -21,11 +21,12 @@ PET_NAMES = {
     "n037": "浣熊", "n038": "海龟", "n05P": "小牛", "n03G": "小猪",
     "n03A": "小狼", "n039": "小鬼", "n03E": "企鹅", "n03J": "鹰",
     "n05A": "绵羊", "n05B": "小鱼人", "n06G": "马", "n085": "青蛙",
+    "n086": "飞翔的绵羊", "n08F": "小火箭",
 }
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="从地图和魔兽资源提取十二种宠物头像。")
+    parser = argparse.ArgumentParser(description="从地图和魔兽资源提取宠物头像。")
     parser.add_argument("--artifacts", type=Path, required=True)
     parser.add_argument("--warcraft-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

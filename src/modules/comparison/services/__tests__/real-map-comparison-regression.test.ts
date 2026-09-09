@@ -226,7 +226,7 @@ test('newest tower comparison and announcement keep one concise thunder effect r
 
 describe('真实地图对比回归', () => {
   it('样本版本使用当前解析器并保留已核实英雄塔的完整中文技能', async () => {
-    const parserConfig = await readJson<{ parserVersion: string }>(path.resolve('config/map-parser.json'));
+    const parserConfig = await readJson<{ parserVersion: string; readCompatibleParserVersions: string[] }>(path.resolve('config/map-parser.json'));
     const expected = new Map<string, string[]>([
       ['h05Z', ['感化魔兽[需要消耗8木材]', '放逐随从', '选择技能[当前1]', '家族召唤']],
       ['h061', ['混乱[消耗14点敏捷]', '龙族[消耗8点力量]', '拷贝神技[消耗倍率乘90点智力]']],
@@ -247,7 +247,8 @@ describe('真实地图对比回归', () => {
 
     for (const mapId of Object.values(MAPS)) {
       const current = await artifact(mapId);
-      expect(current.manifest.parserVersion).toBe(parserConfig.parserVersion);
+      // Historical fixtures deliberately retain parser 43; only the latest five are backfilled.
+      expect([parserConfig.parserVersion, ...parserConfig.readCompatibleParserVersions]).toContain(current.manifest.parserVersion);
       for (const [towerId, skillNames] of expected) {
         const tower = current.profiles.hero_towers.find((item) => item.tower_id === towerId);
         expect(tower?.direct_only).toBe(false);

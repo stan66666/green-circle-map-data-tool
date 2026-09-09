@@ -1,9 +1,12 @@
 import { Feather, Map, NotebookText, Shield, Swords } from 'lucide-react';
+import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
 
 import { HomeThemePlayground } from '../components/HomeThemePlayground.js';
+import { ArchiveHomePage } from './ArchiveHomePage.js';
 import { useMapsStore } from '../store/maps-store.js';
 
 export function HomePage() {
+  const theme = useInterfaceSettingsStore((state) => state.theme);
   const summary = useMapsStore((state) => state.summary);
   const loading = useMapsStore((state) => state.loading);
   const error = useMapsStore((state) => state.error);
@@ -13,6 +16,8 @@ export function HomePage() {
     { label: '成长塔', value: summary?.growthTowerCount ?? 0, icon: Shield, tone: 'gold', code: 'GROWTH' },
     { label: '英雄塔', value: summary?.heroTowerCount ?? 0, icon: Swords, tone: 'red', code: 'HERO' },
   ];
+  if (theme !== 'minimal') return <ArchiveHomePage theme={theme} />;
+
   return (
     <section className="page home-page">
       <header className="page-header home-header">

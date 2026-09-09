@@ -1,0 +1,80 @@
+{
+  "views": [
+    {
+      "name": "desktop",
+      "width": 1100,
+      "height": 760,
+      "overflow": false,
+      "images": true,
+      "card": {
+        "x": 404,
+        "y": 208,
+        "width": 292,
+        "height": 344,
+        "top": 208,
+        "right": 696,
+        "bottom": 552,
+        "left": 404
+      },
+      "nameAboveModel": true,
+      "modelInsideCard": true
+    },
+    {
+      "name": "mobile",
+      "width": 375,
+      "height": 667,
+      "overflow": false,
+      "images": true,
+      "card": {
+        "x": 41.5,
+        "y": 161.5,
+        "width": 292,
+        "height": 344,
+        "top": 161.5,
+        "right": 333.5,
+        "bottom": 505.5,
+        "left": 41.5
+      },
+      "nameAboveModel": true,
+      "modelInsideCard": true
+    },
+    {
+      "name": "small-mobile",
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "images": true,
+      "card": {
+        "x": 20,
+        "y": 116,
+        "width": 280,
+        "height": 336,
+        "top": 116,
+        "right": 300,
+        "bottom": 452,
+        "left": 20
+      },
+      "nameAboveModel": true,
+      "modelInsideCard": true
+    }
+  ],
+  "errors": [],
+  "modelPixels": {
+    "width": 640,
+    "height": 720,
+    "coverage": 0.21108289930555554,
+    "bounds": [
+      95,
+      146,
+      520,
+      667
+    ]
+  },
+  "interaction": {
+    "hoverStable": true,
+    "clickOpens": true,
+    "escapeCloses": true,
+    "keyboardOpens": true,
+    "focusReturns": true
+  }
+}

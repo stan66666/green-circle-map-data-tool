@@ -178,9 +178,9 @@ describe('成长塔与英雄塔页面', () => {
     expect(screen.getByText('成长塔目录')).toBeInTheDocument();
     const towerCard = screen.getByRole('listitem', { name: '风行塔' });
     expect(within(towerCard).getByText('风行塔')).toBeInTheDocument();
-    expect(within(towerCard).getByRole('img', { name: '风行塔头像' })).toBeInTheDocument();
+    expect(within(towerCard).getByRole('img', { name: '风行塔模型展示图' })).toBeInTheDocument();
     expect(within(towerCard).queryByText('1.0')).not.toBeInTheDocument();
-    expect(within(towerCard).getByText('技能')).toBeInTheDocument();
+    expect(within(towerCard).queryByText('技能')).not.toBeInTheDocument();
     expect(screen.queryByRole('columnheader', { name: '攻击' })).not.toBeInTheDocument();
     expect(screen.queryByRole('combobox', { name: '排序' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /升序|降序/ })).not.toBeInTheDocument();
@@ -226,6 +226,7 @@ describe('成长塔与英雄塔页面', () => {
     expect(
       await screen.findByText(heroTower.heroName, { selector: '.tower-catalog-name' }),
     ).toBeInTheDocument();
+    expect(within(screen.getByRole('listitem', { name: heroTower.heroName })).getByRole('img', { name: `${heroTower.heroName}模型展示图` })).toBeInTheDocument();
     await user.click(
       screen.getByRole('button', { name: `查看中文技能 ${heroTower.heroName}` }),
     );

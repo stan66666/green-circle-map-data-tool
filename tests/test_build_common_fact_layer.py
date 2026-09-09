@@ -221,6 +221,24 @@ def write_fixture(root: Path, map_hash: str = "a" * 64) -> Path:
 
 
 class BuildCommonFactLayerTests(unittest.TestCase):
+    def test_random_pet_branches_have_stable_ability_bindings_and_source_lines_are_provenance(self):
+        module = load_module()
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_json(root / 'pets/pet_repository.json', {
+                'mapSha256': 'a' * 64,
+                'pets': [{'unitId': 'n085', 'name': '青蛙', 'sourceEvidence': [{'sourceLine': 1}], 'skillBranches': [
+                    {'abilityId': 'A0RL', 'skillName': '爆冰术', 'ordinaryTalentEffect': '伤害300', 'sourceEvidence': [{'sourceFile': 'raw/war3map.j', 'sourceLine': 7791}], 'objectData': {'DataA1': '100'}, 'candyLevels': [{'level': 'MAX', 'effect': '伤害2000'}], 'needsManualReview': True},
+                ]}],
+            })
+            builder = module.GraphBuilder('a' * 64)
+            module.load_pets(builder, root, 'a' * 64)
+            doc = builder.document()
+            self.assertTrue(any(r['toEntityId'] == 'ability:A0RL' and r['type'] == 'pet_has_ability' for r in doc['relations']))
+            pet_facts = [f for f in doc['facts'] if f['subjectId'] == 'unit:n085']
+            self.assertFalse(any('sourceLine' in f['fieldPath'] or 'sourceEvidence' in f['fieldPath'] for f in pet_facts))
+            self.assertTrue(any('A0RL' in f['fieldPath'] for f in pet_facts))
+
     def test_builds_stable_graph_for_all_current_domains(self):
         module = load_module()
         with TemporaryDirectory() as temp_dir:

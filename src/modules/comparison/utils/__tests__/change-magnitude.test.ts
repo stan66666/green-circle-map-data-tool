@@ -4,6 +4,19 @@ import {
 } from '../change-magnitude.js';
 
 describe('中文变化幅度', () => {
+  it('保留负号，跨零比较正确，负基数不显示相对百分比', () => {
+    expect(buildChangeMagnitude('-5', '-10', '护甲')).toEqual(['降低 5']);
+    expect(classifyChangeDirection('-5', '-10', '护甲')).toBe('nerf');
+    expect(buildChangeMagnitude('-10', '-5', '护甲')).toEqual(['提升 5']);
+    expect(classifyChangeDirection('-10', '-5', '护甲')).toBe('buff');
+    expect(buildChangeMagnitude('−5', '+5', '护甲')).toEqual(['提升 10']);
+    expect(buildChangeMagnitude('-5%', '-10%', '概率')).toEqual(['降低 5 个百分点']);
+  });
+
+  it('不把区间分隔符当成负号', () => {
+    expect(buildChangeMagnitude('10-20', '15-30', '攻击')).toEqual(['提升 5（50%）', '提升 10（50%）']);
+    expect(classifyChangeDirection('10-20', '15-30', '攻击')).toBe('buff');
+  });
   it('计算简单伤害提升值和百分比', () => {
     expect(buildChangeMagnitude('100', '120', '实际伤害')).toEqual([
       '提升 20（20%）',

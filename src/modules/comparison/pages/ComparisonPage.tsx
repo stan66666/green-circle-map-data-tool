@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -37,6 +37,7 @@ import type {
   MapComparisonReport,
   AnnouncementActualChange,
 } from '../types/comparison.js';
+import { matchesChange, filterChanges, filterSupplementalGroups, supplementalDisplayChange, type ChangeFilter } from '../utils/comparison-filters.js';
 import { buildNewValueSegments } from '../utils/text-diff.js';
 import {
   buildChangeMagnitude,
@@ -223,19 +224,15 @@ function announcementStatusText(status: AnnouncementCheckStatus): string {
 
 type AnnouncementTargetKind = 'tower' | 'monster';
 
-type ComparisonTargetKind = AnnouncementTargetKind | 'classified';
-type ChangeNavigationScope =
-  | 'all'
-  | 'buff'
-  | 'nerf'
-  | 'structural'
-  | 'content'
-  | 'monsters';
+type ComparisonTargetKind = AnnouncementTargetKind | 'classified' | 'supplement';
+type ChangeNavigationScope = ChangeFilter;
 
 interface ChangeNavigationTarget {
   key: string;
   kind: ComparisonTargetKind;
   name: string;
+  domain?: string;
+  ownerId?: string;
   scopes: ChangeNavigationScope[];
 }
 
@@ -253,21 +250,14 @@ function monsterTargetKey(key: string): string {
 
 function changeScopes(
   status: TowerComparisonStatus,
-  changes: Array<{ direction?: PlayerChangeDirection }>,
+  changes: Array<{ direction?: PlayerChangeDirection; kind?: string }>,
 ): ChangeNavigationScope[] {
   const scopes = new Set<ChangeNavigationScope>(['all']);
-  const directions = new Set(changes.map((change) => change.direction));
-
-  if (status === 'added' || status === 'removed') scopes.add('structural');
-  if (directions.has('buff') || directions.has('mixed')) scopes.add('buff');
-  if (directions.has('nerf') || directions.has('mixed')) scopes.add('nerf');
-  if (
-    status === 'uncertain' ||
-    directions.has('neutral') ||
-    (status === 'modified' && !scopes.has('buff') && !scopes.has('nerf'))
-  ) {
-    scopes.add('content');
+  for (const scope of ['buff', 'nerf', 'structural', 'content', 'review'] as const) {
+    if (changes.some(change => matchesChange({ field: '', ...change }, scope))) scopes.add(scope);
   }
+  if (status === 'added' || status === 'removed') scopes.add('structural');
+  if (status === 'uncertain') scopes.add('review');
 
   return [...scopes];
 }
@@ -431,12 +421,26 @@ const COMMON_FACT_DOMAIN_LABELS = {
 } as const;
 
 const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
-  report,
+  report, scope, query, targetKey, registerTarget,
 }: {
   report: CommonFactDomainCoverageReport;
+  scope: ChangeFilter;
+  query: string;
+  targetKey: string | null;
+  registerTarget(key: string, element: HTMLElement | null): void;
 }) {
   const [expanded, setExpanded] = useState(report.summary.supplemental <= 6);
   useEffect(() => setExpanded(report.summary.supplemental <= 6), [report]);
+  useEffect(() => {
+    if (targetKey?.startsWith('supplement:') || query.trim() || scope === 'pets' || scope === 'review') setExpanded(true);
+  }, [targetKey, query, scope]);
+  useEffect(() => {
+    if (!expanded || !targetKey?.startsWith('supplement:')) return;
+    const element = document.getElementById(targetKey);
+    element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    element?.focus({ preventScroll: true });
+  }, [expanded, targetKey, scope, query]);
+  const groups = filterSupplementalGroups(report.groups, scope, query);
   if (report.availability !== 'complete') {
     return (
       <section className="common-fact-coverage common-fact-coverage-legacy" aria-label="全量补漏核对">
@@ -489,8 +493,10 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
         >
           <summary>{`查看 ${summary.supplemental} 条主对比未展示的变化`}</summary>
           {expanded && <div className="common-fact-supplement-groups">
-            {report.groups.map((group) => (
-              <article key={`${group.domain}:${group.ownerId}`}>
+            {groups.length === 0 && <p>当前筛选下没有补充变化</p>}
+            {groups.map((group) => (
+              <article key={`${group.domain}:${group.ownerId}`} id={`supplement:${group.domain}:${group.ownerId}`} tabIndex={-1}
+                ref={element => registerTarget(`supplement:${group.domain}:${group.ownerId}`, element)}>
                 <header>
                   <span>{COMMON_FACT_DOMAIN_LABELS[group.domain]}</span>
                   <h3>{group.ownerName}</h3>
@@ -534,7 +540,14 @@ export function ComparisonPage() {
   const [highlightedTargetKey, setHighlightedTargetKey] = useState<string | null>(null);
   const [selectedTargetKey, setSelectedTargetKey] = useState<string | null>(null);
   const [navigationScope, setNavigationScope] = useState<ChangeNavigationScope>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const comparisonTargetRefs = useRef(new Map<string, HTMLElement>());
+  useEffect(() => {
+    setNavigationScope('all');
+    setSearchQuery('');
+    setSelectedTargetKey(null);
+    setHighlightedTargetKey(null);
+  }, [state.report]);
 
   useEffect(() => {
     void comparisonStore.getState().initialize();
@@ -558,6 +571,7 @@ export function ComparisonPage() {
         key: towerTargetKey(tower.category, tower.towerName),
         kind: 'tower' as const,
         name: tower.towerName,
+        domain: tower.category === '英雄塔' ? 'hero_tower' : 'growth_tower',
         scopes: changeScopes(tower.status, tower.changes),
       }));
     const classifiedTargets = state.report.classifiedTowers
@@ -566,6 +580,7 @@ export function ComparisonPage() {
         key: classifiedTargetKey(tower.categoryId, tower.subgroup, tower.towerName),
         kind: 'classified' as const,
         name: tower.towerName,
+        domain: 'classified_tower',
         scopes: changeScopes(tower.status, tower.changes),
       }));
     const monsterTargets = state.report.monsters
@@ -574,21 +589,37 @@ export function ComparisonPage() {
         key: monsterTargetKey(monster.key),
         kind: 'monster' as const,
         name: monster.monsterName,
-        scopes: [
-          'all',
-          'monsters',
-          monster.status === 'added' || monster.status === 'removed'
-            ? 'structural'
-            : 'content',
-        ] as ChangeNavigationScope[],
+        domain: 'monster',
+        scopes: [...changeScopes(monster.status, monster.changes.map(change => ({ ...change, direction: changeDirection(change) }))), 'monsters'] as ChangeNavigationScope[],
       }));
 
-    return [...towerTargets, ...classifiedTargets, ...monsterTargets];
+    const primary: ChangeNavigationTarget[] = [...towerTargets, ...classifiedTargets, ...monsterTargets];
+    const supplements: ChangeNavigationTarget[] = (state.report.commonFactDomainCoverage?.groups ?? []).map(group => ({
+      key: `supplement:${group.domain}:${group.ownerId}`, kind: 'supplement', name: group.ownerName, domain: group.domain, ownerId: group.ownerId,
+      scopes: [...changeScopes('modified', group.changes.map(supplementalDisplayChange)),
+        ...(group.domain === 'pet' ? ['pets' as const] : group.domain === 'monster' ? ['monsters' as const] : [])],
+    }));
+    return [...primary, ...supplements];
   }, [state.report]);
 
   const scopedNavigationTargets = useMemo(
-    () => navigationTargets.filter((target) => target.scopes.includes(navigationScope)),
-    [navigationScope, navigationTargets],
+    () => {
+      const supplementalKeys = new Set(filterSupplementalGroups(state.report?.commonFactDomainCoverage?.groups ?? [], navigationScope, searchQuery)
+        .map(group => `supplement:${group.domain}:${group.ownerId}`));
+      return navigationTargets.filter((target) => {
+      if (!target.scopes.includes(navigationScope)) return false;
+      const report = state.report;
+      if (!report) return false;
+      if (target.kind === 'supplement') return supplementalKeys.has(target.key);
+      const entry = target.kind === 'tower' ? report.towers.find(t => towerTargetKey(t.category, t.towerName) === target.key)
+        : target.kind === 'classified' ? report.classifiedTowers.find(t => classifiedTargetKey(t.categoryId, t.subgroup, t.towerName) === target.key)
+        : report.monsters.find(t => monsterTargetKey(t.key) === target.key);
+      return !!entry && (filterChanges<DisplayChange>(target.name, entry.changes.map(change => ({ ...change, direction: changeDirection(change) })), navigationScope, searchQuery).length > 0 ||
+        (entry.changes.length === 0 && target.name.toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase()) &&
+         (navigationScope === 'all' || navigationScope === 'structural' || navigationScope === 'monsters')));
+      });
+    },
+    [navigationScope, navigationTargets, searchQuery, state.report],
   );
 
   useEffect(() => {
@@ -614,7 +645,7 @@ export function ComparisonPage() {
     } else if (target.kind === 'classified') {
       state.setClassifiedCategoryFilter('全部');
       state.setViewMode('classified');
-    } else {
+    } else if (target.kind === 'monster') {
       state.setViewMode('monsters');
     }
     setSelectedTargetKey(target.key);
@@ -625,16 +656,17 @@ export function ComparisonPage() {
     const target = navigationTargets.find(
       (candidate) => candidate.kind === kind && candidate.name === name,
     );
-    if (target) navigateToTarget(target);
+    if (target) { setNavigationScope('all'); setSearchQuery(''); navigateToTarget(target); }
   }
 
-  function registerComparisonTarget(key: string, element: HTMLElement | null) {
+  const registerComparisonTarget = useCallback((key: string, element: HTMLElement | null) => {
     if (element) comparisonTargetRefs.current.set(key, element);
     else comparisonTargetRefs.current.delete(key);
-  }
+  }, []);
 
   function selectNavigationScope(scope: ChangeNavigationScope) {
     setNavigationScope(scope);
+    setSearchQuery('');
     const firstTarget = navigationTargets.find((target) => target.scopes.includes(scope));
     if (firstTarget) navigateToTarget(firstTarget);
   }
@@ -662,9 +694,16 @@ export function ComparisonPage() {
     isComparableStatus(current.status) &&
     baseline.mapId !== current.mapId &&
     !state.comparing;
-  const towers = state.visibleTowers();
-  const monsters = state.visibleMonsters();
-  const classifiedTowers = state.visibleClassifiedTowers();
+  function filteredEntries<T extends { changes: DisplayChange[]; status: string }>(entries: T[], name: (entry: T) => string): T[] {
+    return entries.map(entry => ({ ...entry, changes: filterChanges(name(entry), entry.changes.map(change => ({ ...change, direction: changeDirection(change) })), navigationScope, searchQuery) }))
+      .filter((entry, index) => entry.changes.length > 0 || (entries[index].changes.length === 0 &&
+        name(entry).toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase()) &&
+        (navigationScope === 'all' || navigationScope === 'monsters' ||
+          (navigationScope === 'structural' && ['added', 'removed'].includes(entry.status)))));
+  }
+  const towers = navigationScope === 'pets' || navigationScope === 'monsters' ? [] : filteredEntries(state.visibleTowers(), t => t.towerName);
+  const monsters = navigationScope === 'pets' ? [] : filteredEntries(state.visibleMonsters(), t => t.monsterName);
+  const classifiedTowers = navigationScope === 'pets' || navigationScope === 'monsters' ? [] : filteredEntries(state.visibleClassifiedTowers(), t => t.towerName);
   const confirmedTowerCount = state.report?.towers.filter((tower) =>
     tower.changes.some(isConfirmedChange),
   ).length ?? 0;
@@ -697,7 +736,17 @@ export function ComparisonPage() {
   const changedMonsterCount = state.report?.monsters.filter(
     (monster) => monster.status !== 'unchanged',
   ).length ?? 0;
-  const totalChangeCount = towerChangeCount + classifiedTowerChangeCount + monsterChangeCount;
+  const supplementalCount = state.report?.commonFactDomainCoverage?.groups.reduce((sum, group) => sum + group.changes.length, 0) ?? 0;
+  const totalChangeCount = towerChangeCount + classifiedTowerChangeCount + monsterChangeCount + supplementalCount;
+  // Primary reports have no raw IDs for towers. Only merge a supplemental owner when its domain/name maps unambiguously.
+  const primaryTargets = navigationTargets.filter(t => t.kind !== 'supplement');
+  const supplementalTargets = navigationTargets.filter(t => t.kind === 'supplement');
+  const totalObjectCount = primaryTargets.length + supplementalTargets.filter(target => {
+    const matches = primaryTargets.filter(p => p.domain === target.domain && p.name === target.name &&
+      (target.domain !== 'monster' || p.key === `monster:${target.ownerId?.replace(/^unit:/, '')}`));
+    const peers = supplementalTargets.filter(p => p.domain === target.domain && p.name === target.name);
+    return matches.length !== 1 || peers.length !== 1;
+  }).length;
   const changedModuleCount = [
     changedTowerCount,
     changedClassifiedTowerCount,
@@ -841,10 +890,11 @@ export function ComparisonPage() {
                 <SearchCheck size={19} aria-hidden="true" />
                 <div>
                   <span>总对比结果</span>
-                  <h2>{`${navigationTargets.length} 个变化对象，${totalChangeCount} 项差异`}</h2>
+                  <h2>{`${totalObjectCount} 个变化对象，${totalChangeCount} 项差异`}</h2>
                 </div>
               </div>
-              <strong>{changedModuleCount === 0 ? '三个模块均无变化' : `${changedModuleCount} / 3 个模块发现变化`}</strong>
+              <strong>{changedModuleCount === 0 ? '三个主模块均无变化' : `${changedModuleCount} / 3 个模块发现变化`}</strong>
+              <span>{`另含 ${supplementalCount} 项补充变化（包括宠物及待归属数据）`}</span>
             </header>
           </section>
           <section className="comparison-module-navigation" aria-label="对比模块分支">
@@ -891,7 +941,7 @@ export function ComparisonPage() {
           <section className="comparison-change-navigator" aria-label="变化快速导航">
             <header className="comparison-change-navigator-heading">
               <strong>全局变化索引</strong>
-              <span>覆盖三个模块的变化对象</span>
+              <span>覆盖主模块及补充变化；同一对象可有多个定位位置</span>
             </header>
             <div className="comparison-change-scope-list">
               {([
@@ -901,6 +951,8 @@ export function ComparisonPage() {
                 ['structural', '新增/删除', '只看新增或删除'],
                 ['content', '内容变化', '只看内容变化'],
                 ['monsters', '怪物', '只看怪物变化'],
+                ['pets', '宠物', '只看宠物变化'],
+                ['review', '待核对', '只看待核对'],
               ] as const).map(([scope, label, accessibleLabel]) => {
                 const count = navigationTargets.filter((target) =>
                   target.scopes.includes(scope),
@@ -912,7 +964,7 @@ export function ComparisonPage() {
                     className={navigationScope === scope ? 'is-active' : ''}
                     aria-pressed={navigationScope === scope}
                     aria-label={`${accessibleLabel}，共${count}项`}
-                    disabled={count === 0}
+                    disabled={count === 0 && scope !== 'all'}
                     onClick={() => selectNavigationScope(scope)}
                   >
                     <span>{label}{' '}</span>
@@ -921,6 +973,10 @@ export function ComparisonPage() {
                 );
               })}
             </div>
+            <label className="comparison-search">搜索名称或技能
+              <input type="search" aria-label="搜索名称或技能" placeholder="输入塔、宠物、怪物或技能名称" value={searchQuery}
+                onChange={event => { setSearchQuery(event.target.value); setSelectedTargetKey(null); setHighlightedTargetKey(null); }} />
+            </label>
             <div className="comparison-change-stepper">
               <span>
                 {scopedNavigationTargets.length === 0
@@ -935,7 +991,7 @@ export function ComparisonPage() {
                         (target) => target.key === selectedTargetKey,
                       )?.name ?? ''
                     }`
-                    : `共 ${scopedNavigationTargets.length} 个变化对象`}
+                    : `共 ${scopedNavigationTargets.length} 处变化位置`}
               </span>
               <button
                 type="button"
@@ -958,7 +1014,7 @@ export function ComparisonPage() {
             </div>
           </section>
           {state.report.commonFactDomainCoverage && (
-            <CommonFactCoveragePanel report={state.report.commonFactDomainCoverage} />
+            <CommonFactCoveragePanel report={state.report.commonFactDomainCoverage} scope={navigationScope} query={searchQuery} targetKey={highlightedTargetKey} registerTarget={registerComparisonTarget} />
           )}
           {state.viewMode === 'towers' ? (
             <>
@@ -1291,7 +1347,7 @@ export function ComparisonPage() {
                 ))}
                 {monsters.length === 0 && (
                   <div className="empty-state compact">
-                    <strong>所选两个版本没有怪物新增、删除或数值变化</strong>
+                    <strong>当前筛选下没有怪物变化</strong>
                   </div>
                 )}
               </section>

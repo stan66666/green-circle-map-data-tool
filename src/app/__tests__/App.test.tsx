@@ -1,8 +1,9 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import type { MapPreparation, MapRecord } from '@/modules/maps/types/map.js';
 import type { DesktopApi } from '@/shared/types/desktop-api.js';
+import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
 import { App } from '../App.js';
 
 const mapRecord: MapRecord = {
@@ -91,6 +92,7 @@ function installApi(overrides?: Partial<DesktopApi['maps']>) {
 }
 
 describe('应用首页和导航', () => {
+  beforeEach(() => useInterfaceSettingsStore.setState({ theme: 'technology', motionPreference: 'standard' }));
   afterEach(() => window.history.replaceState({}, '', '/'));
 
   it('截图参数可以直接打开指定页面', async () => {
@@ -104,8 +106,9 @@ describe('应用首页和导航', () => {
     ).toBeInTheDocument();
   });
 
-  it('显示真实统计、主题装饰和全部业务导航', async () => {
+  it('简约主题保留原有首页、真实统计和全部业务导航', async () => {
     installApi();
+    useInterfaceSettingsStore.setState({ theme: 'minimal' });
     render(<App />);
 
     expect(await screen.findByText('绿色循环圈地图数据管理')).toBeInTheDocument();
@@ -158,6 +161,7 @@ describe('应用首页和导航', () => {
 
   it('首页贪吃蛇可以主动开始、暂停和继续', async () => {
     installApi();
+    useInterfaceSettingsStore.setState({ theme: 'minimal' });
     render(<App />);
     await screen.findByRole('heading', { name: '绿色循环圈地图数据管理' });
 
@@ -172,6 +176,90 @@ describe('应用首页和导航', () => {
     expect(screen.getByRole('status')).toHaveTextContent('已暂停');
     await userEvent.click(screen.getByRole('button', { name: '继续' }));
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it.each(['anime', 'technology'] as const)('%s 首页显示真实版本，小游戏只在打开窗口后挂载', async (theme) => {
+    installApi();
+    useInterfaceSettingsStore.setState({ theme });
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { configurable: true, value: function (this: HTMLDialogElement) { this.open = true; } });
+    Object.defineProperty(HTMLDialogElement.prototype, 'close', { configurable: true, value: function (this: HTMLDialogElement) { this.open = false; } });
+    const user = userEvent.setup();
+    render(<App />);
+    expect(await screen.findByRole('table', { name: '最近地图版本' })).toHaveTextContent('1.0');
+    expect(screen.getByText('地图总数', { selector: 'dt' }).nextElementSibling).toHaveTextContent('2');
+    expect(screen.queryByRole('region', { name: '首页贪吃蛇小游戏' })).not.toBeInTheDocument();
+    expect(document.querySelector('.home-ambient-outro')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '打开贪吃蛇小游戏' }));
+    const dialog = screen.getByRole('dialog', { name: '贪吃蛇' });
+    expect(dialog).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '开始贪吃蛇' }));
+    expect(screen.getByRole('application', { name: '贪吃蛇棋盘' })).toBeInTheDocument();
+    fireEvent(dialog, new window.Event('cancel', { bubbles: false, cancelable: true }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByRole('application', { name: '贪吃蛇棋盘' })).not.toBeInTheDocument();
+    const key = new window.KeyboardEvent('keydown', { code: 'ArrowDown', cancelable: true });
+    document.dispatchEvent(key);
+    expect(key.defaultPrevented).toBe(false);
+    await user.click(screen.getByRole('button', { name: '查看怪物' }));
+    expect(await screen.findByRole('heading', { name: '怪物数据' })).toBeInTheDocument();
+  });
+
+  it('科技导航可展开收起而不重置当前页面', async () => {
+    installApi();
+    useInterfaceSettingsStore.setState({ theme: 'technology' });
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '地图管理' }));
+    const page = await screen.findByRole('heading', { name: '地图管理' });
+    await user.click(screen.getByRole('button', { name: '展开导航' }));
+    expect(screen.getByRole('button', { name: '收起导航' })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('heading', { name: '地图管理' })).toBe(page);
+    await user.click(screen.getByRole('button', { name: '收起导航' }));
+    expect(screen.getByRole('button', { name: '展开导航' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('heading', { name: '地图管理' })).toBe(page);
+  });
+
+  it('二次元只保留五个导航，收起不重置页面且不影响科技导航', async () => {
+    installApi();
+    useInterfaceSettingsStore.setState({ theme: 'anime' });
+    const user = userEvent.setup();
+    render(<App />);
+    const nav = within(screen.getByRole('navigation', { name: '主导航' }));
+    expect(nav.getAllByRole('button').map((button) => button.getAttribute('aria-label'))).toEqual([
+      '首页', '地图管理', '解析检查', '备份恢复', '界面设置',
+    ]);
+    expect([...document.querySelectorAll('.nav-chapter')].map((element) => element.textContent)).toEqual(['01', '02', '03', '04', '05']);
+    expect(screen.getByRole('button', { name: '收起导航' })).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('button', { name: '查看英雄塔' }));
+    const heading = await screen.findByRole('heading', { name: '英雄塔管理' });
+    await user.click(screen.getByRole('button', { name: '收起导航' }));
+    expect(screen.getByRole('button', { name: '展开导航' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('heading', { name: '英雄塔管理' })).toBe(heading);
+    await user.click(nav.getByRole('button', { name: '界面设置' }));
+    await user.click(screen.getByRole('button', { name: /科技风/u }));
+    expect(nav.getAllByRole('button')).toHaveLength(11);
+    expect(screen.getByRole('button', { name: '展开导航' })).toHaveAttribute('aria-expanded', 'false');
+    await user.click(screen.getByRole('button', { name: '展开导航' }));
+    await user.click(screen.getByRole('button', { name: /二次元/u }));
+    expect(nav.getAllByRole('button')).toHaveLength(5);
+    expect(screen.getByRole('button', { name: '展开导航' })).toHaveAttribute('aria-expanded', 'false');
+    await user.click(screen.getByRole('button', { name: '展开导航' }));
+    expect(screen.getByRole('button', { name: '收起导航' })).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('button', { name: /简约/u }));
+    expect(nav.getAllByRole('button')).toHaveLength(11);
+    expect(screen.queryByRole('button', { name: '收起导航' })).not.toBeInTheDocument();
+  });
+
+  it('空地图库提供添加入口且不虚构最新版本', async () => {
+    const api = installApi();
+    vi.mocked(api.dashboard.getSummary).mockResolvedValue({ mapCount: 0, growthTowerCount: 0, heroTowerCount: 0, recentMaps: [] });
+    useInterfaceSettingsStore.setState({ theme: 'anime' });
+    const user = userEvent.setup();
+    render(<App />);
+    expect(await screen.findByText('还没有地图，添加后会在这里显示。')).toBeInTheDocument();
+    expect(screen.queryByRole('table', { name: '最近地图版本' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '添加地图' }));
+    expect(await screen.findByRole('button', { name: '一键添加地图' })).toBeInTheDocument();
   });
 
   it('分类塔入口打开独立页面', async () => {
@@ -230,7 +318,7 @@ describe('应用首页和导航', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     const user = userEvent.setup();
     render(<App />);
-    expect(document.querySelector('.technology-particle-field')).toBeInTheDocument();
+    expect(document.querySelector('.technology-particle-field')).not.toBeInTheDocument();
     expect(document.querySelector('.theme-motion-layer')).toHaveAttribute('data-motion-theme', 'technology');
     await user.click(screen.getByRole('button', { name: '界面设置' }));
     expect(await screen.findByRole('heading', { name: '界面设置' })).toBeInTheDocument();
@@ -245,7 +333,7 @@ describe('应用首页和导航', () => {
     expect(document.querySelector('.technology-particle-field')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /科技风/u }));
     expect(document.documentElement.dataset.theme).toBe('technology');
-    expect(document.querySelector('.technology-particle-field')).toBeInTheDocument();
+    expect(document.querySelector('.technology-particle-field')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /减弱动效/u }));
     expect(document.documentElement.dataset.motion).toBe('reduced');
     expect(document.querySelector('.app-shell')).toHaveAttribute('data-motion', 'reduced');

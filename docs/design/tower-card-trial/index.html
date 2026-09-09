@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五行塔 · 科技图卡样板</title>
+<style>
+:root{color-scheme:dark;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#edf1f3;background:#101214;font-synthesis:none}
+*{box-sizing:border-box;letter-spacing:0}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px}
+button{font:inherit}
+.tower-card{--accent:#d5b679;position:relative;isolation:isolate;display:grid;grid-template-rows:44px minmax(0,1fr);width:292px;max-width:100%;height:344px;padding:0;overflow:hidden;text-align:left;color:inherit;background:#1a1f22;border:1px solid #4a5051;border-radius:4px;cursor:pointer;box-shadow:0 12px 24px #0004;transition:border-color 180ms ease,box-shadow 180ms ease,background 180ms ease}
+.tower-card:before{position:absolute;content:"";inset:4px;z-index:0;border:1px solid #ffffff06;border-radius:2px;pointer-events:none}
+.card-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 17px;color:var(--accent);font-size:11px;background:#171b1f;border-bottom:1px solid #ffffff09}
+.category{display:flex;align-items:center;gap:7px}.category svg{width:13px;height:13px;stroke-width:1.5}.index{font-family:Consolas,monospace;font-size:10px;color:#899194}
+.card-art{position:relative;min-height:0;display:flex;justify-content:center;align-items:center;background:linear-gradient(90deg,transparent calc(50% - .5px),#ffffff05 50%,transparent calc(50% + .5px)),linear-gradient(0deg,#ffffff03 1px,transparent 1px);background-size:100% 100%,100% 45px}
+.card-art:before,.card-art:after{position:absolute;content:"";width:12px;height:12px;top:15px;border-top:1px solid #74808455}
+.card-art:before{left:16px;border-left:1px solid #74808455}.card-art:after{right:16px;border-right:1px solid #74808455}
+.model{display:block;height:calc(100% + 10px);width:100%;object-fit:contain;transform:translateY(-3px);filter:drop-shadow(0 8px 5px #0005);transition:transform 220ms cubic-bezier(.2,.7,.2,1),filter 220ms ease}
+.tower-title{position:absolute;z-index:2;top:18px;left:20px;right:20px;font-size:20px;font-weight:650;line-height:1.25;margin:0;text-align:center;overflow-wrap:anywhere;transition:color 180ms ease}
+.tower-card:hover,.tower-card:focus-visible{border-color:#c3ab79;background:#202629;box-shadow:0 12px 26px #0006,0 0 0 1px #d5b67922}
+.tower-card:focus-visible{outline:2px solid #e6cfa1;outline-offset:4px}
+.tower-card:hover .model{transform:translateY(-6px);filter:drop-shadow(0 11px 6px #0006)}
+.tower-card:hover .tower-title{color:#f1dbad}
+.tower-card:active .model{transform:translateY(-2px)}.tower-card:active{border-color:#f1dbad;box-shadow:0 3px 10px #0006}
+dialog{width:min(560px,calc(100vw - 32px));padding:0;background:#1a1f22;color:#edf1f3;border:1px solid #778186;border-radius:6px;box-shadow:0 20px 70px #0008}
+dialog::backdrop{background:#090c0ee8}dialog header{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid #465057;font-size:18px;font-weight:600}
+.close{background:transparent;border:1px solid #465057;border-radius:3px;color:#dce4e7;display:grid;place-items:center;width:32px;height:32px;cursor:pointer}.close svg{width:17px;height:17px}
+dialog img{display:block;max-height:min(70vh,630px);width:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}}
+@media(max-width:360px){body{padding:16px}.tower-card{width:280px;height:336px}}
+</style>
+<body>
+<button class="tower-card" type="button" aria-label="查看五行塔原模型样图" aria-haspopup="dialog">
+  <span class="card-top"><span class="category"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>成长塔</span><span class="index">03 / 17</span></span>
+  <span class="card-art"><span class="tower-title">五行塔</span><img class="model" src="wuxing-model.png" alt="五行塔原模型，双刃恶魔猎手"></span>
+</button>
+<dialog aria-labelledby="model-name"><header><span id="model-name">五行塔</span><button class="close" aria-label="关闭样图"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></header><img src="wuxing-model.png" alt="五行塔原模型展示图"></dialog>
+<script>
+const card=document.querySelector('.tower-card'),dialog=document.querySelector('dialog');
+card.addEventListener('click',()=>dialog.showModal());
+document.querySelector('.close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
+dialog.addEventListener('close',()=>card.focus({preventScroll:true}));
+</script>
+</body></html>

@@ -279,6 +279,75 @@ beforeEach(() => {
   comparisonStore.getState().reset();
 });
 
+describe('完整统计与真实筛选', () => {
+  beforeEach(() => {
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: vi.fn() });
+  });
+  async function openReport(adjust?: (report: Awaited<ReturnType<ReturnType<typeof installApi>['compare']>>['data']) => void) {
+    const api = installApi();
+    const response = await api.compare();
+    adjust?.(response.data);
+    api.compare.mockResolvedValue(response);
+    render(<ComparisonPage />);
+    await screen.findByRole('heading', { name: '地图数据对比' });
+    await userEvent.click(screen.getByRole('button', { name: '解析新地图' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: '开始对比' })).toBeEnabled());
+    await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
+    await screen.findByRole('region', { name: '总对比结果' });
+  }
+
+  it('加强筛选隐藏同塔削弱行，并筛选其他模块；可搜索技能和清空恢复', async () => {
+    await openReport();
+    await userEvent.click(screen.getByRole('button', { name: '只看加强，共3项' }));
+    const tower = screen.getByRole('heading', { name: '水魔' }).closest('article')!;
+    expect(within(tower).getByText('实际伤害')).toBeInTheDocument();
+    expect(within(tower).queryByText('冷却')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '图腾' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '怪物数据' }));
+    expect(screen.getByRole('heading', { name: '弓箭手' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '强盗领主' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '查看全部变化，共7项' }));
+    const search = screen.getByRole('searchbox', { name: '搜索名称或技能' });
+    await userEvent.type(search, '图腾之力');
+    expect(screen.queryByRole('heading', { name: '水魔' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '图腾' })).toBeInTheDocument();
+    await userEvent.clear(search);
+    expect(screen.getByRole('heading', { name: '水魔' })).toBeInTheDocument();
+  });
+
+  it('宠物及待核对入口展示实际匹配内容，待核对不冒充加强', async () => {
+    await openReport();
+    await userEvent.click(screen.getByRole('button', { name: '只看宠物变化，共1项' }));
+    const panel = screen.getByRole('region', { name: '全量补漏核对' });
+    expect(within(panel).getByRole('heading', { name: '小狼' })).toBeInTheDocument();
+    expect(within(panel).queryByRole('heading', { name: '船长' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '水魔' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '只看待核对，共2项' }));
+    expect(screen.getByRole('heading', { name: '图腾' })).toBeInTheDocument();
+    expect(within(panel).getByText('联动效果')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '水魔' })).not.toBeInTheDocument();
+  });
+
+  it('同一对象的补充字段计入差异但不重复计对象', async () => {
+    await openReport(report => {
+      report.commonFactDomainCoverage.groups[0].ownerName = '弓箭手';
+      report.commonFactDomainCoverage.groups[0].ownerId = 'unit:monster-1';
+    });
+    expect(screen.getByRole('region', { name: '总对比结果' })).toHaveTextContent('6 个变化对象，9 项差异');
+  });
+
+  it('只有补充变化时仍显示非零总数并能定位宠物', async () => {
+    await openReport(report => {
+      report.towers = [];
+      report.monsters = [];
+      report.classifiedTowers = [];
+    });
+    expect(screen.getByRole('region', { name: '总对比结果' })).toHaveTextContent('2 个变化对象，2 项差异');
+    await userEvent.click(screen.getByRole('button', { name: '只看宠物变化，共1项' }));
+    await waitFor(() => expect(screen.getByRole('heading', { name: '小狼' }).closest('article')).toHaveFocus());
+  });
+});
+
 describe('纯中文地图对比页面', () => {
   it('公告核对聚合关联对象且不重复展示实际数值', async () => {
     const api = installApi();
@@ -528,7 +597,7 @@ describe('纯中文地图对比页面', () => {
       screen.getByRole('heading', { name: '地图真实全量对比' }),
     ).toBeInTheDocument();
     const totalResult = screen.getByRole('region', { name: '总对比结果' });
-    expect(totalResult).toHaveTextContent('5 个变化对象，7 项差异');
+    expect(totalResult).toHaveTextContent('7 个变化对象，9 项差异');
     expect(totalResult).toHaveTextContent('3 / 3 个模块发现变化');
     const moduleBranches = screen.getByRole('region', { name: '对比模块分支' });
     expect(within(moduleBranches).getByRole('button', { name: '分类塔' })).toHaveTextContent('1 座变化 · 1 项');
@@ -620,8 +689,8 @@ describe('纯中文地图对比页面', () => {
     await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
 
     const navigator = await screen.findByRole('region', { name: '变化快速导航' });
-    expect(navigator).toHaveTextContent('全部 5');
-    await userEvent.click(screen.getByRole('button', { name: '只看怪物变化，共2项' }));
+    expect(navigator).toHaveTextContent('全部 7');
+    await userEvent.click(screen.getByRole('button', { name: '只看怪物变化，共3项' }));
     expect(screen.getByRole('button', { name: '怪物数据' })).toHaveAttribute('aria-pressed', 'true');
     expect(await screen.findByRole('heading', { name: '弓箭手' })).toBeInTheDocument();
 
@@ -629,7 +698,7 @@ describe('纯中文地图对比页面', () => {
     const addedMonster = (await screen.findByRole('heading', { name: '强盗领主' })).closest('article');
     await waitFor(() => expect(addedMonster).toHaveFocus());
 
-    await userEvent.click(screen.getByRole('button', { name: '只看加强，共2项' }));
+    await userEvent.click(screen.getByRole('button', { name: '只看加强，共3项' }));
     expect(screen.getByRole('button', { name: '塔数据' })).toHaveAttribute('aria-pressed', 'true');
     const strengthenedTower = (await screen.findByRole('heading', { name: '水魔' })).closest('article');
     await waitFor(() => expect(strengthenedTower).toHaveFocus());

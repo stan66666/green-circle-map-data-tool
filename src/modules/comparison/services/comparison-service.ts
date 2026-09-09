@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { isReadableParserVersion } from '@/modules/maps/utils/parser-compatibility.js';
 
 import type { MapDeletionScope, MapRecord } from '@/modules/maps/types/map.js';
 import { ClassifiedTowerService } from '@/modules/classified-towers/services/classified-tower-service.js';
@@ -268,8 +269,7 @@ export class ComparisonService {
 
   private async hasPublishedArtifacts(map: MapRecord, manifest: MapArtifactManifest): Promise<boolean> {
     if (
-      (this.dependencies.expectedParserVersion !== undefined
-        && manifest.parserVersion !== this.dependencies.expectedParserVersion)
+      !isReadableParserVersion(manifest.parserVersion, this.dependencies.expectedParserVersion)
       || (this.dependencies.expectedProfileSchemaVersion !== undefined
         && manifest.profileSchemaVersion !== this.dependencies.expectedProfileSchemaVersion)
     ) return false;
@@ -429,8 +429,7 @@ export class ComparisonService {
       );
     }
     if (
-      (this.dependencies.expectedParserVersion !== undefined
-        && manifest.parserVersion !== this.dependencies.expectedParserVersion)
+      !isReadableParserVersion(manifest.parserVersion, this.dependencies.expectedParserVersion)
       || (this.dependencies.expectedProfileSchemaVersion !== undefined
         && manifest.profileSchemaVersion !== this.dependencies.expectedProfileSchemaVersion)
     ) {

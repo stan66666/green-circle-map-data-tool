@@ -79,6 +79,17 @@ describe('宠物数据服务', () => {
     expect(serialized).not.toContain('I01Z');
   });
 
+  it('读取新增随机分支，同时不把对象字段或脚本证据送到玩家页面', async () => {
+    const doc = document();
+    const branch = { abilityId: 'A0RL', skillName: '爆冰术', ordinaryTalentEffect: '范围伤害300点', candyLevels: [{ level: 'MAX', effect: '范围伤害2000点' }], conditionalEffect: '说明冲突', needsManualReview: true, objectData: { DataA1: '100' }, sourceEvidence: [{ sourceFile: 'raw/war3map.j', sourceLine: 7791 }] };
+    await writeFile(path.join(root, 'artifacts', 'pets', 'pet_repository.json'), JSON.stringify({ ...doc, pets: [{ ...doc.pets[0], skillBranches: [branch] }] }), 'utf8');
+    const map = mapRecord(root);
+    const view = await new PetDataService({ listMaps: () => [map], getByIds: () => new Map([[map.id, map]]) }).getMapData(map.id);
+    expect(view.pets[0].skillBranches?.[0]).toMatchObject({ skillName: '爆冰术', needsManualReview: true, candyLevels: [{ level: 'MAX', effect: '范围伤害2000点' }] });
+    expect(JSON.stringify(view)).not.toContain('sourceEvidence');
+    expect(JSON.stringify(view)).not.toContain('DataA1');
+  });
+
   it('地图哈希不一致时拒绝串用其他版本宠物数据', async () => {
     const map = mapRecord(root, 'b'.repeat(64));
     const service = new PetDataService({

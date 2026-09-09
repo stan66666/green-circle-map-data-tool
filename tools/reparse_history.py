@@ -25,7 +25,7 @@ def guarded_stage(path: Path) -> Path:
     return resolved
 
 
-def inventory():
+def inventory(latest_count: int | None = None):
     baseline = json.loads((ROOT / "config/common-fact-release-baseline.json").read_text(encoding="utf-8"))
     expected = {(row["version"], row["fileHash"]) for row in baseline["expectedMaps"]}
     with sqlite3.connect(DATABASE.as_uri() + "?mode=ro", uri=True) as connection:
@@ -41,23 +41,29 @@ def inventory():
         if len(sources) != 1 or parser.file_sha256(sources[0]) != row["file_hash"]:
             raise ValueError(f"Original source hash mismatch: {row['version']}")
         row["source"] = sources[0]
+    if latest_count is not None:
+        if latest_count < 1:
+            raise ValueError("latest_count must be positive")
+        return sorted(maps, key=lambda row: (row.get("file_modified_at") or row["created_at"], row["id"]), reverse=True)[:latest_count]
     return sorted(maps, key=lambda row: tuple(map(int, row["version"].lstrip("Vv").split("."))))
 
 
-def stage_history(stage: Path, execute=False, resume=False):
+def stage_history(stage: Path, execute=False, resume=False, latest_count=None):
     stage = guarded_stage(stage)
-    maps = inventory()
+    maps = inventory(latest_count)
     print(json.dumps({"execute": execute, "stage": str(stage), "versions": [row["version"] for row in maps]}, ensure_ascii=False), flush=True)
     if not execute:
         return
     stage.mkdir(parents=True, exist_ok=True)
     code_hashes = {path.name: parser.file_sha256(path) for path in (ROOT / "tools").glob("*.py")}
-    report = {"schemaVersion": 1, "startedAt": datetime.now(timezone.utc).isoformat(), "parserVersion": parser.PARSER_VERSION, "codeHashes": code_hashes, "maps": []}
+    report = {"schemaVersion": 1, "latestCount": latest_count, "startedAt": datetime.now(timezone.utc).isoformat(), "parserVersion": parser.PARSER_VERSION, "codeHashes": code_hashes, "maps": []}
     report_path = stage / "reparse-report.json"
     if report_path.exists():
         if not resume:
             raise ValueError("Existing stage report requires --resume or a fresh stage directory")
         report = json.loads(report_path.read_text(encoding="utf-8"))
+        if report.get("latestCount") != latest_count:
+            raise ValueError("Cannot resume a different date selection")
         if report.get("codeHashes") != code_hashes or report.get("parserVersion") != parser.PARSER_VERSION:
             raise ValueError("Cannot resume with different source code")
         completed = report.get("maps", [])
@@ -96,10 +102,14 @@ def stage_history(stage: Path, execute=False, resume=False):
     (stage / "reparse-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def publish_history(stage: Path):
+def publish_history(stage: Path, latest_count=None):
     stage = guarded_stage(stage)
     report = json.loads((stage / "reparse-report.json").read_text(encoding="utf-8"))
-    maps = inventory()
+    if report.get("latestCount") != latest_count:
+        raise ValueError("Publication scope differs from the staged date selection")
+    maps = inventory(latest_count)
+    if [(item["mapId"], item["version"]) for item in report.get("maps", [])] != [(row["id"], row["version"]) for row in maps]:
+        raise ValueError("Selected map identities changed since staging")
     if not report.get("finishedAt") or report.get("parserVersion") != parser.PARSER_VERSION or len(report.get("maps", [])) != len(maps):
         raise ValueError("Staged history is incomplete or from another parser")
     if any(parser.file_sha256(ROOT / "tools" / name) != value for name, value in report["codeHashes"].items()):
@@ -140,10 +150,11 @@ if __name__ == "__main__":
     arguments.add_argument("--execute", action="store_true")
     arguments.add_argument("--publish", action="store_true")
     arguments.add_argument("--resume", action="store_true")
+    arguments.add_argument("--latest-count", type=int, help="Only the newest N maps by file date, including archived maps")
     args = arguments.parse_args()
     if args.publish:
         if not args.execute:
             arguments.error("Publication requires --execute")
-        publish_history(args.stage)
+        publish_history(args.stage, args.latest_count)
     else:
-        stage_history(args.stage, args.execute, args.resume)
+        stage_history(args.stage, args.execute, args.resume, args.latest_count)

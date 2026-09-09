@@ -58,6 +58,8 @@ PET_SPECS = (
     PetSpec("n05B", "小鱼人", "宠物商店", None, "攻击强化", None, None, "fish"),
     PetSpec("n06G", "马", "宠物商店", None, "金币补贴", None, None, "horse"),
     PetSpec("n085", "青蛙", "随机宠物", FROG_INCLUDED_ABILITY_ID, "腐蚀术", 2, (3, 4, 5, 6), "frog"),
+    PetSpec("n086", "飞翔的绵羊", "随机宠物", "A0RM", "多重攻击", 1, (1, 1, 1, 1), "multishot"),
+    PetSpec("n08F", "小火箭", "随机宠物", "A0SA", "急速炮弹", 1, (2, 3, 4, 5), "rocket"),
 )
 PET_SPEC_BY_ID = {spec.unit_id: spec for spec in PET_SPECS}
 
@@ -808,7 +810,90 @@ FORMATTERS: dict[str, Callable[[dict[str, str], int], str]] = {
     "eagle": _format_eagle,
     "sheep": _format_sheep,
     "frog": _format_frog,
+    "multishot": lambda row, level: f"对象数据：攻击范围{_number(_level_value(row, 'Area', level))}内的多个敌人",
+    "rocket": lambda row, level: f"对象数据：每枚炮弹{_number(_level_value(row, 'DataA', level))}点伤害，间隔{_number(_level_value(row, 'Cool', level))}秒，范围{_number(_level_value(row, 'Area', level))}",
+    "nova": lambda row, level: f"对象数据：范围伤害{_number(_level_value(row, 'DataA', level))}点，主目标伤害{_number(_level_value(row, 'DataB', level))}点，持续{_number(_level_value(row, 'Dur', level))}秒，冷却{_number(_level_value(row, 'Cool', level))}秒",
+    "bloodlust": lambda row, level: f"对象数据：提高{_percent(_level_value(row, 'DataA', level))}%攻击速度，持续{_number(_level_value(row, 'Dur', level))}秒，冷却{_number(_level_value(row, 'Cool', level))}秒",
+    "bash": lambda row, level: f"对象数据：{_number(_level_value(row, 'DataA', level))}%概率附加{_number(_level_value(row, 'DataC', level))}点伤害，晕眩{_number(_level_value(row, 'Dur', level))}秒",
 }
+
+
+RANDOM_BRANCH_SPECS = {
+    "n085": (PET_SPEC_BY_ID["n085"], PetSpec("n085", "青蛙", "随机宠物", "A0RL", "爆冰术", 2, (3, 4, 5, 6), "nova")),
+    "n086": (PET_SPEC_BY_ID["n086"], PetSpec("n086", "飞翔的绵羊", "随机宠物", "A0RN", "嗜血术", 2, (3, 4, 5, 6), "bloodlust")),
+    "n08F": (PET_SPEC_BY_ID["n08F"], PetSpec("n08F", "小火箭", "随机宠物", "A0U6", "晕眩炮弹", 1, (1, 1, 1, 1), "bash")),
+}
+
+
+def _random_branches(unit_id, ability_rows, script_text):
+    result = []
+    candy_block = _script_pet_branch(script_text, unit_id)
+    unit_hex = f"${int.from_bytes(unit_id.encode('ascii'), 'big'):08X}"
+    talent_match = re.search(rf"if \w+\({re.escape(unit_hex)},GetTriggerPlayer\(\)\)==1 then\n", script_text)
+    talent_block = ""
+    if talent_match:
+        tail = script_text[talent_match.end():]
+        end = re.search(r"\nif \w+\(\$[0-9A-F]{8},GetTriggerPlayer\(\)\)==1 then", tail)
+        talent_block = tail[:end.start()] if end else '\n'.join(tail.splitlines()[:20])
+    for spec in RANDOM_BRANCH_SPECS[unit_id]:
+        row = ability_rows.get(spec.ability_id, {})
+        effect = build_ability_pet(spec, row)
+        ability_hex = f"${int.from_bytes(spec.ability_id.encode('ascii'), 'big'):08X}"
+        evidence = [
+            {"sourceFile": "raw/war3map.j", "sourceLine": index, "text": line}
+            for index, line in enumerate(script_text.splitlines(), 1)
+            if ability_hex in line
+        ]
+        verified = bool(row and evidence and candy_block and talent_block)
+        if spec.formatter in {"frog", "nova", "bloodlust", "rocket"}:
+            verified = verified and f"IncUnitAbilityLevelSwapped({ability_hex}," in candy_block
+        if spec.formatter in {"frog", "nova", "bloodlust"}:
+            verified = verified and bool(re.search(rf"SetUnitAbilityLevelSwapped\({re.escape(ability_hex)},[^\n]+,2\)", talent_block))
+        grant = "A0C8" if spec.formatter == "multishot" else "A0N0" if spec.formatter == "rocket" else None
+        if grant:
+            grant_hex = f"${int.from_bytes(grant.encode('ascii'), 'big'):08X}"
+            verified = verified and f"UnitAddAbilityBJ({grant_hex}," in talent_block and bool(ability_rows.get(grant))
+        note = "捕获时两种技能随机二选一；下列数值来自能力对象数据。"
+        if spec.formatter in {"multishot", "bash"}:
+            step_match = re.search(r"\w+\[[^]]+\]\s*\*\s*(\d+)", candy_block)
+            verified = verified and bool(step_match)
+            step = int(step_match.group(1)) if step_match else 0
+            effect["candyLevels"] = [
+                {"level": label, "effect": f"宠物累计增加{step * level * (level + 1) // 2}点攻击力；技能保持1级" if step_match else "未找到增攻数值，需人工核对"}
+                for level, label in enumerate(CANDY_LABELS, 1)
+            ]
+            if spec.formatter == "multishot":
+                bonus = ability_rows.get("A0C8", {}).get("DataA1", "未找到")
+                effect["ordinaryTalentEffect"] += f"；普通天赋增加{_number(bonus)}点攻击力"
+            else:
+                note += "普通天赋脚本向触发单位递增另一技能（急速炮弹），无法据此确认晕眩炮弹升级；保留1级对象值，需人工核对。"
+        elif spec.formatter == "rocket":
+            bonus = ability_rows.get("A0N0", {}).get("DataA1", "")
+            effect["ordinaryTalentEffect"] += f"；普通天赋提高{_percent(bonus)}%攻击速度"
+        if spec.formatter in {"nova", "bloodlust", "rocket", "bash"}:
+            note += "原始按钮说明与对象数值不一致，保留两类来源，不将旧说明当作实测效果。"
+        # Include the entire candy branch and talent grant as evidence for progression.
+        if candy_block:
+            start = script_text.find(candy_block)
+            first = script_text.count('\n', 0, start) + 1
+            evidence += [{"sourceFile": "raw/war3map.j", "sourceLine": first + i, "text": line} for i, line in enumerate(candy_block.splitlines()) if line.strip()]
+        if talent_block:
+            first = script_text.count('\n', 0, script_text.find(talent_block)) + 1
+            evidence += [{"sourceFile": "raw/war3map.j", "sourceLine": first + i, "text": line} for i, line in enumerate(talent_block.splitlines()) if line.strip()]
+        effect.update({
+            "abilityId": spec.ability_id,
+            "conditionalEffect": note,
+            "sourceEvidence": evidence,
+            "objectData": row,
+            "ordinaryAbilityLevel": spec.ordinary_level,
+            "candyAbilityLevels": list(spec.candy_levels),
+            "needsManualReview": not verified or spec.formatter in {"nova", "bloodlust", "rocket", "bash"},
+        })
+        if not verified:
+            effect["ordinaryTalentEffect"] = "未找到完整的能力或升级脚本证据，需人工核对"
+            effect["candyLevels"] = [{"level": label, "effect": "未找到完整升级证据"} for label in CANDY_LABELS]
+        result.append(effect)
+    return result
 
 
 def build_ability_pet(spec: PetSpec, row: dict[str, str]) -> dict[str, Any]:
@@ -1065,10 +1150,9 @@ def build_pet_records(
             effect = build_script_pet(spec, script_text)
             ability_present = "未找到" not in effect["ordinaryTalentEffect"]
         body = _body_stats(spec, balance_rows, weapon_rows)
-        if spec.unit_id == "n085":
-            effect["conditionalEffect"] = (
-                "捕获青蛙后，腐蚀术与爆冰术随机二选一；本页只统计腐蚀术分支。"
-            )
+        branches = _random_branches(spec.unit_id, ability_rows, script_text) if spec.unit_id in RANDOM_BRANCH_SPECS else []
+        if branches:
+            effect = {key: branches[0][key] for key in ("skillName", "ordinaryTalentEffect", "candyLevels", "conditionalEffect")}
         tower_associations = build_tower_associations(
             spec, item_sections, auxiliary_text, script_text, ability_rows, upgrade_rows,
         )
@@ -1086,12 +1170,14 @@ def build_pet_records(
                 else "普通天赋"
             ),
             **effect,
+            "skillBranches": branches,
             "towerAssociations": tower_associations,
             "candyEnhancesLinkedHero": False,
             "needsManualReview": (
                 not bool(balance_rows.get(spec.unit_id))
                 or not bool(weapon_rows.get(spec.unit_id))
                 or not ability_present
+                or any(branch["needsManualReview"] for branch in branches)
                 or sum(link["direction"] == "宠物强化塔" for link in tower_associations) < expected_link_count
                 or any(bool(link.get("needsManualReview")) for link in tower_associations)
             ),
@@ -1149,6 +1235,24 @@ def build_pet_repository(
         auxiliary_text,
         upgrade_rows,
     )
+    for pet in pets:
+        pet["sourceEvidence"] = [
+            {"sourceFile": "raw/Units__UnitBalance.slk", "objectId": pet["unitId"]},
+            {"sourceFile": "raw/Units__UnitWeapons.slk", "objectId": pet["unitId"]},
+        ]
+        for branch in pet["skillBranches"]:
+            for ability_id in [branch["abilityId"], *( ["A0C8"] if branch["abilityId"] == "A0RM" else ["A0N0"] if branch["abilityId"] == "A0SA" else [])]:
+                branch["sourceEvidence"].append({"sourceFile": "raw/Units__AbilityData.slk", "objectId": ability_id})
+                if (raw_dir / "war3map.w3a").is_file():
+                    branch["sourceEvidence"].append({"sourceFile": "raw/war3map.w3a", "objectId": ability_id})
+                path = raw_dir / "Units__CampaignAbilityStrings.txt"
+                if path.is_file():
+                    active = False
+                    for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                        if line.startswith("["):
+                            active = line == f"[{ability_id}]"
+                        elif active and line.startswith(("Tip=", "Ubertip=")):
+                            branch["sourceEvidence"].append({"sourceFile": "raw/Units__CampaignAbilityStrings.txt", "sourceLine": line_number, "objectId": ability_id, "text": line})
     common_rules = _common_rules(script_text)
     audit = {
         "petCount": len(pets),
@@ -1156,8 +1260,9 @@ def build_pet_repository(
         "randomPetCount": sum(pet["sourceType"] == "随机宠物" for pet in pets),
         "manualReviewCount": sum(bool(pet["needsManualReview"]) for pet in pets),
         "associationLinkCount": sum(len(pet["towerAssociations"]) for pet in pets),
-        "excludedUnitIds": ["n086", "n08F"],
-        "excludedFrogAbilityIds": ["A0RL"],
+        "excludedUnitIds": [],
+        "excludedFrogAbilityIds": [],
+        "randomSkillBranchCount": sum(len(pet["skillBranches"]) for pet in pets),
         "scriptEvidenceComplete": common_rules["scriptEvidenceComplete"],
     }
     repository = {

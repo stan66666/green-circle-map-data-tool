@@ -119,6 +119,17 @@ function pet(value: unknown, index: number): PetView {
     effectStageLabel: text(row.effectStageLabel, '普通天赋'),
     ordinaryTalentEffect: text(row.ordinaryTalentEffect, '普通天赋效果未找到'),
     candyLevels: candyLevels(row.candyLevels),
+    skillBranches: Array.isArray(row.skillBranches) ? row.skillBranches.map((value) => {
+      const branch = record(value);
+      return {
+        abilityId: text(branch.abilityId),
+        skillName: text(branch.skillName, '技能名称未找到'),
+        ordinaryTalentEffect: text(branch.ordinaryTalentEffect, '未找到'),
+        candyLevels: candyLevels(branch.candyLevels),
+        conditionalEffect: text(branch.conditionalEffect),
+        needsManualReview: branch.needsManualReview === true,
+      };
+    }) : [],
     towerAssociations: towerAssociations(row.towerAssociations),
     conditionalEffect: text(row.conditionalEffect),
     candyEnhancesLinkedHero: false,

@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, Search, Shield, Swords } from 'lucide-react';
+import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
 
 import type { MapRecord } from '@/modules/maps/types/map.js';
 import type {
@@ -8,6 +9,7 @@ import type {
 } from '@/modules/tower-player-profiles/types/tower-player-profile.js';
 import { TowerPlayerProfileDialog } from './TowerPlayerProfileDialog.js';
 import { getTowerPortraitUrl } from './tower-portraits.js';
+import { TowerModelCard } from './TowerModelCard.js';
 
 export interface TowerDisplayRecord {
   id: string;
@@ -52,10 +54,20 @@ function displayTowerName(name: string, categoryLabel: '成长塔' | '英雄塔'
 
 export function TowerManagementPage(props: TowerManagementPageProps) {
   const isHero = props.categoryLabel === '英雄塔';
+  const theme = useInterfaceSettingsStore((state) => state.theme);
+  const useModelCards = theme === 'technology';
   const CatalogIcon = isHero ? Swords : Shield;
   const [search, setSearch] = useState('');
   const [mapId, setMapId] = useState(props.initialMapId ?? '');
   const [detailTower, setDetailTower] = useState<TowerDisplayRecord | null>(null);
+  const modelCardOpener = useRef<HTMLButtonElement | null>(null);
+
+  function closeDetail() {
+    setDetailTower(null);
+    const opener = modelCardOpener.current;
+    modelCardOpener.current = null;
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  }
 
   useEffect(() => {
     setMapId(props.initialMapId ?? '');
@@ -93,9 +105,12 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
           </span>
           <span className="tower-catalog-count"><b>{props.towers.length}</b> 座</span>
         </header>
-        <div className="tower-catalog-grid" role="list" aria-label={`${props.categoryLabel}目录`}>
+        <div className={`tower-catalog-grid${useModelCards ? ' tower-model-grid' : ''}`} role="list" aria-label={`${props.categoryLabel}目录`}>
           {props.towers.map((tower) => {
             const displayName = displayTowerName(tower.name, props.categoryLabel);
+            if (useModelCards) {
+              return <TowerModelCard key={tower.id} category={isHero ? 'hero' : 'growth'} towerId={tower.internalId} name={displayName} disabled={!tower.mapHash} onOpen={(button) => { modelCardOpener.current = button; setDetailTower(tower); }} />;
+            }
             const portraitUrl = getTowerPortraitUrl(tower.internalId);
             return (
               <article
@@ -129,7 +144,7 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
         </div>
         {!props.loading && !props.towers.length && <div className="empty-state"><strong>暂无{props.categoryLabel}</strong><span>当前筛选条件下没有记录。</span></div>}
       </section>
-      {detailTower && <TowerPlayerProfileDialog categoryLabel={props.categoryLabel} category={props.categoryLabel === '英雄塔' ? 'hero' : 'growth'} tower={detailTower} loadProfile={props.loadPlayerProfile} onClose={() => setDetailTower(null)} />}
+      {detailTower && <TowerPlayerProfileDialog categoryLabel={props.categoryLabel} category={props.categoryLabel === '英雄塔' ? 'hero' : 'growth'} tower={detailTower} loadProfile={props.loadPlayerProfile} onClose={closeDetail} />}
     </section>
   );
 }

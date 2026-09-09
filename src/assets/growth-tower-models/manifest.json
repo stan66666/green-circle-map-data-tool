@@ -1,0 +1,2542 @@
+{
+  "schemaVersion": 1,
+  "category": "growth",
+  "mapFile": "qcloud_20195651.w3x",
+  "mapSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+  "unitUiSha256": "527ef405445694b9ad36bb68fe9e5a60933222329a3dd8d0a0e6d563d8e64c45",
+  "imageSize": [
+    640,
+    720
+  ],
+  "parser": "war3-model 4.0.1",
+  "renderer": "Three.js 0.185.1",
+  "teamColor": 2,
+  "notes": [
+    "Original base models and textures; illustration lighting and framing.",
+    "Static standing poses. Particle emitters and map-triggered attachments are not reproduced.",
+    "Not an automatic map-model synchronizer. Unknown tower IDs have no substitute model."
+  ],
+  "records": [
+    {
+      "towerId": "h02S",
+      "towerName": "剑圣塔",
+      "ordinal": 1,
+      "unitUi": {
+        "unitUIID": "h02S",
+        "name": "custom_h02S",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "buildingShadow": "ShadowGuardTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\demon\\HeroChaosBladeMaster\\HeroChaosBladeMaster.mdl",
+        "green": "255",
+        "modelScale": "0.8",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "HeroBladeMaster",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\demon\\HeroChaosBladeMaster\\HeroChaosBladeMaster.mdx",
+        "output": "h02S.mdx",
+        "archive": "war3.mpq",
+        "sha256": "f035380a8e5ef7fcd586756e960e5f3a9e4b6b97fa158bb983159cf96999f82a"
+      },
+      "textures": [
+        {
+          "path": "units\\Demon\\HeroChaosBladeMaster\\HeroChaosBladeMaster.blp",
+          "output": "textures/8e919b40fd9864d4d230.png",
+          "archive": "war3.mpq",
+          "sha256": "d2cb6618f4c36d077dac2510cf1521c737d32c084f2cb58ec67e868a53cc5f75",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\HeroBladeMaster.blp",
+          "output": "textures/5079d965e5bbdccd4413.png",
+          "archive": "war3.mpq",
+          "sha256": "bef42b0db92c8a77967465e31382fe53c978649beed279316361cdbd57759dc8",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Flame4.blp",
+          "output": "textures/8c6ff44c7db8d6ce42b2.png",
+          "archive": "War3x.mpq",
+          "sha256": "26df51c4809a1d89511cef95064802745292070a38a8d2486fc6fbc3383d0f92",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Tornado2b.blp",
+          "output": "textures/9d54d933ace1e0f4d2bf.png",
+          "archive": "War3x.mpq",
+          "sha256": "4b2cdcaf6f269f44fd50338cb22bef0d8507a03a1d4dbd8647e30e36e5e7fce3",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            153
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Tornado1.blp",
+          "output": "textures/e6cf7eb27b6fa63ba65f.png",
+          "archive": "war3.mpq",
+          "sha256": "86ede879ad12fa385ffa78cda5c8ff427ab35c7e31207ddf04c791755b400834",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            214
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h02S.png",
+      "imageSha256": "6014429162104d1e74f5d2e93e1ae67832ed6ef4ada70d44c5d240682350c519",
+      "pixels": {
+        "coverage": 0.14631727430555555,
+        "bounds": [
+          114,
+          144,
+          525,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 31083.5,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 2
+      }
+    },
+    {
+      "towerId": "n041",
+      "towerName": "风行塔",
+      "ordinal": 2,
+      "unitUi": {
+        "unitUIID": "n041",
+        "name": "custom_n041",
+        "armor": "Stone",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\creeps\\SylvanusWindrunner\\SylvanusWindrunner.mdl",
+        "green": "255",
+        "modelScale": "1.0",
+        "nbmmIcon": "1",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Sylvanus",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\creeps\\SylvanusWindrunner\\SylvanusWindrunner.mdx",
+        "output": "n041.mdx",
+        "archive": "war3.mpq",
+        "sha256": "bafc1e9fd695ac311bb09f2dae2c2e8d2f7e7b9781e2a42c00fa056d545dc4e8"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\SylvanusWindrunner\\SylvanusWindrunner.blp",
+          "output": "textures/7e159c0ee07508237465.png",
+          "archive": "war3.mpq",
+          "sha256": "acfb678e1950d4fac1501a6cbe854ef6e32ae10e738e5a23c7adc01b0876ff6b",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\HeroRanger.blp",
+          "output": "textures/688fece356c84b402d86.png",
+          "archive": "war3.mpq",
+          "sha256": "645c32a1045c286defbd2001e2fd6906f86542bf60d4a7f33a8bf9f310caf52e",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "n041.png",
+      "imageSha256": "7150c2e66190128a3c09447c8b02ae37e0008920584826edcea7e36f36f91518",
+      "pixels": {
+        "coverage": 0.14624348958333333,
+        "bounds": [
+          65,
+          182,
+          566,
+          628
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 750,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 0
+      }
+    },
+    {
+      "towerId": "n03I",
+      "towerName": "五行塔",
+      "ordinal": 3,
+      "unitUi": {
+        "unitUIID": "n03I",
+        "name": "custom_n03I",
+        "armor": "Stone",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\nightelf\\HeroDemonHunter\\HeroDemonHunter.mdl",
+        "green": "255",
+        "modelScale": "0.8",
+        "nbmmIcon": "1",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.5",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "HeroDemonHunter",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\nightelf\\HeroDemonHunter\\HeroDemonHunter.mdx",
+        "output": "n03I.mdx",
+        "archive": "war3.mpq",
+        "sha256": "83a5c1538397b5acbdfe126ac035a49952a53aa31841b97e6d74e07aabf731cb"
+      },
+      "textures": [
+        {
+          "path": "Textures\\HeroDemonHunter.blp",
+          "output": "textures/18ea4001fc9a621e89c1.png",
+          "archive": "war3.mpq",
+          "sha256": "5c7138b3a2fd09b7a2853e1814c6e9341354f5099ff2bb791204b0d3627ea520",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Black32.blp",
+          "output": "textures/288842eedfaf937f91d0.png",
+          "archive": "war3.mpq",
+          "sha256": "e4598a894b0fcc2c30a24d1f54059e022acb064286b5fcc32883764ab4560e4f",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Shadow.blp",
+          "output": "textures/56497392b8c0123d240d.png",
+          "archive": "war3.mpq",
+          "sha256": "25c09333782be211d1ae36bc27edbf73eada9e5619ff0d3110524220f7320297",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            254
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5ABlack.blp",
+          "output": "textures/0dad7f5d5ae38811d541.png",
+          "archive": "war3.mpq",
+          "sha256": "ec7214bb551df15c769faa89fea905b32356eea6f827ec538d99ed5704a8b0dc",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Zap1.blp",
+          "output": "textures/38b9def57d42ad967a76.png",
+          "archive": "War3x.mpq",
+          "sha256": "eee0fa72bdc07c8c64d74afdf8f8dc1b7232f226d2b78f0307cb46dd7cef38fa",
+          "dimensions": [
+            128,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8Mod.blp",
+          "output": "textures/ce79ad1de550eb857d07.png",
+          "archive": "War3x.mpq",
+          "sha256": "03026ad2ef7ff5287c926fb44e97aae9fd9ab298cfc9ae1c509c35cc461a3ac1",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8FadeWhite.blp",
+          "output": "textures/1da93dbcfc401e3b2de9.png",
+          "archive": "war3.mpq",
+          "sha256": "d901c825321da79c709a510015ee6d754ea5a9a0495ad70bd7a43837b48e3bd6",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            246
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "n03I.png",
+      "imageSha256": "39a02f2cfdff82e91bdd7e87a413590af27bd9307530a909d4ed852f7e5ab63f",
+      "pixels": {
+        "coverage": 0.1947677951388889,
+        "bounds": [
+          110,
+          147,
+          521,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 767,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 2
+      }
+    },
+    {
+      "towerId": "n01T",
+      "towerName": "将军塔",
+      "ordinal": 4,
+      "unitUi": {
+        "unitUIID": "n01T",
+        "name": "custom_n01T",
+        "armor": "Stone",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\human\\ArthaswithSword\\ArthaswithSword.mdl",
+        "green": "255",
+        "modelScale": "0.95",
+        "nbmmIcon": "1",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.5",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\ArthaswithSword\\ArthaswithSword.mdx",
+        "output": "n01T.mdx",
+        "archive": "war3.mpq",
+        "sha256": "56fbc3ac24eb1d2d7b49f09aa2326ed003f37ac3a7e9f1f090cd7cf378db80c6"
+      },
+      "textures": [
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Arthas.blp",
+          "output": "textures/53d54867ecd041b9fc33.png",
+          "archive": "war3.mpq",
+          "sha256": "e30542188a706a868b6fea944235a291892d3882817c798098382b1d10036fb8",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\FrostmMourne.blp",
+          "output": "textures/b5a86685f313fd9f93a3.png",
+          "archive": "war3.mpq",
+          "sha256": "c788f76805eaa23f78bcb5eeb053971a81931f38b6927109c43ad6090347a437",
+          "dimensions": [
+            64,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "n01T.png",
+      "imageSha256": "e481139371610b4345b2639176529c98924ffa7625002d721bbc12f44235a853",
+      "pixels": {
+        "coverage": 0.25567708333333333,
+        "bounds": [
+          135,
+          144,
+          504,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 3933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 1
+      }
+    },
+    {
+      "towerId": "n069",
+      "towerName": "狂狼塔",
+      "ordinal": 5,
+      "unitUi": {
+        "unitUIID": "n069",
+        "name": "custom_n069",
+        "armor": "Stone",
+        "blend": "0.15",
+        "blue": "100",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\creeps\\DireWolf\\DireWolf.mdl",
+        "green": "255",
+        "modelScale": "0.9",
+        "nbmmIcon": "1",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.2",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "SpiritWolf",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\creeps\\DireWolf\\DireWolf.mdx",
+        "output": "n069.mdx",
+        "archive": "War3x.mpq",
+        "sha256": "5d77038aee849ac786a480b7fca9bb6f3d8526bc6cd93739efa9e5623e8cdf16"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\DireWolf\\DireWolf.blp",
+          "output": "textures/2d364ec46ee061c76938.png",
+          "archive": "War3x.mpq",
+          "sha256": "7308b7fbbc54551c5e35bf64daaaa2ba30737c14706693b68df1a38d805b622a",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "n069.png",
+      "imageSha256": "d4d30e6123b9c5643b46717ac81965bb1184588104f123d80e47af1516d099b9",
+      "pixels": {
+        "coverage": 0.28431206597222225,
+        "bounds": [
+          121,
+          146,
+          513,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 933,
+        "angle": -25,
+        "elevation": 22,
+        "padding": 1,
+        "omittedParticleEmitters": 2
+      }
+    },
+    {
+      "towerId": "n00W",
+      "towerName": "天神塔",
+      "ordinal": 6,
+      "unitUi": {
+        "unitUIID": "n00W",
+        "name": "custom_n00W",
+        "armor": "Stone",
+        "blue": "255",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\human\\HeroMountainKing\\HeroMountainKing.mdl",
+        "green": "255",
+        "modelScale": "0.9",
+        "nbmmIcon": "1",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "FrostWyrm",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\HeroMountainKing\\HeroMountainKing.mdx",
+        "output": "n00W.mdx",
+        "archive": "War3Patch.mpq",
+        "sha256": "e454b8cfc7e80cf795dd0b55b34a7676c63e77f4fbd4f516158a949a275cfb63"
+      },
+      "textures": [
+        {
+          "path": "Textures\\heromountainking.blp",
+          "output": "textures/f7d2fb13a2bac419b9fc.png",
+          "archive": "patch.mpq",
+          "sha256": "b1a1791e42378ef7c3c0a66e86d4b3ee34211d0700de7fdac60e1acaff87c5d9",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Human\\HeroMountainKing\\heromountainkingAvatar.blp",
+          "output": "textures/d6b1fae594dad98a8226.png",
+          "archive": "War3x.mpq",
+          "sha256": "79f2105253af54284083440194d50e97d4981eef26e3d75322fc5145b94c1935",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\star2_32.blp",
+          "output": "textures/66738b1eefc96632bd41.png",
+          "archive": "War3x.mpq",
+          "sha256": "58becb3b4a758b2d0dbde44584f78d975b43979fc49ae176c6c2cc748858079f",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\GenericGlowFaded.blp",
+          "output": "textures/b107b2966078bd67312b.png",
+          "archive": "War3x.mpq",
+          "sha256": "aa77fb0d8d826f325b96b4f9266bb82f2d4152909ee94dd59f8b8a75a86c8f3d",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\CloudSingle.blp",
+          "output": "textures/13b5c19337cbe685f37e.png",
+          "archive": "War3x.mpq",
+          "sha256": "255a9e8ac8847d2393389bd9c83f916de9eb8f1b73b6e934df355cfba054c746",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            217
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "n00W.png",
+      "imageSha256": "2871ba24700ef9eeff1c98b72e3851eddb95817c0581d410fad7c0be927c0d22",
+      "pixels": {
+        "coverage": 0.24711588541666665,
+        "bounds": [
+          100,
+          145,
+          549,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 767,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 3
+      }
+    },
+    {
+      "towerId": "n05Q",
+      "towerName": "天将塔",
+      "ordinal": 7,
+      "unitUi": {
+        "unitUIID": "n05Q",
+        "name": "custom_n05Q",
+        "armor": "Stone",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\other\\Proudmoore\\Proudmoore.mdl",
+        "green": "255",
+        "modelScale": "1.2",
+        "nbmmIcon": "1",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.5",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "DoomGuard",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\other\\Proudmoore\\Proudmoore.mdx",
+        "output": "n05Q.mdx",
+        "archive": "War3x.mpq",
+        "sha256": "a379313a40ace487dac9285c4719e8f6b38c2ebcc093be12394a6653a3d1b0f8"
+      },
+      "textures": [
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Other\\Proudmoore\\Proudmoore.blp",
+          "output": "textures/cbcb579121a935c2f9f7.png",
+          "archive": "War3x.mpq",
+          "sha256": "24de3ccdaba0ab97ad000028345e21a9c2e7ca07b6e969895dee867fd11adbca",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "n05Q.png",
+      "imageSha256": "8f6d4d353fc7cccc10b1965697c8adc5e2fc95677a8618f9cab2835e4d6ba6dc",
+      "pixels": {
+        "coverage": 0.24229817708333334,
+        "bounds": [
+          149,
+          144,
+          490,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 3933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 1
+      }
+    },
+    {
+      "towerId": "h03C",
+      "towerName": "小熊猫塔（土）",
+      "ordinal": 8,
+      "unitUi": {
+        "unitUIID": "h03C",
+        "name": "custom_h03C",
+        "armor": "Wood",
+        "blue": "255",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "Units\\Creeps\\EarthPandarenBrewmaster\\EarthPandarenBrewmaster.mdl",
+        "green": "255",
+        "modelScale": "0.6",
+        "red": "255",
+        "run": "200.0",
+        "scale": "0.7",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "EarthPandarenBrewmaster",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "Units\\Creeps\\EarthPandarenBrewmaster\\EarthPandarenBrewmaster.mdx",
+        "output": "h03C.mdx",
+        "archive": "War3x.mpq",
+        "sha256": "8428803527c5691f000a8470fe6aff9ee5e44d8c1f6621fced9affea8d788e5d"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\EarthPandarenBrewmaster\\EarthBrewMaster.blp",
+          "output": "textures/6eddf2f2d406ef18293c.png",
+          "archive": "War3x.mpq",
+          "sha256": "69e0f686b4d35fef593ba2e088c87353907e33721683640edbb4df16d8d01f11",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            39,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\MountainGiant.blp",
+          "output": "textures/a6f0a9616c8465577511.png",
+          "archive": "War3x.mpq",
+          "sha256": "012c01838d6983f95c16697497e38629594338bfd545bb40ece1c86bd3b2e470",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Zap1.blp",
+          "output": "textures/38b9def57d42ad967a76.png",
+          "archive": "War3x.mpq",
+          "sha256": "eee0fa72bdc07c8c64d74afdf8f8dc1b7232f226d2b78f0307cb46dd7cef38fa",
+          "dimensions": [
+            128,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h03C.png",
+      "imageSha256": "a965313ad8e0691879850c7f8d1d6d4bbca6fc80ec06631bd63543c51a9b7c82",
+      "pixels": {
+        "coverage": 0.335625,
+        "bounds": [
+          64,
+          175,
+          575,
+          631
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 2433,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 2
+      }
+    },
+    {
+      "towerId": "h043",
+      "towerName": "巫妖塔",
+      "ordinal": 9,
+      "unitUi": {
+        "unitUIID": "h043",
+        "name": "custom_h043",
+        "armor": "Wood",
+        "blue": "255",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\undead\\HeroLich\\HeroLich.mdl",
+        "green": "255",
+        "modelScale": "1.2",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "HeroLich",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\undead\\HeroLich\\HeroLich.mdx",
+        "output": "h043.mdx",
+        "archive": "war3.mpq",
+        "sha256": "f5ec9b5ea06808d41fb31430c138968b9dc61c395fdc1d3f97c10af35bdc2864"
+      },
+      "textures": [
+        {
+          "path": "Textures\\HeroLich.blp",
+          "output": "textures/e451cf448353757ac1f9.png",
+          "archive": "War3Patch.mpq",
+          "sha256": "21f22b819232c59c95bafd268710e794c06d5b7a7de739f807ef05dc457ec898",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\lensflare1A.blp",
+          "output": "textures/9a91e9cca7d824dac084.png",
+          "archive": "War3x.mpq",
+          "sha256": "465162610e94a7200d75058180ba9bb7252af93a076cafa2bc874335a4392c49",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\LightningBall.blp",
+          "output": "textures/49278a455ea2e03320ac.png",
+          "archive": "War3x.mpq",
+          "sha256": "5c5598e31a3df29691e736c2966f4f581f9b9ff3f1c547c7a5e0c26d6ca351f7",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\clouds_anim1.blp",
+          "output": "textures/96188ec34fb016198ac0.png",
+          "archive": "War3x.mpq",
+          "sha256": "0ee1518a2f93a18dfa6e19939126472051102ba51744ea797612ca8cee76d2d6",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Shockwave10.blp",
+          "output": "textures/8ffb38b233c78c4ef683.png",
+          "archive": "War3x.mpq",
+          "sha256": "8e6c572e8077f6246397a68c62e65364502e5faf10e6e773e28240a0b18462be",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust3.blp",
+          "output": "textures/c122751bdd049300f9ec.png",
+          "archive": "War3x.mpq",
+          "sha256": "339c746aa6d54a4ea901ce3eb47aa717e1170a97d91b0c6ed4ec28facca6be39",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            111
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds32_anim.blp",
+          "output": "textures/0695050c51fe0e0b2905.png",
+          "archive": "war3.mpq",
+          "sha256": "a7cd6304a389def3ece20a7d57ebae7715a53419eb50c74c2537da66ac692a20",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h043.png",
+      "imageSha256": "5cdfbfaa22f1fcd33866d91e7b78f2d9021eb2a2819f9a97b6e04b7ef756d739",
+      "pixels": {
+        "coverage": 0.14551432291666666,
+        "bounds": [
+          97,
+          144,
+          543,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 767,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 3
+      }
+    },
+    {
+      "towerId": "h046",
+      "towerName": "寒冰塔",
+      "ordinal": 10,
+      "unitUi": {
+        "unitUIID": "h046",
+        "name": "custom_h046",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\human\\Jaina\\Jaina.mdl",
+        "green": "255",
+        "modelScale": "0.8",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Jaina",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\Jaina\\Jaina.mdx",
+        "output": "h046.mdx",
+        "archive": "war3.mpq",
+        "sha256": "83432819c000648a327d899dc3b1e7688393f7356e362b02fac90dee5b73d211"
+      },
+      "textures": [
+        {
+          "path": "units\\Human\\Jaina\\Jaina.blp",
+          "output": "textures/abb2e464884472d88750.png",
+          "archive": "war3.mpq",
+          "sha256": "1168f4fda4348808b97f7744ce74c381568cac8717d7ed9b35a24f6ed792584b",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+          "output": "textures/80aed13b9e2c0590db72.png",
+          "archive": "war3.mpq",
+          "sha256": "6ce87e14a5f129cf390531660803694f13e44fc25dba05ff2853c7a622f0fc56",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h046.png",
+      "imageSha256": "38302ac8d5c02229589c31f1e7cdde6af2378667d5f2b399a83bb1193884c242",
+      "pixels": {
+        "coverage": 0.17097873263888888,
+        "bounds": [
+          135,
+          144,
+          504,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand -1",
+        "frame": 3933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 2
+      }
+    },
+    {
+      "towerId": "h03U",
+      "towerName": "扫射塔",
+      "ordinal": 11,
+      "unitUi": {
+        "unitUIID": "h03U",
+        "name": "custom_h03U",
+        "armor": "Wood",
+        "blue": "255",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "buildings\\orc\\TrollBurrow\\TrollBurrow.mdl",
+        "green": "200",
+        "modelScale": "0.7",
+        "red": "200",
+        "run": "200.0",
+        "scale": "2.1",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Beastiary",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "buildings\\orc\\TrollBurrow\\TrollBurrow.mdx",
+        "output": "h03U.mdx",
+        "archive": "War3x.mpq",
+        "sha256": "4afde4d7fb54114b1522540b342c00e4896b1c036f23be602c63176402463b59"
+      },
+      "textures": [
+        {
+          "path": "Textures\\Bunker.blp",
+          "output": "textures/7fce239f3270405847ec.png",
+          "archive": "War3x.mpq",
+          "sha256": "8805340b55dbec635f7cadfd635e623a76022611ef02202b6cfffc32c9518648",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\DeathSmug.blp",
+          "output": "textures/9aee05e6acecc42b381b.png",
+          "archive": "War3x.mpq",
+          "sha256": "dc9bbdcbfe7892b007a82f9526e745b5fce34ddecb5332a114d228affd07f507",
+          "dimensions": [
+            64,
+            32
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\OrcBirth.blp",
+          "output": "textures/727c6a09f3c56cc1fb10.png",
+          "archive": "War3x.mpq",
+          "sha256": "5d1c0a8fcc32cc8d81ebb669d599c10043febb6edae3ebf2db7d67631d0f1a08",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "output": "textures/7a358ed40db45417020b.png",
+          "archive": "War3x.mpq",
+          "sha256": "0e07abf3289320564628e4359652e738c015cd7930d840b68e4d24b096ea88ea",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RockParticle.blp",
+          "output": "textures/cc184d77676abe759605.png",
+          "archive": "War3x.mpq",
+          "sha256": "cbb4b7810a9ca308b50cb5c963ffb0aa82b7e94c51747f18b48fee384fd46ba8",
+          "dimensions": [
+            16,
+            16
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\CartoonCloud.blp",
+          "output": "textures/ef1e1d294b6796efa32e.png",
+          "archive": "war3.mpq",
+          "sha256": "cf328b5865d3a92093f07e88d8c4c48332de957f9c1b840361ea496ab4b3c0e5",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5A.blp",
+          "output": "textures/7fae965350cf2c5bfbe3.png",
+          "archive": "war3.mpq",
+          "sha256": "4e61eb9a97de2d4ea94b3558d1350da267b85514ee2e680eed9eac18420727a6",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust3x.blp",
+          "output": "textures/9fc62275a1a2fb19bde8.png",
+          "archive": "War3x.mpq",
+          "sha256": "31ad76beabea1edcf55dafda4d65ae7dad747354c99634b0d35aa1f88e540c69",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            172
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h03U.png",
+      "imageSha256": "33be64faed490215c9ae97e7d7a24d686bb147f248391f9c4037b5dc054cd9b9",
+      "pixels": {
+        "coverage": 0.38842881944444446,
+        "bounds": [
+          65,
+          173,
+          575,
+          633
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 633,
+        "angle": -25,
+        "elevation": 22,
+        "padding": 1,
+        "omittedParticleEmitters": 8
+      }
+    },
+    {
+      "towerId": "n02F",
+      "towerName": "人马塔",
+      "ordinal": 12,
+      "unitUi": {
+        "unitUIID": "n02F",
+        "name": "custom_n02F",
+        "armor": "Stone",
+        "blend": "0.15",
+        "blue": "255",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\creeps\\CentaurKhan\\CentaurKhan.mdl",
+        "green": "255",
+        "modelScale": "1.4",
+        "nbmmIcon": "1",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.5",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Wendigo",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\creeps\\CentaurKhan\\CentaurKhan.mdx",
+        "output": "n02F.mdx",
+        "archive": "war3.mpq",
+        "sha256": "ecf90c7f53f2bb283a8ad236c0794a9c107d9ded3d9ef5e8cd8aa8ca6cd2a851"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\CentaurKhan\\CentaurKhan.blp",
+          "output": "textures/e7313f8d6cfaf6b20bf3.png",
+          "archive": "war3.mpq",
+          "sha256": "fdc3023b47491b3fb13ea2403812b1b51b0ae621f6f2de216c8cbb6ff3c6639e",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "n02F.png",
+      "imageSha256": "8c6e363808c0be0a92058b36c14da0ccdbfc431fddaff10eda9ac9d87f9f41cf",
+      "pixels": {
+        "coverage": 0.16731119791666665,
+        "bounds": [
+          168,
+          145,
+          471,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 1933,
+        "angle": -25,
+        "elevation": 22,
+        "padding": 1,
+        "omittedParticleEmitters": 0
+      }
+    },
+    {
+      "towerId": "h00Z",
+      "towerName": "神圣塔",
+      "ordinal": 13,
+      "unitUi": {
+        "unitUIID": "h00Z",
+        "name": "custom_h00Z",
+        "armor": "Wood",
+        "blend": "0.15",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\orc\\StasisTotem\\StasisTotem.mdl",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "SpiritWalker",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\orc\\StasisTotem\\StasisTotem.mdx",
+        "output": "h00Z.mdx",
+        "archive": "war3.mpq",
+        "sha256": "0cdc39b412c748d25dc93dfa7e8571612d2b675f692200d80e90983543a9663a"
+      },
+      "textures": [
+        {
+          "path": "Textures\\Wards1.blp",
+          "output": "textures/bd80a6f85fc78f324979.png",
+          "archive": "War3x.mpq",
+          "sha256": "4f2c9eb1e41c3d1e612bb84cb546bfe209b559d73328518b3cc1c78a7b2d2d01",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Shockwave4.blp",
+          "output": "textures/14a21409d87d8dd03d22.png",
+          "archive": "war3.mpq",
+          "sha256": "f614f923978935aef6a49d87e501337edd33bee4de0f6b7891613e123475396d",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Red_star3.blp",
+          "output": "textures/2494ba15a0f27044edfb.png",
+          "archive": "War3x.mpq",
+          "sha256": "2ca1787ccab6eab90c8f665bd23aac6e2194b828426a9be701d7f7dc43572993",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Red_star2.blp",
+          "output": "textures/3dd6fd94bf2141bfd0b9.png",
+          "archive": "War3x.mpq",
+          "sha256": "02a845639f7dfb8ae53b3498d84ba15acb273d3165bf1701d03f2bdc10ee9710",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Red_Glow2.blp",
+          "output": "textures/b913bb4074443fe40d7d.png",
+          "archive": "War3x.mpq",
+          "sha256": "a27bd78b60bd9d06f57976b33474dd492bf345d95ea6ded93beaf98cce6d907a",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Orc\\StasisTotem\\Zap3.blp",
+          "output": "textures/fdebc36955687ff26f41.png",
+          "archive": "war3.mpq",
+          "sha256": "8ad292d44303b240a9f35d4374921940d7214e7afcd8bd50f4e8aade8b775b2d",
+          "dimensions": [
+            128,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Zap1_Red.blp",
+          "output": "textures/da9da23328c49c918ef5.png",
+          "archive": "War3x.mpq",
+          "sha256": "e83dc23440cf013f520aaac16f2ed95fea8ca77c979de3814c2a8eef90e5c1bc",
+          "dimensions": [
+            128,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5A.blp",
+          "output": "textures/7fae965350cf2c5bfbe3.png",
+          "archive": "war3.mpq",
+          "sha256": "4e61eb9a97de2d4ea94b3558d1350da267b85514ee2e680eed9eac18420727a6",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Shockwave1.blp",
+          "output": "textures/cf005f9f2a466c92847d.png",
+          "archive": "War3x.mpq",
+          "sha256": "9082810e624b97bbaacd14e9e40e511cd84c19bb46549918c89c1bdcbe2fa7d0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h00Z.png",
+      "imageSha256": "d9f6d9d36036c7ed1ae1a44dc7ac9386ae922cbbff03591b152ace305a66e63f",
+      "pixels": {
+        "coverage": 0.06582248263888889,
+        "bounds": [
+          238,
+          146,
+          406,
+          609
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 3933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1.2544000000000002,
+        "omittedParticleEmitters": 4
+      }
+    },
+    {
+      "towerId": "h01Y",
+      "towerName": "弹跳塔",
+      "ordinal": 14,
+      "unitUi": {
+        "unitUIID": "h01Y",
+        "name": "custom_h01Y",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "buildingShadow": "ShadowGuardTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\human\\Priest\\Priest.mdl",
+        "green": "255",
+        "modelScale": "0.8",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Priest",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\Priest\\Priest.mdx",
+        "output": "h01Y.mdx",
+        "archive": "war3.mpq",
+        "sha256": "5d58a0f6bd9339934c6248ec3c05669968dcb3a0f2274fbc8ebe62142fc41db2"
+      },
+      "textures": [
+        {
+          "path": "Textures\\Priest.blp",
+          "output": "textures/26166f560a24cbe2a74f.png",
+          "archive": "war3.mpq",
+          "sha256": "dbeeb800b39064326f6b7c7f750d4e6838dd06086fef516cd166b20e12033b10",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Star_Dim.blp",
+          "output": "textures/d72aeeff9be82e901a41.png",
+          "archive": "War3x.mpq",
+          "sha256": "45d936c52a8e92240851fbfdb0f81444efdacf5656c0588115f93702575659ec",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h01Y.png",
+      "imageSha256": "e1fce083c1e3553b16da5f0ed309a7d761daac801cb7a04b7f752035b0338aec",
+      "pixels": {
+        "coverage": 0.1748654513888889,
+        "bounds": [
+          160,
+          146,
+          479,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 2100,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 1
+      }
+    },
+    {
+      "towerId": "n009",
+      "towerName": "魔幻塔",
+      "ordinal": 15,
+      "unitUi": {
+        "unitUIID": "n009",
+        "name": "custom_n009",
+        "armor": "Stone",
+        "blue": "255",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\human\\BloodElfSpellThief\\BloodElfSpellThief.mdl",
+        "green": "255",
+        "modelScale": "0.8",
+        "nbmmIcon": "1",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "SpellBreaker",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\BloodElfSpellThief\\BloodElfSpellThief.mdx",
+        "output": "n009.mdx",
+        "archive": "War3x.mpq",
+        "sha256": "1ed6c888b5870d1bff0000a28dd038aba67ff9bff969cd0718976303312b57a5"
+      },
+      "textures": [
+        {
+          "path": "Textures\\BloodElf-SpellThief.blp",
+          "output": "textures/56e1ed6c62e77fda3c75.png",
+          "archive": "War3x.mpq",
+          "sha256": "f9e6b78e4332a9a608eae5c60605da81c9716f03efe75338d4cc23a53d5c8b25",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\star5tga.blp",
+          "output": "textures/332a8cc973265621ff7a.png",
+          "archive": "War3x.mpq",
+          "sha256": "ddb78ebf4f589177fd47753572d38d28e4f83e17558fe8b5861073ba742250e7",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\GenericGlow64.blp",
+          "output": "textures/e2f8a6f6778598ea06c1.png",
+          "archive": "War3x.mpq",
+          "sha256": "e2d02637d2505a9486877fb96a1b0a427d6d21726b4353e0483f1452da791fef",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Red_Glow3.blp",
+          "output": "textures/7ab1751195c1b99ef480.png",
+          "archive": "War3x.mpq",
+          "sha256": "b05e048d80e56f51cd4741ce4c041b02bdc1fe8fd2eaf8f0aa8bd1d44683b64c",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Zap1_Red.blp",
+          "output": "textures/da9da23328c49c918ef5.png",
+          "archive": "War3x.mpq",
+          "sha256": "e83dc23440cf013f520aaac16f2ed95fea8ca77c979de3814c2a8eef90e5c1bc",
+          "dimensions": [
+            128,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Knife_spinningBlade.blp",
+          "output": "textures/b9c874db1a75b3e2d27d.png",
+          "archive": "War3x.mpq",
+          "sha256": "8af6a55adfcc3652abd340ed54d5387eab62edf12409e4b3d9a4683208faddf6",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "n009.png",
+      "imageSha256": "31b25f5f27fe11e9f8cefb3fb70afb296d676f2f750815280010cd101025e75d",
+      "pixels": {
+        "coverage": 0.21069661458333333,
+        "bounds": [
+          88,
+          146,
+          552,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 2100,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 1
+      }
+    },
+    {
+      "towerId": "n06N",
+      "towerName": "兽王塔",
+      "ordinal": 16,
+      "unitUi": {
+        "unitUIID": "n06N",
+        "name": "custom_n06N",
+        "armor": "Stone",
+        "blend": "0.15",
+        "blue": "255",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "Units\\Creeps\\Beastmaster\\Beastmaster.mdl",
+        "green": "255",
+        "modelScale": "1.1",
+        "nbmmIcon": "1",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.3",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Beastmaster",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "Units\\Creeps\\Beastmaster\\Beastmaster.mdx",
+        "output": "n06N.mdx",
+        "archive": "War3x.mpq",
+        "sha256": "81584858c90327571a53fbf0e74cf9c4fb671477001c49008fc3e429abf59031"
+      },
+      "textures": [
+        {
+          "path": "Textures\\BeastMaster.blp",
+          "output": "textures/2ec6eab565b3763a9fe7.png",
+          "archive": "War3x.mpq",
+          "sha256": "e717e948be93913d46bb9ac9ca6c43066f8bfbd827fb67226cf91889e2f7d575",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Glow_Dim.blp",
+          "output": "textures/f74674a48db9c585bba1.png",
+          "archive": "War3x.mpq",
+          "sha256": "a3ba0717b66a310f1732088b75a27aec55fda1de06a745bcc2877feb9b5033dc",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            0,
+            97
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "output": "textures/7a358ed40db45417020b.png",
+          "archive": "War3x.mpq",
+          "sha256": "0e07abf3289320564628e4359652e738c015cd7930d840b68e4d24b096ea88ea",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Star.blp",
+          "output": "textures/f11e67a6d9e3f522d20c.png",
+          "archive": "War3x.mpq",
+          "sha256": "c65f2035a7af47228da6d16a2320256559dafeccbfb5b195486ad0cbc2905ce2",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Glow3.blp",
+          "output": "textures/bf467ca6a0a2b3aa3026.png",
+          "archive": "War3x.mpq",
+          "sha256": "a1b87bb8c1cd66c4f01e4edc601b81f12b26ba314a37f3fceaba9fea0581b44b",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "n06N.png",
+      "imageSha256": "5037f150c07c81fbaeff64b547621ae10be1aa207be40cdf5f141b773aea5b84",
+      "pixels": {
+        "coverage": 0.27969618055555556,
+        "bounds": [
+          92,
+          145,
+          525,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 2433,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 4
+      }
+    },
+    {
+      "towerId": "n078",
+      "towerName": "原始指挥官",
+      "ordinal": 17,
+      "unitUi": {
+        "unitUIID": "n078",
+        "name": "custom_n078",
+        "armor": "Stone",
+        "blend": "0.15",
+        "blue": "255",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "units\\nightelf\\HeroKeeperoftheGrove\\HeroKeeperoftheGrove.mdl",
+        "green": "255",
+        "modelScale": "1.1",
+        "nbmmIcon": "1",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.3",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "HeroKeeperoftheGrove",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\nightelf\\HeroKeeperoftheGrove\\HeroKeeperoftheGrove.mdx",
+        "output": "n078.mdx",
+        "archive": "war3.mpq",
+        "sha256": "083265d4d7e0edc3f576f142ea9860d9ab9fcd6bc4354fafa6d610f734401894"
+      },
+      "textures": [
+        {
+          "path": "Textures\\Keeperofthegrove.blp",
+          "output": "textures/e57320eb29d67a52dac3.png",
+          "archive": "war3.mpq",
+          "sha256": "297687da98ba69ed658d3eb1c45f18ed14c61f5014a791d4fba84a6038c59930",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds32_anim.blp",
+          "output": "textures/0695050c51fe0e0b2905.png",
+          "archive": "war3.mpq",
+          "sha256": "a7cd6304a389def3ece20a7d57ebae7715a53419eb50c74c2537da66ac692a20",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\KeeperVines.blp",
+          "output": "textures/e9925177afc4f5c11e9e.png",
+          "archive": "war3.mpq",
+          "sha256": "81f11beeb804edf804edcdaa14c873458b95d69bcf7127b76d1b31a20aabef25",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Flare.blp",
+          "output": "textures/cae0ee2baf07459f83bd.png",
+          "archive": "war3.mpq",
+          "sha256": "c866d565f468b27c0bbcd06f0484d7f57c35d7aac2ccd58f0e84c818a3abdad2",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "n078.png",
+      "imageSha256": "703e8d318d847b4d05d7922ed1cbd3b0e85ee6f5385fb4433205456ea45ab787",
+      "pixels": {
+        "coverage": 0.11055338541666666,
+        "bounds": [
+          210,
+          144,
+          427,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 2267,
+        "angle": -25,
+        "elevation": 22,
+        "padding": 1,
+        "omittedParticleEmitters": 4
+      }
+    }
+  ]
+}

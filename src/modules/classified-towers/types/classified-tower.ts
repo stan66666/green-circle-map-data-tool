@@ -27,6 +27,7 @@ export interface ClassifiedTowerBodyLevel {
 }
 
 export interface ClassifiedTowerSkill {
+  sourceDetails?: string;
   key: string;
   name: string;
   scope: string;

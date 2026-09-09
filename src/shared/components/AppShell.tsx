@@ -1,11 +1,10 @@
-import type { ReactNode } from 'react';
-import { Activity, Clock3, Database, HardDrive, Maximize2, Minus, X } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Activity, BookOpen, Clock3, Cpu, Database, HardDrive, Maximize2, Minus, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 
 import { appRoutes, type RouteId } from '@/app/routes.js';
 import { useMapsStore } from '@/modules/maps/store/maps-store.js';
 import { formatMapModifiedAt } from '@/modules/maps/utils/map-display.js';
 import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
-import { TechnologyCommandLayer } from './TechnologyCommandLayer.js';
 import { ThemeMotionLayer } from './ThemeMotionLayer.js';
 
 interface AppShellProps {
@@ -19,10 +18,16 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
   const motionPreference = useInterfaceSettingsStore((state) => state.motionPreference);
   const summary = useMapsStore((state) => state.summary);
   const loading = useMapsStore((state) => state.loading);
+  const [navigationExpanded, setNavigationExpanded] = useState(false);
+  const [animeNavigationExpanded, setAnimeNavigationExpanded] = useState(true);
+  const isNavigationExpanded = theme === 'anime' ? animeNavigationExpanded : navigationExpanded;
   const latestMap = summary?.recentMaps[0];
   const activeLabel = appRoutes.find((route) => route.id === activeRoute)?.label ?? '数据仓库';
-  const dataRoutes = appRoutes.slice(0, 8);
+  const dataRoutes = theme === 'anime'
+    ? appRoutes.filter((route) => route.id === 'home' || route.id === 'maps')
+    : appRoutes.slice(0, 8);
   const utilityRoutes = appRoutes.slice(8);
+  const visibleRoutes = [...dataRoutes, ...utilityRoutes];
 
   const renderRoutes = (routes: typeof appRoutes) =>
     routes.map((route) => {
@@ -35,9 +40,12 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
           onClick={() => onNavigate(route.id)}
           type="button"
           aria-current={activeRoute === route.id ? 'page' : undefined}
+          aria-label={route.label}
+          title={route.label}
         >
           <Icon size={18} aria-hidden="true" />
           <span>{route.label}</span>
+          {theme === 'anime' && <small className="nav-chapter" aria-hidden="true">{String(visibleRoutes.indexOf(route) + 1).padStart(2, '0')}</small>}
           {activeRoute === route.id && <i aria-hidden="true" />}
         </button>
       );
@@ -48,20 +56,29 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
       className={`app-shell route-${activeRoute} theme-${theme}`}
       data-motion={motionPreference}
       data-theme={theme}
+      data-nav-expanded={isNavigationExpanded}
     >
       <aside className="sidebar">
         <div className="brand">
           <span className="brand-mark" aria-hidden="true">
-            <Database size={21} strokeWidth={2} />
+            {theme === 'anime' ? <BookOpen size={21} /> : theme === 'technology' ? <Cpu size={21} /> : <Database size={21} strokeWidth={2} />}
           </span>
           <span>
             <strong>绿色循环圈</strong>
-            <small>无聊的小工具</small>
+            <small>{theme === 'anime' ? '冒险资料簿' : '无聊的小工具'}</small>
           </span>
         </div>
 
-        <nav className="primary-nav" aria-label="主导航">
-          <span className="nav-section-label">数据仓库</span>
+        {theme !== 'minimal' && <button className="navigation-toggle" type="button" onClick={() => {
+          if (theme === 'anime') setAnimeNavigationExpanded((value) => !value);
+          else setNavigationExpanded((value) => !value);
+        }} aria-label={isNavigationExpanded ? '收起导航' : '展开导航'} aria-expanded={isNavigationExpanded} aria-controls="app-primary-nav" title={isNavigationExpanded ? '收起导航' : '展开导航'}>
+          {isNavigationExpanded ? <PanelLeftClose size={18} aria-hidden="true" /> : <PanelLeftOpen size={18} aria-hidden="true" />}
+          <span>{theme === 'anime' && !isNavigationExpanded ? '展开导航' : '收起导航'}</span>
+        </button>}
+
+        <nav id="app-primary-nav" className="primary-nav" aria-label="主导航">
+          <span className="nav-section-label">{theme === 'anime' ? '快捷导航' : '数据仓库'}</span>
           {renderRoutes(dataRoutes)}
           <span className="nav-section-label nav-section-secondary">系统工具</span>
           {renderRoutes(utilityRoutes)}
@@ -129,9 +146,6 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
             motionPreference={motionPreference}
             theme={theme}
           />
-          {theme === 'technology' && (
-            <TechnologyCommandLayer />
-          )}
           {children}
         </main>
       </div>

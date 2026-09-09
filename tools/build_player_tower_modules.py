@@ -2239,6 +2239,11 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
             source_lines.append(line_text)
 
     script_lines = script_text.splitlines()
+    for line_number, line in enumerate(script_lines, 1):
+        match = re.search(r"SetUnitAbilityLevelSwapped\((\$[0-9A-F]{8}),GetAttacker\(\),R2I\(GetUnitStateSwap\(UNIT_STATE_MANA,GetAttacker\(\)\)\)/(\d+)\)", line)
+        if match:
+            ability_id = int(match.group(1)[1:], 16).to_bytes(4, 'big').decode('ascii')
+            add(ability_id, "effect", f"攻击时按当前魔法值取整后除以{match.group(2)}的整数商设置技能等级；超出等级范围的引擎处理未验证", line_number)
 
     def raw_damage_amount(line: str) -> str:
         call_match = re.search(r"UnitDamage(TargetBJ|PointLoc)\((.*)\)", line)
@@ -3131,6 +3136,17 @@ def _actual_skill_source_refs(
     return refs
 
 
+def _button_state_resource_cost(tip: str) -> str:
+    """Keep toggle states together; a button cost is not an on-hit timing rule."""
+    states = []
+    for part in clean_player_text(tip).split("；"):
+        match = re.search(r"\[([^\]]+)\].*?(不消耗魔法|消耗(?:魔法)?\s*(\d+(?:\.\d+)?)点魔法)", part)
+        if not match:
+            return ""
+        states.append(f"{match.group(1)}：{match.group(3) or '0'}点魔法")
+    return "按钮说明（各状态）：" + "、".join(states) if len(states) > 1 else ""
+
+
 def _actual_skill_fields(
     ability_ids: list[str],
     source_lookup: dict[str, list[dict[str, Any]]],
@@ -3165,6 +3181,9 @@ def _actual_skill_fields(
         items = source_lookup.get(ability_id, [])
         source_items.extend(items)
         semantic_fields = _dynamic_script_rule_fields(items)
+        button_cost = _button_state_resource_cost(text_fields.get("tip", ""))
+        if button_cost:
+            semantic_fields["resource_cost"] = button_cost
         if description:
             text_semantics = _dynamic_script_rule_fields(
                 [{"dynamic_descriptions": [{"text": description}]}]
@@ -4335,6 +4354,10 @@ def build_modules(
             apply_fumo_family_summon_details(skills, fumo_family_details)
         if tower_id == "h06T":
             apply_prophet_soul_absorb_details(skills, prophet_soul_details)
+        for skill in skills:
+            cost = _button_state_resource_cost(ability_texts.get(skill["skill_key"], {}).get("tip", ""))
+            if cost:
+                skill.setdefault("detail_rows", []).append({"key": "button-state-cost", "label": "各状态魔法消耗", "value": cost})
         direct_only = profile.get("profile_kind") == "direct_hero_evidence_profile"
         direct_only_hero_tower_count += int(direct_only)
         related_name_count += sum(len(item.get("related_names") or []) for item in skills)
@@ -4433,6 +4456,21 @@ def build_modules(
             raw_skills=skills,
         )
         actual.setdefault("fields", {})["tower.type"] = "分类塔"
+        for profile_skill in structured["skills"]:
+            evidence_skill = next((item for item in actual["skills"] if item["skill_key"] == profile_skill["skill_key"]), None)
+            if not evidence_skill:
+                continue
+            rows = []
+            for ability in _ability_records(evidence_skill["fields"]):
+                damage = ability["actual_data"]["damage"]
+                if "来源冲突" in damage:
+                    for index, text in enumerate(damage.split("；")):
+                        rows.append({"key": f"{ability['ability_id']}-damage-{index}", "label": "伤害来源对照" + str(index + 1), "value": text})
+                effect = ability["actual_data"]["effect"]
+                if "整数商设置技能等级" in effect:
+                    rows.append({"key": f"{ability['ability_id']}-mana-level", "label": "技能等级变化", "value": effect})
+            if rows:
+                profile_skill.setdefault("detail_rows", []).extend(rows)
         actual_classified.append(actual)
 
     write_index(output_root / "英雄塔目录.md", "英雄塔目录", inventory["hero_towers"])

@@ -1,0 +1,9 @@
+{
+  "name": "growth-model-card-assets",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.185.1",
+    "war3-model": "4.0.1"
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "generatedAt": "2026-09-08T20:08:46.516569+00:00",
+  "scope": "latest-five-by-file-date",
+  "status": "PASS",
+  "olderMapsUnchanged": 12,
+  "versions": [
+    {
+      "version": "V8.8.2",
+      "mapId": "017fa366-23ee-4d51-9cfd-d238667d3cf1",
+      "fileModifiedAt": "2026-09-04T08:52:02.000Z",
+      "counts": {
+        "hero_towers": 35,
+        "growth_towers": 17,
+        "classified_towers": 51
+      },
+      "pets": {
+        "petCount": 14,
+        "merchantPetCount": 11,
+        "randomPetCount": 3,
+        "manualReviewCount": 3,
+        "associationLinkCount": 18,
+        "excludedUnitIds": [],
+        "excludedFrogAbilityIds": [],
+        "randomSkillBranchCount": 6,
+        "scriptEvidenceComplete": true
+      },
+      "costs": {
+        "A0N8": "按钮说明（各状态）：关闭：0点魔法、开启：2点魔法、2倍：3点魔法、3倍：4点魔法",
+        "A0N9": "按钮说明（各状态）：关闭：0点魔法、开启：3点魔法、2倍：6点魔法、3倍：9点魔法",
+        "A0NA": "按钮说明（各状态）：关闭：0点魔法、开启：1点魔法、加强：2点魔法、超强：3点魔法",
+        "A0NC": "按钮说明（各状态）：关闭：0点魔法、开启：6点魔法、加强：9点魔法、超强：12点魔法"
+      },
+      "classifiedDetails": {
+        "h00N": [
+          {
+            "key": "A03Q-damage-0",
+            "label": "伤害来源对照1",
+            "value": "地图对象：每秒600/2000/1000点"
+          },
+          {
+            "key": "A03Q-damage-1",
+            "label": "伤害来源对照2",
+            "value": "游戏内说明：每秒600/20000/5000点（来源冲突，需人工核对）"
+          }
+        ],
+        "h03T": [
+          {
+            "key": "A02V-damage-0",
+            "label": "伤害来源对照1",
+            "value": "地图对象：每秒1500/2000/2500/3000/3500/4000/4500/5000/5500/16500/36500点"
+          },
+          {
+            "key": "A02V-damage-1",
+            "label": "伤害来源对照2",
+            "value": "游戏内说明：每秒1500/2000/2500/3000/3500/4000/4500/5000/5500/10000/22000点（来源冲突，需人工核对）"
+          },
+          {
+            "key": "A02V-mana-level",
+            "label": "技能等级变化",
+            "value": "杀死敌人获得1点魔法；可使用增加魔法物品]；攻击时按当前魔法值取整后除以40的整数商设置技能等级；超出等级范围的引擎处理未验证"
+          }
+        ]
+      },
+      "rawUnchanged": true,
+      "monsterUnchanged": true
+    },
+    {
+      "version": "V8.8.1",
+      "mapId": "7961faf2-4336-4922-8a3f-540e8a8e1e68",
+      "fileModifiedAt": "2026-08-31T18:58:30.000Z",
+      "counts": {
+        "hero_towers": 35,
+        "growth_towers": 17,
+        "classified_towers": 51
+      },
+      "pets": {
+        "petCount": 14,
+        "merchantPetCount": 11,
+        "randomPetCount": 3,
+        "manualReviewCount": 3,
+        "associationLinkCount": 18,
+        "excludedUnitIds": [],
+        "excludedFrogAbilityIds": [],
+        "randomSkillBranchCount": 6,
+        "scriptEvidenceComplete": true
+      },
+      "costs": {
+        "A0N8": "按钮说明（各状态）：关闭：0点魔法、开启：2点魔法、2倍：3点魔法、3倍：4点魔法",
+        "A0N9": "按钮说明（各状态）：关闭：0点魔法、开启：3点魔法、2倍：6点魔法、3倍：9点魔法",
+        "A0NA": "按钮说明（各状态）：关闭：0点魔法、开启：1点魔法、加强：2点魔法、超强：3点魔法",
+        "A0NC": "按钮说明（各状态）：关闭：0点魔法、开启：6点魔法、加强：9点魔法、超强：12点魔法"
+      },
+      "classifiedDetails": {
+        "h00N": [
+          {
+            "key": "A03Q-damage-0",
+            "label": "伤害来源对照1",
+            "value": "地图对象：每秒600/2000/1000点"
+          },
+          {
+            "key": "A03Q-damage-1",
+            "label": "伤害来源对照2",
+            "value": "游戏内说明：每秒600/20000/5000点（来源冲突，需人工核对）"
+          }
+        ],
+        "h03T": [
+          {
+            "key": "A02V-damage-0",
+            "label": "伤害来源对照1",
+            "value": "地图对象：每秒1500/2000/2500/3000/3500/4000/4500/5000/5500/16500/36500点"
+          },
+          {
+            "key": "A02V-damage-1",
+            "label": "伤害来源对照2",
+            "value": "游戏内说明：每秒1500/2000/2500/3000/3500/4000/4500/5000/5500/10000/22000点（来源冲突，需人工核对）"
+          },
+          {
+            "key": "A02V-mana-level",
+            "label": "技能等级变化",
+            "value": "杀死敌人获得1点魔法；可使用增加魔法物品]；攻击时按当前魔法值取整后除以40的整数商设置技能等级；超出等级范围的引擎处理未验证"
+          }
+        ]
+      },
+      "rawUnchanged": true,
+      "monsterUnchanged": true
+    },
+    {
+      "version": "V8.7.9",
+      "mapId": "5af54bd3-b387-4ed6-982d-5cc1d3e5d355",
+      "fileModifiedAt": "2026-08-03T13:10:52.000Z",
+      "counts": {
+        "hero_towers": 35,
+        "growth_towers": 17,
+        "classified_towers": 51
+      },
+      "pets": {
+        "petCount": 14,
+        "merchantPetCount": 11,
+        "randomPetCount": 3,
+        "manualReviewCount": 3,
+        "associationLinkCount": 18,
+        "excludedUnitIds": [],
+        "excludedFrogAbilityIds": [],
+        "randomSkillBranchCount": 6,
+        "scriptEvidenceComplete": true
+      },
+      "costs": {
+        "A0N8": "按钮说明（各状态）：关闭：0点魔法、开启：2点魔法、2倍：3点魔法、3倍：4点魔法",
+        "A0N9": "按钮说明（各状态）：关闭：0点魔法、开启：3点魔法、2倍：6点魔法、3倍：9点魔法",
+        "A0NA": "按钮说明（各状态）：关闭：0点魔法、开启：1点魔法、加强：2点魔法、超强：3点魔法",
+        "A0NC": "按钮说明（各状态）：关闭：0点魔法、开启：6点魔法、加强：9点魔法、超强：12点魔法"
+      },
+      "classifiedDetails": {
+        "h00N": [
+          {
+            "key": "A03Q-damage-0",
+            "label": "伤害来源对照1",
+            "value": "地图对象：每秒600/2000/1000点"
+          },
+          {
+            "key": "A03Q-damage-1",
+            "label": "伤害来源对照2",
+            "value": "游戏内说明：每秒600/20000/5000点（来源冲突，需人工核对）"
+          }
+        ],
+        "h03T": [
+          {
+            "key": "A02V-damage-0",
+            "label": "伤害来源对照1",
+            "value": "地图对象：每秒1500/2000/2500/3000/3500/4000/4500/5000/5500/16500/36500点"
+          },
+          {
+            "key": "A02V-damage-1",
+            "label": "伤害来源对照2",
+            "value": "游戏内说明：每秒1500/2000/2500/3000/3500/4000/4500/5000/5500/10000/22000点（来源冲突，需人工核对）"
+          },
+          {
+            "key": "A02V-mana-level",
+            "label": "技能等级变化",
+            "value": "杀死敌人获得1点魔法；可使用增加魔法物品]；攻击时按当前魔法值取整后除以40的整数商设置技能等级；超出等级范围的引擎处理未验证"
+          }
+        ]
+      },
+      "rawUnchanged": true,
+      "monsterUnchanged": true
+    },
+    {
+      "version": "V8.7.8",
+      "mapId": "819987a4-bede-4d98-b56d-75c2f149c7f0",
+      "fileModifiedAt": "2026-08-02T13:49:36.000Z",
+      "counts": {
+        "hero_towers": 35,
+        "growth_towers": 17,
+        "classified_towers": 51
+      },
+      "pets": {
+        "petCount": 14,
+        "merchantPetCount": 11,
+        "randomPetCount": 3,
+        "manualReviewCount": 3,
+        "associationLinkCount": 18,
+        "excludedUnitIds": [],
+        "excludedFrogAbilityIds": [],
+        "randomSkillBranchCount": 6,
+        "scriptEvidenceComplete": true
+      },
+      "costs": {
+        "A0N8": "按钮说明（各状态）：关闭：0点魔法、开启：2点魔法、2倍：3点魔法、3倍：4点魔法",
+        "A0N9": "按钮说明（各状态）：关闭：0点魔法、开启：3点魔法、2倍：6点魔法、3倍：9点魔法",
+        "A0NA": "按钮说明（各状态）：关闭：0点魔法、开启：1点魔法、加强：2点魔法、超强：3点魔法",
+        "A0NC": "按钮说明（各状态）：关闭：0点魔法、开启：6点魔法、加强：9点魔法、超强：12点魔法"
+      },
+      "classifiedDetails": {
+        "h00N": [
+          {
+            "key": "A03Q-damage-0",
+            "label": "伤害来源对照1",
+            "value": "地图对象：每秒600/2000/1000点"
+          },
+          {
+            "key": "A03Q-damage-1",
+            "label": "伤害来源对照2",
+            "value": "游戏内说明：每秒600/20000/5000点（来源冲突，需人工核对）"
+          }
+        ],
+        "h03T": [
+          {
+            "key": "A02V-damage-0",
+            "label": "伤害来源对照1",
+            "value": "地图对象：每秒1500/2000/2500/3000/3500/4000/4500/5000/5500/16500/36500点"
+          },
+          {
+            "key": "A02V-damage-1",
+            "label": "伤害来源对照2",
+            "value": "游戏内说明：每秒1500/2000/2500/3000/3500/4000/4500/5000/5500/10000/22000点（来源冲突，需人工核对）"
+          },
+          {
+            "key": "A02V-mana-level",
+            "label": "技能等级变化",
+            "value": "杀死敌人获得1点魔法；可使用增加魔法物品]；攻击时按当前魔法值取整后除以40的整数商设置技能等级；超出等级范围的引擎处理未验证"
+          }
+        ]
+      },
+      "rawUnchanged": true,
+      "monsterUnchanged": true
+    },
+    {
+      "version": "V8.7.7",
+      "mapId": "f209a262-4f72-4c9b-b7f4-75af2a9c8036",
+      "fileModifiedAt": "2026-08-01T13:30:00.000Z",
+      "counts": {
+        "hero_towers": 35,
+        "growth_towers": 17,
+        "classified_towers": 51
+      },
+      "pets": {
+        "petCount": 14,
+        "merchantPetCount": 11,
+        "randomPetCount": 3,
+        "manualReviewCount": 3,
+        "associationLinkCount": 18,
+        "excludedUnitIds": [],
+        "excludedFrogAbilityIds": [],
+        "randomSkillBranchCount": 6,
+        "scriptEvidenceComplete": true
+      },
+      "costs": {
+        "A0N8": "按钮说明（各状态）：关闭：0点魔法、开启：2点魔法、2倍：3点魔法、3倍：4点魔法",
+        "A0N9": "按钮说明（各状态）：关闭：0点魔法、开启：3点魔法、2倍：6点魔法、3倍：9点魔法",
+        "A0NA": "按钮说明（各状态）：关闭：0点魔法、开启：1点魔法、加强：2点魔法、超强：3点魔法",
+        "A0NC": "按钮说明（各状态）：关闭：0点魔法、开启：6点魔法、加强：9点魔法、超强：12点魔法"
+      },
+      "classifiedDetails": {
+        "h00N": [
+          {
+            "key": "A03Q-damage-0",
+            "label": "伤害来源对照1",
+            "value": "地图对象：每秒600/2000/1000点"
+          },
+          {
+            "key": "A03Q-damage-1",
+            "label": "伤害来源对照2",
+            "value": "游戏内说明：每秒600/20000/5000点（来源冲突，需人工核对）"
+          }
+        ],
+        "h03T": [
+          {
+            "key": "A02V-damage-0",
+            "label": "伤害来源对照1",
+            "value": "地图对象：每秒1500/2000/2500/3000/3500/4000/4500/5000/5500/16500/36500点"
+          },
+          {
+            "key": "A02V-damage-1",
+            "label": "伤害来源对照2",
+            "value": "游戏内说明：每秒1500/2000/2500/3000/3500/4000/4500/5000/5500/10000/22000点（来源冲突，需人工核对）"
+          },
+          {
+            "key": "A02V-mana-level",
+            "label": "技能等级变化",
+            "value": "杀死敌人获得1点魔法；可使用增加魔法物品]；攻击时按当前魔法值取整后除以40的整数商设置技能等级；超出等级范围的引擎处理未验证"
+          }
+        ]
+      },
+      "rawUnchanged": true,
+      "monsterUnchanged": true
+    }
+  ]
+}

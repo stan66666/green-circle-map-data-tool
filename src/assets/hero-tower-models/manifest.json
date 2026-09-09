@@ -1,0 +1,6256 @@
+{
+  "schemaVersion": 1,
+  "category": "hero",
+  "mapFile": "qcloud_20195651.w3x",
+  "mapSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+  "unitUiSha256": "527ef405445694b9ad36bb68fe9e5a60933222329a3dd8d0a0e6d563d8e64c45",
+  "imageSize": [
+    640,
+    720
+  ],
+  "parser": "war3-model 4.0.1",
+  "renderer": "Three.js 0.185.1",
+  "teamColor": 2,
+  "notes": [
+    "Original base models and textures; illustration lighting and framing.",
+    "Static standing poses. Particle emitters and map-triggered attachments are not reproduced.",
+    "Not an automatic map-model synchronizer. Unknown tower IDs have no substitute model."
+  ],
+  "records": [
+    {
+      "towerId": "h08O",
+      "towerName": "地狱火",
+      "ordinal": 1,
+      "unitUi": {
+        "unitUIID": "h08O",
+        "name": "custom_h08O",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Infernal",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\demon\\Infernal\\Infernal.mdx",
+        "output": "h08O.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNInfernal.blp",
+          "mapTowerName": "地狱火",
+          "mapShellModel": "_",
+          "baseUnitId": "ninf",
+          "baseUnitName": "地狱火",
+          "baseUnitSound": "Infernal",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "ninf",
+              "baseUnitName": "地狱火",
+              "model": "units\\demon\\Infernal\\Infernal"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "ad5e6b49e0213278580c5e68aaafde32e517664281a920f60e0fe0a597574e31"
+      },
+      "textures": [
+        {
+          "path": "units\\Demon\\Infernal\\Infernal.blp",
+          "output": "textures/313c08b7275ad3068e91.png",
+          "archive": "war3.mpq",
+          "sha256": "bc3c0f046bda0f00b4218351e59680d0b29257693b462656c46a7236337f33da",
+          "dimensions": [
+            128,
+            256
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\clouds_anim1_bw.blp",
+          "output": "textures/3dec460b5dd3df8f47ba.png",
+          "archive": "War3Patch.mpq",
+          "sha256": "7d889dbb04f983d57ded2e6edaacd0fad5734feca7ba9e46d21bfc8f6110f239",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+          "output": "textures/80aed13b9e2c0590db72.png",
+          "archive": "war3.mpq",
+          "sha256": "6ce87e14a5f129cf390531660803694f13e44fc25dba05ff2853c7a622f0fc56",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Star.blp",
+          "output": "textures/f11e67a6d9e3f522d20c.png",
+          "archive": "War3x.mpq",
+          "sha256": "c65f2035a7af47228da6d16a2320256559dafeccbfb5b195486ad0cbc2905ce2",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8Grey.blp",
+          "output": "textures/4974c01b635dee886181.png",
+          "archive": "war3.mpq",
+          "sha256": "773bef1c2330695c4362dc0768df756533d0ac829f46a075bbc3e5cca7966268",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h08O.png",
+      "imageSha256": "8d9c89772607a924db524626a6adae7e1785c59c22791a08701d5366fb4b4e71",
+      "pixels": {
+        "coverage": 0.26677083333333335,
+        "bounds": [
+          69,
+          140,
+          571,
+          662
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 633,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 6
+      }
+    },
+    {
+      "towerId": "h098",
+      "towerName": "巨人",
+      "ordinal": 2,
+      "unitUi": {
+        "unitUIID": "h098",
+        "name": "custom_h098",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ObsidianDestroyer",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\creeps\\Ogre\\Ogre.mdx",
+        "output": "h098.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNOgre.blp",
+          "mapTowerName": "巨人",
+          "mapShellModel": "_",
+          "baseUnitId": "nogm",
+          "baseUnitName": "食人鬼拳手",
+          "baseUnitSound": "Ogre",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "nogm",
+              "baseUnitName": "食人鬼拳手",
+              "model": "units\\creeps\\Ogre\\Ogre"
+            },
+            {
+              "baseUnitId": "nogr",
+              "baseUnitName": "食人鬼战士",
+              "model": "units\\creeps\\Ogre\\Ogre"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "1f9923abb3f0fbe90baa126b2ebc7cb8e6acd0fa7b68deb9b52ed5f0345fd571"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\Ogre\\Ogre.blp",
+          "output": "textures/351839620d26cd741038.png",
+          "archive": "war3.mpq",
+          "sha256": "ab73a80f2e2f556901a31ad578538f45d2383401d0c0bc3526c06fc764944a46",
+          "dimensions": [
+            512,
+            256
+          ],
+          "alphaExtrema": [
+            13,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\star4.blp",
+          "output": "textures/e828e394e50e5b0c11d1.png",
+          "archive": "War3x.mpq",
+          "sha256": "226e4006f97c3a0e282eff2cd44c0336c541cf2f15e88ecfc3062c19ac6fe51b",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h098.png",
+      "imageSha256": "87477b2005143231ce2821a585af91b580645109536520c26a515f4c1331872d",
+      "pixels": {
+        "coverage": 0.28139539930555557,
+        "bounds": [
+          124,
+          144,
+          515,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 2
+      }
+    },
+    {
+      "towerId": "h073",
+      "towerName": "凤凰",
+      "ordinal": 3,
+      "unitUi": {
+        "unitUIID": "h073",
+        "name": "custom_h073",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\phoenix\\phoenix.mdx",
+        "output": "h073.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNMarkOfFire.blp",
+          "mapTowerName": "凤凰",
+          "mapShellModel": "_",
+          "baseUnitId": "hphx",
+          "baseUnitName": "火凤凰",
+          "baseUnitSound": "Phoenix",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "hphx",
+              "baseUnitName": "火凤凰",
+              "model": "units\\human\\phoenix\\phoenix"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "1b8241c8af7af53492d1a96acef1a86a2c378e0dbeb5e20d1c731fbeed009a07"
+      },
+      "textures": [
+        {
+          "path": "units\\Human\\Phoenix\\Phoenix2.blp",
+          "output": "textures/eca1250f22c68ab1a37a.png",
+          "archive": "War3x.mpq",
+          "sha256": "b1a6bd8cd04bef1ae5ce20de1bbe89c9f38eadf61762b472bee5d1e34784e11d",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Glow3.blp",
+          "output": "textures/bf467ca6a0a2b3aa3026.png",
+          "archive": "War3x.mpq",
+          "sha256": "a1b87bb8c1cd66c4f01e4edc601b81f12b26ba314a37f3fceaba9fea0581b44b",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Human\\Phoenix\\RibbonNE1_Red.blp",
+          "output": "textures/5eb15de664469b975d24.png",
+          "archive": "War3x.mpq",
+          "sha256": "415fe9bf99a531673b50e47d17e9b1c72e1c912280dc2a3070f64aa2b256c2da",
+          "dimensions": [
+            64,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Glow2.blp",
+          "output": "textures/41886464c06ac874fd52.png",
+          "archive": "War3x.mpq",
+          "sha256": "1a72b5e392268349a3eab060b3203f4307ea950b16d02a92aa7c0a4a2cd4eb0a",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Shockwave1.blp",
+          "output": "textures/cf005f9f2a466c92847d.png",
+          "archive": "War3x.mpq",
+          "sha256": "9082810e624b97bbaacd14e9e40e511cd84c19bb46549918c89c1bdcbe2fa7d0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Red_star2.blp",
+          "output": "textures/3dd6fd94bf2141bfd0b9.png",
+          "archive": "War3x.mpq",
+          "sha256": "02a845639f7dfb8ae53b3498d84ba15acb273d3165bf1701d03f2bdc10ee9710",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Flame4.blp",
+          "output": "textures/8c6ff44c7db8d6ce42b2.png",
+          "archive": "War3x.mpq",
+          "sha256": "26df51c4809a1d89511cef95064802745292070a38a8d2486fc6fbc3383d0f92",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Human\\Phoenix\\TeleportTarget.blp",
+          "output": "textures/d9ce9fb49bd0ea8443b6.png",
+          "archive": "War3x.mpq",
+          "sha256": "3086a7e8faf5c0a72566cca7be8996dfc7dea724511c2575c51e621a5eedccff",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            254
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Human\\Phoenix\\Egg1.blp",
+          "output": "textures/455503c2fba4d27ed576.png",
+          "archive": "War3x.mpq",
+          "sha256": "6552120d77a2e3a71d8fa9d1f996aa32965ec3fbc1c5eafe4f7d2e4ce78f6b66",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Red_Glow3.blp",
+          "output": "textures/7ab1751195c1b99ef480.png",
+          "archive": "War3x.mpq",
+          "sha256": "b05e048d80e56f51cd4741ce4c041b02bdc1fe8fd2eaf8f0aa8bd1d44683b64c",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h073.png",
+      "imageSha256": "56faed63586a419dfd6dba7b1ec2fa5666831e0c8238d5d53136d964b60b9067",
+      "pixels": {
+        "coverage": 0.13754774305555556,
+        "bounds": [
+          61,
+          191,
+          570,
+          566
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 767,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 12
+      }
+    },
+    {
+      "towerId": "h097",
+      "towerName": "月之女神",
+      "ordinal": 4,
+      "unitUi": {
+        "unitUIID": "h097",
+        "name": "custom_h097",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ObsidianDestroyer",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\nightelf\\HeroMoonPriestess\\HeroMoonPriestess.mdx",
+        "output": "h097.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNPriestessOfTheMoon.blp",
+          "mapTowerName": "月之女神",
+          "mapShellModel": "_",
+          "baseUnitId": "Emoo",
+          "baseUnitName": "月之女祭司",
+          "baseUnitSound": "HeroMoonPriestess",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "Emoo",
+              "baseUnitName": "月之女祭司",
+              "model": "units\\nightelf\\HeroMoonPriestess\\HeroMoonPriestess"
+            },
+            {
+              "baseUnitId": "Etyr",
+              "baseUnitName": "月之女祭司",
+              "model": "units\\nightelf\\HeroMoonPriestess\\HeroMoonPriestess"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "49c6363736dcf60e9f191811178304cbb613d164abecb9f96df618550c96391d"
+      },
+      "textures": [
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\NightElf\\HeroMoonPriestess\\PriestessOfTheMoon.blp",
+          "output": "textures/c582d1292f025c7914d3.png",
+          "archive": "war3.mpq",
+          "sha256": "018a1381225ead0fd8f15cde892d4497b18c7e21f4933230208d9fe12788433d",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h097.png",
+      "imageSha256": "88a2d8f93dc14878988a78df0969d8d702ef5eaaf56ca036fc08d97ecd2c2d9c",
+      "pixels": {
+        "coverage": 0.20182508680555555,
+        "bounds": [
+          155,
+          146,
+          495,
+          659
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 0
+      }
+    },
+    {
+      "towerId": "h093",
+      "towerName": "龙鹰",
+      "ordinal": 5,
+      "unitUi": {
+        "unitUIID": "h093",
+        "name": "custom_h093",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ObsidianDestroyer",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\creeps\\WindSerpent\\WindSerpent.mdx",
+        "output": "h093.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "exact-name-among-icon-matches",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNDragonHawk.blp",
+          "mapTowerName": "龙鹰",
+          "mapShellModel": "_",
+          "baseUnitId": "nws1",
+          "baseUnitName": "龙鹰",
+          "baseUnitSound": "DragonHawk",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "nws1",
+              "baseUnitName": "龙鹰",
+              "model": "units\\creeps\\WindSerpent\\WindSerpent"
+            },
+            {
+              "baseUnitId": "hdhw",
+              "baseUnitName": "龙鹰骑士",
+              "model": "units\\human\\BloodElfDragonHawk\\BloodElfDragonHawk"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "4c18f06317ca0c36044732a1bbdf6c26cb46fa4cde9d95690bc8b8753089b209"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\WindSerpent\\Dragonhawk.blp",
+          "output": "textures/4bc990166255ec4b8d6f.png",
+          "archive": "war3.mpq",
+          "sha256": "ed1f0457818741cb54cc7e07f6abb820c1f3cea7af361af42a7c4e82b17e20b5",
+          "dimensions": [
+            512,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Blue_Star2.blp",
+          "output": "textures/970d875f513e690cdab3.png",
+          "archive": "War3x.mpq",
+          "sha256": "977ffdfed2e71d279e017bf87b628bb18b3060515ef74b081e184a8c8aa0e429",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h093.png",
+      "imageSha256": "9c8a96d5fad91d6aa79d88e84160eb07bdec96361f605e6f5038b630e7e73627",
+      "pixels": {
+        "coverage": 0.18837022569444445,
+        "bounds": [
+          71,
+          148,
+          544,
+          582
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 767,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 6
+      }
+    },
+    {
+      "towerId": "h08B",
+      "towerName": "巨魔召唤师",
+      "ordinal": 6,
+      "unitUi": {
+        "unitUIID": "h08B",
+        "name": "custom_h08B",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\orc\\HeadHunter\\HeadHunter.mdx",
+        "output": "h08B.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNHeadHunterBerserker.blp",
+          "mapTowerName": "巨魔召唤师",
+          "mapShellModel": "_",
+          "baseUnitId": "otbk",
+          "baseUnitName": "巨魔狂暴战士",
+          "baseUnitSound": "HeadHunter",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "otbk",
+              "baseUnitName": "巨魔狂暴战士",
+              "model": "units\\orc\\HeadHunter\\HeadHunter"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "2321f285e5f398f5861ea3a43531721ff29606797cb778747f6a4030a2ca1749"
+      },
+      "textures": [
+        {
+          "path": "Textures\\Headhunter.blp",
+          "output": "textures/5807d440e05b8eade10c.png",
+          "archive": "War3x.mpq",
+          "sha256": "d942872e79c9849139717c68f195bff0bb6c836daf39a061ba8c137f3de98ac3",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Orc\\HeadHunter\\OrcBloodTailParticle0.blp",
+          "output": "textures/215b87ecfd5966ff6025.png",
+          "archive": "war3.mpq",
+          "sha256": "7e381ce866f7487d8378bdf80f55b80e54238f2a9242c7951c0ee477244164cd",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Orc\\HeadHunter\\OrcBloodTailParticle3.blp",
+          "output": "textures/2b3b6dda9002528e412a.png",
+          "archive": "War3x.mpq",
+          "sha256": "dd4c8089dcc950b3163db7d8572008eb9e78b6e3d34e015313b237eabe310368",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Orc\\HeadHunter\\OrcBloodTailParticle1.blp",
+          "output": "textures/81ef4526e416e303d579.png",
+          "archive": "War3x.mpq",
+          "sha256": "8bcc63e2d04ec0e4e7e761862f94af2b2c747d4b164165963e8a54f762e3e5ce",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Orc\\HeadHunter\\OrcBloodTailParticle2.blp",
+          "output": "textures/9d3cf146ed693792cae7.png",
+          "archive": "War3x.mpq",
+          "sha256": "b2a22fd40d58fcd54384809a2aa69708ad5bfca1b824a04d87ad6aee7cf3cdfa",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h08B.png",
+      "imageSha256": "ff12640ec7a45323367da63777f25c5adf17179939739fb58b72660b39d2a2a5",
+      "pixels": {
+        "coverage": 0.16024088541666667,
+        "bounds": [
+          100,
+          144,
+          540,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 4367,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 4
+      }
+    },
+    {
+      "towerId": "h07P",
+      "towerName": "大法师",
+      "ordinal": 7,
+      "unitUi": {
+        "unitUIID": "h07P",
+        "name": "custom_h07P",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "Abilities\\Spells\\Undead\\UndeadMine\\UndeadMineCircle.mdl",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\HeroArchMage\\HeroArchMage.mdx",
+        "output": "h07P.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNHeroArchMage.blp",
+          "mapTowerName": "大法师",
+          "mapShellModel": "Abilities\\Spells\\Undead\\UndeadMine\\UndeadMineCircle.mdl",
+          "baseUnitId": "Hamg",
+          "baseUnitName": "大魔法师",
+          "baseUnitSound": "HeroArchMage",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "Hamg",
+              "baseUnitName": "大魔法师",
+              "model": "units\\human\\HeroArchMage\\HeroArchMage"
+            },
+            {
+              "baseUnitId": "Hant",
+              "baseUnitName": "大魔法师",
+              "model": "units\\human\\HeroArchMage\\HeroArchMage"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "693d6a438cbe7620227e4bf1fb4b772cb956038d72efadeb025593f2b530baea"
+      },
+      "textures": [
+        {
+          "path": "units\\Human\\HeroArchMage\\HeroArchmage.blp",
+          "output": "textures/35e27f697816796337f6.png",
+          "archive": "war3.mpq",
+          "sha256": "5f703a1150912615ef0fcd9f4543acf55c87c3a2755a6306830244144c1c66eb",
+          "dimensions": [
+            512,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+          "output": "textures/80aed13b9e2c0590db72.png",
+          "archive": "war3.mpq",
+          "sha256": "6ce87e14a5f129cf390531660803694f13e44fc25dba05ff2853c7a622f0fc56",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust3x.blp",
+          "output": "textures/9fc62275a1a2fb19bde8.png",
+          "archive": "War3x.mpq",
+          "sha256": "31ad76beabea1edcf55dafda4d65ae7dad747354c99634b0d35aa1f88e540c69",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            172
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h07P.png",
+      "imageSha256": "97c801939ff4e05436681905d2d96b29cc860ce515669d4fae30467980e8f6bc",
+      "pixels": {
+        "coverage": 0.15786024305555554,
+        "bounds": [
+          151,
+          144,
+          488,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand 1",
+        "frame": 2400,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 3
+      }
+    },
+    {
+      "towerId": "h086",
+      "towerName": "狗头人觉醒者",
+      "ordinal": 8,
+      "unitUi": {
+        "unitUIID": "h086",
+        "name": "custom_h086",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\creeps\\KoboldGeomancer\\KoboldGeomancer.mdx",
+        "output": "h086.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNKoboldGeomancer.blp",
+          "mapTowerName": "狗头人觉醒者",
+          "mapShellModel": "_",
+          "baseUnitId": "nkog",
+          "baseUnitName": "狗头人占卜者",
+          "baseUnitSound": "Kobold",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "nkog",
+              "baseUnitName": "狗头人占卜者",
+              "model": "units\\creeps\\KoboldGeomancer\\KoboldGeomancer"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "ca5b4f327c6255ab7f99f6818f1cc6fdcba3713d357cd7fdbd83bbd379a8315a"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\KoboldGeomancer\\KoboldGeomancer.blp",
+          "output": "textures/56869a68a2bfb1280594.png",
+          "archive": "War3x.mpq",
+          "sha256": "86c575b0b9835570db607f068555622a257cfa25d0b1c9a82d57ec6d8bd70f8e",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "output": "textures/7a358ed40db45417020b.png",
+          "archive": "War3x.mpq",
+          "sha256": "0e07abf3289320564628e4359652e738c015cd7930d840b68e4d24b096ea88ea",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h086.png",
+      "imageSha256": "9ad227066e5d1e90a97871140ac9562a35260676d8fc7dec7299c6d2406b3997",
+      "pixels": {
+        "coverage": 0.1711697048611111,
+        "bounds": [
+          70,
+          216,
+          569,
+          590
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand -1",
+        "frame": 833,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 1
+      }
+    },
+    {
+      "towerId": "h072",
+      "towerName": "虫",
+      "ordinal": 9,
+      "unitUi": {
+        "unitUIID": "h072",
+        "name": "custom_h072",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\undead\\HeroCryptLord\\HeroCryptLord.mdx",
+        "output": "h072.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "ranked-icon-inference",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNHeroCryptLord.blp",
+          "mapTowerName": "虫",
+          "mapShellModel": "_",
+          "baseUnitId": "Ucrl",
+          "baseUnitName": "地穴领主",
+          "baseUnitSound": "HeroCryptLord",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "Ucrl",
+              "baseUnitName": "地穴领主",
+              "model": "units\\undead\\HeroCryptLord\\HeroCryptLord"
+            },
+            {
+              "baseUnitId": "Uanb",
+              "baseUnitName": "地穴领主",
+              "model": "units\\undead\\Anubarak\\Anubarak"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "43ab6e3ebd6d31b2702b7e4c0ffcd3aa663a9512af46856c61cf0c3e2a86f750"
+      },
+      "textures": [
+        {
+          "path": "Textures\\HeroCryptLord.blp",
+          "output": "textures/c703081ad9966a48ca1b.png",
+          "archive": "War3x.mpq",
+          "sha256": "4b0415ef6ee0c1a39a257791d89e18d352c726f9ea11230dd4350ab1e4cebe8e",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\Splats\\ThornyShieldUberSplat.blp",
+          "output": "textures/219c165fb77d7961a1cc.png",
+          "archive": "War3x.mpq",
+          "sha256": "13250f5cbd76d3c90f58c974a5906764ddc185983faff82b7aa199d141a13f2d",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5A.blp",
+          "output": "textures/7fae965350cf2c5bfbe3.png",
+          "archive": "war3.mpq",
+          "sha256": "4e61eb9a97de2d4ea94b3558d1350da267b85514ee2e680eed9eac18420727a6",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h072.png",
+      "imageSha256": "b0192321ef04c11d15cdae1eb35941fe6b3e47f355897730fae3e0f36d058435",
+      "pixels": {
+        "coverage": 0.26799913194444447,
+        "bounds": [
+          64,
+          177,
+          575,
+          625
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 3833,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 7
+      }
+    },
+    {
+      "towerId": "h06T",
+      "towerName": "先知",
+      "ordinal": 10,
+      "unitUi": {
+        "unitUIID": "h06T",
+        "name": "custom_h06T",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\orc\\HeroFarSeer\\HeroFarSeer.mdx",
+        "output": "h06T.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNHeroFarseer.blp",
+          "mapTowerName": "先知",
+          "mapShellModel": "_",
+          "baseUnitId": "Ofar",
+          "baseUnitName": "先知",
+          "baseUnitSound": "HeroFarSeer",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "Ofar",
+              "baseUnitName": "先知",
+              "model": "units\\orc\\HeroFarSeer\\HeroFarSeer"
+            },
+            {
+              "baseUnitId": "Odrt",
+              "baseUnitName": "先知",
+              "model": "units\\orc\\HeroFarSeer\\HeroFarSeer"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "0bf7835ff83342689702f71ec35dfb6fa0fcb4e71f4215bfae11d0b8b4120097"
+      },
+      "textures": [
+        {
+          "path": "units\\Orc\\HeroFarseer\\HeroFarseer.blp",
+          "output": "textures/bddef3edb85f9e803c14.png",
+          "archive": "war3.mpq",
+          "sha256": "2613ac74f6a4455b5032f951b89462e3ca1a4c9c314e1651af6d7ba184216ef3",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\LightningBall.blp",
+          "output": "textures/49278a455ea2e03320ac.png",
+          "archive": "War3x.mpq",
+          "sha256": "5c5598e31a3df29691e736c2966f4f581f9b9ff3f1c547c7a5e0c26d6ca351f7",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust3x.blp",
+          "output": "textures/9fc62275a1a2fb19bde8.png",
+          "archive": "War3x.mpq",
+          "sha256": "31ad76beabea1edcf55dafda4d65ae7dad747354c99634b0d35aa1f88e540c69",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            172
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h06T.png",
+      "imageSha256": "054a6cfaa831956080e5cf0e4892e5b65c76fc547eae3964c70e011519628ede",
+      "pixels": {
+        "coverage": 0.19570963541666667,
+        "bounds": [
+          163,
+          144,
+          471,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 4
+      }
+    },
+    {
+      "towerId": "h06A",
+      "towerName": "恶魔之子",
+      "ordinal": 11,
+      "unitUi": {
+        "unitUIID": "h06A",
+        "name": "custom_h06A",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "Abilities\\Spells\\Orc\\SpikeBarrier\\SpikeBarrier.mdl",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\nightelf\\HeroDemonHunter\\HeroDemonHunter.mdx",
+        "output": "h06A.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "ranked-icon-inference",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNMetamorphosis.blp",
+          "mapTowerName": "恶魔之子",
+          "mapShellModel": "Abilities\\Spells\\Orc\\SpikeBarrier\\SpikeBarrier.mdl",
+          "baseUnitId": "Edmm",
+          "baseUnitName": "恶魔猎手",
+          "baseUnitSound": "HeroDemonHunterMorphed",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "Edmm",
+              "baseUnitName": "恶魔猎手",
+              "model": "units\\nightelf\\HeroDemonHunter\\HeroDemonHunter"
+            },
+            {
+              "baseUnitId": "Eevm",
+              "baseUnitName": "恶魔猎手",
+              "model": "units\\nightelf\\EvilIllidan\\IllidanEvil"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "83a5c1538397b5acbdfe126ac035a49952a53aa31841b97e6d74e07aabf731cb"
+      },
+      "textures": [
+        {
+          "path": "Textures\\HeroDemonHunter.blp",
+          "output": "textures/18ea4001fc9a621e89c1.png",
+          "archive": "war3.mpq",
+          "sha256": "5c7138b3a2fd09b7a2853e1814c6e9341354f5099ff2bb791204b0d3627ea520",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Black32.blp",
+          "output": "textures/288842eedfaf937f91d0.png",
+          "archive": "war3.mpq",
+          "sha256": "e4598a894b0fcc2c30a24d1f54059e022acb064286b5fcc32883764ab4560e4f",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Shadow.blp",
+          "output": "textures/56497392b8c0123d240d.png",
+          "archive": "war3.mpq",
+          "sha256": "25c09333782be211d1ae36bc27edbf73eada9e5619ff0d3110524220f7320297",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            254
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5ABlack.blp",
+          "output": "textures/0dad7f5d5ae38811d541.png",
+          "archive": "war3.mpq",
+          "sha256": "ec7214bb551df15c769faa89fea905b32356eea6f827ec538d99ed5704a8b0dc",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Zap1.blp",
+          "output": "textures/38b9def57d42ad967a76.png",
+          "archive": "War3x.mpq",
+          "sha256": "eee0fa72bdc07c8c64d74afdf8f8dc1b7232f226d2b78f0307cb46dd7cef38fa",
+          "dimensions": [
+            128,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8Mod.blp",
+          "output": "textures/ce79ad1de550eb857d07.png",
+          "archive": "War3x.mpq",
+          "sha256": "03026ad2ef7ff5287c926fb44e97aae9fd9ab298cfc9ae1c509c35cc461a3ac1",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8FadeWhite.blp",
+          "output": "textures/1da93dbcfc401e3b2de9.png",
+          "archive": "war3.mpq",
+          "sha256": "d901c825321da79c709a510015ee6d754ea5a9a0495ad70bd7a43837b48e3bd6",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            246
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h06A.png",
+      "imageSha256": "39a02f2cfdff82e91bdd7e87a413590af27bd9307530a909d4ed852f7e5ab63f",
+      "pixels": {
+        "coverage": 0.1947677951388889,
+        "bounds": [
+          110,
+          147,
+          521,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 767,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 2
+      }
+    },
+    {
+      "towerId": "h06L",
+      "towerName": "图腾",
+      "ordinal": 12,
+      "unitUi": {
+        "unitUIID": "h06L",
+        "name": "custom_h06L",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "TaurenTotem",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "buildings\\orc\\TaurenTotem\\TaurenTotem.mdx",
+        "output": "h06L.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNTaurenTotem.blp",
+          "mapTowerName": "图腾",
+          "mapShellModel": "_",
+          "baseUnitId": "otto",
+          "baseUnitName": "牛头人图腾",
+          "baseUnitSound": "TaurenTotem",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "otto",
+              "baseUnitName": "牛头人图腾",
+              "model": "buildings\\orc\\TaurenTotem\\TaurenTotem"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "9402444f4a5f088342591ef54a8136089c627856cdd6b764b742a6da390e0b2c"
+      },
+      "textures": [
+        {
+          "path": "buildings\\Orc\\TaurenTotem\\TaurenTotem.blp",
+          "output": "textures/813a1ee3756035ab0fb9.png",
+          "archive": "war3.mpq",
+          "sha256": "0667c2aea30cf083e812b2f29a276bc8297fb82d1a44d422badc6c63d17b0d62",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\DeathSmug.blp",
+          "output": "textures/9aee05e6acecc42b381b.png",
+          "archive": "War3x.mpq",
+          "sha256": "dc9bbdcbfe7892b007a82f9526e745b5fce34ddecb5332a114d228affd07f507",
+          "dimensions": [
+            64,
+            32
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+          "output": "textures/80aed13b9e2c0590db72.png",
+          "archive": "war3.mpq",
+          "sha256": "6ce87e14a5f129cf390531660803694f13e44fc25dba05ff2853c7a622f0fc56",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\OrcBirth.blp",
+          "output": "textures/727c6a09f3c56cc1fb10.png",
+          "archive": "War3x.mpq",
+          "sha256": "5d1c0a8fcc32cc8d81ebb669d599c10043febb6edae3ebf2db7d67631d0f1a08",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RockParticle.blp",
+          "output": "textures/cc184d77676abe759605.png",
+          "archive": "War3x.mpq",
+          "sha256": "cbb4b7810a9ca308b50cb5c963ffb0aa82b7e94c51747f18b48fee384fd46ba8",
+          "dimensions": [
+            16,
+            16
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\CartoonCloud.blp",
+          "output": "textures/ef1e1d294b6796efa32e.png",
+          "archive": "war3.mpq",
+          "sha256": "cf328b5865d3a92093f07e88d8c4c48332de957f9c1b840361ea496ab4b3c0e5",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5A.blp",
+          "output": "textures/7fae965350cf2c5bfbe3.png",
+          "archive": "war3.mpq",
+          "sha256": "4e61eb9a97de2d4ea94b3558d1350da267b85514ee2e680eed9eac18420727a6",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust3x.blp",
+          "output": "textures/9fc62275a1a2fb19bde8.png",
+          "archive": "War3x.mpq",
+          "sha256": "31ad76beabea1edcf55dafda4d65ae7dad747354c99634b0d35aa1f88e540c69",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            172
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h06L.png",
+      "imageSha256": "d197ebb3df5359daedf28fc943e631df1116a6cc95ccf1011fe35326f70d5660",
+      "pixels": {
+        "coverage": 0.2623480902777778,
+        "bounds": [
+          117,
+          145,
+          522,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 183,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 12
+      }
+    },
+    {
+      "towerId": "h061",
+      "towerName": "驯龙",
+      "ordinal": 13,
+      "unitUi": {
+        "unitUIID": "h061",
+        "name": "custom_h061",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\TheCaptain\\TheCaptain.mdx",
+        "output": "h061.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNTheCaptain.blp",
+          "mapTowerName": "驯龙",
+          "mapShellModel": "_",
+          "baseUnitId": "hcth",
+          "baseUnitName": "船长",
+          "baseUnitSound": "Captain",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "hcth",
+              "baseUnitName": "船长",
+              "model": "units\\human\\TheCaptain\\TheCaptain"
+            },
+            {
+              "baseUnitId": "hhes",
+              "baseUnitName": "剑士",
+              "model": "units\\human\\TheCaptain\\TheCaptain"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "2e5407185b20f32c77b8ab1e9faba8bf0388fb6d380ea725937d7efe164d2d0b"
+      },
+      "textures": [
+        {
+          "path": "units\\Human\\TheCaptain\\TheCaptain.blp",
+          "output": "textures/f25ee7cb74c67f317154.png",
+          "archive": "war3.mpq",
+          "sha256": "645142808080b1fc3453156396a0f84dfb4e5de7835b902ca033ea4b03011d20",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h061.png",
+      "imageSha256": "de134ff5b53767963225daa257bb306d4a174bd38c247931ebf34c6f7918d0dc",
+      "pixels": {
+        "coverage": 0.18223741319444445,
+        "bounds": [
+          140,
+          148,
+          492,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 767,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 0
+      }
+    },
+    {
+      "towerId": "h05R",
+      "towerName": "猛犸",
+      "ordinal": 14,
+      "unitUi": {
+        "unitUIID": "h05R",
+        "name": "custom_h05R",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "Units\\Creeps\\Magnataur\\Magnataur.mdx",
+        "output": "h05R.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNMagnataurBrown.blp",
+          "mapTowerName": "猛犸",
+          "mapShellModel": "_",
+          "baseUnitId": "nmgr",
+          "baseUnitName": "玛格娜托撕裂者",
+          "baseUnitSound": "Magnataur",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "nmgr",
+              "baseUnitName": "玛格娜托撕裂者",
+              "model": "Units\\Creeps\\Magnataur\\Magnataur"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "409f8ad0d7530cc53232c78881f103e6c63ecfd8fea9e23b589054dd645422ab"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\Magnataur\\Magnataur.blp",
+          "output": "textures/7f717287ae8f696d3ebd.png",
+          "archive": "War3x.mpq",
+          "sha256": "aad0566e9f59d6b45f4ba44f1e4a2ce6774db2c6dbb5d70f2d04b2d52e7b296b",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "output": "textures/7a358ed40db45417020b.png",
+          "archive": "War3x.mpq",
+          "sha256": "0e07abf3289320564628e4359652e738c015cd7930d840b68e4d24b096ea88ea",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\star1.blp",
+          "output": "textures/d177187c5f9184eca47f.png",
+          "archive": "War3x.mpq",
+          "sha256": "9d98700d2ba964008e283a65289deb54b810d260bca052433e584a328811fc8c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h05R.png",
+      "imageSha256": "fa4be00cfd423e4ebffb3c17fe14736b7bb498f24caa020135be6a53a712d17a",
+      "pixels": {
+        "coverage": 0.25231553819444447,
+        "bounds": [
+          64,
+          173,
+          575,
+          633
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 167933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 2
+      }
+    },
+    {
+      "towerId": "h05Z",
+      "towerName": "伏魔",
+      "ordinal": 15,
+      "unitUi": {
+        "unitUIID": "h05Z",
+        "name": "custom_h05Z",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "Units\\Creeps\\PandarenBrewmaster\\PandarenBrewmaster.mdx",
+        "output": "h05Z.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNPandarenBrewmaster.blp",
+          "mapTowerName": "伏魔",
+          "mapShellModel": "_",
+          "baseUnitId": "Npbm",
+          "baseUnitName": "熊猫酒仙",
+          "baseUnitSound": "PandarenBrewmaster",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "Npbm",
+              "baseUnitName": "熊猫酒仙",
+              "model": "Units\\Creeps\\PandarenBrewmaster\\PandarenBrewmaster"
+            },
+            {
+              "baseUnitId": "Nsjs",
+              "baseUnitName": "熊猫酒仙",
+              "model": "Units\\Creeps\\PandarenBrewmaster\\PandarenBrewmaster"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "1851f8306c7e1ddb83c7e820b144a5aa3d35d11ef2ce74ea5e111609d4a70169"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\PandarenBrewmaster\\PandarenBrewMaster.blp",
+          "output": "textures/16d429ad276cef9c4c80.png",
+          "archive": "War3x.mpq",
+          "sha256": "29cd88e599cea6b32e2724555c7bf06cd3ea52434aae859a2d4791bf84e3b56f",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            33,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h05Z.png",
+      "imageSha256": "03676d062302f13ecc3ddca412ba03d446220ae7059dab03b76605ab852cf500",
+      "pixels": {
+        "coverage": 0.30567491319444445,
+        "bounds": [
+          72,
+          144,
+          567,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 2433,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 1
+      }
+    },
+    {
+      "towerId": "h075",
+      "towerName": "鬼",
+      "ordinal": 16,
+      "unitUi": {
+        "unitUIID": "h075",
+        "name": "custom_h075",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ObsidianDestroyer",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\creeps\\VoidWalker\\VoidWalker.mdx",
+        "output": "h075.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNVoidWalker.blp",
+          "mapTowerName": "鬼",
+          "mapShellModel": "_",
+          "baseUnitId": "nvde",
+          "baseUnitName": "虚无行者长老",
+          "baseUnitSound": "ObsidianDestroyer",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 4,
+          "candidateModels": [
+            {
+              "baseUnitId": "nvde",
+              "baseUnitName": "虚无行者长老",
+              "model": "units\\creeps\\VoidWalker\\VoidWalker"
+            },
+            {
+              "baseUnitId": "nvdg",
+              "baseUnitName": "巨大虚无行者长老",
+              "model": "units\\creeps\\VoidWalker\\VoidWalker"
+            },
+            {
+              "baseUnitId": "nvdl",
+              "baseUnitName": "小型虚无行者",
+              "model": "units\\creeps\\VoidWalker\\VoidWalker"
+            },
+            {
+              "baseUnitId": "nvdw",
+              "baseUnitName": "虚无行者",
+              "model": "units\\creeps\\VoidWalker\\VoidWalker"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "609bb8f8c7615683c97e5d6805034a2c1a09b88ee35ee6e2e834a22fa92d0cec"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\VoidWalker\\Voidwalker.blp",
+          "output": "textures/f775a0df1790418e5ef2.png",
+          "archive": "War3x.mpq",
+          "sha256": "bdd279b7f035d8c9a24242bb47fab7b10ff376d008ce5b20434b9f63dcad1c00",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Purple_Glow.blp",
+          "output": "textures/8940b65dd0add6349776.png",
+          "archive": "War3x.mpq",
+          "sha256": "85281ecf3c941fce27f6c5bd4638886aef4c2d7e32b9483b7fb5e6d8ae44f442",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Creeps\\VoidWalker\\Shade.blp",
+          "output": "textures/b9491aa84ec22bb32923.png",
+          "archive": "War3x.mpq",
+          "sha256": "9043158c33fac7e43a8676f5d94385037c5782758f046aaa4d23086a690605e4",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Glow3.blp",
+          "output": "textures/bf467ca6a0a2b3aa3026.png",
+          "archive": "War3x.mpq",
+          "sha256": "a1b87bb8c1cd66c4f01e4edc601b81f12b26ba314a37f3fceaba9fea0581b44b",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "output": "textures/7a358ed40db45417020b.png",
+          "archive": "War3x.mpq",
+          "sha256": "0e07abf3289320564628e4359652e738c015cd7930d840b68e4d24b096ea88ea",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h075.png",
+      "imageSha256": "6fdcbebedf866939751bce0bbcd698deca6408a625b84f158ff24a822301c342",
+      "pixels": {
+        "coverage": 0.19566840277777778,
+        "bounds": [
+          88,
+          146,
+          552,
+          660
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 1267,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 4
+      }
+    },
+    {
+      "towerId": "h05N",
+      "towerName": "妖灵",
+      "ordinal": 17,
+      "unitUi": {
+        "unitUIID": "h05N",
+        "name": "custom_h05N",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "SeaWitch",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\naga\\HeroNagaSeawitch\\HeroNagaSeawitch.mdx",
+        "output": "h05N.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "ranked-icon-inference",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNNagaSeaWitch.blp",
+          "mapTowerName": "妖灵",
+          "mapShellModel": "_",
+          "baseUnitId": "Nngs",
+          "baseUnitName": "娜迦女海巫",
+          "baseUnitSound": "SeaWitch",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "Nngs",
+              "baseUnitName": "娜迦女海巫",
+              "model": "units\\naga\\HeroNagaSeawitch\\HeroNagaSeawitch"
+            },
+            {
+              "baseUnitId": "Hvsh",
+              "baseUnitName": "娜迦女海巫",
+              "model": "units\\naga\\LadyVashj\\LadyVashj"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "8be54c5808d184d903b5fccea684fb82bd8cf42ba6615780a95a67cc751c6447"
+      },
+      "textures": [
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\HeroNagaSeawitch.blp",
+          "output": "textures/2c4914380b4ac56b9fa5.png",
+          "archive": "War3x.mpq",
+          "sha256": "70e23f0122871d061272d3c398922aeff9a92d47e92a6c61094c8b7f19156f1b",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "output": "textures/7a358ed40db45417020b.png",
+          "archive": "War3x.mpq",
+          "sha256": "0e07abf3289320564628e4359652e738c015cd7930d840b68e4d24b096ea88ea",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\WaterWake2.blp",
+          "output": "textures/3f803eed54f5065c20b6.png",
+          "archive": "War3x.mpq",
+          "sha256": "c550a36397ba37cb69b52728033fbd36b2daa2e7ae95c96968626370910a2706",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            235
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5A.blp",
+          "output": "textures/7fae965350cf2c5bfbe3.png",
+          "archive": "war3.mpq",
+          "sha256": "4e61eb9a97de2d4ea94b3558d1350da267b85514ee2e680eed9eac18420727a6",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\WaterWake3.blp",
+          "output": "textures/db88f6124a29c56a642e.png",
+          "archive": "War3x.mpq",
+          "sha256": "02044a723644d7340e285545951d555d5f8295e3809f71032f846c6899cf6828",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\CrystalBall.blp",
+          "output": "textures/746acf14b8297b52ff7a.png",
+          "archive": "War3x.mpq",
+          "sha256": "088fba146151f69ab4eb920f4fb1537e446de399b7c57451c01d082cfbabca1a",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h05N.png",
+      "imageSha256": "e0f64924c384262a6d1baa4b56441cbb3a6fe8639db690e915a1a9b3f59aa214",
+      "pixels": {
+        "coverage": 0.14051866319444445,
+        "bounds": [
+          66,
+          210,
+          574,
+          596
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 3933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 8
+      }
+    },
+    {
+      "towerId": "h06P",
+      "towerName": "古树",
+      "ordinal": 18,
+      "unitUi": {
+        "unitUIID": "h06P",
+        "name": "custom_h06P",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "buildings\\nightelf\\AncientOfLore\\AncientOfLore.mdx",
+        "output": "h06P.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNAncientOfLore.blp",
+          "mapTowerName": "古树",
+          "mapShellModel": "_",
+          "baseUnitId": "eaoe",
+          "baseUnitName": "知识古树",
+          "baseUnitSound": "AncientOfLore",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "eaoe",
+              "baseUnitName": "知识古树",
+              "model": "buildings\\nightelf\\AncientOfLore\\AncientOfLore"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "25ac2ea5c6c1b22a343f90e7283d777839cf6206c51966422981d68d2b7a9fd8"
+      },
+      "textures": [
+        {
+          "path": "Textures\\rootbase.blp",
+          "output": "textures/62d889dcd0f4801921bf.png",
+          "archive": "War3x.mpq",
+          "sha256": "34fabcb70acb11fa61ff654730514dcdb2b2f42fbf1962b982c828b960c0f9d1",
+          "dimensions": [
+            256,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5A.blp",
+          "output": "textures/7fae965350cf2c5bfbe3.png",
+          "archive": "war3.mpq",
+          "sha256": "4e61eb9a97de2d4ea94b3558d1350da267b85514ee2e680eed9eac18420727a6",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "buildings\\NightElf\\AncientofLore\\AncientOfLore.blp",
+          "output": "textures/0b0cd8c34766143905c2.png",
+          "archive": "War3x.mpq",
+          "sha256": "352bfbd280a6a3eebfec76aed9a45dfdb5fa030a4d6c75369a710d0ec62fef47",
+          "dimensions": [
+            512,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonNE1_blue.blp",
+          "output": "textures/e385fe74a872f72b6138.png",
+          "archive": "War3x.mpq",
+          "sha256": "7d4037fd10d8d5806a02f3001199a123cf195e167a843ce804da5bd20af70795",
+          "dimensions": [
+            64,
+            32
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\GenericGlow64.blp",
+          "output": "textures/e2f8a6f6778598ea06c1.png",
+          "archive": "War3x.mpq",
+          "sha256": "e2d02637d2505a9486877fb96a1b0a427d6d21726b4353e0483f1452da791fef",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\grad6.blp",
+          "output": "textures/a068062775635b25eb77.png",
+          "archive": "War3x.mpq",
+          "sha256": "10b8d74de7259899a9ec6dac374d0f081c40e5b608175316b158a077216be0e9",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            144
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\star4_32.blp",
+          "output": "textures/40c7536ac578985f1d68.png",
+          "archive": "war3.mpq",
+          "sha256": "c4c160bf93862e7ad2a74d448b7d65d777e32496e3858755816c6e200b5caebf",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h06P.png",
+      "imageSha256": "d44c6ff8155d8c185dd88eaa9a1a49f5415e9bafbe82293f2f599892dbfd76a1",
+      "pixels": {
+        "coverage": 0.23454644097222221,
+        "bounds": [
+          64,
+          176,
+          575,
+          632
+        ]
+      },
+      "rendering": {
+        "sequence": "stand",
+        "frame": 1267,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 6
+      }
+    },
+    {
+      "towerId": "h07E",
+      "towerName": "坦克",
+      "ordinal": 19,
+      "unitUi": {
+        "unitUIID": "h07E",
+        "name": "custom_h07E",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\WarWagon\\WarWagon.mdx",
+        "output": "h07E.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNSeigeEngine.blp",
+          "mapTowerName": "坦克",
+          "mapShellModel": "_",
+          "baseUnitId": "hmtt",
+          "baseUnitName": "蒸汽机车",
+          "baseUnitSound": "SteamTank",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "hmtt",
+              "baseUnitName": "蒸汽机车",
+              "model": "units\\human\\WarWagon\\WarWagon"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "446027a272c02b8d1e89ae03780fd8bd192aacf4d59234dc36c0296710268892"
+      },
+      "textures": [
+        {
+          "path": "Textures\\Steamtank.blp",
+          "output": "textures/f9e371e19195b5fe6a75.png",
+          "archive": "war3.mpq",
+          "sha256": "49c21e94fbdd060227ab3d76757daae92e17c835d1e5861c814822d899c02ead",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Flame4.blp",
+          "output": "textures/8c6ff44c7db8d6ce42b2.png",
+          "archive": "War3x.mpq",
+          "sha256": "26df51c4809a1d89511cef95064802745292070a38a8d2486fc6fbc3383d0f92",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5A.blp",
+          "output": "textures/7fae965350cf2c5bfbe3.png",
+          "archive": "war3.mpq",
+          "sha256": "4e61eb9a97de2d4ea94b3558d1350da267b85514ee2e680eed9eac18420727a6",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Glow3.blp",
+          "output": "textures/bf467ca6a0a2b3aa3026.png",
+          "archive": "War3x.mpq",
+          "sha256": "a1b87bb8c1cd66c4f01e4edc601b81f12b26ba314a37f3fceaba9fea0581b44b",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+          "output": "textures/80aed13b9e2c0590db72.png",
+          "archive": "war3.mpq",
+          "sha256": "6ce87e14a5f129cf390531660803694f13e44fc25dba05ff2853c7a622f0fc56",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8Black.blp",
+          "output": "textures/ad56235a3c2d022a771c.png",
+          "archive": "war3.mpq",
+          "sha256": "67e4aa939ac8b20587f3a1d80df75a824e2964e7bd456637748395b94f44d841",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Shockwave10.blp",
+          "output": "textures/8ffb38b233c78c4ef683.png",
+          "archive": "War3x.mpq",
+          "sha256": "8e6c572e8077f6246397a68c62e65364502e5faf10e6e773e28240a0b18462be",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust3x.blp",
+          "output": "textures/9fc62275a1a2fb19bde8.png",
+          "archive": "War3x.mpq",
+          "sha256": "31ad76beabea1edcf55dafda4d65ae7dad747354c99634b0d35aa1f88e540c69",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            172
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\LavaLump.blp",
+          "output": "textures/c9e15311330175af49e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "60fe3fe1938e3452384e0dc25b390825e58ec8b9957d4b713cd3592c4d074212",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Glow.blp",
+          "output": "textures/200738e999fab3c61f46.png",
+          "archive": "War3x.mpq",
+          "sha256": "a02958b0cd074fd01f1d83388a964aeaa84f633149dc07dbb5633f51b5f284ba",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h07E.png",
+      "imageSha256": "8431f53e6f7ac22ba4fbbc0b8952a191fe745bab503f8855277b421b20ba4406",
+      "pixels": {
+        "coverage": 0.29449001736111113,
+        "bounds": [
+          64,
+          219,
+          575,
+          586
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 833,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 13
+      }
+    },
+    {
+      "towerId": "h03R",
+      "towerName": "剑神",
+      "ordinal": 20,
+      "unitUi": {
+        "unitUIID": "h03R",
+        "name": "custom_h03R",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\orc\\HeroBladeMaster\\HeroBladeMaster.mdx",
+        "output": "h03R.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNHeroBlademaster.blp",
+          "mapTowerName": "剑神",
+          "mapShellModel": "_",
+          "baseUnitId": "Obla",
+          "baseUnitName": "剑圣",
+          "baseUnitSound": "HeroBladeMaster",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "Obla",
+              "baseUnitName": "剑圣",
+              "model": "units\\orc\\HeroBladeMaster\\HeroBladeMaster"
+            },
+            {
+              "baseUnitId": "Osam",
+              "baseUnitName": "剑圣",
+              "model": "units\\orc\\HeroBladeMaster\\HeroBladeMaster"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "b5a2700e41c30a8dc6428d1d2ee5e4b20e890234af2843d4c7b7c3a03643d7e7"
+      },
+      "textures": [
+        {
+          "path": "Textures\\HeroBladeMaster.blp",
+          "output": "textures/5079d965e5bbdccd4413.png",
+          "archive": "war3.mpq",
+          "sha256": "bef42b0db92c8a77967465e31382fe53c978649beed279316361cdbd57759dc8",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Flame4.blp",
+          "output": "textures/8c6ff44c7db8d6ce42b2.png",
+          "archive": "War3x.mpq",
+          "sha256": "26df51c4809a1d89511cef95064802745292070a38a8d2486fc6fbc3383d0f92",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Tornado2b.blp",
+          "output": "textures/9d54d933ace1e0f4d2bf.png",
+          "archive": "War3x.mpq",
+          "sha256": "4b2cdcaf6f269f44fd50338cb22bef0d8507a03a1d4dbd8647e30e36e5e7fce3",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            153
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Red_Glow3.blp",
+          "output": "textures/7ab1751195c1b99ef480.png",
+          "archive": "War3x.mpq",
+          "sha256": "b05e048d80e56f51cd4741ce4c041b02bdc1fe8fd2eaf8f0aa8bd1d44683b64c",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\GenericGlow2c.blp",
+          "output": "textures/6804c9477660409af386.png",
+          "archive": "War3x.mpq",
+          "sha256": "b13dbf0223cd16a0d3bb5f20a6d6d427980b467aa0343b3efbc1ea80145a9569",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h03R.png",
+      "imageSha256": "89c7a2a84a0a670a216da94e64a4f0cdd80cff3b67a80c4a753d7cbd46deb894",
+      "pixels": {
+        "coverage": 0.14631727430555555,
+        "bounds": [
+          114,
+          144,
+          525,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 31083.5,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 3
+      }
+    },
+    {
+      "towerId": "h05I",
+      "towerName": "大巫师",
+      "ordinal": 21,
+      "unitUi": {
+        "unitUIID": "h05I",
+        "name": "custom_h05I",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\orc\\HeroShadowHunter\\HeroShadowHunter.mdx",
+        "output": "h05I.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNShadowHunter.blp",
+          "mapTowerName": "大巫师",
+          "mapShellModel": "_",
+          "baseUnitId": "Oshd",
+          "baseUnitName": "暗影猎手",
+          "baseUnitSound": "HeroShadowHunter",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "Oshd",
+              "baseUnitName": "暗影猎手",
+              "model": "units\\orc\\HeroShadowHunter\\HeroShadowHunter"
+            },
+            {
+              "baseUnitId": "Orkn",
+              "baseUnitName": "暗影猎手",
+              "model": "units\\orc\\HeroShadowHunter\\HeroShadowHunter"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "7801391df26ec8c5869af329b8597c9573fb5008d2839351bb70a58496aab5b0"
+      },
+      "textures": [
+        {
+          "path": "Textures\\HeroShadowHunter.blp",
+          "output": "textures/c349e15db3ad3ea761fd.png",
+          "archive": "War3x.mpq",
+          "sha256": "c6890725596647d4e37562b1601d75eb63f3260b99deb088d0d61c4903a98ec9",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h05I.png",
+      "imageSha256": "56b1b2bd23297ea93943efa34c4c23277d5e3fe87102632aeb33a50376b417af",
+      "pixels": {
+        "coverage": 0.22553602430555555,
+        "bounds": [
+          74,
+          161,
+          559,
+          650
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand -1",
+        "frame": 2633,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 0
+      }
+    },
+    {
+      "towerId": "h03F",
+      "towerName": "幻影",
+      "ordinal": 22,
+      "unitUi": {
+        "unitUIID": "h03F",
+        "name": "custom_h03F",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\nightelf\\herowarden\\herowarden.mdx",
+        "output": "h03F.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNHeroWarden.blp",
+          "mapTowerName": "幻影",
+          "mapShellModel": "_",
+          "baseUnitId": "Ewar",
+          "baseUnitName": "守望者",
+          "baseUnitSound": "HeroWarden",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "Ewar",
+              "baseUnitName": "守望者",
+              "model": "units\\nightelf\\herowarden\\herowarden"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "69c87538a861c541329f35877c2c56b0fb54f6434bed63d7176fd6e1f5e5079c"
+      },
+      "textures": [
+        {
+          "path": "Textures\\IronRaven.blp",
+          "output": "textures/3ac7f74661693a20a6be.png",
+          "archive": "War3x.mpq",
+          "sha256": "3ed8309dc260ea30e7813c8d0c69a76426e66a7ec0e499b571c5a4a5e51826ea",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Star8b.blp",
+          "output": "textures/d240047a6d02c34dd6bd.png",
+          "archive": "War3x.mpq",
+          "sha256": "fedb1b626d655e44a76148e00e0754153637c9d5de213d11eb848a0a14ee0881",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h03F.png",
+      "imageSha256": "b053cbce66a4ea9beb1a8266e67b14a129ff6bcacfe13fb59d3db94f35a92d17",
+      "pixels": {
+        "coverage": 0.16654730902777778,
+        "bounds": [
+          166,
+          144,
+          487,
+          658
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 3933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 1
+      }
+    },
+    {
+      "towerId": "h01F",
+      "towerName": "战神",
+      "ordinal": 23,
+      "unitUi": {
+        "unitUIID": "h01F",
+        "name": "custom_h01F",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "Units\\Critters\\Marine\\Marine.mdx",
+        "output": "h01F.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNMarine.blp",
+          "mapTowerName": "战神",
+          "mapShellModel": "_",
+          "baseUnitId": "zmar",
+          "baseUnitName": "马里恩",
+          "baseUnitSound": "TerranMarine",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "zmar",
+              "baseUnitName": "马里恩",
+              "model": "Units\\Critters\\Marine\\Marine"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "0e01a20c14c97b72f1c47fdb10711c95ebcccf86163c61776fa45b37891a72e5"
+      },
+      "textures": [
+        {
+          "path": "units\\Critters\\Marine\\SpaceMarine.blp",
+          "output": "textures/cb342776e54cf19e5972.png",
+          "archive": "war3.mpq",
+          "sha256": "4d48bd36aec69c6d79178684600ffa0f02fcec09c626cbd0aa0aaac61aa2202f",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            10,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\GenericGlowX.blp",
+          "output": "textures/2e9cb60859014795cbf1.png",
+          "archive": "War3x.mpq",
+          "sha256": "a05f52be1487c09a9d67057f16b10c3d0a46bf2ccbce3130a492be850514ebcd",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\lensflare1Ax.blp",
+          "output": "textures/1d4fc04f35826fb9243d.png",
+          "archive": "War3x.mpq",
+          "sha256": "bc56c8deaab3c5f4de292eb9eaa022e6dffa25aa8824c6ba220463ff20f72d13",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor08.blp",
+          "output": "textures/230b06031980a3e0d25b.png",
+          "archive": "war3.mpq",
+          "sha256": "eb9faf6de202dc6ed81f38d01a2b9fe26b51aa49b02d7470f65cab577ac957fa",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\star2.blp",
+          "output": "textures/d083d7d99db376e123d3.png",
+          "archive": "War3x.mpq",
+          "sha256": "dc9e079533cddbb19f90d6968ed885e38c613a9769d898749a3e62d3cb349d08",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h01F.png",
+      "imageSha256": "3b1f3e3e4cbb2e9ab791c48d80a726f0df1762d717fa087d36f86aa89d6a4fca",
+      "pixels": {
+        "coverage": 0.24893663194444443,
+        "bounds": [
+          141,
+          144,
+          499,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 667,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 1
+      }
+    },
+    {
+      "towerId": "h04N",
+      "towerName": "水魔",
+      "ordinal": 24,
+      "unitUi": {
+        "unitUIID": "h04N",
+        "name": "custom_h04N",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\creeps\\BansheeGhost\\BansheeGhost.mdx",
+        "output": "h04N.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNGhost.blp",
+          "mapTowerName": "水魔",
+          "mapShellModel": "_",
+          "baseUnitId": "ngh1",
+          "baseUnitName": "幽灵",
+          "baseUnitSound": "Ghost",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 3,
+          "candidateModels": [
+            {
+              "baseUnitId": "ngh1",
+              "baseUnitName": "幽灵",
+              "model": "units\\creeps\\BansheeGhost\\BansheeGhost"
+            },
+            {
+              "baseUnitId": "ngh2",
+              "baseUnitName": "幽魂",
+              "model": "units\\creeps\\BansheeGhost\\BansheeGhost"
+            },
+            {
+              "baseUnitId": "uswb",
+              "baseUnitName": "追风之西尔瓦娜斯",
+              "model": "units\\creeps\\BansheeGhost\\BansheeGhost"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "27e0d604d353f51e43c503743417ee7978c3f92847de0877ceaeafefa1e04260"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\BansheeGhost\\BansheeGhost.blp",
+          "output": "textures/42794a82b50d8b12ae41.png",
+          "archive": "war3.mpq",
+          "sha256": "39fb5972858ad9bbf13531c382d812c796d7b7e7f02a3d7c5713e117177a550f",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds32_anim.blp",
+          "output": "textures/0695050c51fe0e0b2905.png",
+          "archive": "war3.mpq",
+          "sha256": "a7cd6304a389def3ece20a7d57ebae7715a53419eb50c74c2537da66ac692a20",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5A.blp",
+          "output": "textures/7fae965350cf2c5bfbe3.png",
+          "archive": "war3.mpq",
+          "sha256": "4e61eb9a97de2d4ea94b3558d1350da267b85514ee2e680eed9eac18420727a6",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h04N.png",
+      "imageSha256": "7e66838feb174ea0d630228482f6e7d943591dbb38a91e0693ecce37a47de299",
+      "pixels": {
+        "coverage": 0.21198567708333332,
+        "bounds": [
+          68,
+          160,
+          555,
+          691
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 733,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 3
+      }
+    },
+    {
+      "towerId": "h03L",
+      "towerName": "渔人",
+      "ordinal": 25,
+      "unitUi": {
+        "unitUIID": "h03L",
+        "name": "custom_h03L",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "Units\\Creeps\\tuskar\\tuskar.mdx",
+        "output": "h03L.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "ranked-icon-inference",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNTuskaarBrown.blp",
+          "mapTowerName": "渔人",
+          "mapShellModel": "_",
+          "baseUnitId": "ntkf",
+          "baseUnitName": "图斯卡尔格斗者",
+          "baseUnitSound": "Tuskarr",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 4,
+          "candidateModels": [
+            {
+              "baseUnitId": "ntkf",
+              "baseUnitName": "图斯卡尔格斗者",
+              "model": "Units\\Creeps\\tuskar\\tuskar"
+            },
+            {
+              "baseUnitId": "ntkh",
+              "baseUnitName": "图斯卡尔巫师",
+              "model": "Units\\Creeps\\tuskarLord\\tuskarLord"
+            },
+            {
+              "baseUnitId": "ntks",
+              "baseUnitName": "图斯卡尔男巫",
+              "model": "Units\\Creeps\\tuskarRanged\\tuskarRanged"
+            },
+            {
+              "baseUnitId": "ntkw",
+              "baseUnitName": "图斯卡尔战士",
+              "model": "Units\\Creeps\\tuskarLord\\tuskarLord"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "fbf7be1dce74064b237269f61d4b8977943d9f502482415a75a6e7ef34e08924"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\tuskar\\Tuskarr.blp",
+          "output": "textures/88a3f29c2b6c28524c15.png",
+          "archive": "War3x.mpq",
+          "sha256": "8a462987761826fe6c9f19994d9defa5b100d50569bd5821012a74f0c53bed65",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h03L.png",
+      "imageSha256": "59483a1ff5c1c0cbaa8fa03d002ed5c176346cb45a85bfdffd87cdedb2dab5fb",
+      "pixels": {
+        "coverage": 0.2504340277777778,
+        "bounds": [
+          129,
+          144,
+          510,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 0
+      }
+    },
+    {
+      "towerId": "h050",
+      "towerName": "火魂",
+      "ordinal": 26,
+      "unitUi": {
+        "unitUIID": "h050",
+        "name": "custom_h050",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "Units\\Creeps\\HeroFlameLord\\HeroFlameLord.mdx",
+        "output": "h050.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNHeroAvatarOfFlame.blp",
+          "mapTowerName": "火魂",
+          "mapShellModel": "_",
+          "baseUnitId": "Nfir",
+          "baseUnitName": "火焰巨魔",
+          "baseUnitSound": "HeroFireLord",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "Nfir",
+              "baseUnitName": "火焰巨魔",
+              "model": "Units\\Creeps\\HeroFlameLord\\HeroFlameLord"
+            }
+          ]
+        },
+        "archive": "War3Patch.mpq",
+        "sha256": "d8f7f2d8a3702e17ce0fa32644db67f9c34fa7429c139bc3876da9c1eaeb506d"
+      },
+      "textures": [
+        {
+          "path": "Textures\\clouds_anim1_bw.blp",
+          "output": "textures/3dec460b5dd3df8f47ba.png",
+          "archive": "War3Patch.mpq",
+          "sha256": "7d889dbb04f983d57ded2e6edaacd0fad5734feca7ba9e46d21bfc8f6110f239",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\HeroAvatarFlame.blp",
+          "output": "textures/4c4ac662c309a553e8d8.png",
+          "archive": "War3Patch.mpq",
+          "sha256": "3526ba3f2ef88ff724ff0a65a37b4d55f1bb089368d94b7d7f752d0e69d4037d",
+          "dimensions": [
+            512,
+            512
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "output": "textures/7a358ed40db45417020b.png",
+          "archive": "War3x.mpq",
+          "sha256": "0e07abf3289320564628e4359652e738c015cd7930d840b68e4d24b096ea88ea",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\BloodBlobs1.blp",
+          "output": "textures/dddccae5321a69206c98.png",
+          "archive": "War3Patch.mpq",
+          "sha256": "19e3a27170d799f479a88318cdb0e3f2a67e8c1a0c49d1be4219af84a1a3c9ba",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Creeps\\HeroFlameLord\\Clouds8x8Grey.blp",
+          "output": "textures/befeca4e53d3c5e09d99.png",
+          "archive": "War3Patch.mpq",
+          "sha256": "773bef1c2330695c4362dc0768df756533d0ac829f46a075bbc3e5cca7966268",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h050.png",
+      "imageSha256": "9954c60a1a3fb5e6f904af6e06fc3bc72e39cce0d3623b72ed5e0b4a2e07e879",
+      "pixels": {
+        "coverage": 0.21385850694444444,
+        "bounds": [
+          85,
+          145,
+          539,
+          660
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 2767,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 6
+      }
+    },
+    {
+      "towerId": "h05F",
+      "towerName": "狂牛",
+      "ordinal": 27,
+      "unitUi": {
+        "unitUIID": "h05F",
+        "name": "custom_h05F",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "Abilities\\Spells\\Orc\\ReinforcedTrollBurrow\\ReinforcedTrollBurrowTarget.mdl",
+        "green": "255",
+        "modelScale": "0.9",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\orc\\HeroTaurenChieftain\\HeroTaurenChieftain.mdx",
+        "output": "h05F.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "ranked-icon-inference",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNHeroTaurenChieftain.blp",
+          "mapTowerName": "狂牛",
+          "mapShellModel": "Abilities\\Spells\\Orc\\ReinforcedTrollBurrow\\ReinforcedTrollBurrowTarget.mdl",
+          "baseUnitId": "Otch",
+          "baseUnitName": "牛头人酋长",
+          "baseUnitSound": "HeroTaurenChieftain",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 4,
+          "candidateModels": [
+            {
+              "baseUnitId": "Otch",
+              "baseUnitName": "牛头人酋长",
+              "model": "units\\orc\\HeroTaurenChieftain\\HeroTaurenChieftain"
+            },
+            {
+              "baseUnitId": "Ocb2",
+              "baseUnitName": "牛头人酋长",
+              "model": "units\\orc\\HeroTaurenChieftainCIN\\HeroTaurenChieftainCIN"
+            },
+            {
+              "baseUnitId": "Ocbh",
+              "baseUnitName": "牛头人酋长",
+              "model": "units\\orc\\HeroTaurenChieftainCIN\\HeroTaurenChieftainCIN"
+            },
+            {
+              "baseUnitId": "Otcc",
+              "baseUnitName": "牛头人酋长",
+              "model": "units\\orc\\HeroTaurenChieftainCIN\\HeroTaurenChieftainCIN"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "0b069f71f5a164634c238ad6cbc5f4c0681c050a61f34181ebc937aba0630495"
+      },
+      "textures": [
+        {
+          "path": "units\\Orc\\HeroTaurenChieftain\\HeroTaurenChieftain.blp",
+          "output": "textures/cd510e61ad598a09c243.png",
+          "archive": "War3x.mpq",
+          "sha256": "642f5c6c539c4bd9d877e30f65b603d3747e25de2f62c18a5416a4b641f88be3",
+          "dimensions": [
+            256,
+            512
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h05F.png",
+      "imageSha256": "7e0720c1098248d5bc5daab21529c927a4ec02aad2c130f7522d7ae76892a919",
+      "pixels": {
+        "coverage": 0.26083116319444444,
+        "bounds": [
+          122,
+          145,
+          517,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand -1",
+        "frame": 3933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 1
+      }
+    },
+    {
+      "towerId": "h059",
+      "towerName": "神牛",
+      "ordinal": 28,
+      "unitUi": {
+        "unitUIID": "h059",
+        "name": "custom_h059",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Tuskarr",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\orc\\spiritwalker\\spiritwalker.mdx",
+        "output": "h059.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNSpiritWalker.blp",
+          "mapTowerName": "神牛",
+          "mapShellModel": "_",
+          "baseUnitId": "ospm",
+          "baseUnitName": "灵魂行者",
+          "baseUnitSound": "SpiritWalker",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "ospm",
+              "baseUnitName": "灵魂行者",
+              "model": "units\\orc\\spiritwalker\\spiritwalker"
+            },
+            {
+              "baseUnitId": "ospw",
+              "baseUnitName": "灵魂行者",
+              "model": "units\\orc\\spiritwalker\\spiritwalker"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "d909d5af86205370b05ac440ec4fe88c6c6b023f2c0313db4e4447a6d2182003"
+      },
+      "textures": [
+        {
+          "path": "units\\Orc\\SpiritWalker\\TaurenSpiritWalker.blp",
+          "output": "textures/574f9adf84315865dc5d.png",
+          "archive": "War3x.mpq",
+          "sha256": "ec35da4695ae729d3f5063e28599e70ffa503665c1c5574a18a778154f6cf9aa",
+          "dimensions": [
+            256,
+            512
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust5.blp",
+          "output": "textures/6bb8e1e6d00d418be96d.png",
+          "archive": "War3x.mpq",
+          "sha256": "b68eeba061d22fcbca81c8b8142a4ee8262dae06f9f54777203a45bc64681971",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h059.png",
+      "imageSha256": "b03a397a2081216df7ee32315a0894720926ee3475049fde790b644835831b72",
+      "pixels": {
+        "coverage": 0.22288194444444445,
+        "bounds": [
+          64,
+          184,
+          575,
+          629
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand -1",
+        "frame": 3933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 3
+      }
+    },
+    {
+      "towerId": "h04O",
+      "towerName": "电法",
+      "ordinal": 29,
+      "unitUi": {
+        "unitUIID": "h04O",
+        "name": "custom_h04O",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\nightelf\\Furion\\Furion.mdx",
+        "output": "h04O.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "ranked-icon-inference",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNFurion.blp",
+          "mapTowerName": "电法",
+          "mapShellModel": "_",
+          "baseUnitId": "Efur",
+          "baseUnitName": "丛林守护者",
+          "baseUnitSound": "Furion",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 3,
+          "candidateModels": [
+            {
+              "baseUnitId": "Efur",
+              "baseUnitName": "丛林守护者",
+              "model": "units\\nightelf\\Furion\\Furion"
+            },
+            {
+              "baseUnitId": "Emfr",
+              "baseUnitName": "丛林守护者",
+              "model": "units\\nightelf\\MalFurion\\MalFurion"
+            },
+            {
+              "baseUnitId": "Emns",
+              "baseUnitName": "丛林守护者",
+              "model": "units\\nightelf\\MalFurion\\MalFurionNoStag"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "7f493b5b2c905bf8e8962aa1c732c51f3ec93ced907ff4eeaf4779b05e6961d0"
+      },
+      "textures": [
+        {
+          "path": "units\\NightElf\\Furion\\Furion.blp",
+          "output": "textures/43e324836300aa234262.png",
+          "archive": "war3.mpq",
+          "sha256": "7f114fec2373da8f73122cf3505990cf0eb2f222a19c47c4edb86fae3c3644f1",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h04O.png",
+      "imageSha256": "85d534244767c7265b3cc9d15ad504da319904f05c43761d907710cd24d01380",
+      "pixels": {
+        "coverage": 0.17885633680555554,
+        "bounds": [
+          103,
+          144,
+          483,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand -1",
+        "frame": 269233,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 0
+      }
+    },
+    {
+      "towerId": "h006",
+      "towerName": "箭灵",
+      "ordinal": 30,
+      "unitUi": {
+        "unitUIID": "h006",
+        "name": "custom_h006",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "Units\\Creeps\\BansheeRanger\\BansheeRanger.mdx",
+        "output": "h006.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "ranked-icon-inference",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNBansheeRanger.blp",
+          "mapTowerName": "箭灵",
+          "mapShellModel": "_",
+          "baseUnitId": "Nbrn",
+          "baseUnitName": "黑暗游侠",
+          "baseUnitSound": "DarkRanger",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 2,
+          "candidateModels": [
+            {
+              "baseUnitId": "Nbrn",
+              "baseUnitName": "黑暗游侠",
+              "model": "Units\\Creeps\\BansheeRanger\\BansheeRanger"
+            },
+            {
+              "baseUnitId": "Usyl",
+              "baseUnitName": "黑暗游侠",
+              "model": "Units\\Undead\\EvilSylvanas\\EvilSylvanas"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "2d7e5dde19709b2cdad5e0e9eafa12068320040e6e4867da83d4f3069a57b65c"
+      },
+      "textures": [
+        {
+          "path": "Textures\\BansheeRanger.blp",
+          "output": "textures/ff5f0d030eca513f4b6e.png",
+          "archive": "War3x.mpq",
+          "sha256": "fbed3ed2348c322d61a577f1b4438fbff74495e2fd2b4421afc6e3458e49e073",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\ShockwaveWater1Black.blp",
+          "output": "textures/20263162185f54579b78.png",
+          "archive": "War3x.mpq",
+          "sha256": "d85094ed93b66aa5806542b7a24df884740604dfbeb6e3596447d7a6c0ac2348",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            155
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Red_Glow3.blp",
+          "output": "textures/7ab1751195c1b99ef480.png",
+          "archive": "War3x.mpq",
+          "sha256": "b05e048d80e56f51cd4741ce4c041b02bdc1fe8fd2eaf8f0aa8bd1d44683b64c",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8Black.blp",
+          "output": "textures/ad56235a3c2d022a771c.png",
+          "archive": "war3.mpq",
+          "sha256": "67e4aa939ac8b20587f3a1d80df75a824e2964e7bd456637748395b94f44d841",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h006.png",
+      "imageSha256": "7ec0c25b0fb714e660cef453252020a50de340137f58b5a2dddc4f5af45a24ab",
+      "pixels": {
+        "coverage": 0.14624348958333333,
+        "bounds": [
+          65,
+          182,
+          566,
+          628
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 750,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 3
+      }
+    },
+    {
+      "towerId": "h05D",
+      "towerName": "神幻",
+      "ordinal": 31,
+      "unitUi": {
+        "unitUIID": "h05D",
+        "name": "custom_h05D",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "Uther",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\creeps\\Medivh\\Medivh.mdx",
+        "output": "h05D.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNMedivh.blp",
+          "mapTowerName": "神幻",
+          "mapShellModel": "_",
+          "baseUnitId": "nmed",
+          "baseUnitName": "麦迪文",
+          "baseUnitSound": "Medivh",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "nmed",
+              "baseUnitName": "麦迪文",
+              "model": "units\\creeps\\Medivh\\Medivh"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "87955c3e5ede86f316f0eb709108d3d12062b808e16489574b41b0449060d1b1"
+      },
+      "textures": [
+        {
+          "path": "units\\Creeps\\Medivh\\Medivh.blp",
+          "output": "textures/f365ed39b519e4f47ab8.png",
+          "archive": "war3.mpq",
+          "sha256": "e4e01e0c63bbca3aa0fc3dcd9cec13163673770f0370658ae2e711a428e49ac7",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Creeps\\Medivh\\StormCrow.blp",
+          "output": "textures/b07bef2f3dac7b771017.png",
+          "archive": "war3.mpq",
+          "sha256": "68f0aa2ec38df8e64522c0e7bea66f1f1ddaf29b62dc171c571f855418b06ede",
+          "dimensions": [
+            256,
+            128
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds32_anim.blp",
+          "output": "textures/0695050c51fe0e0b2905.png",
+          "archive": "war3.mpq",
+          "sha256": "a7cd6304a389def3ece20a7d57ebae7715a53419eb50c74c2537da66ac692a20",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            226
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Creeps\\Medivh\\GenericGlow2_mip1.blp",
+          "output": "textures/2e754adc0563b510d5e3.png",
+          "archive": "war3.mpq",
+          "sha256": "2fceebeed040e4b5f460725f9d776297cde50e9c6ebad2d2b701f020fee1f9b8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h05D.png",
+      "imageSha256": "f23dfac152422499ccf888f4c19a6fc954c054f67aafcd27fc5b6bde4a5453f9",
+      "pixels": {
+        "coverage": 0.199140625,
+        "bounds": [
+          156,
+          144,
+          483,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 2100,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 5
+      }
+    },
+    {
+      "towerId": "h035",
+      "towerName": "邪冰",
+      "ordinal": 32,
+      "unitUi": {
+        "unitUIID": "h035",
+        "name": "custom_h035",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\Jaina\\Jaina.mdx",
+        "output": "h035.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNJaina.blp",
+          "mapTowerName": "邪冰",
+          "mapShellModel": "_",
+          "baseUnitId": "Hjai",
+          "baseUnitName": "大魔法师",
+          "baseUnitSound": "Jaina",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "Hjai",
+              "baseUnitName": "大魔法师",
+              "model": "units\\human\\Jaina\\Jaina"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "83432819c000648a327d899dc3b1e7688393f7356e362b02fac90dee5b73d211"
+      },
+      "textures": [
+        {
+          "path": "units\\Human\\Jaina\\Jaina.blp",
+          "output": "textures/abb2e464884472d88750.png",
+          "archive": "war3.mpq",
+          "sha256": "1168f4fda4348808b97f7744ce74c381568cac8717d7ed9b35a24f6ed792584b",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+          "output": "textures/80aed13b9e2c0590db72.png",
+          "archive": "war3.mpq",
+          "sha256": "6ce87e14a5f129cf390531660803694f13e44fc25dba05ff2853c7a622f0fc56",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h035.png",
+      "imageSha256": "38302ac8d5c02229589c31f1e7cdde6af2378667d5f2b399a83bb1193884c242",
+      "pixels": {
+        "coverage": 0.17097873263888888,
+        "bounds": [
+          135,
+          144,
+          504,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand -1",
+        "frame": 3933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 2
+      }
+    },
+    {
+      "towerId": "h00C",
+      "towerName": "风神",
+      "ordinal": 33,
+      "unitUi": {
+        "unitUIID": "h00C",
+        "name": "custom_h00C",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "units\\human\\HeroBloodElf\\HeroBloodElf.mdx",
+        "output": "h00C.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNHeroBloodElfPrince.blp",
+          "mapTowerName": "风神",
+          "mapShellModel": "_",
+          "baseUnitId": "Hblm",
+          "baseUnitName": "血魔法师",
+          "baseUnitSound": "BloodElfSorceror",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "Hblm",
+              "baseUnitName": "血魔法师",
+              "model": "units\\human\\HeroBloodElf\\HeroBloodElf"
+            }
+          ]
+        },
+        "archive": "War3x.mpq",
+        "sha256": "0b4179731e75602a6f58099cd892adabf6fb7c4ab6f4341c5c89a7b36ac2f708"
+      },
+      "textures": [
+        {
+          "path": "Textures\\Hero_BloodElf.blp",
+          "output": "textures/ed146f33b3f1ed309374.png",
+          "archive": "War3x.mpq",
+          "sha256": "1c0cf137767bac524da030c88936fbe5fb63f523e0a14b8f175d45ce4979276f",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Star_Dim.blp",
+          "output": "textures/d72aeeff9be82e901a41.png",
+          "archive": "War3x.mpq",
+          "sha256": "45d936c52a8e92240851fbfdb0f81444efdacf5656c0588115f93702575659ec",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Star9.blp",
+          "output": "textures/b0a8ac551a91f9a92dcc.png",
+          "archive": "War3x.mpq",
+          "sha256": "01c53f21f3a53254af9b56205473b6db138471f1de27f36bc3fd5154e5feb9cf",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\star3.blp",
+          "output": "textures/579abadf589387146dfd.png",
+          "archive": "War3x.mpq",
+          "sha256": "fb343947b7e42f4e24bab70be9c97479e05d571f23536345733fc330f86fb52c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h00C.png",
+      "imageSha256": "3189f5f485c5b0e9ab1e5ec27269ea98ebd15e80fc480298649b2e8d56332c52",
+      "pixels": {
+        "coverage": 0.21450737847222223,
+        "bounds": [
+          139,
+          165,
+          501,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 2100,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 2
+      }
+    },
+    {
+      "towerId": "h05M",
+      "towerName": "枪神",
+      "ordinal": 34,
+      "unitUi": {
+        "unitUIID": "h05M",
+        "name": "custom_h05M",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "Units\\Critters\\ChaosSpaceOrc\\ChaosSpaceOrc.mdx",
+        "output": "h05M.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNChaosSpaceOrc.blp",
+          "mapTowerName": "枪神",
+          "mapShellModel": "_",
+          "baseUnitId": "zcso",
+          "baseUnitName": "空间邪恶兽族",
+          "baseUnitSound": "ChaosSpaceOrc",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 1,
+          "candidateModels": [
+            {
+              "baseUnitId": "zcso",
+              "baseUnitName": "空间邪恶兽族",
+              "model": "Units\\Critters\\ChaosSpaceOrc\\ChaosSpaceOrc"
+            }
+          ]
+        },
+        "archive": "war3.mpq",
+        "sha256": "f5a22f9f597b2da086f638ee0a7209f7f34146f6c08e560debb590d74583458a"
+      },
+      "textures": [
+        {
+          "path": "units\\Critters\\ChaosSpaceOrc\\ChaosSpaceOrc.blp",
+          "output": "textures/ed648c7c15b29316e7e2.png",
+          "archive": "war3.mpq",
+          "sha256": "80585fee1b22c2fbf41a7c3a67718e39192121c1b62179edf53bc35d71b83797",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8Fire.blp",
+          "output": "textures/67d2cd7aba436b5cf59f.png",
+          "archive": "War3x.mpq",
+          "sha256": "f78c6653af9f43e01060814cef22b5b724cd817d9821755ec123ca17787931dd",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            247
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "output": "textures/feeb56aaf5034a1f6b8e.png",
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            14,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\GenericGlowX.blp",
+          "output": "textures/2e9cb60859014795cbf1.png",
+          "archive": "War3x.mpq",
+          "sha256": "a05f52be1487c09a9d67057f16b10c3d0a46bf2ccbce3130a492be850514ebcd",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h05M.png",
+      "imageSha256": "3d1fe435e9793698a4b84e41a0e4ee6f2b22ec5aed064fa362581bbbd8a22752",
+      "pixels": {
+        "coverage": 0.23864149305555554,
+        "bounds": [
+          129,
+          145,
+          510,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 667,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 3
+      }
+    },
+    {
+      "towerId": "h05X",
+      "towerName": "炼金",
+      "ordinal": 35,
+      "unitUi": {
+        "unitUIID": "h05X",
+        "name": "custom_h05X",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "_",
+        "green": "255",
+        "modelScale": "1.0",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.0",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "ArcaneTower",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "Units\\Creeps\\HeroGoblinAlchemist\\HeroGoblinAlchemist.mdx",
+        "output": "h05X.mdx",
+        "evidence": {
+          "method": "map-icon-to-base-unit-model",
+          "confidence": "unique-icon-model",
+          "mapArt": "ReplaceableTextures\\CommandButtons\\BTNHeroAlchemist.blp",
+          "mapTowerName": "炼金",
+          "mapShellModel": "_",
+          "baseUnitId": "Nal2",
+          "baseUnitName": "炼金术士",
+          "baseUnitSound": "HeroGoblinAlchemist",
+          "baseUnitUiSource": "War3Patch.mpq:Units/UnitUI.slk",
+          "baseUnitStringSources": [
+            "patch.mpq:Units/CampaignUnitStrings.txt",
+            "War3Patch.mpq:Units/CampaignUnitFunc.txt",
+            "patch.mpq:Units/HumanUnitStrings.txt",
+            "War3Patch.mpq:Units/HumanUnitFunc.txt",
+            "patch.mpq:Units/OrcUnitStrings.txt",
+            "War3Patch.mpq:Units/OrcUnitFunc.txt",
+            "patch.mpq:Units/UndeadUnitStrings.txt",
+            "War3Patch.mpq:Units/UndeadUnitFunc.txt",
+            "patch.mpq:Units/NightElfUnitStrings.txt",
+            "War3Patch.mpq:Units/NightElfUnitFunc.txt",
+            "patch.mpq:Units/NeutralUnitStrings.txt",
+            "War3Patch.mpq:Units/NeutralUnitFunc.txt"
+          ],
+          "matchingBaseUnitCount": 4,
+          "candidateModels": [
+            {
+              "baseUnitId": "Nal2",
+              "baseUnitName": "炼金术士",
+              "model": "Units\\Creeps\\HeroGoblinAlchemist\\HeroGoblinAlchemist"
+            },
+            {
+              "baseUnitId": "Nal3",
+              "baseUnitName": "炼金术士",
+              "model": "Units\\Creeps\\HeroGoblinAlchemist\\HeroGoblinAlchemist"
+            },
+            {
+              "baseUnitId": "Nalc",
+              "baseUnitName": "炼金术士",
+              "model": "Units\\Creeps\\HeroGoblinAlchemist\\HeroGoblinAlchemist"
+            },
+            {
+              "baseUnitId": "Nalm",
+              "baseUnitName": "炼金术士",
+              "model": "Units\\Creeps\\HeroGoblinAlchemist\\HeroGoblinAlchemist"
+            }
+          ]
+        },
+        "archive": "War3Patch.mpq",
+        "sha256": "b6d613cf7e3a079013d551c5c6872d58e8bbd2ed563040ccafe7f8592fa513f7"
+      },
+      "textures": [
+        {
+          "path": "Textures\\HeroGoblinAlchemistBLUE.blp",
+          "output": "textures/55e2c3490294516a6d51.png",
+          "archive": "War3Patch.mpq",
+          "sha256": "be5d339c1664e657874585f5bad0bd97a10be386643e64900cd772cc8c42ccd7",
+          "dimensions": [
+            512,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "units\\Creeps\\HEROGoblinALCHEMIST\\HeroGoblinAlchemistPurple.blp",
+          "output": "textures/f020d994b326e1321aed.png",
+          "archive": "War3Patch.mpq",
+          "sha256": "b23297308d27408d9f7602bba2dfa5d0c6da7b58b988e586f371e39fcec2fb10",
+          "dimensions": [
+            512,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\RibbonBlur1.blp",
+          "output": "textures/675f198dd4a6005539e6.png",
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\GenericGlow64.blp",
+          "output": "textures/e2f8a6f6778598ea06c1.png",
+          "archive": "War3x.mpq",
+          "sha256": "e2d02637d2505a9486877fb96a1b0a427d6d21726b4353e0483f1452da791fef",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Yellow_Star.blp",
+          "output": "textures/f11e67a6d9e3f522d20c.png",
+          "archive": "War3x.mpq",
+          "sha256": "c65f2035a7af47228da6d16a2320256559dafeccbfb5b195486ad0cbc2905ce2",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\GOLDCoin.blp",
+          "output": "textures/27db094b8b81a87a396e.png",
+          "archive": "War3Patch.mpq",
+          "sha256": "c95c24347e29b4695afec4221cc781d6221eb4bd65fae1b6b1ba97102fc7e946",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Clouds8x8Fade.blp",
+          "output": "textures/acdf82e067a6e53c1620.png",
+          "archive": "War3x.mpq",
+          "sha256": "a3ff292c09e2f0712887f5c59d96ba312cb4fe49658044a17681b05a59673950",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            246
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Dust3x.blp",
+          "output": "textures/9fc62275a1a2fb19bde8.png",
+          "archive": "War3x.mpq",
+          "sha256": "31ad76beabea1edcf55dafda4d65ae7dad747354c99634b0d35aa1f88e540c69",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            172
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\WaterBlobs1.blp",
+          "output": "textures/077ad39b75daa0b287d9.png",
+          "archive": "War3x.mpq",
+          "sha256": "fb0acad78855abd89efb880a268383a81fce971fd92bd3f5362b5eb8550297a7",
+          "dimensions": [
+            64,
+            64
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\star6.blp",
+          "output": "textures/3dfb0349ec39db3a5ac6.png",
+          "archive": "War3x.mpq",
+          "sha256": "2880e5192b9302af337f6b76ea9d2be096d2e347056d06e7ee3964a83451cbb0",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "Textures\\Shockwave10.blp",
+          "output": "textures/8ffb38b233c78c4ef683.png",
+          "archive": "War3x.mpq",
+          "sha256": "8e6c572e8077f6246397a68c62e65364502e5faf10e6e773e28240a0b18462be",
+          "dimensions": [
+            128,
+            128
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "h05X.png",
+      "imageSha256": "cb9ac11580875d92ef19a3e7bee9bc154749ae52b7a32e8b80544d2419cd80b9",
+      "pixels": {
+        "coverage": 0.18844401041666667,
+        "bounds": [
+          148,
+          144,
+          491,
+          661
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand",
+        "frame": 933,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 16
+      }
+    }
+  ]
+}

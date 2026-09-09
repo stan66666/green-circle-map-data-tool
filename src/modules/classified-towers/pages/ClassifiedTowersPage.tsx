@@ -49,6 +49,7 @@ function SkillDetails({ value }: { value: ClassifiedTowerSkill }) {
       {value.maximum && <p><b>满级</b><span>{value.maximum}</span></p>}
       {value.talents && <p><b>天赋</b><span>{value.talents}</span></p>}
       {!value.levelOne && !value.maximum && <p className="classified-tower-effect">{value.effect}</p>}
+      {value.sourceDetails && <p className="classified-tower-effect" aria-label="来源对照与等级规则">{value.sourceDetails}</p>}
       {facts.length > 0 && (
         <div className="classified-skill-facts">
           {facts.map(([key, label]) => (

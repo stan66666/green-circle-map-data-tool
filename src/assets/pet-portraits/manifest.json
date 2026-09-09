@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "petCount": 12,
-  "readyCount": 12,
+  "petCount": 14,
+  "readyCount": 14,
   "missingCount": 0,
   "records": [
     {
@@ -99,6 +99,22 @@
       "status": "ready",
       "sourceArchive": "War3x.mpq",
       "sha256": "c8d91a28d88a47d59869f62d49ef13c3dff2123994944c0841510715626d0e9e"
+    },
+    {
+      "unitId": "n086",
+      "name": "飞翔的绵羊",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNSheep.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "bfbc499a18ffe5a81c0dbd9b383d5a186b7acaa74414c4e5a21a754fbd847cec"
+    },
+    {
+      "unitId": "n08F",
+      "name": "小火箭",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNClusterRockets.blp",
+      "status": "ready",
+      "sourceArchive": "War3Patch.mpq",
+      "sha256": "00fe960c7565eec3272e5e37c26084a6fbda912b53a357f264776dc6d83d0638"
     }
   ]
 }

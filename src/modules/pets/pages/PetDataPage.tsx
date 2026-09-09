@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Candy, Link2, RefreshCw, Search, Sparkles } from 'lucide-react';
 
 import raccoonPortrait from '@/assets/pet-portraits/n037.png';
@@ -13,6 +13,8 @@ import sheepPortrait from '@/assets/pet-portraits/n05A.png';
 import fishPortrait from '@/assets/pet-portraits/n05B.png';
 import horsePortrait from '@/assets/pet-portraits/n06G.png';
 import frogPortrait from '@/assets/pet-portraits/n085.png';
+import flyingSheepPortrait from '@/assets/pet-portraits/n086.png';
+import rocketPortrait from '@/assets/pet-portraits/n08F.png';
 import { buildMapDisplayLabel } from '@/modules/maps/utils/map-display.js';
 import { usePetDataStore } from '../store/pet-data-store.js';
 import type { PetSourceFilter } from '../types/pet-data.js';
@@ -30,6 +32,8 @@ const portraits: Record<string, string> = {
   小鱼人: fishPortrait,
   马: horsePortrait,
   青蛙: frogPortrait,
+  飞翔的绵羊: flyingSheepPortrait,
+  小火箭: rocketPortrait,
 };
 
 function matches(value: string, search: string): boolean {
@@ -44,6 +48,7 @@ const filters: { value: PetSourceFilter; label: string }[] = [
 
 export function PetDataPage() {
   const state = usePetDataStore();
+  const [branchSelection, setBranchSelection] = useState({ pet: '', ability: '' });
 
   useEffect(() => {
     void usePetDataStore.getState().initialize();
@@ -61,6 +66,9 @@ export function PetDataPage() {
   }, [state.data, state.search, state.sourceFilter]);
 
   const selectedPet = visiblePets.find((pet) => pet.key === state.selectedPetKey) ?? visiblePets[0];
+  const branchPetKey = `${state.selectedMapId}:${selectedPet?.key}`;
+  const selectedSkill = selectedPet?.skillBranches?.find((branch) => branchSelection.pet === branchPetKey && branch.abilityId === branchSelection.ability)
+    ?? selectedPet?.skillBranches?.[0] ?? selectedPet;
 
   function filterCount(filter: PetSourceFilter): number {
     if (!state.data) return 0;
@@ -159,7 +167,7 @@ export function PetDataPage() {
                   onClick={() => state.selectPet(pet.key)}
                   type="button"
                 >
-                  <img alt={`${pet.name}头像`} src={portraits[pet.portraitKey]} />
+                  {portraits[pet.portraitKey] ? <img alt={`${pet.name}头像`} src={portraits[pet.portraitKey]} /> : <Sparkles size={40} aria-label={`${pet.name}图标待补`} />}
                   <span><strong>{pet.name}</strong><small>{pet.sourceType}</small></span>
                 </button>
               ))}
@@ -169,7 +177,7 @@ export function PetDataPage() {
             {selectedPet && (
               <article className="pet-profile">
                 <header className="pet-profile-heading">
-                  <img alt="" src={portraits[selectedPet.portraitKey]} />
+                  {portraits[selectedPet.portraitKey] ? <img alt="" src={portraits[selectedPet.portraitKey]} /> : <Sparkles size={48} aria-hidden="true" />}
                   <div><span>{selectedPet.sourceType}</span><h2>{selectedPet.name}</h2></div>
                   {selectedPet.needsManualReview && <em>需要人工核对</em>}
                 </header>
@@ -186,10 +194,17 @@ export function PetDataPage() {
                 </dl>
 
                 <section className="pet-skill-summary">
+                  {(selectedPet.skillBranches?.length ?? 0) > 1 && (
+                    <label>随机技能分支
+                      <select aria-label="随机技能分支" value={'abilityId' in (selectedSkill ?? {}) ? (selectedSkill as { abilityId: string }).abilityId : ''} onChange={(event) => setBranchSelection({ pet: branchPetKey, ability: event.target.value })}>
+                        {selectedPet.skillBranches?.map((branch) => <option key={branch.abilityId} value={branch.abilityId}>{branch.skillName}</option>)}
+                      </select>
+                    </label>
+                  )}
                   <span><Sparkles size={16} aria-hidden="true" />{selectedPet.effectStageLabel}</span>
-                  <h3>{selectedPet.skillName}</h3>
-                  <p>{selectedPet.ordinaryTalentEffect}</p>
-                  {selectedPet.conditionalEffect && <aside>{selectedPet.conditionalEffect}</aside>}
+                  <h3>{selectedSkill?.skillName}</h3>
+                  <p>{selectedSkill?.ordinaryTalentEffect}</p>
+                  {selectedSkill?.conditionalEffect && <aside>{selectedSkill.conditionalEffect}</aside>}
                 </section>
 
                 <section className="pet-tower-associations">
@@ -228,7 +243,7 @@ export function PetDataPage() {
                 <section className="pet-upgrade-effects">
                   <header><span>糖果等级</span><strong>技能变化</strong></header>
                   <div>
-                    {selectedPet.candyLevels.map((level) => (
+                    {selectedSkill?.candyLevels.map((level) => (
                       <article key={level.level}><strong>{level.level}</strong><p>{level.effect}</p></article>
                     ))}
                   </div>

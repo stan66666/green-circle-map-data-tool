@@ -315,6 +315,10 @@ function profileSkill(value: unknown, towerName: string, index: number): Classif
     .filter((line) => !line.startsWith('1级：') && !line.startsWith('满级：'))
     .sort((left, right) => right.length - left.length)[0];
   let result: ClassifiedTowerSkill = {
+    sourceDetails: list(item.detail_rows).map((value) => {
+      const row = record(value);
+      return text(row.value) ? `${text(row.label)}：${text(row.value)}` : '';
+    }).filter(Boolean).join('；'),
     key: `${towerName}:${index}`,
     name: text(item.name, '技能名称未找到'),
     scope: '',

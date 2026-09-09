@@ -45,6 +45,7 @@ export interface PetTowerAssociationDetailView {
 }
 
 export interface PetView {
+  skillBranches?: PetSkillBranchView[];
   key: string;
   portraitKey: string;
   name: string;
@@ -57,6 +58,15 @@ export interface PetView {
   towerAssociations: PetTowerAssociationView[];
   conditionalEffect: string;
   candyEnhancesLinkedHero: false;
+  needsManualReview: boolean;
+}
+
+export interface PetSkillBranchView {
+  abilityId: string;
+  skillName: string;
+  ordinaryTalentEffect: string;
+  candyLevels: PetCandyLevelView[];
+  conditionalEffect: string;
   needsManualReview: boolean;
 }
 

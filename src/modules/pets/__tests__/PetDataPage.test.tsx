@@ -28,6 +28,26 @@ beforeEach(() => {
 });
 
 describe('宠物数据页面', () => {
+  it('切换随机分支时同步更换普通天赋和糖果效果，切回旧宠物保持兼容', async () => {
+    const response = await window.desktopApi.pets.getMapData('map-1');
+    if (!response.ok) throw new Error('fixture unavailable');
+    response.data.pets[2].skillBranches = [
+      { abilityId: 'A0RF', skillName: '腐蚀术', ordinaryTalentEffect: '腐蚀分支普通效果', candyLevels: [{ level: 'MAX', effect: '腐蚀分支糖果效果' }], conditionalEffect: '', needsManualReview: false },
+      { abilityId: 'A0RL', skillName: '爆冰术', ordinaryTalentEffect: '爆冰分支普通效果', candyLevels: [{ level: 'MAX', effect: '爆冰分支糖果效果' }], conditionalEffect: '原始说明与对象值冲突', needsManualReview: true },
+    ];
+    vi.mocked(window.desktopApi.pets.getMapData).mockResolvedValue(response);
+    render(<PetDataPage />);
+    await userEvent.click(await screen.findByRole('button', { name: /青蛙头像.*青蛙/u }));
+    expect(screen.getByText('腐蚀分支糖果效果')).toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByLabelText('随机技能分支'), 'A0RL');
+    expect(screen.getByText('爆冰分支普通效果')).toBeInTheDocument();
+    expect(screen.getByText('爆冰分支糖果效果')).toBeInTheDocument();
+    expect(screen.queryByText('腐蚀分支糖果效果')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /浣熊头像.*浣熊/u }));
+    expect(screen.queryByLabelText('随机技能分支')).not.toBeInTheDocument();
+    expect(screen.getByText('眩晕8秒')).toBeInTheDocument();
+  });
+
   it('显示通用糖果规则、身体属性和四级宠物技能', async () => {
     const view = render(<PetDataPage />);
 
