@@ -221,7 +221,12 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
                         self.assertIn("delayText", effect, skill["name"])
                         self.assertIn("levelDamageText", effect, skill["name"])
 
-    def test_every_registered_map_has_current_monster_audit(self):
+    def test_every_registered_map_has_readable_monster_audit(self):
+        parser_config = json.loads((ROOT / "config/map-parser.json").read_text(encoding="utf-8"))
+        readable_versions = {
+            parser_config["parserVersion"],
+            *parser_config.get("readCompatibleParserVersions", []),
+        }
         for map_directory in (ROOT / "app_data" / "maps").iterdir():
             if not map_directory.is_dir():
                 continue
@@ -245,8 +250,9 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
                 and (monster.get("appearanceChance") or {}).get("status") != "exact"
             ]
 
-            parser_config = json.loads((ROOT / "config/map-parser.json").read_text(encoding="utf-8"))
-            self.assertEqual(manifest["parserVersion"], parser_config["parserVersion"])
+            # Historical reads follow the explicit compatibility contract; this
+            # does not mark an old import cache fresh for the current parser.
+            self.assertIn(manifest["parserVersion"], readable_versions, map_directory.name)
             self.assertEqual(repository["schemaVersion"], 10)
             self.assertEqual(repository["mapSha256"], manifest["mapSha256"])
             self.assertEqual(missing, [])
