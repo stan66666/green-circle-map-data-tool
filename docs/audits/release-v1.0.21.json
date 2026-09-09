@@ -1,0 +1,41 @@
+{
+  "version": "1.0.21",
+  "sourceCommit": "dcfa015d782a063236cc54ef9d5e69058415db9a",
+  "sourceDirty": false,
+  "parserVersion": "44",
+  "archiveName": "无聊的小工具-v1.0.21-Windows-x64.zip",
+  "archiveBytes": 194308447,
+  "archiveSha256": "d4a0d8fd362e849db6d6e5c207c6db83c9115a38dfa897d7458e6e2e9b11ad17",
+  "gates": [
+    {
+      "phase": "PrePackage",
+      "passed": true,
+      "finishedAt": "2026-09-09T09:18:49.9378316Z",
+      "report": "release-gate-prepackage-2026-09-09T09-16-24-295Z.json"
+    },
+    {
+      "phase": "PackagedApp",
+      "passed": true,
+      "finishedAt": "2026-09-09T09:21:18.4312585Z",
+      "report": "release-gate-packagedapp-2026-09-09T09-19-03-385Z.json"
+    },
+    {
+      "phase": "Archive",
+      "passed": true,
+      "finishedAt": "2026-09-09T09:21:41.7372219Z",
+      "report": "release-gate-archive-2026-09-09T09-21-38-729Z.json"
+    }
+  ],
+  "tests": {
+    "vitest": 412,
+    "python": 358
+  },
+  "packagedExeSmokePassed": true,
+  "formalDatabaseUnchanged": true,
+  "dependencyAudit": {
+    "high": 0,
+    "critical": 0,
+    "moderate": 2,
+    "low": 1
+  }
+}

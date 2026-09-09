@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-09-04T18:33:10.640Z",
+  "generatedAt": "2026-09-09T09:18:31.003Z",
   "database": {
     "path": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\app_data\\database\\green-circle.db",
-    "sha256Before": "d909bfd1891b5c1d32c957973b0a3ab310aaa9cfe9624bb223f79f07e6ff9ede",
-    "sha256After": "d909bfd1891b5c1d32c957973b0a3ab310aaa9cfe9624bb223f79f07e6ff9ede",
+    "sha256Before": "ada64ace7fa34434e0afa8627a001012eb60473f814c7b5142e243c99a3ca598",
+    "sha256After": "ada64ace7fa34434e0afa8627a001012eb60473f814c7b5142e243c99a3ca598",
     "integrityCheck": "ok",
     "foreignKeyIssues": 0
   },
@@ -309,7 +309,7 @@
       "mapId": "f209a262-4f72-4c9b-b7f4-75af2a9c8036",
       "mapName": "qcloud_20193610",
       "mapSha256": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
-      "parserVersion": "43",
+      "parserVersion": "44",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -319,18 +319,18 @@
         "monsters": 207,
         "waves": 48,
         "announcementEntries": 4,
-        "commonFactEntities": 2771,
-        "commonFactRelations": 3310,
-        "commonFacts": 234574
+        "commonFactEntities": 2786,
+        "commonFactRelations": 3323,
+        "commonFacts": 235100
       },
-      "artifactFingerprint": "361ac2a9606df632659994e0ad6f5351f96ca0649248d59385164c437f383807"
+      "artifactFingerprint": "e8235fee9be6a8adbf28d97f5dde33bc59c5be93da732ec1d5fd3984f350d685"
     },
     {
       "version": "V8.7.8",
       "mapId": "819987a4-bede-4d98-b56d-75c2f149c7f0",
       "mapName": "qcloud_20193660",
       "mapSha256": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
-      "parserVersion": "43",
+      "parserVersion": "44",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -340,18 +340,18 @@
         "monsters": 207,
         "waves": 48,
         "announcementEntries": 5,
-        "commonFactEntities": 2771,
-        "commonFactRelations": 3310,
-        "commonFacts": 234574
+        "commonFactEntities": 2786,
+        "commonFactRelations": 3323,
+        "commonFacts": 235100
       },
-      "artifactFingerprint": "531a889965bdb64c39784903ae2e7d2f56c562151e244cabf2fdb0d0c00a658f"
+      "artifactFingerprint": "fd5483996e5775d8a9e177dc770a5d3321d7f50ae6e7714b6b834f0a0b558d07"
     },
     {
       "version": "V8.7.9",
       "mapId": "5af54bd3-b387-4ed6-982d-5cc1d3e5d355",
       "mapName": "qcloud_20193720",
       "mapSha256": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
-      "parserVersion": "43",
+      "parserVersion": "44",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -361,18 +361,18 @@
         "monsters": 207,
         "waves": 48,
         "announcementEntries": 4,
-        "commonFactEntities": 2771,
-        "commonFactRelations": 3310,
-        "commonFacts": 234574
+        "commonFactEntities": 2786,
+        "commonFactRelations": 3323,
+        "commonFacts": 235100
       },
-      "artifactFingerprint": "2a91548d305d978ab97a22c021212ea3016aa827191d6196bcd5fdc3b3d3084e"
+      "artifactFingerprint": "007ea79146e4801072a6ecbfa0b3260e6742530611a4454c11d0b533227b673c"
     },
     {
       "version": "V8.8.1",
       "mapId": "7961faf2-4336-4922-8a3f-540e8a8e1e68",
       "mapName": "qcloud_20195402",
       "mapSha256": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
-      "parserVersion": "43",
+      "parserVersion": "44",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -382,18 +382,18 @@
         "monsters": 208,
         "waves": 48,
         "announcementEntries": 6,
-        "commonFactEntities": 2776,
-        "commonFactRelations": 3319,
-        "commonFacts": 234973
+        "commonFactEntities": 2791,
+        "commonFactRelations": 3332,
+        "commonFacts": 235499
       },
-      "artifactFingerprint": "3adb6c237d6079f4884813bfceba8a61cbd95418278245ae5fcf9b29d1e2dc84"
+      "artifactFingerprint": "1d96e7128b0a76ab15c87860fd1ea91b24ee73bb32c7378d45c8b425ae9986a7"
     },
     {
       "version": "V8.8.2",
       "mapId": "017fa366-23ee-4d51-9cfd-d238667d3cf1",
       "mapName": "qcloud_20195651",
       "mapSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
-      "parserVersion": "43",
+      "parserVersion": "44",
       "profileSchemaVersion": 4,
       "counts": {
         "heroTowers": 35,
@@ -403,11 +403,11 @@
         "monsters": 207,
         "waves": 48,
         "announcementEntries": 6,
-        "commonFactEntities": 2773,
-        "commonFactRelations": 3315,
-        "commonFacts": 234850
+        "commonFactEntities": 2788,
+        "commonFactRelations": 3328,
+        "commonFacts": 235376
       },
-      "artifactFingerprint": "ceac12cc113ae2e15e0649defbe371e93d95fcdf1708c809202af4f0fb9fee6f"
+      "artifactFingerprint": "44cdfa8f97851ee09c8540a993524d7140f1b45a4dc09432923a2c3508815bb3"
     }
   ],
   "adjacentPairs": [
