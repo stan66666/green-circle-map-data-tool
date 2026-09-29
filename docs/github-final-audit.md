@@ -82,7 +82,7 @@ HEAD 中的历史截图属于 `docs/screenshots/` 下的 curated 项目验收图
 
 ## 当前阶段结论
 
-本报告记录本地与远端的基线审计。Release 附件元数据仍未知；未对 Release、tag、branch 执行操作。完成 build/test 与 staged manifest 核验后，才按已授权流程提交并正常推送；不重写历史、不 force push。
+本报告记录本地与远端的基线审计。Release 附件元数据仍未知；没有对 Release、tag 或 branch 做直接修改。代码与治理文件已在本地提交为 `2ac60a72852702da996b2f0cc0e4fc53964f1adf`；普通 push 在 HTTPS/TLS 握手阶段失败，GitHub 尚未同步。详见 [github-final-publish-report.md](github-final-publish-report.md)。不重写历史、不 force push。
 
 
 

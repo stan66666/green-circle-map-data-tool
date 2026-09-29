@@ -26,9 +26,9 @@ GitHub Releases / 附件接口两次超时，故附件与发布记录状态保�
 
 ## 本轮远端操作
 
-- 审计时没有直接操作或删除远端路径。
-- main 无额外远端 commit，与本地 HEAD 完全一致；提交后正常 push 会将选定新增文件和 14 个旧主题文件删除同步到 main。
-- 不修改远端 tag、Release 或附件；Release 附件状态仍未知。
+- 审计时没有直接操作或删除远端路径。随后本地创建提交 `2ac60a72852702da996b2f0cc0e4fc53964f1adf`，parent 为审计时确认的远端 `main` SHA `068adbdbaf9723f27b0a725072de25179e4141c7`。
+- 普通 `git push origin main` 在 HTTPS/TLS 握手阶段失败，GitHub 未确认接收提交；因此没有可确认的远端当前分支删除或文件新增。最近一次成功核对的远端 main SHA 仍为 `068adb...`，推送失败后未能重新读取远端 SHA。
+- 没有修改远端 tag、Release 或附件；Release 附件状态仍未知。
 - 未执行 force push、历史重写、GitHub 页面逐个删除。
 
-推送前再次读取远端 main SHA；若 main 已前进，不覆盖远端，先按实际差异重新判断。Release 查询不可用不影响源码分支核验，但不对正式发布附件作任何删除决策。
+若后续恢复安全 TLS 连接，推送前先重新读取远端 main SHA；若 main 已前进，不覆盖远端，先按实际差异重新判断。Release 查询不可用不影响源码分支核验，但不对正式发布附件作任何删除决策。
