@@ -17,9 +17,11 @@ Release/附件 API 查询超时。未修改 GitHub Releases、tags 或 branches�
 | tracked 状态 | 111 项：97 修改、14 删除 | 已提交，无 tracked 改动 |
 | staged | 0 | 0 |
 | 未跟踪 | 541（`.gitignore` 已排除 `tmp/` 后） | 294，均为本地 `docs/audits/` 原始审计材料和未选入的历史截图 |
-| 与 upstream 关系 | 同步 | 本地 ahead 1；GitHub 尚未收到提交 |
+| 与 upstream 关系 | 同步 | 主要变更提交后 ahead 1；GitHub 尚未收到提交 |
 
 本轮开始时没有子模块。LFS filter 配置存在，但没有 `.gitattributes`、LFS pointer 或 LFS 跟踪文件。
+
+主要变更提交后，又以两条普通文档提交保存这三份最终审计/发布报告及状态更正。三条本地提交相对最后核实的远端基线合计变更 359 个路径（新增 248、修改 97、删除 14），最终本地 `main` ahead 3；远端仍待安全推送。
 
 ## 提交内容
 
@@ -80,8 +82,7 @@ Release/附件 API 查询超时。未修改 GitHub Releases、tags 或 branches�
 
 ## 仓库体积与历史
 
-- 项目目录逻辑大小：`5,976,111,153` 字节（包含本机数据、忽略目录和构建输出，不等于 GitHub 上传量）。
-- `.git` 目录：`199,469,673` 字节。当前 Git 对象统计为 1 个 pack、139.25 MiB packed，42.88 MiB loose，另有 3 个 Git 内部 garbage 文件约 7.91 MiB；没有手工清理这些对象。
+- 主要变更提交后、最终报告文档提交前的体积快照：项目目录逻辑大小 `5,976,111,153` 字节，`.git` 目录 `199,469,673` 字节（包含本机数据、忽略目录和构建输出，不等于 GitHub 上传量）。文档提交只增加约 18 KB Git 数据。对象统计快照为 1 个 pack、139.25 MiB packed、42.88 MiB loose，另有 3 个 Git 内部 garbage 文件约 7.91 MiB；没有手工清理这些对象。
 - 远端 `main` 历史中，不在当前 HEAD 的 blob 共 551 个、原始总长度约 14.35 MB；最大者约 2.20 MB。远端历史不值得重写。
 - 本地所有 refs 还包含不在远端的 `codex/pet-module-v1.0.14` 分支，因此本地历史统计高于 GitHub main。完整历史大对象清单见 [github-final-audit.md](github-final-audit.md)；本轮不重写任何历史。
 
