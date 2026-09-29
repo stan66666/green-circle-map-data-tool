@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "sourceIndex": "app_data/maps/5af54bd3-b387-4ed6-982d-5cc1d3e5d355/artifacts/tower_database/index.json",
-  "sourceUnitStrings": "app_data/maps/5af54bd3-b387-4ed6-982d-5cc1d3e5d355/artifacts/raw/Units__CampaignUnitStrings.txt",
+  "sourceIndex": "app_data/maps/34705375-2984-4b48-a679-6a3158532461/artifacts/tower_database/index.json",
+  "sourceUnitStrings": "app_data/maps/34705375-2984-4b48-a679-6a3158532461/artifacts/raw/Units__CampaignUnitStrings.txt",
   "archives": [
-    "qcloud_20193720.w3x",
+    "qcloud_20196412.w3x",
     "patch.mpq",
     "War3Patch.mpq",
     "War3xLocal.mpq",
     "War3x.mpq",
     "war3.mpq"
   ],
-  "towerCount": 52,
-  "readyCount": 52,
+  "towerCount": 53,
+  "readyCount": 53,
   "missingCount": 0,
   "records": [
     {
@@ -166,6 +166,15 @@
       "status": "ready",
       "sourceArchive": "war3.mpq",
       "sha256": "870ef46e9dd990ce7cdd72ae9f31f8182be22be1231be4f116cd234ccfa43678"
+    },
+    {
+      "category": "growth",
+      "towerId": "hID1",
+      "towerName": "冰龙塔",
+      "art": "ReplaceableTextures\\CommandButtons\\BTNFrostWyrm.blp",
+      "status": "ready",
+      "sourceArchive": "war3.mpq",
+      "sha256": "468b012b074653515c81c4f6d1e68f704bd5d2d8a112e3e0148e5a864dc3241d"
     },
     {
       "category": "hero",

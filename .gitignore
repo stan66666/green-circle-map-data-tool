@@ -1,6 +1,7 @@
 node_modules/
 dist/
 coverage/
+tmp/
 .packaging/
 .tmp*
 .agents/
@@ -9,6 +10,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 *.log
+*.db-shm
+*.db-wal
+*.db-journal
 *.w3x
 *.w3m
 *.mpq

@@ -11,6 +11,7 @@ from pathlib import Path
 
 import parse_registered_map as parser
 from backfill_common_fact_layers import validate_common_layer
+from packaging_history import HistoryStore
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,9 +20,9 @@ DATABASE = ROOT / "app_data/database/green-circle.db"
 
 def guarded_stage(path: Path) -> Path:
     resolved = path.resolve()
-    parent = (ROOT / ".packaging").resolve()
+    parent = (ROOT / ".packaging" / "work").resolve()
     if not resolved.is_relative_to(parent) or resolved == parent:
-        raise ValueError("Stage must be a dedicated directory below .packaging")
+        raise ValueError("Stage must be a dedicated directory below .packaging/work")
     return resolved
 
 
@@ -102,8 +103,15 @@ def stage_history(stage: Path, execute=False, resume=False, latest_count=None):
     (stage / "reparse-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def publish_history(stage: Path, latest_count=None):
+def publish_history(stage: Path, latest_count=None, snapshot_id=None):
     stage = guarded_stage(stage)
+    if not snapshot_id:
+        raise ValueError("Publication requires an explicit --snapshot-id for durable history")
+    history = HistoryStore(ROOT)
+    backup_snapshot_id = f"{snapshot_id}-formal-backup"
+    for candidate in (snapshot_id, backup_snapshot_id):
+        if (history.snapshots_root / candidate).exists():
+            raise ValueError(f"Snapshot already exists; refusing to publish: {candidate}")
     report = json.loads((stage / "reparse-report.json").read_text(encoding="utf-8"))
     if report.get("latestCount") != latest_count:
         raise ValueError("Publication scope differs from the staged date selection")
@@ -129,6 +137,18 @@ def publish_history(stage: Path, latest_count=None):
     # All backups finish before the first formal artifact is touched.
     for row in maps:
         shutil.copytree(Path(row["data_directory"]) / "artifacts", backup / row["id"] / "artifacts")
+    history.create(
+        backup,
+        backup_snapshot_id,
+        "Formal map artifacts immediately before staged history publication",
+        {
+            "mapIds": [row["id"] for row in maps],
+            "mapVersions": [row["version"] for row in maps],
+            "mapSha256": {row["id"]: row["file_hash"] for row in maps},
+            "parserVersion": parser.PARSER_VERSION,
+            "phase": "before",
+        },
+    )
     touched = []
     try:
         for row in maps:
@@ -142,6 +162,20 @@ def publish_history(stage: Path, latest_count=None):
     if parser.file_sha256(DATABASE) != report["formalDatabaseSha256"]:
         raise ValueError("Formal database changed during publication; inspect before release")
     (stage / "publication.json").write_text(json.dumps({"publishedAt": datetime.now(timezone.utc).isoformat(), "mapCount": len(maps), "databaseUnchanged": True}, indent=2) + "\n", encoding="utf-8")
+    history.create(
+        stage,
+        snapshot_id,
+        "Verified registered-map reparse output and publication record",
+        {
+            "mapIds": [row["id"] for row in maps],
+            "mapVersions": [row["version"] for row in maps],
+            "parserVersion": parser.PARSER_VERSION,
+            "formalDatabaseSha256": report["formalDatabaseSha256"],
+            "phase": "after",
+            "formalBackupSnapshotId": backup_snapshot_id,
+        },
+    )
+    shutil.rmtree(stage)
 
 
 if __name__ == "__main__":
@@ -151,10 +185,11 @@ if __name__ == "__main__":
     arguments.add_argument("--publish", action="store_true")
     arguments.add_argument("--resume", action="store_true")
     arguments.add_argument("--latest-count", type=int, help="Only the newest N maps by file date, including archived maps")
+    arguments.add_argument("--snapshot-id", help="required with --publish; names the durable CAS snapshot")
     args = arguments.parse_args()
     if args.publish:
         if not args.execute:
             arguments.error("Publication requires --execute")
-        publish_history(args.stage, args.latest_count)
+        publish_history(args.stage, args.latest_count, args.snapshot_id)
     else:
         stage_history(args.stage, args.execute, args.resume, args.latest_count)

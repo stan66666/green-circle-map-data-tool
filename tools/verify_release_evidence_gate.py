@@ -43,6 +43,9 @@ def anomaly_identity(item: dict[str, Any]) -> dict[str, Any]:
             "kind", "abilityId", "roles", "sourceStatus"
         ],
         "version_needs_review": ["kind", "value"],
+        "unresolved_script_formula": [
+            "kind", "category", "towerId", "skillId", "damageEvidenceHash"
+        ],
     }
     fields = fields_by_kind.get(str(kind))
     if fields is None:

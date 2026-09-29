@@ -15,6 +15,7 @@ import type {
   TowerComparisonStatus,
 } from '../types/comparison.js';
 import { classifyChangeDirection } from '../utils/change-magnitude.js';
+import { assessDataChange, assessmentNotes } from '../utils/change-assessment.js';
 import { deduplicateComparisonChanges } from '../utils/comparison-change-deduplication.js';
 
 const UNKNOWN = '未找到';
@@ -47,6 +48,8 @@ function playerSkillName(value: unknown): string {
     item
       .replace(/\[\*\d+\]/gu, '')
       .replace(/\s*-\s*\[(?:等级\s*(?:\d+|Max)|Max|关闭)\]\s*$/iu, '')
+      .replace(/\s*——\s*等级\s*(?:\d+|Max)\s*$/iu, '')
+      .replace(/\s*\[(?:<真>)?Max\]\s*$/iu, '')
       .replace(/\s*[（(]?等级\s*\d+[）)]?\s*$/u, '')
       .replace(/^\[([^\]]+)\]$/u, '$1')
       .trim();
@@ -223,6 +226,9 @@ function fieldLabel(
   if (key === 'unit.movement') return `${basePrefix}移动方式`;
   if (/^Cool/i.test(raw)) return '冷却';
   if (/^damage$/i.test(raw)) return '实际伤害';
+  if (/^attack_type$/i.test(raw)) return '攻击类型';
+  if (/^damage_type$/i.test(raw)) return '伤害类型';
+  if (/^range$/i.test(raw)) return '作用范围';
   if (/^probability$/i.test(raw)) return '概率';
   if (/^trigger$/i.test(raw)) return '触发条件';
   if (/^effect$/i.test(raw)) return '实际效果';
@@ -376,11 +382,23 @@ function compareFieldMaps(
   category?: PlayerTowerCategory,
 ): PlayerFieldChange[] {
   const keys = [...new Set([...Object.keys(oldFields), ...Object.keys(newFields)])].sort();
+  const semanticValue = (key: string, value: unknown): string => {
+    const text = normalized(value);
+    const raw = rawFieldName(key).toLowerCase();
+    if (raw !== 'attack_type' && raw !== 'damage_type') return text;
+    return [...new Set(text.split(/[、；;,]/u).map((item) => item.trim()).filter(Boolean))]
+      .sort((left, right) => left.localeCompare(right, 'zh-CN'))
+      .join('、');
+  };
   const rawChangedKeys = keys.filter(
-    (key) => normalized(oldFields[key]) !== normalized(newFields[key]),
+    (key) => semanticValue(key, oldFields[key]) !== semanticValue(key, newFields[key]),
   );
   const specificFields = new Set(['damage', 'probability', 'trigger', 'effect']);
-  const changedKeys = rawChangedKeys.filter((key) => {
+  const changedKeys = rawChangedKeys.filter((key) => key !== 'script.fingerprint').filter((key) => {
+    const nestedSemantic = key.match(/^ability:[^:]+:(.+)$/u)?.[1];
+    if (nestedSemantic && (oldFields[nestedSemantic] !== undefined || newFields[nestedSemantic] !== undefined)) {
+      return false;
+    }
     const match = key.match(/^ability:([^:]+):description$/u);
     if (!match) return true;
     return !rawChangedKeys.some((candidate) => {
@@ -388,14 +406,12 @@ function compareFieldMaps(
       return nested?.[1] === match[1] && specificFields.has(rawFieldName(candidate));
     });
   });
-  const hasSpecificSkillChange = scope === '技能' && changedKeys.some((key) => key !== 'script.fingerprint');
   const changes: PlayerFieldChange[] = [];
   const seen = new Set<string>();
   const labelFields = { ...oldFields, ...newFields };
 
   for (const key of changedKeys) {
-    if (key === 'script.fingerprint' && hasSpecificSkillChange) continue;
-    if (oldFields[key] === undefined || newFields[key] === undefined) continue;
+    const oneSidedField = oldFields[key] === undefined || newFields[key] === undefined;
     const nestedAbility = key.match(/^ability:([^:]+):/u)?.[1];
     const nestedName = nestedAbility
       ? playerSkillName(labelFields[`ability:${nestedAbility}:name`] ?? skillName)
@@ -429,12 +445,11 @@ function compareFieldMaps(
       }
       continue;
     }
-    const oldValue = playerValue(key, oldFields[key], 'old');
-    const rawNew = playerValue(key, newFields[key], 'new');
-    const evidenceComplete = scope === '塔' ? completeness.towerInventory : completeness.skillValues;
-    const becameUnknown = !isUnknown(oldValue) && isUnknown(rawNew);
-    const kind: ComparisonChangeKind = becameUnknown && !evidenceComplete ? 'uncertain' : 'modified';
-    const newValue = kind === 'uncertain' ? UNCERTAIN : rawNew;
+    const oldValue = oldFields[key] === undefined ? '未提取到' : playerValue(key, oldFields[key], 'old');
+    const rawNew = newFields[key] === undefined ? '未提取到' : playerValue(key, newFields[key], 'new');
+    const assessment = assessDataChange(oldValue, rawNew, oneSidedField);
+    const kind: ComparisonChangeKind = assessment === 'confirmed_change' ? 'modified' : 'uncertain';
+    const newValue = rawNew;
     const label = fieldLabel(key, labelFields, category);
     const marker = `${label}\u0000${oldValue}\u0000${newValue}\u0000${kind}`;
     if (seen.has(marker)) continue;
@@ -446,10 +461,11 @@ function compareFieldMaps(
       oldValue,
       newValue,
       kind,
+      assessment,
       direction: kind === 'modified'
         ? classifyChangeDirection(oldValue, newValue, label)
         : 'neutral',
-      note: isUnknown(oldValue) && !isUnknown(newValue) ? '新版本补充了可确认数据' : null,
+      note: assessment === 'confirmed_change' ? null : assessmentNotes[assessment],
     });
   }
   return changes;
@@ -583,15 +599,14 @@ function compareCategory(
     const oldTower = baseline.get(identity);
     const newTower = current.get(identity);
     if (!oldTower && newTower) {
-      const changes = deduplicateTowerChanges([
-        statusChange('塔', null, 'added', UNKNOWN, '新增'),
-        ...newTower.skills.map((skill) => statusChange('技能', playerSkillName(skill.name), 'added', UNKNOWN, '新增')),
-      ]);
       return {
         towerName: cleanText(newTower.tower_name),
         category,
         status: 'added',
-        changes,
+        // The tower is the business entity. Its skills are part of the newly
+        // added entity, not seven additional balance changes. Keeping a single
+        // status row also makes forward and reverse comparison symmetric.
+        changes: [statusChange('塔', null, 'added', UNKNOWN, '新增')],
       };
     }
     if (oldTower && !newTower) {

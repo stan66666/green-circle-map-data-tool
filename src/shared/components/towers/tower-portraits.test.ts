@@ -10,6 +10,10 @@ describe('塔头像中文名称索引', () => {
     expect(getTowerPortraitUrlByName('剑圣', '成长塔')).toContain('h02S');
   });
 
+  it('V9.0.1 新增冰龙塔使用地图指定头像', () => {
+    expect(getTowerPortraitUrlByName('冰龙', '成长塔')).toContain('hID1');
+  });
+
   it('不跨英雄塔和成长塔类别猜测头像', () => {
     expect(getTowerPortraitUrlByName('水魔', '成长塔')).toBeNull();
   });

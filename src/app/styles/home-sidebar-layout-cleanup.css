@@ -1,0 +1,30 @@
+/* Keep the themed home module index and current library on one shared row. */
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-workspace {
+  align-items: stretch !important;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-library {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-module-grid {
+  flex: 1;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-height: 0;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-module {
+  min-height: 90px !important;
+  height: 100%;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-latest {
+  align-self: stretch !important;
+}
+
+/* The first navigation item follows the brand directly; the tools group remains. */
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .sidebar .primary-nav {
+  padding-top: 8px !important;
+}

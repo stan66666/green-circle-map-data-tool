@@ -8091,10 +8091,10 @@ html[data-theme='technology'] .player-profile-dialog > .dialog-actions {
 
 .route-monsters .monster-script-damage {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-top: 6px;
-  padding: 7px 9px;
+  padding: 12px;
   color: #ffffff !important;
   background: rgb(35 19 17 / 86%);
   border: 1px solid #75433c;
@@ -8107,12 +8107,13 @@ html[data-theme='technology'] .player-profile-dialog > .dialog-actions {
 
 .route-monsters .monster-script-damage-list {
   display: grid;
-  gap: 8px;
+  min-width: 0;
+  gap: 12px;
 }
 
 .route-monsters .monster-script-damage-list > article {
   display: grid;
-  gap: 4px;
+  gap: 7px;
   min-width: 0;
   padding-bottom: 8px;
   border-bottom: 1px solid rgb(255 154 142 / 22%);
@@ -8132,11 +8133,31 @@ html[data-theme='technology'] .player-profile-dialog > .dialog-actions {
 .route-monsters .monster-script-damage-formula {
   font-size: 15px;
   font-weight: 700;
+  overflow-wrap: anywhere;
+  padding: 8px 10px;
+  background: rgb(128 128 128 / 10%);
+  border-radius: 4px;
+}
+
+.route-monsters .monster-script-damage-condition {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.route-monsters .monster-script-damage-levels {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.route-monsters .monster-script-damage > .monster-script-damage-note {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .route-monsters .monster-script-damage-list small {
   color: #ffd0ca;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .theme-minimal .monster-ability-game-tooltip,

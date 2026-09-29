@@ -1,0 +1,365 @@
+/*
+ * Tech terminal finish. All colours belong to one dark material system;
+ * --terminal-rgb supplies a page identity without changing layout or data.
+ */
+html[data-theme='technology'] .app-shell.app-shell {
+  --terminal-rgb: var(--tech-accent-rgb);
+  --terminal-ink: #eaf5f6;
+  --terminal-muted: #a3b9c4;
+}
+
+/* The content chamber and sidebar share one metal/optics material. */
+html[data-theme='technology'] .app-shell.app-shell .main-content {
+  background:
+    radial-gradient(ellipse at 73% 4%, rgb(var(--terminal-rgb) / 12%), transparent 36%),
+    radial-gradient(ellipse at 15% 76%, rgb(63 111 166 / 8%), transparent 40%),
+    #0b151d !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .page > .page-header {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 52%, rgb(var(--terminal-rgb) / 19%), transparent 38%),
+    linear-gradient(100deg, rgb(26 53 64 / 92%) 0%, rgb(16 43 56 / 87%) 54%, rgb(19 38 49 / 91%) 100%),
+    url('../../assets/theme/tech/home/console-metal.webp') center / cover !important;
+  box-shadow: inset 4px 0 rgb(var(--terminal-rgb) / 90%), inset 0 1px rgb(190 231 243 / 13%),
+    0 9px 23px rgb(0 0 0 / 15%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .page > .page-header::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 13% 0 45% !important;
+  pointer-events: none !important;
+  background: url('../../assets/theme/tech/ambience/system-orbit.svg') center / 355px 190px no-repeat !important;
+  opacity: .22 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .page > .page-header > * {
+  position: relative;
+  z-index: 1;
+}
+html[data-theme='technology'] .app-shell.app-shell .page-header .page-kicker {
+  color: rgb(var(--terminal-rgb) / 82%) !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: .08em !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .page-header h1 {
+  color: var(--terminal-ink) !important;
+  font-size: clamp(26px, 2.2vw, 31px) !important;
+  font-weight: 760 !important;
+  letter-spacing: .015em !important;
+  text-shadow: 0 2px 18px rgb(var(--terminal-rgb) / 13%);
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-subtitle {
+  color: #a9c2ce !important;
+  line-height: 1.5 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-context {
+  color: #dbeaf3 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-context small {
+  color: rgb(var(--terminal-rgb) / 78%) !important;
+}
+
+/* Command levels: primary is an action, secondary a tool, ghost a text route. */
+html[data-theme='technology'] :is(.app-shell.app-shell, .dialog-panel.player-profile-dialog) .button-primary:not(:disabled) {
+  color: #071b24 !important;
+  font-weight: 750 !important;
+  border-color: rgb(var(--terminal-rgb) / 65%) !important;
+  background:
+    linear-gradient(90deg, transparent calc(100% - 23px), rgb(9 43 53 / 16%) calc(100% - 23px)),
+    linear-gradient(115deg, #8be4df, #a6d9f3 57%, #7bd1d4) !important;
+  box-shadow: inset 3px 0 rgb(231 255 255 / 78%), inset 0 1px rgb(255 255 255 / 40%),
+    0 5px 14px rgb(var(--terminal-rgb) / 20%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-maps .button-primary:not(:disabled) {
+  background:
+    linear-gradient(90deg, transparent calc(100% - 23px), rgb(9 43 53 / 16%) calc(100% - 23px)),
+    linear-gradient(115deg, #8bd5f1, #a7c5fb 64%, #78bce9) !important;
+}
+html[data-theme='technology'] :is(.app-shell.app-shell, .dialog-panel.player-profile-dialog) .button-primary:not(:disabled):hover {
+  filter: brightness(1.13) !important;
+  box-shadow: inset 3px 0 #fff, 0 7px 20px rgb(var(--terminal-rgb) / 31%) !important;
+}
+html[data-theme='technology'] :is(.app-shell.app-shell, .dialog-panel.player-profile-dialog) .button-primary:not(:disabled):active {
+  filter: brightness(.87) !important;
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 7px rgb(0 35 49 / 32%) !important;
+}
+html[data-theme='technology'] :is(.app-shell.app-shell, .dialog-panel.player-profile-dialog) .button-secondary:not(:disabled) {
+  color: #d9eef5 !important;
+  border-color: rgb(var(--terminal-rgb) / 28%) !important;
+  background: linear-gradient(115deg, rgb(35 63 80 / 75%), rgb(15 34 48 / 88%)) !important;
+  box-shadow: inset 2px 0 rgb(var(--terminal-rgb) / 38%) !important;
+}
+html[data-theme='technology'] :is(.app-shell.app-shell, .dialog-panel.player-profile-dialog) .button-secondary:not(:disabled):is(:hover, :focus-visible, [aria-expanded='true']) {
+  background: linear-gradient(115deg, rgb(var(--terminal-rgb) / 25%), #18374a) !important;
+  box-shadow: inset 3px 0 rgb(var(--terminal-rgb)), 0 5px 13px rgb(0 0 0 / 18%) !important;
+}
+html[data-theme='technology'] :is(.app-shell.app-shell, .dialog-panel.player-profile-dialog) .button-ghost:not(:disabled) {
+  color: #9bcbd4 !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme='technology'] :is(.app-shell.app-shell, .dialog-panel.player-profile-dialog) .button-ghost:not(:disabled):hover {
+  color: #e4fcff !important;
+  background: rgb(var(--terminal-rgb) / 13%) !important;
+  box-shadow: inset 2px 0 rgb(var(--terminal-rgb)) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .map-archive-button:not(:disabled) {
+  color: #b8d4de !important;
+  background: #15242f !important;
+  box-shadow: none !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .map-archive-button:not(:disabled):hover {
+  color: #ffd4b7 !important;
+  background: #49352e !important;
+  box-shadow: inset 3px 0 #e3a783 !important;
+}
+
+/* Search and filter controls share the same readable command surface. */
+html[data-theme='technology'] .app-shell.app-shell :is(.tower-toolbar, .maps-page) :is(input, select),
+html[data-theme='technology'] .app-shell.app-shell .search-control input {
+  color: #e1f3f6 !important;
+  background: linear-gradient(110deg, #101f2b, #142b3a) !important;
+  border-color: #3a5663 !important;
+  box-shadow: inset 3px 0 rgb(var(--terminal-rgb) / 32%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.tower-toolbar, .maps-page) :is(input, select):focus-visible,
+html[data-theme='technology'] .app-shell.app-shell .search-control input:focus-visible {
+  border-color: rgb(var(--terminal-rgb)) !important;
+  box-shadow: inset 3px 0 rgb(var(--terminal-rgb)), 0 0 0 3px rgb(var(--terminal-rgb) / 14%) !important;
+}
+
+/* Data regions carry gentle optics and accent-bearing headers, not extra frames. */
+html[data-theme='technology'] .app-shell.app-shell .maps-page .table-section {
+  background: linear-gradient(145deg, #15252f, #101d28 76%) !important;
+  box-shadow: inset 0 1px rgb(185 232 246 / 10%), 0 12px 28px rgb(0 0 0 / 16%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .table-heading {
+  background:
+    radial-gradient(ellipse at 14% 44%, rgb(var(--terminal-rgb) / 23%), transparent 35%),
+    linear-gradient(90deg, rgb(26 53 70 / 88%), rgb(21 38 50 / 90%)),
+    url('../../assets/theme/tech/home/console-metal.webp') center / cover !important;
+  box-shadow: inset 4px 0 rgb(var(--terminal-rgb) / 86%), inset 0 -1px rgb(var(--terminal-rgb) / 27%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .table-heading h2 {
+  color: #f0f9ff !important;
+  font-size: 18px !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .table-heading p {
+  color: #a7cbdd !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .maps-table thead {
+  background: linear-gradient(90deg, #1b3544, #1a3043) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .maps-table th {
+  color: #a8cce0 !important;
+  font-size: 11px !important;
+  letter-spacing: .035em !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .maps-table tbody tr {
+  background: rgb(12 23 32 / 42%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .maps-table tbody tr:nth-child(even) {
+  background: rgb(20 39 52 / 54%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .maps-table tbody tr:hover {
+  background: linear-gradient(90deg, rgb(var(--terminal-rgb) / 18%), rgb(24 56 75 / 81%) 65%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .maps-table :is(.primary-cell, .version-cell) {
+  font-weight: 650 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .maps-table .version-cell {
+  color: #9bd4fc !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme='technology'] .app-shell.app-shell .maps-page .maps-table :is(.path-cell, .hash-cell) {
+  color: #8faab8 !important;
+}
+
+/* Home modules read as six powered bays rather than icon buttons. */
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-cover {
+  box-shadow: inset 5px 0 #85dcd9, inset 0 -1px rgb(169 227 238 / 36%),
+    0 14px 31px rgb(0 0 0 / 20%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-cover-copy {
+  background: linear-gradient(90deg, rgb(5 26 38 / 79%), rgb(5 28 43 / 7%)) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-cover h1 > span:first-child {
+  text-shadow: 0 2px 22px rgb(122 220 231 / 24%);
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module {
+  padding-left: 19px !important;
+  background:
+    radial-gradient(ellipse at 82% 54%, rgb(var(--home-color) / 30%), transparent 55%),
+    linear-gradient(95deg, #172e3a, #102937 62%, #152e42),
+    url('../../assets/theme/tech/home/console-metal.webp') center / cover !important;
+  box-shadow: inset 0 1px rgb(var(--home-color) / 30%), inset 0 -3px rgb(2 15 25 / 58%),
+    0 7px 15px rgb(0 0 0 / 19%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  left: 18px !important;
+  top: 16px !important;
+  width: 28px !important;
+  height: 3px !important;
+  background: rgb(var(--home-color) / 87%) !important;
+  box-shadow: 12px 0 16px rgb(var(--home-color) / 48%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module-copy {
+  z-index: 1;
+  gap: 5px !important;
+  padding-top: 10px !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module-copy strong {
+  color: #f1faff !important;
+  font-size: 19px !important;
+  font-weight: 730 !important;
+  letter-spacing: .035em !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module-copy small {
+  color: #b1c6d2 !important;
+  font-size: 11px !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module .theme-effect-module {
+  opacity: .38 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  box-shadow: inset 4px 0 rgb(var(--home-color)), inset 0 1px rgb(var(--home-color) / 55%),
+    0 10px 21px rgb(0 0 0 / 29%), 0 0 17px rgb(var(--home-color) / 20%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module:is(:hover, :focus-visible) .theme-effect-module {
+  opacity: .65 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-latest {
+  box-shadow: inset 0 1px rgb(151 224 228 / 31%), inset 0 -4px rgb(3 24 35 / 58%),
+    0 13px 24px rgb(0 0 0 / 22%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-current-version {
+  background: linear-gradient(100deg, rgb(21 80 91 / 43%), rgb(40 61 99 / 47%)) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-current-version strong {
+  font-size: 28px !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-counts {
+  background: linear-gradient(90deg, rgb(11 49 61 / 61%), rgb(30 59 83 / 55%)) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-counts dd {
+  font-variant-numeric: tabular-nums;
+  color: #bfddff !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-primary-action {
+  background:
+    linear-gradient(90deg, transparent calc(100% - 23px), rgb(9 43 53 / 18%) calc(100% - 23px)),
+    linear-gradient(110deg, #83d7d6, #b0cbf0 70%, #78c5d5) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-versions {
+  background: linear-gradient(155deg, #122732, #132330) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-version-head {
+  color: #a9d0e1 !important;
+  background: linear-gradient(90deg, #214650, #263951) !important;
+}
+
+/* Growth records and hero displays retain distinct reading rhythms. */
+html[data-theme='technology'] .app-shell.app-shell .tower-page .tower-catalog-summary {
+  background:
+    radial-gradient(ellipse at 24% 52%, rgb(var(--terminal-rgb) / 19%), transparent 39%),
+    linear-gradient(90deg, #193640, #1d3346) !important;
+  box-shadow: inset 4px 0 rgb(var(--terminal-rgb)), inset 0 -4px rgb(2 21 33 / 43%),
+    0 8px 18px rgb(0 0 0 / 16%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page .tower-catalog-heading strong {
+  color: #e9f7fb !important;
+  font-size: 20px !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page .tower-catalog-count b {
+  color: rgb(var(--terminal-rgb)) !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured {
+  background:
+    radial-gradient(ellipse at 88% 45%, rgb(var(--terminal-rgb) / 15%), transparent 43%),
+    linear-gradient(100deg, #183c43, #15313e 43%, #172c3d) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-name {
+  color: #edfbf9 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-model-card-hero {
+  background: linear-gradient(155deg, #283650, #142637 72%) !important;
+  box-shadow: inset 0 1px rgb(var(--terminal-rgb) / 56%), inset 0 -5px rgb(7 18 38 / 61%),
+    0 11px 20px rgb(0 0 0 / 22%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-hero-stage {
+  background:
+    radial-gradient(ellipse at 50% 77%, rgb(var(--terminal-rgb) / 31%), transparent 60%),
+    radial-gradient(circle at 77% 27%, rgb(78 161 210 / 16%), transparent 41%),
+    linear-gradient(155deg, #243950, #111f34) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-model-footer {
+  background: linear-gradient(90deg, #253750, #303b61 52%, #1b3950) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-model-card-hero:is(:hover, :focus-visible) {
+  box-shadow: inset 0 2px rgb(var(--terminal-rgb)), 0 11px 24px rgb(0 0 0 / 30%),
+    0 0 16px rgb(var(--terminal-rgb) / 17%) !important;
+}
+
+/* Floating dossiers use the same chamber material with calmer reading areas. */
+html[data-theme='technology'] .dialog-panel.player-profile-dialog {
+  --terminal-rgb: var(--tech-accent-rgb);
+  background: #101b25 !important;
+  box-shadow: 0 24px 65px rgb(0 0 0 / 60%), inset 0 1px rgb(179 236 242 / 22%) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog > .player-profile-header {
+  background:
+    radial-gradient(ellipse at 80% 40%, rgb(var(--terminal-rgb) / 19%), transparent 48%),
+    linear-gradient(100deg, rgb(32 46 64 / 94%), rgb(23 45 59 / 87%) 65%, rgb(23 38 50 / 93%)),
+    url('../../assets/theme/tech/home/console-metal.webp') center / cover !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog :is(.profile-overview, .profile-skills) {
+  background: linear-gradient(155deg, #15242f, #111d27) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog :is(.profile-panel-heading, .profile-section-heading) {
+  background: linear-gradient(90deg, rgb(var(--terminal-rgb) / 18%), rgb(26 53 67 / 70%) 53%, transparent) !important;
+  box-shadow: inset 3px 0 rgb(var(--terminal-rgb) / 78%) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog :is(.profile-panel-heading, .profile-section-heading) :is(h2, h3) {
+  color: #eefbff !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog .profile-primary-stats :is(dd, strong),
+html[data-theme='technology'] .dialog-panel.player-profile-dialog .profile-stat-grid dd {
+  color: var(--tech-text-accent) !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog .player-skill-section {
+  background: linear-gradient(90deg, rgb(var(--terminal-rgb) / 8%), transparent 52%), #131f29 !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog .player-skill-heading {
+  color: #effaff !important;
+  background: linear-gradient(90deg, rgb(var(--terminal-rgb) / 13%), transparent 74%) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog .skill-fact-grid > div {
+  background: rgb(22 40 52 / 54%) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog > .dialog-actions {
+  background: linear-gradient(90deg, #172b37, #192b39) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module,
+  html[data-theme='technology'] :is(.app-shell.app-shell, .dialog-panel.player-profile-dialog) .button {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+html[data-theme='technology'] .app-shell.app-shell:is([data-motion='reduced'], [data-motion='off']) .archive-module,
+html[data-theme='technology'] .app-shell.app-shell:is([data-motion='reduced'], [data-motion='off']) .button {
+  transition: none !important;
+  animation: none !important;
+}

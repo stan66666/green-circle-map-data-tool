@@ -358,6 +358,27 @@ class ExtractHeroSkillPanelsTest(unittest.TestCase):
 
         self.assertEqual([item["unit_id"] for item in candidates], ["H060", "H05S"])
 
+    def test_operator_candidates_follow_unit_creation_wrapper(self):
+        panels = load_module()
+        script = "\n".join(
+            [
+                "function createUnitGroup takes integer count,integer unitId,player owner,location where,real facing returns group",
+                "local group result",
+                "set result=CreateNUnitsAtLoc(count,unitId,owner,where,facing)",
+                "return result",
+                "endfunction",
+                "function BuildHero takes nothing returns nothing",
+                "if GetUnitTypeId(GetConstructedStructure())==$68303352 then",
+                "call createUnitGroup(1,$48303351,GetTriggerPlayer(),Za,bj_UNIT_FACING)",
+                "endif",
+                "endfunction",
+            ]
+        )
+
+        candidates = panels.infer_constructed_operator_candidates(script, "h03R")
+
+        self.assertEqual([item["unit_id"] for item in candidates], ["H03Q"])
+
     def test_spellbook_learning_button_summary_uses_operator_abil_list(self):
         panels = load_module()
 

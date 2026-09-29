@@ -410,39 +410,6 @@ html:is([data-theme='anime'], [data-theme='technology']) :is(.app-shell, .dialog
   display: none !important;
 }
 
-.app-shell.theme-anime .home-ambient-outro {
-  border: 0;
-  background: transparent;
-}
-
-.app-shell.theme-anime .home-ambient-plane {
-  background: url('../../assets/anime-creature-archive.png') 68% 62% / cover no-repeat;
-  opacity: 0.64;
-  filter: none;
-  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 90%, transparent),
-    linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
-  mask-composite: intersect;
-}
-
-.app-shell.theme-technology .home-ambient-outro {
-  border-color: var(--ui-line);
-  background: transparent;
-}
-
-.app-shell.theme-technology .home-ambient-plane {
-  inset: 0;
-  background: url('../../assets/technology-command-chamber-v2.png') center 64% / cover no-repeat;
-  opacity: 0.16;
-  transform: none;
-  mask-image: linear-gradient(180deg, transparent, #000 28%, #000 72%, transparent);
-  animation: none;
-}
-
-.app-shell:is(.theme-anime, .theme-technology) .home-ambient-plane::after,
-.app-shell:is(.theme-anime, .theme-technology) .home-ambient-outro > span:not(.home-ambient-plane) {
-  display: none;
-}
-
 .app-shell:is(.theme-anime, .theme-technology) .home-snake-scoreboard,
 .app-shell:is(.theme-anime, .theme-technology) .home-snake-scoreboard > div {
   background: var(--ui-surface-raised) !important;

@@ -272,6 +272,7 @@ export class ComparisonService {
       !isReadableParserVersion(manifest.parserVersion, this.dependencies.expectedParserVersion)
       || (this.dependencies.expectedProfileSchemaVersion !== undefined
         && manifest.profileSchemaVersion !== this.dependencies.expectedProfileSchemaVersion)
+      || manifest.completeness.towerInventory !== true
     ) return false;
 
     const databaseRoot = artifactPath(map, 'tower_database');
@@ -341,6 +342,10 @@ export class ComparisonService {
     ]);
     const baselineArtifact = baselineData.artifact;
     const currentArtifact = currentData.artifact;
+    if (baselineArtifact.manifest.parserVersion !== currentArtifact.manifest.parserVersion) {
+      throw new ComparisonDataError(baselineMap.id, baselineMap.version || baselineMap.name,
+        '两张地图使用的解析规则不同，请按相同规则重新解析后再对比');
+    }
     const towerReport = buildTowerComparisonReport({
       baselineLabel: `${baselineMap.name} ${baselineMap.version}`.trim(),
       currentLabel: `${currentMap.name} ${currentMap.version}`.trim(),
@@ -359,18 +364,6 @@ export class ComparisonService {
       baselineData.classifiedTowers,
       currentData.classifiedTowers,
     );
-    const announcementAudit = buildAnnouncementAudit({
-      announcement: currentArtifact.announcement,
-      baselineAnnouncement: baselineArtifact.announcement,
-      towerReport,
-      monsterReport,
-      isLikelyAdjacentVersion: isLikelyAdjacentVersion(
-        this.dependencies.repository.listMaps('withArchived')
-          .filter((map) => (map.dataRole ?? 'user') !== 'bundled_history'),
-        baselineMap.id,
-        currentMap.id,
-      ),
-    });
     const commonFactComparison = buildCommonFactComparisonReport(
       baselineArtifact.commonFacts,
       currentArtifact.commonFacts,
@@ -382,6 +375,20 @@ export class ComparisonService {
       towerReport,
       classifiedTowerReport,
       monsterReport,
+    });
+    const announcementAudit = buildAnnouncementAudit({
+      announcement: currentArtifact.announcement,
+      baselineAnnouncement: baselineArtifact.announcement,
+      towerReport,
+      monsterReport,
+      classifiedTowerReport,
+      commonFactDomainCoverage,
+      isLikelyAdjacentVersion: isLikelyAdjacentVersion(
+        this.dependencies.repository.listMaps('withArchived')
+          .filter((map) => (map.dataRole ?? 'user') !== 'bundled_history'),
+        baselineMap.id,
+        currentMap.id,
+      ),
     });
     return {
       ...towerReport,
@@ -465,6 +472,13 @@ export class ComparisonService {
         map.id,
         map.version || map.name,
         '地图解析数据尚不完整，暂时不能进行正式对比',
+      );
+    }
+    if (manifest.completeness.towerInventory !== true) {
+      throw new ComparisonDataError(
+        map.id,
+        map.version || map.name,
+        '塔清单完整性检查未通过，不能将缺失对象作为正式变化进行对比',
       );
     }
     let commonFacts: CommonFactLayerDocument | null;

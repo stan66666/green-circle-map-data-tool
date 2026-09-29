@@ -279,4 +279,55 @@ describe('announcement audit service', () => {
     expect(result.checks[0]?.status).toBe('mentioned_no_change');
     expect(result.checks[0]?.actualChanges).toEqual([]);
   });
+
+  it('可从分类塔、规则池与关系事实映射公告，而不依赖公告专用白名单', () => {
+    const result = buildAnnouncementAudit({
+      announcement: {
+        schemaVersion: 1,
+        mapSha256: 'a'.repeat(64),
+        sourceFile: 'war3map.w3i',
+        sourceField: 'loadingScreenText',
+        sourceFileSha256: 'b'.repeat(64),
+        w3iFormatVersion: 25,
+        noticeFound: true,
+        title: '更新简介',
+        rawText: '1.兽王有2%概率抓到双技能怪物\n2.冰封塔调整\n3.固定英雄新增凤凰塔',
+        entries: [
+          { index: 1, text: '兽王有2%概率抓到双技能怪物' },
+          { index: 2, text: '冰封塔调整' },
+          { index: 3, text: '固定英雄新增凤凰塔' },
+        ],
+      },
+      towerReport: { ...towerReport, towers: [], summary: { total: 0, added: 0, removed: 0, modified: 0, uncertain: 0, unchanged: 0 } },
+      monsterReport: {
+        summary: { baselineTotal: 0, currentTotal: 0, comparable: 0, added: 0, removed: 0, modified: 0, unchanged: 0 },
+        monsters: [{
+          key: 'rule:beastmaster', monsterName: '兽王宝宝随机技能池', appearsInWaves: [], dataScopes: ['兽王宝宝'], status: 'modified',
+          changes: [{ field: '双技能额外判定', oldValue: '没有额外随机技能判定', newValue: '2%（1/50）' }],
+        }],
+      },
+      classifiedTowerReport: {
+        summary: { total: 1, added: 0, removed: 0, modified: 1, uncertain: 0, unchanged: 0, coverageOnly: 0 },
+        towers: [{
+          categoryId: 'original', categoryLabel: '原生塔', towerName: '冰封塔', subgroup: '', status: 'modified',
+          changes: [{ subjectName: '冰封', field: '1级效果', oldValue: '范围650，0.2秒', newValue: '范围700，0.3秒', kind: 'modified', direction: 'neutral' }],
+        }],
+      },
+      commonFactDomainCoverage: {
+        availability: 'complete', coverageComplete: true,
+        summary: { translated: 1, alreadyDisplayed: 0, supplemental: 1, uncertain: 0, unassigned: 0, rawChanges: 1, byDomain: { hero_tower: 1, growth_tower: 0, classified_tower: 0, monster: 0, pet: 0, unassigned: 0 } },
+        groups: [{
+          domain: 'hero_tower', ownerId: 'fixed-heroes', ownerName: '英雄旗帜固定英雄',
+          changes: [{ id: 'phoenix', domain: 'hero_tower', ownerId: 'fixed-heroes', ownerName: '英雄旗帜固定英雄', subjectName: '凤凰塔', field: '固定英雄名单', sourceFieldPath: 'structure.relation.rule_has_member', oldValue: '未出现', newValue: '已出现', kind: 'added', certainty: 'confirmed' }],
+        }],
+        issues: [],
+      },
+      isLikelyAdjacentVersion: true,
+    });
+
+    expect(result.checks.map((check) => check.status)).toEqual(['matched', 'matched', 'matched']);
+    expect(result.checks[0]?.actualChanges[0]?.field).toBe('双技能额外判定');
+    expect(result.checks[1]?.actualChanges[0]?.entityType).toBe('分类塔');
+    expect(result.checks[2]?.actualChanges[0]?.field).toBe('固定英雄名单');
+  });
 });

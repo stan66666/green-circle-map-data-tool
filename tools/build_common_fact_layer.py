@@ -23,7 +23,7 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_VERSION = 1
 IDENTITY_VERSION = 1
-BUILDER_VERSION = "6"
+BUILDER_VERSION = "9"
 SEMANTIC_COVERAGE_STATUS = "diff_ready"
 
 FACT_STATUSES = {"confirmed", "inferred", "conflicting", "unresolved", "unsupported"}
@@ -773,6 +773,7 @@ def add_tower_module(
         builder.add_fact(
             subject_kind="entity", subject_id=tower_entity_id, field_path=f"tower.mechanisms.{role}",
             value=values, source_ids=[artifact_source_id, *runtime_sources[role]], status="inferred",
+            comparable=False, classification="technical", policy="hidden",
             review_reasons=["共用战斗执行函数；保留各条件分支，不合并成单一总伤害"],
         )
     if tower.get("runtime_mechanisms"):
@@ -813,12 +814,32 @@ def add_tower_module(
             source_ids=source_ids,
             status=skill_status,
         )
+        comparison_fields = dict(skill.get("comparison_fields") or {})
+        script_fingerprint = comparison_fields.pop("script.fingerprint", "")
+        # Per-ability projections support provenance and detail display, while
+        # the top-level semantic field is the canonical business value.  When
+        # both exist, comparing both would report the same change twice and can
+        # expose source representation differences as gameplay changes.
+        for field_key in list(comparison_fields):
+            nested = re.fullmatch(r"ability:[^:]+:(.+)", field_key)
+            if nested and nested.group(1) in comparison_fields:
+                comparison_fields.pop(field_key)
         builder.add_flat_facts(
             subject_kind="entity",
             subject_id=skill_entity_id,
             prefix="skill.comparison",
-            value=skill.get("comparison_fields") or {},
+            value=comparison_fields,
             source_ids=[artifact_source_id],
+        )
+        builder.add_fact(
+            subject_kind="entity",
+            subject_id=skill_entity_id,
+            field_path="skill.provenance.scriptFingerprint",
+            value=script_fingerprint,
+            source_ids=[artifact_source_id],
+            comparable=False,
+            classification="technical",
+            policy="hidden",
         )
         builder.add_flat_facts(
             subject_kind="entity",
@@ -863,6 +884,7 @@ def add_tower_module(
                 subject_kind="entity", subject_id=skill_entity_id,
                 field_path=f"skill.mechanisms.{role}", value=values,
                 source_ids=[artifact_source_id, *mechanism_sources[role]], status="inferred",
+                comparable=False, classification="technical", policy="hidden",
                 review_reasons=["条件操作已提取；不等于完整执行图或总伤害"],
             )
         builder.add_fact(
@@ -889,14 +911,16 @@ def add_tower_module(
             label = compact(level.get("label")) or f"index-{level_index}"
             label_counts[label] += 1
             occurrence = label_counts[label]
+            stable_level_key = compact(level.get("key"))
+            level_identity = stable_level_key or f"{label}:{occurrence}"
             level_entity_id = (
                 f"skill-level:{tower_id}:{safe_identity(skill_id)}:"
-                f"{safe_identity(label)}:{occurrence}"
+                f"{safe_identity(level_identity)}"
             )
             builder.add_entity(
                 level_entity_id,
                 kind="skill_level",
-                native_id=f"{skill_id}:{label}:{occurrence}",
+                native_id=f"{skill_id}:{level_identity}",
                 name=label,
                 roles=["tower_skill_level"],
                 source_ids=source_ids,
@@ -906,7 +930,7 @@ def add_tower_module(
                 relation_type="skill_has_level",
                 from_entity_id=skill_entity_id,
                 to_entity_id=level_entity_id,
-                qualifier=f"{label}:{occurrence}",
+                qualifier=level_identity,
                 source_ids=source_ids,
                 status=skill_status,
             )
@@ -917,6 +941,20 @@ def add_tower_module(
                 value=level,
                 source_ids=[artifact_source_id],
             )
+            # The rendered summary and identity helpers are projections of
+            # level facts, not independent gameplay facts.  Keep them for
+            # provenance while excluding them from business comparison.
+            for field_path in ("level.summary_lines", "level.key", "level.label"):
+                builder.add_fact(
+                    subject_kind="entity",
+                    subject_id=level_entity_id,
+                    field_path=field_path,
+                    value=level.get(field_path.removeprefix("level.")),
+                    source_ids=[artifact_source_id],
+                    comparable=False,
+                    classification="technical",
+                    policy="hidden",
+                )
 
         for ability in skill.get("abilities") or []:
             if not isinstance(ability, dict):
@@ -942,11 +980,26 @@ def add_tower_module(
                 source_ids=source_ids,
                 status=skill_status,
             )
+            ability_actual = dict(ability.get("actual_data") or {})
+            authoritative_actual = skill.get("actual_data") or {}
+            for field_key in list(ability_actual):
+                if field_key not in authoritative_actual:
+                    continue
+                builder.add_fact(
+                    subject_kind="relation",
+                    subject_id=ability_relation_id,
+                    field_path=f"ability.actual.{field_key}",
+                    value=ability_actual.pop(field_key),
+                    source_ids=[artifact_source_id],
+                    comparable=False,
+                    classification="technical",
+                    policy="hidden",
+                )
             builder.add_flat_facts(
                 subject_kind="relation",
                 subject_id=ability_relation_id,
                 prefix="ability.actual",
-                value=ability.get("actual_data") or {},
+                value=ability_actual,
                 source_ids=[artifact_source_id],
             )
             builder.add_flat_facts(
@@ -1004,6 +1057,73 @@ def load_tower_modules(builder: GraphBuilder, artifact_root: Path, expected_sha2
             )
             add_tower_module(builder, module, category, artifact_source_id)
 
+    entries = index.get("system_rules") or []
+    if not isinstance(entries, list):
+        raise ValueError("Tower index system_rules is invalid")
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError("Tower index system rule entry is invalid")
+        relative = Path(compact(entry.get("path")))
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError(f"Unsafe system rule path: {relative}")
+        rule_path = database_root / relative
+        if not rule_path.is_file():
+            raise ValueError(f"System rule is missing: {rule_path}")
+        if compact(entry.get("sha256")) != file_sha256(rule_path):
+            raise ValueError(f"System rule hash mismatch: {rule_path}")
+        rule = read_json(rule_path)
+        if compact(rule.get("map_sha256")) != expected_sha256:
+            raise ValueError(f"System rule map hash mismatch: {rule_path}")
+        rule_id = compact(rule.get("rule_id"))
+        if not rule_id:
+            raise ValueError(f"System rule identity is missing: {rule_path}")
+        source_id = builder.add_source_artifact(
+            path=rule_path,
+            relative_path=f"tower_database/{relative.as_posix()}",
+            kind="system_rule",
+        )
+        entity_id = f"system-rule:{safe_identity(rule_id)}"
+        builder.add_entity(
+            entity_id,
+            kind="system_rule",
+            native_id=rule_id,
+            name=rule.get("name") or rule_id,
+            roles=["tower:hero", "system_rule"],
+            source_ids=[source_id],
+        )
+        builder.add_fact(
+            subject_kind="entity",
+            subject_id=entity_id,
+            field_path="rule.triggerAbilityId",
+            value=rule.get("trigger_ability_id"),
+            source_ids=[source_id],
+            comparable=False,
+            classification="technical",
+            policy="hidden",
+        )
+        for member in rule.get("members") or []:
+            if not isinstance(member, dict):
+                continue
+            ability_id = compact(member.get("ability_id"))
+            if not ability_id:
+                continue
+            member_entity_id = f"ability:{safe_identity(ability_id)}"
+            builder.add_entity(
+                member_entity_id,
+                kind="ability",
+                native_id=ability_id,
+                name=member.get("name") or ability_id,
+                roles=["fixed_hero_option"],
+                source_ids=[source_id],
+            )
+            builder.add_relation(
+                relation_type="rule_has_member",
+                from_entity_id=entity_id,
+                to_entity_id=member_entity_id,
+                qualifier=ability_id,
+                source_ids=[source_id],
+            )
+
 
 def add_attack_forms(
     builder: GraphBuilder,
@@ -1050,6 +1170,7 @@ def add_retained_abilities(
     unit_entity_id: str,
     abilities: Any,
     source_ids: list[str],
+    context: str = "wave",
 ) -> None:
     for ability in abilities or []:
         if not isinstance(ability, dict):
@@ -1081,7 +1202,7 @@ def add_retained_abilities(
             relation_type="unit_retains_ability",
             from_entity_id=unit_entity_id,
             to_entity_id=ability_entity_id,
-            qualifier=ability_id,
+            qualifier=f"{ability_id}@{context}",
             source_ids=ability_source_ids,
             status=ability_status,
         )
@@ -1281,7 +1402,10 @@ def add_monster_record(
     )
     add_attack_forms(builder, unit_entity_id, unit_id, record.get("attackForms"), source_ids)
     add_attack_variants(builder, unit_entity_id, unit_id, record.get("petAttackVariants"), source_ids)
-    add_retained_abilities(builder, unit_entity_id, record.get("retainedAbilities"), source_ids)
+    add_retained_abilities(
+        builder, unit_entity_id, record.get("retainedAbilities"), source_ids,
+        context=role_entity_id.removeprefix("summon-role:") if role_entity_id else "wave",
+    )
 
     if wave_entity_id:
         relation_id = builder.add_relation(

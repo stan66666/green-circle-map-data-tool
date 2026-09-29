@@ -1,3 +1,4 @@
+import { formatGameDataText } from '../../../shared/utils/game-data-text.js';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -36,7 +37,7 @@ export class PetDataServiceError extends Error {
 }
 
 function text(value: unknown, fallback = ''): string {
-  return typeof value === 'string' ? value.trim() : fallback;
+  return typeof value === 'string' ? formatGameDataText(value.trim()) : fallback;
 }
 
 function integer(value: unknown): number {

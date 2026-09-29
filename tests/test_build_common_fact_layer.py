@@ -221,6 +221,58 @@ def write_fixture(root: Path, map_hash: str = "a" * 64) -> Path:
 
 
 class BuildCommonFactLayerTests(unittest.TestCase):
+    def test_fixed_hero_system_rule_becomes_stable_membership_relations(self):
+        module = load_module()
+        with TemporaryDirectory() as temp_dir:
+            artifact_root = write_fixture(Path(temp_dir))
+            database_root = artifact_root / "tower_database"
+            rule_path = database_root / "system_rules" / "hero-flag-fixed-heroes.json"
+            write_json(rule_path, {
+                "schema_version": 1,
+                "map_sha256": "a" * 64,
+                "rule_id": "hero-flag-fixed-heroes",
+                "name": "英雄旗帜固定英雄",
+                "trigger_ability_id": "A0VA",
+                "members": [
+                    {"ability_id": "A0AO", "name": "龙鹰"},
+                    {"ability_id": "A9P0", "name": "凤凰塔"},
+                ],
+            })
+            index_path = database_root / "index.json"
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+            index["system_rules"] = [{
+                "rule_id": "hero-flag-fixed-heroes",
+                "name": "英雄旗帜固定英雄",
+                "path": "system_rules/hero-flag-fixed-heroes.json",
+                "sha256": sha256(rule_path),
+            }]
+            write_json(index_path, index)
+            builder = module.GraphBuilder("a" * 64)
+
+            module.load_tower_modules(builder, artifact_root, "a" * 64)
+            document = builder.document()
+
+            rule = next(item for item in document["entities"] if item["id"] == "system-rule:hero-flag-fixed-heroes")
+            self.assertIn("tower:hero", rule["roles"])
+            memberships = [item for item in document["relations"] if item["type"] == "rule_has_member"]
+            self.assertEqual({item["toEntityId"] for item in memberships}, {"ability:A0AO", "ability:A9P0"})
+
+    def test_retained_skill_facts_are_isolated_for_wave_and_both_pet_roles(self):
+        module = load_module()
+        graph = module.GraphBuilder('a' * 64)
+        for context, damage in [('wave', 10), ('beastmaster', 20), ('fumo', 30)]:
+            module.add_retained_abilities(graph, 'unit:u001', [{
+                'abilityId': 'A001', 'name': '同名技能',
+                'actualEffectText': f'伤害{damage}',
+                'scriptDamageEffects': [{'formula': f'等级 × {damage}'}],
+            }], [], context=context)
+        doc = graph.document()
+        relations = [r for r in doc['relations'] if r['type']=='unit_retains_ability']
+        self.assertEqual({r['qualifier'] for r in relations}, {'A001@wave','A001@beastmaster','A001@fumo'})
+        effects = [f for f in doc['facts'] if f['fieldPath']=='ability.monster.scriptDamageEffects']
+        self.assertEqual(len(effects), 3)
+        self.assertTrue(all(f['status']=='confirmed' for f in effects))
+        self.assertEqual(len({f['subjectId'] for f in effects}), 3)
     def test_random_pet_branches_have_stable_ability_bindings_and_source_lines_are_provenance(self):
         module = load_module()
         with TemporaryDirectory() as directory:
@@ -249,7 +301,7 @@ class BuildCommonFactLayerTests(unittest.TestCase):
             document = module.read_gzip_json(graph_path)
 
             self.assertTrue(report["coverageComplete"])
-            self.assertEqual(report["builderVersion"], "6")
+            self.assertEqual(report["builderVersion"], "9")
             self.assertEqual(report["semanticCoverageStatus"], "diff_ready")
             self.assertEqual(report["sourceArtifacts"], 5)
             self.assertGreater(report["rawCoverageFacts"], 0)

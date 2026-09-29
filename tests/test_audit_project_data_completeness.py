@@ -20,6 +20,36 @@ SPEC.loader.exec_module(AUDIT)
 
 
 class ProjectDataCompletenessAuditTests(unittest.TestCase):
+    def test_unresolved_script_formula_is_review_and_keeps_exact_evidence(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            folder = Path(temp_dir)
+            module = {
+                "map_sha256": "abc",
+                "tower": {"tower_id": "h001", "tower_name": "测试塔"},
+                "skills": [{
+                    "skill_id": "A001", "name": "技能",
+                    "descriptions": ["造成500点伤害。"],
+                    "expected_fields": ["damage"],
+                    "actual_data": {"damage": "玩家系数乘5"},
+                    "sources": [{"source_type": "script_calculation", "source_file": "script.j", "source_line": 10}],
+                }],
+            }
+            target = folder / "h001.json"
+            target.write_text(json.dumps(module), encoding="utf-8")
+            first = AUDIT.audit_tower_category(folder, "hero", "abc")
+            self.assertEqual(first.confirmed_damage_gap_count, 0)
+            self.assertEqual(first.missing_damage_count, 1)
+            self.assertEqual(first.anomalies[0]["kind"], "unresolved_script_formula")
+            self.assertEqual(first.anomalies[0]["severity"], "REVIEW")
+            module["skills"][0]["actual_data"]["damage"] = "玩家系数乘6"
+            target.write_text(json.dumps(module), encoding="utf-8")
+            second = AUDIT.audit_tower_category(folder, "hero", "abc")
+            self.assertNotEqual(first.anomalies[0]["damageEvidenceHash"], second.anomalies[0]["damageEvidenceHash"])
+            module["skills"][0]["actual_data"]["damage"] = "未找到"
+            target.write_text(json.dumps(module), encoding="utf-8")
+            missing = AUDIT.audit_tower_category(folder, "hero", "abc")
+            self.assertEqual(missing.anomalies[0]["severity"], "FAIL")
+
     def test_auxiliary_ability_without_own_tooltip_is_not_a_player_skill_text_gap(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             folder = Path(temp_dir)

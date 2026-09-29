@@ -43,6 +43,7 @@
 .comparison-page [data-change-tone='added'] { --change-ink: var(--change-added); }
 .comparison-page [data-change-tone='removed'] { --change-ink: var(--change-removed); }
 .comparison-page [data-change-tone='uncertain'] { --change-ink: var(--change-uncertain); }
+.comparison-page [data-change-tone='supplement'] { --change-ink: var(--change-neutral); }
 
 .app-shell .comparison-page,
 .app-shell .comparison-page * { text-shadow: none !important; }
@@ -865,3 +866,5 @@ html[data-theme='anime'] .dialog-panel.player-profile-dialog .player-skill-headi
     border-bottom: 0;
   }
 }
+.skill-detail-grid dd,
+.skill-fact-grid dd { white-space: pre-line; }

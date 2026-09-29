@@ -87,7 +87,7 @@ def apply_source_decisions(
         )
     ):
         previous = record["actual_data"]["resource_cost"]
-        if previous == "未找到":
+        if previous != "0点魔法（用户确认）":
             select("resource_cost", "0点魔法（用户确认）", "A06W")
             decisions.append({
                 "field": "resource_cost", "sourceKind": "user_confirmation", "date": "2026-09-03",

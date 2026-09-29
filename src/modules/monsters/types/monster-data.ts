@@ -37,6 +37,8 @@ export interface MonsterAttackForm {
 }
 
 export interface MonsterScriptDamageEffect {
+  centerText?: string;
+  scalingText?: string;
   formula: string;
   levelDamageText: string;
   attackType: string;
@@ -115,7 +117,23 @@ export interface PetMonsterView extends MonsterPlayerStats {
   appearsInWaves: number[];
   skillCastTiming: MonsterSkillCastTiming;
   retainedAbilities: MonsterAbilityView[];
+  skills: MonsterPetSkillView[];
   petAttackVariants: MonsterPetAttackVariant[];
+}
+
+export type MonsterPetSkillType = 'fixed' | 'extra' | 'random' | 'pending';
+
+export interface MonsterPetSkillView {
+  key: string;
+  type: MonsterPetSkillType;
+  typeLabel: string;
+  chanceText: string;
+  effectText: string;
+  distinctSkillChanceText: string;
+  sourceText: string;
+  confirmationText: string;
+  ability: MonsterAbilityView;
+  needsManualReview: boolean;
 }
 
 export interface MonsterRandomSkillView {
@@ -138,6 +156,7 @@ export interface MonsterRandomTalentView {
 export interface MonsterConditionalBonusSkillView {
   key: string;
   targetName: string;
+  targetScopeText: string;
   abilityName: string;
   chanceText: string;
   effectText: string;

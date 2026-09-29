@@ -21,16 +21,18 @@ export function MonsterAbilityDetails({ abilities, emptyText = '没有保留的�
       {abilities.map((ability) => (
         <article className={ability.needsManualReview ? 'needs-review' : undefined} key={ability.key}>
           <strong>{ability.name}</strong>
-          <p className="monster-ability-game-tooltip">
-            <strong>游戏内原说明</strong>
-            <span>{ability.description}</span>
-          </p>
           {ability.actualEffectText && (
             <p className="monster-ability-actual-effect">
               <strong>地图实际参数</strong>
               <span>{ability.actualEffectText}</span>
+              {ability.scriptDamageEffects.length > 0 && <small>技能本体参数，宝宝追加伤害另计。</small>}
             </p>
           )}
+          {!ability.actualEffectText && <p>实际效果尚未核实，请参考原说明。</p>}
+          <details className="monster-ability-game-tooltip">
+            <summary>游戏内原说明（参考）</summary>
+            <p>{ability.description}</p>
+          </details>
           {ability.relationText && (
             <p className="monster-ability-relation">
               <strong>技能联动</strong>
@@ -48,20 +50,22 @@ export function MonsterAbilityDetails({ abilities, emptyText = '没有保留的�
           {ability.scriptDamageEffects.length > 0 && (
             <section className="monster-script-damage">
               <strong>宝宝追加伤害</strong>
+              <small className="monster-script-damage-note">在技能本体效果之外追加，实际扣血还需按下方类型和护甲结算。</small>
               <div className="monster-script-damage-list">
                 {ability.scriptDamageEffects.map((effect, index) => {
                   const meta = [
-                    effect.condition,
                     effect.areaText && `作用范围 ${effect.areaText}`,
                     effect.delayText && `延迟 ${effect.delayText}`,
-                    effect.attackType,
-                    effect.damageType,
                   ].filter(Boolean);
                   return (
                     <article key={`${ability.key}-damage-${index + 1}`}>
+                      {effect.condition && <strong className="monster-script-damage-condition">{effect.condition}</strong>}
                       <span className="monster-script-damage-formula">{effect.formula}</span>
-                      {effect.levelDamageText && <span>{effect.levelDamageText}</span>}
-                      <small>{meta.join(' · ')}</small>
+                      {effect.levelDamageText && <span className="monster-script-damage-levels">{effect.levelDamageText}</span>}
+                      {meta.length > 0 && <small>{meta.join(' · ')}</small>}
+                      {effect.centerText && <small>{effect.centerText}</small>}
+                      {(effect.attackType || effect.damageType) && <small>伤害结算：{[effect.attackType, effect.damageType].filter(Boolean).join(' · ')}</small>}
+                      {effect.scalingText && <small>{effect.scalingText}</small>}
                     </article>
                   );
                 })}

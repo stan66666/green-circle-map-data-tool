@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import sqlite3
@@ -17,7 +18,7 @@ from typing import Any, Iterable
 
 
 ROOT = Path(__file__).resolve().parents[1]
-UNKNOWN_MARKERS = ("未找到", "需要人工核对", "无法确认", "疑似")
+UNKNOWN_MARKERS = ("未找到", "需要人工核对", "无法确认", "疑似", "没有完整中文公式", "尚未核实", "未解析", "玩家系数")
 DAMAGE_TYPE_PATTERN = re.compile(
     r"普通|魔法|英雄|混乱|穿刺|攻城|强化|无视护甲|不无视护甲"
 )
@@ -229,15 +230,20 @@ def audit_tower_category(
                     else:
                         result.missing_damage_without_script_source_count += 1
                     combined = "；".join(skill_descriptions)
-                    confirmed = bool(EXPLICIT_DAMAGE_PATTERN.search(combined))
+                    damage_text = clean_text(actual.get("damage"))
+                    unresolved_script = has_script_source and any(
+                        marker in damage_text
+                        for marker in ("玩家系数", "没有完整中文公式", "未解析")
+                    )
+                    confirmed = bool(EXPLICIT_DAMAGE_PATTERN.search(combined)) and not unresolved_script
                     if confirmed:
                         result.confirmed_damage_gap_count += 1
                     result.anomalies.append(
                         {
                             "severity": "FAIL" if confirmed else "REVIEW",
                             "kind": (
-                                "confirmed_damage_gap"
-                                if confirmed
+                                "unresolved_script_formula" if unresolved_script
+                                else "confirmed_damage_gap" if confirmed
                                 else "unresolved_damage"
                             ),
                             "towerId": tower_id,
@@ -245,6 +251,10 @@ def audit_tower_category(
                             "skillId": skill_id,
                             "skillName": skill_name,
                             "description": combined,
+                            **({
+                                "recordedDamage": damage_text,
+                                "damageEvidenceHash": hashlib.sha256(damage_text.encode("utf-8")).hexdigest(),
+                            } if unresolved_script else {}),
                         }
                     )
 

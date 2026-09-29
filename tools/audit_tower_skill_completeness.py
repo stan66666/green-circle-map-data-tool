@@ -46,6 +46,10 @@ EXPECTED_ORDER = (
 HIGH_PRIORITY_FIELDS = {"damage", "damage_type", "probability", "trigger"}
 
 UNKNOWN_MARKERS = (
+    "没有完整中文公式",
+    "尚未核实",
+    "未解析",
+    "玩家系数",
     "未找到",
     "无法确认",
     "需要人工核对",

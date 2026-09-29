@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PawPrint, RefreshCw, Search, Sparkles, Waves } from 'lucide-react';
 
 import { buildMapDisplayLabel } from '@/modules/maps/utils/map-display.js';
@@ -8,6 +8,7 @@ import { useMonsterDataStore } from '../store/monster-data-store.js';
 import type {
   MonsterCaptureRuleView,
   MonsterPetBasicAttackView,
+  MonsterRandomSkillView,
   MonsterViewTab,
   PetMonsterView,
 } from '../types/monster-data.js';
@@ -51,6 +52,44 @@ function SpecialMonsterBadge({ visible, chanceText = '' }: { visible: boolean; c
   );
 }
 
+function RandomSkillPool({ skills }: { skills: MonsterRandomSkillView[] }) {
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const selectedSkill = skills.find((skill) => skill.key === selectedKey);
+  return (
+    <details className="monster-rule-details monster-random-pool">
+      <summary>{`查看随机技能池（${skills.length}种）`}</summary>
+      <div className="monster-random-pool-layout">
+        <div className="monster-random-skill-list" role="list" aria-label="随机技能列表">
+          {skills.map((skill) => {
+            const ability = skill.abilities[0];
+            const meta = [ability?.cooldownText && `冷却 ${ability.cooldownText}`, ability?.durationText && `持续 ${ability.durationText}`, ability?.areaText && `范围 ${ability.areaText}`].filter(Boolean);
+            return (
+              <div key={skill.key} role="listitem">
+                <button
+                  aria-pressed={selectedKey === skill.key}
+                  className={selectedKey === skill.key ? 'is-active' : undefined}
+                  onClick={() => setSelectedKey(selectedKey === skill.key ? null : skill.key)}
+                  type="button"
+                >
+                  <strong>{skill.name}</strong>
+                  <small>{meta.join(' · ') || skill.chanceText}</small>
+                </button>
+              </div>
+            );
+          })}
+        </div>
+        {selectedSkill && (
+          <section className="monster-random-skill-detail" aria-label={`${selectedSkill.name}技能详情`}>
+            <header><strong>{selectedSkill.name}</strong><span>{selectedSkill.chanceText}</span></header>
+            <MonsterAbilityDetails abilities={selectedSkill.abilities} emptyText={selectedSkill.description} />
+            <small className="monster-random-skill-source">来源：当前地图的宝宝随机技能池 · 核对标记：{selectedSkill.needsManualReview ? '待核对' : '未标记'}</small>
+          </section>
+        )}
+      </div>
+    </details>
+  );
+}
+
 function CaptureRule({ title, rule }: { title: string; rule: MonsterCaptureRuleView }) {
   return (
     <section className="monster-rule-band" aria-label={`${title}规则`}>
@@ -58,7 +97,7 @@ function CaptureRule({ title, rule }: { title: string; rule: MonsterCaptureRuleV
         <span>{title}</span>
         <strong>{rule.name || '驯化技能名称未找到'}</strong>
       </div>
-      <p>{rule.tooltip || '游戏内中文说明未找到'}</p>
+      <details><summary>抓取技能原说明（参考）</summary><p>{rule.tooltip || '游戏内中文说明未找到'}</p></details>
       <p>{rule.baseAttackNote}</p>
       <div className="monster-rule-facts">
         <p><strong>抓取限制</strong><span>{`最多${rule.maximumPets || 3}只，目标等级不超过${rule.maximumTargetLevel || 12}级`}</span></p>
@@ -70,32 +109,7 @@ function CaptureRule({ title, rule }: { title: string; rule: MonsterCaptureRuleV
         <p><strong>共同特性</strong><span>{rule.commonTraits.join('、') || '未找到'}</span></p>
         <p><strong>跟随规则</strong><span>{rule.controlText || '未找到'}</span></p>
       </div>
-      <details className="monster-rule-details">
-        <summary>{`查看随机技能池（${rule.randomSkills.length}种）`}</summary>
-        <div className="monster-random-skill-list">
-          {rule.randomSkills.map((skill) => (
-            <article className={skill.needsManualReview ? 'needs-review' : undefined} key={skill.key}>
-              <header><strong>{skill.name}</strong><span>{skill.chanceText}</span></header>
-              <MonsterAbilityDetails abilities={skill.abilities} emptyText={skill.description} />
-            </article>
-          ))}
-        </div>
-      </details>
-      {rule.conditionalBonusSkills.length > 0 && (
-        <details className="monster-rule-details">
-          <summary>{`查看特定怪物额外技能（${rule.conditionalBonusSkills.length}项）`}</summary>
-          <div className="monster-random-skill-list">
-            {rule.conditionalBonusSkills.map((skill) => (
-              <article className={skill.needsManualReview ? 'needs-review' : undefined} key={skill.key}>
-                <header><strong>{`${skill.targetName} · ${skill.abilityName}`}</strong><span>{skill.chanceText}</span></header>
-                <p>{skill.effectText}</p>
-                <small>{skill.distinctSkillChanceText}</small>
-                <MonsterAbilityDetails abilities={[skill.ability]} emptyText="技能效果需要核对" />
-              </article>
-            ))}
-          </div>
-        </details>
-      )}
+      <RandomSkillPool skills={rule.randomSkills} />
       <details className="monster-rule-details">
         <summary>{`查看额外随机天赋（${rule.randomTalents.length}种）`}</summary>
         <div className="monster-talent-list">
@@ -187,10 +201,25 @@ function PetTable({ pets, search }: { pets: PetMonsterView[]; search: string }) 
                     ))}
                   </div>
                 )}
-                {pet.retainedAbilities.length > 0 && (
+                {pet.skills.length > 0 && (
                   <details className="monster-pet-ability-details">
-                    <summary>{`查看保留能力（${pet.retainedAbilities.length}项）`}</summary>
-                    <MonsterAbilityDetails abilities={pet.retainedAbilities} />
+                    <summary>{`查看技能信息（${pet.skills.length}项）`}</summary>
+                    <div className="monster-pet-skill-list">
+                      {pet.skills.map((skill) => (
+                        <section className={skill.needsManualReview ? 'needs-review' : undefined} key={skill.key}>
+                          <header>
+                            <strong>{skill.ability.name}</strong>
+                            <span>{skill.typeLabel}</span>
+                          </header>
+                          {(skill.chanceText || skill.effectText) && (
+                            <p>{[skill.chanceText, skill.effectText].filter(Boolean).join(' · ')}</p>
+                          )}
+                          {skill.distinctSkillChanceText && <small>{skill.distinctSkillChanceText}</small>}
+                          <small>{`来源：${skill.sourceText} · 状态：${skill.confirmationText}`}</small>
+                          <MonsterAbilityDetails abilities={[skill.ability]} />
+                        </section>
+                      ))}
+                    </div>
                   </details>
                 )}
               </article>
@@ -377,7 +406,7 @@ export function MonsterDataPage() {
                               <span><small>移速</small><strong>{monster.moveSpeed || '未找到'}</strong></span>
                             </div>
                           </header>
-                          <MonsterAttackDetails forms={monster.attackForms} />
+                          <MonsterAttackDetails forms={monster.attackForms} showExtendedDetails={false} showCollapsedDetails />
                           <p className={monster.capturable ? 'wave-monster-capture is-capturable' : 'wave-monster-capture'}>
                             {monster.captureText}
                           </p>

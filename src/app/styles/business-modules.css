@@ -2589,6 +2589,40 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   margin-bottom: 9px;
 }
 
+.monster-pet-skill-list {
+  display: grid;
+  gap: 10px;
+}
+
+.monster-pet-skill-list > section {
+  padding-top: 10px;
+  border-top: 1px solid #e1e5e2;
+}
+
+.monster-pet-skill-list > section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.monster-pet-skill-list > section > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.monster-pet-skill-list > section > header span {
+  color: #765c1b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.monster-pet-skill-list > section > p,
+.monster-pet-skill-list > section > small {
+  display: block;
+  margin: 5px 0 0;
+}
+
 .pet-wave-scroll {
   max-height: calc(100vh - 350px);
   overflow: auto;

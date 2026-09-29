@@ -264,7 +264,6 @@
 .archive-module-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .archive-module-copy strong { font-size: 15px; font-weight: 650; }
 .archive-module-copy small { font-size: 10px; color: var(--ui-muted); }
-.archive-module-index { position: absolute; top: 7px; right: 10px; color: var(--ui-muted); font: 9px 'Consolas', monospace; }
 .archive-module-arrow { position: absolute; right: 10px; bottom: 9px; opacity: 0; color: var(--entry-accent); transition: opacity var(--motion-duration-fast) var(--motion-ease-standard), transform var(--motion-duration-fast) var(--motion-ease-standard); transform: translate(-3px, 3px); }
 .archive-module:is(:hover, :focus-visible) .archive-module-arrow { opacity: 1; transform: none; }
 .theme-anime .archive-module {
@@ -284,7 +283,6 @@
 }
 .theme-anime .archive-module-copy strong { font-size: 16px; }
 .theme-anime .archive-module-copy small { font-size: 11px; }
-.theme-anime .archive-module-index { top: 0; padding: 5px 5px 8px; min-width: 23px; text-align: center; color: color-mix(in srgb, var(--entry-accent) 75%, #30354d); background: color-mix(in srgb, var(--entry-accent) 16%, white); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
 .theme-anime .archive-module:hover { border-color: var(--entry-accent); background: color-mix(in srgb, var(--entry-accent) 13%, white); box-shadow: inset 0 1px #ffffff, 0 3px 8px #4b2a680f; }
 .theme-anime .archive-module:hover .archive-module-icon { transform: translateY(-1px); }
 .theme-anime .archive-module:active .archive-module-icon { transform: scale(0.96); }

@@ -30,6 +30,8 @@ $runtimeToolNames = @(
     "extract_tower_profiles"
     "skill_mechanisms"
     "skill_source_decisions"
+    "mammoth_damage_text"
+    "verified_tower_damage_text"
 ) | Sort-Object -Unique
 foreach ($runtimeToolName in $runtimeToolNames) {
     $runtimeToolPath = Join-Path $toolsRoot "$runtimeToolName.py"
@@ -51,6 +53,10 @@ New-Item -ItemType Directory -Path $distRoot, $workRoot, $specRoot, $runtimeTool
 foreach ($runtimeToolName in $runtimeToolNames) {
     Copy-Item -LiteralPath (Join-Path $toolsRoot "$runtimeToolName.py") -Destination $runtimeToolsRoot
 }
+New-Item -ItemType Directory -Path (Join-Path $runtimeToolsRoot "data") -Force | Out-Null
+Copy-Item -LiteralPath (Join-Path $toolsRoot "data/native-ability-defaults.json") -Destination (Join-Path $runtimeToolsRoot "data")
+Copy-Item -LiteralPath (Join-Path $toolsRoot "data/monster-display-rules.json") -Destination (Join-Path $runtimeToolsRoot "data")
+Copy-Item -LiteralPath (Join-Path $toolsRoot "data/mammoth-damage-blocks.json") -Destination (Join-Path $runtimeToolsRoot "data")
 $pyInstallerArguments = @(
     "-m",
     "PyInstaller",
@@ -78,6 +84,8 @@ if (-not (Test-Path -LiteralPath $parserExecutable)) {
 }
 
 $sourceFiles = [ordered]@{}
+$sourceFiles["data/native-ability-defaults.json"] = (Get-FileHash -LiteralPath (Join-Path $toolsRoot "data/native-ability-defaults.json") -Algorithm SHA256).Hash.ToLowerInvariant()
+$sourceFiles["data/monster-display-rules.json"] = (Get-FileHash -LiteralPath (Join-Path $toolsRoot "data/monster-display-rules.json") -Algorithm SHA256).Hash.ToLowerInvariant()
 foreach ($runtimeToolName in $runtimeToolNames) {
     $runtimeToolPath = Join-Path $toolsRoot "$runtimeToolName.py"
     $sourceFiles["$runtimeToolName.py"] = (Get-FileHash -LiteralPath $runtimeToolPath -Algorithm SHA256).Hash.ToLowerInvariant()

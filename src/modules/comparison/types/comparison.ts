@@ -3,6 +3,7 @@ import type {
   CommonFactDisplayPolicy,
   CommonFactStatus,
 } from '@/shared/types/common-fact-layer.js';
+import type { ChangeAssessment } from '../utils/change-assessment.js';
 
 export type PlayerTowerCategory = '英雄塔' | '成长塔';
 export type ComparisonChangeKind = 'added' | 'removed' | 'modified' | 'uncertain';
@@ -10,6 +11,7 @@ export type PlayerChangeDirection = 'buff' | 'nerf' | 'mixed' | 'neutral';
 export type TowerComparisonStatus = ComparisonChangeKind | 'unchanged';
 
 export interface PlayerFieldChange {
+  assessment?: ChangeAssessment;
   scope: '塔' | '技能';
   skillName: string | null;
   field: string;
@@ -47,6 +49,7 @@ export type MonsterComparisonStatus = 'added' | 'removed' | 'modified' | 'unchan
 export type MonsterDataScope = '波次怪物' | '兽王宝宝' | '伏魔宝宝';
 
 export interface MonsterFieldChange {
+  assessment?: ChangeAssessment;
   field: string;
   oldValue: string;
   newValue: string;
@@ -63,6 +66,7 @@ export interface PlayerMonsterComparison {
 }
 
 export interface MonsterComparisonSummary {
+  ruleModified?: number;
   baselineTotal: number;
   currentTotal: number;
   comparable: number;
@@ -86,6 +90,7 @@ export type ClassifiedTowerComparisonCategoryId =
   | 'unclassified';
 
 export interface ClassifiedTowerFieldChange {
+  assessment?: ChangeAssessment;
   subjectName: string;
   field: string;
   oldValue: string;
@@ -120,7 +125,7 @@ export type AnnouncementCheckStatus =
   | 'unresolved';
 
 export interface AnnouncementActualChange {
-  entityType: PlayerTowerCategory | '怪物';
+  entityType: PlayerTowerCategory | '分类塔' | '怪物' | '系统规则';
   entityName: string;
   skillName: string | null;
   field: string;
@@ -226,6 +231,7 @@ export type CommonFactDomainId =
   | 'unassigned';
 
 export interface CommonFactDomainChange {
+  assessment?: ChangeAssessment;
   id: string;
   domain: CommonFactDomainId;
   ownerId: string;

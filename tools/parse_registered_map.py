@@ -27,10 +27,10 @@ if str(TOOL_ROOT) not in sys.path:
     sys.path.insert(0, str(TOOL_ROOT))
 
 
-PARSER_VERSION = "44"
+PARSER_VERSION = "52"
 PROFILE_SCHEMA_VERSION = 4
 TOWER_DATABASE_SCHEMA_VERSION = 2
-COMMON_FACT_BUILDER_VERSION = "6"
+COMMON_FACT_BUILDER_VERSION = "9"
 REQUIRED_RAW_FILES = (
     "war3map.j",
     "Units__AbilityData.slk",

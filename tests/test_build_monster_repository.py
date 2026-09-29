@@ -20,6 +20,64 @@ class BuildMonsterRepositoryTests(unittest.TestCase):
     def setUp(self):
         self.builder = load_builder()
 
+    def test_wave_spell_damage_is_not_multiplied_by_visual_projectiles(self):
+        for code in ('ANrf', 'AHbz'):
+            value = self.builder._actual_ability_effect_text({
+                'code': code, 'levels': '1', 'DataA1': '1', 'DataB1': '300',
+                'DataC1': '20', 'DataD1': '0.5', 'DataE1': '5', 'DataF1': '100000',
+            })
+            self.assertIn('每波伤害', value)
+            self.assertNotIn('每枚', value)
+            self.assertNotIn('每块', value)
+
+    def test_damage_formula_preserves_fractional_addition(self):
+        value = self.builder._translate_damage_formula('10.+0.5', 'If', ['IX'], 'beastmaster')
+        self.assertIn('0.5', value)
+
+    def test_latest_pet_damage_sources_and_role_bindings(self):
+        path = ROOT / 'app_data/maps/017fa366-23ee-4d51-9cfd-d238667d3cf1/artifacts/raw/war3map.j'
+        if not path.exists():
+            self.skipTest('本机地图源文件不可用')
+        script = path.read_text(encoding='utf-8')
+        lines = script.splitlines()
+        blocks = self.builder._function_blocks(script)
+        all_effects = {}
+        for role, ability in self.builder.CAPTURE_ABILITY_IDS.items():
+            _, action = self.builder._capture_action(script, ability)
+            effects = self.builder._pet_spell_damage_effects(role, blocks, action)
+            all_effects[role] = effects
+            self.assertEqual(len(effects), 7)
+            for skill_effects in effects.values():
+                for effect in skill_effects:
+                    self.assertIn(effect['rawFormula'], lines[effect['sourceLine'] - 1])
+            row = {'monsterId': 'test', 'retainedAbilities': [{
+                'abilityId': 'A0MK', 'levelCount': 5, 'scriptDamageEffects': [],
+            }]}
+            pet = self.builder._pet_record(row, role, {}, effects)
+            self.assertEqual(pet['retainedAbilities'][0]['scriptDamageEffects'][0]['formula'], effects['A0MK'][0]['formula'])
+            self.assertEqual(row['retainedAbilities'][0]['scriptDamageEffects'], [])
+        self.assertIn('25', all_effects['beastmaster']['A0MK'][0]['formula'])
+        self.assertIn('第一只伏魔宝宝', all_effects['fumo']['A0MK'][0]['formula'])
+        self.assertEqual(all_effects['beastmaster']['A0ML'][0]['centerText'], '以最近一次抓取时记录的主塔位置为中心')
+        self.assertEqual(all_effects['fumo']['A0ML'][0]['centerText'], '以施法宝宝的位置为中心')
+
+    def test_passive_stats_use_map_values_and_do_not_shift_missing_levels(self):
+        result = self.builder._actual_ability_effect_text({
+            'code': 'AEev', 'levels': '1', 'DataA1': '0.9',
+        })
+        self.assertIn('闪避概率90%', result)
+        result = self.builder._actual_ability_effect_text({
+            'code': 'AOae', 'levels': '2', 'DataA2': '-1', 'DataB2': '0.3',
+        })
+        self.assertIn('1级：移动速度加成未解析', result)
+        self.assertIn('2级：移动速度加成-100%，攻击速度加成30%', result)
+        self.assertNotIn('1级：移动速度加成-100%', result)
+        rows = self.builder._merge_ability_rows(
+            {'A000': {'code': 'Ainf', 'levels': '5', 'DataA4': '4'}}, {},
+            {'A000': {'Inf1': [{'level': '5', 'value': '7'}]}},
+        )
+        self.assertEqual(rows['A000']['DataA5'], '7')
+
     def test_pet_high_level_fields_are_mapped_from_w3a(self):
         ability_data = {
             "A0DK": {"code": "AUau", "levels": "7", "DataA4": "-0.29"},
@@ -417,6 +475,26 @@ endfunction
         self.assertNotIn("skillCastTiming", monster)
         self.assertNotIn("role", monster)
 
+    def test_unit_record_keeps_source_model_path_for_player_facing_disambiguation(self):
+        record = self.builder._unit_record(
+            "e007",
+            {"e007": {"file": r"Units\Creeps\PandarenBrewmaster\PandarenBrewmaster.mdl"}},
+            {"e007": {"level": "2", "HP": "9000", "def": "10", "defType": "magic", "spd": "340"}},
+            {"e007": {}},
+            {},
+            {},
+            {},
+            {},
+            [],
+            [],
+            {"e007": {"Name": "小熊猫"}},
+        )
+
+        self.assertEqual(
+            record["modelPath"],
+            r"Units\Creeps\PandarenBrewmaster\PandarenBrewmaster.mdl",
+        )
+
     def test_pet_record_preserves_missing_cast_timing_as_empty(self):
         pet = self.builder._pet_record(
             {"monsterId": "n08Q", "name": "蝙蝠"},
@@ -779,6 +857,58 @@ endfunction
 
         self.assertEqual([item["name"] for item in pool], ["技能一", "技能二"])
         self.assertEqual([item["chanceText"] for item in pool], ["2种结果等概率随机，每种1/2"] * 2)
+
+    def test_additional_random_roll_is_separate_from_base_pool(self):
+        action = {
+            "startLine": 200,
+            "lines": [
+                "function CaptureAction takes nothing returns nothing",
+                "local integer IP=GetRandomInt(1,2)",
+                "if IP==1 then",
+                "call UnitAddAbilityBJ($41303031,GetSpellTargetUnit())",
+                'call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,5.,"该随从拥有技能：技能一")',
+                "endif",
+                "if IP==2 then",
+                "call UnitAddAbilityBJ($41303032,GetSpellTargetUnit())",
+                'call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,5.,"该随从拥有技能：技能二")',
+                "endif",
+                "if GetRandomInt(1,50)==2 then",
+                "set IP=GetRandomInt(1,2)",
+                "if IP==1 then",
+                "call UnitAddAbilityBJ($41303031,GetSpellTargetUnit())",
+                'call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,5.,"该随从拥有技能：技能一")',
+                "endif",
+                "if IP==2 then",
+                "call UnitAddAbilityBJ($41303032,GetSpellTargetUnit())",
+                'call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,5.,"该随从拥有技能：技能二")',
+                "endif",
+                "endif",
+                "endfunction",
+            ],
+        }
+        data = {
+            "A001": {"code": "AIat", "levels": "1", "DataA1": "10"},
+            "A002": {"code": "AIat", "levels": "1", "DataA1": "20"},
+        }
+        text = {
+            "A001": {"Tip": "技能一", "Ubertip": "技能一说明"},
+            "A002": {"Tip": "技能二", "Ubertip": "技能二说明"},
+        }
+
+        base = self.builder._random_skill_pool(
+            "beastmaster", action, data, text, {}
+        )
+        bonus = self.builder._additional_random_skill_rolls(
+            "beastmaster", action, data, text, {}
+        )
+
+        self.assertEqual([item["name"] for item in base], ["技能一", "技能二"])
+        self.assertEqual(len(bonus), 1)
+        self.assertEqual(bonus[0]["chance"]["displayText"], "额外随机技能判定 2%（1/50）")
+        self.assertEqual(
+            [item["name"] for item in bonus[0]["randomSkillPool"]],
+            ["技能一", "技能二"],
+        )
 
     def test_extracts_target_specific_bonus_skill_after_normal_random_skill(self):
         action = {

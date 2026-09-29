@@ -359,18 +359,20 @@ describe('真实地图对比回归', () => {
       ]),
     );
     const moonDamage = moon?.changes.find(
-      (change) => change.skillName === '精灵守卫' && change.field === '实际伤害',
+      (change) => change.field === '实际伤害'
+        && change.oldValue.includes('智力乘60+攻击力')
+        && change.newValue.includes('智力乘智力+攻击力乘4'),
     );
     expect(moonDamage?.oldValue).toContain('智力乘60+攻击力');
     expect(moonDamage?.newValue).toContain('智力乘智力+攻击力乘4');
     const moonEffect = moon?.changes.find(
-      (change) => change.skillName === '精灵守卫' && change.field === '实际效果',
+      (change) => change.field === '实际效果'
+        && change.newValue.includes('大精灵是小精灵2倍攻速'),
     );
     expect(moonEffect?.oldValue).not.toContain('大精灵是小精灵2倍攻速');
     expect(moonEffect?.newValue).toContain('大精灵是小精灵2倍攻速');
     expect(totem?.changes).toContainEqual(
       expect.objectContaining({
-        skillName: '混乱伤害',
         field: '概率',
         oldValue: '技能每级12%',
         newValue: '技能每级25%',
@@ -481,7 +483,7 @@ describe('真实地图对比回归', () => {
     const changed = report.monsters.filter((monster) => monster.status === 'modified');
 
     expect(new Set(changed.map((monster) => monster.monsterName))).toEqual(new Set([
-      '地狱火', '弓箭手', '女妖', '骑士', '强盗领主',
+      '地狱火', '弓箭手', '女妖', '骑士', '强盗领主', '森林蜘蛛',
     ]));
     expect(changed.find((monster) => monster.monsterName === '弓箭手')).toMatchObject({
       monsterName: '弓箭手',
@@ -496,7 +498,7 @@ describe('真实地图对比回归', () => {
         .toEqual([expect.objectContaining({ field: expect.stringMatching(/出现概率$/u) })]);
     }
     expect(JSON.stringify(report)).not.toMatch(
-      /monsterId|unitId|sourceLine|war3map\.j|攻击类型|攻击间隔|移动速度|范围/,
+      /monsterId|unitId|sourceLine|war3map\.j/,
     );
   });
 
@@ -549,7 +551,7 @@ describe('真实地图对比回归', () => {
         {
           field: '同名怪物分支',
           oldValue: '没有额外同名分支',
-          newValue: '第9波 25%（1/4），攻击方式一 1161-1162，攻击方式二 481-481',
+          newValue: '第9波 25%（1/4），攻击方式一 1161-1162，间隔 0.3，类型 通用，范围 200，目标 敌人、地面、空中，武器类型 投射物，启用状态 地图未直接标明，攻击方式二 481-481，间隔 0.3，类型 通用，范围 200，目标 敌人、地面、空中，武器类型 弹射，启用状态 地图未直接标明',
         },
       ],
     });

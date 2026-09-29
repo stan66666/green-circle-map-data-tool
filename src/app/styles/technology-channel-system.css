@@ -1,0 +1,446 @@
+/* A single Tech chassis with page channels. Status colours remain semantic. */
+@property --tech-channel-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #67d3d7;
+}
+
+html[data-theme='technology'] {
+  --tech-accent-rgb: 103 211 215;
+  --tech-channel-color: #67d3d7;
+  --tech-accent: rgb(var(--tech-accent-rgb));
+  --tech-accent-bright: color-mix(in srgb, var(--tech-channel-color) 74%, white);
+  --tech-accent-soft: rgb(var(--tech-accent-rgb) / 18%);
+  --tech-accent-muted: rgb(var(--tech-accent-rgb) / 48%);
+  --tech-accent-deep: color-mix(in srgb, var(--tech-channel-color) 26%, #112531);
+  --tech-accent-glow: 0 0 16px rgb(var(--tech-accent-rgb) / 22%);
+  --tech-accent-glow-strong: 0 0 24px rgb(var(--tech-accent-rgb) / 34%);
+  --tech-surface-accent: linear-gradient(110deg, rgb(var(--tech-accent-rgb) / 22%), #152c38 63%);
+  --tech-surface-accent-soft: linear-gradient(115deg, rgb(var(--tech-accent-rgb) / 10%), #12232d 68%);
+  --tech-surface-active: linear-gradient(110deg, rgb(var(--tech-accent-rgb) / 38%), #1a3b4b);
+  --tech-line-accent: rgb(var(--tech-accent-rgb) / 72%);
+  --tech-line-muted: rgb(var(--tech-accent-rgb) / 24%);
+  --tech-text-accent: var(--tech-accent-bright);
+  --tech-text-accent-soft: color-mix(in srgb, var(--tech-channel-color) 35%, #b7c6d1);
+  --tech-text-secondary-tint: color-mix(in srgb, var(--tech-channel-color) 13%, #b1bfca);
+  --tech-icon-accent: var(--tech-accent-bright);
+  --tech-motion-accent: rgb(var(--tech-accent-rgb) / 42%);
+  --tech-motion-fast: 170ms;
+  --tech-motion-normal: 270ms;
+  --tech-motion-slow: 880ms;
+  transition: --tech-channel-color var(--tech-motion-normal) ease;
+}
+html[data-theme='technology'] .app-shell.app-shell {
+  --core-accent: var(--tech-accent);
+  --core-accent-rgb: var(--tech-accent-rgb);
+}
+html[data-theme='technology']:has(.app-shell.route-maps) { --tech-accent-rgb: 109 174 237; --tech-channel-color: #6daeed; }
+html[data-theme='technology']:has(.app-shell.route-growth-towers) { --tech-accent-rgb: 105 215 174; --tech-channel-color: #69d7ae; }
+html[data-theme='technology']:has(.app-shell.route-hero-towers) { --tech-accent-rgb: 166 157 239; --tech-channel-color: #a69def; }
+html[data-theme='technology']:has(.app-shell.route-classified-towers) { --tech-accent-rgb: 128 195 230; --tech-channel-color: #80c3e6; }
+html[data-theme='technology']:has(.app-shell.route-monsters) { --tech-accent-rgb: 214 162 112; --tech-channel-color: #d6a270; }
+html[data-theme='technology']:has(.app-shell.route-pets) { --tech-accent-rgb: 121 211 181; --tech-channel-color: #79d3b5; }
+html[data-theme='technology']:has(.app-shell.route-comparison) { --tech-accent-rgb: 164 168 233; --tech-channel-color: #a4a8e9; }
+html[data-theme='technology']:has(.app-shell.route-import-export) { --tech-accent-rgb: 118 183 224; --tech-channel-color: #76b7e0; }
+html[data-theme='technology']:has(.app-shell.route-backup) { --tech-accent-rgb: 119 187 196; --tech-channel-color: #77bbc4; }
+html[data-theme='technology']:has(.app-shell.route-settings) { --tech-accent-rgb: 130 190 202; --tech-channel-color: #82beca; }
+
+/* The navigation chassis stays fixed; its active energy changes with route. */
+html[data-theme='technology'] .app-shell.app-shell .sidebar {
+  background:
+    radial-gradient(ellipse at 91% 13%, color-mix(in srgb, var(--tech-channel-color) 19%, transparent), transparent 44%),
+    linear-gradient(180deg, rgb(15 42 52 / 84%), rgb(9 27 37 / 92%)),
+    url('../../assets/theme/tech/surfaces/sidebar-chassis.svg') center / cover !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .brand {
+  background:
+    linear-gradient(105deg, rgb(11 39 49 / 63%), color-mix(in srgb, var(--tech-channel-color) 18%, #1a344a)),
+    url('../../assets/theme/tech/home/console-metal.webp') center / cover !important;
+  box-shadow: inset 0 -3px var(--tech-line-accent) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .brand-mark,
+html[data-theme='technology'] .app-shell.app-shell .sidebar .brand-mark svg {
+  color: var(--tech-icon-accent) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-button.is-active {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--tech-channel-color) 30%, #15394a), #153044 92%),
+    url('../../assets/theme/tech/home/console-metal.webp') center / cover !important;
+  box-shadow: inset 4px 0 var(--tech-channel-color), inset 0 1px rgb(var(--tech-accent-rgb) / 44%),
+    0 0 18px rgb(var(--tech-accent-rgb) / 16%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-button.is-active::before,
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-button.is-active::after {
+  background: var(--tech-accent-bright) !important;
+  box-shadow: var(--tech-accent-glow) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-button:is(.is-active, :hover, :focus-visible) > svg,
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-button.is-active > span {
+  color: var(--tech-text-accent) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-button:not(.is-active):hover {
+  background: color-mix(in srgb, var(--tech-channel-color) 13%, #102838) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-section-label {
+  color: var(--tech-text-accent-soft) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .sidebar-status {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--tech-channel-color) 16%, #0b2835), #122a37) !important;
+  box-shadow: inset 0 2px var(--tech-line-accent), 0 -2px 13px rgb(var(--tech-accent-rgb) / 9%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .sidebar-status :is(.status-dot, strong) {
+  color: var(--tech-text-accent) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .sidebar-status .status-dot {
+  background: var(--tech-channel-color) !important;
+  box-shadow: var(--tech-accent-glow) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar :is(.brand, .brand-mark, .nav-button, .sidebar-status, .status-dot),
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-button::before,
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-button::after {
+  transition: color var(--tech-motion-normal) ease, background-color var(--tech-motion-normal) ease,
+    border-color var(--tech-motion-normal) ease, box-shadow var(--tech-motion-normal) ease !important;
+}
+
+/* Typography and controls consume the same page channel. */
+html[data-theme='technology'] .app-shell.app-shell .page-header h1 {
+  color: #f2fbff !important;
+  text-shadow: 0 1px 18px rgb(var(--tech-accent-rgb) / 24%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .page-header .page-kicker,
+html[data-theme='technology'] .app-shell.app-shell .tower-page-context small {
+  color: var(--tech-text-accent) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.section-heading, .table-heading, .archive-section-heading, .tower-catalog-summary) :is(h2, strong) {
+  color: color-mix(in srgb, var(--tech-channel-color) 28%, #f1fbff) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.section-heading, .table-heading, .archive-section-heading) p,
+html[data-theme='technology'] .app-shell.app-shell .tower-catalog-description {
+  color: var(--tech-text-secondary-tint) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.tower-catalog-count b, .archive-current-version strong, .archive-counts dd) {
+  color: var(--tech-text-accent) !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.section-heading, .table-heading, .tower-catalog-summary) {
+  background: var(--tech-surface-accent) !important;
+  box-shadow: inset 4px 0 var(--tech-line-accent), inset 0 -1px var(--tech-line-muted) !important;
+}
+/* These compact page headers have their own geometry. Keep text clear of the channel rail. */
+html[data-theme='technology'] .app-shell.app-shell .monster-data-page > .monster-page-header.monster-controls {
+  padding: 10px 16px !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .pet-data-page > .pet-page-header {
+  min-height: 86px !important;
+  padding: 10px 18px !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.monster-page-header, .pet-page-header)::after {
+  display: none !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .monster-page-identity h1 {
+  font-size: 24px !important;
+  line-height: 1.05 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .monster-tab-control button.is-active {
+  color: var(--tech-text-accent) !important;
+  background: var(--tech-surface-accent) !important;
+  box-shadow: inset 0 -3px var(--tech-channel-color) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(input, select, textarea):focus-visible {
+  border-color: var(--tech-channel-color) !important;
+  outline-color: var(--tech-channel-color) !important;
+  box-shadow: inset 3px 0 var(--tech-line-accent), 0 0 0 3px var(--tech-accent-soft) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.tower-toolbar, .comparison-toolbar, .monster-controls, .pet-controls) :is(input, select) {
+  accent-color: var(--tech-channel-color);
+}
+html[data-theme='technology'] .app-shell.app-shell :is([role='tablist'], .comparison-view-tabs) button:is(.is-active, [aria-selected='true']) {
+  color: var(--tech-text-accent) !important;
+  background: var(--tech-surface-accent) !important;
+  box-shadow: inset 0 -3px var(--tech-channel-color) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is([role='tablist'], .comparison-view-tabs) button:focus-visible {
+  outline: 2px solid var(--tech-channel-color) !important;
+  outline-offset: 2px;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.button-primary, .archive-primary-action):not(:disabled) {
+  color: #071d25 !important;
+  border-color: var(--tech-line-accent) !important;
+  background:
+    linear-gradient(90deg, transparent calc(100% - 23px), rgb(7 39 49 / 16%) calc(100% - 23px)),
+    linear-gradient(112deg, var(--tech-accent-bright), color-mix(in srgb, var(--tech-channel-color) 78%, #b4daf4) 58%, var(--tech-channel-color)) !important;
+  box-shadow: inset 3px 0 rgb(245 255 255 / 66%), inset 0 1px rgb(255 255 255 / 36%), var(--tech-accent-glow) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .button-secondary:not(:disabled) {
+  color: color-mix(in srgb, var(--tech-channel-color) 28%, #e6f3f8) !important;
+  background: var(--tech-surface-accent-soft) !important;
+  box-shadow: inset 2px 0 var(--tech-line-accent) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .button-ghost:not(:disabled) {
+  color: var(--tech-text-accent-soft) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .button-danger:not(:disabled) {
+  color: #ffe3df !important;
+  background: linear-gradient(110deg, #663b3d, #392a32) !important;
+  border-color: #be7777 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.button-primary, .button-secondary, .button-ghost, .button-danger):not(:disabled):hover {
+  box-shadow: inset 3px 0 var(--tech-channel-color), var(--tech-accent-glow-strong) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .button-danger:not(:disabled):hover {
+  box-shadow: inset 3px 0 #f2a0a0, 0 0 16px rgb(219 109 109 / 25%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.button-primary, .button-secondary, .button-ghost, .button-danger):focus-visible {
+  outline: 2px solid var(--tech-channel-color) !important;
+  outline-offset: 2px !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.button-primary, .button-secondary, .button-ghost, .button-danger):disabled {
+  opacity: .46 !important;
+  filter: saturate(.42) !important;
+}
+
+/* The card gaps sit in a continuous record matrix, not bare page black. */
+html[data-theme='technology'] .app-shell.app-shell .tower-page .tower-model-grid {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 41px, rgb(var(--tech-accent-rgb) / 7%) 42px 43px),
+    linear-gradient(90deg, rgb(var(--tech-accent-rgb) / 8%), #102331 46%, rgb(var(--tech-accent-rgb) / 7%)) !important;
+  box-shadow: inset 0 1px var(--tech-line-muted), inset 0 -1px var(--tech-line-muted) !important;
+  padding: 4px !important;
+  gap: 8px 10px !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured {
+  background:
+    radial-gradient(ellipse at 23% 54%, rgb(var(--tech-accent-rgb) / 14%), transparent 30%),
+    radial-gradient(ellipse at 88% 45%, rgb(var(--tech-accent-rgb) / 16%), transparent 45%),
+    linear-gradient(100deg, #18343e, #142e3a 43%, #172b3a) !important;
+  box-shadow: inset 5px 0 var(--tech-line-accent), inset 0 1px var(--tech-line-muted),
+    inset 0 -5px rgb(4 17 28 / 48%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-art {
+  background:
+    radial-gradient(circle at 50% 70%, rgb(var(--tech-accent-rgb) / 32%), transparent 56%),
+    radial-gradient(circle at 25% 28%, rgb(100 131 206 / 12%), transparent 48%) !important;
+  border-right-color: var(--tech-line-muted) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-name {
+  color: #f0fbfc !important;
+  text-shadow: 0 2px 10px rgb(var(--tech-accent-rgb) / 18%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured:is(:hover, :focus-visible, [data-selected='true']) {
+  background:
+    radial-gradient(ellipse at 31% 55%, rgb(var(--tech-accent-rgb) / 23%), transparent 43%),
+    linear-gradient(95deg, #1b4450, #163844 48%, #1b3545) !important;
+  box-shadow: inset 5px 0 var(--tech-channel-color), inset 0 1px var(--tech-line-accent),
+    0 0 18px rgb(var(--tech-accent-rgb) / 17%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured:is(:hover, :focus-visible, [data-selected='true']) .tower-model-name {
+  color: var(--tech-text-accent) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-model-card-hero {
+  background:
+    linear-gradient(145deg, rgb(var(--tech-accent-rgb) / 12%), transparent 54%),
+    linear-gradient(155deg, #202f48, #132635 75%) !important;
+  box-shadow: inset 0 2px var(--tech-line-accent), inset 0 -6px rgb(7 20 34 / 55%),
+    0 8px 18px rgb(0 0 0 / 21%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-hero-stage {
+  background:
+    radial-gradient(ellipse at 50% 76%, rgb(var(--tech-accent-rgb) / 32%), transparent 62%),
+    linear-gradient(135deg, transparent 38%, rgb(var(--tech-accent-rgb) / 9%) 52%, transparent 67%),
+    linear-gradient(155deg, #223850, #111f34) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-hero-stage::before {
+  filter: hue-rotate(69deg) !important;
+  opacity: .22 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-model-footer {
+  color: #eaf1ff !important;
+  background: linear-gradient(90deg, #273756, color-mix(in srgb, var(--tech-channel-color) 22%, #243959), #1d3452) !important;
+  border-top-color: var(--tech-line-accent) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-model-card-hero:is(:hover, :focus-visible, [data-selected='true']) {
+  box-shadow: inset 0 2px var(--tech-channel-color), inset 0 -5px rgb(var(--tech-accent-rgb) / 18%),
+    var(--tech-accent-glow-strong), 0 10px 23px rgb(0 0 0 / 27%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-model-card-hero:is(:hover, :focus-visible, [data-selected='true']) .tower-model-name {
+  color: var(--tech-text-accent) !important;
+}
+
+/* Page-specific motifs are quiet; the same channels drive their interiors. */
+html[data-theme='technology'] .app-shell.app-shell.route-classified-towers .classified-tower-card {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 49px, rgb(var(--tech-accent-rgb) / 6%) 50px 51px),
+    var(--tech-surface-accent-soft) !important;
+  box-shadow: inset 3px 0 var(--tech-line-accent), inset 0 1px var(--tech-line-muted) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-classified-towers .classified-tower-card:is(:hover, :focus-within) {
+  background: var(--tech-surface-active) !important;
+  box-shadow: inset 4px 0 var(--tech-channel-color), var(--tech-accent-glow) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-monsters .pet-monster-card {
+  background:
+    radial-gradient(ellipse at 89% 12%, rgb(var(--tech-accent-rgb) / 12%), transparent 44%),
+    linear-gradient(130deg, #1c2932, #131f29) !important;
+  box-shadow: inset 3px 0 var(--tech-line-muted), inset 0 1px rgb(var(--tech-accent-rgb) / 17%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-monsters .pet-monster-card:is(:hover, :focus-within) {
+  box-shadow: inset 4px 0 var(--tech-channel-color), 0 0 15px rgb(var(--tech-accent-rgb) / 14%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-monsters .pet-monster-card-heading strong {
+  color: color-mix(in srgb, var(--tech-channel-color) 28%, #f2f7f8) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-pets .pet-profile {
+  background:
+    radial-gradient(circle at 88% 12%, rgb(var(--tech-accent-rgb) / 11%) 0 4px, transparent 5px),
+    radial-gradient(circle at 92% 19%, rgb(var(--tech-accent-rgb) / 9%) 0 3px, transparent 4px),
+    linear-gradient(140deg, #182d35, #111f2a) !important;
+  box-shadow: inset 4px 0 var(--tech-line-accent), inset 0 1px var(--tech-line-muted) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-pets .pet-profile-heading {
+  color: var(--tech-text-accent) !important;
+  background: var(--tech-surface-accent) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-pets .pet-roster button:is(.is-active, :hover, :focus-visible) {
+  color: var(--tech-text-accent) !important;
+  background: var(--tech-surface-active) !important;
+  box-shadow: inset 3px 0 var(--tech-channel-color) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-comparison .tower-comparison-module {
+  background:
+    linear-gradient(90deg, rgb(var(--tech-accent-rgb) / 10%), transparent 37%, rgb(var(--tech-accent-rgb) / 8%)),
+    #14232e !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-comparison .comparison-view-tabs button:is(.is-active, [aria-selected='true']) {
+  box-shadow: inset 0 -3px var(--tech-channel-color), var(--tech-accent-glow) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.parse-inspection-page, .backup-page, .settings-page) :is(.table-section, .content-section, .settings-section) {
+  background: var(--tech-surface-accent-soft) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .inspection-summary article > span {
+  display: flex !important;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1.25 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .inspection-summary article > span > strong {
+  display: block !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+
+/* Portalled dialogs inherit the page channel from html; status hues stay intact. */
+html[data-theme='technology'] .dialog-panel {
+  --terminal-rgb: var(--tech-accent-rgb);
+  --core-accent: var(--tech-accent);
+  --core-accent-rgb: var(--tech-accent-rgb);
+  background: linear-gradient(155deg, #172631, #111d27 74%) !important;
+  box-shadow: 0 24px 65px rgb(0 0 0 / 55%), inset 0 2px var(--tech-line-accent) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog {
+  border-color: var(--tech-line-accent) !important;
+  box-shadow: 0 24px 65px rgb(0 0 0 / 60%), inset 0 2px var(--tech-line-accent) !important;
+}
+html[data-theme='technology'] .dialog-panel > .dialog-header {
+  background:
+    radial-gradient(ellipse at 80% 40%, rgb(var(--tech-accent-rgb) / 18%), transparent 45%),
+    linear-gradient(90deg, #1c3341, #142735) !important;
+  box-shadow: inset 0 -1px var(--tech-line-muted) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog > .dialog-header {
+  border-bottom-color: var(--tech-line-muted) !important;
+  box-shadow: inset 4px 0 var(--tech-line-accent) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog > .dialog-header::after {
+  background: repeating-linear-gradient(90deg, var(--tech-channel-color) 0 7px, transparent 7px 12px) !important;
+  opacity: .65 !important;
+}
+html[data-theme='technology'] .dialog-panel > .dialog-header :is(h2, strong) {
+  color: #f0f9ff !important;
+}
+html[data-theme='technology'] .dialog-panel :is(.profile-panel-heading, .profile-section-heading, .player-skill-heading, .monster-random-skill-detail > header) {
+  background: var(--tech-surface-accent) !important;
+  box-shadow: inset 3px 0 var(--tech-line-accent) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog .profile-section-heading > span {
+  color: var(--tech-text-accent) !important;
+}
+html[data-theme='technology'] .dialog-panel :is(.profile-primary-stats dd, .profile-stat-grid dd, .skill-fact-grid dd) {
+  color: var(--tech-text-accent) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog .profile-stat-grid {
+  box-shadow: inset 3px 0 var(--tech-line-muted) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog .player-skill-section {
+  border-color: var(--tech-line-muted) !important;
+  border-left-color: var(--tech-line-accent) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog :is(.five-element-panel, .skill-description, .skill-full-description) {
+  border-color: var(--tech-line-muted) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog :is(.five-element-switch, .skill-level-switch) button.is-active {
+  color: #071d25 !important;
+  background: var(--tech-accent-bright) !important;
+  border-color: var(--tech-channel-color) !important;
+  box-shadow: inset 0 -2px var(--tech-line-accent) !important;
+}
+html[data-theme='technology'] .dialog-panel :is(.skill-description, .skill-full-description, .profile-description) {
+  color: #d9e5e9 !important;
+}
+html[data-theme='technology'] .dialog-panel :is(.button-primary, .button-secondary):not(:disabled) {
+  border-color: var(--tech-line-accent) !important;
+}
+html[data-theme='technology'] .dialog-panel .button-primary:not(:disabled) {
+  color: #071d25 !important;
+  background: linear-gradient(110deg, var(--tech-accent-bright), var(--tech-channel-color)) !important;
+}
+html[data-theme='technology'] .dialog-panel.player-profile-dialog .button-primary:not(:disabled) {
+  background:
+    linear-gradient(90deg, transparent calc(100% - 23px), rgb(7 39 49 / 16%) calc(100% - 23px)),
+    linear-gradient(110deg, var(--tech-accent-bright), var(--tech-channel-color)) !important;
+  box-shadow: inset 3px 0 rgb(255 255 255 / 53%), var(--tech-accent-glow) !important;
+}
+html[data-theme='technology'] .dialog-panel .button-secondary:not(:disabled) {
+  color: var(--tech-text-accent-soft) !important;
+  background: var(--tech-surface-accent-soft) !important;
+}
+html[data-theme='technology'] .dialog-panel :is(input, select):focus-visible,
+html[data-theme='technology'] .dialog-panel :is(button, summary):focus-visible {
+  outline-color: var(--tech-channel-color) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme='technology'] .app-shell.app-shell.route-growth-towers .tower-model-card-structured:is(:hover, :focus-visible) .tower-model-art::before {
+    animation: tech-growth-scan var(--tech-motion-slow) ease-out 1;
+  }
+  html[data-theme='technology'] .app-shell.app-shell.route-hero-towers .tower-model-card-hero:is(:hover, :focus-visible) .tower-hero-stage::before {
+    animation: tech-hero-lock var(--tech-motion-slow) ease-out 1;
+  }
+  html[data-theme='technology'] .app-shell.app-shell.route-monsters .pet-monster-card:is(:hover, :focus-within) {
+    animation: tech-anomaly-response 680ms ease-out 1;
+  }
+}
+@keyframes tech-growth-scan { 0% { opacity: .07; transform: scale(.9); } 52% { opacity: .28; } 100% { opacity: .19; transform: scale(1.08); } }
+@keyframes tech-hero-lock { 0% { opacity: .08; transform: scale(1.12); } 58% { opacity: .27; } 100% { opacity: .22; transform: scale(1); } }
+@keyframes tech-anomaly-response { 0%, 100% { filter: brightness(1); } 38% { filter: brightness(1.1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='technology'],
+  html[data-theme='technology'] .app-shell.app-shell,
+  html[data-theme='technology'] .app-shell.app-shell .sidebar *,
+  html[data-theme='technology'] .app-shell.app-shell .tower-model-card *,
+  html[data-theme='technology'] .app-shell.app-shell .pet-monster-card {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+html[data-theme='technology']:has(.app-shell:is([data-motion='reduced'], [data-motion='off'])) {
+  transition: none !important;
+}
+html[data-theme='technology'] .app-shell.app-shell:is([data-motion='reduced'], [data-motion='off']),
+html[data-theme='technology'] .app-shell.app-shell:is([data-motion='reduced'], [data-motion='off']) :is(.sidebar *, .tower-model-card *, .pet-monster-card) {
+  transition: none !important;
+  animation: none !important;
+}

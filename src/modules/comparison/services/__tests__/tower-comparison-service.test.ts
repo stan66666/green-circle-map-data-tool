@@ -147,6 +147,25 @@ function compare(
 }
 
 describe('纯中文塔版本差异', () => {
+  it('脚本证据指纹变化只属于来源变化，不生成业务改动', () => {
+    const profile = profiles([tower('h001', '测试塔')]);
+    const actual = (fingerprint: string): ActualMapEvidenceDocument => evidence([{
+      tower_key: 'h001',
+      tower_name: '测试塔',
+      fields: {},
+      skills: [{
+        skill_key: 'A001',
+        name: '测试技能',
+        fields: { 'script.fingerprint': fingerprint },
+      }],
+    }]);
+
+    const report = compare(profile, profile, manifest(), actual('old'), actual('new'));
+
+    expect(report.summary).toMatchObject({ modified: 0, uncertain: 0, unchanged: 1 });
+    expect(report.towers[0]?.changes).toEqual([]);
+  });
+
   it('释魂公式和狂暴猫范围变化使用明确中文字段名', () => {
     const profile = profiles([tower('h06T', '先知')]);
     const actual = (
@@ -233,6 +252,11 @@ describe('纯中文塔版本差异', () => {
         expect.objectContaining({ towerName: '成长塔', category: '成长塔', status: 'added' }),
       ]),
     );
+    for (const added of report.towers.filter((item) => item.status === 'added')) {
+      expect(added.changes).toEqual([
+        expect.objectContaining({ scope: '塔', field: '塔状态', kind: 'added' }),
+      ]);
+    }
   });
 
   it('新地图塔清单不完整时不把缺失塔误报为删除', () => {
@@ -268,8 +292,9 @@ describe('纯中文塔版本差异', () => {
       expect.objectContaining({
         field: '实际伤害',
         oldValue: '100',
-        newValue: '当前无法确认',
+        newValue: '未找到',
         kind: 'uncertain',
+        assessment: 'needs_review',
       }),
     );
   });
@@ -288,7 +313,8 @@ describe('纯中文塔版本差异', () => {
         field: '概率',
         oldValue: '未找到',
         newValue: '0',
-        note: '新版本补充了可确认数据',
+        assessment: 'data_supplement',
+        direction: 'neutral',
       }),
     );
   });
@@ -548,7 +574,9 @@ describe('纯中文塔版本差异', () => {
       evidence([newActual]),
     );
 
-    expect(report.towers[0]).toMatchObject({ status: 'unchanged', changes: [] });
+    expect(report.towers[0]).toMatchObject({ status: 'uncertain' });
+    expect(report.towers[0]?.changes).toHaveLength(2);
+    expect(report.towers[0]?.changes.every(change => change.kind === 'uncertain')).toBe(true);
   });
 
   it('实际效果与中文说明内容完全相同时只保留实际效果', () => {

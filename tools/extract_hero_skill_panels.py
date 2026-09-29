@@ -162,6 +162,81 @@ def is_operator_candidate(rawcode: str, tower_id: str) -> bool:
     return rawcode[:1].isupper()
 
 
+def _split_jass_arguments(text: str, opening_parenthesis: int) -> list[str]:
+    arguments: list[str] = []
+    current: list[str] = []
+    depth = 0
+    quoted = False
+    escaped = False
+    for character in text[opening_parenthesis + 1 :]:
+        if quoted:
+            current.append(character)
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                quoted = False
+            continue
+        if character == '"':
+            quoted = True
+            current.append(character)
+        elif character == "(":
+            depth += 1
+            current.append(character)
+        elif character == ")":
+            if depth == 0:
+                arguments.append("".join(current).strip())
+                return arguments
+            depth -= 1
+            current.append(character)
+        elif character == "," and depth == 0:
+            arguments.append("".join(current).strip())
+            current = []
+        else:
+            current.append(character)
+    return []
+
+
+def _unit_creation_call_specs(script_text: str) -> dict[str, int]:
+    """返回建单位函数名及其 unit id 参数位置，包括一层包装函数。"""
+    specs = {"CreateNUnitsAtLoc": 1, "CreateNUnitsAtLocFacingLocBJ": 1}
+    function_pattern = re.compile(
+        r"(?ms)^function\s+([A-Za-z0-9_]+)\s+takes\s+(.*?)\s+returns\s+[^\n]+\n(.*?)^endfunction\s*$"
+    )
+    for match in function_pattern.finditer(script_text):
+        function_name, takes_text, body = match.groups()
+        parameters = [] if takes_text.strip() == "nothing" else takes_text.split(",")
+        parameter_names = []
+        for parameter in parameters:
+            parts = parameter.strip().split()
+            parameter_names.append(parts[-1] if parts else "")
+        native_match = re.search(
+            r"CreateNUnitsAtLoc(?:FacingLocBJ)?\(\s*[^,]+,\s*([A-Za-z][A-Za-z0-9_]*)\s*,",
+            body,
+        )
+        if not native_match or native_match.group(1) not in parameter_names:
+            continue
+        specs[function_name] = parameter_names.index(native_match.group(1))
+    return specs
+
+
+def _created_unit_rawcodes(line: str, call_specs: dict[str, int]) -> list[str]:
+    result: list[str] = []
+    for function_name, unit_id_index in call_specs.items():
+        for match in re.finditer(rf"\b{re.escape(function_name)}\s*\(", line):
+            arguments = _split_jass_arguments(line, match.end() - 1)
+            if len(arguments) <= unit_id_index:
+                continue
+            literal = arguments[unit_id_index]
+            if not re.fullmatch(r"\$[0-9A-Fa-f]{8}", literal):
+                continue
+            rawcode = jass_literal_to_rawcode(literal)
+            if rawcode and rawcode not in result:
+                result.append(rawcode)
+    return result
+
+
 def infer_constructed_operator_candidates(script_text: str, tower_id: str) -> list[dict[str, Any]]:
     """找一个英雄塔建造后真正创建出来的英雄单位。
 
@@ -170,6 +245,7 @@ def infer_constructed_operator_candidates(script_text: str, tower_id: str) -> li
     """
     rows = line_rows(script_text)
     tower_literal = rawcode_to_jass_literal(tower_id)
+    unit_creation_call_specs = _unit_creation_call_specs(script_text)
     found: list[dict[str, Any]] = []
     seen: set[str] = set()
 
@@ -180,10 +256,9 @@ def infer_constructed_operator_candidates(script_text: str, tower_id: str) -> li
         if "GetConstructedStructure" not in text and "GetConstructingStructure" not in text:
             continue
         for next_row in rows[index + 1 : index + 100]:
-            if "CreateNUnitsAtLoc" not in next_row["text"]:
-                continue
-            for literal in re.findall(r"\$[0-9A-Fa-f]{8}", next_row["text"]):
-                rawcode = jass_literal_to_rawcode(literal)
+            for rawcode in _created_unit_rawcodes(
+                next_row["text"], unit_creation_call_specs
+            ):
                 if not is_operator_candidate(rawcode, tower_id) or rawcode in seen:
                     continue
                 seen.add(rawcode)

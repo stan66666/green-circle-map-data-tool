@@ -109,9 +109,9 @@ describe('真实地图总对比入口回归', () => {
         availability: 'complete',
         coverageComplete: true,
         summary: {
-          uncertain: 7,
-          rawChanges: 513,
-          semanticChanges: 218,
+          uncertain: 2,
+          rawChanges: 623,
+          semanticChanges: 181,
           structureChanges: 14,
           changedArtifacts: 6,
           unresolvedArtifacts: 0,
@@ -121,8 +121,8 @@ describe('真实地图总对比入口回归', () => {
         availability: 'complete',
         coverageComplete: true,
         summary: {
-          translated: 91,
-          alreadyDisplayed: 90,
+          translated: 92,
+          alreadyDisplayed: 91,
           supplemental: 1,
           uncertain: 1,
           unassigned: 0,
@@ -144,6 +144,7 @@ describe('真实地图总对比入口回归', () => {
         oldValue: '未找到',
         newValue: '0点魔法（用户确认）',
         certainty: 'uncertain',
+        assessment: 'data_supplement',
       });
       const wolfLinkId = 'relation:f13722a6224feb2c7e1668ee';
       expect(report.commonFactComparison?.changes.some((change) => change.subjectId === wolfLinkId)).toBe(false);
@@ -179,6 +180,19 @@ describe('真实地图总对比入口回归', () => {
         expect(monster?.changes).toEqual(expect.arrayContaining([
           expect.objectContaining({ field: `驯化额外技能 · ${abilityName}` }),
         ]));
+      }
+      const panda = changedMonsters.find((monster) => monster.monsterName === '小熊猫');
+      const pandaHaze = panda?.changes.find((change) =>
+        change.field === '驯化额外技能 · 醉酒云雾');
+      expect(pandaHaze?.newValue).toContain(
+        '适用目标：第33波使用酒仙熊猫模型的“小熊猫”。',
+      );
+      for (const uniqueName of ['剑士', '不死族巫师']) {
+        const uniqueMonster = changedMonsters.find((monster) =>
+          monster.monsterName === uniqueName);
+        const captureChange = uniqueMonster?.changes.find((change) =>
+          change.field.startsWith('驯化额外技能 · '));
+        expect(captureChange?.newValue).not.toContain('模型');
       }
       const sword = changedMonsters.find((monster) => monster.monsterName === '剑士');
       expect(sword?.changes).toEqual(expect.arrayContaining([

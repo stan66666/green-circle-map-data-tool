@@ -250,9 +250,21 @@ endfunction
 function RegisteredAction takes nothing returns nothing
     call CreateNUnitsAtLoc(1,$48303653,GetOwningPlayer(GetTriggerUnit()),Zc,bj_UNIT_FACING)
 endfunction
+function WrappedCreate takes integer count,integer unitId,player owner,location where,real facing returns group
+    return CreateNUnitsAtLoc(count,unitId,owner,where,facing)
+endfunction
+function WrappedCondition takes nothing returns boolean
+    return GetUnitTypeId(GetConstructedStructure())==$68303352
+endfunction
+function WrappedAction takes nothing returns nothing
+    call WrappedCreate(1,$48303550,GetOwningPlayer(GetTriggerUnit()),Zc,bj_UNIT_FACING)
+    call WrappedCreate(1,$48303351,GetOwningPlayer(GetTriggerUnit()),Zc,bj_UNIT_FACING)
+endfunction
 function Init takes nothing returns nothing
     call TriggerAddCondition(t,Condition(function RegisteredCondition))
     call TriggerAddAction(t,function RegisteredAction)
+    call TriggerAddCondition(u,Condition(function WrappedCondition))
+    call TriggerAddAction(u,function WrappedAction)
 endfunction
 function UnrelatedCatalog takes nothing returns nothing
     call SetPlayerTechMaxAllowedSwap($68303544,0,p)
@@ -264,7 +276,44 @@ endfunction
 
         self.assertEqual(mappings["h05D"], ["H05C"])
         self.assertEqual(mappings["h06T"], ["H06S"])
+        self.assertEqual(mappings["h03R"], ["H05P", "H03Q"])
         self.assertNotIn("H099", mappings["h05D"])
+
+    def test_fixed_hero_rule_follows_named_unlock_trigger_and_keeps_membership(self):
+        script = """
+function UnlockCondition takes nothing returns boolean
+    return GetSpellAbilityId()==$41305641
+endfunction
+function UnlockAction takes nothing returns nothing
+    call UnitRemoveAbilityBJ($41305641,GetTriggerUnit())
+    call UnitAddAbilityBJ($4130414F,GetTriggerUnit())
+    call UnitAddAbilityBJ($41305731,GetTriggerUnit())
+    call UnitAddAbilityBJ($41395030,GetTriggerUnit())
+    call UnitAddAbilityBJ($41303939,GetLastCreatedUnit())
+endfunction
+function Init takes nothing returns nothing
+    call TriggerAddCondition(t,Condition(function UnlockCondition))
+    call TriggerAddAction(t,function UnlockAction)
+endfunction
+"""
+        rules = self.builder.extract_fixed_hero_rules(
+            script,
+            {
+                "A0VA": {"tip": "召唤固定英雄(R)"},
+                "A0AO": {"tip": "龙鹰(F)"},
+                "A0W1": {"tip": "月之女神(W)"},
+                "A9P0": {"tip": "凤凰塔(G)"},
+                "A099": {"tip": "无关技能"},
+            },
+        )
+
+        self.assertEqual(len(rules), 1)
+        self.assertEqual(rules[0]["trigger_ability_id"], "A0VA")
+        self.assertEqual(
+            [(item["ability_id"], item["name"]) for item in rules[0]["members"]],
+            [("A0AO", "龙鹰"), ("A0W1", "月之女神"), ("A9P0", "凤凰塔")],
+        )
+        self.assertNotIn("A099", {item["ability_id"] for item in rules[0]["members"]})
 
     def test_fumo_family_summon_extracts_berserk_cats_and_separates_talents(self):
         class FakeAnalyzer:
@@ -643,7 +692,8 @@ endfunction
             {},
         )
 
-        self.assertEqual(fields["damage"], "智力乘30")
+        self.assertEqual(fields["damage"], "基础智力乘30")
+        self.assertEqual(fields["attack_type"], "魔法伤害")
         self.assertIn("魔法伤害", fields["damage_type"])
         self.assertEqual(fields["cooldown"], "一级 12秒")
         self.assertEqual(fields["resource_cost"], "一级 80点魔法")
@@ -1201,6 +1251,77 @@ endfunction
 
         self.assertEqual(fields["A123"]["probability"], "技能每级25%")
 
+    def test_script_target_filter_is_resolved_from_execution_predicate(self):
+        script = "\n".join(
+            [
+                "function IsAlive takes unit candidate returns boolean",
+                "return candidate!=null and GetUnitTypeId(candidate)!=0 and GetUnitState(candidate,UNIT_STATE_LIFE)>.405",
+                "endfunction",
+                "function IsValidTarget takes unit candidate returns boolean",
+                "return IsAlive(candidate) and GetOwningPlayer(candidate)==Player(11) and not IsUnitType(candidate,UNIT_TYPE_STRUCTURE)",
+                "endfunction",
+                "function ApplySkill takes unit source,unit target returns nothing",
+                "if not IsValidTarget(target) then",
+                "return",
+                "endif",
+                "call SaveInteger(table,GetHandleId(target),1,GetUnitAbilityLevel(source,$41313233))",
+                "endfunction",
+            ]
+        )
+
+        fields = self.builder.extract_script_rule_fields(script)["A123"]
+
+        self.assertEqual(
+            fields["targets"],
+            "玩家12所属的存活非建筑单位（地图内部未排除地面或空中）",
+        )
+        self.assertEqual(fields["_execution_functions"], ["ApplySkill"])
+        self.assertEqual(fields["_source_lines"], ["11", "8", "5", "2"])
+
+    def test_script_target_filter_requires_a_complete_static_predicate(self):
+        script = "\n".join(
+            [
+                "function IsAlive takes unit candidate returns boolean",
+                "return candidate!=null and GetUnitTypeId(candidate)!=0 and GetUnitState(candidate,UNIT_STATE_LIFE)>.405",
+                "endfunction",
+                "function IsValidTarget takes unit candidate returns boolean",
+                "return IsAlive(candidate) and GetOwningPlayer(candidate)==Player(11)",
+                "endfunction",
+                "function ApplySkill takes unit source,unit target returns nothing",
+                "if not IsValidTarget(target) then",
+                "return",
+                "endif",
+                "call SaveInteger(table,GetHandleId(target),1,GetUnitAbilityLevel(source,$41313233))",
+                "endfunction",
+            ]
+        )
+
+        fields = self.builder.extract_script_rule_fields(script)
+
+        self.assertNotIn("A123", fields)
+
+    def test_script_target_filter_rejects_unmodelled_extra_conditions(self):
+        script = "\n".join(
+            [
+                "function IsAlive takes unit candidate returns boolean",
+                "return candidate!=null and GetUnitTypeId(candidate)!=0 and GetUnitState(candidate,UNIT_STATE_LIFE)>.405",
+                "endfunction",
+                "function IsValidTarget takes unit candidate returns boolean",
+                "return IsAlive(candidate) and GetOwningPlayer(candidate)==Player(11) and not IsUnitType(candidate,UNIT_TYPE_STRUCTURE) and not IsUnitType(candidate,UNIT_TYPE_MAGIC_IMMUNE)",
+                "endfunction",
+                "function ApplySkill takes unit source,unit target returns nothing",
+                "if not IsValidTarget(target) then",
+                "return",
+                "endif",
+                "call SaveInteger(table,GetHandleId(target),1,GetUnitAbilityLevel(source,$41313233))",
+                "endfunction",
+            ]
+        )
+
+        fields = self.builder.extract_script_rule_fields(script)
+
+        self.assertNotIn("A123", fields)
+
     def test_probability_modifier_links_repeated_damage_to_primary_hit(self):
         fields = self.builder.extract_script_rule_fields(
             "\n".join(
@@ -1214,7 +1335,8 @@ endfunction
         )["A123"]
 
         self.assertEqual(fields["damage"], "与同一触发中的主伤害相同")
-        self.assertEqual(fields["damage_type"], "英雄伤害、强化伤害")
+        self.assertEqual(fields["attack_type"], "英雄伤害")
+        self.assertEqual(fields["damage_type"], "强化伤害")
         self.assertEqual(fields["range"], "150")
 
     def test_script_trigger_graph_persists_actual_damage_duration_and_probability(self):
@@ -1240,12 +1362,41 @@ endfunction
 
         self.assertEqual(fields["probability"], "10%")
         self.assertEqual(fields["trigger"], "攻击时")
-        self.assertEqual(fields["damage"], "智力乘30")
-        self.assertEqual(fields["damage_type"], "魔法伤害、强化伤害")
+        self.assertEqual(fields["damage"], "基础智力乘30")
+        self.assertEqual(fields["attack_type"], "魔法伤害")
+        self.assertEqual(fields["damage_type"], "强化伤害")
         self.assertEqual(fields["range"], "400")
         self.assertEqual(fields["duration"], "持续3秒")
         self.assertEqual(fields["_related_unit_ids"], ["n001"])
         self.assertTrue(fields["_source_lines"])
+
+    def test_script_trigger_graph_follows_unit_creation_wrapper(self):
+        script = "\n".join(
+            [
+                "function createGroup takes integer count,integer unitId,player owner,location where,real facing returns group",
+                "local group result",
+                "set result=CreateNUnitsAtLoc(count,unitId,owner,where,facing)",
+                "return result",
+                "endfunction",
+                "function SkillCondition takes nothing returns boolean",
+                "return GetSpellAbilityId()==$41313233",
+                "endfunction",
+                "function SkillAction takes nothing returns nothing",
+                "call createGroup(1,$6E303031,owner,where,0.)",
+                "call UnitApplyTimedLifeBJ(3.,$42487765,GetLastCreatedUnit())",
+                "endfunction",
+                "function RegisterSkill takes nothing returns nothing",
+                "call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SPELL_EFFECT)",
+                "call TriggerAddCondition(t,Condition(function SkillCondition))",
+                "call TriggerAddAction(t,function SkillAction)",
+                "endfunction",
+            ]
+        )
+
+        fields = self.builder.extract_script_rule_fields(script)["A123"]
+
+        self.assertEqual(fields["_related_unit_ids"], ["n001"])
+        self.assertEqual(fields["duration"], "持续3秒")
 
     def test_multi_skill_action_keeps_related_units_in_their_own_branch(self):
         script = "\n".join(
@@ -1992,8 +2143,15 @@ endfunction
             if not profile_path.exists():
                 continue
             document = json.loads(profile_path.read_text(encoding="utf-8"))
+            manifest = json.loads(
+                (map_directory / "artifacts" / "manifest.json").read_text(encoding="utf-8")
+            )
             self.assertEqual(document["schema_version"], 4, map_directory.name)
-            self.assertEqual(len(document["growth_towers"]), 17, map_directory.name)
+            self.assertEqual(
+                len(document["growth_towers"]),
+                manifest["counts"]["growthTowers"],
+                map_directory.name,
+            )
             self.assertEqual(
                 len(document["classified_towers"]),
                 51,

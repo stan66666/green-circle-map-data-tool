@@ -1,3 +1,5 @@
+import { formatGameDataText } from '../../../shared/utils/game-data-text.js';
+import { isMonsterGameplayAbility } from './monster-ability-visibility.js';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -13,6 +15,7 @@ import type {
   PetMonsterView,
   WaveMonsterView,
 } from '../types/monster-data.js';
+import { monsterModelLabel } from './monster-model-label.js';
 
 interface MonsterMapRepository {
   listMaps(): MapRecord[];
@@ -36,6 +39,8 @@ interface InternalAttackForm {
 }
 
 interface InternalScriptDamageEffect {
+  centerText?: unknown;
+  scalingText?: unknown;
   formula?: unknown;
   levelDamageText?: unknown;
   attackType?: unknown;
@@ -46,6 +51,7 @@ interface InternalScriptDamageEffect {
 }
 
 interface InternalAbility {
+  abilityId?: unknown;
   name?: unknown;
   description?: unknown;
   actualEffectText?: unknown;
@@ -87,16 +93,24 @@ interface InternalRandomTalent {
 }
 
 interface InternalConditionalBonusSkill {
+  targetUnitId?: unknown;
   targetName?: unknown;
+  abilityId?: unknown;
   abilityName?: unknown;
   chance?: unknown;
   effectText?: unknown;
   distinctSkillChanceText?: unknown;
   ability?: unknown;
+  sourceFile?: unknown;
+  sourceLine?: unknown;
+  abilitySourceLine?: unknown;
   needsManualReview?: unknown;
 }
 
 interface InternalMonster {
+  monsterId?: unknown;
+  unitId?: unknown;
+  modelPath?: unknown;
   name?: unknown;
   isSpecialMonster?: unknown;
   level?: unknown;
@@ -176,7 +190,7 @@ export class MonsterDataServiceError extends Error {
 }
 
 function text(value: unknown): string {
-  return typeof value === 'string' ? value : '';
+  return typeof value === 'string' ? formatGameDataText(value) : '';
 }
 
 function integer(value: unknown): number {
@@ -233,6 +247,8 @@ function scriptDamageEffects(value: unknown) {
     const effect = item && typeof item === 'object' ? item as InternalScriptDamageEffect : {};
     return {
       formula: text(effect.formula),
+      ...(text(effect.centerText) ? { centerText: text(effect.centerText) } : {}),
+      ...(text(effect.scalingText) ? { scalingText: text(effect.scalingText) } : {}),
       levelDamageText: text(effect.levelDamageText),
       attackType: text(effect.attackType),
       damageType: armorHandlingText(effect.damageType),
@@ -281,7 +297,7 @@ function ability(value: unknown, key: string): MonsterAbilityView {
 
 function abilityList(value: unknown, parentKey: string): MonsterAbilityView[] {
   if (!Array.isArray(value)) return [];
-  return value.map((item, index) => ability(item, `${parentKey}-ability-${index + 1}`));
+  return value.filter(isMonsterGameplayAbility).map((item, index) => ability(item, `${parentKey}-ability-${index + 1}`));
 }
 
 function attackVariants(value: unknown, parentKey: string) {
@@ -367,7 +383,74 @@ function waveMonster(item: InternalMonster, key: string): WaveMonsterView {
   };
 }
 
-function petMonster(item: InternalMonster, key: string): PetMonsterView {
+function abilityIdentity(value: unknown): string {
+  const item = value && typeof value === 'object' ? value as InternalAbility : {};
+  return text(item.abilityId) || `name:${text(item.name)}`;
+}
+
+function petSkills(
+  item: InternalMonster,
+  key: string,
+  conditionalBonusSkills: unknown,
+): PetMonsterView['skills'] {
+  const retained = Array.isArray(item.retainedAbilities)
+    ? item.retainedAbilities.filter(isMonsterGameplayAbility)
+    : [];
+  const seen = new Set(retained.map(abilityIdentity));
+  const result: PetMonsterView['skills'] = retained.map((rawAbility, index) => {
+    const parsed = ability(rawAbility, `${key}-fixed-ability-${index + 1}`);
+    return {
+      key: `${key}-fixed-${index + 1}`,
+      type: 'fixed',
+      typeLabel: '固定技能',
+      chanceText: '',
+      effectText: '',
+      distinctSkillChanceText: '',
+      sourceText: '怪物单位固定能力',
+      confirmationText: parsed.needsManualReview ? '待确认' : '已确认',
+      ability: parsed,
+      needsManualReview: parsed.needsManualReview,
+    };
+  });
+  if (!Array.isArray(conditionalBonusSkills)) return result;
+
+  const targetUnitId = text(item.monsterId) || text(item.unitId);
+  for (const [index, rawSkill] of conditionalBonusSkills.entries()) {
+    const skill = rawSkill && typeof rawSkill === 'object'
+      ? rawSkill as InternalConditionalBonusSkill
+      : {};
+    if (!targetUnitId || text(skill.targetUnitId) !== targetUnitId) continue;
+    const identity = text(skill.abilityId) || abilityIdentity(skill.ability);
+    if (seen.has(identity)) continue;
+    seen.add(identity);
+    const parsed = ability(skill.ability, `${key}-extra-ability-${index + 1}`);
+    const needsManualReview = skill.needsManualReview === true || parsed.needsManualReview;
+    const chance = skill.chance && typeof skill.chance === 'object'
+      ? skill.chance as { displayText?: unknown }
+      : {};
+    result.push({
+      key: `${key}-extra-${index + 1}`,
+      type: needsManualReview ? 'pending' : 'extra',
+      typeLabel: needsManualReview ? '待确认技能' : '额外技能',
+      chanceText: text(chance.displayText),
+      effectText: text(skill.effectText),
+      distinctSkillChanceText: text(skill.distinctSkillChanceText),
+      sourceText: text(skill.sourceFile)
+        ? '地图脚本中的怪物类型条件与授予技能动作'
+        : '怪物抓取规则',
+      confirmationText: needsManualReview ? '待确认' : '已确认',
+      ability: parsed,
+      needsManualReview,
+    });
+  }
+  return result;
+}
+
+function petMonster(
+  item: InternalMonster,
+  key: string,
+  conditionalBonusSkills: unknown,
+): PetMonsterView {
   const castTiming = item.skillCastTiming && typeof item.skillCastTiming === 'object'
     ? item.skillCastTiming as { castPoint?: unknown; castBackswing?: unknown }
     : {};
@@ -380,11 +463,77 @@ function petMonster(item: InternalMonster, key: string): PetMonsterView {
       castBackswing: text(castTiming.castBackswing),
     },
     retainedAbilities: abilityList(item.retainedAbilities, `${key}-retained`),
+    skills: petSkills(item, key, conditionalBonusSkills),
     petAttackVariants: attackVariants(item.petAttackVariants, key),
   };
 }
 
-function captureRule(value: unknown): MonsterCaptureRuleView {
+interface CaptureTargetSummary {
+  name: string;
+  waves: Set<number>;
+  modelPath: string;
+  sameNameCount: number;
+}
+
+function captureTargetSummaries(waves: unknown[]): Map<string, CaptureTargetSummary> {
+  const summaries = new Map<string, CaptureTargetSummary>();
+  for (const rawWave of waves) {
+    const wave = rawWave && typeof rawWave === 'object' ? rawWave as InternalWave : {};
+    const waveNumber = integer(wave.waveNumber);
+    if (!Array.isArray(wave.candidates)) continue;
+    for (const rawCandidate of wave.candidates) {
+      const candidate = rawCandidate && typeof rawCandidate === 'object'
+        ? rawCandidate as InternalMonster
+        : {};
+      const unitId = text(candidate.monsterId) || text(candidate.unitId);
+      if (!unitId) continue;
+      const existing = summaries.get(unitId);
+      if (existing) {
+        if (waveNumber > 0) existing.waves.add(waveNumber);
+        continue;
+      }
+      summaries.set(unitId, {
+        name: text(candidate.name) || '名称未找到',
+        waves: new Set(waveNumber > 0 ? [waveNumber] : []),
+        modelPath: text(candidate.modelPath),
+        sameNameCount: 1,
+      });
+    }
+  }
+  const nameCounts = new Map<string, number>();
+  for (const target of summaries.values()) {
+    nameCounts.set(target.name, (nameCounts.get(target.name) ?? 0) + 1);
+  }
+  for (const target of summaries.values()) {
+    target.sameNameCount = nameCounts.get(target.name) ?? 1;
+  }
+  return summaries;
+}
+
+function captureTargetScopeText(
+  targetName: string,
+  targetUnitId: string,
+  targets: Map<string, CaptureTargetSummary>,
+): string {
+  const target = targets.get(targetUnitId);
+  if (!target) {
+    return `仅适用于“${targetName}”对应的指定单位类型。`;
+  }
+  const waves = [...target.waves].sort((left, right) => left - right);
+  const model = target.sameNameCount > 1
+    ? monsterModelLabel(target.modelPath)
+    : '';
+  const waveText = waves.length > 0
+    ? `${waves.map((wave) => `第${wave}波`).join('、')}${model ? '' : '的'}`
+    : '';
+  const modelText = model ? `使用${model}的` : '';
+  return `仅适用于${waveText}${modelText}“${target.name}”。`;
+}
+
+function captureRule(
+  value: unknown,
+  targets: Map<string, CaptureTargetSummary>,
+): MonsterCaptureRuleView {
   const rule = value && typeof value === 'object' ? value as InternalCaptureRule : {};
   return {
     name: text(rule.name),
@@ -415,9 +564,12 @@ function captureRule(value: unknown): MonsterCaptureRuleView {
             ? skill.chance as { displayText?: unknown }
             : {};
           const key = `conditional-bonus-skill-${index + 1}`;
+          const targetName = text(skill.targetName) || '怪物名称未找到';
+          const targetUnitId = text(skill.targetUnitId);
           return {
             key,
-            targetName: text(skill.targetName) || '怪物名称未找到',
+            targetName,
+            targetScopeText: captureTargetScopeText(targetName, targetUnitId, targets),
             abilityName: text(skill.abilityName) || '技能名称未找到',
             chanceText: text(chance.displayText) || '额外技能概率需要核对',
             effectText: text(skill.effectText),
@@ -488,6 +640,15 @@ function toView(document: InternalRepository, expectedHash: string): MonsterData
   const rules = document.captureRules && typeof document.captureRules === 'object'
     ? document.captureRules as Record<string, unknown>
     : {};
+  const captureTargets = captureTargetSummaries(document.waves);
+  const beastmasterRule = captureRule(rules.beastmaster, captureTargets);
+  const fumoRule = captureRule(rules.fumo, captureTargets);
+  const beastmasterRuleSource = rules.beastmaster && typeof rules.beastmaster === 'object'
+    ? rules.beastmaster as InternalCaptureRule
+    : {};
+  const fumoRuleSource = rules.fumo && typeof rules.fumo === 'object'
+    ? rules.fumo as InternalCaptureRule
+    : {};
   const audit = document.audit && typeof document.audit === 'object'
     ? document.audit as Record<string, unknown>
     : {};
@@ -495,14 +656,22 @@ function toView(document: InternalRepository, expectedHash: string): MonsterData
     mapSha256: expectedHash,
     waves,
     beastmasterPets: document.beastmasterPets.map((item, index) =>
-      petMonster(item && typeof item === 'object' ? item as InternalMonster : {}, `beastmaster-pet-${index + 1}`),
+      petMonster(
+        item && typeof item === 'object' ? item as InternalMonster : {},
+        `beastmaster-pet-${index + 1}`,
+        beastmasterRuleSource.conditionalBonusSkills,
+      ),
     ),
     fumoPets: document.fumoPets.map((item, index) =>
-      petMonster(item && typeof item === 'object' ? item as InternalMonster : {}, `fumo-pet-${index + 1}`),
+      petMonster(
+        item && typeof item === 'object' ? item as InternalMonster : {},
+        `fumo-pet-${index + 1}`,
+        fumoRuleSource.conditionalBonusSkills,
+      ),
     ),
     captureRules: {
-      beastmaster: captureRule(rules.beastmaster),
-      fumo: captureRule(rules.fumo),
+      beastmaster: beastmasterRule,
+      fumo: fumoRule,
     },
     summary: {
       waveCount: Array.isArray(audit.waveNumbers) ? audit.waveNumbers.length : 0,

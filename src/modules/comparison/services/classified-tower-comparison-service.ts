@@ -11,6 +11,7 @@ import type {
   TowerComparisonStatus,
 } from '../types/comparison.js';
 import { classifyChangeDirection } from '../utils/change-magnitude.js';
+import { assessDataChange } from '../utils/change-assessment.js';
 
 const UNKNOWN = '未找到';
 
@@ -105,11 +106,11 @@ function fieldChanges(
   for (const identity of identities) {
     const oldField = baseline.get(identity);
     const newField = current.get(identity);
-    const kind: ComparisonChangeKind = addedOrRemoved ?? (
-      oldField && newField ? 'modified' : newField ? 'added' : 'removed'
-    );
     const oldValue = oldField?.value ?? UNKNOWN;
-    const newValue = newField?.value ?? (kind === 'removed' ? '已删除' : UNKNOWN);
+    const newValue = newField?.value ?? (addedOrRemoved === 'removed' ? '已删除' : UNKNOWN);
+    const assessment = addedOrRemoved ? 'confirmed_change' : assessDataChange(oldValue, newValue);
+    const kind: ComparisonChangeKind = addedOrRemoved ?? (assessment === 'confirmed_change' ? 'modified' : 'uncertain');
+    if (oldValue === newValue) continue;
     if (kind === 'modified' && oldValue === newValue) continue;
     const field = newField?.field ?? oldField?.field ?? '内容';
     changes.push({
@@ -118,6 +119,7 @@ function fieldChanges(
       oldValue,
       newValue,
       kind,
+      assessment,
       direction:
         kind === 'modified'
           ? classifyChangeDirection(oldValue, newValue, field)
@@ -128,6 +130,7 @@ function fieldChanges(
 }
 
 function status(changes: ClassifiedTowerFieldChange[]): TowerComparisonStatus {
+  if (changes.some(change => change.kind === 'uncertain')) return 'uncertain';
   return changes.length > 0 ? 'modified' : 'unchanged';
 }
 
@@ -281,7 +284,7 @@ export function buildClassifiedTowerComparisonReport(
       added: towers.filter((tower) => tower.status === 'added').length,
       removed: towers.filter((tower) => tower.status === 'removed').length,
       modified: towers.filter((tower) => tower.status === 'modified').length,
-      uncertain: 0,
+      uncertain: towers.filter((tower) => tower.status === 'uncertain').length,
       unchanged: towers.filter((tower) => tower.status === 'unchanged').length,
       coverageOnly: comparison.coverageOnly,
     },

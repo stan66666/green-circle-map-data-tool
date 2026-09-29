@@ -19,7 +19,7 @@ function mapRecord(dataDirectory: string): MapRecord {
 function repositoryDocument() {
   const activeAttack = { slot: 1, label: '攻击方式一', damage: '10-11', attackType: '普通', interval: '1.3', range: '100', targetText: '地面', weaponType: '近战', enabledState: '首次驯化后启用', isDisplayed: true, needsManualReview: false, notes: '' };
   const monster = {
-    monsterId: 'n08Q', name: '蝙蝠', level: '1', health: '16', armorValue: '0', armorType: '物理', moveSpeed: '200',
+    monsterId: 'n08Q', name: '蝙蝠', modelPath: 'units\\human\\TheCaptain\\TheCaptain', level: '1', health: '16', armorValue: '0', armorType: '物理', moveSpeed: '200',
     isSpecialMonster: true,
     basicAttackAudit: { status: 'wandering', label: '逛街', wanderingChance: 100, manualConfirmed: true, source: 'manual_confirmation' },
     attackForms: [
@@ -33,7 +33,7 @@ function repositoryDocument() {
   const rule = {
     abilityId: 'A0MN', name: '驯化野兽', tooltip: '中文说明', boundTowerNames: ['兽王塔'], maximumTargetLevel: 12, maximumPets: 3,
     randomSkillPool: [{ name: '火焰雨', chanceText: '1/18', description: '召唤火焰雨。', abilities: [{ abilityId: 'A002', name: '火焰雨', description: '召唤火焰雨。', actualEffectText: '每枚火雨造成300点伤害。', tooltipNote: '', relationText: '', levelCount: 5, cooldownText: '10秒', rangeText: '800', areaText: '1000', durationText: '0.1秒', targetText: '敌人', scriptDamageEffects: [{ formula: '随从等级 × 10至30随机值 × 主塔当前魔法', levelDamageText: '1至5级追加伤害范围：主塔当前魔法 × 10至30/20至60/30至90/40至120/50至150。', attackType: '普通', damageType: '无视护甲', condition: '技能释放时追加', areaText: '1200', delayText: '0.8秒' }], needsManualReview: false }], needsManualReview: false }],
-    conditionalBonusSkills: [{ targetName: '剑士', abilityName: '雷霆一击', chance: { displayText: '额外技能判定 33.33%（1/3）' }, effectText: '驯化后额外获得雷霆一击。', distinctSkillChanceText: '获得两个不同技能的实际概率为31.48%（17/54）。', ability: { abilityId: 'A004', name: '雷霆一击', description: '造成范围伤害。', actualEffectText: '造成100点伤害。', needsManualReview: false }, needsManualReview: false }],
+    conditionalBonusSkills: [{ targetUnitId: 'n08Q', targetName: '剑士', abilityId: 'A004', abilityName: '雷霆一击', chance: { displayText: '额外技能判定 33.33%（1/3）' }, effectText: '驯化后额外获得雷霆一击。', distinctSkillChanceText: '获得两个不同技能的实际概率为31.48%（17/54）。', ability: { abilityId: 'A004', name: '雷霆一击', description: '造成范围伤害。', actualEffectText: '造成100点伤害。', needsManualReview: false }, sourceFile: 'war3map.j', sourceLine: 200, abilitySourceLine: 201, needsManualReview: false }],
     randomTalents: [{ name: '一级加攻天赋', effect: '攻击力增加8000', chanceText: '概率随训兽等级变化', needsManualReview: false }],
     commonTraits: ['无敌'], captureCostText: '消耗魔法', upkeepText: '每2秒消耗魔法', growthText: '可训练到5级', statScalingText: '随训兽等级提高', controlText: '每2秒下达攻击命令', attackChoiceText: '首次驯化确定攻击方案',
     baseAttackNote: '基础攻击按怪物单位数据列出。', needsManualReview: false, sourceLine: 456,
@@ -82,6 +82,14 @@ describe('怪物数据服务', () => {
     expect(view.beastmasterPets[0]?.retainedAbilities[0]?.actualEffectText).toBe('每次受到攻击最多减少12点伤害。');
     expect(view.beastmasterPets[0]?.retainedAbilities[0]?.tooltipNote).toBe('游戏内原说明可能保留旧数值。');
     expect(view.beastmasterPets[0]?.retainedAbilities[0]?.relationText).toBe('与醉酒云雾联动。');
+    expect(view.beastmasterPets[0]?.skills).toMatchObject([
+      { type: 'fixed', typeLabel: '固定技能', confirmationText: '已确认', ability: { name: '硬化皮肤' } },
+      {
+        type: 'extra', typeLabel: '额外技能', chanceText: '额外技能判定 33.33%（1/3）',
+        sourceText: '地图脚本中的怪物类型条件与授予技能动作', confirmationText: '已确认',
+        ability: { name: '雷霆一击' },
+      },
+    ]);
     expect(view.beastmasterPets[0]?.skillCastTiming).toEqual({ castPoint: '0.3', castBackswing: '0.51' });
     expect(view.fumoPets[0]?.skillCastTiming).toEqual({ castPoint: '', castBackswing: '0.51' });
     expect(view.beastmasterPets[0]?.petAttackVariants[0]?.attackForms[0]?.targetText).toBe('地面');
@@ -96,6 +104,7 @@ describe('怪物数据服务', () => {
     });
     expect(view.captureRules.beastmaster.conditionalBonusSkills[0]).toMatchObject({
       targetName: '剑士',
+      targetScopeText: '仅适用于第1波的“蝙蝠”。',
       abilityName: '雷霆一击',
       chanceText: '额外技能判定 33.33%（1/3）',
       distinctSkillChanceText: '获得两个不同技能的实际概率为31.48%（17/54）。',

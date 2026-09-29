@@ -11,6 +11,7 @@ afterEach(() => {
 
 it.each([
   ['growth', 'n03I', '五行塔', '成长塔'],
+  ['growth', 'hID1', '冰龙塔', '成长塔'],
   ['hero', 'h08O', '地狱火', '英雄塔'],
 ] as const)('uses one whole-card button for %s towers', async (category, towerId, name, categoryLabel) => {
   const open = vi.fn();
@@ -20,7 +21,8 @@ it.each([
   expect(button).toHaveAttribute('aria-haspopup', 'dialog');
   expect(within(button).getByText(categoryLabel)).toBeInTheDocument();
   expect(within(button).getAllByRole('img')).toHaveLength(1);
-  expect(container.querySelector('.tower-model-art')?.firstElementChild).toHaveTextContent(name);
+  expect(container.querySelector('.tower-model-art')?.firstElementChild).toHaveAttribute('alt', `${name}模型展示图`);
+  expect(container.querySelector('.tower-model-footer .tower-model-name')).toHaveTextContent(name);
   expect(container.querySelector('.card-bottom, .tower-catalog-avatar')).toBeNull();
   await user.click(screen.getByRole('img', { name: `${name}模型展示图` }));
   expect(open).toHaveBeenCalledTimes(1);
@@ -38,6 +40,23 @@ it('retains disabled behavior while map data is unavailable', async () => {
   expect(open).not.toHaveBeenCalled();
 });
 
+it.each(['technology', 'anime'] as const)('keeps %s tower directories focused on image and name', (presentation) => {
+  for (const [category, towerId, name] of [
+    ['growth', 'hID1', '冰龙塔'],
+    ['hero', 'h08O', '地狱火'],
+  ] as const) {
+    const { container, unmount } = render(
+      <TowerModelCard category={category} presentation={presentation} towerId={towerId} name={name} level={5} attack={700} disabled={false} onOpen={vi.fn()} />,
+    );
+    const button = screen.getByRole('button', { name: `查看中文技能 ${name}` });
+    expect(within(button).getByRole('img', { name: `${name}模型展示图` })).toBeInTheDocument();
+    expect(within(button).getByText(name)).toBeInTheDocument();
+    expect(button).not.toHaveTextContent(/等级|攻击|档案|卷目|已就绪|打开/u);
+    expect(container.querySelector('.tower-model-index, .tower-hero-stage-index, .tower-model-stats, .tower-model-action')).toBeNull();
+    unmount();
+  }
+});
+
 it('keeps unknown and failed images readable and clickable', async () => {
   const open = vi.fn();
   const { rerender } = render(<TowerModelCard category="hero" towerId="future" name="新塔" disabled={false} onOpen={open} />);
@@ -52,11 +71,11 @@ it('keeps unknown and failed images readable and clickable', async () => {
 it.each([
   ['technology', '成长塔', true],
   ['technology', '英雄塔', true],
-  ['anime', '成长塔', false],
-  ['anime', '英雄塔', false],
-  ['minimal', '成长塔', false],
-  ['minimal', '英雄塔', false],
-] as const)('limits model cards to %s/%s: %s', (theme, categoryLabel, expected) => {
+  ['anime', '成长塔', true],
+  ['anime', '英雄塔', true],
+  ['minimal', '成长塔', true],
+  ['minimal', '英雄塔', true],
+] as const)('uses the shared model card in %s/%s', (theme, categoryLabel, expected) => {
   useInterfaceSettingsStore.setState({ theme });
   const isHero = categoryLabel === '英雄塔';
   const tower = { id: 'tower-1', internalId: isHero ? 'h08O' : 'n03I', name: isHero ? '地狱火' : '五行塔', mapHash: 'hash' } as TowerDisplayRecord;

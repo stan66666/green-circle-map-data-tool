@@ -2,6 +2,8 @@ import type { UpdateAnnouncementDocument } from '../types/map-artifact.js';
 import type {
   AnnouncementActualChange,
   AnnouncementAudit,
+  ClassifiedTowerComparisonReport,
+  CommonFactDomainCoverageReport,
   MonsterComparisonReport,
   PlayerMonsterComparison,
   PlayerTowerComparison,
@@ -14,6 +16,8 @@ interface BuildAnnouncementAuditInput {
   baselineAnnouncement?: UpdateAnnouncementDocument | null;
   towerReport: TowerComparisonReport;
   monsterReport: MonsterComparisonReport;
+  classifiedTowerReport?: ClassifiedTowerComparisonReport;
+  commonFactDomainCoverage?: CommonFactDomainCoverageReport;
   isLikelyAdjacentVersion: boolean;
 }
 
@@ -47,7 +51,8 @@ function monsterAliases(name: string): string[] {
   const withoutSize = withoutFaction.length > 2
     ? withoutFaction.replace(/^[小大]/u, '')
     : withoutFaction;
-  return [...new Set([compact, withoutFaction, withoutSize])]
+  const withoutPool = withoutFaction.replace(/(?:宝宝)?随机技能池$/u, '');
+  return [...new Set([compact, withoutFaction, withoutSize, withoutPool])]
     .filter(Boolean)
     .sort((left, right) => right.length - left.length);
 }
@@ -86,7 +91,9 @@ function towerActualChanges(tower: PlayerTowerComparison): AnnouncementActualCha
 function monsterActualChanges(
   monster: PlayerMonsterComparison,
 ): AnnouncementActualChange[] {
-  return deduplicateActualChanges(monster.changes.map((change) => ({
+  return deduplicateActualChanges(monster.changes
+    .filter(change => !change.assessment || change.assessment === 'confirmed_change')
+    .map((change) => ({
     entityType: '怪物',
     entityName: monster.monsterName,
     skillName: null,
@@ -112,6 +119,8 @@ function announcementRelevantChanges(
 function entitiesFromReports(
   towerReport: TowerComparisonReport,
   monsterReport: MonsterComparisonReport,
+  classifiedTowerReport?: ClassifiedTowerComparisonReport,
+  commonFactDomainCoverage?: CommonFactDomainCoverageReport,
 ): EntityMatch[] {
   const towers = towerReport.towers.map((tower) => ({
     identity: `${tower.category}:${tower.towerName}`,
@@ -134,13 +143,53 @@ function entitiesFromReports(
       actualChanges: monsterActualChanges(monster),
     });
   }
-  return [...towers, ...monstersByName.values()];
+  const classified = (classifiedTowerReport?.towers ?? []).map((tower) => ({
+    identity: `分类塔:${tower.towerName}`,
+    name: tower.towerName,
+    aliases: towerAliases(tower.towerName),
+    actualChanges: deduplicateActualChanges(tower.changes
+      .filter((change) => change.kind !== 'uncertain')
+      .map((change) => ({
+        entityType: '分类塔' as const,
+        entityName: tower.towerName,
+        skillName: change.subjectName || null,
+        field: change.field,
+        oldValue: change.oldValue,
+        newValue: change.newValue,
+      }))),
+  }));
+  const common = (commonFactDomainCoverage?.groups ?? []).flatMap((group) =>
+    group.changes
+      .filter((change) => change.certainty === 'confirmed')
+      .map((change) => ({
+        identity: `公共事实:${change.id}`,
+        name: change.subjectName || group.ownerName,
+        aliases: [...new Set([
+          ...towerAliases(group.ownerName),
+          ...towerAliases(change.subjectName),
+        ])],
+        actualChanges: [{
+          entityType: '系统规则' as const,
+          entityName: group.ownerName,
+          skillName: change.subjectName || null,
+          field: change.field,
+          oldValue: change.oldValue,
+          newValue: change.newValue,
+        }],
+      })),
+  );
+  return [...towers, ...classified, ...monstersByName.values(), ...common];
 }
 
 export function buildAnnouncementAudit(
   input: BuildAnnouncementAuditInput,
 ): AnnouncementAudit {
-  const entities = entitiesFromReports(input.towerReport, input.monsterReport);
+  const entities = entitiesFromReports(
+    input.towerReport,
+    input.monsterReport,
+    input.classifiedTowerReport,
+    input.commonFactDomainCoverage,
+  );
   const coveredEntityIds = new Set<string>();
   const announcement = input.announcement;
   const baselineEntries = new Set(

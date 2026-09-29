@@ -315,6 +315,20 @@ describe('完整统计与真实筛选', () => {
     expect(screen.getByRole('heading', { name: '水魔' })).toBeInTheDocument();
   });
 
+  it('资料补充独立筛选，不显示加强百分比或当作待核对', async () => {
+    await openReport(report => {
+      const tower = report.towers.find(tower => tower.towerName === '图腾')!;
+      Object.assign(tower.changes[0], {newValue:'100',assessment:'data_supplement'});
+    });
+    await userEvent.click(screen.getByRole('button', {name:'只看资料补充，共1项'}));
+    const tower = screen.getByRole('heading', {name:'图腾'}).closest('article')!;
+    expect(tower).toHaveTextContent('资料补充');
+    expect(tower).toHaveTextContent('不能认定地图作者修改了数值');
+    expect(tower).not.toHaveTextContent('提升');
+    expect(tower).not.toHaveTextContent('%');
+    expect(screen.queryByRole('heading', {name:'水魔'})).not.toBeInTheDocument();
+  });
+
   it('宠物及待核对入口展示实际匹配内容，待核对不冒充加强', async () => {
     await openReport();
     await userEvent.click(screen.getByRole('button', { name: '只看宠物变化，共1项' }));
@@ -482,7 +496,7 @@ describe('纯中文地图对比页面', () => {
 
     const towerContent = within(screen.getByRole('heading', { name: '水魔' }).closest('article')!);
     const oldValue = towerContent.getByText('100');
-    expect(oldValue.tagName).toBe('SPAN');
+    expect(oldValue.tagName).toBe('DIV');
     expect(oldValue).toHaveClass('comparison-old-value');
     expect(screen.getByText('提升 20（20%）')).toBeInTheDocument();
     expect(screen.getByText('延长 2（40%）')).toBeInTheDocument();
@@ -622,7 +636,7 @@ describe('纯中文地图对比页面', () => {
     expect(panel).toHaveTextContent('已在主对比展示 3');
     expect(panel).toHaveTextContent('底层补充 2');
     expect(panel).toHaveTextContent('需要核对 1');
-    expect(panel).toHaveTextContent('联动效果需核对');
+    expect(panel).toHaveTextContent('联动效果待核对');
     expect(panel).toHaveTextContent('船长');
     expect(panel).toHaveTextContent('小狼');
     expect(panel).toHaveTextContent('出现概率 18.75%（3/16）');

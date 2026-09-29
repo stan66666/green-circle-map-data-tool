@@ -4,6 +4,14 @@ import {
 } from '../change-magnitude.js';
 
 describe('中文变化幅度', () => {
+  it('百分比后的分数不作为独立属性比较', () => {
+    expect(buildChangeMagnitude('31.25%（5/16）', '37.5%（3/8）', '第9波出现概率')).toEqual(['增加 6.25 个百分点']);
+    expect(classifyChangeDirection('31.25%（5/16）', '37.5%（3/8）', '第9波出现概率')).toBe('buff');
+  });
+
+  it('多级数值不能明确标注含义时保留原值对照', () => {
+    expect(buildChangeMagnitude('100/200/300', '120/240/360', '伤害')).toEqual([]);
+  });
   it('保留负号，跨零比较正确，负基数不显示相对百分比', () => {
     expect(buildChangeMagnitude('-5', '-10', '护甲')).toEqual(['降低 5']);
     expect(classifyChangeDirection('-5', '-10', '护甲')).toBe('nerf');
@@ -14,7 +22,7 @@ describe('中文变化幅度', () => {
   });
 
   it('不把区间分隔符当成负号', () => {
-    expect(buildChangeMagnitude('10-20', '15-30', '攻击')).toEqual(['提升 5（50%）', '提升 10（50%）']);
+    expect(buildChangeMagnitude('10-20', '15-30', '攻击')).toEqual(['下限：增加 5（50%）', '上限：增加 10（50%）']);
     expect(classifyChangeDirection('10-20', '15-30', '攻击')).toBe('buff');
   });
   it('计算简单伤害提升值和百分比', () => {
@@ -31,7 +39,7 @@ describe('中文变化幅度', () => {
 
   it('概率变化使用百分点并保留相对变化', () => {
     expect(buildChangeMagnitude('15%', '20%', '概率')).toEqual([
-      '提升 5 个百分点（33.3%）',
+      '提升 5 个百分点',
     ]);
   });
 
@@ -43,9 +51,9 @@ describe('中文变化幅度', () => {
         '游戏内中文说明',
       ),
     ).toEqual([
-      '减少 2（25%）',
-      '增加 150（300%）',
-      '增加 550（220%）',
+      '触发所需攻击次数：减少 2（25%）',
+      '伤害：增加 150（300%）',
+      '伤害：增加 550（220%）',
     ]);
   });
 

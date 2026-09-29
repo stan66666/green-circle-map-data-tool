@@ -40,6 +40,41 @@ function documentFixture() {
 }
 
 describe('TowerPlayerProfileReader', () => {
+  it('按技能编号接入同版本地图数据，保留原说明并标出未核实消耗', async () => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'tower-map-skill-'));
+    const profileDirectory = path.join(directory, 'player_profiles');
+    const moduleDirectory = path.join(directory, 'tower_database', 'hero_towers');
+    await mkdir(profileDirectory, { recursive: true });
+    await mkdir(moduleDirectory, { recursive: true });
+    const document = documentFixture();
+    document.hero_towers[0]!.tower_id = 'h001';
+    Object.assign(document.hero_towers[0]!.skills[0]!, { skill_key: 'A001' });
+    const profilePath = path.join(profileDirectory, 'player_profiles.json');
+    await writeFile(profilePath, JSON.stringify(document));
+    const module = {
+      map_sha256: mapHash, category: 'hero', skills: [{
+        skill_id: 'A001', actual_data: { damage: '200点', cooldown: '3秒', resource_cost: '未找到' },
+        unresolved_fields: ['resource_cost'], review_notes: [],
+      }],
+    };
+    const modulePath = path.join(moduleDirectory, 'h001.json');
+    await writeFile(modulePath, JSON.stringify(module));
+    const reader = new TowerPlayerProfileReader(profilePath);
+    const result = await reader.get({ mapHash, category: 'hero', towerId: 'h001' });
+    expect(result?.skills[0]?.mapDataRows).toEqual([
+      { label: '伤害', value: '200点' }, { label: '冷却', value: '3秒' },
+    ]);
+    expect(result?.skills[0]?.mapData).toEqual({
+      perLevel: [],
+      shared: [{ label: '伤害', value: '200点' }, { label: '冷却', value: '3秒' }],
+      allLevelOverview: [{ label: '伤害', value: '200点' }, { label: '冷却', value: '3秒' }],
+    });
+    expect(result?.skills[0]?.descriptions).toEqual(['攻击时触发天赋']);
+    expect(result?.skills[0]?.reviewNotes).toEqual(['消耗尚未核实']);
+    expect(JSON.stringify(result)).not.toContain('A001');
+    await writeFile(modulePath, JSON.stringify({ ...module, map_sha256: 'b'.repeat(64) }));
+    await expect(reader.get({ mapHash, category: 'hero', towerId: 'h001' })).rejects.toThrow('中文塔档案格式无效');
+  });
   it('按地图仓库记录读取该版本自己的解析档案', async () => {
     const directory = await mkdtemp(path.join(os.tmpdir(), 'tower-player-profile-map-'));
     const artifactDirectory = path.join(directory, 'artifacts', 'player_profiles');
@@ -128,6 +163,66 @@ describe('TowerPlayerProfileReader', () => {
       element: '木', name: '强化五行',
     });
     expect(profile?.skills[0]?.fiveElementBranches?.[0]?.levels[0]?.damage).toBe('300点普通伤害');
+  });
+
+  it('把逐等级地图参数与共用参数分开，等级数量来自解析档案', async () => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'tower-player-profile-level-map-'));
+    const profileDirectory = path.join(directory, 'player_profiles');
+    const moduleDirectory = path.join(directory, 'tower_database', 'growth_towers');
+    await mkdir(profileDirectory, { recursive: true });
+    await mkdir(moduleDirectory, { recursive: true });
+    const document = documentFixture();
+    const profile = document.hero_towers[0]!;
+    profile.tower_id = 'hID1';
+    Object.assign(profile.skills[0]!, {
+      skill_key: 'A9IF', name: '冰封[1级]',
+      levels: [
+        { key: 'A9IF:1级', label: '1级', summary_lines: ['1级说明'], descriptions: ['1级说明'], effect: '按游戏内说明执行', damage: '210点穿刺伤害', damage_type: '穿刺伤害', cooldown: '6.5秒', range: '100、400', probability: '未找到', trigger: '攻击敌人时' },
+        { key: 'A9IF:3级', label: '3级', summary_lines: ['3级说明'], descriptions: ['3级说明'], effect: '按游戏内说明执行', damage: '1890点穿刺伤害', damage_type: '穿刺伤害', cooldown: '6.5秒', range: '100、400', probability: '未找到', trigger: '攻击敌人时' },
+        { key: 'A9IF:满级', label: '满级', summary_lines: ['满级说明'], descriptions: ['满级说明'], effect: '按游戏内说明执行', damage: '25410点穿刺伤害', damage_type: '穿刺伤害', cooldown: '4秒', range: '100、400', probability: '未找到', trigger: '攻击敌人时' },
+      ],
+    });
+    const profilePath = path.join(profileDirectory, 'player_profiles.json');
+    await writeFile(profilePath, JSON.stringify({
+      ...document, schema_version: 4, hero_towers: [], growth_towers: [profile],
+    }));
+    await writeFile(path.join(moduleDirectory, 'hID1.json'), JSON.stringify({
+      map_sha256: mapHash,
+      category: 'growth',
+      skills: [{
+        skill_id: 'A9IF',
+        actual_data: {
+          effect: '各等级完整说明', damage: '210；1890；25410', damage_type: '穿刺伤害',
+          cooldown: '6.5秒、4秒', range: '100、400', duration: '持续6秒',
+          targets: '存活非建筑单位', trigger: '攻击敌人时',
+        },
+        unresolved_fields: [], review_notes: [],
+      }],
+    }));
+    const reader = new TowerPlayerProfileReader(profilePath);
+
+    const result = await reader.get({ mapHash, category: 'growth', towerId: 'hID1' });
+    const mapData = result?.skills[0]?.mapData;
+
+    expect(mapData?.perLevel).toHaveLength(3);
+    expect(mapData?.perLevel[0]).toMatchObject({
+      key: 'A9IF:1级', label: '1级',
+      rows: [{ label: '伤害', value: '210点穿刺伤害' }, { label: '冷却', value: '6.5秒' }],
+    });
+    expect(mapData?.perLevel[1]?.rows).toEqual([
+      { label: '伤害', value: '1890点穿刺伤害' }, { label: '冷却', value: '6.5秒' },
+    ]);
+    expect(mapData?.perLevel[2]?.rows).toEqual([
+      { label: '伤害', value: '25410点穿刺伤害' }, { label: '冷却', value: '4秒' },
+    ]);
+    expect(mapData?.shared).toEqual([
+      { label: '伤害类型', value: '穿刺伤害' },
+      { label: '范围', value: '100、400' },
+      { label: '触发条件', value: '攻击敌人时' },
+      { label: '持续时间', value: '持续6秒' },
+      { label: '作用目标', value: '存活非建筑单位' },
+    ]);
+    expect(mapData?.allLevelOverview).toContainEqual({ label: '伤害', value: '210；1890；25410' });
   });
 
   it('当前全部地图中的英雄塔和成长塔中文档案都能逐条读取', async () => {

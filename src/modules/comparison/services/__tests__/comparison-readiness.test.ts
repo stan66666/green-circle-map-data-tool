@@ -67,10 +67,32 @@ describe('comparison artifact readiness', () => {
       await expect(service.compare({ baselineMapId: 'old', currentMapId: 'new' }))
         .rejects.toThrow('地图尚未完成解析');
 
+      const incompleteManifestPath = path.join(
+        maps[1].dataDirectory,
+        'artifacts/manifest.json',
+      );
+      await writeFile(
+        incompleteManifestPath,
+        JSON.stringify({
+          mapId: maps[1].id,
+          mapSha256: maps[1].fileHash,
+          status: 'needs_review',
+          parserVersion: '42',
+          profileSchemaVersion: 4,
+          parsedAt: '2026-01-01T01:00:00.000Z',
+          counts: { heroTowers: 35, growthTowers: 0, skills: 99 },
+          completeness: { towerInventory: false, factCoverage: true },
+        }),
+      );
+      await expect(service.listComparableMaps()).resolves.toEqual([
+        expect.objectContaining({ mapId: 'old', status: 'ready' }),
+        expect.objectContaining({ mapId: 'new', status: 'not_parsed' }),
+      ]);
+
       await rm(path.join(maps[0].dataDirectory, 'artifacts/common_facts/common_fact_layer.json.gz'));
       expect(await service.listComparableMaps()).toEqual([
         expect.objectContaining({ mapId: 'old', status: 'not_parsed' }),
-        expect.objectContaining({ mapId: 'new', status: 'ready' }),
+        expect.objectContaining({ mapId: 'new', status: 'not_parsed' }),
       ]);
     } finally {
       await rm(root, { recursive: true, force: true });

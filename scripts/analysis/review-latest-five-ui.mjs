@@ -1,5 +1,5 @@
 // Exercise real Electron IPC against a copied DB; formal DB remains read-only.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 const root = process.cwd();
 const { _electron, chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const mapRoot = path.resolve(process.argv[2] ?? 'app_data/maps');
-const output = path.join(root, '.packaging', `latest-five-ui-${Date.now()}`);
+const output = path.join(root, '.packaging', 'work', `latest-five-ui-${Date.now()}`);
 const runtime = path.join(output, 'runtime');
 const source = path.join(root, 'app_data/database/green-circle.db');
 const target = path.join(runtime, 'app_data/database/green-circle.db');
@@ -103,4 +103,7 @@ try {
   await writeFile(path.join(output, 'checks.json'), JSON.stringify(report, null, 2));
 }
 assert(report.databaseUnchanged);
+if (process.env.GREEN_CIRCLE_RETAIN_REVIEW !== '1') {
+  await rm(output, { recursive: true, force: true });
+}
 console.log(JSON.stringify({ output, petBranches: report.pets.length, classified: report.classified.length, views: report.views.length, databaseUnchanged: report.databaseUnchanged }));

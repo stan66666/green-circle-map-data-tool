@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlertTriangle, RefreshCw, Shield, Swords, X } from 'lucide-react';
+import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
 
 import type {
   TowerPlayerCategory,
@@ -92,7 +93,9 @@ function compactNumberedHeroSkills(skills: TowerPlayerSkill[]): TowerPlayerSkill
     const retained: Array<{ skill: TowerPlayerSkill; indexes: number[]; signature: string }> = [];
     for (const item of [...group].sort((left, right) => left.index - right.index)) {
       const lines = skillDisplayLines(item.skill);
-      const signature = lines.map(displayTextKey).sort().join('\u0001');
+      const signature = JSON.stringify([
+        lines.map(displayTextKey).sort(), item.skill.mapDataRows, item.skill.mapData, item.skill.reviewNotes,
+      ]);
       const duplicate = retained.find((candidate) => candidate.signature === signature);
       if (duplicate) {
         duplicate.indexes.push(item.index);
@@ -284,16 +287,27 @@ function PlayerSkillSection({
   category,
   index,
   profileDescriptionKeys,
+  structuredGrowth,
 }: {
   skill: TowerPlayerSkill;
   category: TowerPlayerCategory;
   index: number;
   profileDescriptionKeys: Set<string>;
+  structuredGrowth: boolean;
 }) {
   const levelOptions = category === 'growth' ? skill.levels : [];
   const [selectedLevelKey, setSelectedLevelKey] = useState(levelOptions[0]?.key ?? '');
   const selectedLevel = levelOptions.find((level) => level.key === selectedLevelKey)
     ?? levelOptions[0];
+  useEffect(() => {
+    if (levelOptions.length > 0 && !levelOptions.some((level) => level.key === selectedLevelKey)) {
+      setSelectedLevelKey(levelOptions[0]?.key ?? '');
+    }
+  }, [levelOptions, selectedLevelKey]);
+  const baseSkillName = skill.name.replace(/\[(?:\d+级|满级)\]$/u, '').trim();
+  const displayedSkillName = selectedLevel
+    ? `${baseSkillName} · ${selectedLevel.label}`
+    : skill.name;
   const descriptions = selectedLevel?.descriptions ?? skill.descriptions;
   const sourceSummaryLines = category === 'growth'
     ? (selectedLevel?.summaryLines.length ? selectedLevel.summaryLines : skill.summaryLines)
@@ -315,16 +329,25 @@ function PlayerSkillSection({
     ['概率', facts.probability],
     ['触发', facts.trigger],
   ].filter((row) => category !== 'growth' || isUsefulFact(row[1] ?? '')), descriptionKeys);
+  const hasMapData = skill.mapData !== undefined || skill.mapDataRows !== undefined;
+  const selectedMapLevel = skill.mapData?.perLevel.find((level) => level.key === selectedLevel?.key);
+  const currentMapRows = skill.mapData
+    ? [...(selectedMapLevel?.rows ?? []), ...skill.mapData.shared]
+    : skill.mapDataRows?.filter((row) => row.label !== '效果说明') ?? [];
+  const allLevelOverview = skill.mapData?.allLevelOverview ?? skill.mapDataRows ?? [];
 
   return (
-    <section className="player-skill-section" key={`${skill.name}-${index}`}>
+    <section className="player-skill-section" data-skill-record={String(index + 1).padStart(2, '0')} key={`${skill.name}-${index}`}>
       <div className="player-skill-heading">
-        <h4>{skill.name}</h4>
+        <div className="player-skill-identity">
+          {structuredGrowth && <span className="player-skill-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
+          <h4>{displayedSkillName}</h4>
+        </div>
         {levelOptions.length > 8 && (
           <label className="skill-level-select">
             <span>技能等级</span>
             <select
-              aria-label={`${skill.name}技能等级`}
+              aria-label={`${baseSkillName}技能等级`}
               value={selectedLevel?.key ?? ''}
               onChange={(event) => setSelectedLevelKey(event.target.value)}
             >
@@ -335,13 +358,13 @@ function PlayerSkillSection({
           </label>
         )}
         {levelOptions.length > 1 && levelOptions.length <= 8 && (
-          <div className="skill-level-switch" role="group" aria-label={`${skill.name}技能等级`}>
+          <div className="skill-level-switch" role="group" aria-label={`${baseSkillName}技能等级`}>
             {levelOptions.map((level) => (
               <button
                 className={level.key === selectedLevel?.key ? 'is-active' : ''}
                 type="button"
                 key={level.key}
-                aria-label={`查看${skill.name}${level.label}数据`}
+                aria-label={`查看${baseSkillName}${level.label}数据`}
                 aria-pressed={level.key === selectedLevel?.key}
                 onClick={() => setSelectedLevelKey(level.key)}
               >
@@ -354,8 +377,43 @@ function PlayerSkillSection({
       {skill.relatedNames.length > 0 && (
         <p className="skill-related"><strong>关联技能或状态：</strong>{skill.relatedNames.join('、')}</p>
       )}
+      {hasMapData && (
+        <section aria-label={`${skill.name}地图技能数据`}>
+          <strong>{selectedLevel ? `地图技能数据 · ${selectedLevel.label}` : '地图技能数据'}</strong>
+          <dl
+            className="skill-fact-grid skill-fact-grid-compact"
+            aria-label={`${baseSkillName}${selectedLevel?.label ?? ''}当前等级数据`}
+          >
+            {currentMapRows.map(({ label, value }) => <Fact key={label} label={label} value={value} />)}
+          </dl>
+          {currentMapRows.length === 0 && <p>当前等级的实际参数尚未解析到，不能用原说明代替确认结果。</p>}
+          {levelOptions.length > 1 && allLevelOverview.length > 0 && (
+            <details className="skill-all-level-overview">
+              <summary>查看全部等级</summary>
+              <dl className="skill-fact-grid skill-fact-grid-compact">
+                {allLevelOverview.filter((row) => row.label !== '效果说明')
+                  .map(({ label, value }) => <Fact key={label} label={label} value={value} />)}
+              </dl>
+              {allLevelOverview.filter((row) => row.label === '效果说明').map((row) => (
+                <p key={row.label}><HighlightedSkillText value={row.value} /></p>
+              ))}
+            </details>
+          )}
+          {(skill.reviewNotes?.length ?? 0) > 0 && (
+            <div className="needs-review" role="note">
+              <strong>待核实</strong>
+              {skill.reviewNotes?.map((note, noteIndex) => <p key={noteIndex}>{note}</p>)}
+            </div>
+          )}
+        </section>
+      )}
+      <details open={hasMapData ? undefined : true}>
+        <summary>游戏内原说明与等级说明（参考）</summary>
+        {allLevelOverview.filter((row) => row.label === '效果说明').map((row) => (
+          <p key={row.label}><HighlightedSkillText value={row.value} /></p>
+        ))}
       <div className="skill-description">
-        <strong>{category === 'growth' ? '技能效果' : '游戏内说明'}</strong>
+        <strong>游戏内说明</strong>
         {fiveElementSummary
           ? (
               <FiveElementSkillSummary
@@ -388,6 +446,7 @@ function PlayerSkillSection({
           {factRows.map(([label, value]) => <Fact key={label} label={label} value={value} />)}
         </dl>
       )}
+      </details>
     </section>
   );
 }
@@ -399,6 +458,9 @@ export function TowerPlayerProfileDialog({
   loadProfile,
   onClose,
 }: TowerPlayerProfileDialogProps) {
+  const theme = useInterfaceSettingsStore((state) => state.theme);
+  const structuredGrowth = category === 'growth' && theme !== 'minimal';
+  const fantasyDossier = theme === 'anime';
   const [profile, setProfile] = useState<TowerPlayerProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -448,6 +510,7 @@ export function TowerPlayerProfileDialog({
     <div className="dialog-backdrop" role="presentation">
       <section
         className={`dialog-panel player-profile-dialog player-profile-dialog-${category}`}
+        data-dialog-structure={structuredGrowth || fantasyDossier ? 'entity-dossier' : undefined}
         role="dialog"
         aria-modal="true"
         aria-label={`${categoryLabel}详情`}
@@ -462,8 +525,16 @@ export function TowerPlayerProfileDialog({
             <div>
               <p>{tower.mapName} {tower.mapVersion}</p>
               <h2>{profile?.towerName ?? (category === 'growth' ? tower.name.replace(/\s*(?:1\s*级|一级)$/u, '') : tower.name)}</h2>
+              {(structuredGrowth || fantasyDossier) && (
+                <div className="player-profile-meta" aria-label={`${categoryLabel}身份信息`}>
+                  <span>{categoryLabel}</span>
+                  <span>{tower.mapVersion}</span>
+                  <span data-status="ready">地图档案</span>
+                </div>
+              )}
             </div>
           </div>
+          {(structuredGrowth || fantasyDossier) && <span className="profile-theme-art" aria-hidden="true" />}
           <button className="icon-button" type="button" aria-label="关闭详情" title="关闭详情" onClick={onClose}>
             <X size={18} />
           </button>
@@ -493,30 +564,57 @@ export function TowerPlayerProfileDialog({
               <div className="profile-command-layout">
                 <section className="profile-overview" aria-labelledby="tower-overview-title">
                   <div className="profile-panel-heading">
-                    <small>{category === 'hero' ? 'UNIT CORE' : 'TOWER CORE'}</small>
-                    <h3 id="tower-overview-title">塔本体</h3>
+                    <small>{categoryLabel}</small>
+                    <h3 id="tower-overview-title">基础档案</h3>
                   </div>
-                  <dl className="profile-stat-grid">
-                    <Fact label="类型" value={profile.stats.type} />
-                    <Fact label="等级" value={profile.stats.level} />
-                    <Fact label="建造费用" value={profile.stats.cost} />
-                    <Fact label="生命值" value={profile.stats.life} />
-                    <Fact label="护甲" value={profile.stats.armor} />
-                    <Fact label="基础攻击" value={profile.stats.attack} />
-                    <Fact label="攻击类型" value={profile.stats.attackType} />
-                    <Fact label="攻击间隔" value={profile.stats.attackInterval} />
-                    <Fact label="射程" value={profile.stats.range} />
-                  </dl>
+                  {structuredGrowth || fantasyDossier
+                    ? (
+                        <>
+                          <dl className="profile-primary-stats" aria-label={`${categoryLabel}核心属性`}>
+                            <Fact label="基础攻击" value={profile.stats.attack} />
+                            <Fact label="生命值" value={profile.stats.life} />
+                            <Fact label="射程" value={profile.stats.range} />
+                          </dl>
+                          <dl className="profile-stat-grid profile-stat-grid-secondary">
+                            <Fact label="类型" value={profile.stats.type} />
+                            <Fact label="等级" value={profile.stats.level} />
+                            <Fact label="建造费用" value={profile.stats.cost} />
+                            <Fact label="护甲" value={profile.stats.armor} />
+                            <Fact label="攻击类型" value={profile.stats.attackType} />
+                            <Fact label="攻击间隔" value={profile.stats.attackInterval} />
+                          </dl>
+                        </>
+                      )
+                    : (
+                        <dl className="profile-stat-grid">
+                          <Fact label="类型" value={profile.stats.type} />
+                          <Fact label="等级" value={profile.stats.level} />
+                          <Fact label="建造费用" value={profile.stats.cost} />
+                          <Fact label="生命值" value={profile.stats.life} />
+                          <Fact label="护甲" value={profile.stats.armor} />
+                          <Fact label="基础攻击" value={profile.stats.attack} />
+                          <Fact label="攻击类型" value={profile.stats.attackType} />
+                          <Fact label="攻击间隔" value={profile.stats.attackInterval} />
+                          <Fact label="射程" value={profile.stats.range} />
+                        </dl>
+                      )}
                   <div className="profile-description">
                     <strong>游戏内说明</strong>
                     <p>{compactSkillDescriptionText(profile.stats.description)}</p>
                   </div>
+                  {(structuredGrowth || fantasyDossier) && (
+                    <dl className="profile-source-status" aria-label="档案来源与状态">
+                      <div><dt>地图来源</dt><dd>{tower.mapName} {tower.mapVersion}</dd></div>
+                      <div><dt>资料分类</dt><dd>{profile.towerType}</dd></div>
+                      <div><dt>资料状态</dt><dd>真实地图档案已读取</dd></div>
+                    </dl>
+                  )}
                 </section>
 
                 <section className="profile-skills" aria-labelledby="tower-skills-title">
                   <div className="profile-section-heading">
                     <div>
-                      <small>ABILITY ARCHIVE</small>
+                      <small>{categoryLabel}</small>
                       <h3 id="tower-skills-title">技能档案</h3>
                     </div>
                     <span><b>{displaySkills.length}</b> 项</span>
@@ -527,6 +625,7 @@ export function TowerPlayerProfileDialog({
                       category={category}
                       index={index}
                       profileDescriptionKeys={profileDescriptionKeys}
+                      structuredGrowth={structuredGrowth || fantasyDossier}
                       key={`${skill.name}-${index}`}
                     />
                   ))}

@@ -206,9 +206,11 @@ $productName
 - 软件内置 1 个不进入地图库的 $($seedReport.baselineVersion) 数据基座，不包含作者电脑上的历史地图列表和文件路径。
 - 你自己添加的地图才会出现在地图管理、解析检查和版本选择中。
 - 当前解析器版本为 $parserVersion。
+- 已核实的16项复杂伤害公式详见“数据核对说明.txt”。
 - 建议定期使用软件内的“备份恢复”功能保存自己的数据。
 - 本工具以交流和个人研究为主。
 "@ | Set-Content -LiteralPath (Join-Path $portableRoot "使用说明.txt") -Encoding UTF8
+Copy-Item -LiteralPath (Join-Path $projectRoot "docs\分享包数据待核对说明.txt") -Destination (Join-Path $portableRoot "数据核对说明.txt")
 
 $hashTargets = @(
     (Join-Path $portableRoot "$productName.exe"),

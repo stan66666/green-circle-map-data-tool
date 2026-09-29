@@ -20,6 +20,7 @@ describe('real comparison worker', () => {
     let timer: ReturnType<typeof setInterval> | undefined;
     try {
       await build({
+        absWorkingDir: process.cwd(),
         entryPoints: [path.join(process.cwd(), 'src/electron/comparison-worker.ts')],
         outfile, bundle: true, platform: 'node', format: 'esm', target: 'node24',
         tsconfig: path.join(process.cwd(), 'tsconfig.electron.json'),

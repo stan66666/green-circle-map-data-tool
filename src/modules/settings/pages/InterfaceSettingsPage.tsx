@@ -46,14 +46,6 @@ export function InterfaceSettingsPage() {
               aria-pressed={selected}
               onClick={() => setTheme(option.id)}
             >
-              <span className="theme-preview" aria-hidden="true">
-                <i className="theme-preview-sidebar" />
-                <i className="theme-preview-header" />
-                <i className="theme-preview-panel theme-preview-panel-a" />
-                <i className="theme-preview-panel theme-preview-panel-b" />
-                <i className="theme-preview-emblem" />
-                <i className="theme-preview-detail" />
-              </span>
               <span className="theme-option-copy">
                 <span className="theme-option-title"><Icon size={19} /><strong>{option.name}</strong></span>
                 <span>{option.description}</span>

@@ -1,4 +1,5 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { formatGameDataText } from '../../../shared/utils/game-data-text.js';
 import {
   ArrowDown,
   ArrowRight,
@@ -39,6 +40,7 @@ import type {
 } from '../types/comparison.js';
 import { matchesChange, filterChanges, filterSupplementalGroups, supplementalDisplayChange, type ChangeFilter } from '../utils/comparison-filters.js';
 import { buildNewValueSegments } from '../utils/text-diff.js';
+import { assessDataChange, assessmentNotes, type ChangeAssessment } from '../utils/change-assessment.js';
 import {
   buildChangeMagnitude,
   classifyChangeDirection,
@@ -87,15 +89,16 @@ function isComparableStatus(status: ComparableMapOption['status'] | undefined): 
 
 function changeStatusText(
   status: TowerComparisonStatus,
-  changes: Array<{ direction: PlayerChangeDirection }> = [],
+  changes: Array<{ direction: PlayerChangeDirection; assessment?: ChangeAssessment }> = [],
 ): string {
   const labels: Record<TowerComparisonStatus, string> = {
     added: '新增',
     removed: '删除',
     modified: '修改',
-    uncertain: '当前无法确认',
+    uncertain: '待核对',
     unchanged: '无变化',
   };
+  if (status === 'uncertain' && changes.length && changes.every(change => change.assessment === 'data_supplement')) return '资料补充';
   if (status === 'modified') {
     return directionText(summaryDirection(changes)) ?? '内容有变化';
   }
@@ -110,7 +113,9 @@ function summaryDirection(changes: Array<{ direction: PlayerChangeDirection }>):
   return 'neutral';
 }
 
-function monsterStatusText(status: 'added' | 'removed' | 'modified' | 'unchanged'): string {
+function monsterStatusText(status: 'added' | 'removed' | 'modified' | 'unchanged', changes: MonsterFieldChange[] = []): string {
+  if (changes.length && changes.every(change => changeAssessment(change) === 'data_supplement')) return '资料补充';
+  if (changes.length && changes.every(change => !isConfirmedChange(change))) return '待核对';
   return {
     added: '新增',
     removed: '删除',
@@ -129,10 +134,15 @@ function changeKind(change: DisplayChange): PlayerFieldChange['kind'] {
 }
 
 function isConfirmedChange(change: DisplayChange): boolean {
-  return changeKind(change) !== 'uncertain';
+  return changeAssessment(change) === 'confirmed_change';
+}
+
+function changeAssessment(change: DisplayChange): ChangeAssessment {
+  return change.assessment ?? assessDataChange(change.oldValue, change.newValue, changeKind(change) === 'uncertain');
 }
 
 function changeDirection(change: DisplayChange): PlayerChangeDirection {
+  if (!isConfirmedChange(change)) return 'neutral';
   if ('direction' in change) return change.direction;
   return classifyChangeDirection(change.oldValue, change.newValue, change.field);
 }
@@ -144,9 +154,11 @@ function directionText(direction: PlayerChangeDirection): string | null {
   return null;
 }
 
-type ChangeTone = PlayerChangeDirection | 'added' | 'removed' | 'uncertain';
+type ChangeTone = PlayerChangeDirection | 'added' | 'removed' | 'uncertain' | 'supplement';
 
 function changeTone(change: DisplayChange): ChangeTone {
+  if (changeAssessment(change) === 'data_supplement') return 'supplement';
+  if (!isConfirmedChange(change)) return 'uncertain';
   const kind = changeKind(change);
   return kind === 'modified' ? changeDirection(change) : kind;
 }
@@ -154,11 +166,11 @@ function changeTone(change: DisplayChange): ChangeTone {
 function ChangeBadge({ tone }: { tone: ChangeTone }) {
   const labels = {
     buff: '加强', nerf: '削弱', mixed: '有加强也有削弱', neutral: '内容有变化',
-    added: '新增', removed: '删除', uncertain: '当前无法确认',
+    added: '新增', removed: '删除', uncertain: '待核对', supplement: '资料补充',
   };
   const Icon = {
     buff: TrendingUp, nerf: TrendingDown, mixed: ArrowLeftRight, neutral: ArrowRight,
-    added: Plus, removed: Minus, uncertain: CircleHelp,
+    added: Plus, removed: Minus, uncertain: CircleHelp, supplement: Database,
   }[tone];
   return (
     <strong className={`comparison-change-badge comparison-direction-${tone}`} data-change-tone={tone}>
@@ -172,14 +184,25 @@ function compactMapLabel(map: ComparableMapOption): string {
   return `${map.version || '版本待识别'}${map.isLatest ? '（最新地图）' : ''} · ${map.mapName}${map.isArchived ? ' · 历史保留' : ''}`;
 }
 
+function ReadableComparisonValue({ value, children }: { value: string; children?: ReactNode }) {
+  value = formatGameDataText(value);
+  if (value.length <= 100) return <>{children ?? value}</>;
+  const sentences = value.match(/[^。；\n]+[。；]?/gu) ?? [value];
+  const first = sentences[0] || value;
+  return <div className="comparison-readable-value">
+    <p>{first.length > 100 ? `${first.slice(0, 100)}…` : first}</p>
+    <details><summary>展开完整说明</summary><div>{sentences.map((sentence, index) => <p key={index}>{sentence}</p>)}</div></details>
+  </div>;
+}
+
 function NewComparisonValue({ change }: { change: DisplayChange }) {
   if (!isConfirmedChange(change)) {
-    return <span className="comparison-uncertain-value" data-change-tone="uncertain">{change.newValue}</span>;
+    return <div className="comparison-uncertain-value" data-change-tone="uncertain"><ReadableComparisonValue value={change.newValue} /></div>;
   }
 
   return (
-    <span className="comparison-new-value" data-change-tone={changeTone(change)}>
-      {buildNewValueSegments(change.oldValue, change.newValue).map((segment, index) => (
+    <ReadableComparisonValue value={change.newValue}><span className="comparison-new-value" data-change-tone={changeTone(change)}>
+      {buildNewValueSegments(formatGameDataText(change.oldValue), formatGameDataText(change.newValue)).map((segment, index) => (
         <span
           className={segment.changed ? 'comparison-new-fragment' : undefined}
           key={`${segment.changed ? 'changed' : 'same'}:${index}`}
@@ -187,11 +210,16 @@ function NewComparisonValue({ change }: { change: DisplayChange }) {
           {segment.text}
         </span>
       ))}
-    </span>
+    </span></ReadableComparisonValue>
   );
 }
 
 function ChangeMagnitude({ change }: { change: DisplayChange }) {
+  const assessment = changeAssessment(change);
+  if (assessment !== 'confirmed_change') return <div className="comparison-magnitude-list">
+    <ChangeBadge tone={assessment === 'data_supplement' ? 'supplement' : 'uncertain'} />
+    <span>{assessmentNotes[assessment]}</span>
+  </div>;
   const kind = changeKind(change);
   if (kind !== 'modified') return <ChangeBadge tone={kind} />;
   const magnitudes = buildChangeMagnitude(
@@ -253,11 +281,11 @@ function changeScopes(
   changes: Array<{ direction?: PlayerChangeDirection; kind?: string }>,
 ): ChangeNavigationScope[] {
   const scopes = new Set<ChangeNavigationScope>(['all']);
-  for (const scope of ['buff', 'nerf', 'structural', 'content', 'review'] as const) {
+  for (const scope of ['buff', 'nerf', 'structural', 'content', 'review', 'supplement'] as const) {
     if (changes.some(change => matchesChange({ field: '', ...change }, scope))) scopes.add(scope);
   }
   if (status === 'added' || status === 'removed') scopes.add('structural');
-  if (status === 'uncertain') scopes.add('review');
+  if (status === 'uncertain' && changes.length === 0) scopes.add('review');
 
   return [...scopes];
 }
@@ -469,17 +497,18 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
           <div>
             <h2>全量补漏核对</h2>
             <p>
-              {`底层检查 ${summary.rawChanges} 条原始变化，整理为 ${summary.translated} 条业务变化。`}
+              {`底层检查 ${summary.rawChanges} 条原始变化，整理为 ${summary.translated} 条对比记录。`}
             </p>
           </div>
         </div>
-        <strong>{report.coverageComplete ? '归属完整' : '需要核对'}</strong>
+        <strong>{report.coverageComplete ? '检测差异已分类' : '需要核对'}</strong>
       </header>
 
       <div className="common-fact-coverage-summary">
         <span>已在主对比展示 <strong>{summary.alreadyDisplayed}</strong></span>
         <span>底层补充 <strong>{summary.supplemental}</strong></span>
-        <span>需要核对 <strong>{summary.uncertain}</strong></span>
+        <span>资料补充 <strong>{report.groups.flatMap(group => group.changes).filter(change => change.assessment === 'data_supplement').length}</strong></span>
+        <span>需要核对 <strong>{report.groups.flatMap(group => group.changes).filter(change => change.assessment === 'needs_review' || (!change.assessment && change.certainty === 'uncertain')).length}</strong></span>
         <span>待归属 <strong>{summary.unassigned}</strong></span>
       </div>
 
@@ -508,10 +537,10 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
                       <span>{change.subjectName}</span>
                       <strong>
                         {change.field}
-                        {change.certainty === 'uncertain' && <em>需核对</em>}
+                        {change.assessment === 'data_supplement' ? <em>资料补充</em> : change.certainty === 'uncertain' && <em>待核对</em>}
                       </strong>
                       <p>
-                        <span className="comparison-old-value">{change.oldValue}</span>
+                        <div className="comparison-old-value"><ReadableComparisonValue value={change.oldValue} /></div>
                         <ArrowLeftRight size={14} aria-hidden="true" />
                         <NewComparisonValue change={{
                           ...change,
@@ -713,7 +742,10 @@ export function ComparisonPage() {
     0,
   ) ?? 0;
   const reviewTowerCount = state.report?.towers.filter((tower) =>
-    tower.changes.some((change) => change.kind === 'uncertain'),
+    tower.changes.some((change) => changeAssessment(change) === 'needs_review'),
+  ).length ?? 0;
+  const supplementedTowerCount = state.report?.towers.filter((tower) =>
+    tower.changes.some((change) => changeAssessment(change) === 'data_supplement'),
   ).length ?? 0;
   const monsterChangeCount = state.report?.monsters.reduce(
     (total, monster) => total + monster.changes.length,
@@ -941,7 +973,7 @@ export function ComparisonPage() {
           <section className="comparison-change-navigator" aria-label="变化快速导航">
             <header className="comparison-change-navigator-heading">
               <strong>全局变化索引</strong>
-              <span>覆盖主模块及补充变化；同一对象可有多个定位位置</span>
+              <span>确认变化才判断加强或削弱；资料补充不代表作者改动；待核对保留原始数据</span>
             </header>
             <div className="comparison-change-scope-list">
               {([
@@ -953,6 +985,7 @@ export function ComparisonPage() {
                 ['monsters', '怪物', '只看怪物变化'],
                 ['pets', '宠物', '只看宠物变化'],
                 ['review', '待核对', '只看待核对'],
+                ['supplement', '资料补充', '只看资料补充'],
               ] as const).map(([scope, label, accessibleLabel]) => {
                 const count = navigationTargets.filter((target) =>
                   target.scopes.includes(scope),
@@ -1027,13 +1060,15 @@ export function ComparisonPage() {
                 {`另有 ${reviewTowerCount} 座塔需要确认`}
               </p>
             )}
+            {supplementedTowerCount > 0 && <p className="comparison-overview-review">{`${supplementedTowerCount} 座塔有资料补充，不计为已确认改动`}</p>}
           </section>
           <section className="comparison-summary" aria-label="变化摘要">
             <span>塔总数 <strong>{state.report.summary.total}</strong></span>
             <span>新增 <strong>{state.report.summary.added}</strong></span>
             <span>删除 <strong>{state.report.summary.removed}</strong></span>
             <span>修改 <strong>{state.report.summary.modified}</strong></span>
-            <span>当前无法确认 <strong>{state.report.summary.uncertain}</strong></span>
+            <span>待核对 <strong>{reviewTowerCount}</strong></span>
+            <span>资料补充 <strong>{supplementedTowerCount}</strong></span>
             <span>无变化 <strong>{state.report.summary.unchanged}</strong></span>
           </section>
 
@@ -1114,7 +1149,7 @@ export function ComparisonPage() {
                             </td>
                             <td>
                               {isConfirmedChange(change) ? (
-                                <span className="comparison-old-value">{change.oldValue}</span>
+                                <div className="comparison-old-value"><ReadableComparisonValue value={change.oldValue} /></div>
                               ) : (
                                 <span className="comparison-uncertain-old-value">{change.oldValue}</span>
                               )}
@@ -1140,7 +1175,7 @@ export function ComparisonPage() {
             <>
               <section className="comparison-overview" aria-label="分类塔对比结果">
                 <p className="comparison-overview-main">
-                  {`本次对比确认 ${state.report.classifiedTowerSummary.modified + state.report.classifiedTowerSummary.added + state.report.classifiedTowerSummary.removed} 座分类塔有变化，共 ${classifiedTowerChangeCount} 项实际改动`}
+                  {`本次对比确认 ${state.report.classifiedTowers.filter(tower => tower.changes.some(isConfirmedChange)).length} 座分类塔有变化，共 ${state.report.classifiedTowers.reduce((count, tower) => count + tower.changes.filter(isConfirmedChange).length, 0)} 项实际改动`}
                 </p>
                 <p className="comparison-overview-review">
                   本体按1级和满级分别比较，技能按实际字段逐项比较
@@ -1157,6 +1192,8 @@ export function ComparisonPage() {
                 <span>新增 <strong>{state.report.classifiedTowerSummary.added}</strong></span>
                 <span>删除 <strong>{state.report.classifiedTowerSummary.removed}</strong></span>
                 <span>实际修改 <strong>{state.report.classifiedTowerSummary.modified}</strong></span>
+                <span>资料补充 <strong>{state.report.classifiedTowers.filter(tower => tower.changes.some(change => changeAssessment(change) === 'data_supplement')).length}</strong></span>
+                <span>待核对 <strong>{state.report.classifiedTowers.filter(tower => tower.changes.some(change => changeAssessment(change) === 'needs_review')).length}</strong></span>
                 <span>单边快照未计入 <strong>{state.report.classifiedTowerSummary.coverageOnly}</strong></span>
                 <span>无变化 <strong>{state.report.classifiedTowerSummary.unchanged}</strong></span>
               </section>
@@ -1199,7 +1236,7 @@ export function ComparisonPage() {
                 {classifiedTowers.map((tower) => (
                   <article
                     className={`tower-comparison-module classified-comparison-module tower-status-${tower.status}${
-                      tower.changes.length > 0 ? ' is-confirmed-change' : ''
+                      tower.changes.some(isConfirmedChange) ? ' is-confirmed-change' : ''
                     }${highlightedTargetKey === classifiedTargetKey(
                       tower.categoryId,
                       tower.subgroup,
@@ -1238,10 +1275,10 @@ export function ComparisonPage() {
                           </thead>
                           <tbody>
                             {tower.changes.map((change, index) => (
-                              <tr className="confirmed-change-row" data-change-tone={changeTone(change)} key={`${change.subjectName}:${change.field}:${index}`}>
+                              <tr className={isConfirmedChange(change) ? 'confirmed-change-row' : 'uncertain-change-row'} data-change-tone={changeTone(change)} key={`${change.subjectName}:${change.field}:${index}`}>
                                 <td>{change.subjectName}</td>
                                 <td className="comparison-change-field">{change.field}</td>
-                                <td><span className="comparison-old-value">{change.oldValue}</span></td>
+                                <td><div className="comparison-old-value"><ReadableComparisonValue value={change.oldValue} /></div></td>
                                 <td><NewComparisonValue change={change} /></td>
                                 <td><ChangeMagnitude change={change} /></td>
                               </tr>
@@ -1263,7 +1300,7 @@ export function ComparisonPage() {
             <>
               <section className="comparison-overview" aria-label="怪物对比结果">
                 <p className="comparison-overview-main">
-                  {`本次对比发现 ${state.report.monsterSummary.added + state.report.monsterSummary.removed + state.report.monsterSummary.modified} 种怪物有变化，共 ${monsterChangeCount} 项差异`}
+                  {`本次对比发现 ${state.report.monsterSummary.added + state.report.monsterSummary.removed + state.report.monsterSummary.modified} 种怪物有变化${state.report.monsterSummary.ruleModified ? `，另有 ${state.report.monsterSummary.ruleModified} 个宝宝技能池变化` : ''}，共 ${monsterChangeCount} 项差异`}
                 </p>
               </section>
 
@@ -1273,7 +1310,9 @@ export function ComparisonPage() {
                 <span>共同怪物 <strong>{state.report.monsterSummary.comparable}</strong></span>
                 <span>新增 <strong>{state.report.monsterSummary.added}</strong></span>
                 <span>删除 <strong>{state.report.monsterSummary.removed}</strong></span>
-                <span>数值变化 <strong>{state.report.monsterSummary.modified}</strong></span>
+                <span>确认修改 <strong>{state.report.monsters.filter(monster => monster.status === 'modified' && monster.changes.some(isConfirmedChange)).length}</strong></span>
+                <span>资料补充 <strong>{state.report.monsters.filter(monster => monster.changes.some(change => changeAssessment(change) === 'data_supplement')).length}</strong></span>
+                <span>待核对 <strong>{state.report.monsters.filter(monster => monster.changes.some(change => changeAssessment(change) === 'needs_review')).length}</strong></span>
                 <span>无变化 <strong>{state.report.monsterSummary.unchanged}</strong></span>
               </section>
 
@@ -1293,7 +1332,7 @@ export function ComparisonPage() {
                 {monsters.map((monster) => (
                   <article
                     className={`tower-comparison-module tower-status-${monster.status}${
-                      monster.status !== 'unchanged' ? ' is-confirmed-change' : ''
+                      monster.changes.some(isConfirmedChange) ? ' is-confirmed-change' : ''
                     }${highlightedTargetKey === monsterTargetKey(monster.key)
                       ? ' is-announcement-target'
                       : ''}`}
@@ -1311,7 +1350,7 @@ export function ComparisonPage() {
                         <h2>{monster.monsterName}</h2>
                       </div>
                       <div className="tower-change-status" data-change-tone={monster.status === 'added' || monster.status === 'removed' ? monster.status : 'neutral'}>
-                        <strong>{monsterStatusText(monster.status)}</strong>
+                        <strong>{monsterStatusText(monster.status, monster.changes)}</strong>
                         {monster.changes.length > 0 && (
                           <span>{monster.changes.length} 项变化</span>
                         )}
@@ -1332,9 +1371,9 @@ export function ComparisonPage() {
                           </thead>
                           <tbody>
                             {monster.changes.map((change, index) => (
-                              <tr className="confirmed-change-row" data-change-tone={changeTone(change)} key={`${change.field}:${index}`}>
+                              <tr className={isConfirmedChange(change) ? 'confirmed-change-row' : 'uncertain-change-row'} data-change-tone={changeTone(change)} key={`${change.field}:${index}`}>
                                 <td className="comparison-change-field">{change.field}</td>
-                                <td><span className="comparison-old-value">{change.oldValue}</span></td>
+                                <td><div className="comparison-old-value"><ReadableComparisonValue value={change.oldValue} /></div></td>
                                 <td><NewComparisonValue change={change} /></td>
                                 <td><ChangeMagnitude change={change} /></td>
                               </tr>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 132" preserveAspectRatio="none">
+  <defs><linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset=".56" stop-color="#f4ead7"/><stop offset="1" stop-color="#e7d6b5"/></linearGradient><pattern id="fibre" width="36" height="28" patternUnits="userSpaceOnUse"><path d="m4 5 4-1m19 9 5-1M8 22l3 1" stroke="#927950" stroke-opacity=".14"/></pattern></defs>
+  <path fill="url(#leaf)" d="M0 0h450v132H0z"/>
+  <path fill="url(#fibre)" d="M0 0h450v132H0z"/>
+  <path d="M0 0h8v132H0z" fill="#7c986e" fill-opacity=".48"/>
+  <path d="M13 8h421v116H13zM20 15h402v102H20z" fill="none" stroke="#ab9361" stroke-opacity=".42"/>
+  <path d="M422 15v26h-27z" fill="#ddc9a1" stroke="#a48b58" stroke-opacity=".54"/>
+  <path d="M29 10h59v112H29z" fill="#d7c498" fill-opacity=".2"/>
+  <path d="M35 20h47v93H35z" fill="none" stroke="#a38d5e" stroke-opacity=".39"/>
+  <circle cx="60" cy="66" r="25" fill="none" stroke="#9b8455" stroke-opacity=".33"/>
+  <path d="M60 38v56M32 66h56" stroke="#9b8455" stroke-opacity=".26"/>
+  <path d="M294 93c41-22 76-26 113-18M316 105c34-12 60-14 89-9" fill="none" stroke="#928d69" stroke-opacity=".31" stroke-dasharray="3 7"/>
+  <path d="M394 7h28M16 122h90m8 0h26" stroke="#9c8051" stroke-opacity=".59" stroke-width="2"/>
+</svg>

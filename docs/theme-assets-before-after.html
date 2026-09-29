@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主题素材库 · 1440×900 前后对照</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#171c21;color:#e8edf0}body{max-width:1320px;margin:0 auto;padding:32px 24px}h1{font-size:23px;margin:0 0 8px}p{color:#aebbc2;line-height:1.6;margin:0 0 26px}.group{margin:30px 0 42px}.group h2{font-size:17px;margin:0 0 13px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.shot{margin:0;background:#242b31;padding:10px;border:1px solid #3a454d}.shot figcaption{font-size:13px;margin:0 0 8px;color:#ccd6d9}.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#0e1215}small{color:#97a6ad}@media(max-width:800px){.pair{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<h1>Tech / Fantasy 主题素材 · 实际渲染对照</h1>
+<p>两侧均为 1440×900 页面截图，默认显示宽度约为原图的 33%。点击图片可查看原尺寸。之前的截图来自上一轮，之后的截图来自本轮正式构建的页面预览。</p>
+<div id="pairs"></div>
+<script>
+const rows=[
+ ['Tech · 首页','tech-home.png','tech-home-after.png'],
+ ['Fantasy · 首页','fantasy-home.png','fantasy-home-after.png'],
+ ['Tech · 怪物数据','tech-monsters.png','tech-monsters-after.png'],
+ ['Fantasy · 怪物数据','fantasy-monsters.png','fantasy-monsters-after.png'],
+ ['Tech · 成长塔详情','tech-modal.png','tech-detail-after.png'],
+ ['Fantasy · 成长塔详情','fantasy-modal.png','fantasy-detail-after.png']
+];
+document.querySelector('#pairs').innerHTML=rows.map(([title,before,after])=>`<section class="group"><h2>${title}</h2><div class="pair"><figure class="shot"><figcaption>之前</figcaption><a href="screenshots/design-system/finish-round-1/${before}"><img src="screenshots/design-system/finish-round-1/${before}" alt="${title}之前"></a></figure><figure class="shot"><figcaption>之后</figcaption><a href="screenshots/design-system/theme-assets/${after}"><img src="screenshots/design-system/theme-assets/${after}" alt="${title}之后"></a></figure></div></section>`).join('');
+</script>
+<small>本对照页仅用于视觉验收，不参与应用构建。</small>
+</body>
+</html>

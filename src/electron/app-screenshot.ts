@@ -19,6 +19,7 @@ export interface ScreenshotRequest {
   theme?: InterfaceTheme;
   width?: number;
   height?: number;
+  hoverTarget?: 'module' | 'library' | 'sidebar' | 'primary' | 'card';
 }
 
 interface CapturedImage {
@@ -35,6 +36,7 @@ interface ScreenshotWindow {
   webContents: {
     executeJavaScript(script: string): Promise<unknown>;
     invalidate(): void;
+    sendInputEvent?(event: { type: 'mouseMove'; x: number; y: number }): void;
     capturePage(
       rect?: Electron.Rectangle,
       options?: { stayHidden?: boolean },
@@ -119,10 +121,14 @@ export function parseScreenshotRequest(
   const runComparison = argv.includes('--capture-run-comparison');
   const runHomeGame = argv.includes('--capture-start-home-game');
   const themeValue = argumentValue(argv, 'capture-theme');
+  const hoverValue = argumentValue(argv, 'capture-hover');
   const width = optionalDimension(argv, 'capture-width', 960, 2560);
   const height = optionalDimension(argv, 'capture-height', 640, 1600);
   if (themeValue && themeValue !== 'minimal' && themeValue !== 'anime' && themeValue !== 'technology') {
     throw new Error(`截图主题无效：${themeValue}`);
+  }
+  if (hoverValue && !['module', 'library', 'sidebar', 'primary', 'card'].includes(hoverValue)) {
+    throw new Error(`截图悬停目标无效：${hoverValue}`);
   }
   if (
     openFirstTowerProfile
@@ -150,6 +156,7 @@ export function parseScreenshotRequest(
     ...(themeValue ? { theme: themeValue as InterfaceTheme } : {}),
     ...(width ? { width } : {}),
     ...(height ? { height } : {}),
+    ...(hoverValue ? { hoverTarget: hoverValue as NonNullable<ScreenshotRequest['hoverTarget']> } : {}),
   };
 }
 
@@ -192,6 +199,26 @@ export async function captureAppScreenshot(
     if (runtime.now() > deadline) {
       throw new Error(`截图等待页面超时：${request.waitText}`);
     }
+  }
+
+  if (request.route === 'growth-towers' || request.route === 'hero-towers') {
+    const directoryReadyScript = `(() => {
+      const directory = document.querySelector('.tower-catalog-section');
+      return directory?.getAttribute('aria-busy') === 'false'
+        && (directory.querySelector('.tower-model-card') !== null
+          || directory.querySelector('.empty-state') !== null);
+    })()`;
+    while (runtime.now() <= deadline) {
+      if (await window.webContents.executeJavaScript(directoryReadyScript)) break;
+      await runtime.wait(100);
+      if (runtime.now() > deadline) throw new Error('截图等待塔目录超时');
+    }
+    await window.webContents.executeJavaScript(`Promise.all(
+      [...document.querySelectorAll('img.tower-model-image')]
+        .slice(0, 8)
+        .map((image) => image instanceof HTMLImageElement ? image.decode().catch(() => undefined) : undefined),
+    )`);
+    await runtime.wait(350);
   }
 
   if (request.openFirstTowerProfile) {
@@ -299,21 +326,57 @@ export async function captureAppScreenshot(
   const wasVisible = window.isVisible();
   if (!wasVisible) window.show();
   let image: CapturedImage;
+  let hoverPoint: { x: number; y: number } | null = null;
   try {
+    if (request.hoverTarget) {
+      const selector = {
+        module: '.archive-module[data-module="growth-towers"]',
+        library: '.archive-primary-action',
+        sidebar: '.sidebar .nav-button.is-active',
+        primary: '.page .button-primary',
+        card: '.tower-model-grid .tower-model-card',
+      }[request.hoverTarget];
+      const point = await window.webContents.executeJavaScript(`(() => {
+        const element = document.querySelector(${JSON.stringify(selector)});
+        if (!(element instanceof HTMLElement)) return null;
+        const bounds = element.getBoundingClientRect();
+        return { x: Math.round(bounds.left + bounds.width / 2), y: Math.round(bounds.top + bounds.height / 2) };
+      })()`) as { x: number; y: number } | null;
+      if (!point || !window.webContents.sendInputEvent) {
+        throw new Error(`截图无法悬停：${request.hoverTarget}`);
+      }
+      hoverPoint = point;
+      await runtime.wait(160);
+      window.webContents.sendInputEvent({ type: 'mouseMove', x: 0, y: 0 });
+      window.webContents.sendInputEvent({ type: 'mouseMove', x: point.x, y: point.y });
+      await runtime.wait(100);
+      const isHovered = await window.webContents.executeJavaScript(
+        `document.querySelector(${JSON.stringify(selector)})?.matches(':hover') === true`,
+      );
+      if (!isHovered) throw new Error(`截图未能激活悬停状态：${request.hoverTarget}`);
+    } else if (window.webContents.sendInputEvent) {
+      // A default-state capture must not inherit the pointer position of a prior window.
+      window.webContents.sendInputEvent({ type: 'mouseMove', x: 0, y: 0 });
+    }
+
     await window.webContents.executeJavaScript(
       'new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))',
     );
     window.webContents.invalidate();
-    await runtime.wait(800);
+    await runtime.wait(request.hoverTarget ? 320 : 800);
     const candidates: CapturedImage[] = [];
     for (let attempt = 0; attempt < 3; attempt += 1) {
+      if (hoverPoint) {
+        window.webContents.sendInputEvent?.({ type: 'mouseMove', ...hoverPoint });
+        await runtime.wait(80);
+      }
       candidates.push(await window.webContents.capturePage());
       if (attempt < 2) {
         window.webContents.invalidate();
         await runtime.wait(180);
       }
     }
-    image = candidates.reduce((best, candidate) =>
+    image = request.hoverTarget ? candidates[0] : candidates.reduce((best, candidate) =>
       averageLuma(candidate.toBitmap()) > averageLuma(best.toBitmap()) ? candidate : best,
     );
   } finally {

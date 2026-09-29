@@ -1,3 +1,143 @@
+/* Independent card heights keep short skills and monsters from leaving empty rows. */
+.app-shell.route-monsters .monster-random-skill-list {
+  display: block;
+  columns: 2;
+  column-gap: 8px;
+  margin-top: 6px;
+}
+
+/* The pool index is shared by all themes; keep Minimal usable after replacing
+   the old full-detail articles with selectable entries. */
+.app-shell.route-monsters .monster-random-skill-list > div {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 100%;
+  break-inside: avoid;
+  margin: 0 0 6px;
+}
+.app-shell.route-monsters .monster-random-skill-list > div > button {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--core-border);
+  border-radius: 4px;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.app-shell.route-monsters .monster-random-skill-list > div > button small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-shell.route-monsters .monster-random-skill-list > div > button:is(:hover, .is-active) {
+  background: var(--core-surface-3);
+}
+.app-shell.route-monsters .monster-random-skill-list > div > button:focus-visible {
+  outline: 2px solid var(--core-accent);
+  outline-offset: 2px;
+}
+
+.app-shell.route-monsters .monster-random-skill-list > article,
+.app-shell.route-monsters .pet-wave-grid > .pet-monster-card {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 100%;
+  break-inside: avoid;
+  vertical-align: top;
+  margin: 0 0 8px;
+  padding: 8px;
+}
+
+.app-shell.route-monsters .pet-wave-grid {
+  display: block;
+  columns: 3;
+  column-gap: 8px;
+  padding: 8px 8px 0;
+}
+
+.app-shell.route-monsters .pet-monster-card-heading {
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding-bottom: 5px;
+}
+
+.app-shell.route-monsters .pet-monster-facts {
+  justify-content: flex-start;
+  gap: 4px 12px;
+}
+
+.app-shell.route-monsters .monster-attack-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 5px 7px;
+  border-width: 0 0 0 2px;
+}
+
+.app-shell.route-monsters .monster-attack-list :is(strong, span, small) {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.app-shell.route-monsters .monster-attack-list span {
+  font-size: 13px;
+}
+
+.app-shell.route-monsters .pet-monster-card .monster-pet-cast-timing {
+  margin: 5px 0;
+  padding: 4px 6px;
+}
+
+.app-shell.route-monsters .monster-ability-list > article {
+  padding: 0 0 0 7px;
+}
+
+.app-shell.route-monsters .monster-ability-list p {
+  margin: 4px 0;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.app-shell.route-monsters .monster-ability-list :is(.monster-ability-actual-effect, .monster-ability-relation, .monster-ability-native-damage, .monster-ability-game-tooltip) {
+  padding: 6px 8px;
+  margin: 4px 0;
+}
+
+.app-shell.route-monsters .monster-script-damage {
+  padding: 8px;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.app-shell.route-monsters .monster-script-damage-list {
+  gap: 6px;
+}
+
+.app-shell.route-monsters .monster-script-damage-list > article {
+  gap: 3px;
+  padding-bottom: 6px;
+}
+
+.app-shell.route-monsters .monster-script-damage-list > article:last-child {
+  padding-bottom: 0;
+}
+
+.app-shell.route-monsters .monster-script-damage-formula {
+  padding: 5px 7px;
+  font-size: 14px;
+}
+
+@media (max-width: 1240px) {
+  .app-shell.route-monsters .pet-wave-grid { columns: 2; }
+}
+
+@media (max-width: 760px) {
+  .app-shell.route-monsters :is(.pet-wave-grid, .monster-random-skill-list) { columns: 1; }
+}
+
 .monster-data-page .monster-page-header.monster-controls {
   display: grid;
   min-height: 68px;

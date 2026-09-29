@@ -239,7 +239,14 @@ export async function buildCommonFactReleaseAudit(
       }
 
       const unexplainedArtifacts = common?.artifacts
-        .filter((artifact) => artifact.kind !== 'unchanged' && artifact.semanticChangeCount === 0)
+        .filter((artifact) => {
+          if (artifact.kind === 'unchanged' || artifact.semanticChangeCount > 0) return false;
+          const rawChanges = common.rawChanges.filter((change) =>
+            change.sourceArtifactIds.includes(artifact.artifactId));
+          const explicitlyTechnical = rawChanges.length > 0 && rawChanges.every((change) =>
+            change.comparisonClass === 'technical' && change.displayPolicy === 'hidden');
+          return !explicitlyTechnical;
+        })
         .map((artifact) => artifact.path) ?? [];
       if (unexplainedArtifacts.length > 0) {
         issues.push(

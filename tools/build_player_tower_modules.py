@@ -26,6 +26,8 @@ if str(TOOLS_DIR) not in sys.path:
 from import_map_version import parse_w3a_ability_mods
 from skill_mechanisms import build_contract, extract_mechanisms
 from skill_source_decisions import apply_source_decisions
+from mammoth_damage_text import resolve_mammoth_damage
+from verified_tower_damage_text import resolve_verified_tower_damage
 
 EXCLUDED_HERO_TOWER_IDS = {"h02S"}
 BUILDER_CONTROL_ABILITY_IDS = {"A03C", "A04B", "A04C", "A04D", "A072"}
@@ -65,8 +67,31 @@ ATTACK_TYPES = {
     "ATTACK_TYPE_HERO": "英雄伤害",
     "ATTACK_TYPE_NORMAL": "普通伤害",
     "ATTACK_TYPE_SIEGE": "攻城伤害",
-    "ENHANCED": "强化伤害",
-    "NORMAL": "普通伤害",
+}
+
+DAMAGE_TYPES = {
+    "DAMAGE_TYPE_UNKNOWN": "未知结算",
+    "DAMAGE_TYPE_NORMAL": "普通伤害",
+    "DAMAGE_TYPE_ENHANCED": "强化伤害",
+    "DAMAGE_TYPE_FIRE": "火焰伤害",
+    "DAMAGE_TYPE_COLD": "冰冷伤害",
+    "DAMAGE_TYPE_LIGHTNING": "闪电伤害",
+    "DAMAGE_TYPE_POISON": "毒素伤害",
+    "DAMAGE_TYPE_DISEASE": "疾病伤害",
+    "DAMAGE_TYPE_DIVINE": "神圣伤害",
+    "DAMAGE_TYPE_MAGIC": "魔法伤害",
+    "DAMAGE_TYPE_SONIC": "音波伤害",
+    "DAMAGE_TYPE_ACID": "酸性伤害",
+    "DAMAGE_TYPE_FORCE": "力场伤害",
+    "DAMAGE_TYPE_DEATH": "死亡伤害",
+    "DAMAGE_TYPE_MIND": "精神伤害",
+    "DAMAGE_TYPE_PLANT": "植物伤害",
+    "DAMAGE_TYPE_DEFENSIVE": "防御伤害",
+    "DAMAGE_TYPE_DEMOLITION": "破坏伤害",
+    "DAMAGE_TYPE_SLOW_POISON": "减速毒素伤害",
+    "DAMAGE_TYPE_SPIRIT_LINK": "灵魂锁链伤害",
+    "DAMAGE_TYPE_SHADOW_STRIKE": "暗影突袭伤害",
+    "DAMAGE_TYPE_UNIVERSAL": "通用伤害",
 }
 
 TARGET_WORDS = {
@@ -717,6 +742,9 @@ def split_arguments(value: str) -> list[str]:
     return result
 
 
+_FORMULA_CONSTANT_ARRAYS: dict[str, str] = {}
+
+
 def humanize_formula(value: Any) -> str:
     text = str(value or "").strip()
     if not text:
@@ -766,12 +794,13 @@ def humanize_formula(value: Any) -> str:
                         break
             if end < 0:
                 break
-            source = source[:start] + replacement + source[end + 1 :]
+            rendered = replacement(source[open_index + 1:end]) if callable(replacement) else replacement
+            source = source[:start] + rendered + source[end + 1 :]
         return source
 
     text = replace_balanced_call(text, "GetUnitAbilityLevelSwapped", "技能等级")
     text = replace_balanced_call(text, "LeaderboardGetPlayerIndexBJ", "排行榜名次")
-    text = re.sub(r"\b[A-Za-z_]\w*\[[^\]]+\]", "玩家系数", text)
+    text = re.sub(r"\b([A-Za-z_]\w*)\[[^\]]+\]", lambda match: _FORMULA_CONSTANT_ARRAYS.get(match.group(1), "玩家系数"), text)
     replacements = {
         "bj_HEROSTAT_STR": "力量",
         "bj_HEROSTAT_AGI": "敏捷",
@@ -780,20 +809,54 @@ def humanize_formula(value: Any) -> str:
     }
     for old, new in replacements.items():
         text = text.replace(old, new)
-    text = re.sub(r"GetHeroStatBJ\((力量|敏捷|智力),.*?,false\)", r"\1", text)
-    text = re.sub(r"GetHeroLevel\([^()]*\)", "英雄等级", text)
+    for stat in ("力量", "敏捷", "智力"):
+        marker = f"GetHeroStatBJ({stat},"
+        while marker in text:
+            start = text.index(marker)
+            args = _balanced_call_arguments(text[start:], "GetHeroStatBJ")
+            if not args:
+                break
+            parts = split_arguments(args)
+            label = ("基础" if parts[-1].strip() == "false" else "总") + stat
+            text = text[:start] + label + text[start + len("GetHeroStatBJ(") + len(args) + 1:]
+    text = replace_balanced_call(text, "GetHeroLevel", "英雄等级")
+    for function, stat in (("GetHeroStr", "力量"), ("GetHeroAgi", "敏捷"), ("GetHeroInt", "智力")):
+        text = replace_balanced_call(text, function, lambda args, stat=stat: ("基础" if split_arguments(args)[-1].strip() == "false" else "总") + stat)
     text = re.sub(r"GetUnitAbilityLevelSwapped\([^\n]*?\)", "技能等级", text)
-    text = re.sub(r"GetUnitStateSwap\(当前魔法值,[^\n]*?\)", "当前魔法值", text)
-    for _ in range(4):
-        next_text = re.sub(r"\b(?:I2R|R2I)\(([^()]*)\)", r"\1", text)
-        if next_text == text:
+    while "GetUnitStateSwap(当前魔法值," in text:
+        start = text.index("GetUnitStateSwap(当前魔法值,")
+        args = _balanced_call_arguments(text[start:], "GetUnitStateSwap")
+        if not args:
             break
-        text = next_text
+        text = text[:start] + "当前魔法值" + text[start + len("GetUnitStateSwap(") + len(args) + 1:]
+    for state, label in (("UNIT_STATE_LIFE", "当前生命值"), ("UNIT_STATE_MAX_LIFE", "最大生命值"), ("UNIT_STATE_MAX_MANA", "最大魔法值")):
+        while f"GetUnitStateSwap({state}," in text:
+            start = text.index(f"GetUnitStateSwap({state},")
+            args = _balanced_call_arguments(text[start:], "GetUnitStateSwap")
+            if not args:
+                break
+            target = split_arguments(args)[-1]
+            subject = "目标" if target in {"GetAttackedUnitBJ()", "GetSpellTargetUnit()", "GetEnumUnit()"} else "单位"
+            text = text[:start] + subject + label + text[start + len("GetUnitStateSwap(") + len(args) + 1:]
+    for function, label in (("GetRandomInt", "随机整数"), ("GetRandomReal", "随机实数")):
+        text = replace_balanced_call(text, function, lambda args, label=label: label + "（" + "至".join(humanize_formula(arg) for arg in split_arguments(args)) + "）")
+    text = replace_balanced_call(text, "I2R", lambda args: f"（{args}）")
+    text = replace_balanced_call(text, "R2I", lambda args: f"向零取整（{args}）")
     if re.search(r"[A-Za-z_]", text):
         return "实际伤害由地图运行时数值决定，当前没有完整中文公式"
     text = text.replace("*", "乘").replace("/", "除以")
     text = text.replace("+", "加").replace("-", "减")
     text = text.replace("(", "（").replace(")", "）")
+    for _ in range(4):
+        normalized = re.sub(r"（\s*（([^（）]+)）\s*）", r"（\1）", text)
+        normalized = re.sub(
+            r"（\s*(技能等级|英雄等级|基础力量|基础敏捷|基础智力|总力量|总敏捷|总智力|当前魔法值|\d+(?:\.\d+)?)\s*）",
+            r"\1",
+            normalized,
+        )
+        if normalized == text:
+            break
+        text = normalized
     return clean_player_text(text)
 
 
@@ -814,9 +877,7 @@ def parse_damage_rows(skill: dict[str, Any]) -> list[dict[str, str]]:
             continue
         formula = humanize_formula(amount)
         attack = ATTACK_TYPES.get(attack_type, clean_player_text(attack_type))
-        damage = ATTACK_TYPES.get(
-            damage_type.replace("DAMAGE_TYPE_", ""), clean_player_text(damage_type)
-        )
+        damage = DAMAGE_TYPES.get(damage_type, clean_player_text(damage_type))
         range_text = humanize_formula(area) if area else ""
         marker = (formula, attack, damage, range_text)
         if marker in seen:
@@ -996,6 +1057,10 @@ def extract_ranges(text: str) -> str:
     for match in re.finditer(
         r"(?:范围|半径|距离)(?:为|[:：])?\s*([0-9]+(?:\.[0-9]+)?)", text
     ):
+        # “造成范围7000点伤害”中的 7000 是伤害值，不是作用半径。
+        # 游戏文本经常省略“伤害”前的停顿，不能把等级伤害序列写进范围字段。
+        if re.match(r"\s*点[^。；]{0,12}伤害", text[match.end() :]):
+            continue
         value = match.group(1).removesuffix(".0")
         if value not in values:
             values.append(value)
@@ -1744,6 +1809,364 @@ def _jass_functions(script_text: str) -> dict[str, dict[str, Any]]:
     return functions
 
 
+def _jass_unit_parameters(function: dict[str, Any]) -> list[str]:
+    lines = function.get("lines") or []
+    if not lines:
+        return []
+    header = str(lines[0].get("text", ""))
+    takes = re.search(r"\btakes\s+(.+?)\s+returns\b", header)
+    if not takes:
+        return []
+    return re.findall(r"(?:^|,)\s*unit\s+([A-Za-z_]\w*)", takes.group(1))
+
+
+def _script_target_rules(
+    functions: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Resolve target filters that are provably tied to an ability.
+
+    Optimised maps often leave the object-data target field blank and enforce
+    the real target set in a small boolean helper.  We only accept a rule when
+    a two-unit execution function both reads an ability from one parameter and
+    validates the other parameter with a fully understood predicate.  This
+    avoids guessing from tooltip prose or from an unrelated event condition.
+    """
+
+    def single_return(function: dict[str, Any]) -> tuple[str, int] | None:
+        returns = [
+            row
+            for row in function.get("lines") or []
+            if str(row.get("text", "")).strip().startswith("return ")
+        ]
+        if len(returns) != 1:
+            return None
+        row = returns[0]
+        return str(row.get("text", "")).strip()[len("return ") :], int(row["line"])
+
+    def is_exact_conjunction(expression: str, patterns: list[str]) -> bool:
+        remainder = expression
+        for pattern in patterns:
+            remainder, count = re.subn(pattern, "", remainder, count=1)
+            if count != 1:
+                return False
+        remainder = re.sub(r"\band\b|[()\s]", "", remainder)
+        return not remainder
+
+    alive_predicates: dict[str, list[int]] = {}
+    for name, function in functions.items():
+        params = _jass_unit_parameters(function)
+        if len(params) != 1:
+            continue
+        unit = params[0]
+        returned = single_return(function)
+        if not returned:
+            continue
+        expression, source_line = returned
+        if is_exact_conjunction(
+            expression,
+            [
+                rf"\b{re.escape(unit)}\s*!=\s*null\b",
+                rf"GetUnitTypeId\(\s*{re.escape(unit)}\s*\)\s*!=\s*0\b",
+                rf"GetUnitState\(\s*{re.escape(unit)}\s*,\s*UNIT_STATE_LIFE\s*\)\s*>\s*[0-9.]+",
+            ],
+        ):
+            alive_predicates[name] = [source_line]
+
+    target_predicates: dict[str, dict[str, Any]] = {}
+    for name, function in functions.items():
+        params = _jass_unit_parameters(function)
+        if len(params) != 1:
+            continue
+        unit = params[0]
+        returned = single_return(function)
+        if not returned:
+            continue
+        expression, source_line = returned
+        owner = re.search(
+            rf"GetOwningPlayer\(\s*{re.escape(unit)}\s*\)\s*==\s*Player\(\s*(\d+)\s*\)",
+            expression,
+        )
+        excludes_structure = re.search(
+            rf"not\s+IsUnitType\(\s*{re.escape(unit)}\s*,\s*UNIT_TYPE_STRUCTURE\s*\)",
+            expression,
+        )
+        alive_helpers = [
+            helper
+            for helper in alive_predicates
+            if re.search(
+                rf"\b{re.escape(helper)}\(\s*{re.escape(unit)}\s*\)", expression
+            )
+        ]
+        if not owner or not excludes_structure or len(alive_helpers) != 1:
+            continue
+        alive_helper = alive_helpers[0]
+        if not is_exact_conjunction(
+            expression,
+            [
+                rf"\b{re.escape(alive_helper)}\(\s*{re.escape(unit)}\s*\)",
+                rf"GetOwningPlayer\(\s*{re.escape(unit)}\s*\)\s*==\s*Player\(\s*\d+\s*\)",
+                rf"not\s+IsUnitType\(\s*{re.escape(unit)}\s*,\s*UNIT_TYPE_STRUCTURE\s*\)",
+            ],
+        ):
+            continue
+        player_number = int(owner.group(1)) + 1
+        source_lines = [source_line]
+        source_lines.extend(alive_predicates[alive_helper])
+        target_predicates[name] = {
+            "value": (
+                f"玩家{player_number}所属的存活非建筑单位"
+                "（脚本未排除地面或空中）"
+            ),
+            "source_lines": list(dict.fromkeys(source_lines)),
+        }
+
+    rules: list[dict[str, Any]] = []
+    for function_name, function in functions.items():
+        unit_params = _jass_unit_parameters(function)
+        if len(unit_params) < 2:
+            continue
+        rows = function.get("lines") or []
+        ability_reads: list[tuple[str, str, int]] = []
+        target_checks: list[tuple[str, str, int]] = []
+        for row in rows:
+            line = str(row.get("text", ""))
+            line_number = int(row["line"])
+            for match in re.finditer(
+                r"GetUnitAbilityLevel\(\s*([A-Za-z_]\w*)\s*,\s*(\$[0-9A-Fa-f]{8})\s*\)",
+                line,
+            ):
+                if match.group(1) not in unit_params:
+                    continue
+                ability_id = _rawcode_from_jass_literal(match.group(2))
+                if ability_id.startswith("A"):
+                    ability_reads.append((ability_id, match.group(1), line_number))
+            for predicate in target_predicates:
+                for match in re.finditer(
+                    rf"\bif\s+not\s+{re.escape(predicate)}\(\s*([A-Za-z_]\w*)\s*\).*\bthen\b",
+                    line,
+                ):
+                    following_lines = [
+                        str(next_row.get("text", "")).strip()
+                        for next_row in rows[rows.index(row) + 1 : rows.index(row) + 4]
+                    ]
+                    if match.group(1) in unit_params and "return" in following_lines:
+                        target_checks.append((predicate, match.group(1), line_number))
+
+        for ability_id, source_unit, ability_line in ability_reads:
+            matching_checks = [
+                item for item in target_checks if item[1] != source_unit
+            ]
+            values = {
+                str(target_predicates[predicate]["value"])
+                for predicate, _target_unit, _line in matching_checks
+            }
+            if len(values) != 1:
+                continue
+            source_lines = [ability_line]
+            for predicate, _target_unit, check_line in matching_checks:
+                source_lines.append(check_line)
+                source_lines.extend(target_predicates[predicate]["source_lines"])
+            rules.append(
+                {
+                    "ability_id": ability_id,
+                    "targets": next(iter(values)),
+                    "source_lines": list(dict.fromkeys(source_lines)),
+                    "execution_function": function_name,
+                }
+            )
+    return rules
+
+
+def extract_fixed_hero_rules(
+    script_text: str,
+    ability_texts: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Extract the fixed-hero membership unlocked by the hero-flag action.
+
+    The rule is identified by game text and its registered trigger graph.
+    Members come only from UnitAddAbilityBJ calls in that action, so patch
+    notes never become data and unrelated ability pools stay excluded.
+    """
+
+    trigger_ids = {
+        ability_id
+        for ability_id, fields in ability_texts.items()
+        if any(
+            "召唤固定英雄" in strip_warcraft_markup(fields.get(key, ""))
+            for key in ("name", "tip", "ubertip")
+        )
+    }
+    if not trigger_ids:
+        return []
+
+    functions = _jass_functions(script_text)
+    registrations: list[tuple[dict[str, Any], list[dict[str, Any]]]] = []
+    for function in functions.values():
+        by_trigger: dict[str, dict[str, Any]] = {}
+        for row in function.get("lines") or []:
+            line = str(row.get("text", ""))
+            condition = re.search(
+                r"TriggerAddCondition\(\s*([A-Za-z0-9_]+)\s*,\s*"
+                r"Condition\(function\s+([A-Za-z0-9_]+)\)\)",
+                line,
+            )
+            if condition:
+                by_trigger.setdefault(condition.group(1), {})["condition"] = condition.group(2)
+            action = re.search(
+                r"TriggerAddAction\(\s*([A-Za-z0-9_]+)\s*,\s*"
+                r"function\s+([A-Za-z0-9_]+)\s*\)",
+                line,
+            )
+            if action:
+                by_trigger.setdefault(action.group(1), {}).setdefault("actions", []).append(
+                    action.group(2)
+                )
+        for registration in by_trigger.values():
+            condition = functions.get(str(registration.get("condition", "")))
+            actions = [
+                functions[name]
+                for name in registration.get("actions", [])
+                if name in functions
+            ]
+            if condition and actions:
+                registrations.append((condition, actions))
+
+    members: dict[str, dict[str, Any]] = {}
+    trigger_sources: dict[str, list[str]] = {ability_id: [] for ability_id in trigger_ids}
+    matched_triggers: set[str] = set()
+    for condition, actions in registrations:
+        condition_ids: set[str] = set()
+        for row in condition.get("lines") or []:
+            for literal in re.findall(
+                r"GetSpellAbilityId\(\)\s*==\s*(\$[0-9A-Fa-f]{8})",
+                str(row.get("text", "")),
+            ):
+                ability_id = _rawcode_from_jass_literal(literal)
+                if ability_id in trigger_ids:
+                    condition_ids.add(ability_id)
+                    trigger_sources[ability_id].append(str(row.get("line", "")))
+        if not condition_ids:
+            continue
+        matched_triggers.update(condition_ids)
+        for action in actions:
+            for row in action.get("lines") or []:
+                match = re.search(
+                    r"UnitAddAbilityBJ\(\s*(\$[0-9A-Fa-f]{8})\s*,\s*"
+                    r"GetTriggerUnit\(\)\s*\)",
+                    str(row.get("text", "")),
+                )
+                if not match:
+                    continue
+                member_id = _rawcode_from_jass_literal(match.group(1))
+                if not member_id or member_id in trigger_ids:
+                    continue
+                fields = ability_texts.get(member_id, {})
+                raw_name = fields.get("tip") or fields.get("name") or member_id
+                name = re.sub(
+                    r"\s*[（(][A-Za-z][）)]\s*$", "", clean_skill_name(raw_name)
+                ) or member_id
+                member = members.setdefault(
+                    member_id,
+                    {
+                        "ability_id": member_id,
+                        "name": name,
+                        "source_file": "raw/war3map.j",
+                        "source_lines": [],
+                    },
+                )
+                line_number = str(row.get("line", ""))
+                if line_number and line_number not in member["source_lines"]:
+                    member["source_lines"].append(line_number)
+
+    if not members or not matched_triggers:
+        return []
+    trigger_id = sorted(matched_triggers)[0]
+    trigger_fields = ability_texts.get(trigger_id, {})
+    return [
+        {
+            "rule_id": "hero-flag-fixed-heroes",
+            "name": "英雄旗帜固定英雄",
+            "trigger_ability_id": trigger_id,
+            "trigger_name": clean_skill_name(
+                trigger_fields.get("tip") or trigger_fields.get("name") or trigger_id
+            ),
+            "source_file": "raw/war3map.j",
+            "source_lines": sorted(
+                set(trigger_sources.get(trigger_id, [])), key=lambda value: int(value or 0)
+            ),
+            "text_sources": [
+                ref
+                for ref in trigger_fields.get("_source_refs", [])
+                if isinstance(ref, dict)
+            ],
+            "members": sorted(members.values(), key=lambda item: item["ability_id"]),
+        }
+    ]
+
+
+def _unit_creation_call_specs(
+    functions: dict[str, dict[str, Any]],
+) -> dict[str, int]:
+    """返回建单位调用及其 unit id 参数位置，兼容地图编译器的一层包装。"""
+    specs = {
+        "CreateNUnitsAtLoc": 1,
+        "CreateNUnitsAtLocFacingLocBJ": 1,
+        "CreateUnit": 1,
+        "CreateUnitAtLoc": 1,
+    }
+    for function_name, function in functions.items():
+        lines = function.get("lines") or []
+        if not lines:
+            continue
+        header = str(lines[0].get("text", ""))
+        header_match = re.match(
+            r"\s*function\s+[A-Za-z0-9_]+\s+takes\s+(.*?)\s+returns\b",
+            header,
+        )
+        if not header_match or header_match.group(1).strip() == "nothing":
+            continue
+        parameter_names = [
+            part.strip().split()[-1]
+            for part in header_match.group(1).split(",")
+            if part.strip().split()
+        ]
+        for row in lines[1:]:
+            text = str(row.get("text", ""))
+            native_name = next(
+                (
+                    name
+                    for name in ("CreateNUnitsAtLoc", "CreateNUnitsAtLocFacingLocBJ")
+                    if f"{name}(" in text
+                ),
+                "",
+            )
+            if not native_name:
+                continue
+            arguments = split_arguments(_balanced_call_arguments(text, native_name))
+            if len(arguments) <= 1 or arguments[1] not in parameter_names:
+                continue
+            specs[function_name] = parameter_names.index(arguments[1])
+            break
+    return specs
+
+
+def _created_unit_ids_from_line(line: str, call_specs: dict[str, int]) -> list[str]:
+    unit_ids: list[str] = []
+    for function_name, unit_id_index in call_specs.items():
+        if f"{function_name}(" not in line:
+            continue
+        arguments = split_arguments(_balanced_call_arguments(line, function_name))
+        if len(arguments) <= unit_id_index:
+            continue
+        literal = arguments[unit_id_index].strip()
+        if not re.fullmatch(r"\$[0-9A-Fa-f]{8}", literal):
+            continue
+        unit_id = _rawcode_from_jass_literal(literal)
+        if unit_id and unit_id not in unit_ids:
+            unit_ids.append(unit_id)
+    return unit_ids
+
+
 def _ability_talent_text(ability_ids: list[str], catalog: dict[str, Any]) -> str:
     attack = ""
     attack_speed = ""
@@ -2205,6 +2628,13 @@ def _dynamic_attack_type_rules(script_text: str) -> dict[str, dict[str, Any]]:
 def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
     """提取能稳定绑定技能 ID 的实际脚本数值，不保存或展示脚本代码。"""
 
+    # Only substitute arrays whose every assignment in this map is the same
+    # literal zero. Other stateful coefficients retain their review status.
+    assignments: dict[str, set[str]] = {}
+    for match in re.finditer(r"^set\s+(\w+)\[[^\n]+?\]\s*=([^\n]+)$", script_text, re.MULTILINE):
+        assignments.setdefault(match.group(1), set()).add(match.group(2).strip())
+    _FORMULA_CONSTANT_ARRAYS.clear()
+    _FORMULA_CONSTANT_ARRAYS.update({name: "0" for name, values in assignments.items() if values and all(re.fullmatch(r"0(?:\.0*)?", value) for value in values)})
     probability_pattern = re.compile(
         r"GetRandomInt\(\s*1\s*,\s*100\s*\)\s*<=\s*"
         r"(\d+(?:\.\d+)?)\s*\*\s*"
@@ -2274,19 +2704,8 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
         ):
             for ability_id in amount_ability_ids:
                 add(ability_id, "damage", damage_row.get("formula"), line_index + 1)
-                add(
-                    ability_id,
-                    "damage_type",
-                    "、".join(
-                        value
-                        for value in (
-                            damage_row.get("attack_type"),
-                            damage_row.get("damage_type"),
-                        )
-                        if value and value != UNKNOWN
-                    ),
-                    line_index + 1,
-                )
+                add(ability_id, "attack_type", damage_row.get("attack_type"), line_index + 1)
+                add(ability_id, "damage_type", damage_row.get("damage_type"), line_index + 1)
                 add(ability_id, "range", damage_row.get("range"), line_index + 1)
 
     for line_index, line in enumerate(script_lines):
@@ -2328,19 +2747,21 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
                         "与同一触发中的主伤害相同",
                         future_index + 1,
                     )
-                add(
-                    ability_id,
-                    "damage_type",
-                    "、".join(
-                        value
-                        for value in (row.get("attack_type"), row.get("damage_type"))
-                        if value and value != UNKNOWN
-                    ),
-                    future_index + 1,
-                )
+                add(ability_id, "attack_type", row.get("attack_type"), future_index + 1)
+                add(ability_id, "damage_type", row.get("damage_type"), future_index + 1)
                 add(ability_id, "range", row.get("range"), future_index + 1)
 
     functions = _jass_functions(script_text)
+    for target_rule in _script_target_rules(functions):
+        ability_id = str(target_rule["ability_id"])
+        for source_line in target_rule["source_lines"]:
+            add(ability_id, "targets", target_rule["targets"], source_line)
+        bucket = collected.setdefault(ability_id, {})
+        execution_functions = bucket.setdefault("_execution_functions", [])
+        execution_function = str(target_rule["execution_function"])
+        if execution_function not in execution_functions:
+            execution_functions.append(execution_function)
+    unit_creation_call_specs = _unit_creation_call_specs(functions)
     event_labels = {
         "EVENT_PLAYER_UNIT_ATTACKED": "攻击时",
         "EVENT_PLAYER_UNIT_SPELL_EFFECT": "主动施放",
@@ -2424,11 +2845,15 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
                         add(ability_id, "probability", probability, row["line"])
 
         for action in actions:
-            creates_timed_unit = any("CreateNUnitsAtLoc" in row["text"] for row in action["lines"])
+            creates_timed_unit = any(
+                _created_unit_ids_from_line(row["text"], unit_creation_call_specs)
+                for row in action["lines"]
+            )
             default_action_ids = list(ability_ids) if len(ability_ids) == 1 else []
             active_branch_ids = list(default_action_ids)
             branch_stack: list[list[str]] = []
             local_formulas: dict[str, str] = {}
+            local_ability_ids: dict[str, str] = {}
             for row in action["lines"]:
                 line = row["text"]
                 stripped = line.strip()
@@ -2436,7 +2861,18 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
                     r"\s*set\s+([A-Za-z_]\w*)\s*=\s*(.+?)\s*$", line
                 )
                 if assignment_match:
-                    local_formulas[assignment_match.group(1)] = assignment_match.group(2)
+                    variable, formula = assignment_match.groups()
+                    local_formulas[variable] = formula
+                    ability_literal = re.search(
+                        r"GetUnitAbilityLevelSwapped\(\s*(\$[0-9A-Fa-f]{8})\s*,",
+                        formula,
+                    )
+                    if ability_literal:
+                        local_ability_ids[variable] = _rawcode_from_jass_literal(
+                            ability_literal.group(1)
+                        )
+                    else:
+                        local_ability_ids.pop(variable, None)
                 branch_ids = [
                     _rawcode_from_jass_literal(literal)
                     for literal in re.findall(
@@ -2452,6 +2888,12 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
                         line,
                     )
                 )
+                if re.match(r"(?:if|elseif)\b", stripped):
+                    branch_ids.extend(
+                        ability_id
+                        for variable, ability_id in local_ability_ids.items()
+                        if re.search(rf"\b{re.escape(variable)}\b", stripped)
+                    )
                 branch_ids = [
                     ability_id
                     for ability_id in branch_ids
@@ -2491,42 +2933,45 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
                                 unit = "金币" if resource_args[1].endswith("GOLD") else "木材"
                                 for ability_id in row_ability_ids:
                                     add(ability_id, "resource_cost", f"脚本扣除{_plain_number(amount.group(1))}{unit}", row["line"])
-                unit_matches = [
-                    *re.findall(
-                        r"CreateNUnitsAtLoc(?:FacingLocBJ)?\(\s*\d+\s*,\s*(\$[0-9A-Fa-f]{8})",
-                        line,
-                    ),
-                    *re.findall(
-                        r"CreateUnit(?:AtLoc)?\([^,]+,\s*(\$[0-9A-Fa-f]{8})",
-                        line,
-                    ),
-                ]
-                for literal in unit_matches:
-                    unit_id = _rawcode_from_jass_literal(literal)
-                    if unit_id:
-                        for ability_id in row_ability_ids:
-                            add_related_unit(ability_id, unit_id, row["line"])
+                for unit_id in _created_unit_ids_from_line(
+                    line, unit_creation_call_specs
+                ):
+                    for ability_id in row_ability_ids:
+                        add_related_unit(ability_id, unit_id, row["line"])
                 resolved_line = line
-                for variable, formula in local_formulas.items():
-                    resolved_line = re.sub(
-                        rf"\b(?:I2R|R2I)\(\s*{re.escape(variable)}\s*\)",
-                        f"({formula})",
-                        resolved_line,
-                    )
+                # Optimised JASS commonly stores ability level/formula parts in
+                # scalar locals before the damage call.  Resolve those locals
+                # at the call site so a compiler representation change does
+                # not become a gameplay change.  Repeating the pass also
+                # resolves locals defined in terms of earlier locals.
+                for _ in range(4):
+                    previous_line = resolved_line
+                    for variable, formula in local_formulas.items():
+                        if re.search(rf"\b{re.escape(variable)}\s*\(", resolved_line):
+                            continue
+                        resolved_line = re.sub(
+                            rf"\b{re.escape(variable)}\b",
+                            f"({formula})",
+                            resolved_line,
+                        )
+                    if resolved_line == previous_line:
+                        break
                 damage_rows = parse_damage_rows(
                     {"script_evidence_refs": [{"code": resolved_line}]}
                 )
                 for damage_row in damage_rows:
                     for ability_id in row_ability_ids:
                         add(ability_id, "damage", damage_row.get("formula"), row["line"])
-                        types = [
+                        add(
+                            ability_id,
+                            "attack_type",
                             damage_row.get("attack_type", ""),
-                            damage_row.get("damage_type", ""),
-                        ]
+                            row["line"],
+                        )
                         add(
                             ability_id,
                             "damage_type",
-                            "、".join(value for value in types if value and value != UNKNOWN),
+                            damage_row.get("damage_type", ""),
                             row["line"],
                         )
                         add(ability_id, "range", damage_row.get("range"), row["line"])
@@ -2594,6 +3039,26 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
         result[ability_id]["_execution_functions"] = fields["_execution_functions"]
         source_lines = result[ability_id].setdefault("_source_lines", [])
         source_lines.extend(line for line in fields["_source_lines"] if line not in source_lines)
+    for ability_id, resolved in resolve_mammoth_damage(script_text).items():
+        result.setdefault(ability_id, {})['_resolved_damage'] = resolved['text']
+        result[ability_id].setdefault('_source_lines', []).extend(resolved['source_lines'])
+    for ability_id, value in resolve_verified_tower_damage(script_text).items():
+        bucket = result.setdefault(ability_id, {})
+        bucket['_resolved_damage'] = value
+        attack_types = [
+            label
+            for label in ATTACK_TYPES.values()
+            if f"{label.removesuffix('伤害')}攻击类型" in value
+        ]
+        damage_types = [
+            label
+            for label in DAMAGE_TYPES.values()
+            if label != "未知结算" and label in value
+        ]
+        if attack_types:
+            bucket['attack_type'] = "；".join(dict.fromkeys(attack_types))
+        if damage_types:
+            bucket['damage_type'] = "；".join(dict.fromkeys(damage_types))
     return result
 
 
@@ -3210,6 +3675,7 @@ def _actual_skill_fields(
         for item in items:
             damage_rows.extend(parse_damage_rows(item))
         formulas: list[str] = []
+        attack_types: list[str] = []
         damage_types: list[str] = []
         damage_ranges: list[str] = []
         for row in damage_rows:
@@ -3217,15 +3683,21 @@ def _actual_skill_fields(
             if formula and formula != UNKNOWN and "当前没有完整中文公式" not in formula:
                 if formula not in formulas:
                     formulas.append(formula)
-            for key in ("attack_type", "damage_type"):
-                value = row.get(key, "")
-                if value and value != UNKNOWN and value not in damage_types:
-                    damage_types.append(value)
+            attack_type = row.get("attack_type", "")
+            if attack_type and attack_type != UNKNOWN and attack_type not in attack_types:
+                attack_types.append(attack_type)
+            damage_type = row.get("damage_type", "")
+            if damage_type and damage_type != UNKNOWN and damage_type not in damage_types:
+                damage_types.append(damage_type)
             range_value = row.get("range", "")
             if range_value and range_value != UNKNOWN and range_value not in damage_ranges:
                 damage_ranges.append(range_value)
         if formulas:
             _store_actual_field(fields, prefix, "damage", "；".join(formulas), primary)
+        if attack_types:
+            _store_actual_field(
+                fields, prefix, "attack_type", "、".join(attack_types), primary
+            )
         if damage_types:
             _store_actual_field(
                 fields, prefix, "damage_type", "、".join(damage_types), primary
@@ -3303,7 +3775,7 @@ def _actual_skill_fields(
 
     script_resolved_fields: set[str] = set()
     for field, candidates in script_candidates.items():
-        authoritative = field in {"damage", "damage_type", "range"}
+        authoritative = field in {"damage", "attack_type", "damage_type", "range"}
         if _actual_value(fields.get(field)) and not authoritative:
             continue
         learned_values = [value for index, value in candidates if index > 0]
@@ -3428,19 +3900,18 @@ def _actual_skill_fields(
     return dict(sorted(fields.items()))
 
 
-def _created_hero_unit_ids(function: dict[str, Any] | None) -> list[str]:
+def _created_hero_unit_ids(
+    function: dict[str, Any] | None, call_specs: dict[str, int]
+) -> list[str]:
     if not function:
         return []
-    text = "\n".join(str(row.get("text", "")) for row in function.get("lines", []))
     result: list[str] = []
-    pattern = re.compile(
-        r"(?:CreateNUnitsAtLoc(?:FacingLocBJ)?\(\s*\d+\s*,|"
-        r"CreateUnit(?:AtLoc)?\([^,]+,)\s*(\$[0-9A-Fa-f]{8})"
-    )
-    for match in pattern.finditer(text):
-        unit_id = _rawcode_from_jass_literal(match.group(1))
-        if unit_id.startswith("H") and unit_id not in result:
-            result.append(unit_id)
+    for row in function.get("lines", []):
+        for unit_id in _created_unit_ids_from_line(
+            str(row.get("text", "")), call_specs
+        ):
+            if unit_id.startswith("H") and unit_id not in result:
+                result.append(unit_id)
     return result
 
 
@@ -3459,6 +3930,7 @@ def _hero_tower_ids_in_condition(function: dict[str, Any] | None) -> list[str]:
 
 def _build_hero_combat_unit_map(script_text: str) -> dict[str, list[str]]:
     functions = _jass_functions(script_text)
+    unit_creation_call_specs = _unit_creation_call_specs(functions)
     result: dict[str, list[str]] = {}
 
     def add(base_unit_ids: list[str], hero_unit_ids: list[str]) -> None:
@@ -3472,7 +3944,7 @@ def _build_hero_combat_unit_map(script_text: str) -> dict[str, list[str]]:
     for function in functions.values():
         add(
             _hero_tower_ids_in_condition(function),
-            _created_hero_unit_ids(function),
+            _created_hero_unit_ids(function, unit_creation_call_specs),
         )
 
         registrations: dict[str, dict[str, Any]] = {}
@@ -3501,7 +3973,12 @@ def _build_hero_combat_unit_map(script_text: str) -> dict[str, list[str]]:
             condition = functions.get(str(registration.get("condition", "")))
             base_unit_ids = _hero_tower_ids_in_condition(condition)
             for action_name in registration.get("actions", []):
-                add(base_unit_ids, _created_hero_unit_ids(functions.get(action_name)))
+                add(
+                    base_unit_ids,
+                    _created_hero_unit_ids(
+                        functions.get(action_name), unit_creation_call_specs
+                    ),
+                )
 
     return {key: value for key, value in result.items() if value}
 
@@ -3513,10 +3990,13 @@ def _merge_effective_ability_rows(
     """合并基础继承值、SLK 和 W3A，得到每个版本真实有效的对象字段。"""
 
     merged: dict[str, dict[str, str]] = {}
+    native = json.loads((ROOT / "tools" / "data" / "native-ability-defaults.json").read_text(encoding="utf-8"))
     for ability_id, custom_row in ability_data.items():
         base_code = custom_row.get("code", "")
         inherited = deepcopy(PLAYER_BASE_ABILITY_DEFAULTS.get(base_code, {}))
-        row = deepcopy(inherited)
+        native_row = native["abilities"].get(ability_id, {})
+        row = {key: value for key, value in native_row.items() if value not in {"", "-", "_"}}
+        row.update(inherited)
         row.update(custom_row)
         try:
             level_count = max(1, int(float(row.get("levels", "1"))))
@@ -3532,7 +4012,7 @@ def _merge_effective_ability_rows(
                 row.setdefault(f"{prefix}{level}", value)
 
         for field, changes in w3a_mods.get(ability_id, {}).items():
-            prefix = PLAYER_W3A_FIELD_PREFIX.get(field)
+            prefix = PLAYER_W3A_FIELD_PREFIX.get(field) or native["fieldPrefixes"].get(field)
             if not prefix:
                 continue
             for change in changes:
@@ -3913,6 +4393,12 @@ def _actual_tower_evidence(
             unit_catalog=unit_catalog,
             object_evidence_ids=object_evidence_ids,
         )
+        resolved_damage = script_rule_fields.get(skill_key, {}).get('_resolved_damage')
+        if resolved_damage:
+            fields['damage'] = resolved_damage
+            for field_key in list(fields):
+                if field_key.startswith('ability:') and field_key.endswith(':damage'):
+                    fields[field_key] = resolved_damage
         for detail_key, detail in (skill.get("comparison_detail_fields") or {}).items():
             detail_key = str(detail_key).strip()
             detail_value = _actual_value(detail)
@@ -4206,6 +4692,7 @@ def write_tower_database(
     classified_profiles: list[dict[str, Any]] | None = None,
     classified_evidence: list[dict[str, Any]] | None = None,
     map_version: str = "",
+    system_rules: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     output_root = Path(output_root)
     hero_dir = output_root / "hero_towers"
@@ -4220,6 +4707,7 @@ def write_tower_database(
         "hero_towers": [],
         "growth_towers": [],
         "classified_towers": [],
+        "system_rules": [],
     }
 
     for category, profiles, evidence_rows, directory, index_key in (
@@ -4257,6 +4745,27 @@ def write_tower_database(
                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 }
             )
+
+    rules_dir = output_root / "system_rules"
+    for rule in system_rules or []:
+        rule_id = str(rule.get("rule_id", "")).strip()
+        if not rule_id:
+            raise ValueError("系统规则缺少稳定标识")
+        rules_dir.mkdir(parents=True, exist_ok=True)
+        path = rules_dir / f"{rule_id}.json"
+        payload = {"schema_version": 1, "map_sha256": map_sha256, **rule}
+        path.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        index["system_rules"].append(
+            {
+                "rule_id": rule_id,
+                "name": rule.get("name") or rule_id,
+                "path": path.relative_to(output_root).as_posix(),
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            }
+        )
 
     index_path = output_root / "index.json"
     index_path.write_text(
@@ -4311,6 +4820,7 @@ def build_modules(
         else ""
     )
     script_rule_fields = extract_script_rule_fields(script_text)
+    system_rules = extract_fixed_hero_rules(script_text, ability_texts)
     unit_catalog["skill_mechanisms"] = extract_mechanisms(
         script_text, _jass_functions, split_arguments, _balanced_call_arguments,
         shared_functions={name for fields in script_rule_fields.values() for name in fields.get("_execution_functions", [])},
@@ -4568,6 +5078,7 @@ def build_modules(
         "hero_towers": actual_heroes,
         "growth_towers": actual_growth,
         "classified_towers": actual_classified,
+        "system_rules": system_rules,
     }
     (output_root / "comparison_evidence.json").write_text(
         json.dumps(comparison_evidence, ensure_ascii=False, indent=2) + "\n",
@@ -4583,6 +5094,7 @@ def build_modules(
         structured_classified,
         actual_classified,
         map_version,
+        system_rules,
     )
     report.update(database_report)
     return report

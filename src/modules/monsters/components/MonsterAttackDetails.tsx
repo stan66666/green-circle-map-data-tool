@@ -7,9 +7,11 @@ function value(value: string): string {
 export function MonsterAttackDetails({
   forms,
   showExtendedDetails = true,
+  showCollapsedDetails = false,
 }: {
   forms: MonsterAttackForm[];
   showExtendedDetails?: boolean;
+  showCollapsedDetails?: boolean;
 }) {
   if (forms.length === 0) return <span className="monster-unknown">无普通攻击数据</span>;
   return (
@@ -25,6 +27,14 @@ export function MonsterAttackDetails({
           {showExtendedDetails && form.enabledState && form.enabledState !== '地图未直接标明' && <small>{form.enabledState}</small>}
           {form.operationalStatus === 'invalid' && form.operationalStatusText && <small className="monster-attack-invalid">{form.operationalStatusText}</small>}
           {showExtendedDetails && form.notes && <small>{form.notes}</small>}
+          {!showExtendedDetails && showCollapsedDetails && (
+            <details className="monster-attack-more">
+              <summary>更多规则</summary>
+              <small>{`攻击目标 ${value(form.targetText)}${form.weaponType ? ` · ${form.weaponType}` : ''}`}</small>
+              {form.enabledState && form.enabledState !== '地图未直接标明' && <small>{form.enabledState}</small>}
+              {form.notes && <small>{form.notes}</small>}
+            </details>
+          )}
         </div>
       ))}
     </div>

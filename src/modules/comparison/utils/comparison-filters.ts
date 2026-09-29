@@ -1,7 +1,9 @@
 import type { CommonFactDomainChange, CommonFactDomainGroup, PlayerChangeDirection } from '../types/comparison.js';
+import type { ChangeAssessment } from './change-assessment.js';
 
-export type ChangeFilter = 'all' | 'buff' | 'nerf' | 'structural' | 'content' | 'monsters' | 'pets' | 'review';
+export type ChangeFilter = 'all' | 'buff' | 'nerf' | 'structural' | 'content' | 'monsters' | 'pets' | 'review' | 'supplement';
 export interface FilterableChange {
+  assessment?: ChangeAssessment;
   field: string;
   skillName?: string | null;
   subjectName?: string;
@@ -10,7 +12,9 @@ export interface FilterableChange {
 }
 
 export function matchesChange(change: FilterableChange, scope: ChangeFilter): boolean {
-  if (scope === 'review') return change.kind === 'uncertain';
+  if (scope === 'supplement') return change.assessment === 'data_supplement';
+  if (scope === 'review') return change.assessment ? change.assessment === 'needs_review' : change.kind === 'uncertain';
+  if (change.assessment && change.assessment !== 'confirmed_change' && ['buff', 'nerf', 'structural', 'content'].includes(scope)) return false;
   if (scope === 'buff' || scope === 'nerf') return change.kind !== 'uncertain' && (change.direction === scope || change.direction === 'mixed');
   if (scope === 'structural') return change.kind === 'added' || change.kind === 'removed';
   if (scope === 'content') return change.kind !== 'uncertain' && (change.kind ?? 'modified') === 'modified' && (!change.direction || change.direction === 'neutral');

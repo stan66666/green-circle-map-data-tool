@@ -37,3 +37,7 @@
     grid-column: 1 / -1;
   }
 }
+.comparison-readable-value { min-width: 0; font-weight: 400; line-height: 1.6; }
+.comparison-readable-value p { margin: 0 0 5px; }
+.comparison-readable-value summary { cursor: pointer; font-size: 11px; opacity: .8; }
+.comparison-readable-value details > div { margin-top: 6px; border-left: 2px solid currentColor; padding-left: 8px; }

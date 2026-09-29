@@ -25,12 +25,14 @@ function TowerBody({ tower }: { tower: ClassifiedTower }) {
     <div className="classified-tower-body">
       {tower.bodyLevels.map((level) => (
         <div className="classified-tower-level" key={`${tower.key}:${level.level}`}>
-          <strong>{level.level}</strong>
-          <span data-fact="attack"><small>攻击</small>{level.attack}</span>
-          <span data-fact="attack-type"><small>类型</small>{level.attackType}</span>
-          <span data-fact="interval"><small>间隔</small>{level.attackInterval}</span>
-          <span data-fact="range"><small>范围</small>{level.range}</span>
-          {level.cost !== '未找到' && <span data-fact="cost"><small>费用</small>{level.cost}</span>}
+          <header><strong>{level.level}</strong><small>等级档案</small></header>
+          <div className="classified-level-facts">
+            <span data-fact="attack"><small>攻击</small><b>{level.attack}</b></span>
+            <span data-fact="attack-type"><small>攻击类型</small><b>{level.attackType}</b></span>
+            <span data-fact="interval"><small>攻击间隔</small><b>{level.attackInterval}</b></span>
+            <span data-fact="range"><small>攻击范围</small><b>{level.range}</b></span>
+            {level.cost !== '未找到' && <span data-fact="cost"><small>建造费用</small><b>{level.cost}</b></span>}
+          </div>
         </div>
       ))}
     </div>

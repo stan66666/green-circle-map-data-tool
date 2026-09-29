@@ -1,0 +1,126 @@
+/* Directory cards identify an entity; properties remain in the detail dialog. */
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-growth .tower-model-card-structured {
+  height: 136px !important;
+  min-height: 136px !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-growth .tower-model-record-directory {
+  display: grid !important;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: 150px minmax(0, 1fr) !important;
+  align-items: center;
+  gap: 14px;
+  padding-right: 24px;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-art {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-image {
+  width: min(136px, 100%) !important;
+  height: 118px !important;
+  max-height: 118px !important;
+  object-fit: contain !important;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-name {
+  display: block !important;
+  min-width: 0;
+  margin: 0 !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured {
+  background: linear-gradient(90deg, #203d45, #142930 42%, #102228) !important;
+  box-shadow: inset 4px 0 #649f9f, inset 0 1px #50757b, 0 7px 16px rgb(0 0 0 / 18%) !important;
+}
+
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-art {
+  background: radial-gradient(ellipse at 47% 85%, rgb(114 200 192 / 24%), transparent 64%),
+    repeating-linear-gradient(0deg, transparent 0 18px, rgb(134 208 202 / 5%) 18px 19px) !important;
+}
+
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-name {
+  color: #e8f7f3 !important;
+}
+
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured:is(:hover, :focus-visible, [data-selected='true']) {
+  box-shadow: inset 5px 0 #9be1d9, inset 0 1px #7caeac, 0 11px 20px rgb(0 0 0 / 28%) !important;
+}
+
+html[data-theme='anime'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured {
+  background: url('../../assets/theme/fantasy/patterns/paper-fiber.svg') center / 72px 72px repeat, #f5eddb !important;
+  box-shadow: inset 5px 0 #819b78, inset 0 0 0 4px #faf4e8, 0 8px 18px rgb(78 57 29 / 14%) !important;
+}
+
+html[data-theme='anime'] .app-shell.app-shell .tower-page-growth .tower-model-record-directory {
+  grid-template-columns: 160px minmax(0, 1fr) !important;
+}
+
+html[data-theme='anime'] .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-art {
+  background: radial-gradient(ellipse at 50% 84%, rgb(89 132 95 / 16%), transparent 66%) !important;
+}
+
+html[data-theme='anime'] .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-name {
+  color: #284938 !important;
+}
+
+html[data-theme='anime'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured:is(:hover, :focus-visible, [data-selected='true']) {
+  box-shadow: inset 6px 0 #43795e, inset 0 0 0 4px #faf4e8, 0 12px 23px rgb(78 57 29 / 23%) !important;
+}
+
+/* Heroes are a portrait collection, distinct from the horizontal growth index. */
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-hero .tower-model-card-hero {
+  height: 230px !important;
+  grid-template-rows: minmax(0, 1fr) 44px !important;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-hero .tower-hero-stage {
+  min-height: 0;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-hero .tower-model-card-hero .tower-model-footer {
+  display: flex !important;
+  min-height: 44px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 5px 10px !important;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-hero .tower-model-card-hero .tower-model-name {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  text-align: center !important;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-hero-stage {
+  background: radial-gradient(ellipse at 50% 86%, rgb(99 181 177 / 26%), transparent 62%),
+    linear-gradient(150deg, #1c3740, #101e26) !important;
+}
+
+html[data-theme='anime'] .app-shell.app-shell .tower-page-hero .tower-hero-stage {
+  background: url('../../assets/theme/fantasy/ornaments/codex-compass.svg') center / 170px 170px no-repeat,
+    radial-gradient(ellipse at 50% 85%, #e1d1ae, transparent 68%), #f3ebd9 !important;
+}
+
+@media (max-width: 760px) {
+  html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-growth .tower-model-record-directory {
+    grid-template-columns: 120px minmax(0, 1fr) !important;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "excludedAbilityCodes": ["AInv", "Awan"],
+  "excludedAbilityIds": ["AInv", "Aion", "Aihn", "Awan"],
+  "reason": "物品栏和游荡属于底层单位配置，不代表波次怪物或宝宝可由玩家携带物品、操作控制。"
+}

@@ -1,0 +1,241 @@
+/* Theme finish: preserve the existing layout and data, deepen only its surfaces and states. */
+
+/* Sidebar: one continuous index, with the current item visibly anchored. */
+html[data-theme='technology'] .app-shell.app-shell .sidebar .brand {
+  background-image: linear-gradient(90deg, rgb(126 210 205 / 13%), transparent 76%) !important;
+  box-shadow: inset 0 -3px #173840, inset 0 -4px #477c80 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .primary-nav {
+  background: linear-gradient(180deg, rgb(102 179 183 / 12%), transparent 48px) left 8px top 6px / 2px 54px no-repeat;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-button:hover:not(.is-active) {
+  background: linear-gradient(90deg, rgb(106 197 196 / 18%), transparent 88%) !important;
+  box-shadow: inset 2px 0 #5a9d9f !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-button.is-active {
+  background: linear-gradient(90deg, #2b5960, #18363d 74%, #10272f) !important;
+  box-shadow: inset 5px 0 #a1e6dd, inset 0 1px #75aba9, inset 0 -1px #386973, 0 3px 10px rgb(0 0 0 / 18%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .sidebar .nav-section-secondary {
+  border-top: 1px solid #456b70;
+  background: url('../../assets/theme/tech/dividers/signal-rule.svg') right 8px center / 86px 7px no-repeat !important;
+}
+html[data-theme='anime'] .app-shell.app-shell .sidebar .brand {
+  box-shadow: inset 0 -2px #bca16d, inset 0 -4px #40624e !important;
+}
+html[data-theme='anime'] .app-shell.app-shell .sidebar .primary-nav {
+  background: linear-gradient(180deg, rgb(192 164 103 / 23%), transparent 46px) left 8px top 6px / 1px 49px no-repeat;
+}
+html[data-theme='anime'] .app-shell.app-shell .sidebar .nav-button:hover:not(.is-active) {
+  background: linear-gradient(90deg, rgb(175 155 103 / 20%), transparent 90%) !important;
+  box-shadow: inset 2px 0 #a99161 !important;
+}
+html[data-theme='anime'] .app-shell.app-shell .sidebar .nav-button.is-active {
+  background: linear-gradient(90deg, #52795a, #335945 76%, #294837) !important;
+  box-shadow: inset 5px 0 #e2ca93, inset 0 1px #8fa17d, inset 0 -1px #94a27b, 0 3px 9px rgb(15 29 22 / 15%) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell .sidebar .nav-section-secondary {
+  border-top: 1px solid #9eab83;
+  background: url('../../assets/theme/fantasy/dividers/chapter-rule.svg') right 7px center / 88px 7px no-repeat !important;
+}
+
+/* Cover, module index, current library and version appendix. */
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-cover {
+  box-shadow: inset 0 1px #8bbdbd, inset 0 -5px #0c2028, inset 6px 0 #84d0c9, 0 16px 27px rgb(0 0 0 / 22%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-cover-copy h1 {
+  text-shadow: 0 2px 12px rgb(89 184 182 / 24%);
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-section-heading {
+  background-image: url('../../assets/theme/tech/dividers/signal-rule.svg'), linear-gradient(90deg, #254b53 0, #183038 54%, transparent) !important;
+  background-size: 205px 10px, 100% 100% !important;
+  box-shadow: inset 3px 0 #82c5c1, inset 0 1px #446d71 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module {
+  background: url('../../assets/theme/tech/module/data-rack.svg') right 10px center / 122px 62px no-repeat,
+    linear-gradient(90deg, rgb(var(--entry-rgb) / 23%), transparent 44%),
+    linear-gradient(140deg, #1c3740, #0d2028 78%) !important;
+  box-shadow: inset 0 1px rgb(209 251 248 / 24%), inset 0 -4px #091b22, inset -1px 0 rgb(var(--entry-rgb) / 42%), 0 8px 17px rgb(0 0 0 / 24%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module-copy strong {
+  font-weight: 650 !important;
+  letter-spacing: .025em !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module-copy small {
+  font-weight: 500 !important;
+  letter-spacing: .045em !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important; left: 10px !important; right: auto !important; bottom: auto !important;
+  width: 61px !important; height: 3px !important;
+  background: linear-gradient(90deg, rgb(var(--entry-rgb)), rgb(var(--entry-rgb)) 56%, transparent 56% 67%, rgb(var(--entry-rgb) / 55%) 67% 81%, transparent 81%) !important;
+  transform: none !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  right: 11px !important; bottom: 10px !important; left: auto !important; top: auto !important;
+  width: 13px !important; height: 13px !important;
+  border: 1px solid rgb(var(--entry-rgb) / 75%) !important;
+  border-radius: 0 !important;
+  background: linear-gradient(135deg, transparent 44%, rgb(var(--entry-rgb) / 55%) 45% 55%, transparent 56%) !important;
+  box-shadow: inset 0 0 0 2px #112831 !important;
+  opacity: .7 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module:is(:hover, :focus-visible) {
+  transform: translateY(-2px) !important;
+  box-shadow: inset 6px 0 rgb(var(--entry-rgb)), inset 0 1px rgb(212 255 251 / 35%), 0 14px 24px rgb(0 0 0 / 31%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module:is(:hover, :focus-visible)::after {
+  opacity: 1 !important;
+  background: rgb(var(--entry-rgb) / 55%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module[data-module='hero-towers'] .archive-module-icon { clip-path: polygon(0 0, 84% 0, 100% 17%, 100% 100%, 0 100%) !important; }
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module[data-module='classified-towers'] .archive-module-icon { clip-path: polygon(0 0, 100% 0, 100% 82%, 83% 100%, 0 100%) !important; }
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module[data-module='monsters'] .archive-module-icon { clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%, 0 17%) !important; }
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module[data-module='pets'] .archive-module-icon { clip-path: polygon(0 0, 100% 0, 100% 77%, 77% 100%, 0 100%) !important; }
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-module[data-module='comparison'] .archive-module-icon { clip-path: polygon(0 0, 76% 0, 100% 24%, 100% 100%, 24% 100%, 0 76%) !important; }
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-latest {
+  box-shadow: inset 0 1px #8abfbd, inset 5px 0 #8bd1c9, inset 0 -4px #0a1e26, 0 14px 28px rgb(0 0 0 / 28%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-latest .archive-section-heading {
+  background: url('../../assets/theme/tech/module/data-rack.svg') right 14px center / 90px 45px no-repeat, linear-gradient(90deg, #28545b, #17353d 74%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-current-version {
+  background: linear-gradient(90deg, rgb(102 190 188 / 13%), transparent 80%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-counts {
+  background: linear-gradient(90deg, transparent 0 98%, rgb(113 190 187 / 22%) 98% 100%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell.route-home .archive-versions .archive-section-heading {
+  background: url('../../assets/theme/tech/module/data-rack.svg') right 19px center / 110px 54px no-repeat, linear-gradient(90deg, #244650, #122931 75%) !important;
+}
+
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-cover {
+  box-shadow: inset 0 0 0 6px #f7eedb, inset 0 0 0 7px #aa9161, inset 7px 0 #826b42, 0 17px 29px rgb(68 52 30 / 19%) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-section-heading {
+  background-image: url('../../assets/theme/fantasy/dividers/chapter-rule.svg'), linear-gradient(90deg, #e7d8b9 0, #f5ecdc 55%, transparent) !important;
+  background-size: 265px 11px, 100% 100% !important;
+  box-shadow: inset 3px 0 #a88b55, inset 0 1px #fff8e9 !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module {
+  background: url('../../assets/theme/fantasy/ornaments/folio-corner.svg') right 3px top 2px / 74px 49px no-repeat,
+    url('../../assets/theme/fantasy/patterns/paper-fiber.svg') center / 72px 72px repeat,
+    linear-gradient(110deg, #fffaf0, #ece2cc) !important;
+  box-shadow: inset 0 1px #fffefa, inset 0 -4px #e4d5b5, inset 4px 0 var(--entry-accent), 0 9px 17px rgb(73 55 31 / 17%) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module-copy strong {
+  font-weight: 600 !important;
+  letter-spacing: .075em !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module-copy small {
+  font-weight: 400 !important;
+  letter-spacing: .035em !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important; right: 17px !important; bottom: auto !important; left: auto !important;
+  width: 19px !important; height: 27px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--entry-accent) !important;
+  opacity: .72 !important;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 73%, 0 100%) !important;
+  transform: none !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  left: 18px !important; bottom: 7px !important; right: auto !important; top: auto !important;
+  width: 74px !important; height: 2px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(90deg, var(--entry-accent), transparent) !important;
+  box-shadow: none !important;
+  opacity: .58 !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module:is(:hover, :focus-visible) {
+  transform: translateY(-2px) !important;
+  box-shadow: inset 0 1px #fffefa, inset 0 -4px #d1bd95, inset 6px 0 var(--entry-accent), 0 13px 23px rgb(73 55 31 / 23%) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module:is(:hover, :focus-visible)::before { opacity: 1 !important; }
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module[data-module='hero-towers'] .archive-module-icon { border-radius: 42% 42% 7px 7px !important; }
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module[data-module='classified-towers'] .archive-module-icon { clip-path: polygon(50% 0, 96% 25%, 96% 76%, 50% 100%, 4% 76%, 4% 25%) !important; }
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module[data-module='monsters'] .archive-module-icon { border-radius: 8px 8px 45% 45% !important; }
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module[data-module='pets'] .archive-module-icon { border-radius: 45% 45% 28% 28% !important; }
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-module[data-module='comparison'] .archive-module-icon { clip-path: polygon(0 18%, 18% 0, 82% 0, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0 82%) !important; }
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-latest {
+  background: url('../../assets/theme/fantasy/ornaments/folio-corner.svg') right 7px top 8px / 118px 79px no-repeat,
+    url('../../assets/theme/fantasy/patterns/paper-fiber.svg') center / 72px 72px repeat, #f8f2e5 !important;
+  box-shadow: inset 0 1px #fffefa, inset 0 -5px #dfcfad, inset 5px 0 #8e7850, 0 14px 25px rgb(76 54 29 / 19%) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-latest .archive-section-heading {
+  background: url('../../assets/theme/fantasy/dividers/chapter-rule.svg') left bottom / 230px 10px no-repeat, linear-gradient(90deg, #eadcbe, #f5ecda 82%) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-current-version {
+  background: linear-gradient(90deg, rgb(184 152 85 / 10%), transparent 85%) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell.route-home .archive-versions .archive-section-heading {
+  background: url('../../assets/theme/fantasy/ornaments/folio-corner.svg') right 11px top 0 / 84px 56px no-repeat,
+    url('../../assets/theme/fantasy/dividers/chapter-rule.svg') left bottom / 280px 10px no-repeat,
+    linear-gradient(90deg, #eadbbc, #f6eedf 80%) !important;
+}
+
+/* Growth cards stay horizontal records; hero cards stay portrait exhibits. */
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured {
+  background: url('../../assets/theme/tech/module/data-rack.svg') right 13px center / 123px 65px no-repeat,
+    linear-gradient(90deg, #21424a, #10232b 54%, #0d2028) !important;
+  box-shadow: inset 5px 0 #8bcfc8, inset 0 1px #6ca4a5, inset 0 -2px #1e4750, 0 9px 17px rgb(0 0 0 / 23%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-art {
+  background: url('../../assets/theme/tech/ambience/system-orbit.svg') center / 140px 110px no-repeat,
+    radial-gradient(ellipse at 48% 78%, rgb(129 209 202 / 24%), transparent 65%) !important;
+  box-shadow: inset -1px 0 #406a70 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured:is(:hover, :focus-visible, [data-selected='true']) {
+  box-shadow: inset 7px 0 #b1ede5, inset 0 1px #9acccb, 0 14px 23px rgb(0 0 0 / 30%) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured {
+  background: url('../../assets/theme/fantasy/ornaments/folio-corner.svg') right 4px top 2px / 111px 74px no-repeat,
+    url('../../assets/theme/fantasy/patterns/paper-fiber.svg') center / 72px 72px repeat,
+    linear-gradient(90deg, #fcf7e9, #efe4ce) !important;
+  box-shadow: inset 5px 0 #719075, inset 0 0 0 3px #faf3e5, inset 0 -3px #d9c9a9, 0 9px 18px rgb(73 54 31 / 17%) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-art {
+  background: url('../../assets/theme/fantasy/ornaments/codex-compass.svg') center / 143px 110px no-repeat,
+    radial-gradient(ellipse at 50% 82%, rgb(157 134 86 / 17%), transparent 66%) !important;
+  box-shadow: inset -1px 0 #c9b486 !important;
+}
+html[data-theme='anime'] .app-shell.app-shell .tower-page-growth .tower-model-card-structured:is(:hover, :focus-visible, [data-selected='true']) {
+  box-shadow: inset 7px 0 #4e7e62, inset 0 0 0 3px #faf3e5, inset 0 -3px #d5bf95, 0 13px 22px rgb(73 54 31 / 24%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-hero-stage {
+  background: url('../../assets/theme/tech/ambience/system-orbit.svg') center / 238px 184px no-repeat,
+    radial-gradient(ellipse at 50% 83%, rgb(99 181 177 / 31%), transparent 60%),
+    linear-gradient(130deg, #1d3c45, #101e26) !important;
+  box-shadow: inset 0 -1px #77aaab, inset 0 0 0 5px rgb(101 167 169 / 8%) !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-page-hero .tower-model-footer {
+  background: linear-gradient(90deg, #22444c, #142a32 82%) !important;
+  border-top: 2px solid #91c7c4 !important;
+  box-shadow: inset 0 4px rgb(79 143 147 / 16%) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell .tower-page-hero .tower-hero-stage {
+  background: url('../../assets/theme/fantasy/ornaments/codex-compass.svg') center / 196px 196px no-repeat,
+    url('../../assets/theme/fantasy/patterns/paper-fiber.svg') center / 72px 72px repeat,
+    radial-gradient(ellipse at 50% 86%, #dac79f, transparent 70%), #f3e9d5 !important;
+  box-shadow: inset 0 0 0 6px rgb(246 238 219 / 72%), inset 0 0 0 7px rgb(167 141 87 / 28%), inset 0 -2px #ae9869 !important;
+}
+html[data-theme='anime'] .app-shell.app-shell .tower-page-hero .tower-model-footer {
+  background: linear-gradient(90deg, #e9dabc, #f9f2e2 24% 76%, #e9dabc) !important;
+  border-top: 2px solid #aa8d55 !important;
+  box-shadow: inset 0 1px #fffaf0, inset 0 -3px #e2d3b4 !important;
+}

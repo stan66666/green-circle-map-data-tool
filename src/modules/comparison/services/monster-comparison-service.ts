@@ -4,10 +4,14 @@ import type {
   MonsterFieldChange,
   PlayerMonsterComparison,
 } from '../types/comparison.js';
+import { monsterModelLabel } from '@/modules/monsters/services/monster-model-label.js';
+import { assessDataChange } from '../utils/change-assessment.js';
+import { isMonsterGameplayAbility } from '@/modules/monsters/services/monster-ability-visibility.js';
 
 interface ComparableAttack {
   slot: number;
   damage: string;
+  fields: Record<string, string>;
 }
 
 interface ComparableAppearance {
@@ -36,6 +40,8 @@ interface ComparableCaptureSkill {
 interface ComparableMonster {
   internalId: string;
   name: string;
+  modelPath: string;
+  sameNameCount: number;
   isSpecialMonster: boolean;
   level: string;
   health: string;
@@ -45,7 +51,7 @@ interface ComparableMonster {
   attacks: Map<number, ComparableAttack>;
   waves: Set<number>;
   appearances: Map<string, ComparableAppearance>;
-  retainedAbilities: Map<string, ComparableAbility>;
+  scopedAbilities: Map<string, ComparableAbility>;
   conditionalCaptureSkills: Map<string, ComparableCaptureSkill>;
   internalVariants: Map<string, ComparableMonster>;
   dataScopes: Set<MonsterDataScope>;
@@ -80,28 +86,39 @@ function attacks(value: unknown): Map<number, ComparableAttack> {
     const item = record(raw);
     const slot = positiveInteger(item?.slot);
     if (!item || slot === null) continue;
-    result.set(slot, { slot, damage: stringValue(item.damage) });
+    result.set(slot, { slot, damage: stringValue(item.damage), fields: Object.fromEntries(
+      ['interval', 'attackType', 'range', 'targetText', 'weaponType', 'enabledState']
+        .map(key => [key, stringValue(item[key])]),
+    ) });
   }
   return result;
 }
 
-function abilityDetail(value: Record<string, unknown>): string {
-  return stringValue(value.actualEffectText)
+function abilityDetail(value: Record<string, unknown>, includeScript = true): string {
+  const effect = stringValue(value.actualEffectText)
     || stringValue(value.description)
     || '技能效果需要核对';
+  const labels: Record<string, string> = { cooldownText: '冷却', rangeText: '施法范围', areaText: '作用范围', durationText: '持续时间', targetText: '目标', nativeDamageTypeText: '伤害类型' };
+  const details = Object.entries(labels).flatMap(([key, label]) => stringValue(value[key]) ? [`${label}：${stringValue(value[key])}`] : []);
+  const damage = includeScript && Array.isArray(value.scriptDamageEffects) ? value.scriptDamageEffects.flatMap(raw => {
+    const row = record(raw);
+    return row ? [['condition', '条件'], ['formula', '追加伤害'], ['areaText', '范围'], ['delayText', '延迟'], ['centerText', '中心'], ['attackType', '攻击类型'], ['damageType', '护甲结算'], ['scalingText', '计算说明']]
+      .flatMap(([key, label]) => stringValue(row[key]) ? [`${label}：${stringValue(row[key])}`] : []) : [];
+  }) : [];
+  return [effect, ...details, ...damage].join('；');
 }
 
-function abilities(value: unknown): Map<string, ComparableAbility> {
+function abilities(value: unknown, includeScript = false): Map<string, ComparableAbility> {
   const result = new Map<string, ComparableAbility>();
   if (!Array.isArray(value)) return result;
   for (const raw of value) {
     const item = record(raw);
     const abilityId = stringValue(item?.abilityId);
-    if (!item || !abilityId) continue;
+    if (!item || !abilityId || !isMonsterGameplayAbility(item)) continue;
     result.set(abilityId, {
       abilityId,
       name: stringValue(item.name) || '技能名称未找到',
-      detail: abilityDetail(item),
+      detail: abilityDetail(item, includeScript),
     });
   }
   return result;
@@ -109,15 +126,14 @@ function abilities(value: unknown): Map<string, ComparableAbility> {
 
 function signature(monster: ComparableMonster): string {
   return JSON.stringify({
+    level: monster.level,
+    moveSpeed: monster.moveSpeed,
     health: monster.health,
     armorType: monster.armorType,
     armorValue: monster.armorValue,
     attacks: [...monster.attacks.values()]
       .sort((left, right) => left.slot - right.slot)
-      .map((attack) => [attack.slot, attack.damage]),
-    retainedAbilities: [...monster.retainedAbilities.values()]
-      .sort((left, right) => left.abilityId.localeCompare(right.abilityId))
-      .map((ability) => [ability.abilityId, ability.name, ability.detail]),
+      .map((attack) => [attack.slot, attack.damage, attack.fields]),
   });
 }
 
@@ -214,6 +230,8 @@ function addMonster(
   const candidate: ComparableMonster = {
     internalId,
     name: stringValue(item.name) || '中文名称未找到',
+    modelPath: stringValue(item.modelPath),
+    sameNameCount: 1,
     isSpecialMonster: item.isSpecialMonster === true,
     level: stringValue(item.level),
     health: stringValue(item.health),
@@ -223,7 +241,8 @@ function addMonster(
     attacks: attacks(item.attackForms),
     waves: new Set(waveNumbers),
     appearances: new Map(),
-    retainedAbilities: abilities(item.retainedAbilities),
+    scopedAbilities: new Map([...abilities(item.retainedAbilities, true)]
+      .map(([id, ability]) => [`${scope}:${id}`, { ...ability, name: `${scope} · ${ability.name}` }])),
     conditionalCaptureSkills: new Map(),
     internalVariants: new Map(),
     dataScopes: new Set([scope]),
@@ -239,11 +258,25 @@ function addMonster(
   if (signature(existing) !== signature(candidate)) {
     throw new Error(`同一怪物身份“${candidate.name}”存在互相冲突的数值`);
   }
+  if (existing.dataScopes.has(scope)) {
+    const previousIds = [...existing.scopedAbilities.keys()].filter(key => key.startsWith(`${scope}:`)).sort();
+    const currentIds = [...candidate.scopedAbilities.keys()].sort();
+    if (JSON.stringify(previousIds) !== JSON.stringify(currentIds)) {
+      throw new Error(`同一场景“${scope}”中的怪物“${candidate.name}”技能列表不一致`);
+    }
+  }
   for (const waveNumber of waveNumbers) existing.waves.add(waveNumber);
   for (const [key, appearance] of candidate.appearances) {
     existing.appearances.set(key, appearance);
   }
   existing.dataScopes.add(scope);
+  for (const [key, ability] of candidate.scopedAbilities) {
+    const previous = existing.scopedAbilities.get(key);
+    if (previous && previous.detail !== ability.detail) {
+      throw new Error(`同一场景的技能“${ability.name}”存在互相冲突的数值`);
+    }
+    existing.scopedAbilities.set(key, ability);
+  }
 }
 
 function roleLabel(value: string): string {
@@ -323,6 +356,13 @@ function monsterIndex(value: unknown): Map<string, ComparableMonster> {
     }
   }
   addConditionalCaptureSkills(result, root.captureRules);
+  const nameCounts = new Map<string, number>();
+  for (const monster of result.values()) {
+    nameCounts.set(monster.name, (nameCounts.get(monster.name) ?? 0) + 1);
+  }
+  for (const monster of result.values()) {
+    monster.sameNameCount = nameCounts.get(monster.name) ?? 1;
+  }
   return result;
 }
 
@@ -395,6 +435,7 @@ function addChange(
     oldValue: displayed(oldValue),
     newValue: displayed(newValue),
     ...(kind ? { kind } : {}),
+    ...(assessDataChange(oldValue, newValue) === 'confirmed_change' ? {} : { assessment: assessDataChange(oldValue, newValue) }),
   });
 }
 
@@ -477,34 +518,19 @@ function compareAppearances(
   }
 }
 
-function retainedAbilityText(value: ComparableAbility): string {
-  return `随怪物单位固定自带；${value.detail}`;
+function captureTargetText(monster: ComparableMonster): string {
+  const waves = [...monster.waves].sort((left, right) => left - right);
+  const model = monster.sameNameCount > 1
+    ? monsterModelLabel(monster.modelPath)
+    : '';
+  const waveText = waves.length > 0
+    ? `${waves.map((wave) => `第${wave}波`).join('、')}${model ? '' : '的'}`
+    : '';
+  const modelText = model ? `使用${model}的` : '';
+  return `适用目标：${waveText}${modelText}“${monster.name}”。`;
 }
 
-function compareRetainedAbilities(
-  changes: MonsterFieldChange[],
-  baseline: ComparableMonster,
-  current: ComparableMonster,
-): void {
-  const ids = [...new Set([
-    ...baseline.retainedAbilities.keys(),
-    ...current.retainedAbilities.keys(),
-  ])].sort();
-  for (const id of ids) {
-    const oldAbility = baseline.retainedAbilities.get(id);
-    const newAbility = current.retainedAbilities.get(id);
-    const name = newAbility?.name || oldAbility?.name || '技能名称未找到';
-    addChange(
-      changes,
-      `原生自带技能 · ${name}`,
-      oldAbility ? retainedAbilityText(oldAbility) : '未固定自带',
-      newAbility ? retainedAbilityText(newAbility) : '未固定自带',
-      oldAbility ? (newAbility ? 'modified' : 'removed') : 'added',
-    );
-  }
-}
-
-function captureSkillText(value: ComparableCaptureSkill): string {
+function captureSkillText(value: ComparableCaptureSkill, monster: ComparableMonster): string {
   const details = [...value.roleDetails.entries()]
     .sort(([left], [right]) => left.localeCompare(right, 'zh-CN'));
   const effectTexts = [...new Set(details
@@ -518,7 +544,11 @@ function captureSkillText(value: ComparableCaptureSkill): string {
       : '';
     return `${role}：${[chance, distinct, roleEffect].filter(Boolean).join('；')}`;
   });
-  return [...(effectTexts.length === 1 ? effectTexts : []), ...roleTexts].join('；') + '。';
+  return [
+    captureTargetText(monster),
+    ...effectTexts.map((effect) => `${effect}。`),
+    ...roleTexts.map((role) => `${role}。`),
+  ].join('');
 }
 
 function compareConditionalCaptureSkills(
@@ -537,8 +567,8 @@ function compareConditionalCaptureSkills(
     addChange(
       changes,
       `驯化额外技能 · ${name}`,
-      oldSkill ? captureSkillText(oldSkill) : '没有该额外技能判定',
-      newSkill ? captureSkillText(newSkill) : '没有该额外技能判定',
+      oldSkill ? captureSkillText(oldSkill, baseline) : '没有该额外技能判定',
+      newSkill ? captureSkillText(newSkill, current) : '没有该额外技能判定',
       oldSkill ? (newSkill ? 'modified' : 'removed') : 'added',
     );
   }
@@ -550,7 +580,11 @@ function variantText(value: ComparableMonster): string {
     .map((appearance) => `第${appearance.waveNumber}波 ${chanceText(appearance)}`);
   const damage = [...value.attacks.values()]
     .sort((left, right) => left.slot - right.slot)
-    .map((attack) => `攻击方式${attackNumbers[attack.slot] ?? attack.slot} ${attack.damage}`);
+    .map((attack) => {
+      const labels: Record<string, string> = { interval: '间隔', attackType: '类型', range: '范围', targetText: '目标', weaponType: '武器类型', enabledState: '启用状态' };
+      const details = Object.entries(attack.fields).filter(([, value]) => value).map(([key, value]) => `${labels[key] ?? key} ${value}`);
+      return [`攻击方式${attackNumbers[attack.slot] ?? attack.slot} ${attack.damage}`, ...details].join('，');
+    });
   return [...appearances, ...damage].join('，') || '存在同名内部分支';
 }
 
@@ -567,6 +601,8 @@ function compareMonster(
 ): Omit<PlayerMonsterComparison, 'key'> {
   const changes: MonsterFieldChange[] = [];
   addChange(changes, '名称', baseline.name, current.name);
+  addChange(changes, '等级', baseline.level, current.level);
+  addChange(changes, '移动速度', baseline.moveSpeed, current.moveSpeed);
   addChange(changes, '生命', baseline.health, current.health);
   addChange(changes, '护甲类型', baseline.armorType, current.armorType);
   addChange(changes, '护甲值', baseline.armorValue, current.armorValue);
@@ -588,9 +624,19 @@ function compareMonster(
       baseline.attacks.get(slot)?.damage ?? '',
       current.attacks.get(slot)?.damage ?? '',
     );
+    const labels: Record<string, string> = { interval: '攻击间隔', attackType: '攻击类型', range: '攻击范围', targetText: '攻击目标', weaponType: '武器类型', enabledState: '启用状态' };
+    for (const [key, label] of Object.entries(labels)) {
+      addChange(changes, `攻击方式${attackNumbers[slot] ?? slot} · ${label}`,
+        baseline.attacks.get(slot)?.fields[key] ?? '', current.attacks.get(slot)?.fields[key] ?? '');
+    }
   }
   compareAppearances(changes, baseline, current);
-  compareRetainedAbilities(changes, baseline, current);
+  for (const key of new Set([...baseline.scopedAbilities.keys(), ...current.scopedAbilities.keys()])) {
+    const before = baseline.scopedAbilities.get(key), after = current.scopedAbilities.get(key);
+    addChange(changes, `${after?.name || before?.name}`,
+      before?.detail || '未携带该技能', after?.detail || '未携带该技能',
+      before ? (after ? 'modified' : 'removed') : 'added');
+  }
   compareConditionalCaptureSkills(changes, baseline, current);
   addChange(
     changes,
@@ -635,13 +681,62 @@ export function buildMonsterComparisonReport(
     currentRepository,
   );
   const allIds = [...new Set([...baseline.keys(), ...current.keys()])].sort();
-  const compared = allIds.map((internalId, identityIndex) => {
+  const compared: PlayerMonsterComparison[] = allIds.map((internalId, identityIndex) => {
     const oldMonster = baseline.get(internalId);
     const newMonster = current.get(internalId);
     if (!oldMonster) return { key: `monster-${identityIndex + 1}`, ...oneSidedMonster(newMonster!, 'added') };
     if (!newMonster) return { key: `monster-${identityIndex + 1}`, ...oneSidedMonster(oldMonster, 'removed') };
     return { key: `monster-${identityIndex + 1}`, ...compareMonster(oldMonster, newMonster) };
   });
+  for (const [role, label] of [['beastmaster', '兽王宝宝'], ['fumo', '伏魔宝宝']] as const) {
+    const rules = [baselineRepository, currentRepository].map(repository => record(record(record(repository)?.captureRules)?.[role]));
+    const additionalRollText = (rule: Record<string, unknown> | null): string => {
+      if (!Array.isArray(rule?.additionalRandomSkillRolls) || rule.additionalRandomSkillRolls.length === 0) {
+        return '没有额外随机技能判定';
+      }
+      return rule.additionalRandomSkillRolls.flatMap((raw) => {
+        const roll = record(raw);
+        const chance = record(roll?.chance);
+        const pool = Array.isArray(roll?.randomSkillPool)
+          ? roll.randomSkillPool.map((item) => stringValue(record(item)?.name)).filter(Boolean)
+          : [];
+        return roll ? [[
+          stringValue(chance?.displayText) || '概率需要核对',
+          stringValue(roll.effectText),
+          pool.length > 0 ? `技能池与常规随机池一致，共${pool.length}种` : '',
+        ].filter(Boolean).join('；')] : [];
+      }).join('；');
+    };
+    const pools = rules.map(rule => {
+      const result = new Map<string, { name: string; detail: string }>();
+      for (const raw of Array.isArray(rule?.randomSkillPool) ? rule.randomSkillPool : []) {
+        const skill = record(raw);
+        if (!skill) continue;
+        const name = stringValue(skill.name);
+        const details = Array.isArray(skill.abilities) ? skill.abilities.flatMap(rawAbility => {
+          const ability = record(rawAbility);
+          return ability ? [abilityDetail(ability)] : [];
+        }) : [];
+        const id = stringValue(skill.abilityId) || name;
+        result.set(id, { name, detail: [stringValue(record(skill.chance)?.displayText) || stringValue(skill.chanceText), ...details].filter(Boolean).join('；') });
+      }
+      return result;
+    });
+    const changes: MonsterFieldChange[] = [];
+    addChange(
+      changes,
+      '双技能额外判定',
+      additionalRollText(rules[0]),
+      additionalRollText(rules[1]),
+      'modified',
+    );
+    for (const id of new Set([...pools[0].keys(), ...pools[1].keys()])) {
+      const before = pools[0].get(id), after = pools[1].get(id);
+      addChange(changes, `随机技能 · ${after?.name || before?.name}`,
+        before?.detail || '未收录', after?.detail || '未收录', before ? (after ? 'modified' : 'removed') : 'added');
+    }
+    if (changes.length) compared.push({ key: `monster-rule-${role}`, monsterName: `${label}随机技能池`, appearsInWaves: [], dataScopes: [label], status: 'modified', changes });
+  }
   const statusPriority: Record<PlayerMonsterComparison['status'], number> = {
     added: 0,
     removed: 1,
@@ -653,18 +748,20 @@ export function buildMonsterComparisonReport(
     || left.monsterName.localeCompare(right.monsterName, 'zh-CN')
   ));
   const monsters = compared;
+  const unitEntries = monsters.filter((monster) => !monster.key.startsWith('monster-rule-'));
 
   return {
     summary: {
+      ...(monsters.length > unitEntries.length ? { ruleModified: monsters.length - unitEntries.length } : {}),
       baselineTotal: baseline.size,
       currentTotal: current.size,
-      comparable: monsters.filter((monster) => (
+      comparable: unitEntries.filter((monster) => (
         monster.status === 'modified' || monster.status === 'unchanged'
       )).length,
-      added: monsters.filter((monster) => monster.status === 'added').length,
-      removed: monsters.filter((monster) => monster.status === 'removed').length,
-      modified: monsters.filter((monster) => monster.status === 'modified').length,
-      unchanged: monsters.filter((monster) => monster.status === 'unchanged').length,
+      added: unitEntries.filter((monster) => monster.status === 'added').length,
+      removed: unitEntries.filter((monster) => monster.status === 'removed').length,
+      modified: unitEntries.filter((monster) => monster.status === 'modified').length,
+      unchanged: unitEntries.filter((monster) => monster.status === 'unchanged').length,
     },
     monsters,
   };

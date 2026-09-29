@@ -184,6 +184,38 @@ describe('公共事实第四层发布审计', () => {
     expect(audit.failures.join('\n')).toContain('没有语义变化解释');
   });
 
+  it('已明确归类为隐藏技术事实的原始变化不冒充业务变化，也不阻止发布', async () => {
+    const report = completeReport();
+    report.commonFactComparison!.artifacts[0].semanticChangeCount = 0;
+    report.commonFactComparison!.rawChanges = [{
+      factId: 'fact:script-fingerprint',
+      subjectKind: 'entity',
+      subjectId: 'artifact:tower',
+      subjectType: 'source_artifact',
+      subjectName: 'tower_database/hero/h001.json',
+      fieldPath: 'artifact.raw/script.fingerprint',
+      kind: 'modified',
+      certainty: 'confirmed',
+      comparisonClass: 'technical',
+      displayPolicy: 'hidden',
+      baselineStatus: 'confirmed',
+      currentStatus: 'confirmed',
+      oldValue: 'old',
+      newValue: 'new',
+      sourceArtifactIds: ['artifact:tower'],
+    }];
+
+    const audit = await buildCommonFactReleaseAudit({
+      maps,
+      requiredBuilderVersion: '2',
+      allowedUncertaintySignatures: new Set(),
+      compare: async () => report,
+    });
+
+    expect(audit.passed).toBe(true);
+    expect(audit.summary.unexplainedArtifacts).toBe(0);
+  });
+
   it('未归属业务变化阻止发布', async () => {
     const report = completeReport();
     report.commonFactDomainCoverage!.coverageComplete = false;

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 900" preserveAspectRatio="none">
+  <defs><linearGradient id="case" x2="1" y2="1"><stop stop-color="#173841"/><stop offset=".35" stop-color="#102c36"/><stop offset="1" stop-color="#081c26"/></linearGradient><pattern id="micro" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 0h24M0 0v24" fill="none" stroke="#87ccd0" stroke-opacity=".07"/><circle cx="2" cy="2" r=".7" fill="#b2e9e2" opacity=".22"/></pattern></defs>
+  <path fill="url(#case)" d="M0 0h224v900H0z"/>
+  <path fill="url(#micro)" d="M0 0h224v900H0z"/>
+  <path d="M0 0h10v900H0z" fill="#36818b" fill-opacity=".26"/>
+  <path d="M11 0v900M212 0v900M216 0v900" stroke="#9adad7" stroke-opacity=".22"/>
+  <path d="M15 90h193M15 540h193M15 842h193" stroke="#9adad7" stroke-opacity=".15"/>
+  <path d="M22 80h49m7 0h14M22 532h62m8 0h17M22 834h42m7 0h24" stroke="#a4e4df" stroke-opacity=".52" stroke-width="2"/>
+  <path d="M24 108v414M24 552v274" stroke="#8dc8c9" stroke-opacity=".12" stroke-dasharray="6 15"/>
+</svg>

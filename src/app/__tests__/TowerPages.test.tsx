@@ -200,7 +200,7 @@ describe('成长塔与英雄塔页面', () => {
     );
     const details = await screen.findByRole('dialog', { name: '成长塔详情' });
     expect(details.parentElement?.parentElement).toBe(document.body);
-    expect(await within(details).findByRole('heading', { name: '疯狂箭' })).toBeInTheDocument();
+    expect(await within(details).findByRole('heading', { name: '疯狂箭 · 1级' })).toBeInTheDocument();
     expect(within(details).getByText('1.6 秒')).toBeInTheDocument();
     expect(within(details).getByRole('heading', { name: '风行塔' })).toBeInTheDocument();
     expect(within(details).getByText('造成100点穿刺伤害')).toBeInTheDocument();
@@ -215,6 +215,107 @@ describe('成长塔与英雄塔页面', () => {
     expect(screen.queryByRole('button', { name: '新增成长塔' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '删除 风行塔' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '编辑 风行塔' })).not.toBeInTheDocument();
+  });
+
+  it('地图技能数据优先显示，原文保持可展开且不会遮蔽待核实项', async () => {
+    const { profileGet } = installTowerApi();
+    profileGet.mockResolvedValue({
+      ...heroProfile,
+      skills: heroProfile.skills.map((skill) => ({
+        ...skill,
+        mapDataRows: [{ label: '伤害', value: '200点实际伤害' }],
+        reviewNotes: ['消耗尚未核实'],
+      })),
+    });
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '英雄塔管理' }));
+    await user.click(await screen.findByRole('button', { name: `查看中文技能 ${heroTower.heroName}` }));
+    const details = await screen.findByRole('dialog', { name: '英雄塔详情' });
+    expect(await within(details).findByText('200点实际伤害')).toBeVisible();
+    expect(within(details).getByText('消耗尚未核实')).toBeVisible();
+    const reference = within(details).getByText('游戏内原说明与等级说明（参考）');
+    expect(reference.closest('details')).not.toHaveAttribute('open');
+    await user.click(reference);
+    expect(reference.closest('details')).toHaveAttribute('open');
+  });
+
+  it('冰龙技能等级下拉会同步切换当前等级地图参数，共用字段保持不变', async () => {
+    const damages = [210, 840, 1890, 3360, 5250, 7560, 10290, 13440, 17010, 21000, 25410];
+    const levels = damages.map((damage, index) => {
+      const label = index === damages.length - 1 ? '满级' : `${index + 1}级`;
+      const cooldown = index === damages.length - 1 ? '4秒' : '6.5秒';
+      return {
+        key: `A9IF:${label}`, label, summaryLines: [`造成${damage}点穿刺伤害`],
+        descriptions: [`造成${damage}点穿刺伤害`], effect: '按游戏内说明执行',
+        damage: `${damage}点穿刺伤害`, damageType: '穿刺伤害', cooldown,
+        range: '100、400', probability: '未找到', trigger: '攻击敌人时',
+      };
+    });
+    const iceDragonProfile: TowerPlayerProfile = {
+      ...growthProfile,
+      towerName: '冰龙塔',
+      skills: [{
+        ...growthProfile.skills[0],
+        name: '冰封[1级]',
+        levels,
+        mapDataRows: [
+          { label: '伤害', value: damages.join('；') },
+          { label: '伤害类型', value: '穿刺伤害' },
+          { label: '冷却', value: '6.5秒、6秒、5秒、4秒' },
+          { label: '范围', value: '100、400' },
+          { label: '持续时间', value: '持续6秒' },
+          { label: '作用目标', value: '存活非建筑单位' },
+        ],
+        mapData: {
+          perLevel: levels.map((level) => ({
+            key: level.key,
+            label: level.label,
+            rows: [
+              { label: '伤害', value: level.damage },
+              { label: '冷却', value: level.cooldown },
+            ],
+          })),
+          shared: [
+            { label: '伤害类型', value: '穿刺伤害' },
+            { label: '范围', value: '100、400' },
+            { label: '持续时间', value: '持续6秒' },
+            { label: '作用目标', value: '存活非建筑单位' },
+            { label: '触发条件', value: '攻击敌人时' },
+          ],
+          allLevelOverview: [
+            { label: '伤害', value: damages.join('；') },
+            { label: '冷却', value: '6.5秒、6秒、5秒、4秒' },
+          ],
+        },
+      }],
+    };
+    installTowerApi(iceDragonProfile);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '成长塔管理' }));
+    await user.click(await screen.findByRole('button', { name: '查看中文技能 风行塔' }));
+    const details = await screen.findByRole('dialog', { name: '成长塔详情' });
+    const levelSelect = within(details).getByRole('combobox', { name: '冰封技能等级' });
+
+    expect(within(details).getByRole('heading', { name: '冰封 · 1级' })).toBeInTheDocument();
+    expect(within(within(details).getByLabelText('冰封1级当前等级数据')).getByText('210点穿刺伤害')).toBeInTheDocument();
+    expect(within(details).getByText('查看全部等级').closest('details')).not.toHaveAttribute('open');
+
+    await user.selectOptions(levelSelect, 'A9IF:3级');
+    expect(within(details).getByRole('heading', { name: '冰封 · 3级' })).toBeInTheDocument();
+    const levelThree = within(details).getByLabelText('冰封3级当前等级数据');
+    expect(within(levelThree).getByText('1890点穿刺伤害')).toBeInTheDocument();
+    expect(levelThree).toHaveTextContent('持续6秒');
+    expect(levelThree).toHaveTextContent('存活非建筑单位');
+    expect(levelThree).not.toHaveTextContent(damages.join('；'));
+
+    await user.selectOptions(levelSelect, 'A9IF:满级');
+    expect(within(details).getByRole('heading', { name: '冰封 · 满级' })).toBeInTheDocument();
+    const maximumLevel = within(details).getByLabelText('冰封满级当前等级数据');
+    expect(within(maximumLevel).getByText('25410点穿刺伤害')).toBeInTheDocument();
+    expect(maximumLevel).toHaveTextContent('4秒');
+    expect(maximumLevel).toHaveTextContent('持续6秒');
   });
 
   it('英雄塔页面调用独立英雄塔接口', async () => {

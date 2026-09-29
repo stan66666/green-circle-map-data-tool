@@ -18,6 +18,21 @@ function numericTokens(value: string): NumericToken[] {
   })).filter((token) => Number.isFinite(token.value));
 }
 
+// Fractions in parentheses repeat the preceding percentage, not separate stats.
+function comparisonText(value: string): string {
+  return value.replace(/([%％])\s*[（(]\s*\d+\s*\/\s*\d+\s*[）)]/gu, '$1');
+}
+
+function magnitudeSubject(source: string, token: NumericToken): string {
+  const before = source.slice(0, token.index);
+  const after = source.slice(token.index + token.length);
+  if (/每攻击\s*$/u.test(before) && /^次/u.test(after)) return '触发所需攻击次数';
+  const label = before.match(/(攻击间隔|冷却|魔法消耗|持续时间|作用范围|攻击力|生命|护甲)\s*$/u)?.[1];
+  if (label) return label;
+  if (/^\s*(?:点)?伤害/u.test(after)) return '伤害';
+  return '';
+}
+
 function numericSkeleton(value: string): string {
   return value.replace(NUMBER_PATTERN, '#').replace(/\s+/gu, ' ').trim();
 }
@@ -84,6 +99,8 @@ export function classifyChangeDirection(
   newValue: string,
   field: string,
 ): PlayerChangeDirection {
+  oldValue = comparisonText(oldValue);
+  newValue = comparisonText(newValue);
   const oldTokens = numericTokens(oldValue);
   const newTokens = numericTokens(newValue);
   if (
@@ -118,6 +135,8 @@ export function buildChangeMagnitude(
   newValue: string,
   field: string,
 ): string[] {
+  oldValue = comparisonText(oldValue);
+  newValue = comparisonText(newValue);
   const oldTokens = numericTokens(oldValue);
   const newTokens = numericTokens(newValue);
   if (
@@ -136,15 +155,20 @@ export function buildChangeMagnitude(
     const delta = newToken.value - oldToken.value;
     if (delta === 0) continue;
 
-    const changeWord = direction(field, delta);
+    const isRange = /^\d+(?:\.\d+)?-\d+(?:\.\d+)?$/u.test(oldValue);
+    const subject = oldTokens.length > 1
+      ? (isRange ? (index === 0 ? '下限' : '上限') : magnitudeSubject(oldValue, oldToken))
+      : '';
+    if (oldTokens.length > 1 && !subject) return [];
+    const changeWord = direction(subject || field, delta);
     const absoluteDelta = formatNumber(Math.abs(delta));
     const deltaText = oldToken.isPercent
       ? `${absoluteDelta} 个百分点`
       : absoluteDelta;
-    const percentage = oldToken.value <= 0
+    const percentage = oldToken.value <= 0 || oldToken.isPercent
       ? ''
       : `（${formatPercentage(Math.abs(delta / oldToken.value) * 100)}%）`;
-    const text = `${changeWord} ${deltaText}${percentage}`;
+    const text = `${subject ? `${subject}：` : ''}${changeWord} ${deltaText}${percentage}`;
     if (!result.includes(text)) result.push(text);
   }
   return result;

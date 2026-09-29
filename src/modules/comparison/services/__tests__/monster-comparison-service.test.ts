@@ -12,6 +12,7 @@ function monster(
     monsterId,
     unitId: monsterId,
     name,
+    modelPath: 'units\\human\\TheCaptain\\TheCaptain',
     health: '100',
     armorType: '物理',
     armorValue: '5',
@@ -55,7 +56,45 @@ function repository(
 }
 
 describe('怪物数值对比', () => {
-  it('只报告生命、护甲和各攻击方式的攻击力变化', () => {
+  it('同一技能的本体效果和冷却按场景独立比较，不覆盖另一种宝宝', () => {
+    const unit = (damage: number, cooldown: number) => monster('u001', '同名怪物', {
+      retainedAbilities: [{abilityId:'A001',name:'同名技能',actualEffectText:`伤害${damage}`,cooldownText:`${cooldown}秒`}],
+    });
+    const before = repository([unit(10,1)],[unit(20,2)],[unit(30,3)]);
+    const after = repository([unit(10,1)],[unit(20,2)],[unit(40,4)]);
+    const changes = buildMonsterComparisonReport(before,after).monsters[0].changes;
+    expect(changes).toEqual([expect.objectContaining({field:'伏魔宝宝 · 同名技能',oldValue:'伤害30；冷却：3秒',newValue:'伤害40；冷却：4秒'})]);
+    const removed = buildMonsterComparisonReport(after,repository([unit(10,1)],[unit(20,2)],[monster('u001','同名怪物')])).monsters[0].changes;
+    expect(removed).toEqual([expect.objectContaining({field:'伏魔宝宝 · 同名技能',kind:'removed',newValue:'未携带该技能'})]);
+  });
+  it('物品栏和游荡配置不作为怪物可用技能比较', () => {
+    const ability = (id: string, detail: string) => ({ abilityId: id, actualEffectText: detail });
+    const before = repository([monster('u001', '测试怪物', { retainedAbilities: [ability('Aion', '不允许使用物品'), ability('Awan', '游荡')] })]);
+    const after = repository([monster('u001', '测试怪物', { retainedAbilities: [ability('Aion', '允许使用物品')] })]);
+    expect(buildMonsterComparisonReport(before, after).summary.modified).toBe(0);
+  });
+  it('同一怪物作为宝宝的追加伤害按用途比较', () => {
+    const unit = (formula?: string) => monster('u001', '测试怪物', {
+      retainedAbilities: [{ abilityId: 'A001', name: '测试技能', actualEffectText: '范围伤害',
+        scriptDamageEffects: formula ? [{ formula }] : [] }],
+    });
+    const before = repository([unit()], [unit('等级 × 10')], [unit('等级 × 20')]);
+    const after = repository([unit()], [unit('等级 × 30')], [unit('等级 × 20')]);
+    const report = buildMonsterComparisonReport(before, after);
+    expect(report.summary).toMatchObject({ currentTotal: 1, modified: 1 });
+    expect(report.monsters[0].changes).toEqual([expect.objectContaining({ field: '兽王宝宝 · 测试技能', newValue: expect.stringContaining('等级 × 30') })]);
+  });
+  it('宝宝技能池独有的公式变化单独报告且不增加怪物数量', () => {
+    const pool = (formula: string) => ({ beastmaster: { randomSkillPool: [{
+      name: '测试技能', abilityId: 'A001', chanceText: '1/18',
+      abilities: [{ name: '测试技能', actualEffectText: '范围伤害', scriptDamageEffects: [{ formula }] }],
+    }] } });
+    const report = buildMonsterComparisonReport(repository([], [], [], pool('等级 × 10')), repository([], [], [], pool('等级 × 20')));
+    expect(report.summary).toMatchObject({ baselineTotal: 0, currentTotal: 0, modified: 0, ruleModified: 1 });
+    expect(report.monsters[0]).toMatchObject({ monsterName: '兽王宝宝随机技能池', status: 'modified' });
+    expect(report.monsters[0].changes[0].newValue).toContain('等级 × 20');
+  });
+  it('报告生命、护甲、移动速度和各攻击方式的参数变化', () => {
     const baseline = repository([monster('n001', '测试怪物')]);
     const current = repository([
       monster('n001', '测试怪物', {
@@ -95,17 +134,17 @@ describe('怪物数值对比', () => {
       modified: 1,
       unchanged: 0,
     });
-    expect(report.monsters[0]?.changes).toEqual([
+    expect(report.monsters[0]?.changes).toEqual(expect.arrayContaining([
       { field: '生命', oldValue: '100', newValue: '150' },
       { field: '护甲类型', oldValue: '物理', newValue: '魔法' },
       { field: '护甲值', oldValue: '5', newValue: '8' },
       { field: '攻击方式一攻击力', oldValue: '10-12', newValue: '20-24' },
-      { field: '攻击方式二攻击力', oldValue: '未找到', newValue: '30-30' },
-    ]);
-    expect(JSON.stringify(report)).not.toMatch(/n001|移动速度|攻击类型|攻击间隔|范围/);
+      { field: '攻击方式二攻击力', oldValue: '未找到', newValue: '30-30', assessment: 'data_supplement' },
+    ]));
+    expect(JSON.stringify(report)).not.toMatch(/n001/);
   });
 
-  it('忽略只有攻击类型、间隔、范围或移动速度发生的变化', () => {
+  it('报告单独变化的攻击类型、间隔、范围或移动速度', () => {
     const baseline = repository([monster('n001', '测试怪物')]);
     const current = repository([
       monster('n001', '测试怪物', {
@@ -131,13 +170,18 @@ describe('怪物数值对比', () => {
       comparable: 1,
       added: 0,
       removed: 0,
-      modified: 0,
-      unchanged: 1,
+      modified: 1,
+      unchanged: 0,
     });
     expect(report.monsters[0]).toMatchObject({
       monsterName: '测试怪物',
-      status: 'unchanged',
-      changes: [],
+      status: 'modified',
+      changes: expect.arrayContaining([
+        { field: '移动速度', oldValue: '250', newValue: '350' },
+        { field: '攻击方式一 · 攻击间隔', oldValue: '1', newValue: '0.25' },
+        { field: '攻击方式一 · 攻击类型', oldValue: '普通', newValue: '混乱' },
+        { field: '攻击方式一 · 攻击范围', oldValue: '100', newValue: '1200' },
+      ]),
     });
   });
 
@@ -205,7 +249,7 @@ describe('怪物数值对比', () => {
         changes: [{
           field: '同名怪物分支',
           oldValue: '没有额外同名分支',
-          newValue: '攻击方式一 100-120',
+          newValue: '攻击方式一 100-120，间隔 0.5，类型 普通，范围 100',
         }],
       }),
     ]);
@@ -263,8 +307,8 @@ describe('怪物数值对比', () => {
         newValue: '37.5%（3/8）',
       }),
       expect.objectContaining({
-        field: '原生自带技能 · 雷霆一击',
-        newValue: '未固定自带',
+        field: '波次怪物 · 雷霆一击',
+        newValue: '未携带该技能',
       }),
       expect.objectContaining({
         field: '驯化额外技能 · 雷霆一击',
@@ -275,11 +319,13 @@ describe('怪物数值对比', () => {
       change.field === '驯化额外技能 · 雷霆一击');
     expect(captureChange?.newValue).toContain('兽王：额外技能判定 33.33%（1/3）');
     expect(captureChange?.newValue).toContain('伏魔：额外技能判定 33.33%（1/3）');
+    expect(captureChange?.newValue).toContain('适用目标：第1波的“剑士”');
+    expect(captureChange?.newValue).not.toContain('人族队长模型');
     expect(captureChange?.newValue.match(/驯化成功后额外获得雷霆一击/u)).toHaveLength(1);
     expect(JSON.stringify(sword.changes)).not.toContain('10-12 / 100-120');
 
     const reverseSword = buildMonsterComparisonReport(current, baseline).monsters[0]!;
-    for (const field of ['原生自带技能 · 雷霆一击', '驯化额外技能 · 雷霆一击']) {
+    for (const field of ['波次怪物 · 雷霆一击', '驯化额外技能 · 雷霆一击']) {
       const forward = sword.changes.find((change) => change.field === field)!;
       const reverse = reverseSword.changes.find((change) => change.field === field)!;
       expect([reverse.newValue, reverse.oldValue]).toEqual([forward.oldValue, forward.newValue]);

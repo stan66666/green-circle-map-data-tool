@@ -20,6 +20,9 @@ export interface TowerPlayerStats {
 }
 
 export interface TowerPlayerSkill {
+  mapDataRows?: TowerPlayerSkillDetailRow[];
+  mapData?: TowerPlayerSkillMapData;
+  reviewNotes?: string[];
   name: string;
   relatedNames: string[];
   summaryLines: string[];
@@ -47,6 +50,18 @@ export interface TowerPlayerFiveElementBranch {
 export interface TowerPlayerSkillDetailRow {
   label: string;
   value: string;
+}
+
+export interface TowerPlayerSkillLevelMapData {
+  key: string;
+  label: string;
+  rows: TowerPlayerSkillDetailRow[];
+}
+
+export interface TowerPlayerSkillMapData {
+  perLevel: TowerPlayerSkillLevelMapData[];
+  shared: TowerPlayerSkillDetailRow[];
+  allLevelOverview: TowerPlayerSkillDetailRow[];
 }
 
 export interface TowerPlayerSkillLevel {

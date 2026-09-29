@@ -1,0 +1,307 @@
+/* Semantic type roles shared by the two themed views. Minimal keeps its own type. */
+html[data-theme='technology'] {
+  --font-tech-display: 'Bahnschrift', 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  --font-tech-ui: 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --font-tech-mono: 'Cascadia Mono', Consolas, 'Microsoft YaHei UI', monospace;
+  --type-ui: var(--font-tech-ui);
+  --type-display: var(--font-tech-display);
+  --type-numeric: var(--font-tech-mono);
+  --type-app-brand: 600 14px/1.25 var(--type-ui);
+  --type-page-eyebrow: 500 12px/1.4 var(--type-ui);
+  --type-page-title: 600 30px/1.2 var(--type-display);
+  --type-entity-name: 600 23px/1.22 var(--type-display);
+  --type-page-subtitle: 400 13.5px/1.5 var(--type-ui);
+  --type-section-title: 600 19px/1.25 var(--type-display);
+  --type-dialog-section: 600 16px/1.3 var(--type-display);
+  --type-card-title: 600 17px/1.3 var(--type-display);
+  --type-skill-name: 600 15px/1.35 var(--type-display);
+  --type-entry-name: 600 19px/1.25 var(--type-display);
+  --type-growth-name: 600 20px/1.25 var(--type-display);
+  --type-hero-name: 600 18px/1.25 var(--type-display);
+  --type-body: 400 13.5px/1.55 var(--type-ui);
+  --type-secondary-body: 400 12.5px/1.5 var(--type-ui);
+  --type-metadata: 400 12px/1.4 var(--type-ui);
+  --type-label: 500 12px/1.4 var(--type-ui);
+  --type-status: 500 12px/1.4 var(--type-ui);
+  --type-numeric-readout: 600 19px/1.2 var(--type-numeric);
+  --type-numeric-primary: 600 30px/1.12 var(--type-numeric);
+  --type-numeric-inline: 600 14px/1.3 var(--type-numeric);
+  --type-mono-data: 500 11px/1.35 var(--font-tech-mono);
+  --type-status-value: 600 14px/1.3 var(--type-ui);
+  --type-button-label: 600 13px/1.3 var(--type-ui);
+  --type-sidebar-group: 500 11.5px/1.35 var(--type-ui);
+  --type-sidebar-item: 500 14px/1.3 var(--type-ui);
+}
+
+html[data-theme='anime'] {
+  --font-fantasy-display: 'Songti SC', STSong, 'Noto Serif CJK SC', 'Noto Serif SC', Georgia, SimSun, serif;
+  --font-fantasy-ui: 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --font-fantasy-data: var(--font-fantasy-ui);
+  --font-fantasy-mono: 'Cascadia Mono', Consolas, var(--font-fantasy-ui), monospace;
+  --type-ui: var(--font-fantasy-ui);
+  --type-display: var(--font-fantasy-display);
+  --type-numeric: var(--font-fantasy-data);
+  --type-app-brand: 600 14px/1.25 var(--type-ui);
+  --type-page-eyebrow: 500 12px/1.4 var(--type-ui);
+  --type-page-title: 500 32px/1.2 var(--type-display);
+  --type-entity-name: 500 24px/1.22 var(--type-display);
+  --type-page-subtitle: 400 13.5px/1.55 var(--type-ui);
+  --type-section-title: 500 20px/1.3 var(--type-display);
+  --type-dialog-section: 500 18px/1.32 var(--type-display);
+  --type-card-title: 500 17px/1.35 var(--type-display);
+  --type-skill-name: 500 16px/1.35 var(--type-display);
+  --type-entry-name: 500 18px/1.25 var(--type-display);
+  --type-growth-name: 500 21px/1.28 var(--type-display);
+  --type-hero-name: 500 19px/1.3 var(--type-display);
+  --type-body: 400 13.5px/1.6 var(--type-ui);
+  --type-secondary-body: 400 12.5px/1.55 var(--type-ui);
+  --type-metadata: 400 12px/1.45 var(--type-ui);
+  --type-label: 500 12px/1.4 var(--type-ui);
+  --type-status: 500 12px/1.4 var(--type-ui);
+  --type-numeric-readout: 600 20px/1.2 var(--type-numeric);
+  --type-numeric-primary: 600 31px/1.12 var(--type-numeric);
+  --type-numeric-inline: 600 15px/1.3 var(--type-numeric);
+  --type-mono-data: 500 11px/1.35 var(--font-fantasy-mono);
+  --type-status-value: 600 14px/1.3 var(--type-ui);
+  --type-button-label: 600 13px/1.3 var(--type-ui);
+  --type-sidebar-group: 500 11.5px/1.35 var(--type-ui);
+  --type-sidebar-item: 500 14px/1.3 var(--type-ui);
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .page {
+  font: var(--type-body) !important;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .sidebar .brand strong {
+  font: var(--type-app-brand) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .sidebar .brand small {
+  font: var(--type-metadata) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .sidebar .nav-section-label {
+  font: var(--type-sidebar-group) !important;
+  letter-spacing: .04em !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .sidebar .nav-button > span {
+  font: var(--type-sidebar-item) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .sidebar .nav-button.is-active > span {
+  font-weight: 600 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .sidebar .sidebar-status {
+  font: var(--type-status) !important;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.page-kicker, .archive-eyebrow) {
+  font: var(--type-page-eyebrow) !important;
+  letter-spacing: .025em !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.page-header h1, .archive-cover h1) {
+  font: var(--type-page-title) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.tower-page-subtitle, .archive-cover-subtitle) {
+  font: var(--type-page-subtitle) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.archive-section-heading h2, .tower-catalog-heading strong) {
+  font: var(--type-section-title) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .section-heading h2 {
+  font: var(--type-section-title) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .section-heading p {
+  font: var(--type-secondary-body) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.archive-section-heading > span, .tower-catalog-description) {
+  font: var(--type-secondary-body) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .archive-module-copy strong {
+  font: var(--type-entry-name) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .archive-module-copy small {
+  font: var(--type-secondary-body) !important;
+  letter-spacing: 0 !important;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-growth .tower-model-record-directory .tower-model-name {
+  font: var(--type-growth-name) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page-hero .tower-model-card-hero .tower-model-name {
+  font: var(--type-hero-name) !important;
+  letter-spacing: 0 !important;
+}
+
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.archive-current-version small, .archive-counts dt, .tower-toolbar label > span) {
+  font: var(--type-label) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.archive-cover-meta > span, .archive-current-version > span, .archive-version-head, .tower-page-context small) {
+  font: var(--type-metadata) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .page-header > div > p:not(.page-kicker):not(.tower-page-subtitle) {
+  font: var(--type-page-subtitle) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.archive-version-number strong, .archive-version-date, .system-status strong) {
+  font: var(--type-status) !important;
+  font-variant-numeric: tabular-nums;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.archive-cover-meta strong, .archive-counts dd, .tower-catalog-count b) {
+  font: var(--type-numeric-readout) !important;
+  font-variant-numeric: tabular-nums;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .archive-current-version > strong {
+  font: var(--type-numeric-primary) !important;
+  font-variant-numeric: tabular-nums;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.archive-version-number small, .system-online) {
+  font: var(--type-status) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.button, .archive-primary-action) {
+  font: var(--type-button-label) !important;
+  letter-spacing: 0 !important;
+}
+
+/* Bind the roles after older theme-specific declarations with equivalent scope. */
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-cover h1 {
+  font: var(--type-page-title) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-cover-subtitle {
+  font: var(--type-page-subtitle) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-section-heading h2 {
+  font: var(--type-section-title) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-module-copy strong {
+  font: var(--type-entry-name) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-module-copy small {
+  font: var(--type-secondary-body) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-current-version > strong {
+  font: var(--type-numeric-primary) !important;
+  font-variant-numeric: tabular-nums;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home :is(.archive-current-version > small, .archive-counts dt) {
+  font: var(--type-label) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home :is(.archive-section-heading > span, .archive-current-version > span, .archive-version-head) {
+  font: var(--type-metadata) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-cover-meta > span > strong {
+  font: var(--type-status-value) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell.route-home .archive-cover-meta > span:not(:last-child) > strong {
+  font: var(--type-numeric-inline) !important;
+  font-variant-numeric: tabular-nums;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page .tower-page-header h1 {
+  font: var(--type-page-title) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page .tower-catalog-heading strong {
+  font: var(--type-section-title) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .tower-page .tower-catalog-count b {
+  font: var(--type-numeric-readout) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Theme-scoped semantic bindings for inspector, entity, and machine-data roles. */
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .dialog-panel.player-profile-dialog {
+  font: var(--type-body) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .dialog-panel.player-profile-dialog .player-profile-header h2 {
+  font: var(--type-entity-name) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .dialog-panel.player-profile-dialog :is(.profile-panel-heading h3, .profile-section-heading h3) {
+  font: var(--type-dialog-section) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .dialog-panel.player-profile-dialog .player-skill-identity h4 {
+  font: var(--type-skill-name) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .dialog-panel.player-profile-dialog :is(.player-profile-meta, .profile-panel-heading small, .profile-section-heading small, .profile-stat-grid dt, .skill-fact-grid dt, .skill-detail-grid dt, .profile-source-status dt, .skill-level-select > span) {
+  font: var(--type-label) !important;
+  letter-spacing: 0 !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .dialog-panel.player-profile-dialog :is(.profile-description, .skill-description, .skill-related, .skill-summary-list, .skill-detail-grid dd, .needs-review p) {
+  font: var(--type-body) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .dialog-panel.player-profile-dialog :is(input, select, textarea, button) {
+  font-family: var(--type-ui) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .dialog-panel.player-profile-dialog :is(.profile-primary-stats dd, .profile-stat-grid dd, .skill-fact-grid dd) {
+  font-family: var(--type-numeric) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html[data-theme='technology'] .app-shell.app-shell :is(.tower-comparison-identity h2, .pet-monster-card-heading > div:first-child > strong, .classified-tower-card > header h3) {
+  font: var(--type-card-title) !important;
+  letter-spacing: 0 !important;
+}
+html[data-theme='anime'] .app-shell.app-shell :is(.tower-comparison-identity h2, .pet-monster-card-heading > div:first-child > strong, .classified-tower-card > header h3) {
+  font: var(--type-card-title) !important;
+  letter-spacing: 0 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .tower-model-name {
+  font-family: var(--font-tech-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+html[data-theme='technology'] .app-shell.app-shell .pet-profile-heading h2 {
+  font-family: var(--font-tech-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+html[data-theme='anime'] .app-shell.app-shell :is(.tower-model-name, .pet-profile-heading h2) {
+  font-family: var(--font-fantasy-display) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+html[data-theme='technology'] .app-shell.app-shell :is(.page-kicker, .tower-model-category, .system-status, .classified-tower-summary small, .classified-tower-summary strong, .monster-summary span, .comparison-change-badge, .status-badge, .tag, .badge) {
+  font-family: var(--font-tech-ui) !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme='technology'] .app-shell.app-shell .page-kicker {
+  letter-spacing: .025em !important;
+}
+html[data-theme='anime'] .app-shell.app-shell :is(.tower-model-category, .system-status, .classified-tower-summary small, .classified-tower-summary strong, .monster-summary span, .comparison-change-badge, .status-badge, .tag, .badge) {
+  font-family: var(--font-fantasy-ui) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0 !important;
+}
+
+html[data-theme='technology'] .app-shell.app-shell :is(.tower-model-index, .tower-model-identity small, .comparison-version-pair, .player-skill-index, .hash-cell, .path-cell, .version-cell, .archive-version-number strong) {
+  font-family: var(--font-tech-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+html[data-theme='anime'] .app-shell.app-shell :is(.tower-model-index, .comparison-version-pair, .player-skill-index, .hash-cell, .path-cell, .version-cell, .archive-version-number strong) {
+  font-family: var(--font-fantasy-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+html[data-theme='technology'] .app-shell.app-shell :is(.tower-model-index, .player-skill-index) {
+  font: var(--type-mono-data) !important;
+}
+html[data-theme='anime'] .app-shell.app-shell :is(.tower-model-index, .player-skill-index) {
+  font: var(--type-mono-data) !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell :is(.archive-current-version > strong, .archive-counts dd, .tower-catalog-count b, .monster-summary strong, .comparison-old-value, .comparison-new-value, .comparison-uncertain-old-value, .tower-change-status > strong) {
+  font-variant-numeric: tabular-nums lining-nums !important;
+}
+html:is([data-theme='technology'], [data-theme='anime']) .app-shell.app-shell .classified-tower-summary strong {
+  font-variant-numeric: tabular-nums lining-nums !important;
+}

@@ -1,3 +1,4 @@
+import { formatGameDataText } from '../../../shared/utils/game-data-text.js';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -132,7 +133,7 @@ function list(value: unknown): unknown[] {
 }
 
 function text(value: unknown, fallback = ''): string {
-  return typeof value === 'string' && value.trim() ? value.trim() : fallback;
+  return typeof value === 'string' && value.trim() ? formatGameDataText(value.trim()) : fallback;
 }
 
 function knownText(value: unknown): string {

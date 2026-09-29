@@ -55,11 +55,14 @@ function displayTowerName(name: string, categoryLabel: '成长塔' | '英雄塔'
 export function TowerManagementPage(props: TowerManagementPageProps) {
   const isHero = props.categoryLabel === '英雄塔';
   const theme = useInterfaceSettingsStore((state) => state.theme);
-  const useModelCards = theme === 'technology';
+  const structuredGrowth = !isHero && theme !== 'minimal';
+  const themedHero = isHero && theme !== 'minimal';
+  const useModelCards = true;
   const CatalogIcon = isHero ? Swords : Shield;
   const [search, setSearch] = useState('');
   const [mapId, setMapId] = useState(props.initialMapId ?? '');
   const [detailTower, setDetailTower] = useState<TowerDisplayRecord | null>(null);
+  const [selectedTowerId, setSelectedTowerId] = useState<string | null>(null);
   const modelCardOpener = useRef<HTMLButtonElement | null>(null);
 
   function closeDetail() {
@@ -79,37 +82,54 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
     sortBy: 'updatedAt',
     sortDirection: 'desc' as const,
   }), [mapId, search]);
+  const selectedMap = useMemo(
+    () => props.maps.find((map) => map.id === mapId) ?? null,
+    [mapId, props.maps],
+  );
   async function reload(next = query) { await props.onLoad(next); }
 
   return (
     <section className={`page tower-page ${isHero ? 'tower-page-hero' : 'tower-page-growth'}`}>
-      <header className="page-header"><div><p className="page-kicker">独立数据表</p><h1>{props.categoryLabel}管理</h1></div></header>
+      <header className="page-header tower-page-header">
+        <div>
+          <p className="page-kicker">{theme === 'anime' ? '冒险图鉴' : theme === 'technology' ? '数据档案' : '塔资料'}</p>
+          <h1>{props.categoryLabel}</h1>
+          {structuredGrowth && <p className="tower-page-subtitle">检索地图中的成长实体、基础属性与技能档案。</p>}
+          {themedHero && <p className="tower-page-subtitle">浏览地图收录的英雄单位、模型与技能档案。</p>}
+        </div>
+        {(structuredGrowth || themedHero) && (
+          <div className="tower-page-context" aria-label={`当前${props.categoryLabel}资料范围`}>
+            <span>当前范围</span>
+            <strong>{selectedMap ? `${selectedMap.name} ${selectedMap.version}` : '全部地图'}</strong>
+            <small>{props.towers.length} 座{props.categoryLabel}</small>
+          </div>
+        )}
+      </header>
       <div className="tower-toolbar">
         <label className="search-control"><Search size={16} /><span>塔名检索</span><input aria-label={`搜索${props.categoryLabel}`} value={search} onChange={(event) => { const value = event.target.value; setSearch(value); void reload({ ...query, search: value || undefined }); }} placeholder={`输入${props.categoryLabel}名称`} /></label>
         <label><span>地图版本</span><select value={mapId} onChange={(event) => { setMapId(event.target.value); void reload({ ...query, mapId: event.target.value || undefined }); }}><option value="">全部地图</option>{props.maps.map((map) => <option key={map.id} value={map.id}>{map.name} {map.version}</option>)}</select></label>
       </div>
       {props.error && <div className="page-error" role="alert">{props.error}</div>}
       <section className="table-section tower-catalog-section" aria-busy={props.loading}>
-        <header className="tower-catalog-summary">
+        <header className="tower-catalog-summary" data-catalog-state={props.loading ? 'loading' : 'ready'}>
           <div className="tower-catalog-heading">
             <span className="tower-catalog-heading-icon" aria-hidden="true"><CatalogIcon size={18} /></span>
             <div>
-              <small>{isHero ? 'HERO ARCHIVE' : 'GROWTH ARCHIVE'}</small>
+              <small>{isHero ? '英雄档案' : '成长档案'}</small>
               <strong>{props.categoryLabel}目录</strong>
+              {structuredGrowth && <span className="tower-catalog-description">按模型与名称查找成长塔</span>}
+              {themedHero && <span className="tower-catalog-description">按角色形象与名称查找英雄塔</span>}
             </div>
           </div>
-          <span className="tower-catalog-signal" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="tower-catalog-count"><b>{props.towers.length}</b> 座</span>
+          {structuredGrowth || themedHero
+            ? <span className="tower-catalog-count"><small>收录</small><b>{props.towers.length}</b><span>座</span></span>
+            : <span className="tower-catalog-count"><b>{props.towers.length}</b> 座</span>}
         </header>
         <div className={`tower-catalog-grid${useModelCards ? ' tower-model-grid' : ''}`} role="list" aria-label={`${props.categoryLabel}目录`}>
           {props.towers.map((tower) => {
             const displayName = displayTowerName(tower.name, props.categoryLabel);
             if (useModelCards) {
-              return <TowerModelCard key={tower.id} category={isHero ? 'hero' : 'growth'} towerId={tower.internalId} name={displayName} disabled={!tower.mapHash} onOpen={(button) => { modelCardOpener.current = button; setDetailTower(tower); }} />;
+              return <TowerModelCard key={tower.id} category={isHero ? 'hero' : 'growth'} presentation={structuredGrowth || themedHero ? theme : 'default'} towerId={tower.internalId} name={displayName} level={tower.level} attack={tower.attack} attackMin={tower.attackMin} attackMax={tower.attackMax} disabled={!tower.mapHash} selected={(structuredGrowth || themedHero) && selectedTowerId === tower.id} onOpen={(button) => { modelCardOpener.current = button; if (structuredGrowth || themedHero) setSelectedTowerId(tower.id); setDetailTower(tower); }} />;
             }
             const portraitUrl = getTowerPortraitUrl(tower.internalId);
             return (

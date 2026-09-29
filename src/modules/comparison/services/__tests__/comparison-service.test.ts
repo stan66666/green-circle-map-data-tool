@@ -36,6 +36,7 @@ async function writeArtifact(
   mapRecord: MapRecord,
   towerName: string,
   monsterSchemaVersion: 1 | 2 | 3 | 4 = 1,
+  parserVersion = '1',
 ): Promise<void> {
   const directory = path.join(mapRecord.dataDirectory, 'artifacts');
   await mkdir(path.join(directory, 'player_profiles'), { recursive: true });
@@ -45,7 +46,7 @@ async function writeArtifact(
   const manifest: MapArtifactManifest = {
     schemaVersion: 1,
     profileSchemaVersion: 3,
-    parserVersion: '1',
+    parserVersion,
     mapId: mapRecord.id,
     mapSha256: mapRecord.fileHash,
     sourceFile: `${mapRecord.id}.w3x`,
@@ -184,6 +185,19 @@ async function writeArtifact(
 }
 
 describe('地图对比应用服务', () => {
+  it('即使没有指定当前解析器也拒绝混用两种解析规则', async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), 'comparison-service-'));
+    try {
+      const oldMap = map('old', path.join(root, 'old'), 'a'.repeat(64));
+      const newMap = map('new', path.join(root, 'new'), 'b'.repeat(64));
+      await writeArtifact(oldMap, '旧英雄', 1, '45');
+      await writeArtifact(newMap, '新英雄', 1, '46');
+      const service = new ComparisonService({ repository: {
+        listMaps: () => [oldMap, newMap], getByIds: () => new Map([[oldMap.id, oldMap], [newMap.id, newMap]]),
+      } });
+      await expect(service.compare({ baselineMapId: 'old', currentMapId: 'new' })).rejects.toThrow('解析规则不同');
+    } finally { await rm(root, { recursive: true, force: true }); }
+  });
   it('地图正在后台解析时列表返回 parsing 状态', async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), 'comparison-background-parse-'));
     try {

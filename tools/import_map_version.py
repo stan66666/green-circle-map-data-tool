@@ -1465,6 +1465,7 @@ def extract_growth_tower_refs(analyzer, script_path: Path) -> list[dict[str, str
         )
     )
     by_unit: dict[str, dict[str, str]] = {}
+    recognized_pool_vars: set[str] = set()
     for start_line, _end_line, block in iter_function_blocks(analyzer, script_text):
         joined = "\n".join(block)
         random_pool_limits = {
@@ -1489,6 +1490,17 @@ def extract_growth_tower_refs(analyzer, script_path: Path) -> list[dict[str, str
                 variable
                 for variable in random_pool_vars
                 if f"{variable}[GetConvertedPlayerId(GetTriggerPlayer())]" in joined
+            )
+            # 地图重新编译后，持久化值可能先经过中间数组再复制到实际
+            # 分支变量。此时变量名不再直接出现在 bd/bd2 的存取调用中，
+            # 但“未绑定成长塔”分支及其编号到塔 rawcode 的映射仍是明确证据。
+            candidate_vars.update(
+                re.findall(
+                    r"([A-Za-z][A-Za-z0-9_]*)\["
+                    r"GetConvertedPlayerId\(GetTriggerPlayer\(\)\)\]"
+                    r"\s*==\s*\d+",
+                    joined,
+                )
             )
         if not candidate_vars:
             continue
@@ -1552,6 +1564,7 @@ def extract_growth_tower_refs(analyzer, script_path: Path) -> list[dict[str, str
             is_legacy_binding = has_growth_binding_message
             if not (is_complete_random_pool or is_saved_binding or is_legacy_binding):
                 continue
+            recognized_pool_vars.add(variable)
             for ref in refs:
                 unit_id = ref["unit_id"]
                 old = by_unit.get(unit_id)
@@ -1560,6 +1573,67 @@ def extract_growth_tower_refs(analyzer, script_path: Path) -> list[dict[str, str
                     and ref.get("binding_source") == "bd"
                 ):
                     by_unit[unit_id] = ref
+
+    # Some map compiler versions move the last random-pool branch into a
+    # helper taking an explicit player argument.  The pool assignment and the
+    # first branches remain in the main action, while the helper uses
+    # GetPlayerId(player)+1 and the native SetPlayerTechMaxAllowed signature.
+    # Join that helper back to an already recognised growth pool; never accept
+    # an unrelated complete random pool solely because it has the same shape.
+    global_pool_limits = {
+        match.group(1): int(match.group(2))
+        for match in re.finditer(
+            r'set\s+([A-Za-z][A-Za-z0-9_]*)\['
+            r'GetConvertedPlayerId\(GetTriggerPlayer\(\)\)\]\s*=\s*'
+            r'GetRandomInt\(\s*1\s*,\s*(\d+)\s*\)',
+            script_text,
+        )
+        if int(match.group(2)) > 0
+    }
+    for start_line, _end_line, block in iter_function_blocks(analyzer, script_text):
+        header = block[0] if block else ""
+        parameters = set(re.findall(r'\bplayer\s+([A-Za-z][A-Za-z0-9_]*)', header))
+        if not parameters:
+            continue
+        pending: dict[str, tuple[str, str]] = {}
+        for offset, line in enumerate(block):
+            for variable in recognized_pool_vars:
+                limit = global_pool_limits.get(variable)
+                if not limit:
+                    continue
+                match = re.search(
+                    rf'{re.escape(variable)}\[GetPlayerId\(([A-Za-z][A-Za-z0-9_]*)\)\+1\]'
+                    r'\s*==\s*(\d+)',
+                    line,
+                )
+                if match and match.group(1) in parameters and 1 <= int(match.group(2)) <= limit:
+                    pending[variable] = (match.group(1), match.group(2))
+            unlock = re.search(
+                r'SetPlayerTechMaxAllowed\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,'
+                r'\s*(\$[0-9A-Fa-f]{8})\s*,\s*-1\s*\)',
+                line,
+            )
+            active = [
+                (variable, player_name, binding_no)
+                for variable, (player_name, binding_no) in pending.items()
+                if unlock and player_name == unlock.group(1)
+            ]
+            if not unlock or len(active) != 1:
+                continue
+            variable, _player_name, binding_no = active[0]
+            unit_id = analyzer.rawcode_from_int_literal(unlock.group(2))
+            if re.fullmatch(r'[A-Za-z0-9]{4}', unit_id):
+                by_unit.setdefault(
+                    unit_id,
+                    {
+                        "unit_id": unit_id,
+                        "binding_no": binding_no,
+                        "binding_source": variable,
+                        "script_line": str(start_line + offset),
+                        "source": "成长塔随机池辅助分支脚本",
+                    },
+                )
+            pending.pop(variable, None)
 
     return sorted(by_unit.values(), key=lambda item: int(item.get("binding_no") or 9999))
 

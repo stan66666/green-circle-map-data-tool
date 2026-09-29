@@ -179,6 +179,29 @@ function emptyMonsterReport(): MonsterComparisonReport {
 }
 
 describe('公共事实领域适配层', () => {
+  it.each([false, true])('宝宝来源位置改动不冒充技能变化，真实公式变化仍保留：%s', (damageChanged) => {
+    const unit = entity('repository:monsters', '怪物公共规则', 'repository', ['monster_repository']);
+    const graph = document([unit], []);
+    const effect = { formula: '等级 × 10', rawFormula: 'level*10', centerText: '以技能目标的位置为中心', rawCenter: 'Qu', sourceLine: 10, sourceFunction: 'Aa' };
+    const report = buildCommonFactDomainCoverage({
+      baseline: graph, current: graph,
+      commonReport: commonReport([valueChange({ subjectId: unit.id, fieldPath: 'captureRules.beastmaster.scriptDamageByAbility.A001', oldValue: [effect], newValue: [{ ...effect, rawCenter: 'Qw', sourceLine: 20, sourceFunction: 'Ab', rawFormula: damageChanged ? 'other*20' : 'other*10' }] })]),
+      towerReport: emptyTowerReport(), classifiedTowerReport: emptyClassifiedReport(), monsterReport: emptyMonsterReport(),
+    });
+    expect(report.summary.supplemental).toBe(damageChanged ? 1 : 0);
+  });
+  it('底层物品栏配置不再补充为怪物可用能力变化', () => {
+    const unit = entity('unit:monster', '测试怪物', 'unit', ['monster']);
+    const inventory = entity('ability:Aion', '单位物品栏', 'ability', []);
+    const graph = document([unit, inventory], [relation('bind', 'unit_retains_ability', unit.id, inventory.id)]);
+    const report = buildCommonFactDomainCoverage({
+      baseline: graph, current: graph,
+      commonReport: commonReport([valueChange({ subjectId: inventory.id, fieldPath: 'ability.monster.actualEffectText', oldValue: '不允许使用物品', newValue: '允许使用物品' })]),
+      towerReport: emptyTowerReport(), classifiedTowerReport: emptyClassifiedReport(), monsterReport: emptyMonsterReport(),
+    });
+    expect(report.groups).toEqual([]);
+    expect(report.summary.supplemental).toBe(0);
+  });
   it('机制公式变化归到具体技能且不铺开底层脚本', () => {
     const tower = entity('unit:tower', '测试塔', 'unit', ['tower:hero']);
     const skill = entity('skill:test', '学习分身', 'skill', ['tower_skill']);

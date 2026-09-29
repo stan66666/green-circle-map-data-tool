@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "category": "growth",
-  "mapFile": "qcloud_20195651.w3x",
-  "mapSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
-  "unitUiSha256": "527ef405445694b9ad36bb68fe9e5a60933222329a3dd8d0a0e6d563d8e64c45",
+  "mapFile": "qcloud_20196412.w3x",
+  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+  "unitUiSha256": "59932e53a9f85a78445033bfa412340fe3e90a509eb254325106642422dc0980",
   "imageSize": [
     640,
     720
@@ -2536,6 +2536,124 @@
         "elevation": 22,
         "padding": 1,
         "omittedParticleEmitters": 4
+      }
+    },
+    {
+      "towerId": "hID1",
+      "towerName": "冰龙塔",
+      "ordinal": 18,
+      "unitUi": {
+        "unitUIID": "hID1",
+        "name": "custom_hID1",
+        "armor": "Wood",
+        "blend": "0.15",
+        "blue": "255",
+        "buildingShadow": "ShadowCannonTower",
+        "elevPts": "4",
+        "elevRad": "50.0",
+        "file": "war3mapImported\\V90IceDragonFloatT1.mdx",
+        "green": "255",
+        "modelScale": "0.8",
+        "red": "255",
+        "run": "200.0",
+        "scale": "1.2",
+        "scaleBull": "1",
+        "shadowOnWater": "1",
+        "teamColor": "-1",
+        "uberSplat": "HSMA",
+        "unitSound": "FrostWyrm",
+        "walk": "200.0"
+      },
+      "model": {
+        "path": "war3mapImported\\V90IceDragonFloatT1.mdx",
+        "output": "hID1.mdx",
+        "evidence": {
+          "method": "direct-map-unit-ui",
+          "mapUnitUiSource": "artifacts/raw/Units__UnitUI.slk"
+        },
+        "archive": "qcloud_20196412.w3x",
+        "sha256": "f760956bb9e9952d7f68e6b491623302652361e089ea2e893c9b3966e0d690b6"
+      },
+      "textures": [
+        {
+          "path": "units\\Undead\\FrostWyrm\\FrostWyrm.blp",
+          "output": "textures/f13f4bc9777a5aa44116.png",
+          "archive": "war3.mpq",
+          "sha256": "9ab49a806d639a0521166917a72cd22ccd6403176d8bdb31c7f1b64feccd9d41",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor02.blp",
+          "output": "textures/b09b825fd92606a25e13.png",
+          "archive": "war3.mpq",
+          "sha256": "1a33afc10d67014dba95ec31c185bddb2ee62d5d7c62626af9ac3bbbcea36ce8",
+          "dimensions": [
+            8,
+            8
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+          "output": "textures/80aed13b9e2c0590db72.png",
+          "archive": "war3.mpq",
+          "sha256": "6ce87e14a5f129cf390531660803694f13e44fc25dba05ff2853c7a622f0fc56",
+          "dimensions": [
+            256,
+            256
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        },
+        {
+          "path": "ReplaceableTextures\\TeamGlow\\TeamGlow02.blp",
+          "output": "textures/f481a0024c90d8fcf2ef.png",
+          "archive": "war3.mpq",
+          "sha256": "487721616303f1a84969fccff2b1df2c34a4a28135f4f701b88f4d575f50e18e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "alphaExtrema": [
+            255,
+            255
+          ],
+          "decoder": "blp-raw-bgra-v1"
+        }
+      ],
+      "image": "hID1.png",
+      "imageSha256": "f0633cc752869166d4b824ac4ea1e424098040bd222b09f580810f5a655f25bf",
+      "pixels": {
+        "coverage": 0.10022569444444444,
+        "bounds": [
+          64,
+          245,
+          572,
+          562
+        ]
+      },
+      "rendering": {
+        "sequence": "Stand - 1",
+        "frame": 1167,
+        "angle": -25,
+        "elevation": 12,
+        "padding": 1,
+        "omittedParticleEmitters": 3
       }
     }
   ]

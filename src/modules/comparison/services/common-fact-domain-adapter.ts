@@ -3,6 +3,8 @@ import type {
   CommonFactLayerDocument,
   CommonFactRelation,
 } from '@/shared/types/common-fact-layer.js';
+import { isMonsterGameplayAbility } from '@/modules/monsters/services/monster-ability-visibility.js';
+import { assessDataChange } from '../utils/change-assessment.js';
 import type {
   ClassifiedTowerComparisonReport,
   CommonFactComparisonReport,
@@ -151,6 +153,7 @@ function fieldConcept(value: string): string {
     ['skill_content', [
       'effect',
       'description',
+      'summary_lines',
       '实际效果',
       '技能内容',
       '技能说明',
@@ -224,6 +227,28 @@ function formatValue(value: unknown, missing: string): string {
   return JSON.stringify(value);
 }
 
+function withoutPetSourceLocations(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(withoutPetSourceLocations);
+  if (!value || typeof value !== 'object') return value;
+  const row = value as Record<string, unknown>;
+  const resolvedCenter = typeof row.centerText === 'string' && row.centerText.length > 0
+    && !/未确认|未解析|核对/.test(row.centerText);
+  const resolvedFormula = typeof row.formula === 'string' && row.formula.length > 0
+    && !/未确认|未解析|核对|玩家系数|没有完整/.test(row.formula);
+  const variables = new Map<string, string>();
+  return Object.fromEntries(Object.entries(row).sort(([a], [b]) => a.localeCompare(b))
+    .filter(([key]) => !['sourceFile', 'sourceLine', 'sourceFunction'].includes(key)
+      && !(key === 'rawCenter' && resolvedCenter))
+    .map(([key, child]) => [key, key === 'rawFormula' && resolvedFormula && typeof child === 'string'
+      ? child.replace(/\b[A-Za-z_]\w*\b/g, (token, offset: number) => {
+        if (/^(?:ATTACK_TYPE_|DAMAGE_TYPE_|UNIT_STATE_|PLAYER_STATE_|EVENT_|UNIT_TYPE_|bj_)/.test(token)
+          || ['true', 'false', 'null'].includes(token)
+          || child[offset - 1] === '$' || /^\s*\(/.test(child.slice(offset + token.length))) return token;
+        if (!variables.has(token)) variables.set(token, `variable${variables.size + 1}`);
+        return variables.get(token)!;
+      }) : withoutPetSourceLocations(child)]));
+}
+
 function formatFactValue(fieldPath: string, value: unknown, missing: string): string {
   if (fieldPath === 'skill.mechanismRoles' && Array.isArray(value)) {
     const labels: Record<string, string> = {
@@ -252,8 +277,12 @@ function subjectLabel(
       relation.type === 'unit_retains_ability'
       || relation.type === 'tower_has_skill'
       || relation.type === 'pet_has_ability'
+      || relation.type === 'rule_has_member'
     )) {
-      return to?.name || to?.nativeId || relation.type;
+      const context = relation.type === 'unit_retains_ability'
+        ? ({ wave: '波次怪物', beastmaster: '兽王宝宝', fumo: '伏魔宝宝' } as Record<string, string>)[relation.qualifier.split('@')[1] ?? '']
+        : '';
+      return [context, to?.name || to?.nativeId || relation.type].filter(Boolean).join(' · ');
     }
     return from?.name || from?.nativeId || relation?.type || '关联数据';
   }
@@ -305,8 +334,11 @@ function subjectMatches(left: string, right: string): boolean {
   if (normalizedLeft === normalizedRight
     || normalizedLeft.includes(normalizedRight)
     || normalizedRight.includes(normalizedLeft)) return true;
-  const leftBase = normalizeValue(left.replace(/[\[【].*$/u, ''));
-  const rightBase = normalizeValue(right.replace(/[\[【].*$/u, ''));
+  const base = (value: string) => value
+    .replace(/[\[【].*$/u, '')
+    .replace(/\s*·\s*(?:\d+|max|最大)级.*$/iu, '');
+  const leftBase = normalizeValue(base(left));
+  const rightBase = normalizeValue(base(right));
   return leftBase.length >= 2 && leftBase === rightBase;
 }
 
@@ -315,6 +347,7 @@ function candidatePriority(change: CommonFactDomainChange): number {
   if (path.endsWith('displaytext')) return 100;
   if (path.endsWith('.details')) return 95;
   if (path.includes('actual_effect') || path.includes('actualeffect')) return 90;
+  if (path.startsWith('level.series.')) return 85;
   if (path === 'skill.comparison.description') return 80;
   if (path.includes('description')) return 70;
   if (path.endsWith('percenttext')) return 60;
@@ -323,8 +356,51 @@ function candidatePriority(change: CommonFactDomainChange): number {
 }
 
 function mergeCandidates(changes: CommonFactDomainChange[]): CommonFactDomainChange[] {
-  const merged = new Map<string, CommonFactDomainChange>();
+  const ordinary: CommonFactDomainChange[] = [];
+  const levelGroups = new Map<string, Array<{ level: string; change: CommonFactDomainChange }>>();
   for (const change of changes) {
+    const match = change.subjectName.match(/^(.*?)\s*·\s*(\d+|MAX|最大)级$/iu);
+    if (!match) {
+      ordinary.push(change);
+      continue;
+    }
+    const key = [
+      change.domain,
+      normalizeValue(change.ownerName),
+      normalizeValue(match[1]),
+      fieldConcept(change.field),
+    ].join('|');
+    const rows = levelGroups.get(key) ?? [];
+    rows.push({ level: match[2], change });
+    levelGroups.set(key, rows);
+  }
+  for (const rows of levelGroups.values()) {
+    if (rows.length === 1) {
+      ordinary.push(rows[0].change);
+      continue;
+    }
+    rows.sort((left, right) => {
+      const leftNumber = Number.parseInt(left.level, 10);
+      const rightNumber = Number.parseInt(right.level, 10);
+      if (Number.isFinite(leftNumber) && Number.isFinite(rightNumber)) return leftNumber - rightNumber;
+      if (Number.isFinite(leftNumber)) return -1;
+      if (Number.isFinite(rightNumber)) return 1;
+      return left.level.localeCompare(right.level, 'zh-CN');
+    });
+    const first = rows[0].change;
+    ordinary.push({
+      ...first,
+      id: `level-series:${rows.map((row) => row.change.id).join(':')}`,
+      subjectName: first.subjectName.replace(/\s*·\s*(?:\d+|MAX|最大)级$/iu, ''),
+      field: `各级${first.field}`,
+      sourceFieldPath: `level.series.${fieldConcept(first.field)}`,
+      oldValue: rows.map((row) => `${row.level}级 ${row.change.oldValue}`).join('；'),
+      newValue: rows.map((row) => `${row.level}级 ${row.change.newValue}`).join('；'),
+      certainty: rows.some((row) => row.change.certainty === 'uncertain') ? 'uncertain' : 'confirmed',
+    });
+  }
+  const merged = new Map<string, CommonFactDomainChange>();
+  for (const change of ordinary) {
     const key = [
       change.domain,
       normalizeValue(change.ownerName),
@@ -440,6 +516,7 @@ function isAlreadyDisplayed(
     }
     if (!valuesMatch) return false;
     return candidateConcept === displayedConcept
+      || candidateConcept === 'damage' && displayedConcept === 'skill_content'
       || candidateConcept === 'probability'
       || candidateConcept === 'damage_type';
   });
@@ -448,10 +525,15 @@ function isAlreadyDisplayed(
 function isDisplayableFactPath(path: string): boolean {
   const normalized = path.toLowerCase();
   if (normalized.startsWith('ability.monster.')
-    || normalized.startsWith('capturebonus.')) {
+    || normalized.startsWith('capturebonus.')
+    || /^capturerules\.(beastmaster|fumo)\.additionalrandomskillrolls(?:\.|$)/.test(normalized)) {
     return false;
   }
   if (normalized === 'appearance.mode' || normalized === 'appearance.chance.status') {
+    return false;
+  }
+  if (/^skill\.comparison\.(?:ability:[^:]+:)?value\./i.test(path)
+    || /^skill\.comparison\.related_unit:[^:]+:ability:[^:]+:value\./i.test(path)) {
     return false;
   }
   return !normalized.includes('summoncontext.skillcasttiming');
@@ -466,7 +548,8 @@ function isMeaningfulStructureChange(
   if (recordType !== 'relation' || kind === 'modified') return false;
   const relation = relations.get(recordId);
   return relation?.type === 'tower_has_skill'
-    || relation?.type === 'pet_has_ability';
+    || relation?.type === 'pet_has_ability'
+    || relation?.type === 'rule_has_member';
 }
 
 function emptyByDomain(): Record<CommonFactDomainId, number> {
@@ -502,10 +585,36 @@ export function buildCommonFactDomainCoverage(
   }
 
   const { entities, relations, owners } = buildOwnership([input.baseline, input.current]);
+  const wholeObjectChanges = new Set<string>();
+  for (const tower of input.towerReport.towers) {
+    if (tower.status === 'added' || tower.status === 'removed') {
+      const domain = tower.category === '英雄塔' ? 'hero_tower' : 'growth_tower';
+      wholeObjectChanges.add(`${domain}:${normalizeValue(tower.towerName)}`);
+    }
+  }
+  for (const tower of input.classifiedTowerReport.towers) {
+    if (tower.status === 'added' || tower.status === 'removed') {
+      wholeObjectChanges.add(`classified_tower:${normalizeValue(tower.towerName)}`);
+    }
+  }
+  for (const monster of input.monsterReport.monsters) {
+    if (monster.status === 'added' || monster.status === 'removed') {
+      wholeObjectChanges.add(`monster:${normalizeValue(monster.monsterName)}`);
+    }
+  }
+  const isExcludedMonsterSubject = (subjectId: string) => {
+    const relation = relations.get(subjectId);
+    const ids = relation ? [relation.fromEntityId, relation.toEntityId] : [subjectId];
+    return ids.some(id => !isMonsterGameplayAbility({ abilityId: entities.get(id)?.nativeId }));
+  };
   const candidates = new Map<string, CommonFactDomainChange>();
   for (const change of input.commonReport.changes) {
     if (change.comparisonClass === 'technical') continue;
     if (!isDisplayableFactPath(change.fieldPath)) continue;
+    if ((/^captureRules\.(beastmaster|fumo)\.(randomSkillPool|scriptDamageByAbility)(\.|$)/.test(change.fieldPath)
+      || change.fieldPath === 'ability.monster.scriptDamageEffects')
+      && change.kind === 'modified'
+      && JSON.stringify(withoutPetSourceLocations(change.oldValue)) === JSON.stringify(withoutPetSourceLocations(change.newValue))) continue;
     const subjectOwners = [...(owners.get(change.subjectId)?.values() ?? [])];
     const resolvedOwners = subjectOwners.length > 0
       ? subjectOwners
@@ -515,6 +624,8 @@ export function buildCommonFactDomainCoverage(
         name: change.subjectName,
       }];
     for (const owner of resolvedOwners) {
+      if (wholeObjectChanges.has(`${owner.domain}:${normalizeValue(owner.name)}`)) continue;
+      if ((owner.domain === 'monster' || owner.domain === 'pet') && isExcludedMonsterSubject(change.subjectId)) continue;
       const candidate: CommonFactDomainChange = {
         id: `${change.factId}:${ownerKey(owner)}`,
         domain: owner.domain,
@@ -537,6 +648,10 @@ export function buildCommonFactDomainCoverage(
         kind: change.kind,
         certainty: change.certainty,
       };
+      candidate.assessment = assessDataChange(candidate.oldValue, candidate.newValue, change.certainty === 'uncertain');
+      if (change.baselineStatus === 'unresolved' && change.currentStatus === 'confirmed') {
+        candidate.assessment = 'data_supplement';
+      }
       if (/^(skill|tower)\.mechanisms\./.test(change.fieldPath)
         && change.kind === 'modified' && candidate.oldValue === candidate.newValue) {
         candidate.newValue += '（条件或参数已变化）';
@@ -567,6 +682,8 @@ export function buildCommonFactDomainCoverage(
         name: change.recordId,
       }];
     for (const owner of resolvedOwners) {
+      if (wholeObjectChanges.has(`${owner.domain}:${normalizeValue(owner.name)}`)) continue;
+      if ((owner.domain === 'monster' || owner.domain === 'pet') && isExcludedMonsterSubject(change.recordId)) continue;
       const candidate: CommonFactDomainChange = {
         id: `structure:${change.recordType}:${change.recordId}:${ownerKey(owner)}`,
         domain: owner.domain,
@@ -578,7 +695,11 @@ export function buildCommonFactDomainCoverage(
           entities,
           relations,
         ),
-        field: change.recordType === 'entity' ? '数据对象' : '技能关联',
+        field: change.recordType === 'entity'
+          ? '数据对象'
+          : relations.get(change.recordId)?.type === 'rule_has_member'
+            ? '固定英雄名单'
+            : '技能关联',
         sourceFieldPath: change.recordType === 'relation'
           ? `structure.relation.${relations.get(change.recordId)?.type ?? 'unknown'}`
           : 'structure.entity',

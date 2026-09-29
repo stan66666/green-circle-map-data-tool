@@ -22,6 +22,7 @@ import type {
   ActualMapEvidenceDocument,
   InternalPlayerProfileDocument,
   MapArtifactManifest,
+  TowerDatabaseModuleDocument,
 } from '../../src/modules/comparison/types/map-artifact.js';
 import type {
   ClassifiedTowerComparisonReport,
@@ -340,7 +341,8 @@ function assertSummaryArithmetic(
     monsterReport.summary.added
       + monsterReport.summary.removed
       + monsterReport.summary.modified
-      + monsterReport.summary.unchanged,
+      + monsterReport.summary.unchanged
+      + (monsterReport.summary.ruleModified ?? 0),
     monsterReport.monsters.length,
   );
 }
@@ -579,11 +581,36 @@ function loadVersion(map: MapRecord, issues: AuditIssue[]): LoadedVersion {
     sha256File(indexPath),
   ].join('|'));
 
+  // The indexed modules include source decisions and supplemented fields that
+  // are not present in the intermediate comparison_evidence document.
+  // Audit the same complete data contract as the application entry point.
+  const moduleEvidence = (entries: unknown[]): ActualMapEvidenceDocument['hero_towers'] =>
+    entries.map((entry) => {
+      const module = readJson<TowerDatabaseModuleDocument>(
+        path.join(databaseRoot, text(jsonObject(entry).path)),
+      );
+      return {
+        tower_key: module.tower.tower_id,
+        tower_name: module.tower.tower_name,
+        fields: module.tower.actual_fields ?? {},
+        skills: module.skills.map((skill) => ({
+          skill_key: skill.skill_id,
+          name: skill.name,
+          fields: skill.comparison_fields,
+          sources: skill.sources,
+        })),
+      };
+    });
+
   return {
     map,
     manifest,
     profiles,
-    evidence,
+    evidence: {
+      ...evidence,
+      hero_towers: moduleEvidence(heroEntries),
+      growth_towers: moduleEvidence(growthEntries),
+    },
     monsterRepository,
     monsterIds: inventory.ids,
     monsterNames: inventory.names,

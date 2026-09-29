@@ -325,6 +325,20 @@ W3A_FIELD_PREFIX = {
     "Nbf5": "DataE",
     "Uau1": "DataA",
     "Akb1": "DataA",
+    "Eev1": "DataA",
+    "Oae1": "DataA",
+    "Oae2": "DataB",
+    "Had1": "DataA",
+    "Inf1": "DataA",
+    "Inf2": "DataB",
+    "Crs1": "DataA",
+    "Rej1": "DataA",
+    "Rej2": "DataB",
+    "Blo1": "DataA",
+    "Blo2": "DataB",
+    "Ohw1": "DataA",
+    "Ohw2": "DataB",
+    "Ohw3": "DataC",
 }
 
 
@@ -957,16 +971,23 @@ def _merge_ability_rows(
     base_defaults: dict[str, dict[str, str]],
     w3a_mods: dict[str, dict[str, list[dict[str, str]]]],
 ) -> dict[str, dict[str, str]]:
+    native_document = json.loads((TOOLS_DIR / "data" / "native-ability-defaults.json").read_text(encoding="utf-8"))
+    native = native_document["abilities"]
     merged_rows: dict[str, dict[str, str]] = {}
     for ability_id, custom_row in ability_data.items():
         base_code = custom_row.get("code", "")
-        row = deepcopy(base_defaults.get(base_code, {}))
+        # Only the exact native object is safe to fill from the native table.
+        # Optimized custom objects can omit zero-valued overrides.
+        row = {key: value for key, value in native.get(ability_id, {}).items() if value not in {"", "-", "_"}}
+        row.update(base_defaults.get(base_code, {}))
+        if ability_id in native:
+            row.update({key: value for key, value in native[ability_id].items() if value not in {"", "-", "_"}})
         alias_defaults = NATIVE_ALIAS_DEFAULTS.get(ability_id, {})
         if alias_defaults.get("code") == base_code:
             row.update(alias_defaults)
         row.update(custom_row)
         for field, values in w3a_mods.get(ability_id, {}).items():
-            prefix = W3A_FIELD_PREFIX.get(field)
+            prefix = W3A_FIELD_PREFIX.get(field) or native_document["fieldPrefixes"].get(field)
             if not prefix:
                 continue
             for item in values:
@@ -1047,12 +1068,97 @@ def _actual_ability_effect_text(row: dict[str, str]) -> str:
     data_f = _field_values(row, "DataF")
     durations = _field_values(row, "Dur")
 
+    # Native field meanings: Warcraft III common.j ability-level field constants
+    # Eev1, Oae1/Oae2, Had1, Inf1/Inf2, Crs1, Rej1/Rej2, Blo1/Blo2, Ohw1.
+    # Read only this map's values. A missing inherited value is NOT zero, and
+    # retaining each level prevents a level-2 override being shown as level 1.
+    stat_fields = {
+        "AEev": [("DataA", "闪避概率", True)],
+        "AOae": [("DataA", "移动速度加成", True), ("DataB", "攻击速度加成", True)],
+        "AHad": [("DataA", "护甲加成", False)],
+        "Ainf": [("DataA", "攻击力加成", True), ("DataB", "护甲加成", False)],
+        "Acrs": [("DataA", "攻击落空概率", True)],
+        "Acri": [("DataA", "移动速度降低", True), ("DataB", "攻击速度降低", True), ("DataC", "伤害降低系数", False)],
+        "AUfu": [("DataA", "护甲效果持续秒数", False), ("DataB", "护甲加成", False)],
+        "AUfa": [("DataA", "护甲效果持续秒数", False), ("DataB", "护甲加成", False)],
+        "AHbn": [("DataA", "移动速度降低", True), ("DataB", "攻击速度降低", True)],
+        "Arej": [("DataA", "总生命恢复", False), ("DataB", "总魔法恢复", False)],
+        "Ablo": [("DataA", "攻击速度加成", True), ("DataB", "移动速度加成", True)],
+        "AOhw": [("DataA", "首个目标治疗量", False), ("DataB", "目标数量上限", False),
+                 ("DataC", "每次跳跃治疗衰减", True)],
+    }
+    if code in stat_fields:
+        lines = []
+        for level in range(1, levels + 1):
+            values = []
+            for prefix, label, percent in stat_fields[code]:
+                raw = row.get(f"{prefix}{level}", "")
+                try:
+                    number = Decimal(raw)
+                    value = analyzer.to_int_text(str(number * (100 if percent else 1)))
+                    suffix = '%' if percent else ('个' if label == '目标数量上限' else '' if label.endswith(('系数', '秒数')) else '点')
+                    values.append(f"{label}{value}{suffix}")
+                except InvalidOperation:
+                    values.append(f"{label}未解析（继承参数尚未确认）")
+            lines.append(f"{level}级：{'，'.join(values)}")
+        return "；".join(lines) + "。"
+
+    if code in {"AUau", "ANht", "AEbl"}:
+        specs = {
+            "AUau": [("DataA", "移动速度变化", True, "%"), ("DataB", "生命恢复变化", row.get("DataC1") == "1", "%/秒" if row.get("DataC1") == "1" else "点/秒")],
+            "ANht": [("DataA", "攻击力降低", True, "%"), ("DataB", "护甲降低", False, "点")],
+            "AEbl": [("DataA", "最大闪烁距离", False, ""), ("DataB", "最小闪烁距离", False, "")],
+        }[code]
+        lines = []
+        for level in range(1, levels + 1):
+            parts = []
+            for prefix, label, percent, unit in specs:
+                raw = row.get(f"{prefix}{level}", "")
+                if code == "AUau" and prefix == "DataB" and row.get(f"DataC{level}") not in {"0", "1"}:
+                    parts.append(f"{label}未解析（恢复方式尚未确认）")
+                    continue
+                if code == "AUau" and prefix == "DataB":
+                    percent = row.get(f"DataC{level}") == "1"
+                    unit = "%/秒" if percent else "点/秒"
+                try:
+                    value = analyzer.to_int_text(str(Decimal(raw) * (100 if percent else 1)))
+                    parts.append(f"{label}{value}{unit}")
+                except InvalidOperation:
+                    parts.append(f"{label}未解析（继承参数尚未确认）")
+            lines.append(f"{level}级：{'，'.join(parts)}")
+        return "；".join(lines) + "。"
+
+    if code == "Assk" and data_a and data_b and data_c:
+        return f"受到攻击时有{_joined(data_a, '%')}概率抵挡{_joined(data_c)}点伤害，抵挡后至少受到{_joined(data_b)}点伤害；远程攻击{'适用' if row.get('DataD1') == '1' else '不适用'}，近战攻击{'适用' if row.get('DataE1') == '1' else '不适用'}。"
+    if code in {"AUsl", "ACsl"} and data_a:
+        return f"使目标睡眠{_joined(durations, '秒')}，其中最初{_joined(data_a, '秒')}为不可被攻击唤醒的阶段。"
+    if code == "AHwe" and data_a:
+        return f"召唤{_joined(data_a, '个单位')}，持续{_joined(durations, '秒')}；召唤物属性按对应单位配置结算。"
+    if code in {"Aeye", "Ahwd"} and durations:
+        return f"放置{'岗哨守卫' if code == 'Aeye' else '治疗守卫'}，持续{_joined(durations, '秒')}；守卫效果由对应召唤单位的能力决定。"
+    if code == "Afla":
+        return f"照亮目标区域，范围{_joined(_field_values(row, 'Area'))}，持续{_joined(durations, '秒')}。"
+    if code == "Agyv":
+        return f"侦测隐形单位，侦测范围{_joined(_field_values(row, 'Rng'))}。"
+    if code == "Amim":
+        return "具有原生魔法免疫能力；具体技能是否生效按其目标和伤害类型判定。"
+    if code == "Avul":
+        return "单位处于无敌状态。"
+    if code == "Awan":
+        return "单位使用游荡行为；是否能够普通攻击另按攻击启用配置判断。"
+    if code == "Agyb":
+        return "启用飞行机器的对地攻击能力；攻击力、攻击类型和范围使用单位对应的攻击栏配置。"
+    if code == "Arsk":
+        return "具有抗性皮肤；负面技能按英雄持续时间处理，并受各技能的目标限制影响。"
+    if code == "Ashm" and data_a and data_b and data_c:
+        return f"夜间停止行动后可进入隐形；隐形过渡{_joined(data_a, '秒')}，昼夜转换过渡{_joined(data_b, '秒')}，行动过渡{_joined(data_c, '秒')}。"
+
     if code == "Aroa" and data_a:
         return f"提高周围友军攻击力，{level_label}分别为{_joined(_fraction_percent_values(row, 'DataA'), '%')}，持续{_joined(durations, '秒')}。"
     if code == "ANrf" and data_b:
         return (
-            f"每次施放{_joined(data_a, '波')}，每波{_joined(data_c, '枚火雨')}；"
-            f"{level_label}每枚伤害为{_joined(data_b)}，每秒持续伤害为{_joined(data_e)}，"
+            f"每次施放{_joined(data_a, '波')}；"
+            f"{level_label}每波伤害为{_joined(data_b)}，每秒持续伤害为{_joined(data_e)}，"
             f"单波伤害上限为{_joined(data_f)}；建筑承受{_joined(_fraction_percent_values(row, 'DataD'), '%')}伤害。"
         )
     if code == "AOws" and data_a:
@@ -1078,8 +1184,9 @@ def _actual_ability_effect_text(row: dict[str, str]) -> str:
         )
     if code == "AHbz" and data_b:
         return (
-            f"每次施放{_joined(data_a, '波')}，{level_label}每波落下{_joined(data_c, '块冰片')}，"
-            f"每块冰片伤害{_joined(data_b)}，单波伤害上限{_joined(data_f)}。"
+            f"每次施放{_joined(data_a, '波')}，{level_label}每波伤害{_joined(data_b)}，"
+            f"每波包含{_joined(data_c, '块冰片')}；"
+            f"单波伤害上限{_joined(data_f)}。"
         )
     if code == "AOcl" and data_a:
         return (
@@ -1088,7 +1195,7 @@ def _actual_ability_effect_text(row: dict[str, str]) -> str:
         )
     if code == "AUfn" and data_a and data_b:
         return (
-            f"{level_label}对主目标造成{_joined(data_b)}伤害，对附近敌人造成{_joined(data_a)}伤害，"
+            f"{level_label}范围伤害为{_joined(data_a)}，主目标在范围伤害之外额外受到{_joined(data_b)}伤害，"
             f"冰冻效果持续{_joined(durations, '秒')}。"
         )
     if code == "Asta" and data_b and data_c and data_d:
@@ -1279,6 +1386,8 @@ def _ability_detail(
     return {
         "abilityId": ability_id,
         "name": name or "中文名称未找到",
+        "rawParameters": {key: value for key, value in data.items()
+                          if key in ('code', 'levels') or re.match(r'^(Data[A-I]|Cool|Dur|HeroDur|Rng|Area|targs)\d+$', key)},
         "description": description or "游戏内中文说明未找到",
         "actualEffectText": actual_effect,
         "tooltipNote": (
@@ -1297,7 +1406,9 @@ def _ability_detail(
         "durationText": _level_series(data, "Dur", "秒"),
         "targetText": "；".join(target_values),
         "scriptDamageEffects": damage_effects,
-        "needsManualReview": not bool(name and description and actual_effect) or "未找到" in actual_effect,
+        "needsManualReview": not bool(name and description and actual_effect) or any(
+            marker in actual_effect for marker in ("未找到", "未解析")
+        ) or any('未确认' in item.get('centerText', '') or '核对' in item.get('formula', '') for item in damage_effects),
         "sourceFile": (
             "Warcraft base ability defaults / Units__AbilityData.slk / "
             "war3map.w3a / war3map.j / Units__*AbilityStrings.txt"
@@ -1353,7 +1464,7 @@ def _translate_damage_formula(
     pet_variables: list[str],
     role: str,
 ) -> str:
-    value = expression.replace("+0.+0.", "").replace("+0.", "")
+    value = re.sub(r"\+0\.(?:0+)?(?=$|[+),*/-])", "", expression)
     pet_pattern = "|".join(re.escape(item) for item in pet_variables)
     value = re.sub(
         rf"I2R\(R2I\(GetUnitStateSwap\(UNIT_STATE_MANA,{re.escape(source_variable)}\)\)\*GetHero(Int|Agi|Str)\({re.escape(source_variable)},false\)\)",
@@ -1402,8 +1513,8 @@ def _translate_damage_formula(
         lambda match: f"{analyzer.to_int_text(match.group(1))}至{analyzer.to_int_text(match.group(2))}随机值",
         value,
     )
-    for wrapper in ("I2R", "R2I"):
-        value = re.sub(rf"{wrapper}\(([^()]*)\)", r"\1", value)
+    value = re.sub(r"R2I\(([^()]*)\)", r"取整(\1)", value)
+    value = re.sub(r"I2R\(([^()]*)\)", r"\1", value)
     if re.search(r"[A-Za-z_]\w*\(", value):
         return "脚本存在额外伤害计算，公式需要人工核对"
     value = value.replace("*", " × ").replace("/", " ÷ ")
@@ -1467,6 +1578,15 @@ def _pet_spell_damage_effects(
                 break
     if not action:
         return {}
+    capture_locations: dict[str, str] = {}
+    for line in capture_action['lines']:
+        match = re.fullmatch(r'set (\w+)=GetUnitLoc\(GetTriggerUnit\(\)\)', line.strip())
+        if match:
+            variable = match.group(1)
+            assignments = sum(bool(re.match(rf'set {re.escape(variable)}=', item.strip()))
+                              for block in blocks for item in block['lines'])
+            if assignments == 1:
+                capture_locations[variable] = '以最近一次抓取时记录的主塔位置为中心'
     source_variable = ""
     for line in action["lines"]:
         args = _split_jass_arguments(line, "UnitDamagePointLoc")
@@ -1481,8 +1601,16 @@ def _pet_spell_damage_effects(
         ability_id = analyzer.rawcode_from_int_literal(match.group(1))
         nested_conditions: list[str] = []
         effects: list[dict[str, str]] = []
-        for branch_line in _branch_lines(action["lines"], index):
+        locations: dict[str, str] = {}
+        for source_index, branch_line in enumerate(_branch_lines(action["lines"], index), index + 1):
             stripped = branch_line.strip()
+            location = re.fullmatch(r"set (\w+)=(GetUnitLoc\(GetTriggerUnit\(\)\)|GetUnitLoc\(GetSpellTargetUnit\(\)\)|GetSpellTargetLoc\(\))", stripped)
+            if location:
+                locations[location.group(1)] = {
+                    'GetUnitLoc(GetTriggerUnit())': '以施法宝宝的位置为中心',
+                    'GetUnitLoc(GetSpellTargetUnit())': '以技能目标的位置为中心',
+                    'GetSpellTargetLoc()': '以技能目标点为中心',
+                }[location.group(2)]
             if stripped.startswith("if ") and stripped.endswith(" then"):
                 nested_conditions.append(stripped)
             args = _split_jass_arguments(stripped, "UnitDamagePointLoc")
@@ -1497,6 +1625,17 @@ def _pet_spell_damage_effects(
                         "condition": _damage_condition_text(nested_conditions),
                         "areaText": analyzer.to_int_text(args[2]),
                         "delayText": f"{analyzer.to_int_text(args[1])}秒",
+                        "centerText": locations.get(args[3], capture_locations.get(args[3], '伤害中心未确认')),
+                        "scalingText": (
+                            '随从等级指宝宝的成长记录值，不是怪物原始等级；当前魔法取施法时主塔的剩余魔法。'
+                            if role == 'beastmaster' else
+                            '主塔属性读取基础属性（不含额外加成）；公式写第一只宝宝时，实际读取第一只伏魔宝宝的成长值。'
+                        ),
+                        "sourceFile": "war3map.j",
+                        "sourceLine": int(action.get('startLine', 1)) + source_index,
+                        "sourceFunction": action['name'],
+                        "rawFormula": args[4],
+                        "rawCenter": args[3],
                     }
                 )
             if stripped == "endif" and nested_conditions:
@@ -1827,9 +1966,10 @@ def _pet_record(
     row: dict[str, Any],
     role: str,
     weapon_rows: dict[str, dict[str, str]],
+    damage_effects: dict[str, list[dict[str, str]]] | None = None,
 ) -> dict[str, Any]:
     weapon = weapon_rows.get(row["monsterId"], {})
-    return {
+    result = {
         **deepcopy(row),
         "role": role,
         "skillCastTiming": {
@@ -1837,6 +1977,18 @@ def _pet_record(
             "castBackswing": analyzer.to_int_text(weapon.get("castbsw", "")),
         },
     }
+    for ability in result.get('retainedAbilities', []):
+        effects = (damage_effects or {}).get(ability['abilityId'], [])
+        if not effects:
+            continue
+        ability['scriptDamageEffects'] = [
+            {**effect, 'levelDamageText': _damage_formula_level_detail(effect['formula'], ability.get('levelCount', 1))}
+            for effect in effects
+        ]
+        ability['needsManualReview'] = ability.get('needsManualReview', False) or any(
+            '未确认' in effect.get('centerText', '') or '核对' in effect['formula'] for effect in effects
+        )
+    return result
 
 
 def _unit_record(
@@ -1856,9 +2008,12 @@ def _unit_record(
     balance = balance_rows.get(unit_id, {})
     weapon = weapon_rows.get(unit_id, {})
     attack_forms = build_attack_forms(weapon)
+    display_rules = json.loads((TOOLS_DIR / 'data/monster-display-rules.json').read_text(encoding='utf-8'))
     retained_abilities = [
         _ability_detail(ability_id, ability_data, ability_txt)
         for ability_id in _unit_ability_ids(unit_abilities.get(unit_id, {}))
+        if ability_id not in display_rules['excludedAbilityIds']
+        and ability_data.get(ability_id, {}).get('code') not in display_rules['excludedAbilityCodes']
     ]
     name = analyzer.unit_display_name(unit_id, ui, txt_rows)
     eligibility = capture_eligibility(unit_id, balance)
@@ -1873,6 +2028,7 @@ def _unit_record(
     return {
         "monsterId": unit_id,
         "name": name,
+        "modelPath": ui.get("file", ""),
         "isSpecialMonster": unit_id in SPECIAL_MONSTER_IDS,
         "level": analyzer.to_int_text(balance.get("level", "")),
         "health": analyzer.to_int_text(balance.get("HP", "")),
@@ -1928,44 +2084,22 @@ def _capture_action(
     return None, None
 
 
-def _random_skill_pool(
+def _skill_pool_from_segment(
     role: str,
-    action: dict[str, Any] | None,
+    lines: list[str],
+    roll_variable: str,
+    declared_pool_size: int,
     ability_data: dict[str, dict[str, str]],
     ability_txt: dict[str, dict[str, str]],
     damage_effects: dict[str, list[dict[str, str]]],
 ) -> list[dict[str, Any]]:
-    if not action:
-        return []
-    action_text = "\n".join(action["lines"])
-    roll_candidates: list[tuple[int, int, str]] = []
-    for match in re.finditer(
-        r"\b([A-Za-z_]\w*)\s*=\s*GetRandomInt\(\s*1\s*,\s*(\d+)\s*\)",
-        action_text,
-    ):
-        variable = match.group(1)
-        upper = int(match.group(2))
-        branch_count = len(
-            re.findall(
-                rf"\bif\s+{re.escape(variable)}\s*==\s*\d+\s+then\b",
-                action_text,
-            )
-        )
-        if branch_count:
-            roll_candidates.append((branch_count, upper, variable))
-    if not roll_candidates:
-        return []
-    _, declared_pool_size, roll_variable = max(
-        roll_candidates,
-        key=lambda item: (item[0] == item[1], item[0], item[1]),
-    )
     index_pattern = re.compile(
         rf"\bif\s+{re.escape(roll_variable)}\s*==\s*(\d+)\s+then\b"
     )
     entries: list[tuple[int, str, list[str]]] = []
     current_index: int | None = None
     granted: list[str] = []
-    for line in action["lines"]:
+    for line in lines:
         index_match = index_pattern.search(line)
         if index_match:
             current_index = int(index_match.group(1))
@@ -2013,6 +2147,141 @@ def _random_skill_pool(
                 ),
             }
         )
+    return result
+
+
+def _random_roll_segments(action: dict[str, Any] | None) -> list[dict[str, Any]]:
+    if not action:
+        return []
+    lines = action["lines"]
+    assignments: list[tuple[int, str, int]] = []
+    pattern = re.compile(
+        r"\b([A-Za-z_]\w*)\s*=\s*GetRandomInt\(\s*1\s*,\s*(\d+)\s*\)"
+    )
+    for index, line in enumerate(lines):
+        match = pattern.search(line)
+        if match:
+            assignments.append((index, match.group(1), int(match.group(2))))
+    result: list[dict[str, Any]] = []
+    for assignment_index, (start, variable, upper) in enumerate(assignments):
+        end = next(
+            (
+                next_start
+                for next_start, next_variable, _next_upper in assignments[assignment_index + 1 :]
+                if next_variable == variable
+            ),
+            len(lines),
+        )
+        segment = lines[start:end]
+        branch_count = len(re.findall(
+            rf"\bif\s+{re.escape(variable)}\s*==\s*\d+\s+then\b",
+            "\n".join(segment),
+        ))
+        if branch_count:
+            result.append({
+                "start": start,
+                "end": end,
+                "variable": variable,
+                "upper": upper,
+                "branchCount": branch_count,
+                "lines": segment,
+            })
+    return result
+
+
+def _random_skill_pool(
+    role: str,
+    action: dict[str, Any] | None,
+    ability_data: dict[str, dict[str, str]],
+    ability_txt: dict[str, dict[str, str]],
+    damage_effects: dict[str, list[dict[str, str]]],
+) -> list[dict[str, Any]]:
+    segments = _random_roll_segments(action)
+    if not segments:
+        return []
+    complete = [item for item in segments if item["branchCount"] == item["upper"]]
+    base = min(complete or segments, key=lambda item: item["start"])
+    return _skill_pool_from_segment(
+        role,
+        base["lines"],
+        base["variable"],
+        base["upper"],
+        ability_data,
+        ability_txt,
+        damage_effects,
+    )
+
+
+def _additional_random_skill_rolls(
+    role: str,
+    action: dict[str, Any] | None,
+    ability_data: dict[str, dict[str, str]],
+    ability_txt: dict[str, dict[str, str]],
+    damage_effects: dict[str, list[dict[str, str]]],
+) -> list[dict[str, Any]]:
+    if not action:
+        return []
+    lines = action["lines"]
+    segments = _random_roll_segments(action)
+    result: list[dict[str, Any]] = []
+    for index, line in enumerate(lines):
+        chance = re.search(
+            r"GetRandomInt\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)\s*==\s*(-?\d+)",
+            line,
+        )
+        if not chance or "GetUnitTypeId(GetSpellTargetUnit())" in line:
+            continue
+        lower, upper, expected = (int(value) for value in chance.groups())
+        if upper < lower or not lower <= expected <= upper:
+            continue
+        candidates = [item for item in segments if item["start"] > index]
+        if not candidates:
+            continue
+        segment = min(candidates, key=lambda item: item["start"])
+        # The bonus roll must be inside this conditional block.  Stop at the
+        # matching endif instead of accepting an unrelated later random pool.
+        depth = 0
+        block_end = len(lines)
+        for nested_index in range(index, len(lines)):
+            stripped = lines[nested_index].strip()
+            if re.match(r"if\b", stripped):
+                depth += 1
+            elif re.match(r"endif\b", stripped):
+                depth -= 1
+                if depth == 0:
+                    block_end = nested_index
+                    break
+        if segment["start"] >= block_end:
+            continue
+        probability = Fraction(1, upper - lower + 1)
+        pool = _skill_pool_from_segment(
+            role,
+            lines[segment["start"] : min(segment["end"], block_end)],
+            segment["variable"],
+            segment["upper"],
+            ability_data,
+            ability_txt,
+            damage_effects,
+        )
+        if not pool:
+            continue
+        percent = float(probability * 100)
+        percent_text = f"{percent:.2f}".rstrip("0").rstrip(".") + "%"
+        result.append({
+            "chance": {
+                "status": "exact",
+                "numerator": probability.numerator,
+                "denominator": probability.denominator,
+                "percentText": percent_text,
+                "displayText": (
+                    f"额外随机技能判定 {percent_text}（"
+                    f"{probability.numerator}/{probability.denominator}）"
+                ),
+            },
+            "effectText": "驯化成功并获得常规随机技能后，再独立随机获得一个技能。",
+            "randomSkillPool": pool,
+            "sourceLine": action["startLine"] + index,
+        })
     return result
 
 
@@ -2228,6 +2497,9 @@ def _capture_rule(
     random_skill_pool = _random_skill_pool(
         role, action, ability_data, ability_txt, damage_effects
     )
+    additional_random_skill_rolls = _additional_random_skill_rolls(
+        role, action, ability_data, ability_txt, damage_effects
+    )
     conditional_bonus_skills = _conditional_bonus_skills(
         role,
         action,
@@ -2261,6 +2533,7 @@ def _capture_rule(
     return {
         "role": role,
         "abilityId": ability_id,
+        "scriptDamageByAbility": damage_effects,
         "name": analyzer.strip_war3_color(tooltip_row.get("Tip", "")),
         "tooltip": tooltip,
         "boundTowerNames": bound_names,
@@ -2269,6 +2542,7 @@ def _capture_rule(
         "excludedMonsterIds": sorted(CAPTURE_EXCLUDED_UNIT_IDS),
         "randomSkills": [item["name"] for item in random_skill_pool],
         "randomSkillPool": random_skill_pool,
+        "additionalRandomSkillRolls": additional_random_skill_rolls,
         "conditionalBonusSkills": conditional_bonus_skills,
         "randomTalents": random_talents,
         "commonTraits": [COMMON_TRAIT_TEXT[ability] for ability in ("Aloc", "Avul")],
@@ -2437,9 +2711,9 @@ def build_monster_repository(
         )
     )
     beastmaster_pets = [
-        _pet_record(row, "beastmaster", weapon_rows) for row in capturable
+        _pet_record(row, "beastmaster", weapon_rows, capture_rules['beastmaster']['scriptDamageByAbility']) for row in capturable
     ]
-    fumo_pets = [_pet_record(row, "fumo", weapon_rows) for row in capturable]
+    fumo_pets = [_pet_record(row, "fumo", weapon_rows, capture_rules['fumo']['scriptDamageByAbility']) for row in capturable]
 
     max_wave = max(wave_numbers, default=0)
     missing_waves = sorted(set(range(1, max_wave + 1)) - wave_numbers)

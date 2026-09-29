@@ -488,6 +488,35 @@ class ImportMapVersionTest(unittest.TestCase):
 
         self.assertEqual([item["unit_id"] for item in refs], ["h02S"])
 
+    def test_extract_growth_tower_refs_keeps_legacy_binding_branch_after_state_indirection(self):
+        importer = load_importer()
+        analyzer = importer.load_analyzer()
+        with TemporaryDirectory() as temp_dir:
+            script = Path(temp_dir) / "war3map.j"
+            script.write_text(
+                "function persist takes player p,integer value returns nothing\n"
+                "set Pending[GetPlayerId(p)+1]=value\n"
+                "endfunction\n"
+                "function unlock takes nothing returns nothing\n"
+                "set GrowthChoice[GetConvertedPlayerId(GetTriggerPlayer())]=LoadedChoice[GetConvertedPlayerId(GetTriggerPlayer())]\n"
+                "if GrowthChoice[GetConvertedPlayerId(GetTriggerPlayer())]==1 then\n"
+                "call SetPlayerTechMaxAllowedSwap($68303253,-1,GetTriggerPlayer())\n"
+                "endif\n"
+                "if GrowthChoice[GetConvertedPlayerId(GetTriggerPlayer())]==2 then\n"
+                "call SetPlayerTechMaxAllowedSwap($6E303431,-1,GetTriggerPlayer())\n"
+                "endif\n"
+                "call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,5.,\"未绑定成长塔,号令失败\")\n"
+                "endfunction\n",
+                encoding="utf-8",
+            )
+
+            refs = importer.extract_growth_tower_refs(analyzer, script)
+
+        self.assertEqual(
+            [(item["unit_id"], item["binding_no"]) for item in refs],
+            [("h02S", "1"), ("n041", "2")],
+        )
+
     def test_extract_growth_tower_refs_follows_random_pool_when_variable_name_changes(self):
         importer = load_importer()
         analyzer = importer.load_analyzer()
@@ -565,6 +594,37 @@ class ImportMapVersionTest(unittest.TestCase):
         self.assertEqual(len(refs), 18)
         self.assertEqual(refs[-1]["unit_id"], "n017")
         self.assertEqual(refs[-1]["binding_no"], "18")
+
+    def test_extract_growth_tower_refs_joins_player_helper_branch(self):
+        importer = load_importer()
+        analyzer = importer.load_analyzer()
+        with TemporaryDirectory() as temp_dir:
+            script = Path(temp_dir) / "war3map.j"
+            script.write_text(
+                "function choose takes nothing returns nothing\n"
+                "set GrowthPool[GetConvertedPlayerId(GetTriggerPlayer())]=GetRandomInt(1,3)\n"
+                "call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,5.,\"未绑定成长塔,号令失败\")\n"
+                "if GrowthPool[GetConvertedPlayerId(GetTriggerPlayer())]==1 then\n"
+                "call SetPlayerTechMaxAllowedSwap($68303031,-1,GetTriggerPlayer())\n"
+                "endif\n"
+                "if GrowthPool[GetConvertedPlayerId(GetTriggerPlayer())]==2 then\n"
+                "call SetPlayerTechMaxAllowedSwap($68303032,-1,GetTriggerPlayer())\n"
+                "endif\n"
+                "endfunction\n"
+                "function helper takes player p returns nothing\n"
+                "if Ready or GrowthPool[GetPlayerId(p)+1]==3 then\n"
+                "call SetPlayerTechMaxAllowed(p,$68303033,-1)\n"
+                "endif\n"
+                "endfunction\n",
+                encoding="utf-8",
+            )
+
+            refs = importer.extract_growth_tower_refs(analyzer, script)
+
+        self.assertEqual(
+            [(item["unit_id"], item["binding_no"]) for item in refs],
+            [("h001", "1"), ("h002", "2"), ("h003", "3")],
+        )
 
     def test_extract_growth_tower_refs_rejects_unrelated_complete_random_pool(self):
         importer = load_importer()
