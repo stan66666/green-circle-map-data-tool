@@ -349,11 +349,18 @@ export class ComparisonService {
     const baselineArtifact = baselineData.artifact;
     const currentArtifact = currentData.artifact;
     const rules = currentSnapshotRules();
+    const sourceUnavailableBaselines: MapRecord[] = [];
     for (const [map, artifact] of [[baselineMap, baselineArtifact], [currentMap, currentArtifact]] as const) {
       if (artifact.manifest.snapshotIdentity && !snapshotIdentityMatches(artifact.manifest.snapshotIdentity, map.fileHash, rules)) {
         throw new ComparisonDataError(map.id, map.version || map.name, 'Snapshot Identity 已失效：请在隔离环境按当前规则重提取参与比较的一侧');
       }
       if (artifact.manifest.snapshotIdentity) {
+        // Privacy-sanitized bundled baselines intentionally have no original map.
+        // Their source hash and rule identity are still pinned by the ready snapshot.
+        if (map.dataRole === 'baseline' && map.repositoryFilePath === null && map.filePath === '内置数据基座') {
+          sourceUnavailableBaselines.push(map);
+          continue;
+        }
         const sourcePath = map.repositoryFilePath || map.filePath;
         const actualHash = createHash('sha256').update(await readFile(sourcePath)).digest('hex');
         if (actualHash !== map.fileHash) throw new ComparisonDataError(map.id, map.version || map.name, '当前源地图与 Snapshot Identity 不一致');
@@ -388,6 +395,9 @@ export class ComparisonService {
       baselineArtifact.commonFacts,
       currentArtifact.commonFacts,
     );
+    for (const map of sourceUnavailableBaselines) {
+      commonFactComparison.issues.push(`${map.version || map.name} 内置基座不含原图；已核验快照身份，原始地图运行时覆盖仍未证明。`);
+    }
     if (commonFactComparison.knownCoverage) {
       commonFactComparison.knownCoverage.baselineSnapshotIdentity = baselineArtifact.manifest.snapshotIdentity ? 'verified' : 'legacy_unverified';
       commonFactComparison.knownCoverage.currentSnapshotIdentity = currentArtifact.manifest.snapshotIdentity ? 'verified' : 'legacy_unverified';

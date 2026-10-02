@@ -134,8 +134,15 @@ try {
             "commonFactComparison",
             "commonFactDomainCoverage",
             "unexplainedArtifacts",
+            "knownCoverage?.runtimeArtifactCoverageComplete",
+            "knownCoverage.coverageRegressions !== 0",
+            "summary.unresolvedArtifacts !== 0",
+            "summary.legacySemanticChanges !== 726",
+            "originalMapCoverageComplete: commonFacts.coverageComplete",
         ):
             self.assertIn(required, script)
+        self.assertNotIn("|| !commonFacts.coverageComplete", script)
+        self.assertNotIn("|| !commonDomains.coverageComplete", script)
 
     def test_version_audit_preserves_timestamp_when_content_is_unchanged(self):
         script = (

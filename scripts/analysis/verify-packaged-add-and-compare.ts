@@ -43,14 +43,16 @@ async function verifyKnownGoodComparison(
     }).compare({ baselineMapId: baseline[0]!.id, currentMapId: current[0]!.id });
     const commonFacts = report.commonFactComparison;
     const domains = report.commonFactDomainCoverage;
+    // Release validates extracted artifacts; the frozen contract retains unknown original-map regions.
     if (
       !commonFacts
       || commonFacts.availability !== 'complete'
-      || !commonFacts.coverageComplete
-      || commonFacts.summary.semanticChanges !== 726
+      || !commonFacts.knownCoverage?.runtimeArtifactCoverageComplete
+      || commonFacts.knownCoverage.coverageRegressions !== 0
+      || commonFacts.summary.unresolvedArtifacts !== 0
+      || commonFacts.summary.legacySemanticChanges !== 726
       || !domains
       || domains.availability !== 'complete'
-      || !domains.coverageComplete
       || domains.summary.unassigned !== 0
     ) {
       throw new Error(
@@ -61,8 +63,11 @@ async function verifyKnownGoodComparison(
       baselineVersion: baseline[0]!.version,
       currentVersion: current[0]!.version,
       semanticChanges: commonFacts.summary.semanticChanges,
+      legacySemanticChanges: commonFacts.summary.legacySemanticChanges,
       rawChanges: commonFacts.summary.rawChanges,
       coverageComplete: commonFacts.coverageComplete,
+      knownCoverage: commonFacts.knownCoverage,
+      reviewIssues: commonFacts.issues,
       unassignedDomains: domains.summary.unassigned,
     };
   } finally {
@@ -261,10 +266,11 @@ async function main(): Promise<void> {
       if (
         !commonFacts
         || commonFacts.availability !== 'complete'
-        || !commonFacts.coverageComplete
+        || !commonFacts.knownCoverage?.runtimeArtifactCoverageComplete
+        || commonFacts.knownCoverage.coverageRegressions !== 0
+        || commonFacts.summary.unresolvedArtifacts !== 0
         || !commonDomains
         || commonDomains.availability !== 'complete'
-        || !commonDomains.coverageComplete
         || commonDomains.summary.unassigned !== 0
       ) throw new Error('朋友版公共事实层、变化解释或领域归属验收失败');
       const options = await comparison.listComparableMaps();
@@ -355,6 +361,9 @@ async function main(): Promise<void> {
         monsterSummary: report.monsterSummary,
         classifiedTowerSummary: report.classifiedTowerSummary,
         commonFactSummary: commonFacts.summary,
+        knownCoverage: commonFacts.knownCoverage,
+        originalMapCoverageComplete: commonFacts.coverageComplete,
+        reviewIssues: commonFacts.issues,
         commonFactDomainSummary: commonDomains.summary,
         freshParsedMapUnexplainedArtifactCount: unexplainedArtifacts.length,
         knownGoodComparison,

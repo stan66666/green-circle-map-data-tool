@@ -11,7 +11,7 @@
     "factSchemaVersion": "1",
     "factSchemaSha256": "2cd806e59125180c0dfd98c4f2d646bce133ca8644cf0c171d89eb855f2ca512",
     "domainAdapterVersion": "phase1-1",
-    "adapterSha256": "f20e86897053b2a0907ffedbd59ea829e9cffb66d3ab6093827387d7d798dd1b",
+    "adapterSha256": "66bcc99ed95ff59986a2fa93fbc3fc451a9f685d22d373594f4932235daea349",
     "manualDecisionVersion": "source-scoped-1",
     "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
     "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"

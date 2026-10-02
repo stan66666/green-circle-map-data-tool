@@ -32,12 +32,12 @@
 
 | 项目 | 前 | 后 |
 |---|---:|---:|
-| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34077054 |
+| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34081923 |
 | scripts 文件 | 75 | 77 |
 | UI 资源/CSS | 221 | 221 |
 | production / development dependencies | 5 / 19 | 5 / 19 |
 | Python | 531 PASS | 531 PASS，0 FAIL/ERROR/SKIP |
-| TypeScript | 548 PASS | 548 PASS，0 FAIL/pending |
+| TypeScript | 548 PASS | 549 PASS，0 FAIL/pending |
 | build | PASS | PASS |
 | 正式 SHA | 44/44 不变 | 44/44 不变 |
 
@@ -52,3 +52,7 @@ Known-Good 726、54/9/2/26、Fresh confirmed gameplay 0、21 reviews、36 read_o
 施工前已有三项无关修改与旧未跟踪材料保留；打包使用同历史的独立 clean committed checkout，禁止从脏工作区打包。到稳定分享包交付后停止，不开始 UI 精装修。
 
 成品基座重解析会由 Parser 自动保存原图副本。发布收尾在身份验证后剥离该专用临时 source 目录，ZIP 门禁继续要求没有 W3X/W3M；失败收据保留。
+
+成品门禁的旧“全地图完整覆盖”要求与已冻结的 Unknown 边界不相容。核对 Known-Good 726 后，发布验证改为严格要求已提取工件覆盖完整、覆盖回退 0、未解释工件 0、领域未归属 0；原地图 coverageComplete=false 和所有 review issues 原样记录。没有放宽底层或宣称全地图覆盖。
+
+稳定成品添加/比较验收暴露内置无原图基座的可复现 ENOENT。按冻结文档的功能 Bug 条款做最小 Comparison 修复，原图 SHA 核对仅对合法内置基座使用快照证明，普通用户地图仍严格核对实际原图。当前 adapter 身份更新，三个隔离样本重新提取并按当前身份完整回归，旧快照和失败收据保留。新增 1 项正反向/缺失/篡改功能回归，TypeScript 549 项；测试没有删除或 skip。

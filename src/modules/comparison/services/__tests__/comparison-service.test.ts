@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -11,6 +11,7 @@ import type {
   UpdateAnnouncementDocument,
 } from '../../types/map-artifact.js';
 import { ComparisonService } from '../comparison-service.js';
+import { currentSnapshotRules } from '../snapshot-identity.js';
 
 function map(id: string, dataDirectory: string, hash: string): MapRecord {
   return {
@@ -506,6 +507,39 @@ describe('地图对比应用服务', () => {
     } finally {
       await rm(root, { recursive: true, force: true });
     }
+  });
+
+  it('无原图的内置基座可比，但用户地图缺失或篡改原图仍拒绝', async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), 'comparison-packaged-baseline-'));
+    try {
+      const original = Buffer.from('current user source');
+      const oldMap: MapRecord = { ...map('old', path.join(root, 'old'), 'a'.repeat(64)),
+        dataRole: 'baseline', filePath: '内置数据基座', repositoryFilePath: null };
+      const newMap = map('new', path.join(root, 'new'), createHash('sha256').update(original).digest('hex'));
+      newMap.repositoryFilePath = path.join(root, 'user.w3x');
+      await writeFile(newMap.repositoryFilePath, original);
+      for (const m of [oldMap, newMap]) {
+        await writeArtifact(m, m.id === 'old' ? '旧英雄' : '新英雄');
+        const p = path.join(m.dataDirectory, 'artifacts', 'manifest.json');
+        const manifest = JSON.parse(await readFile(p, 'utf8'));
+        manifest.snapshotIdentity = { sourceSha256: m.fileHash, ...currentSnapshotRules() };
+        await writeFile(p, JSON.stringify(manifest));
+      }
+      const service = new ComparisonService({ repository: {
+        listMaps: () => [oldMap, newMap],
+        getByIds: () => new Map([[oldMap.id, oldMap], [newMap.id, newMap]]),
+      } });
+      const request = { baselineMapId: oldMap.id, currentMapId: newMap.id };
+      const report = await service.compare(request);
+      expect(report.commonFactComparison?.coverageComplete).toBe(false);
+      expect(report.commonFactComparison?.issues.some(i => i.includes('内置基座不含原图'))).toBe(true);
+      await expect(service.compare({ baselineMapId: newMap.id, currentMapId: oldMap.id })).resolves.toBeDefined();
+      oldMap.dataRole = 'user';
+      await expect(service.compare(request)).rejects.toThrow();
+      oldMap.dataRole = 'baseline';
+      await writeFile(newMap.repositoryFilePath, 'tampered');
+      await expect(service.compare(request)).rejects.toThrow('当前源地图与 Snapshot Identity 不一致');
+    } finally { await rm(root, { recursive: true, force: true }); }
   });
 
   it('旧解析器工件不会进入可对比状态', async () => {

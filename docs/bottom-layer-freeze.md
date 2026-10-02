@@ -28,7 +28,7 @@
 | factSchemaVersion | `1` |
 | factSchemaSha256 | `2cd806e59125180c0dfd98c4f2d646bce133ca8644cf0c171d89eb855f2ca512` |
 | domainAdapterVersion | `phase1-1` |
-| adapterSha256 | `f20e86897053b2a0907ffedbd59ea829e9cffb66d3ab6093827387d7d798dd1b` |
+| adapterSha256 | `66bcc99ed95ff59986a2fa93fbc3fc451a9f685d22d373594f4932235daea349` |
 | manualDecisionVersion | `source-scoped-1` |
 | decisionSetSha256 | `ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b` |
 | defaultsSha256 | `2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd` |
@@ -45,7 +45,7 @@
 
 ## 回归与正式数据
 
-Python 531/531 PASS，0 FAIL / ERROR / SKIP；TypeScript 548/548 PASS，0 FAIL / pending；build PASS。当前身份的完整正反向、Worker、新进程/cache、全桶 inverse、Snapshot 和备份恢复通过。完整备份恢复重新核验 5,375 个文件、1,492,772,074 逻辑字节，Graph/semanticProof/ledger 相同。
+Python 531/531 PASS，0 FAIL / ERROR / SKIP；TypeScript 549/549 PASS，0 FAIL / pending；build PASS。当前身份的完整正反向、Worker、新进程/cache、全桶 inverse、Snapshot 和备份恢复通过。当前身份完整备份恢复重新核验 1,949 个文件、536,862,052 逻辑字节，Graph/semanticProof/ledger 相同。
 
 44/44 正式保护文件 SHA 不变；V9.0.2/V9.0.3 外部原图 SHA 不变。没有登记新图或写正式 DB。私有路径与机器收据仅在 `.packaging/audits/stable-final-20261003/`。
 
@@ -55,8 +55,16 @@ Python 531/531 PASS，0 FAIL / ERROR / SKIP；TypeScript 548/548 PASS，0 FAIL /
 
 下一轮 UI/UX 精装修默认禁止修改上述底层模块，不得顺手重构、去复杂化、改 Gold、丢证据、改身份规则或放宽 fail-closed。主题、首页、Sidebar 和详情页精装修另开窗口。
 
-发布路径与测试发现修复属于本次稳定封板；精确源码版本以本文件最新所属提交及分享包 metadata 为准，底层规则与保护数据身份不变。
+精确发布源码版本以本文件最新所属提交及分享包 metadata 为准；当前规则身份列于上表，正式保护数据保持不变。
 
 成品基座重解析后，发布脚本剥离 Parser 自动保存的原图副本；不改变事实、规则身份或正式数据。
 
 分享基座的人类可读 pipeline 摘要脱敏本机路径；原始事实与不可变证据账本不改写。
+
+发布门禁与本冻结范围一致：Known-Good 726 必须通过；已提取工件 coverage 必须完整、coverage regression/unresolved artifacts/unassigned domains 必须为 0。原地图覆盖仍为 false，Unknown 与 review issues 保留，禁止为发布把它们改为完整覆盖。
+
+## 本次最小功能解冻与重新冻结
+
+成品实测发现：有当前 Snapshot Identity 的内置基座按隐私要求剥离原图后，比较入口读取“内置数据基座”原图占位字段而发生 ENOENT，正式功能不可用。按本文件允许的可复现 Bug 条款，只修正 Comparison 原图核对入口：仅 dataRole=baseline、repositoryFilePath=null、filePath=内置数据基座 且快照来源/规则身份匹配的基座允许使用已核验工件；记录原图不可用说明，仍不宣称原地图覆盖。普通用户地图原图缺失/篡改继续拒绝，正反向测试通过。
+
+该最小修复会改变 adapter 身份，因此重新提取三个隔离样本、重新核验完整 Gold/Worker/cache/reverse/backup；没有给旧快照改身份标签。新增一项回归，正式 TypeScript 数量从 548 增至 549。原底层恢复点和旧身份验收轨迹继续保留。功能修复验收通过后按相同边界重新冻结，UI 阶段仍禁止顺手修改底层。
