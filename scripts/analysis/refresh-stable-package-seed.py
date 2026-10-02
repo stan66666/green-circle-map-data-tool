@@ -31,7 +31,8 @@ artifacts = (target / 'artifacts').resolve()
 assert artifacts.parent == target
 if artifacts.exists():
     shutil.rmtree('\\\\?\\' + str(artifacts) if os.name == 'nt' else artifacts)
-subprocess.run([str(binary), '--map-path', str(source), '--output-directory', str(target),
+output_directory = '\\\\?\\' + str(target) if os.name == 'nt' else str(target)
+subprocess.run([str(binary), '--map-path', str(source), '--output-directory', output_directory,
                 '--expected-sha256', row[2], '--map-id', map_id, '--map-version', row[3], '--force'], check=True)
 manifest = json.loads((artifacts / 'manifest.json').read_text(encoding='utf-8'))
 assert manifest['snapshotIdentity'] == snapshot_identity(row[2])

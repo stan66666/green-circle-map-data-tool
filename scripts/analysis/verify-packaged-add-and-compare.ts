@@ -111,10 +111,10 @@ async function main(): Promise<void> {
     if (result.status !== 0) throw new Error(result.stderr || `storage lifecycle exited ${result.status}`);
     return result.stdout ? JSON.parse(result.stdout) as Record<string, string> : null;
   };
-  const workspace = invokeLifecycle(['begin', '--id', `pv-${randomUUID().slice(0, 8)}`, '--purpose', 'verify packaged add-map and comparison runtime']);
+  const workspace = invokeLifecycle(['begin', '--id', `pv-${randomUUID().slice(0, 4)}`, '--purpose', 'verify packaged add-map and comparison runtime']);
   if (!workspace?.workspaceId) throw new Error('无法建立朋友版验收 workspace');
   const temporaryRoot = path.join(projectRoot, '.packaging', 'work', 'managed', workspace.workspaceId, 'data');
-  const runtimeRoot = path.join(temporaryRoot, 'app_data');
+  const runtimeRoot = path.join(temporaryRoot, 'a');
   const databasePath = path.join(runtimeRoot, 'database', 'green-circle.db');
   const mapsRoot = path.join(runtimeRoot, 'maps');
 

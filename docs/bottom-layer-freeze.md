@@ -54,3 +54,5 @@ Python 531/531 PASS，0 FAIL / ERROR / SKIP；TypeScript 548/548 PASS，0 FAIL /
 只有明确且可复现的功能 Bug（误报/漏报 confirmed gameplay、Parser 错误、数据损坏或正式功能不可用）才允许解冻最小相关范围。先保存复现、失败回归、来源/Snapshot 身份和保护 SHA，再修复并重新验证后冻结。研究型 Unknown 只记录。
 
 下一轮 UI/UX 精装修默认禁止修改上述底层模块，不得顺手重构、去复杂化、改 Gold、丢证据、改身份规则或放宽 fail-closed。主题、首页、Sidebar 和详情页精装修另开窗口。
+
+发布路径与测试发现修复属于本次稳定封板；精确源码版本以本文件最新所属提交及分享包 metadata 为准，底层规则与保护数据身份不变。

@@ -259,7 +259,7 @@ try {
         Invoke-NativeGateStep -Name "成品真实添加、解析和对比" -Executable "npx.cmd" -Arguments $arguments
         $arguments = @(
             "tools/verify_friend_release_package.py",
-            "--root", $env:GREEN_CIRCLE_PACKAGED_ROOT,
+            "--root", ("\\?\" + $env:GREEN_CIRCLE_PACKAGED_ROOT),
             "--output", (Join-Path $reportRoot "packaged-layout-$timestamp.json")
         )
         Invoke-NativeGateStep -Name "成品目录、隐私与数据库核对" -Executable "python" -Arguments $arguments
@@ -270,7 +270,7 @@ try {
             throw "Archive 阶段必须提供 ArchivePath"
         }
         $arguments = @(
-            "tools/verify_friend_release_package.py",
+            ("\\?\" + (Join-Path $projectRoot "tools\verify_friend_release_package.py")),
             "--archive", ([System.IO.Path]::GetFullPath($ArchivePath)),
             "--output", (Join-Path $reportRoot "archive-layout-$timestamp.json")
         )

@@ -8,9 +8,9 @@
 
 | 分类 | 数量 |
 |---|---:|
-| KEEP | 1181 |
+| KEEP | 1178 |
 | DELETE | 0 |
-| MERGE | 2 |
+| MERGE | 5 |
 | ARCHIVE | 0 |
 | REVIEW | 15 |
 
@@ -18,7 +18,11 @@
 
 ## 实际清理与依赖证据
 
-实际删除文件：无。实际合并：`scripts/release-gate.ps1` 删除旧 411-test 已知失败豁免分支，合并为严格 Python 门禁；`scripts/package-friends-release.ps1` 移除对该豁免的调用。`tests/test_release_gate_scripts.py` 对应更新为拒绝失败和 skip，测试数量不减少。旧逻辑只由打包入口和旧测试调用，5 个旧失败已在最终底层验收修复；用户要求 0 FAIL / ERROR / SKIP，因此继续保留豁免没有发布价值。旧失败报告仍保留。
+实际删除文件：无。实际合并：`scripts/release-gate.ps1` 删除旧 411-test 已知失败豁免分支，合并为严格 Python 门禁；`scripts/package-friends-release.ps1` 移除对该豁免的调用。`scripts/StorageLifecycle.psm1` 与 `scripts/analysis/verify-packaged-add-and-compare.ts` 合并发布临时目录的短 workspace ID 支持，默认生命周期行为保留。`tests/test_release_gate_scripts.py` 对应更新为拒绝失败和 skip，测试数量不减少。旧失败分支只由打包入口和旧测试调用，5 个旧失败已在最终底层验收修复；用户要求 0 FAIL / ERROR / SKIP，因此继续保留豁免没有发布价值。旧失败报告仍保留。
+
+成品施工中发现 Windows 长路径导致临时基座清理失败；缩短本轮专用 workspace ID 和运行目录，并对经过边界校验的临时路径使用 Windows 扩展路径。失败日志保留，不改系统长路径策略，不触碰正式数据。修复后重跑正式全量测试，再从新的 clean commit 构建。
+
+`vitest.config.ts` 合并对 `.packaging` 的精确排除，防止临时源码副本进入正式测试发现。默认排除项保留，正式 548 项测试没有缩减；重复副本发现的失败轨迹留在本地审计。
 
 新增两项必要发布核验工具：完整回归收据必须匹配 clean commit、全部源码 SHA 和当前规则；新构建的 frozen Parser 在专用打包 workspace 中重解析单一基座，拒绝新规则配旧 Snapshot。PackagedApp 和 Archive 两道成品门禁继续强制执行。
 
@@ -28,7 +32,7 @@
 
 | 项目 | 前 | 后 |
 |---|---:|---:|
-| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34076510 |
+| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34077054 |
 | scripts 文件 | 75 | 77 |
 | UI 资源/CSS | 221 | 221 |
 | production / development dependencies | 5 / 19 | 5 / 19 |
