@@ -63,7 +63,8 @@ try {
         self.assertIn('-Phase PrePackage', script)
         self.assertIn('-Phase PackagedApp', script)
         self.assertIn('-Phase Archive', script)
-        self.assertIn('-AllowKnownUnrelatedPythonFailures', script)
+        self.assertNotIn('-AllowKnownUnrelatedPythonFailures', script)
+        self.assertIn('-StableFinalReceipt $StableFinalReceipt', script)
         archive_call = script.index('Write-FriendReleaseArchive -SourceDirectory')
         self.assertIn('function Write-FriendReleaseArchive', script)
         self.assertLess(script.index('-Phase PrePackage'), archive_call)
@@ -100,14 +101,12 @@ try {
         self.assertIn('-MaxAttempts 3', script)
         self.assertLess(script.index('"高危依赖审计"'), script.index('"版本正反向对比审计"'))
 
-    def test_known_python_baseline_accepts_only_the_desktop_smoke_passing_variant(self):
-        script = (ROOT / "scripts" / "release-gate.ps1").read_text(
-            encoding="utf-8-sig"
-        )
-        self.assertIn("FAILED \\(failures=2, errors=3\\)", script)
-        self.assertIn("FAILED \\(failures=1, errors=3\\)", script)
-        self.assertIn("-not $desktopTestObserved -or $output -match", script)
-        self.assertIn("$actualTests.Count -eq $expectedCoreTests.Count", script)
+    def test_python_gate_rejects_all_failures_and_skips(self):
+        script = (ROOT / "scripts" / "release-gate.ps1").read_text(encoding="utf-8-sig")
+        self.assertNotIn("acceptedKnownUnrelatedFailures", script)
+        self.assertNotIn("expectedPythonTestCount", script)
+        self.assertIn('$output -notmatch "skipped="', script)
+        self.assertIn('throw "Python 全部测试失败', script)
 
     def test_release_gate_defaults_to_rolling_and_preserves_full_history_mode(self):
         script = (ROOT / "scripts" / "release-gate.ps1").read_text(

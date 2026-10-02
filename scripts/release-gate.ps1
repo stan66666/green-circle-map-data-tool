@@ -8,7 +8,7 @@
     [ValidateSet("Rolling", "FullHistory")]
     [string]$AuditMode = "Rolling",
     [switch]$AllowDirtyWorktree,
-    [switch]$AllowKnownUnrelatedPythonFailures
+    [string]$StableFinalReceipt = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -110,7 +110,6 @@ function Invoke-NativeGateStepWithRetry {
 }
 
 function Invoke-PythonSuiteGateStep {
-    param([switch]$AllowKnownFailures)
     $started = Get-Date
     Write-Host "[发布门禁] Python 全部测试" -ForegroundColor Cyan
     $pythonPath = (Get-Command python.exe -ErrorAction Stop).Source
@@ -136,68 +135,8 @@ function Invoke-PythonSuiteGateStep {
     $pythonProcess.Dispose()
     $output -split "`r?`n" | Where-Object { $_ } | ForEach-Object { Write-Host $_ }
     $duration = [Math]::Round(((Get-Date) - $started).TotalSeconds, 3)
-    if ($exitCode -eq 0) {
+    if ($exitCode -eq 0 -and $output -match "(?m)^OK$" -and $output -notmatch "skipped=") {
         Add-GateStep -Step @{ name = "Python 全部测试"; exitCode = 0; durationSeconds = $duration }
-        return
-    }
-
-    $actualTests = @([regex]::Matches($output, '(?m)^(?:ERROR|FAIL): (?<name>[^\s(]+)') |
-        ForEach-Object { $_.Groups['name'].Value } | Sort-Object -Unique)
-    $expectedPythonTestCount = 411
-    $expectedTests = @(
-        "test_motion_contract_covers_project_controls_and_state_changes",
-        "test_motion_system_defines_accessible_modes_and_semantic_durations",
-        "test_unified_motion_system_is_the_final_polish_layer",
-        "test_smoke_test_works_from_desktop_directory",
-        "test_interaction_transitions_use_shared_motion_tokens"
-    )
-    $expectedStyleFiles = @(
-        "core-design-system.css", "fantasy-adventure-codex.css",
-        "growth-tower-structure-validation.css", "minimal-graphite-utility.css",
-        "source-reference-adaptation.css", "theme-final-rollout.css",
-        "theme-finished-surfaces.css", "visual-direction-sample.css"
-    )
-    $desktopTest = "test_smoke_test_works_from_desktop_directory"
-    $expectedCoreTests = @($expectedTests | Where-Object { $_ -ne $desktopTest })
-    $actualCoreTests = @($actualTests | Where-Object { $_ -ne $desktopTest })
-    $desktopTestObserved = $desktopTest -in $actualTests
-    $exactFailureNames = $actualCoreTests.Count -eq $expectedCoreTests.Count -and
-        @($expectedCoreTests | Where-Object { $_ -notin $actualCoreTests }).Count -eq 0 -and
-        @($actualCoreTests | Where-Object { $_ -notin $expectedCoreTests }).Count -eq 0 -and
-        ($actualTests.Count -eq $expectedCoreTests.Count -or $actualTests.Count -eq $expectedTests.Count)
-    $classificationChecks = [ordered]@{
-        allowKnownFailures = [bool]$AllowKnownFailures
-        expectedExitCode = $exitCode -eq 1
-        expectedTestCount = $output -match "(?m)^Ran $expectedPythonTestCount tests in "
-        expectedFailureSummary = if ($desktopTestObserved) {
-            $output -match '(?m)^FAILED \(failures=2, errors=3\)$'
-        } else {
-            $output -match '(?m)^FAILED \(failures=1, errors=3\)$'
-        }
-        exactKnownTestNames = $exactFailureNames
-        expectedMissingStyleErrors = [regex]::Matches($output, 'FileNotFoundError:').Count -eq 3 -and
-            $output.Contains("theme-polish.css") -and $output.Contains("interaction-motion-system.css")
-        desktopFailureIsAccessDenied = -not $desktopTestObserved -or $output -match '(?i)(Access is denied\.|拒绝访问)'
-        expectedTransitionViolations = @($expectedStyleFiles | Where-Object { -not $output.Contains($_) }).Count -eq 0
-    }
-    $knownBaselineOnly = @($classificationChecks.Values | Where-Object { -not $_ }).Count -eq 0
-
-    if ($knownBaselineOnly) {
-        Add-GateStep -Step @{
-            name = "Python 全部测试"
-            exitCode = $exitCode
-            durationSeconds = $duration
-            acceptedKnownUnrelatedFailures = $true
-            totalTests = $expectedPythonTestCount
-            passingTests = $expectedPythonTestCount - $actualTests.Count
-            knownFailureTests = $actualTests
-            warning = if ($desktopTestObserved) {
-                "全量套件已运行；只发现已核实的 3 项旧主题样式测试错误、1 项主题转场断言失败和 1 项 cscript 环境访问拒绝。Comparison 相关 Python 用例需保持全通过。"
-            } else {
-                "全量套件已运行；桌面启动器烟测已通过，只发现已核实的 3 项旧主题样式测试错误和 1 项主题转场断言失败。Comparison 相关 Python 用例需保持全通过。"
-            }
-        }
-        Write-Warning "全量 Python 测试有 $($actualTests.Count) 项已分类的非 Comparison 基线问题；原始退出码和测试名称已写入发布门禁报告，继续执行其余门禁。"
         return
     }
 
@@ -205,11 +144,8 @@ function Invoke-PythonSuiteGateStep {
         name = "Python 全部测试"
         exitCode = $exitCode
         durationSeconds = $duration
-        acceptedKnownUnrelatedFailures = $false
-        observedFailureTests = $actualTests
-        classificationChecks = $classificationChecks
     }
-    throw "Python 全部测试失败，退出码 $exitCode，门禁报告已记录实际测试名"
+    throw "Python 全部测试失败，退出码 $exitCode"
 }
 
 function Get-GitReleaseState {
@@ -252,6 +188,12 @@ try {
         if ($script:gitState.dirty -and -not $AllowDirtyWorktree) {
             throw "Git 工作区存在 $($script:gitState.changedPathCount) 项未提交改动；请先建立 Git 基线，或明确使用 -AllowDirtyWorktree"
         }
+        if ($StableFinalReceipt) {
+            Invoke-NativeGateStep -Name "稳定版完整回归收据与源码身份" -Executable "python" -Arguments @(
+                "scripts/analysis/verify-stable-final-receipt.py", $StableFinalReceipt
+            )
+            break
+        }
         $databaseHashBefore = & (Join-Path $PSScriptRoot "get-shared-file-hash.ps1") -LiteralPath $databasePath
         $arguments = @("diff", "--check")
         Invoke-NativeGateStep -Name "Git 差异格式检查" -Executable "git" -Arguments $arguments
@@ -259,7 +201,7 @@ try {
         Invoke-NativeGateStep -Name "TypeScript 严格检查" -Executable "npm.cmd" -Arguments $arguments
         $arguments = @("test")
         Invoke-NativeGateStep -Name "新项目全部测试" -Executable "npm.cmd" -Arguments $arguments
-        Invoke-PythonSuiteGateStep -AllowKnownFailures:$AllowKnownUnrelatedPythonFailures
+        Invoke-PythonSuiteGateStep
         $arguments = @(
             "audit",
             "--audit-level=high",

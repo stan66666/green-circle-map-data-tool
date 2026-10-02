@@ -1,7 +1,8 @@
 ﻿param(
     [string]$Version = "",
     [string]$OutputRoot = ".packaging\release",
-    [switch]$AllowDirtyWorktree
+    [switch]$AllowDirtyWorktree,
+    [string]$StableFinalReceipt = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -116,7 +117,7 @@ if (-not (Test-Path -LiteralPath $releaseNotesSource -PathType Leaf)) {
 & (Join-Path $PSScriptRoot "release-gate.ps1") `
     -Phase PrePackage `
     -AllowDirtyWorktree:$AllowDirtyWorktree `
-    -AllowKnownUnrelatedPythonFailures | Out-Host
+    -StableFinalReceipt $StableFinalReceipt | Out-Host
 if ($LASTEXITCODE -ne 0) {
     throw "分享包发布预检未通过，已停止打包"
 }
@@ -245,8 +246,9 @@ $env:GREEN_CIRCLE_PACKAGE_SEED_DB = $seedDatabase
 $snapshotCode = @"
 import os
 import sqlite3
+from pathlib import Path
 
-source = sqlite3.connect(os.environ["GREEN_CIRCLE_PACKAGE_SOURCE_DB"])
+source = sqlite3.connect(Path(os.environ["GREEN_CIRCLE_PACKAGE_SOURCE_DB"]).resolve().as_uri() + "?mode=ro", uri=True)
 target = sqlite3.connect(os.environ["GREEN_CIRCLE_PACKAGE_SEED_DB"])
 with target:
     source.backup(target)
@@ -271,6 +273,10 @@ if (-not $seedReport.verificationMapSourcePath) {
     throw "没有找到可用于朋友版真实添加验收的外部地图"
 }
 $env:GREEN_CIRCLE_PACKAGE_VERIFY_MAP = [string]$seedReport.verificationMapSourcePath
+if ($StableFinalReceipt) {
+    & python (Join-Path $PSScriptRoot "analysis\refresh-stable-package-seed.py") $seedRoot (Join-Path $resourcesRoot "parser\green-circle-parser.exe")
+    if ($LASTEXITCODE -ne 0) { throw "稳定分享包基座身份刷新失败" }
+}
 
 $mapCount = (Get-ChildItem -LiteralPath $seedMaps -Directory).Count
 $builtAt = (Get-Date).ToUniversalTime().ToString("o")

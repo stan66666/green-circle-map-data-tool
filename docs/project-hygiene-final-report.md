@@ -1,0 +1,48 @@
+# 项目最终卫生审查
+
+日期：2026-10-03（Asia/Shanghai）。Project Hygiene = PASS；底层恢复点 `74bf33fd16ce37ff60173c36f2040672639130f4` 已普通推送 private origin/main 并复核 0/0。
+
+## 范围与分类
+
+扫描 1198 个已跟踪文件（源码、测试、配置、脚本、文档、UI 资源）。本地未跟踪审计/截图另做路径盘点，保留原位，不参与源码发布；dist/node_modules/CAS/正式数据不当作死代码候选。
+
+| 分类 | 数量 |
+|---|---:|
+| KEEP | 1181 |
+| DELETE | 0 |
+| MERGE | 2 |
+| ARCHIVE | 0 |
+| REVIEW | 15 |
+
+数量按审查起始的已跟踪文件口径，新增发布核验工具和本报告/冻结文档单独记录。自动搜索初筛 51 项无显式文本引用，其中 36 项属于测试发现入口，转 KEEP；15 项离线工具为 REVIEW。没有把动态 import、测试发现或类型包当成无消费者证明。
+
+## 实际清理与依赖证据
+
+实际删除文件：无。实际合并：`scripts/release-gate.ps1` 删除旧 411-test 已知失败豁免分支，合并为严格 Python 门禁；`scripts/package-friends-release.ps1` 移除对该豁免的调用。`tests/test_release_gate_scripts.py` 对应更新为拒绝失败和 skip，测试数量不减少。旧逻辑只由打包入口和旧测试调用，5 个旧失败已在最终底层验收修复；用户要求 0 FAIL / ERROR / SKIP，因此继续保留豁免没有发布价值。旧失败报告仍保留。
+
+新增两项必要发布核验工具：完整回归收据必须匹配 clean commit、全部源码 SHA 和当前规则；新构建的 frozen Parser 在专用打包 workspace 中重解析单一基座，拒绝新规则配旧 Snapshot。PackagedApp 和 Archive 两道成品门禁继续强制执行。
+
+所有 40 项活动 CSS 仍在 styles.css 导入链；本轮不做视觉重构。service/adapter/helper、兼容入口、共享类型、证据/知识/覆盖/备份链路具有运行或测试价值，保留。未证实可删的离线诊断工具保留 REVIEW，清单在本地机器报告。TODO/FIXME 文本扫描无活动命中。依赖 5 production + 19 development 全部保留：concurrently/cross-env/wait-on 有 package scripts 消费，@types 由 TypeScript 类型发现消费，其余为运行、构建或测试入口；未做 lockfile 升级。
+
+## 前后统计与验证
+
+| 项目 | 前 | 后 |
+|---|---:|---:|
+| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34076510 |
+| scripts 文件 | 75 | 77 |
+| UI 资源/CSS | 221 | 221 |
+| production / development dependencies | 5 / 19 | 5 / 19 |
+| Python | 531 PASS | 531 PASS，0 FAIL/ERROR/SKIP |
+| TypeScript | 548 PASS | 548 PASS，0 FAIL/pending |
+| build | PASS | PASS |
+| 正式 SHA | 44/44 不变 | 44/44 不变 |
+
+最终审核 8 MB JSON 原件保留 CAS 与本地审计，Git 使用约 80 KB 可移植摘要和原件 SHA；逐事件 ID/分类、Gold migration、旧 FAIL/REVIEW 历史不删除。仓库没有新增完整 Raw Evidence/Mechanic Graph/Resolution ledger、DB/W3X/冻结二进制/截图/日志/ZIP。
+
+Known-Good 726、54/9/2/26、Fresh confirmed gameplay 0、21 reviews、36 read_ok_empty、source failure 0、Worker/cache/reverse/Snapshot/backup restore 均再次通过。初次比较与缓存写入并行导致 interrupted_or_running，失败收据保留；待缓存结束后按顺序复验通过，未改底层。源数据 SHA 全程保护；新图不登记。
+
+## 冻结与发布边界
+
+底层已按 [冻结规则](bottom-layer-freeze.md) 正式冻结。本提交完成卫生/稳定源码 checkpoint，普通推送后由本地执行收据验证远端 SHA。成品 ZIP、直接启动、三主题资源、隐私、SHA 和桌面放置仍属于提交后的独立验收；本报告不预写它们通过。最终状态在同一 `.packaging/audits/stable-final-20261003/` 执行收据及交付说明中记录。
+
+施工前已有三项无关修改与旧未跟踪材料保留；打包使用同历史的独立 clean committed checkout，禁止从脏工作区打包。到稳定分享包交付后停止，不开始 UI 精装修。

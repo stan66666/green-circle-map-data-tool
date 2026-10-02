@@ -1,0 +1,56 @@
+# 底层冻结
+
+**BOTTOM LAYER FROZEN**
+
+冻结日期：2026-10-03（Asia/Shanghai）。功能完工、精装修前稳定版，package version 1.0.23。
+
+底层恢复点：`74bf33fd16ce37ff60173c36f2040672639130f4`。稳定源码提交为本文件首次所属提交，可用 `git log -1 --format=%H -- docs/bottom-layer-freeze.md` 精确查询；发布 ZIP metadata 另记录 literal SHA。
+
+冻结范围：Parser、Common Fact、Comparison、Coverage、Unknown、Mechanic、Snapshot Identity、Gold、Evidence、Storage Lifecycle 和 Backup。
+
+## Gold 与边界
+
+- Known-Good legacySemanticChanges = 726。
+- V9.0.1 → V9.0.2 当前 Gold：54 / 9 / 2 / 26。历史 75 / 9 / 2 / 5 保留在 migration ledger 和旧验收文档。
+- V8.7.9 → V8.8.1：94 / 91 / 3 / 3；正式真实地图全套测试继续验证。
+- V9.0.2 → V9.0.3 confirmed gameplay = 0。21 条争议继续 Unknown / needs_review，不承诺全地图运行时无变化。
+- 36 / 36 合法空成员为 read_ok_empty；真正 source/member failure = 0。
+
+## 规则与快照身份
+
+| 身份 | 值 |
+|---|---|
+| identitySchemaVersion | `1` |
+| parserVersion | `52` |
+| parserBuildSha256 | `c91350275ab64a69e9e646655a192a2b4a3927a52d2fc9069b6cdb823e7f26d3` |
+| parserConfigVersion | `4` |
+| configSha256 | `0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3` |
+| factSchemaVersion | `1` |
+| factSchemaSha256 | `2cd806e59125180c0dfd98c4f2d646bce133ca8644cf0c171d89eb855f2ca512` |
+| domainAdapterVersion | `phase1-1` |
+| adapterSha256 | `f20e86897053b2a0907ffedbd59ea829e9cffb66d3ab6093827387d7d798dd1b` |
+| manualDecisionVersion | `source-scoped-1` |
+| decisionSetSha256 | `ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b` |
+| defaultsSha256 | `2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd` |
+| mechanic rule | `mechanic-rule:770ffeaf66c10356f256480a53b07cdd6f0db2d47ca56380ddf94c1315181fd4` |
+| Electron | 43.7.6 |
+
+每个快照身份为下列 source SHA 加上上述完整规则身份；不得给旧工件改标签。
+
+| 样本 | source SHA-256 |
+|---|---|
+| v901 | `6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938` |
+| v902 | `5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417` |
+| v903 | `a08f17b630867d635ed382401246c9640b7fffa8dc43d107777096cfbcf26182` |
+
+## 回归与正式数据
+
+Python 531/531 PASS，0 FAIL / ERROR / SKIP；TypeScript 548/548 PASS，0 FAIL / pending；build PASS。当前身份的完整正反向、Worker、新进程/cache、全桶 inverse、Snapshot 和备份恢复通过。完整备份恢复重新核验 5,375 个文件、1,492,772,074 逻辑字节，Graph/semanticProof/ledger 相同。
+
+44/44 正式保护文件 SHA 不变；V9.0.2/V9.0.3 外部原图 SHA 不变。没有登记新图或写正式 DB。私有路径与机器收据仅在 `.packaging/audits/stable-final-20261003/`。
+
+## 解冻条件
+
+只有明确且可复现的功能 Bug（误报/漏报 confirmed gameplay、Parser 错误、数据损坏或正式功能不可用）才允许解冻最小相关范围。先保存复现、失败回归、来源/Snapshot 身份和保护 SHA，再修复并重新验证后冻结。研究型 Unknown 只记录。
+
+下一轮 UI/UX 精装修默认禁止修改上述底层模块，不得顺手重构、去复杂化、改 Gold、丢证据、改身份规则或放宽 fail-closed。主题、首页、Sidebar 和详情页精装修另开窗口。
