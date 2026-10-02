@@ -56,10 +56,7 @@ def apply_source_decisions(
                 ability["actual_data"][field] = value
 
     script_fingerprint = str((record.get("comparison_fields") or {}).get("script.fingerprint") or "")
-    if tower_id == "h004" and record["skill_id"] == "A0A8" and (
-        map_sha256 in REVIEWED_MAP_HASHES
-        or script_fingerprint == GROUP_ATTACK_SCRIPT_FINGERPRINT
-    ):
+    if tower_id == "h004" and record["skill_id"] == "A0A8" and map_sha256 in REVIEWED_MAP_HASHES:
         ability = next((value for value in record["abilities"] if value["ability_id"] == "A0A8"), {})
         raw = ability.get("raw_values") or {}
         # Identity is pinned to exact reviewed maps; use extracted values, not a fixed damage constant.
@@ -76,23 +73,18 @@ def apply_source_decisions(
         decisions.append({
             "field": "damage", "sourceKind": "user_source_preference", "date": "2026-09-03",
             "statement": "群攻的参数以你查到的为准", "selectedSource": "object_parameters",
-            "originalValue": previous, "selectedValue": selected["damage"], "runtimeVerified": False,
+                "originalValue": previous, "selectedValue": selected["damage"], "runtimeVerified": False,
+                "scope": "exact_reviewed_source_sha256", "sourceSha256": map_sha256,
             "originalEffect": previous_effect,
         })
-    if tower_id == "n00W" and record["skill_id"] == "A06W" and (
-        map_sha256 == LATEST_CONFIRMED_MAP
-        or (
-            _version_at_least(map_version, (8, 8, 1))
-            and script_fingerprint == THUNDER_CLAP_SCRIPT_FINGERPRINT
-        )
-    ):
+    if tower_id == "n00W" and record["skill_id"] == "A06W" and map_sha256 == LATEST_CONFIRMED_MAP:
         previous = record["actual_data"]["resource_cost"]
         if previous != "0点魔法（用户确认）":
             select("resource_cost", "0点魔法（用户确认）", "A06W")
             decisions.append({
                 "field": "resource_cost", "sourceKind": "user_confirmation", "date": "2026-09-03",
                 "statement": "天神的雷霆一击在后面的版本施法消耗就是0", "selectedValue": "0点魔法",
-                "originalValue": previous, "scope": "V8.8.1_and_later_with_matching_script_fingerprint",
+                "originalValue": previous, "scope": "exact_reviewed_source_sha256", "sourceSha256": map_sha256,
             })
     if (tower_id, record["skill_id"]) in REVIEWED_CONFIGURATION_SKILLS:
         contract = record.get("mechanism_contract") or {}
@@ -112,3 +104,5 @@ def apply_source_decisions(
             record["needs_manual_review"] = bool(record["review_notes"] or record["unresolved_fields"])
     if decisions:
         record["source_decisions"] = decisions
+    elif (tower_id, record["skill_id"]) in {("h004", "A0A8"), ("n00W", "A06W")}:
+        record["manual_decision_overlay"] = {"status": "pending_scope_verification", "sourceSha256": map_sha256, "scriptFingerprint": script_fingerprint, "applied": False}

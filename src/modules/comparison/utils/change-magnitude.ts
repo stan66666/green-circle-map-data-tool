@@ -61,6 +61,16 @@ function direction(field: string, delta: number): string {
 
 type NumericPreference = 'higher' | 'lower';
 
+// Phase 1 supports scalar/range stats only. Arithmetic, variables, thresholds
+// and level lists need a proof of variable domains and binding before direction
+// or a percentage may be asserted. A matching numeric skeleton is not proof.
+export function requiresFormulaProof(value: string): boolean {
+  const text = comparisonText(value);
+  return /[*/×÷=<>＜＞≤≥^]|(?:函数|系数|取整|档位|否则|当.*时|乘|除以|不低于|不高于|低于|小于|大于|高于|超过|不足|达到|最多|至少|阈值)/u.test(text)
+    || /[\p{L})）]\s*[+\-]\s*[\d\p{L}]/u.test(text)
+    || /\d\s*\/\s*\d/u.test(text);
+}
+
 function fieldPreference(field: string): NumericPreference | null {
   if (/(?:攻击间隔|冷却|前摇|后摇|触发间隔|魔法消耗|费用)/u.test(field)) {
     return 'lower';
@@ -101,6 +111,7 @@ export function classifyChangeDirection(
 ): PlayerChangeDirection {
   oldValue = comparisonText(oldValue);
   newValue = comparisonText(newValue);
+  if (requiresFormulaProof(oldValue) || requiresFormulaProof(newValue)) return 'unknown';
   const oldTokens = numericTokens(oldValue);
   const newTokens = numericTokens(newValue);
   if (
@@ -137,6 +148,7 @@ export function buildChangeMagnitude(
 ): string[] {
   oldValue = comparisonText(oldValue);
   newValue = comparisonText(newValue);
+  if (requiresFormulaProof(oldValue) || requiresFormulaProof(newValue)) return [];
   const oldTokens = numericTokens(oldValue);
   const newTokens = numericTokens(newValue);
   if (

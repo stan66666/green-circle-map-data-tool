@@ -5,6 +5,7 @@ import path from 'node:path';
 import type { MapArtifactManifest } from '@/modules/comparison/types/map-artifact.js';
 import type { MapRecord } from '../../types/map.js';
 import { MapArtifactService } from '../map-artifact-service.js';
+import { currentSnapshotRules } from '@/modules/comparison/services/snapshot-identity.js';
 
 function mapRecord(dataDirectory: string): MapRecord {
   return {
@@ -26,7 +27,7 @@ function mapRecord(dataDirectory: string): MapRecord {
 }
 
 function manifest(overrides: Partial<MapArtifactManifest> = {}): MapArtifactManifest {
-  return {
+  const result: MapArtifactManifest = {
     schemaVersion: 1,
     profileSchemaVersion: 2,
     parserVersion: 'parser-1',
@@ -43,6 +44,9 @@ function manifest(overrides: Partial<MapArtifactManifest> = {}): MapArtifactMani
     },
     ...overrides,
   };
+  result.snapshotIdentity = { ...currentSnapshotRules(), parserVersion: result.parserVersion,
+    parserConfigVersion: String(result.profileSchemaVersion), sourceSha256: result.mapSha256 };
+  return result;
 }
 
 async function writeManifest(directory: string, value: MapArtifactManifest): Promise<void> {
@@ -101,6 +105,7 @@ describe('地图解析工件服务', () => {
   });
 
   function createService(run = vi.fn(async () => manifest())) {
+    const ensureCoverage = vi.fn(async () => undefined);
     const map = mapRecord(directory);
     const repository = {
       listMaps: () => [map],
@@ -110,12 +115,12 @@ describe('地图解析工件服务', () => {
     const logs: unknown[] = [];
     const service = new MapArtifactService({
       repository,
-      runner: { run },
+      runner: { run, ensureCoverage },
       parserVersion: 'parser-1',
       profileSchemaVersion: 2,
       log: (entry) => logs.push(entry),
     });
-    return { service, run, logs };
+    return { service, run, logs, ensureCoverage };
   }
 
   it('拒绝不存在的地图编号', async () => {
@@ -148,10 +153,11 @@ describe('地图解析工件服务', () => {
 
   it('复用地图哈希和解析版本都一致的已发布工件', async () => {
     await writeManifest(directory, manifest());
-    const { service, run } = createService();
+    const { service, run, ensureCoverage } = createService();
 
     const status = await service.ensureParsed('map-1');
 
+    expect(ensureCoverage).toHaveBeenCalledWith(expect.objectContaining({mapId:'map-1',force:false}));
     expect(run).not.toHaveBeenCalled();
     expect(status).toMatchObject({ mapId: 'map-1', status: 'ready', cacheHit: true });
   });

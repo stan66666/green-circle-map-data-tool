@@ -22,6 +22,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useStore } from 'zustand';
+import { DataCoveragePanel } from '../components/DataCoveragePanel.js';
 
 import { comparisonStore } from '../store/comparison-store.js';
 import type {
@@ -165,11 +166,11 @@ function changeTone(change: DisplayChange): ChangeTone {
 
 function ChangeBadge({ tone }: { tone: ChangeTone }) {
   const labels = {
-    buff: '加强', nerf: '削弱', mixed: '有加强也有削弱', neutral: '内容有变化',
+    buff: '加强', nerf: '削弱', mixed: '有加强也有削弱', neutral: '内容有变化', unknown: '方向未确认',
     added: '新增', removed: '删除', uncertain: '待核对', supplement: '资料补充',
   };
   const Icon = {
-    buff: TrendingUp, nerf: TrendingDown, mixed: ArrowLeftRight, neutral: ArrowRight,
+    buff: TrendingUp, nerf: TrendingDown, mixed: ArrowLeftRight, neutral: ArrowRight, unknown: CircleHelp,
     added: Plus, removed: Minus, uncertain: CircleHelp, supplement: Database,
   }[tone];
   return (
@@ -495,7 +496,7 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
         <div>
           <Database size={19} aria-hidden="true" />
           <div>
-            <h2>全量补漏核对</h2>
+            <h2>已知工件补漏核对</h2>
             <p>
               {`底层检查 ${summary.rawChanges} 条原始变化，整理为 ${summary.translated} 条对比记录。`}
             </p>
@@ -1048,6 +1049,16 @@ export function ComparisonPage() {
           </section>
           {state.report.commonFactDomainCoverage && (
             <CommonFactCoveragePanel report={state.report.commonFactDomainCoverage} scope={navigationScope} query={searchQuery} targetKey={highlightedTargetKey} registerTarget={registerComparisonTarget} />
+          )}
+          {state.report.dataCoverageComparison && <DataCoveragePanel report={state.report.dataCoverageComparison} />}
+          {state.report.commonFactComparison?.knownCoverage && (
+            <section className="common-fact-coverage has-issues" aria-label="已知覆盖范围">
+              <h2>已知覆盖范围</h2>
+              <p>当前核对已提取的塔、技能、怪物和宠物工件；尚不代表完整地图覆盖。</p>
+              <p>已知事实 {state.report.commonFactComparison.knownCoverage.knownFacts}；待核实事实 {state.report.commonFactComparison.knownCoverage.uncertainFacts}；解释覆盖退化 {state.report.commonFactComparison.knownCoverage.coverageRegressions}。</p>
+              <p>基线快照：{state.report.commonFactComparison.knownCoverage.baselineSnapshotIdentity === 'verified' ? '身份已核验' : '旧工件，完整身份未核验'}；当前快照：{state.report.commonFactComparison.knownCoverage.currentSnapshotIdentity === 'verified' ? '身份已核验' : '旧工件，完整身份未核验'}。</p>
+              <p>未闭环范围：{state.report.commonFactComparison.knownCoverage.unknownRegions.join('；')}。</p>
+            </section>
           )}
           {state.viewMode === 'towers' ? (
             <>

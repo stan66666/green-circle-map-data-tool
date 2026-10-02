@@ -1,0 +1,170 @@
+{
+  "performance": {
+    "historicalBaselineParse": [
+      {
+        "name": "v901",
+        "fullPipelineSeconds": 191.81391569999687
+      },
+      {
+        "name": "v902",
+        "fullPipelineSeconds": 192.58456119999755
+      }
+    ],
+    "historicalBaselineDirect": {
+      "seconds": 8.148529400000001,
+      "peakRssBytes": 2247892992,
+      "reportBytes": 13264985
+    },
+    "historicalBaselineWorker": {
+      "seconds": 8.2201178,
+      "peakRssBytes": 2270625792,
+      "reportBytes": 13264985
+    },
+    "afterIsolatedDirect": {
+      "mode": "direct",
+      "gate": "PASS",
+      "issues": [],
+      "reads": [],
+      "seconds": 12.4294102,
+      "peakRssBytes": 2262237184,
+      "peakMethod": "fresh OS process.resourceUsage maxRSS; worker mode includes worker isolate",
+      "reportBytes": 15843265,
+      "completeReportEqual": true,
+      "knownReportSha256": "acde76269e1578568765d896b28d9d8f0e3fff6981fea0fe615240046e44fd4c",
+      "mechanicSummary": {
+        "mechanicChanges": 44,
+        "knowledgeGains": 907,
+        "coverageRegressions": 905,
+        "unknownDirections": 2908,
+        "newlyDiscoveredGameplayChanges": 0
+      },
+      "equalityScope": "complete JSON-materialized artifact; raw structured-clone worker equality checked separately",
+      "observerRecovery": "no Comparison repeated; optional undefined properties normalized at persisted JSON boundary"
+    },
+    "afterIsolatedWorker": {
+      "mode": "worker",
+      "gate": "PASS",
+      "issues": [],
+      "reads": [],
+      "seconds": 12.625836,
+      "peakRssBytes": 2286796800,
+      "peakMethod": "fresh OS process.resourceUsage maxRSS; worker mode includes worker isolate",
+      "reportBytes": 15843265,
+      "completeReportEqual": true,
+      "knownReportSha256": "acde76269e1578568765d896b28d9d8f0e3fff6981fea0fe615240046e44fd4c",
+      "mechanicSummary": {
+        "mechanicChanges": 44,
+        "knowledgeGains": 907,
+        "coverageRegressions": 905,
+        "unknownDirections": 2908,
+        "newlyDiscoveredGameplayChanges": 0
+      }
+    },
+    "afterCumulativeValidation": {
+      "comparisonSeconds": 23.970303,
+      "mechanicComparisonSeconds": 0.07935339999999996,
+      "workerSeconds": 20.826472400000007,
+      "peakRssBytes": 5239271424,
+      "reportBytes": 15843265,
+      "mechanicEventBytes": 2578258,
+      "candidateRelations": 9200508
+    },
+    "scopeNote": "Historical baseline and current run use different source/adapter builds and background workloads; these are measured before/after observations, not a controlled attribution of all elapsed-time delta to the mechanic builder."
+  },
+  "storage": {
+    "beforeMechanicBytes": 0,
+    "activeMechanicGraphBytes": 834247749,
+    "activeUnknownGraphBytes": 49855643,
+    "archive": {
+      "snapshotId": "data-coverage-phase3-final-validation-20261002",
+      "fileCount": 14547,
+      "directoryCount": 151,
+      "logicalBytes": 9004853884,
+      "compressedFiles": 14005,
+      "manifest": ".packaging/snapshots/data-coverage-phase3-final-validation-20261002/manifest.json",
+      "createSeconds": 272.25918690000253,
+      "uniquePhysicalBytes": 569758523,
+      "newPhysicalBytes": 133857494,
+      "uniqueObjects": 13620,
+      "reusedObjects": 10307,
+      "verification": {
+        "snapshotId": "data-coverage-phase3-final-validation-20261002",
+        "filesVerified": 14547,
+        "objectsVerified": 13620,
+        "cacheHits": 14547,
+        "directoriesVerified": 151,
+        "logicalBytes": 9004853884,
+        "bytesRead": 0,
+        "logicalBytesVerified": 9004853884,
+        "valid": true
+      },
+      "newPhysicalBytesSinceTaskBaseline": 511452623,
+      "note": "Logical bytes include archived failures/prototypes and prior runs. Unique physical bytes are measured CAS blobs, not logical bytes or compressed-size estimates."
+    },
+    "restore": {
+      "snapshotId": "data-coverage-phase3-final-validation-20261002",
+      "mode": "selective_active_artifacts_no_historical_reparse",
+      "filesRestored": 4138,
+      "bytesRestored": 1511020317,
+      "seconds": 11.395296400005464,
+      "everyRestoredByteVerified": true,
+      "recoveredRoot": ".packaging/work/managed/data-coverage-phase3-recovery/data"
+    },
+    "restoredReaderAndFullComparison": {
+      "mode": "restore",
+      "gate": "PASS",
+      "issues": [],
+      "reads": [
+        {
+          "version": "V8.8.2",
+          "availability": "available",
+          "mechanics": 1487,
+          "issues": []
+        },
+        {
+          "version": "V9.0.1",
+          "availability": "available",
+          "mechanics": 1538,
+          "issues": []
+        },
+        {
+          "version": "V9.0.2",
+          "availability": "available",
+          "mechanics": 1541,
+          "issues": []
+        }
+      ],
+      "seconds": 17.6593357,
+      "peakRssBytes": 2387525632,
+      "peakMethod": "fresh OS process.resourceUsage maxRSS; worker mode includes worker isolate",
+      "reportBytes": 15843265,
+      "completeReportEqual": true,
+      "knownReportSha256": "acde76269e1578568765d896b28d9d8f0e3fff6981fea0fe615240046e44fd4c",
+      "mechanicSummary": {
+        "mechanicChanges": 44,
+        "knowledgeGains": 907,
+        "coverageRegressions": 905,
+        "unknownDirections": 2908,
+        "newlyDiscoveredGameplayChanges": 0
+      }
+    },
+    "prototypeBytesPreserved": [
+      2877820797,
+      1986253639
+    ],
+    "milestone": "data-coverage-phase3-final-validation-20261002",
+    "reviewMilestone": "data-coverage-phase3-review-20261002",
+    "allRetainedValidationSnapshots": {
+      "retainedSnapshots": [
+        "data-coverage-phase3-validation-20261002",
+        "data-coverage-phase3-final-validation-20261002"
+      ],
+      "retainedMilestones": [
+        "data-coverage-phase3-before-reference-repair-20261002",
+        "data-coverage-phase3-final-validation-20261002"
+      ],
+      "uniquePhysicalBytes": 599280155,
+      "scope": "union of both retained validation snapshots; excludes small review snapshot metadata"
+    }
+  }
+}

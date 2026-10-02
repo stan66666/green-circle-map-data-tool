@@ -1,0 +1,79 @@
+{
+  "gate": "PASS",
+  "issues": [],
+  "real": [
+    {
+      "name": "v901",
+      "unknownFacts": 6609,
+      "coverageGaps": 6609,
+      "evidence": 1803
+    },
+    {
+      "name": "v902",
+      "unknownFacts": 6646,
+      "coverageGaps": 6646,
+      "evidence": 1803
+    }
+  ],
+  "beforeSummary": {
+    "total": 8813,
+    "byType": {
+      "unknown_mechanic_added": 0,
+      "unknown_mechanic_change": 4036,
+      "coverage_regression": 4,
+      "knowledge_gain": 0,
+      "source_unavailable": 4508,
+      "provenance_change": 265,
+      "technical_change": 0
+    },
+    "gameplayChanges": 0
+  },
+  "afterSummary": {
+    "total": 8813,
+    "byType": {
+      "unknown_mechanic_added": 0,
+      "unknown_mechanic_change": 4040,
+      "coverage_regression": 4,
+      "knowledge_gain": 0,
+      "source_unavailable": 36,
+      "provenance_change": 225,
+      "technical_change": 0,
+      "identity_ambiguous": 4508
+    },
+    "gameplayChanges": 0
+  },
+  "oldCandidates": 9200508,
+  "preservedCandidates": 9200508,
+  "safelyExcluded": 0,
+  "logicalCandidates": 9200508,
+  "activeCandidates": 1009622,
+  "deferredCandidates": 8190886,
+  "physicalCandidateIds": 8533,
+  "candidatePools": 820,
+  "featureCatalogue": {
+    "sha256": "2b48dea1fd52354c6d60e6854e36d2a2865dfc2d7584f91834a3cb262fe2f4e9",
+    "bytes": 35551397,
+    "reference": {
+      "representation": "reconstructable_raw_evidence_reference",
+      "sha256": "2b48dea1fd52354c6d60e6854e36d2a2865dfc2d7584f91834a3cb262fe2f4e9",
+      "featureCount": 13255,
+      "verifiedCount": 7543,
+      "referenceCount": 231976,
+      "ruleVersion": "unknown-identity-h1",
+      "baselineSnapshot": "map:6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "currentSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+    }
+  },
+  "reconciliationCount": 8813,
+  "proofTypes": {
+    "exact_content_relocation": 225
+  },
+  "priorities": {
+    "medium": 8175,
+    "informational": 225,
+    "high": 413
+  },
+  "archive": "v902\\artifacts\\coverage\\comparisons\\9cf013ced3e7e050e2ced9adca3e2a0a2151f13fc961456816f02ee2d53eca80.json",
+  "archiveBytes": 14163329,
+  "archiveSha256": "b9b2e0a6d76f97c442b32ea2c966fb2e4a1755fbdff75546264ceb834b56a9af"
+}

@@ -19,7 +19,10 @@ import type {
   CommonFactComparisonReport,
   CommonFactStructureChange,
   CommonFactValueChange,
+  ComparisonKnowledgeEvent,
 } from '../types/comparison.js';
+import { isKnownState, knowledgeState, semanticValue } from '../utils/fact-knowledge.js';
+import { requiresFormulaProof } from '../utils/change-magnitude.js';
 
 const gunzipAsync = promisify(gunzip);
 const MAX_GRAPH_BYTES = 256 * 1024 * 1024;
@@ -71,6 +74,39 @@ function comparableFactChanged(
 ): boolean {
   if (!baseline || !current) return true;
   return !sameValue(factValue(baseline), factValue(current));
+}
+
+function sameOptionalValue(
+  left: CommonFactValueChange,
+  right: CommonFactValueChange,
+  field: 'oldValue' | 'newValue',
+): boolean {
+  return Object.hasOwn(left, field) === Object.hasOwn(right, field)
+    && sameValue(left[field], right[field]);
+}
+
+function removeExactTargetProjectionDuplicates(
+  changes: CommonFactValueChange[],
+): CommonFactValueChange[] {
+  const actualTargets = new Map(
+    changes
+      .filter((change) => change.fieldPath === 'skill.actual.targets')
+      .map((change) => [change.subjectId, change]),
+  );
+  return changes.filter((change) => {
+    if (change.fieldPath !== 'skill.comparison.targets') return true;
+    const actual = actualTargets.get(change.subjectId);
+    if (!actual) return true;
+    // These paths are two projections of the same skill target. Suppress one
+    // semantic row only when the complete before/after facts and certainty
+    // agree. The artifact.raw facts remain in rawChanges as source evidence.
+    return !(change.kind === actual.kind
+      && change.certainty === actual.certainty
+      && change.baselineStatus === actual.baselineStatus
+      && change.currentStatus === actual.currentStatus
+      && sameOptionalValue(change, actual, 'oldValue')
+      && sameOptionalValue(change, actual, 'newValue'));
+  });
 }
 
 function changeKind(
@@ -182,14 +218,29 @@ function buildFactChange(
 ): CommonFactValueChange {
   const fact = current ?? baseline!;
   const identity = subjectIdentity(fact, entities, relations);
+  const provenPresence = baseline?.sourcePresence?.evidenceId && current?.sourcePresence?.evidenceId;
+  const sourceAddition = provenPresence && baseline.sourcePresence!.state === 'absent' && current.sourcePresence!.state === 'present';
+  const sourceRemoval = provenPresence && baseline.sourcePresence!.state === 'present' && current.sourcePresence!.state === 'absent';
   return {
     factId: fact.id,
+    semanticEventId: fact.lineage?.semanticEventId ?? fact.id,
+    runtimeEffectState: /description|effect|mechanism/iu.test(fact.fieldPath)
+      || [factValue(baseline), factValue(current)].some(value => typeof value === 'string' && requiresFormulaProof(value))
+      ? 'unknown' : 'scalar_field_known',
+    lineageRole: fact.lineage?.role ?? 'canonical',
+    derivedFrom: fact.lineage?.derivedFrom ?? [],
+    assessment: sourceAddition || sourceRemoval ? 'confirmed_change' : !baseline || !current
+      ? (!baseline ? 'data_supplement' : 'needs_review')
+      : !isKnownState(knowledgeState(baseline)) || !isKnownState(knowledgeState(current))
+        ? (!isKnownState(knowledgeState(baseline)) && isKnownState(knowledgeState(current)) ? 'data_supplement' : 'needs_review')
+        : 'confirmed_change',
+    evidenceAxis: provenPresence ? 'source_change' : 'unknown',
     subjectKind: fact.subjectKind,
     subjectId: fact.subjectId,
     ...identity,
     fieldPath: fact.fieldPath,
-    kind: changeKind(baseline, current),
-    certainty: isUncertain(baseline?.status) || isUncertain(current?.status)
+    kind: sourceAddition ? 'added' : sourceRemoval ? 'removed' : changeKind(baseline, current),
+    certainty: !(sourceAddition || sourceRemoval) && (!baseline || !current || !isKnownState(knowledgeState(baseline)) || !isKnownState(knowledgeState(current)))
       ? 'uncertain'
       : 'confirmed',
     comparisonClass: current?.comparisonClass ?? baseline!.comparisonClass,
@@ -276,10 +327,24 @@ export function buildCommonFactComparisonReport(
   const oldFacts = new Map(baseline.facts.map((fact) => [fact.id, fact]));
   const newFacts = new Map(current.facts.map((fact) => [fact.id, fact]));
   const factChanges: CommonFactValueChange[] = [];
+  const knowledgeEvents: ComparisonKnowledgeEvent[] = [];
   for (const id of [...new Set([...oldFacts.keys(), ...newFacts.keys()])].sort()) {
     const oldFact = oldFacts.get(id);
     const newFact = newFacts.get(id);
     if (!(oldFact?.comparable || newFact?.comparable)) continue;
+    const oldState = knowledgeState(oldFact);
+    const newState = knowledgeState(newFact);
+    if (!isRawCoverageFact(newFact ?? oldFact!) && (oldState !== newState || !oldFact || !newFact)) {
+      knowledgeEvents.push({
+        factId: id,
+        type: isKnownState(oldState) && !isKnownState(newState) ? 'PARSER_COVERAGE_REGRESSION'
+          : !isKnownState(oldState) && isKnownState(newState) ? 'KNOWLEDGE_GAIN'
+          : !oldFact || !newFact ? 'SOURCE_PRESENCE_UNPROVEN' : 'KNOWLEDGE_STATUS_CHANGE',
+        baselineState: oldState, currentState: newState, gameplayDirection: 'unknown',
+        ...(oldFact ? { oldValue: factValue(oldFact) } : {}),
+        ...(newFact ? { newValue: factValue(newFact) } : {}),
+      });
+    }
     if (!comparableFactChanged(oldFact, newFact)) continue;
     factChanges.push(buildFactChange(
       oldFact,
@@ -290,14 +355,42 @@ export function buildCommonFactComparisonReport(
       sourceToArtifacts,
     ));
   }
-  const rawChanges = factChanges.filter((change) => {
+  const semanticFactChanges = removeExactTargetProjectionDuplicates(factChanges);
+  const rawChanges = semanticFactChanges.filter((change) => {
     const fact = newFacts.get(change.factId) ?? oldFacts.get(change.factId)!;
     return isRawCoverageFact(fact);
   });
-  const changes = factChanges.filter((change) => {
+  const legacyChanges = semanticFactChanges.filter((change) => {
     const fact = newFacts.get(change.factId) ?? oldFacts.get(change.factId)!;
     return !isRawCoverageFact(fact) && !isArtifactFact(fact);
   });
+  const provenanceChanges: CommonFactValueChange[] = [];
+  const projections: CommonFactValueChange[] = [];
+  const changes: CommonFactValueChange[] = [];
+  const byEvent = new Map<string, CommonFactValueChange>();
+  for (const change of legacyChanges) {
+    if (change.comparisonClass === 'technical'
+      || change.kind === 'modified' && sameValue(semanticValue(change.oldValue), semanticValue(change.newValue))) {
+      provenanceChanges.push({ ...change, evidenceAxis: 'provenance_change' });
+      continue;
+    }
+    const oldLineage = oldFacts.get(change.factId)?.lineage;
+    const newLineage = newFacts.get(change.factId)?.lineage;
+    // Both sides must prove the same lineage, not just share displayed numbers.
+    const proven = oldLineage && newLineage && oldLineage.semanticEventId === newLineage.semanticEventId
+      && oldLineage.proof === newLineage.proof;
+    const primary = proven ? byEvent.get(change.semanticEventId!) : undefined;
+    const parentsChanged = (change.derivedFrom?.length ?? 0) > 0
+      && change.derivedFrom!.some(id => legacyChanges.some(parent => parent.factId === id))
+      && change.derivedFrom!.every(id => oldFacts.has(id) && newFacts.has(id));
+    if (proven && parentsChanged && ['projection', 'aggregate', 'raw'].includes(change.lineageRole!)
+      || primary && sameValue(primary.oldValue, change.oldValue) && sameValue(primary.newValue, change.newValue)) {
+      projections.push(change);
+      continue;
+    }
+    if (proven) byEvent.set(change.semanticEventId!, change);
+    changes.push(change);
+  }
   const structureChanges = compareStructures(
     baseline,
     current,
@@ -348,15 +441,47 @@ export function buildCommonFactComparisonReport(
   for (const artifact of unresolvedArtifacts) {
     issues.push(`源工件 ${artifact.path} 已变化，但没有对应的原始字段事实`);
   }
+  if (baseline.mapSha256 !== current.mapSha256) {
+    knowledgeEvents.push({ factId: 'coverage:original-map', type: 'UNINTERPRETED_SOURCE_CHANGE',
+      baselineState: baseline.mapSha256, currentState: current.mapSha256, gameplayDirection: 'unknown' });
+    issues.push('原地图内容不同；已提取工件之外的脚本与未知区域尚未证明完整覆盖。');
+  }
 
   return {
     availability: 'complete',
-    coverageComplete: baseline.coverage.sourceCoverageComplete
+    // This is not full-map coverage. KnownCoverage explicitly describes the
+    // bounded scope; unextracted original source is never silently certified.
+    coverageComplete: false,
+    knownCoverage: {
+      scope: 'normalized_runtime_artifacts', originalMapCoverageComplete: false,
+      runtimeArtifactCoverageComplete: baseline.coverage.sourceCoverageComplete
       && current.coverage.sourceCoverageComplete
       && baseline.coverage.semanticCoverageStatus === 'diff_ready'
       && current.coverage.semanticCoverageStatus === 'diff_ready'
       && unresolvedArtifacts.length === 0,
+      baselineSnapshotIdentity: 'legacy_unverified', currentSnapshotIdentity: 'legacy_unverified',
+      knownFacts: current.facts.filter(fact => !isArtifactFact(fact) && fact.comparisonClass !== 'technical' && isKnownState(knowledgeState(fact))).length,
+      uncertainFacts: current.facts.filter(fact => !isArtifactFact(fact) && fact.comparisonClass !== 'technical' && !isKnownState(knowledgeState(fact))).length,
+      coverageRegressions: knowledgeEvents.filter(event => event.type === 'PARSER_COVERAGE_REGRESSION').length,
+      unknownRegions: [...new Set([
+        ...(baseline.coverage.uninterpretedSourceRegions ?? []), ...(current.coverage.uninterpretedSourceRegions ?? []),
+        '未解释的脚本函数、调用链和绑定条件', '未提取的地图成员与未知机制',
+      ])].sort(),
+    },
+    legacySummary: {
+      comparableFacts: new Set([...baseline.facts.filter(f => f.comparable).map(f => f.id), ...current.facts.filter(f => f.comparable).map(f => f.id)]).size,
+      added: factChanges.filter(c => c.kind === 'added').length,
+      removed: factChanges.filter(c => c.kind === 'removed').length,
+      modified: factChanges.filter(c => c.kind === 'modified').length,
+      uncertain: factChanges.filter(c => isUncertain(c.baselineStatus ?? undefined) || isUncertain(c.currentStatus ?? undefined)).length,
+      rawChanges: rawChanges.length, semanticChanges: legacyChanges.length,
+      structureChanges: structureChanges.length, changedArtifacts: changedArtifacts.length, unresolvedArtifacts: unresolvedArtifacts.length,
+    },
     summary: {
+      legacySemanticChanges: legacyChanges.length,
+      gameplaySemanticChanges: changes.filter(c => c.assessment === 'confirmed_change').length,
+      projectionChanges: projections.length, provenanceChanges: provenanceChanges.length,
+      knowledgeEvents: knowledgeEvents.length,
       comparableFacts: new Set([
         ...baseline.facts.filter((fact) => fact.comparable).map((fact) => fact.id),
         ...current.facts.filter((fact) => fact.comparable).map((fact) => fact.id),
@@ -366,12 +491,16 @@ export function buildCommonFactComparisonReport(
       modified: factChanges.filter((change) => change.kind === 'modified').length,
       uncertain: factChanges.filter((change) => change.certainty === 'uncertain').length,
       rawChanges: rawChanges.length,
-      semanticChanges: changes.length,
+      semanticChanges: legacyChanges.length,
       structureChanges: structureChanges.length,
       changedArtifacts: changedArtifacts.length,
       unresolvedArtifacts: unresolvedArtifacts.length,
     },
     changes,
+    legacyChanges,
+    projections,
+    provenanceChanges,
+    knowledgeEvents,
     rawChanges,
     structureChanges,
     artifacts: artifactChanges,
@@ -423,7 +552,7 @@ function validateDocument(
   const relationIds = uniqueIds(document.relations, '关系');
   const sourceIds = uniqueIds(document.sources, '来源');
   const artifactIds = uniqueIds(document.sourceArtifacts, '源工件');
-  uniqueIds(document.facts, '事实');
+  const factIds = uniqueIds(document.facts, '事实');
   for (const relation of document.relations) {
     if (!entityIds.has(relation.fromEntityId) || !entityIds.has(relation.toEntityId)) {
       throw new Error('公共事实图存在悬空关系');
@@ -435,6 +564,10 @@ function validateDocument(
       || fact.sourceIds.some((sourceId) => !sourceIds.has(sourceId))) {
       throw new Error('公共事实图存在悬空事实');
     }
+    if (fact.lineage && (!factIds.has(fact.lineage.semanticEventId)
+      || fact.lineage.derivedFrom.some(id => !factIds.has(id))
+      || !['canonical', 'projection', 'aggregate', 'raw'].includes(fact.lineage.role)
+      || !fact.lineage.proof)) throw new Error('公共事实图 lineage 无效');
   }
   if (document.coverage.sourceArtifactCount !== artifactIds.size
     || document.coverage.entityCount !== entityIds.size

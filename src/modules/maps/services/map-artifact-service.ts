@@ -1,5 +1,6 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { currentSnapshotRules, snapshotIdentityMatches } from '@/modules/comparison/services/snapshot-identity.js';
 
 import type {
   MapArtifactManifest,
@@ -169,6 +170,9 @@ function manifestMatches(
       manifest.mapSha256 === map.fileHash &&
       manifest.parserVersion === parserVersion &&
       manifest.profileSchemaVersion === profileSchemaVersion &&
+      snapshotIdentityMatches(manifest.snapshotIdentity, map.fileHash, {
+        ...currentSnapshotRules(), parserVersion, parserConfigVersion: String(profileSchemaVersion),
+      }) &&
       (manifest.status === 'ready' || manifest.status === 'needs_review'),
   );
 }
@@ -302,6 +306,11 @@ export class MapArtifactService {
       );
       const readyManifest = await this.readyArtifact(manifest, map);
       if (readyManifest) {
+        await this.dependencies.runner.ensureCoverage?.({
+          mapId: map.id, mapVersion: map.version, mapPath: map.repositoryFilePath ?? map.filePath,
+          outputDirectory: map.dataDirectory, expectedSha256: map.fileHash,
+          parserVersion: this.dependencies.parserVersion, profileSchemaVersion: this.dependencies.profileSchemaVersion, force: false,
+        });
         await rm(path.join(map.dataDirectory, 'parse-status.json'), { force: true });
         this.synchronizeMapVersion(map, readyManifest);
         await this.dependencies.onArtifactReady?.(map);

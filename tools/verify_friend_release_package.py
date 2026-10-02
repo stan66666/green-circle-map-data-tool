@@ -3,7 +3,10 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
+import shutil
+import sys
 import tempfile
+import uuid
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -18,6 +21,7 @@ ZERO_ROW_TABLES = (
     "migration_batches",
     "app_settings",
 )
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -184,7 +188,7 @@ def safe_archive_members(archive: zipfile.ZipFile) -> tuple[str | None, list[str
     return next(iter(top_levels)), failures
 
 
-def validate_archive(path: Path) -> dict[str, Any]:
+def validate_archive(path: Path, workspace_path: Path | None = None) -> dict[str, Any]:
     path = path.resolve()
     with zipfile.ZipFile(path) as archive:
         archive_entry_count = len(archive.infolist())
@@ -194,9 +198,17 @@ def validate_archive(path: Path) -> dict[str, Any]:
             failures.append(f"压缩包 CRC 校验失败：{first_bad_file}")
         if failures or not top_level:
             return {"passed": False, "archive": str(path), "failures": failures}
-        with tempfile.TemporaryDirectory(prefix="green-circle-release-gate-") as temp_dir:
-            archive.extractall(temp_dir)
-            result = validate_directory(Path(temp_dir) / top_level)
+        if workspace_path is None:
+            with tempfile.TemporaryDirectory(prefix="green-circle-release-gate-") as temp_dir:
+                archive.extractall(temp_dir)
+                result = validate_directory(Path(temp_dir) / top_level)
+        else:
+            extraction_root = workspace_path / "av"
+            extraction_root.mkdir(parents=True, exist_ok=False)
+            archive.extractall(extraction_root)
+            result = validate_directory(extraction_root / top_level)
+            if result["passed"]:
+                shutil.rmtree(extraction_root)
     result["archive"] = str(path)
     result["archiveEntryCount"] = archive_entry_count
     return result
@@ -213,7 +225,20 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    result = validate_directory(args.root) if args.root else validate_archive(args.archive)
+    if args.root:
+        result = validate_directory(args.root)
+    else:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from storage_lifecycle import TaskWorkspace
+
+        workspace_id = "zip-" + uuid.uuid4().hex[:8]
+        with TaskWorkspace(
+            ROOT,
+            "verify friends release archive",
+            workspace_id=workspace_id,
+        ) as workspace:
+            result = validate_archive(args.archive, workspace.path)
+            workspace.finish(succeeded=bool(result["passed"]))
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(

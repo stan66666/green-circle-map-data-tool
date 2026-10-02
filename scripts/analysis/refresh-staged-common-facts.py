@@ -24,7 +24,7 @@ for row, item in zip(maps, report['maps']):
     artifact = stage / row['id'] / 'artifacts'
     manifest = common.read_json(artifact / 'manifest.json')
     assert manifest == item['manifest']
-    common.rebuild_map(row['id'], artifact, manifest)
+    common.rebuild_map(row['id'], artifact, manifest, stage / 'common-fact-work')
     item['manifest'] = common.read_json(artifact / 'manifest.json')
     item['validatedGraph'] = common.validate_common_layer(artifact, row['file_hash'])
     print('Refreshed common facts: ' + row['version'], flush=True)

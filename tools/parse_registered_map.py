@@ -31,6 +31,10 @@ PARSER_VERSION = "52"
 PROFILE_SCHEMA_VERSION = 4
 TOWER_DATABASE_SCHEMA_VERSION = 2
 COMMON_FACT_BUILDER_VERSION = "9"
+from snapshot_identity import snapshot_identity, matches_identity
+from coverage_ledger import CoverageLedger, CURRENT, active, observed, diagnostic, recover_interrupted
+from build_source_inventory import build_source_inventory
+from build_coverage_evidence import persist_text, archive_legacy_evidence, ensure_coverage
 REQUIRED_RAW_FILES = (
     "war3map.j",
     "Units__AbilityData.slk",
@@ -62,7 +66,8 @@ def file_sha256(path: Path) -> str:
 def read_json(path: Path) -> dict[str, Any] | None:
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        diagnostic("cache_json", "read_failed" if isinstance(exc, OSError) else "parse_failed", path, error=exc)
         return None
     return value if isinstance(value, dict) else None
 
@@ -85,6 +90,21 @@ def _load_tool(module_name: str):
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
+    stage_functions = {
+        "import_map_version": "import_map", "tower_output_layout": "write_split_tower_data",
+        "build_chinese_skill_text_index": "generate_text_index", "build_raw_evidence_layer": "generate_raw_evidence_layer",
+        "extract_hero_skill_panels": "generate_hero_skill_panels", "build_fact_layer": "generate_fact_layer",
+        "build_player_tower_modules": "build_modules", "build_monster_repository": "build_monster_repository",
+        "build_pet_repository": "build_pet_repository", "build_common_fact_layer": "build_common_fact_layer",
+        "extract_update_announcement": "extract_update_announcement"}
+    entry = stage_functions.get(module_name)
+    if entry and hasattr(module, entry):
+        original = getattr(module, entry)
+        def instrumented(*args, **kwargs):
+            result = observed(module_name + "." + entry, original, *args, stage="build", **kwargs)
+            diagnostic(module_name + ".internal_scope", "outcome_unobserved", reason="internal_structures_not_exhaustively_instrumented")
+            return result
+        setattr(module, entry, instrumented)
     return module
 
 
@@ -543,6 +563,8 @@ def run_extraction_pipeline(
     layout_report = output_layout.write_split_tower_data(version_dir)
     text_report = text_index.generate_text_index(version_dir)
     evidence_report = raw_evidence.generate_raw_evidence_layer(version_dir)
+    if CURRENT.get():
+        CURRENT.get().call("persist_legacy_evidence", archive_legacy_evidence, CURRENT.get(), version_dir, stage="build")
     hero_report = hero_panels.generate_hero_skill_panels(version_dir)
     hero_specs = fact_layer.hero_tower_specs_from_table(version_dir)
     fact_report = fact_layer.generate_fact_layer(
@@ -905,6 +927,7 @@ def _cache_matches(
     parser_version: str,
     profile_schema_version: int,
     common_fact_builder_version: str | None = None,
+    expected_identity: dict | None = None,
 ) -> bool:
     return bool(
         manifest
@@ -913,6 +936,7 @@ def _cache_matches(
         and manifest.get("mapSha256") == expected_sha256
         and manifest.get("parserVersion") == parser_version
         and manifest.get("profileSchemaVersion") == profile_schema_version
+        and (expected_identity is None or matches_identity(manifest.get("snapshotIdentity"), expected_identity))
         and (
             common_fact_builder_version is None
             or manifest.get("commonFactBuilderVersion") == common_fact_builder_version
@@ -932,9 +956,9 @@ def _atomic_copy_file(source: Path, target: Path) -> None:
 
 
 def _replace_tree_in_place(source: Path, target: Path, backup: Path) -> None:
-    shutil.copytree(target, backup)
-    source_files = {path.relative_to(source) for path in source.rglob("*") if path.is_file()}
-    target_files = {path.relative_to(target) for path in target.rglob("*") if path.is_file()}
+    shutil.copytree(target, backup, ignore=shutil.ignore_patterns("coverage"))
+    source_files = {path.relative_to(source) for path in source.rglob("*") if path.is_file() and path.relative_to(source).parts[0] != "coverage"}
+    target_files = {path.relative_to(target) for path in target.rglob("*") if path.is_file() and path.relative_to(target).parts[0] != "coverage"}
     ordered = sorted(
         source_files,
         key=lambda relative: (
@@ -948,7 +972,7 @@ def _replace_tree_in_place(source: Path, target: Path, backup: Path) -> None:
         for relative in sorted(target_files - source_files, reverse=True):
             (target / relative).unlink()
         for directory in sorted(
-            (path for path in target.rglob("*") if path.is_dir()),
+            (path for path in target.rglob("*") if path.is_dir() and path.relative_to(target).parts[0] != "coverage"),
             key=lambda path: len(path.parts),
             reverse=True,
         ):
@@ -961,7 +985,7 @@ def _replace_tree_in_place(source: Path, target: Path, backup: Path) -> None:
             path.relative_to(backup) for path in backup.rglob("*") if path.is_file()
         }
         current_files = {
-            path.relative_to(target) for path in target.rglob("*") if path.is_file()
+            path.relative_to(target) for path in target.rglob("*") if path.is_file() and path.relative_to(target).parts[0] != "coverage"
         }
         for relative in backup_files:
             _atomic_copy_file(backup / relative, target / relative)
@@ -991,7 +1015,7 @@ def _publish_artifact(staged_artifact: Path, final_artifact: Path) -> None:
             shutil.rmtree(publication)
 
 
-def parse_registered_map(
+def _parse_registered_map_business(
     map_path: Path,
     output_directory: Path,
     expected_sha256: str,
@@ -1017,6 +1041,9 @@ def parse_registered_map(
     output_directory.mkdir(parents=True, exist_ok=True)
     final_artifact = output_directory / "artifacts"
     current_manifest = read_json(final_artifact / "manifest.json")
+    identity = snapshot_identity(actual_sha256)
+    identity["parserVersion"] = parser_version
+    identity["parserConfigVersion"] = str(profile_schema_version)
     if not force and _cache_matches(
         current_manifest,
         map_id,
@@ -1024,6 +1051,7 @@ def parse_registered_map(
         parser_version,
         profile_schema_version,
         COMMON_FACT_BUILDER_VERSION if pipeline is run_extraction_pipeline else None,
+        identity,
     ):
         return {"cache_hit": True, "manifest": current_manifest}
 
@@ -1078,6 +1106,10 @@ def parse_registered_map(
         version_match = re.fullmatch(r"V?(\d+(?:\.\d+){1,4})", detected_version, re.I)
         if not resolved_map_version and version_match:
             resolved_map_version = f"V{version_match.group(1)}"
+        version_identity_status = "source_verified" if version_match else "source_version_unknown"
+        if registered_match and version_match and registered_match.group(1) != version_match.group(1):
+            version_identity_status = "registered_source_conflict"
+            status = "needs_review"
 
         manifest_counts = {
             "heroTowers": audit["heroTowerCount"],
@@ -1103,6 +1135,10 @@ def parse_registered_map(
             )
 
         manifest = {
+            "versionIdentityStatus": version_identity_status,
+            "registeredMapVersion": str(map_version or ""),
+            "detectedMapVersion": f"V{version_match.group(1)}" if version_match else "",
+            "snapshotIdentity": identity,
             "schemaVersion": 1,
             "profileSchemaVersion": profile_schema_version,
             "parserVersion": parser_version,
@@ -1131,6 +1167,40 @@ def parse_registered_map(
             shutil.rmtree(staging_root)
 
 
+
+def parse_registered_map(map_path, output_directory, expected_sha256, map_id, **kwargs):
+    from coverage_ledger import coverage_available
+    recover_interrupted(output_directory)
+    identity = snapshot_identity(expected_sha256)
+    identity["parserVersion"] = kwargs.get("parser_version", PARSER_VERSION)
+    identity["parserConfigVersion"] = str(kwargs.get("profile_schema_version", PROFILE_SCHEMA_VERSION))
+    needs_coverage = kwargs.get("force", False) or not coverage_available(output_directory, expected_sha256)
+    ledger = CoverageLedger(output_directory, map_path, expected_sha256, identity,
+                            mode="parse" if needs_coverage else "cache")
+    try:
+        with active(ledger):
+            if needs_coverage:
+                ledger.call("source_inventory", build_source_inventory, ledger, stage="discover")
+                ledger.call("persistent_text", persist_text, ledger, stage="decode")
+            result = ledger.call("registered_pipeline", _parse_registered_map_business,
+                                 map_path, output_directory, expected_sha256, map_id, stage="build", **kwargs)
+            if result["cache_hit"]:
+                ledger.event("build", "business_cache", "outcome_unobserved", reason="legacy_missing" if needs_coverage else "cache_reused_no_parser_attempt")
+            ledger.finish("completed", published=not result["cache_hit"])
+            from build_coverage_facts import build_coverage_facts
+            build_coverage_facts(output_directory)
+            from build_mechanic_facts import build_mechanic_facts
+            build_mechanic_facts(output_directory)
+            return result
+    except BaseException as exc:
+        if ledger.manifest["status"] == "running":
+            ledger.event("build", "a1_pipeline", "read_failed" if isinstance(exc, OSError) else "parse_failed", error=exc)
+            ledger.finish("failed")
+            from build_coverage_facts import build_coverage_facts
+            build_coverage_facts(output_directory)
+        raise
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="解析已登记地图并发布独立塔数据工件")
     parser.add_argument("--map-path", required=True)
@@ -1143,11 +1213,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--profile-schema-version", type=int, default=PROFILE_SCHEMA_VERSION
     )
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--coverage-only", action="store_true")
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    if args.coverage_only:
+        rebuilt = ensure_coverage(Path(args.output_directory), Path(args.map_path), args.expected_sha256, snapshot_identity(args.expected_sha256))
+        print(json.dumps({"coverage_only": True, "rebuilt": rebuilt}))
+        return 0
     result = parse_registered_map(
         Path(args.map_path),
         Path(args.output_directory),

@@ -96,7 +96,7 @@ class FriendReleasePackageVerifierTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             package = self.build_package(Path(temp_dir))
             leak = package / "resources" / "seed-app-data" / "private.json"
-            leak.write_text('{"path":"C:\\\\Users\\\\name\\\\map.w3x"}', encoding="utf-8")
+            leak.write_text('{"path":"C:\\\\Users\\\\FixtureUser\\\\map.w3x"}', encoding="utf-8")
             result = VERIFY.validate_directory(package)
             self.assertFalse(result["passed"])
             self.assertTrue(any("用户路径" in item for item in result["failures"]))
@@ -110,8 +110,11 @@ class FriendReleasePackageVerifierTests(unittest.TestCase):
                 for path in package.rglob("*"):
                     if path.is_file():
                         archive.write(path, path.relative_to(package.parent))
-            result = VERIFY.validate_archive(archive_path)
+            workspace = root / "managed-workspace"
+            workspace.mkdir()
+            result = VERIFY.validate_archive(archive_path, workspace)
             self.assertTrue(result["passed"], result["failures"])
+            self.assertFalse((workspace / "archive-validation").exists())
 
     def test_archive_path_traversal_is_blocked(self):
         with tempfile.TemporaryDirectory() as temp_dir:

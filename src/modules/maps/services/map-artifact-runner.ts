@@ -1,3 +1,4 @@
+import { ensureRootReceipt, beginProcess, finishProcess } from './coverage-ledger-service.js';
 import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -80,7 +81,25 @@ export class PythonMapArtifactRunner implements MapArtifactRunner {
     this.runProcess = dependencies.runProcess ?? defaultRunProcess;
   }
 
+  async ensureCoverage(input: MapArtifactRunInput): Promise<void> {
+    await ensureRootReceipt(input.outputDirectory, input.mapPath, input.expectedSha256);
+    const context = await beginProcess(input.outputDirectory);
+    const args = [...(this.dependencies.scriptPath ? [this.dependencies.scriptPath] : []),
+      '--map-path', input.mapPath, '--output-directory', input.outputDirectory,
+      '--expected-sha256', input.expectedSha256, '--map-id', input.mapId, '--coverage-only'];
+    try {
+      const output = await this.runProcess(this.dependencies.pythonExecutable, args, {
+        cwd: path.dirname(this.dependencies.scriptPath ?? this.dependencies.pythonExecutable),
+        shell: false, windowsHide: true, timeout: 30 * 60 * 1000, maxBuffer: 16 * 1024 * 1024,
+      });
+      const lines = output.stdout.trim().split(/\r?\n/);
+      if (JSON.parse(lines.at(-1)!).coverage_only !== true) throw new Error('Coverage-only process returned invalid result');
+      await finishProcess(context);
+    } catch (error) { await finishProcess(context, error); throw error; }
+  }
+
   async run(input: MapArtifactRunInput): Promise<MapArtifactManifest> {
+    await ensureRootReceipt(input.outputDirectory, input.mapPath, input.expectedSha256);
     const args = [
       ...(this.dependencies.scriptPath ? [this.dependencies.scriptPath] : []),
       '--map-path',
@@ -99,6 +118,8 @@ export class PythonMapArtifactRunner implements MapArtifactRunner {
       String(input.profileSchemaVersion),
     ];
     if (input.force) args.push('--force');
+    const processContext = await beginProcess(input.outputDirectory);
+    try {
     const result = await this.runProcess(
       this.dependencies.pythonExecutable,
       args,
@@ -112,6 +133,12 @@ export class PythonMapArtifactRunner implements MapArtifactRunner {
         maxBuffer: 16 * 1024 * 1024,
       },
     );
-    return parseManifest(result.stdout);
+    const manifest = parseManifest(result.stdout);
+    await finishProcess(processContext);
+    return manifest;
+    } catch (error) {
+      await finishProcess(processContext, error);
+      throw error;
+    }
   }
 }

@@ -325,8 +325,8 @@ describe('地图对比应用服务', () => {
         unannouncedMonsterNames: ['测试怪物'],
         actualComparisonPreserved: true,
       });
-      expect(JSON.stringify(report)).not.toContain('h001');
-      expect(JSON.stringify(report)).not.toContain('n001');
+      expect(JSON.stringify(report, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value)).not.toContain('h001');
+      expect(JSON.stringify(report, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value)).not.toContain('n001');
     } finally {
       await rm(root, { recursive: true, force: true });
     }

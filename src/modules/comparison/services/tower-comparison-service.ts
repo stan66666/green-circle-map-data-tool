@@ -8,6 +8,7 @@ import type {
 } from '../types/map-artifact.js';
 import type {
   ComparisonChangeKind,
+  PlayerFieldIdentity,
   PlayerFieldChange,
   PlayerTowerCategory,
   PlayerTowerComparison,
@@ -80,6 +81,63 @@ function isUnknown(value: string): boolean {
 function rawFieldName(key: string): string {
   const semantic = key.includes(':') ? key.slice(key.lastIndexOf(':') + 1) : key;
   return semantic.startsWith('value.') ? semantic.slice('value.'.length) : semantic;
+}
+
+const unorderedListFieldNames = new Set(['attack_type', 'damage_type']);
+
+function comparisonFieldIdentity(
+  entityId: string,
+  skillId: string | null,
+  fieldId: string,
+  baselineSources: ActualSkillEvidence['sources'] = [],
+  currentSources: ActualSkillEvidence['sources'] = [],
+): PlayerFieldIdentity {
+  const abilityId = fieldId.match(/^ability:([^:]+):/u)?.[1];
+  const rawField = rawFieldName(fieldId);
+  const select = (
+    sources: ActualSkillEvidence['sources'],
+    side: 'baseline' | 'current',
+  ) => (sources ?? [])
+    .filter((source) =>
+      (!abilityId || source.ability_id === abilityId)
+      && (source.raw_field === rawField || rawFieldName(source.raw_field) === rawField),
+    )
+    .map((source) => ({
+      side,
+      abilityId: source.ability_id,
+      sourceFile: source.source_file,
+      sourceLine: source.source_line,
+      sourceType: source.source_type,
+      rawField: source.raw_field,
+    }));
+  const sources = [
+    ...select(baselineSources, 'baseline'),
+    ...select(currentSources, 'current'),
+  ];
+  return {
+    entityId,
+    skillId,
+    fieldId,
+    mechanicId: JSON.stringify([entityId, skillId, fieldId.match(/unit\.form:([^:]+)/u)?.[1] ?? entityId,
+      fieldId.match(/(?:level|variant):([^:]+)/u)?.[1] ?? null,
+      skillId ? abilityId ?? skillId : fieldId.replace(/^unit\.form:[^:]+:/u, 'unit.')]),
+    ...(fieldId.match(/unit\.form:([^:]+)/u) ? { formId: fieldId.match(/unit\.form:([^:]+)/u)![1] } : {}),
+    ...(fieldId.match(/(?:level|variant):([^:]+)/u) ? { variantId: fieldId.match(/(?:level|variant):([^:]+)/u)![1] } : {}),
+    ...(sources.length ? { sources } : {}),
+  };
+}
+
+function attachFieldIdentity<T extends PlayerFieldChange>(
+  change: T,
+  identity: PlayerFieldIdentity,
+): T {
+  Object.defineProperty(change, 'identity', {
+    configurable: true,
+    enumerable: true,
+    value: identity,
+    writable: true,
+  });
+  return change;
 }
 
 const UNIT_FIELD_LABELS: Record<string, string> = {
@@ -267,7 +325,7 @@ function playerValue(key: string, value: unknown, side: 'old' | 'new'): string {
   }
   if (raw === 'targets') return playerTargetLabel(cleanText(value)) || UNKNOWN;
   let text = translateTargets(cleanText(value));
-  text = text.replace(/\b[A-Za-z][A-Za-z0-9]{3}\b/g, '').replace(/\s+/g, ' ').trim();
+  text = text.replace(/\bCD\s*(?=\d)/giu, '冷却').replace(/\s+/g, ' ').trim();
   if (/\b(?:function|call|set|return|if|then|endif|GetUnit|SetUnit|UnitDamage)\b/i.test(text)) {
     return side === 'old' ? '旧版本实际规则' : '实际规则已改变';
   }
@@ -339,11 +397,15 @@ function specificProbabilityChanges(
 function statusChange(
   scope: '塔' | '技能',
   skillName: string | null,
+  entityId: string,
+  skillId: string | null,
   kind: ComparisonChangeKind,
   oldValue: string,
   newValue: string,
+  baselineSources: ActualSkillEvidence['sources'] = [],
+  currentSources: ActualSkillEvidence['sources'] = [],
 ): PlayerFieldChange {
-  return {
+  return attachFieldIdentity({
     scope,
     skillName,
     field: scope === '塔' ? '塔状态' : '技能状态',
@@ -352,7 +414,13 @@ function statusChange(
     kind,
     direction: 'neutral',
     note: null,
-  };
+  }, comparisonFieldIdentity(
+      entityId,
+      skillId,
+      '__status__',
+      baselineSources,
+      currentSources,
+    ));
 }
 
 function growthComparisonFields(fields: Record<string, string>): Record<string, string> {
@@ -378,6 +446,10 @@ function compareFieldMaps(
   newFields: Record<string, string>,
   scope: '塔' | '技能',
   skillName: string | null,
+  entityId: string,
+  skillId: string | null,
+  baselineSources: ActualSkillEvidence['sources'],
+  currentSources: ActualSkillEvidence['sources'],
   completeness: MapArtifactCompleteness,
   category?: PlayerTowerCategory,
 ): PlayerFieldChange[] {
@@ -385,7 +457,7 @@ function compareFieldMaps(
   const semanticValue = (key: string, value: unknown): string => {
     const text = normalized(value);
     const raw = rawFieldName(key).toLowerCase();
-    if (raw !== 'attack_type' && raw !== 'damage_type') return text;
+    if (!unorderedListFieldNames.has(raw)) return text;
     return [...new Set(text.split(/[、；;,]/u).map((item) => item.trim()).filter(Boolean))]
       .sort((left, right) => left.localeCompare(right, 'zh-CN'))
       .join('、');
@@ -421,6 +493,7 @@ function compareFieldMaps(
       for (const probabilityChange of probabilityChanges) {
         const field = '具体概率';
         const marker = [
+          key,
           field,
           probabilityChange.oldValue,
           probabilityChange.newValue,
@@ -428,7 +501,7 @@ function compareFieldMaps(
         ].join('\u0000');
         if (seen.has(marker)) continue;
         seen.add(marker);
-        changes.push({
+        changes.push(attachFieldIdentity({
           scope,
           skillName: nestedName,
           field,
@@ -441,20 +514,30 @@ function compareFieldMaps(
             field,
           ),
           note: null,
-        });
+        }, comparisonFieldIdentity(
+            entityId,
+            skillId,
+            key,
+            baselineSources,
+            currentSources,
+          )));
       }
       continue;
     }
     const oldValue = oldFields[key] === undefined ? '未提取到' : playerValue(key, oldFields[key], 'old');
     const rawNew = newFields[key] === undefined ? '未提取到' : playerValue(key, newFields[key], 'new');
-    const assessment = assessDataChange(oldValue, rawNew, oneSidedField);
+    const assessment = oldValue === rawNew ? 'needs_review' : assessDataChange(oldValue, rawNew, oneSidedField);
     const kind: ComparisonChangeKind = assessment === 'confirmed_change' ? 'modified' : 'uncertain';
     const newValue = rawNew;
     const label = fieldLabel(key, labelFields, category);
-    const marker = `${label}\u0000${oldValue}\u0000${newValue}\u0000${kind}`;
+    const nestedField = key.match(/^ability:([^:]+):(.+)$/u);
+    const canonicalKey = nestedField && nestedField[1] === skillId
+      && oldFields[nestedField[2]] === oldFields[key] && newFields[nestedField[2]] === newFields[key]
+      ? nestedField[2] : key;
+    const marker = `${key}\u0000${label}\u0000${oldValue}\u0000${newValue}\u0000${kind}`;
     if (seen.has(marker)) continue;
     seen.add(marker);
-    changes.push({
+    changes.push(attachFieldIdentity({
       scope,
       skillName: nestedName,
       field: label,
@@ -462,11 +545,21 @@ function compareFieldMaps(
       newValue,
       kind,
       assessment,
+      sourceTextChange: 'observed',
+      runtimeEffectState: /说明|描述|效果|规则/u.test(label) || classifyChangeDirection(oldValue, newValue, label) === 'unknown' ? 'unknown' : 'scalar_field_known',
+      semanticEventId: JSON.stringify([entityId, skillId, canonicalKey]),
+      ...(canonicalKey !== key ? { projectionOf: JSON.stringify([entityId, skillId, canonicalKey]) } : {}),
       direction: kind === 'modified'
         ? classifyChangeDirection(oldValue, newValue, label)
         : 'neutral',
-      note: assessment === 'confirmed_change' ? null : assessmentNotes[assessment],
-    });
+      note: oldValue === newValue ? '底层来源有变化，但显示文本相同；需要核对解释或来源变化，不能认定玩法改动。' : assessment === 'confirmed_change' ? null : assessmentNotes[assessment],
+    }, comparisonFieldIdentity(
+        entityId,
+        skillId,
+        key,
+        baselineSources,
+        currentSources,
+      )));
   }
   return changes;
 }
@@ -514,12 +607,19 @@ function compareSkills(
     const oldSkill = oldSkills.get(identity);
     const newSkill = newSkills.get(identity);
     if (!oldSkill && newSkill) {
-      changes.push(statusChange('技能', playerSkillName(newSkill.name), 'added', UNKNOWN, '新增'));
+      changes.push(statusChange(
+        '技能', playerSkillName(newSkill.name), baseline.tower_key, identity,
+        'added', UNKNOWN, '新增', [], newSkill.sources,
+      ));
       continue;
     }
     if (oldSkill && !newSkill) {
       const confirmed = completeness.skillText && completeness.skillValues;
-      changes.push(statusChange('技能', playerSkillName(oldSkill.name), confirmed ? 'removed' : 'uncertain', '存在', confirmed ? '已删除' : UNCERTAIN));
+      changes.push(statusChange(
+        '技能', playerSkillName(oldSkill.name), baseline.tower_key, identity,
+        confirmed ? 'removed' : 'uncertain', '存在', confirmed ? '已删除' : UNCERTAIN,
+        oldSkill.sources, [],
+      ));
       continue;
     }
     if (!oldSkill || !newSkill) continue;
@@ -529,6 +629,10 @@ function compareSkills(
         omitDuplicatedRelatedAbilities(newSkill.fields, duplicatedRelatedAbilityIds),
         '技能',
         playerSkillName(newSkill.name || oldSkill.name),
+        baseline.tower_key,
+        identity,
+        oldSkill.sources,
+        newSkill.sources,
         completeness,
       ),
     );
@@ -544,7 +648,13 @@ function moduleStatus(changes: PlayerFieldChange[]): TowerComparisonStatus {
 function deduplicateTowerChanges(changes: PlayerFieldChange[]): PlayerFieldChange[] {
   const deduplicated = deduplicateComparisonChanges(
     changes,
-    (change) => [change.scope, change.skillName ?? '', change.kind].join('\u0000'),
+    (change) => JSON.stringify([
+      change.scope,
+      change.identity?.entityId ?? '',
+      change.identity?.skillId ?? change.skillName ?? '',
+      change.identity?.fieldId ?? change.field,
+      change.kind,
+    ]),
   );
   const result: PlayerFieldChange[] = [];
   const repeatedTalentIndexes = new Map<string, number>();
@@ -558,6 +668,8 @@ function deduplicateTowerChanges(changes: PlayerFieldChange[]): PlayerFieldChang
       continue;
     }
     const marker = [
+      change.identity?.entityId ?? '',
+      change.identity?.fieldId ?? change.field,
       change.scope,
       change.field,
       change.oldValue,
@@ -577,10 +689,17 @@ function deduplicateTowerChanges(changes: PlayerFieldChange[]): PlayerFieldChang
     const slots = repeatedTalentSlots.get(existingIndex) ?? new Set<number>();
     slots.add(Number(talent[1]));
     repeatedTalentSlots.set(existingIndex, slots);
-    result[existingIndex] = {
+    const merged = {
       ...result[existingIndex],
       skillName: `天赋[${[...slots].sort((left, right) => left - right).join('、')}]`,
     };
+    result[existingIndex] = attachFieldIdentity(merged, {
+      ...result[existingIndex]!.identity!,
+      skillIds: [...new Set([
+        ...(result[existingIndex]!.identity!.skillIds ?? [result[existingIndex]!.identity!.skillId!]),
+        ...(change.identity?.skillIds ?? (change.identity?.skillId ? [change.identity.skillId] : [])),
+      ])].sort(),
+    });
   }
   return result;
 }
@@ -606,7 +725,7 @@ function compareCategory(
         // The tower is the business entity. Its skills are part of the newly
         // added entity, not seven additional balance changes. Keeping a single
         // status row also makes forward and reverse comparison symmetric.
-        changes: [statusChange('塔', null, 'added', UNKNOWN, '新增')],
+        changes: [statusChange('塔', null, newTower.tower_key, null, 'added', UNKNOWN, '新增')],
       };
     }
     if (oldTower && !newTower) {
@@ -615,7 +734,10 @@ function compareCategory(
         towerName: cleanText(oldTower.tower_name),
         category,
         status: confirmed ? 'removed' : 'uncertain',
-        changes: [statusChange('塔', null, confirmed ? 'removed' : 'uncertain', '存在', confirmed ? '已删除' : UNCERTAIN)],
+        changes: [statusChange(
+          '塔', null, oldTower.tower_key, null,
+          confirmed ? 'removed' : 'uncertain', '存在', confirmed ? '已删除' : UNCERTAIN,
+        )],
       };
     }
     if (!oldTower || !newTower) throw new Error('塔比较状态无效');
@@ -631,6 +753,10 @@ function compareCategory(
       newTowerFields,
       '塔',
       null,
+      oldTower.tower_key,
+      null,
+      [],
+      [],
       completeness,
       category,
     );

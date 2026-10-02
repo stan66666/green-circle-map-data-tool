@@ -1,0 +1,3335 @@
+{
+  "schemaVersion": 2,
+  "auditDate": "2026-10-01",
+  "scope": "read_only_architecture_data_integrity",
+  "ratings": {
+    "comparisonPurity": "FAIL",
+    "fixedArtifactCallPurity": "PASS",
+    "comparisonReliability": "LOW",
+    "dataCompleteness": "MEDIUM",
+    "futureUnknownMapRobustness": "LOW"
+  },
+  "findingCounts": {
+    "P0": 3,
+    "P1": 8,
+    "P2": 3,
+    "P3": 2
+  },
+  "findings": [
+    {
+      "id": "P0-01",
+      "severity": "P0",
+      "verification": "confirmed_contract_failure",
+      "title": "稀疏全局 marker 命中后输出未经闭环的整套固定公式",
+      "references": "tools/verified_tower_damage_text.py:10-39,85-145；tools/build_player_tower_modules.py:3045-3059",
+      "evidence": "四个 marker 的构造文本不包含分档、范围、攻击类型的源码，仍输出 A0JB 的完整固定说明；真实当前两图是否已经误报该公式尚未证实。"
+    },
+    {
+      "id": "P0-02",
+      "severity": "P0",
+      "verification": "confirmed_contract_failure",
+      "title": "怪物人工确认只绑定 rawcode，压过当前地图推导",
+      "references": "tools/build_monster_repository.py:28-38,1658-1685,1841-1891",
+      "evidence": "构造可攻击地面的一条有效攻击链，even 仍被历史人工表强制为 wandering/100%，groundAttackBranchCount=1；其他 rawcode 正确为 attacks。"
+    },
+    {
+      "id": "P0-03",
+      "severity": "P0",
+      "verification": "structural_risk_with_contract_evidence",
+      "title": "完整度只覆盖已提取工件，地图未提取变化可完全漏报",
+      "references": "tools/build_common_fact_layer.py:313-354,647,1021,1449,1574；tools/analyze_w3x.py:779-791",
+      "evidence": "sourceCoverageComplete 是已加载 runtime artifacts 无 issues；原始 JASS 未解析区域不进入兜底图。BbV 改名的等价构造丢失隐藏单位提取。这是未来漏报风险，不宣称最新图已有已知漏报数量。"
+    },
+    {
+      "id": "P1-01",
+      "severity": "P1",
+      "verification": "confirmed",
+      "title": "公式分母方向判反",
+      "references": "src/modules/comparison/utils/change-magnitude.ts:12-139",
+      "evidence": "x/2→x/3 返回 buff、提升50%，应在 x>0 且伤害语义成立时 nerf33.3%；复杂未知公式默认 neutral，assessment 仍可 confirmed_change。"
+    },
+    {
+      "id": "P1-02",
+      "severity": "P1",
+      "verification": "confirmed_contract_failure",
+      "title": "机制投影、等级聚合和引擎映射重复计数",
+      "references": "src/modules/comparison/utils/comparison-change-deduplication.ts:8-49；tools/build_common_fact_layer.py:809-854；src/modules/comparison/services/common-fact-comparison-service.ts:338-403",
+      "evidence": "同机制三种文案留三行；3个等级+聚合计4，raw weapon+semantic weapon计2，缺 parent-child lineage。不得合并 hID1/hID5。"
+    },
+    {
+      "id": "P1-03",
+      "severity": "P1",
+      "verification": "confirmed",
+      "title": "解析覆盖退化没有专用事件，值相同时退化完全漏报",
+      "references": "tools/mammoth_damage_text.py:8-20；src/modules/comparison/services/common-fact-comparison-service.ts:71-77,208-235,313-320",
+      "evidence": "真实新图完整公式源仍在，但精确函数白名单失配；旧图只改函数名也失配。构造 confirmed20→unsupported20 返回0条变化；unsupported碎片仅普通 uncertain modified，无 coverage-regression 类型。"
+    },
+    {
+      "id": "P1-04",
+      "severity": "P1",
+      "verification": "confirmed_contract_failure",
+      "title": "缺失、空容器、未知文案混用，补录与真新增不能由源证据区分",
+      "references": "tools/build_common_fact_layer.py:239-250,510-512；src/modules/comparison/utils/change-assessment.ts:3-14；src/shared/types/common-fact-layer.ts:1-6",
+      "evidence": "canonical 丢 null/空串/空数组；未解析/unsupported 文案可能 confirmed；Common Fact 缺项→20 confirmed added，Primary 同样输入固定 data_supplement，均缺两图原源存在性证明。0 本身保留，不存在这里证实的 missing→0 自动转换。"
+    },
+    {
+      "id": "P1-05",
+      "severity": "P1",
+      "verification": "structural_risk_with_contract_evidence",
+      "title": "快照新鲜度身份不完整",
+      "references": "tools/parse_registered_map.py:901-919；src/modules/comparison/services/comparison-service.ts:345-347,438-446；src/modules/maps/utils/parser-compatibility.ts:4-8",
+      "evidence": "source/parser/profile/builder版本相同就可缓存命中，构造 manifest 的 config/manual/adapter 为 old 仍 true；同parser不等于同实现/同人工决策。"
+    },
+    {
+      "id": "P1-06",
+      "severity": "P1",
+      "verification": "confirmed_contract_failure",
+      "title": "稳定 identity 在真实线程传输契约中丢失",
+      "references": "src/modules/comparison/services/tower-comparison-service.ts:129-135；src/modules/comparison/services/classified-tower-comparison-service.ts:33-39；src/electron/comparison-worker.ts:41",
+      "evidence": "identity enumerable=false；structuredClone 后为缺失。直调 Gate 检查 identity 成功不证明 worker/UI 收到 identity。"
+    },
+    {
+      "id": "P1-07",
+      "severity": "P1",
+      "verification": "confirmed_source_reproduction",
+      "title": "W3I 元数据起始偏移错误",
+      "references": "tools/import_map_version.py:134-181；tools/parse_registered_map.py:1066-1080,1124",
+      "evidence": "实际两图W3I格式25、标题offset12；现有offset4给出旧<E/新DE及乱码，detected_version为空。ready不证明mapVersion正确。"
+    },
+    {
+      "id": "P1-08",
+      "severity": "P1",
+      "verification": "model_gap",
+      "title": "说明作用范围变化与运行时未知缺少双轴状态",
+      "references": "src/modules/comparison/types/comparison.ts:8-34；src/shared/types/common-fact-layer.ts:1-6",
+      "evidence": "两图 A9IB 都有减甲20%，位置从路径移到命中说明；需 DESCRIPTION_SCOPE_CHANGED + RUNTIME_SEMANTICS_UNKNOWN，当前单一assessment不能完整表达。"
+    },
+    {
+      "id": "P2-01",
+      "severity": "P2",
+      "verification": "confirmed_contract_failure_prior_pair_count_not_rerun",
+      "title": "来源漂移及 technical 字段污染 semanticChanges",
+      "references": "src/modules/comparison/services/common-fact-comparison-service.ts:338-346,403；src/modules/comparison/services/common-fact-domain-adapter.ts:230-249,613-618",
+      "evidence": "sourceLine1→2 的合成相同公式被计1 semantic；适配器才局部忽略相等归一化。上一轮93中24的数值本轮未重算，使用独立代码/构造验证其机制。"
+    },
+    {
+      "id": "P2-02",
+      "severity": "P2",
+      "verification": "confirmed_contract_failure",
+      "title": "清洗吞真实业务token，生成相等展示伪行",
+      "references": "src/modules/comparison/services/tower-comparison-service.ts:308-329,522-544；tools/build_player_tower_modules.py:165-217",
+      "evidence": "实际 buildTowerComparisonReport 构造 CD12→CD14 得到两边同为“持续3秒，秒”，仍 confirmed modified；解析文本层还有任意ASCII标识删除。"
+    },
+    {
+      "id": "P2-03",
+      "severity": "P2",
+      "verification": "confirmed_real_artifact_order_failure",
+      "title": "canonical 名称选择依赖领域装载顺序",
+      "references": "tools/build_common_fact_layer.py:450-469",
+      "evidence": "V9.0.1相同工件只反转tower/monster/pet装载顺序，ability:A0A9主name/alias互换，hash改变；事实/关系/来源/覆盖计数未变。当前生产顺序固定，未证实真实比较调用序列会触发此变化。"
+    },
+    {
+      "id": "P3-01",
+      "severity": "P3",
+      "verification": "test_design_gap",
+      "title": "现有 Gate 证明一致性，未证明原图业务真值",
+      "references": "scripts/analysis/comparison-final-accuracy-gate.ts:137-263；docs/comparison-final-accuracy-gate.md",
+      "evidence": "相同错误的正反向也可对称；factId唯一不等于mechanic唯一。62项专项通过与上述公理失败共存。"
+    },
+    {
+      "id": "P3-02",
+      "severity": "P3",
+      "verification": "maintainability_risk",
+      "title": "规则分散、显式语义版本与证明范围欠缺",
+      "references": "tools/verified_tower_damage_text.py；tools/skill_source_decisions.py；tools/build_monster_repository.py；tools/build_pet_repository.py",
+      "evidence": "多套hash/marker/manual/default/spec规则缺统一rule版本、适用源及覆盖契约；需规则注册与可审计proof，不能扩大不安全白名单。"
+    }
+  ],
+  "coverage": [
+    {
+      "domain": "Growth Towers",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "形态与技能源有模块；聚合/来源投影重复，未知地图清单不保完备",
+      "references": "tools/build_player_tower_modules.py:4803；tools/build_common_fact_layer.py:1021"
+    },
+    {
+      "domain": "Hero Towers",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "猛犸函数SHA；普通/隐藏塔枚举与手工直接建造候选受名字/rawcode约束",
+      "references": "tools/import_map_version.py:1380；tools/extract_hero_skill_panels.py:1411"
+    },
+    {
+      "domain": "Classified Towers",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "verified catalog/fallback同源校验，但显示名/occurrence身份仍缺全面mechanic粒度",
+      "references": "src/modules/classified-towers/services/classified-tower-service.ts:725；src/modules/comparison/services/classified-tower-comparison-service.ts:63"
+    },
+    {
+      "domain": "Monsters",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "已识别实体有完整攻击/波次资料；rawcode人工覆盖、全局脚本识别和未知分支有缺口",
+      "references": "tools/build_monster_repository.py:28,2599"
+    },
+    {
+      "domain": "Waves",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "通知/创建链/定时刷怪可提取；BbV/Ul/VP名称依赖，helper重构会漏",
+      "references": "tools/analyze_w3x.py:700,779；tools/build_monster_repository.py:360"
+    },
+    {
+      "domain": "Pets",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "14个PET_SPECS、shop/random/member绑定；新宠物/rawcode/联动别名不保证自动发现",
+      "references": "tools/build_pet_repository.py:49-66,1188"
+    },
+    {
+      "domain": "Skills",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "对象/触发/战斗绑定分开；异步/通用函数语义不完整；A06W需确认",
+      "references": "tools/skill_mechanisms.py:64,193；tools/build_player_tower_modules.py:2628"
+    },
+    {
+      "domain": "Weapons",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "YES_FOR_KNOWN_FIELDS",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "SLK/w3u/native继承和slot已支持；raw与mapped缺lineage，发动链未全解释",
+      "references": "tools/build_monster_repository.py:915；src/modules/comparison/services/tower-comparison-service.ts:175"
+    },
+    {
+      "domain": "Summons",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "LOW",
+      "KNOWN_GAPS": "关联与候选来源有记录；marker窗口/shared分支不能证明所有召唤运行上下文",
+      "references": "tools/extract_tower_mechanisms.py:505,551,650"
+    },
+    {
+      "domain": "Relations",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "tower_has_skill/skill_binds_ability等稳定边；跨域机制父子及触发限定不足",
+      "references": "tools/build_common_fact_layer.py:794-814；tools/skill_mechanisms.py:193"
+    },
+    {
+      "domain": "Cooldowns",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "YES_FOR_OBJECT_FIELDS",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "Cool等级字段可见；A9IS三个等级和聚合重复计数；script覆盖部分",
+      "references": "tools/build_player_tower_modules.py:46；tools/build_common_fact_layer.py:809"
+    },
+    {
+      "domain": "Damage",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "LOW",
+      "KNOWN_GAPS": "对象数值较稳定；固定公式marker、白名单、fallback碎片和方向错误",
+      "references": "tools/verified_tower_damage_text.py:14；tools/mammoth_damage_text.py:13"
+    },
+    {
+      "domain": "Attack Interval",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "YES_FOR_OBJECT_FIELDS",
+      "CANONICAL_SUPPORTED": "YES_FOR_KNOWN_SLOTS",
+      "SEMANTIC_SUPPORTED": "YES_FOR_SCALAR",
+      "CONFIDENCE": "HIGH_FOR_KNOWN_SCALAR_ONLY",
+      "KNOWN_GAPS": "间隔越低通常越好；未知发动链/无效攻击栏不能直接套正常攻击公式",
+      "references": "tools/build_monster_repository.py:1807；src/modules/comparison/utils/change-magnitude.ts:64"
+    },
+    {
+      "domain": "Armor",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "YES_FOR_OBJECT_FIELDS",
+      "CANONICAL_SUPPORTED": "YES_FOR_KNOWN_FIELDS",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "原护甲和类型可比；敌我对象/降低护甲语义不能从字段中文字推断",
+      "references": "tools/build_monster_repository.py:1994；src/modules/comparison/utils/change-magnitude.ts:68"
+    },
+    {
+      "domain": "Armor Reduction",
+      "SOURCE_AVAILABLE": "TEXT_AND_SCRIPT",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "LOW",
+      "KNOWN_GAPS": "A9IB描述含20；实际减甲目标/路径/命中范围尚未闭环",
+      "references": "tools/build_player_tower_modules.py:1070；src/modules/comparison/types/comparison.ts:8"
+    },
+    {
+      "domain": "Probabilities",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "GetRandomInt阈值/分母/条件保留一部分；独立事件、池权重和嵌套分支证明不足",
+      "references": "tools/build_player_tower_modules.py:2547,2638；tools/build_monster_repository.py:2416"
+    },
+    {
+      "domain": "Costs",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "LOW",
+      "KNOWN_GAPS": "金币/对象mana/script扣除存在；A06W人工成本源变化unresolved；missing不等于0",
+      "references": "tools/build_player_tower_modules.py:3218,3604；tools/skill_source_decisions.py:83"
+    },
+    {
+      "domain": "Targets",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "对象filter与JASS谓词有定向解析；条件/触发/动态集合仍可能未知",
+      "references": "tools/build_player_tower_modules.py:1823,3240；docs/audits/v901-target-field/investigation.md"
+    },
+    {
+      "domain": "Form / Level",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "rawcode/form和skill_level存在；Primary identity不独立含level/variant/trigger/condition",
+      "references": "src/modules/comparison/types/comparison.ts:14-25；tools/build_common_fact_layer.py:916-939"
+    },
+    {
+      "domain": "Random Skill Pools",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "MEDIUM",
+      "KNOWN_GAPS": "池成员、rolls和条件可记录；变量重命名/定位仍污染semantic，部分域显示被过滤",
+      "references": "tools/build_monster_repository.py:2087,2192,2215；src/modules/comparison/services/common-fact-domain-adapter.ts:525"
+    },
+    {
+      "domain": "Hidden Script Mechanics",
+      "SOURCE_AVAILABLE": "YES_BUT_NOT_ENUMERATED",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "PARTIAL",
+      "CONFIDENCE": "LOW",
+      "KNOWN_GAPS": "KNOWN_HIDDEN_MECHANISMS和窗口不能覆盖任意未来隐藏机制；raw兜底仅已抽出的artifact",
+      "references": "tools/extract_tower_mechanisms.py:34,379；tools/build_common_fact_layer.py:313"
+    },
+    {
+      "domain": "Formulas / Derived Values",
+      "SOURCE_AVAILABLE": "YES",
+      "PARSER_SUPPORTED": "PARTIAL",
+      "CANONICAL_SUPPORTED": "PARTIAL",
+      "SEMANTIC_SUPPORTED": "UNSAFE_DIRECTION",
+      "CONFIDENCE": "LOW",
+      "KNOWN_GAPS": "没有通用AST、变量域和单调性证明；完整公式退化未成为独立coverage事件",
+      "references": "tools/build_player_tower_modules.py:748；src/modules/comparison/utils/change-magnitude.ts:97"
+    }
+  ],
+  "purity": {
+    "overall": "FAIL",
+    "fixedInputService": "PASS",
+    "freshProcessBCMatchesAfterAB": true,
+    "orderChecks": [
+      {
+        "id": "orderAB",
+        "pass": true
+      },
+      {
+        "id": "evidenceReads",
+        "pass": true
+      },
+      {
+        "id": "coldWarm",
+        "pass": true
+      }
+    ],
+    "thirdMap": {
+      "coreEqual": true,
+      "fullEqual": false
+    },
+    "canonicalBuildFixedOrder": [
+      {
+        "version": "V8.8.2",
+        "graphHashes": [
+          "0f9bf2f3ef6cba3e1df1c807c32251f4f7214ef902d8e51de43c70adf553e612",
+          "0f9bf2f3ef6cba3e1df1c807c32251f4f7214ef902d8e51de43c70adf553e612"
+        ],
+        "pass": true,
+        "coverage": {
+          "coverage": {
+            "sourceCoverageComplete": true,
+            "semanticCoverageStatus": "diff_ready",
+            "sourceArtifactCount": 106,
+            "sourceArtifactKindCounts": {
+              "monster_repository": 1,
+              "pet_repository": 1,
+              "system_rule": 1,
+              "tower_module": 103
+            },
+            "entityCount": 2788,
+            "entityKindCounts": {
+              "ability": 591,
+              "attack_variant": 267,
+              "pet_level": 56,
+              "repository": 2,
+              "skill": 362,
+              "skill_level": 733,
+              "source_artifact": 106,
+              "summon_role": 2,
+              "system_rule": 1,
+              "tower_category": 3,
+              "tower_reference": 15,
+              "unit": 324,
+              "wave": 50,
+              "weapon": 276
+            },
+            "relationCount": 3473,
+            "relationTypeCounts": {
+              "category_contains_tower": 103,
+              "pet_affects_tower": 18,
+              "pet_has_ability": 15,
+              "pet_has_candy_level": 56,
+              "rule_has_member": 2,
+              "skill_binds_ability": 531,
+              "skill_has_level": 733,
+              "summon_role_includes_unit": 364,
+              "tower_has_skill": 362,
+              "unit_gains_capture_ability": 6,
+              "unit_has_attack_variant": 267,
+              "unit_has_weapon": 276,
+              "unit_retains_ability": 265,
+              "variant_enables_weapon": 263,
+              "wave_contains_monster": 212
+            },
+            "factCount": 268822,
+            "factStatusCounts": {
+              "confirmed": 261654,
+              "inferred": 1046,
+              "conflicting": 10,
+              "unresolved": 6112,
+              "unsupported": 0
+            },
+            "comparableFactCount": 259719,
+            "rawCoverageArtifactCount": 106,
+            "rawCoverageFactCount": 182412,
+            "issues": [],
+            "rules": [
+              "Every source artifact has an integrity hash and a noise-reduced comparable hash.",
+              "Unresolved or conflicting facts are never treated as confirmed.",
+              "Source coordinates are provenance and do not alter semantic comparable hashes.",
+              "A future comparator must explain every changed comparable artifact hash with facts or mark it unresolved.",
+              "Every normalized source leaf is retained as a hidden raw fact for lossless diff coverage."
+            ]
+          },
+          "entityKinds": {
+            "ability": 591,
+            "attack_variant": 267,
+            "pet_level": 56,
+            "repository": 2,
+            "skill": 362,
+            "skill_level": 733,
+            "source_artifact": 106,
+            "summon_role": 2,
+            "system_rule": 1,
+            "tower_category": 3,
+            "tower_reference": 15,
+            "unit": 324,
+            "wave": 50,
+            "weapon": 276
+          },
+          "status": {
+            "confirmed": 261654,
+            "inferred": 1046,
+            "conflicting": 10,
+            "unresolved": 6112,
+            "unsupported": 0
+          }
+        }
+      },
+      {
+        "version": "V9.0.1",
+        "graphHashes": [
+          "991ee86021ccce394b3f021e062ce0de5e86bc35788cba68ea4837a972234216",
+          "991ee86021ccce394b3f021e062ce0de5e86bc35788cba68ea4837a972234216"
+        ],
+        "pass": true,
+        "coverage": {
+          "coverage": {
+            "sourceCoverageComplete": true,
+            "semanticCoverageStatus": "diff_ready",
+            "sourceArtifactCount": 107,
+            "sourceArtifactKindCounts": {
+              "monster_repository": 1,
+              "pet_repository": 1,
+              "system_rule": 1,
+              "tower_module": 104
+            },
+            "entityCount": 2844,
+            "entityKindCounts": {
+              "ability": 599,
+              "attack_variant": 267,
+              "pet_level": 56,
+              "repository": 2,
+              "skill": 369,
+              "skill_level": 772,
+              "source_artifact": 107,
+              "summon_role": 2,
+              "system_rule": 1,
+              "tower_category": 3,
+              "tower_reference": 15,
+              "unit": 325,
+              "wave": 50,
+              "weapon": 276
+            },
+            "relationCount": 3528,
+            "relationTypeCounts": {
+              "category_contains_tower": 104,
+              "pet_affects_tower": 18,
+              "pet_has_ability": 15,
+              "pet_has_candy_level": 56,
+              "rule_has_member": 3,
+              "skill_binds_ability": 538,
+              "skill_has_level": 772,
+              "summon_role_includes_unit": 364,
+              "tower_has_skill": 369,
+              "unit_gains_capture_ability": 6,
+              "unit_has_attack_variant": 267,
+              "unit_has_weapon": 276,
+              "unit_retains_ability": 265,
+              "variant_enables_weapon": 263,
+              "wave_contains_monster": 212
+            },
+            "factCount": 272816,
+            "factStatusCounts": {
+              "confirmed": 265469,
+              "inferred": 1053,
+              "conflicting": 10,
+              "unresolved": 6284,
+              "unsupported": 0
+            },
+            "comparableFactCount": 263505,
+            "rawCoverageArtifactCount": 107,
+            "rawCoverageFactCount": 185549,
+            "issues": [],
+            "rules": [
+              "Every source artifact has an integrity hash and a noise-reduced comparable hash.",
+              "Unresolved or conflicting facts are never treated as confirmed.",
+              "Source coordinates are provenance and do not alter semantic comparable hashes.",
+              "A future comparator must explain every changed comparable artifact hash with facts or mark it unresolved.",
+              "Every normalized source leaf is retained as a hidden raw fact for lossless diff coverage."
+            ]
+          },
+          "entityKinds": {
+            "ability": 599,
+            "attack_variant": 267,
+            "pet_level": 56,
+            "repository": 2,
+            "skill": 369,
+            "skill_level": 772,
+            "source_artifact": 107,
+            "summon_role": 2,
+            "system_rule": 1,
+            "tower_category": 3,
+            "tower_reference": 15,
+            "unit": 325,
+            "wave": 50,
+            "weapon": 276
+          },
+          "status": {
+            "confirmed": 265469,
+            "inferred": 1053,
+            "conflicting": 10,
+            "unresolved": 6284,
+            "unsupported": 0
+          }
+        }
+      }
+    ],
+    "canonicalBuildReversedDomainOrder": {
+      "hash": "5a1da85e32ce3a1ae90daea8b057c71cabc64844bfe2c6421195250128beaa25",
+      "expected": "991ee86021ccce394b3f021e062ce0de5e86bc35788cba68ea4837a972234216",
+      "pass": false,
+      "differences": {
+        "entities": {
+          "count": 1,
+          "examples": [
+            {
+              "id": "ability:A0A9",
+              "forward": {
+                "id": "ability:A0A9",
+                "kind": "ability",
+                "nativeId": "A0A9",
+                "name": ",天赋：无视粉碎",
+                "aliases": [
+                  "粉碎（分裂）"
+                ],
+                "roles": [
+                  "bound_ability",
+                  "retained_monster_ability"
+                ],
+                "status": "confirmed",
+                "sourceIds": [
+                  "source:0d4ec0872dab87299e039ac9",
+                  "source:115a4987b71526ea8d146c99",
+                  "source:346d7f4416dc4debdaeedb92",
+                  "source:56fff407a83cadca192c621a",
+                  "source:98f86e46a3479af604064d05",
+                  "source:9d35f309f5687750085595d2",
+                  "source:aedf33469dbe3adcb3d4c225",
+                  "source:c2e0a6041b09f088085fc52a",
+                  "source:c5329e47c0f2cc0292192c24",
+                  "source:c825221b6901dc5e7d497a7d",
+                  "source:c8389963f1b0b0ea6d1d0d74",
+                  "source:da4f89537feadad5654fd110",
+                  "source:dbd8f5a151ffb69e6a8223a6",
+                  "source:e5a392a9930e3b5f61d125a8"
+                ]
+              },
+              "reverse": {
+                "id": "ability:A0A9",
+                "kind": "ability",
+                "nativeId": "A0A9",
+                "name": "粉碎（分裂）",
+                "aliases": [
+                  ",天赋：无视粉碎"
+                ],
+                "roles": [
+                  "bound_ability",
+                  "retained_monster_ability"
+                ],
+                "status": "confirmed",
+                "sourceIds": [
+                  "source:0d4ec0872dab87299e039ac9",
+                  "source:115a4987b71526ea8d146c99",
+                  "source:346d7f4416dc4debdaeedb92",
+                  "source:56fff407a83cadca192c621a",
+                  "source:98f86e46a3479af604064d05",
+                  "source:9d35f309f5687750085595d2",
+                  "source:aedf33469dbe3adcb3d4c225",
+                  "source:c2e0a6041b09f088085fc52a",
+                  "source:c5329e47c0f2cc0292192c24",
+                  "source:c825221b6901dc5e7d497a7d",
+                  "source:c8389963f1b0b0ea6d1d0d74",
+                  "source:da4f89537feadad5654fd110",
+                  "source:dbd8f5a151ffb69e6a8223a6",
+                  "source:e5a392a9930e3b5f61d125a8"
+                ]
+              }
+            }
+          ]
+        },
+        "relations": {
+          "count": 0,
+          "examples": []
+        },
+        "facts": {
+          "count": 0,
+          "examples": []
+        },
+        "sources": {
+          "count": 0,
+          "examples": []
+        },
+        "sourceArtifacts": {
+          "count": 0,
+          "examples": []
+        },
+        "coverage": {
+          "forward": {
+            "sourceCoverageComplete": true,
+            "semanticCoverageStatus": "diff_ready",
+            "sourceArtifactCount": 107,
+            "sourceArtifactKindCounts": {
+              "monster_repository": 1,
+              "pet_repository": 1,
+              "system_rule": 1,
+              "tower_module": 104
+            },
+            "entityCount": 2844,
+            "entityKindCounts": {
+              "ability": 599,
+              "attack_variant": 267,
+              "pet_level": 56,
+              "repository": 2,
+              "skill": 369,
+              "skill_level": 772,
+              "source_artifact": 107,
+              "summon_role": 2,
+              "system_rule": 1,
+              "tower_category": 3,
+              "tower_reference": 15,
+              "unit": 325,
+              "wave": 50,
+              "weapon": 276
+            },
+            "relationCount": 3528,
+            "relationTypeCounts": {
+              "category_contains_tower": 104,
+              "pet_affects_tower": 18,
+              "pet_has_ability": 15,
+              "pet_has_candy_level": 56,
+              "rule_has_member": 3,
+              "skill_binds_ability": 538,
+              "skill_has_level": 772,
+              "summon_role_includes_unit": 364,
+              "tower_has_skill": 369,
+              "unit_gains_capture_ability": 6,
+              "unit_has_attack_variant": 267,
+              "unit_has_weapon": 276,
+              "unit_retains_ability": 265,
+              "variant_enables_weapon": 263,
+              "wave_contains_monster": 212
+            },
+            "factCount": 272816,
+            "factStatusCounts": {
+              "confirmed": 265469,
+              "inferred": 1053,
+              "conflicting": 10,
+              "unresolved": 6284,
+              "unsupported": 0
+            },
+            "comparableFactCount": 263505,
+            "rawCoverageArtifactCount": 107,
+            "rawCoverageFactCount": 185549,
+            "issues": [],
+            "rules": [
+              "Every source artifact has an integrity hash and a noise-reduced comparable hash.",
+              "Unresolved or conflicting facts are never treated as confirmed.",
+              "Source coordinates are provenance and do not alter semantic comparable hashes.",
+              "A future comparator must explain every changed comparable artifact hash with facts or mark it unresolved.",
+              "Every normalized source leaf is retained as a hidden raw fact for lossless diff coverage."
+            ]
+          },
+          "reverse": {
+            "sourceCoverageComplete": true,
+            "semanticCoverageStatus": "diff_ready",
+            "sourceArtifactCount": 107,
+            "sourceArtifactKindCounts": {
+              "monster_repository": 1,
+              "pet_repository": 1,
+              "system_rule": 1,
+              "tower_module": 104
+            },
+            "entityCount": 2844,
+            "entityKindCounts": {
+              "ability": 599,
+              "attack_variant": 267,
+              "pet_level": 56,
+              "repository": 2,
+              "skill": 369,
+              "skill_level": 772,
+              "source_artifact": 107,
+              "summon_role": 2,
+              "system_rule": 1,
+              "tower_category": 3,
+              "tower_reference": 15,
+              "unit": 325,
+              "wave": 50,
+              "weapon": 276
+            },
+            "relationCount": 3528,
+            "relationTypeCounts": {
+              "category_contains_tower": 104,
+              "pet_affects_tower": 18,
+              "pet_has_ability": 15,
+              "pet_has_candy_level": 56,
+              "rule_has_member": 3,
+              "skill_binds_ability": 538,
+              "skill_has_level": 772,
+              "summon_role_includes_unit": 364,
+              "tower_has_skill": 369,
+              "unit_gains_capture_ability": 6,
+              "unit_has_attack_variant": 267,
+              "unit_has_weapon": 276,
+              "unit_retains_ability": 265,
+              "variant_enables_weapon": 263,
+              "wave_contains_monster": 212
+            },
+            "factCount": 272816,
+            "factStatusCounts": {
+              "confirmed": 265469,
+              "inferred": 1053,
+              "conflicting": 10,
+              "unresolved": 6284,
+              "unsupported": 0
+            },
+            "comparableFactCount": 263505,
+            "rawCoverageArtifactCount": 107,
+            "rawCoverageFactCount": 185549,
+            "issues": [],
+            "rules": [
+              "Every source artifact has an integrity hash and a noise-reduced comparable hash.",
+              "Unresolved or conflicting facts are never treated as confirmed.",
+              "Source coordinates are provenance and do not alter semantic comparable hashes.",
+              "A future comparator must explain every changed comparable artifact hash with facts or mark it unresolved.",
+              "Every normalized source leaf is retained as a hidden raw fact for lossless diff coverage."
+            ]
+          }
+        }
+      }
+    },
+    "sourceParserDeterminism": "NOT_FULLY_TESTED: no full source reparse; canonical builder repeated from fixed runtime artifacts",
+    "knownGoodSemanticChanges": 726
+  },
+  "rootCauseRevalidation": [
+    {
+      "id": "RCA-01",
+      "evidence": "本轮分类器实测FAIL，原图A0WJ /2→/3重新读取确认",
+      "conclusion": "确认方向错误；不是新版parser混用"
+    },
+    {
+      "id": "RCA-02",
+      "evidence": "当前dedupe源码+三投影构造返回3",
+      "conclusion": "同机制需要lineage；上一轮最新图3行数未重新跑整pair"
+    },
+    {
+      "id": "RCA-03",
+      "evidence": "原图A9IS Cool1/2/3读取1→5；构造3等级+聚合计4",
+      "conclusion": "源事实3，聚合非第4个；纠正名字：A9IS为切换成长技能，不是A9IF本体冷却"
+    },
+    {
+      "id": "RCA-04",
+      "evidence": "两图weapTp1 hID1/hID5读取missile→msplash；构造raw+semantic计2",
+      "conclusion": "每form一mechanic，两form保留；引擎字段父子尚缺"
+    },
+    {
+      "id": "RCA-05",
+      "evidence": "真实源两函数hash复核，与旧报告一致；基础IG/IH/IF公式仍在",
+      "conclusion": "旧完整输出2、新0；仅重命名旧函数也0；LF换行规范化与生产read_text一致"
+    },
+    {
+      "id": "RCA-06",
+      "evidence": "实际skill_source_decisions版本/hash/指纹条件复核",
+      "conclusion": "A06W fail-closed安全，new unresolved不是0；本轮未重跑新图A06W整个派生模块"
+    },
+    {
+      "id": "RCA-07",
+      "evidence": "直接调用现有read_map_info读取原图，旧<E/newDE/版本空",
+      "conclusion": "W3I版本25实际offset12含V901/V902；不采用文件名推版本"
+    },
+    {
+      "id": "RCA-08",
+      "evidence": "Common Fact构造同公式仅sourceLine变化→semantic1；adapter稍后局部规范化",
+      "conclusion": "93/24是上一轮隔离报告数，TEMP已退休，本轮不冒充重新计算24条"
+    },
+    {
+      "id": "RCA-09",
+      "evidence": "当前buildTowerComparisonReport构造CD12→CD14输出等值confirmed行",
+      "conclusion": "已独立复现，无需UI或改DB"
+    }
+  ],
+  "sections": [
+    {
+      "title": "1. Current pipeline architecture",
+      "content": "当前链路：源W3X只读仓库副本 → MPQ解包/对象表/w3a/w3u/W3I/JASS → 定向regex/trigger/机制契约 → player profiles + tower modules + monster/pet repositories → Common Fact graph → ComparisonService 双边读取 → Tower/Monster/Classified/CommonFact报告 → Domain Adapter补充/展示映射 → AnnouncementAudit旁路 → Worker传输 → UI聚合。\n\n可取的现有保护：每图隔离目录、source SHA、manifest身份检查、塔module校验、common archive/graph哈希、双边parserVersion相同、未知值Primary多为needs_review、每次worker退出、CommonFact reader最多2图且manifest/archive重新校验。Comparison读取的是解析工件，不直接读取人工编辑塔表作为真值；MapRepository仅提供地图身份与路径，分类塔compare使用fallbackView同图工件。\n\n关键边界错误：RAW覆盖名义上的source artifacts实际是`generatedFrom=normalized_runtime_artifacts`，不是整个原始地图的无损事实层；description/effect/comparison各投影进入事实；部分人工选择进入actual_data；Core返回对象夹带依赖第三图的公告核对。公告本身没有覆盖玩法结果，这是旁路非纯，而不是公告决定buff/nerf。\n\n证据：tools/parse_registered_map.py:530-588；tools/build_common_fact_layer.py:313-354,1828；src/modules/comparison/services/comparison-service.ts:326-400；src/modules/classified-towers/services/classified-tower-service.ts:725；src/electron/comparison-worker.ts:14-41；ComparisonPage.tsx:771-772。"
+    },
+    {
+      "title": "2. Comparison purity result",
+      "content": "**Comparison Purity：FAIL（完整报告/快照契约）；固定已保存输入的Gameplay Core调用顺序：PASS。**\n\n定义A=V8.8.2、B=V9.0.1、C=V8.8.1，所有登记记录来自只读正式DB，三图parser52/profile4。分别运行两个fresh Node进程；完整hash规范排序包括不可枚举identity，不以计数相等替代结果相等。Core仅排除announcementAudit，不排除uncertain/supplements/raw等业务报告内容。\n\n| 测试 | 操作 | 结果 | 证据 |\n| --- | --- | --- | --- |\n| 1 | fresh AB→BC→AB | PASS | be3bdc2a28607b90b02637410fff24237e859622ad81fbe272f7abfa35f7b34c |\n| 2 | AB→人工证据/补充审计读取/list/AC→AB | PASS | 全部完整hash一致；未执行人工确认写入 |\n| 3 | fresh BC vs AB后BC | PASS | eb61853a2dbddfb7a322f0530d46f6fa58b28a97a42d82ae60367b595b326f92 |\n| 4 | 新service空缓存 vs 重用service | PASS | 相同manifest与archive身份；未删除任何正式cache |\n| 5a | 相同工件正序两次建graph | PASS | V882、V901分别两次hash相同 |\n| 5b | 同工件反转领域装载顺序 | FAIL | A0A9 name/alias互换，仅1个entity变化 |\n| 扩展 | 移除C→B之间第三张A记录（仅内存repository） | FAIL(full)/PASS(core) | 仅announcementAudit adjacency变化，玩法core不变 |\n\n人工证据读取覆盖skill_source_decisions.py、上一轮补充审计JSON、Accuracy Gate报告；没有执行人工确认写入，因为那会改变canonical输入。未调用独立“补充审计写报告”命令；真实compare已执行Domain Coverage构建，读取审计资料作为副作用检查。cache测试通过新service创建空CommonFact reader完成，不清理磁盘。\n\n已证实第三方状态依赖：完整report包含全库地图日期相邻性；改变内存repository中的第三图只改变announcementAudit，不改变core。已证实构建顺序依赖：A0A9首写name优先，aliases随顺序互换（P2-03）。未发现最近一次compare/cache/UI读状态污染固定工件Core；不可据此保证原图重新解析纯净。两次canonical建图来自同一runtime工件，未全量重复运行source parser，完整原图→snapshot确定性未全部验证。\n\nKnown-Good本轮实际重算semanticChanges=726；AB完整hash `be3bdc2a28607b90b02637410fff24237e859622ad81fbe272f7abfa35f7b34c`，Core `2c155fd57be30cd678af012b488de3e937abbfd26b54f7ab034a845604757f55`。BC direct与AB后BC完整hash `eb61853a2dbddfb7a322f0530d46f6fa58b28a97a42d82ae60367b595b326f92`。JSON保留各次hash及graph diff。"
+    },
+    {
+      "title": "3. Snapshot identity model",
+      "content": "现状：解析cache `_cache_matches`识别mapId/sourceSha/parserVersion/profileSchemaVersion/commonFactBuilderVersion；Comparison仅要求双边parser相同与可读兼容profile。CommonFact reader缓存key为sourceSHA+manifest内容SHA，且每次重验archive，缓存校验本身正确；它不证明manifest对应当前规则集。构造的old parserConfig/manualDecision/domainAdapter字段不参与cache失效。parser52允许只读51，双边仍要求相同，这种可读兼容不等于最新解释等价。\n\n推荐不可变 SnapshotIdentity：sourceSha256、parserVersion+parserBuildSha、parserConfigVersion+configSha、factSchemaVersion、domainAdapterVersion+adapterSha、manualDecisionVersion+decisionSetSha；另带extraction/engine defaults依赖清单SHA及identitySchemaVersion。mapId/路径/时间是定位信息，不作为业务等价依据。domainAdapter可放入派生InterpretationIdentity，让底层提取与语义解释各有cache身份，整体Result identity仍完整涵盖它。\n\n复用：全身份匹配且payload/lineage验真方可复用。缺字段、配置变更或parser实现变更，仅为当前参与A/B的失效侧在受管TEMP生成新snapshot；双边同规则解释后比较。未参与版本不重解析。发布新snapshot需要独立授权，旧工件保留只读证据，不覆写gold。manual overlay独立保存及版本化，不直接改source事实。\n\n对于原始来源存在但parser恢复失败，metadata明确failed/unsupported；不能借原先ready绕过。名称选择也必须稳定（source authority/确定顺序）或canonical把所有候选name作为无序集合，展示preferred name在Presentation层。"
+    },
+    {
+      "title": "4. Data completeness matrix",
+      "content": "**Data Completeness：MEDIUM；针对未来任意脚本的完整性保证为LOW。** 下表是实现支持范围，不是声称原始游戏行为已100%扒全。YES_FOR_KNOWN仅限定已识别对象/字段；SOURCE_AVAILABLE说明原图包含对象或脚本证据，不代表所有运行时语义已证实。置信度按领域解释能力给出。\n\n| Domain | SOURCE_AVAILABLE | PARSER_SUPPORTED | CANONICAL_SUPPORTED | SEMANTIC_SUPPORTED | CONFIDENCE | KNOWN_GAPS |\n| --- | --- | --- | --- | --- | --- | --- |\n| Growth Towers | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | 形态与技能源有模块；聚合/来源投影重复，未知地图清单不保完备 |\n| Hero Towers | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | 猛犸函数SHA；普通/隐藏塔枚举与手工直接建造候选受名字/rawcode约束 |\n| Classified Towers | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | verified catalog/fallback同源校验，但显示名/occurrence身份仍缺全面mechanic粒度 |\n| Monsters | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | 已识别实体有完整攻击/波次资料；rawcode人工覆盖、全局脚本识别和未知分支有缺口 |\n| Waves | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | 通知/创建链/定时刷怪可提取；BbV/Ul/VP名称依赖，helper重构会漏 |\n| Pets | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | 14个PET_SPECS、shop/random/member绑定；新宠物/rawcode/联动别名不保证自动发现 |\n| Skills | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | 对象/触发/战斗绑定分开；异步/通用函数语义不完整；A06W需确认 |\n| Weapons | YES | YES_FOR_KNOWN_FIELDS | PARTIAL | PARTIAL | MEDIUM | SLK/w3u/native继承和slot已支持；raw与mapped缺lineage，发动链未全解释 |\n| Summons | YES | PARTIAL | PARTIAL | PARTIAL | LOW | 关联与候选来源有记录；marker窗口/shared分支不能证明所有召唤运行上下文 |\n| Relations | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | tower_has_skill/skill_binds_ability等稳定边；跨域机制父子及触发限定不足 |\n| Cooldowns | YES | YES_FOR_OBJECT_FIELDS | PARTIAL | PARTIAL | MEDIUM | Cool等级字段可见；A9IS三个等级和聚合重复计数；script覆盖部分 |\n| Damage | YES | PARTIAL | PARTIAL | PARTIAL | LOW | 对象数值较稳定；固定公式marker、白名单、fallback碎片和方向错误 |\n| Attack Interval | YES | YES_FOR_OBJECT_FIELDS | YES_FOR_KNOWN_SLOTS | YES_FOR_SCALAR | HIGH_FOR_KNOWN_SCALAR_ONLY | 间隔越低通常越好；未知发动链/无效攻击栏不能直接套正常攻击公式 |\n| Armor | YES | YES_FOR_OBJECT_FIELDS | YES_FOR_KNOWN_FIELDS | PARTIAL | MEDIUM | 原护甲和类型可比；敌我对象/降低护甲语义不能从字段中文字推断 |\n| Armor Reduction | TEXT_AND_SCRIPT | PARTIAL | PARTIAL | PARTIAL | LOW | A9IB描述含20；实际减甲目标/路径/命中范围尚未闭环 |\n| Probabilities | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | GetRandomInt阈值/分母/条件保留一部分；独立事件、池权重和嵌套分支证明不足 |\n| Costs | YES | PARTIAL | PARTIAL | PARTIAL | LOW | 金币/对象mana/script扣除存在；A06W人工成本源变化unresolved；missing不等于0 |\n| Targets | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | 对象filter与JASS谓词有定向解析；条件/触发/动态集合仍可能未知 |\n| Form / Level | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | rawcode/form和skill_level存在；Primary identity不独立含level/variant/trigger/condition |\n| Random Skill Pools | YES | PARTIAL | PARTIAL | PARTIAL | MEDIUM | 池成员、rolls和条件可记录；变量重命名/定位仍污染semantic，部分域显示被过滤 |\n| Hidden Script Mechanics | YES_BUT_NOT_ENUMERATED | PARTIAL | PARTIAL | PARTIAL | LOW | KNOWN_HIDDEN_MECHANISMS和窗口不能覆盖任意未来隐藏机制；raw兜底仅已抽出的artifact |\n| Formulas / Derived Values | YES | PARTIAL | PARTIAL | UNSAFE_DIRECTION | LOW | 没有通用AST、变量域和单调性证明；完整公式退化未成为独立coverage事件 |\n\n各领域源码定位见JSON coverage.references。V9.0.1当前图实际272816 facts：confirmed265469、inferred1053、conflicting10、unresolved6284、unsupported0；107 runtime artifacts（104 tower modules+monster+pet+system_rule），不是全部原图成员。unsupported=0不能证明完全支持：构造“未解析”“unsupported”文本被当confirmed，且未进入图的机制没有计入分母。原始parser的48 monsterRepository waves与canonical的50 wave entities口径也不同，不应直接等同。\n\n本轮只读取地图包中的W3I/JASS/AbilityStrings/AbilityData/UnitWeapons；没有完整地图解析。未模拟游戏运行，因此Ice Breath触发范围等保持UNKNOWN，不使用公告作真值。"
+    },
+    {
+      "title": "5. Parser fragility inventory",
+      "content": "主要脆弱点分三类：拒绝解释（whole-function SHA/特定词法形态），误解释（少数marker匹配后补出整段固定公式/rawcode-only人工覆盖），静默漏提取（已知实体池、隐藏机制窗口、硬函数/变量名、未知helper/动态控制流）。缺失闭环时必须fail-closed并提升coverage告警，不能以humanize成功代替parser解释成功。\n\n动态函数发现并非全坏：extract_hero_skill_panels有触发器条件/动作链、build_monster_repository动态条件匹配；BUw有全文fallback；_FORMULA_CONSTANT_ARRAYS在extract_script_rule_fields开头clear/update，当前普通串行解析没有发现跨图残留。此全局上下文仍不适合并发在同一Python进程共享，未来需局部parser context。\n\n| 类别 | 位置 | 条件/范围 | 验证/风险 |\n| --- | --- | --- | --- |\n| 整函数精确SHA | tools/mammoth_damage_text.py:8-20；tools/data/mammoth-damage-blocks.json | rawcode/AGI标记找函数，整个LF规范化函数SHA须命中；任何函数/局部名及布局变化使解释退出 | 实图old命中2技能/new0；old只改函数名后0 |\n| 精确地图SHA/脚本指纹/版本gate | tools/skill_source_decisions.py:3-27,58-97 | 16 reviewed maps；群攻特定指纹；A06W最新确认地图或V8.8.1+且精确指纹；配置按钮tower/skill对 | fail-closed总体安全；A06W新源不能自动继承 |\n| 人工rawcode表 | tools/build_monster_repository.py:28-38,1658-1685,1865-1876 | capture4对象、basic attack7对象；无sourceSHA/实现版本参数 | ground攻击链仍被even判wandering100%；真实风险 |\n| 固定公式marker表 | tools/verified_tower_damage_text.py:10-145 | 16技能规则；全局substring/regex→固定完整文案；Jv/Ju/HQ名字 | 稀疏marker构造输出全部未证明数字；缺少闭环条件 |\n| 硬函数名/局部变量 | tools/analyze_w3x.py:779-791；tools/extract_hero_skill_panels.py:1411,1443-1448；tools/build_pet_repository.py:282-317 | BbV/Ul/VP；BUw/JL/JR；Gq/LX/JQ/Gs等 | BbV改名同体得到{}；BUw有全文fallback，但JL/JR仍绑定名 |\n| 静态实体/关联规格 | tools/import_map_version.py:1380-1420；tools/extract_tower_mechanisms.py:34-49,379-407；tools/build_player_tower_modules.py:56-60；tools/build_pet_repository.py:49-104 | direct炼金unit/name/combat绑定；已知隐藏能力；3组SCRIPT_EVIDENCE_LINKS；14宠物及关联名字 | 这些是已审核定位线索，不能当未来全集 |\n| 引擎基础defaults | tools/build_player_tower_modules.py:39-42；tools/build_monster_repository.py:171,203,915,971-990；tools/data/native-ability-defaults.json | 已核验native/base/alias默认，SLK/w3a override优先；不等同手工未来地图真值 | 引擎/原生资料需版本和来源SHA纳入输入身份；保持未证明custom-zero unknown |\n| 内容完整性SHA（正常防护） | tools/parse_registered_map.py:651-685,724-779；src/modules/comparison/services/common-fact-comparison-service.ts:560-581 | 原图/工件/压缩包/图checksum | 不是解析语义白名单；不能为了鲁棒性删这些校验 |\n\nJSON inventory保留50处静态审阅引用；扫描范围tools/*.py及其data配置与src Comparison。没有把文件校验SHA误当脆弱语义白名单，也不声称已经遍历任意外部MPQ引擎逻辑。"
+    },
+    {
+      "title": "6. Exact-hash / whitelist inventory",
+      "content": "解析内容的整函数SHA白名单目前在tools/mammoth_damage_text.py:19与data/mammoth-damage-blocks.json；本轮在工具Python源码和data配置中未找到另一个用于输出游戏数值的整文件SHA白名单。精确map SHA、GROUP_ATTACK_SCRIPT_FINGERPRINT、THUNDER_CLAP_SCRIPT_FINGERPRINT属于skill_source_decisions来源审核范围，不能删除保护来让新版本套值。\n\nMammoth旧函数LF hash `df810c355d6632cb347c8d6745b46114cfeee6bfa7510c0a845611691c438467` 命中A0M8/A0MA；新 `39e257c161aeca788cd061fd96c94c43ed77d54b76945899571bbb2e5ccbaa9f` 不命中；旧函数只改声明名后也不命中。两图IG=(基础敏捷+IF)×150×KL+100、IH=(基础智力+IF)×240×KM+200与IF记录基础力量仍在；完整运行公式包含概率/位置/次数上下文，不能只凭这三行声明全部运行行为不变。\n\n第一次直接对MPQ字节decode时CRLF整函数hash不同；生产Path.read_text执行通用换行转换，因此本轮按LF重验与上轮hash完全一致。报告只把LF hash当解析gate指纹，原始JASS字节SHA另存JSON，不混用。\n\n静态rawcode表、PET_SPECS、native defaults属于不同风险类别。合法manifest/module/archive/source hash是完整性控制，必须保留。规则注册建议：ruleId、ruleVersion、fieldScope、selector、sourceProof、requiredTokens/AST、coverageOnFailure、fixtureRefs，避免含义分散且版本号不变。"
+    },
+    {
+      "title": "7. Manual-confirmation model",
+      "content": "A06W：source/hash/版本和脚本指纹保护安全，失配时不继承人工0；没有发现A06W missing→0规则。群攻：旧审核mapSHA或同scriptFingerprint可采用当图object参数，但不是跨版本游戏运行验证。配置按钮REVIEWED_CONFIGURATION_SKILLS按tower/skill对+mechanism_role设置不适用，不能证明任意未来同rawcode角色一致。\n\n更危险的是monster MANUAL_CAPTURE_CONFIRMATIONS、MANUAL_BASIC_ATTACK_CONFIRMATIONS没有map/source/implementation约束。读取确认表本身不会改变compare；但生成snapshot时历史结论注入并覆盖当前推导，后者属于真实的潜在跨版本污染。本轮even有效ground链构造已证实覆盖。V9.0.2实际是否改了对应怪物攻击链，本轮未断言。\n\n建议DecisionEvidence独立模型：decisionId/version、sourceSha、engine/data依赖SHA、entity/form/skill/mechanic/field、implementationFamily+fingerprint算法版本、断言内容、proof、reviewer/time、scope、state(valid/stale/pending/rejected)。精确source默认最安全；只有经过语义等价证明且所有相关执行依赖闭环的同family才迁移。整个文件/函数hash太宽导致过度失效；仅单技能某几行指纹太窄又可能漏helper/依赖变化，不能任一单独作为万能真值。\n\n新实现变化：保留历史确认作为旧源证据，新增pending“历史已确认，新源待复核”，不把它重新写入actual value。mapVersion只帮助定位审核，不代替原源证据。"
+    },
+    {
+      "title": "8. Missing/unknown semantic model",
+      "content": "现状有三条不同口径：Primary hasUnresolvedData识别特定中文文案并把unknown→known设data_supplement；CommonFact status仅confirmed/inferred/conflicting/unresolved/unsupported；GraphBuilder add_fact跳过null/空串/[]/{}，而RAW normalized-artifact叶子用sentinel保留空值。0正确保留，但缺失/空容器在canonical不够表达。status_for没有把所有“未解析”或英文unsupported映为未知；字段value相同忽略status变化。\n\n建议字段为TaggedFact {state, value?, evidence, applicability, coverage, origin}：\n\n| 输入/状态 | 严格含义 | 允许行为 |\n| --- | --- | --- |\n| 0 | 真实数值，必须有来源或可证明原生default | 不能用空/unknown替代 |\n| missing | 没有源事实（经过源存在性检查） | 缺失原因unknown时不得确认添加/删除 |\n| unresolved | 有关联源但不足以解释 | needs_review，保留原表达式/证据 |\n| unsupported | parser不能解释该类事实 | coverage regression/coverage gap |\n| not_applicable | 字段对实体无意义，有机制/类型证据 | 非0、非missing、非unresolved |\n| null / undefined | null是显式空；undefined是传输/字段不存在 | 序列化保留状态，不直接游戏变化 |\n| [] / \"\" | 已知空集合/空字符串，或提取失败须分别标状态 | 不可全部省略或全部视missing |\n| unknown / not extracted | 旧文案迁移为带reason的unresolved或unsupported | 不可作为confirmed gameplay value |\n\nold source也有20、old snapshot缺20：PARSER_CORRECTION/data_supplement，不是地图新增；old source明确无该事实/new source明确有：GAMEPLAY_ADDITION。两类必须依赖双边source-presence proof；仅snapshot rows无能力判断。old=0/new missing：preserve0，loss of knowledge，不是0→null gameplay removal。"
+    },
+    {
+      "title": "9. Raw/Canonical/Semantic/Presentation boundaries",
+      "content": "推荐单向边界：RAW（原图成员/对象原值/JASS AST与定位）→CANONICAL（稳定entity/form/skill/level/condition事实、TaggedFact）→SEMANTIC（对玩家有意义且证据闭环的机制事件）→PRESENTATION（中文文本、等级聚合、UI行）。所有派生字段带parentFactIds、derivationRule/version、sourceEvidenceIds；禁止Presentation回写Semantic。\n\nCool1/Cool2/Cool3分别三个canonical等级事实；“等级1–3由1秒→5秒”只是一条presentation aggregate。A9IS是切换技能；A9IF冷却6.5未变。missile→msplash是该形态的引擎证据；single→splash是映射解释，parent指向同一weapon fact；hID1与hID5各独立一个form-specific机制，不互相合并。\n\nA0WJ公式description/effect/actual/comparison/relation不能用文本相等代替来源等价；按共同mechanicId汇组展示且保留每个原始字段。不同trigger/target/condition/rank必须独立。RAW除了现有normalized runtime leaves，还需要真实原始成员hash及未解释区域coverage；源变而canonical无变化时明确coverage检查结果，不能默认为无玩法变化。\n\nIce Breath独立记录sourceDescriptionChange.kind=DESCRIPTION_SCOPE_CHANGED与runtimeAssessment=RUNTIME_SEMANTICS_UNKNOWN，支持same numeric20但textual scope移动，禁止输出“新增20%”。"
+    },
+    {
+      "title": "10. Formula classification safety",
+      "content": "当前方向函数只看numericTokens、numericSkeleton和中文字段preference；没有AST/分母/指数/变量domain。未知表达式变化给neutral；assessment不认识unsupported词可能仍confirmed_change。neutral代表已知但没有统一有利方向，不能用来表示未知道底是什么。\n\n| 公理 | 期望 | 当前 | 通过 |\n| --- | --- | --- | --- |\n| damageUp 100→120 | buff | buff ['提升 20（20%）'] | True |\n| damageDown 120→100 | nerf | nerf ['降低 20（16.7%）'] | True |\n| cooldown 5→6 | nerf | nerf ['延长 1（20%）'] | True |\n| interval 1.0→1.2 | nerf | nerf ['延长 0.2（20%）'] | True |\n| armorReduction 20%→30% | buff | buff ['增加 10 个百分点'] | True |\n| division x/2→x/3 | nerf | buff ['提升 1（50%）'] | False |\n| unknownFormula unknownExpressionA→unknownExpressionB | needs_review | neutral [] | False |\n\n推荐安全策略：scalar字段使用显式fieldSemantic（damageToEnemy、cooldown、attackInterval、enemyArmorReduction等）及单位；公式解析AST→绑定变量语义/合法域→证明等价或差值符号→direction。x/2→x/3只在x≥0时弱下降、x>0时严格下降；为0时无实伤差。条件分支、随机分布、非单调/域未知均needs_review。数值采样只能帮助诊断，不能代替证明；公式变更可confirmed_source_change而runtime_direction unknown。\n\narmorReduction20→30的buff只在确认为减少敌方护甲的正比例字段时成立；持续时间、概率和范围也不天然总是越大越好。新增测试要用英文stable fieldSemantic，不以显示中文字段名含“护甲”推断。"
+    },
+    {
+      "title": "11. Mechanic identity design",
+      "content": "MechanicIdentity=(source-stable entityKey, form, skill, mechanicKind, trigger, targetDomain, condition/qualifier, variant)。FactIdentity=(MechanicIdentity, level, engineField/fieldSemantic, unit, branchPath)。PresentationIdentity=(semanticEventId, projectionType, displayRuleVersion)，不能制造新的gameplay identity。\n\nform/level/trigger/condition不能仅由显示文字猜测；rawcode可作为当图定位，但未来rawcode替换必须由独立源码映射证明，否则identity uncertain，不能按中文名称强行续接。选择器/AST路径同时保留作为证据，不作为唯一长期identity。手工确认与来源定位另有证据identity。\n\n现有PlayerFieldIdentity只有entityId/skillId(s)/fieldId/sources，分类塔有entityId/fieldId，monster主要display key/field。新增运输契约测试必须覆盖worker postMessage→preload IPC→renderer；enumerable:false目前丢失，JSON gold/report同样遗漏。改为可序列化版本化payload后，旧读取器需兼容，这项不是单靠direct service测试可验收。"
+    },
+    {
+      "title": "12. Semantic count redesign",
+      "content": "当前semanticChanges是non-RAW/non-artifact fact changes.length，并不排除technical，也没有机制lineage；rawChangeCount是normalized-derived-artifact叶子，当前UI totalChangeCount是各primary行+supplement，不是玩法机制数。它们不能直接相加或称为唯一游戏改动。\n\n建议并行保留旧指标legacySemanticChanges（gold保持726且不硬编码）与新度量：\n\n| 指标 | 计数单位 | 排除/补充 |\n| --- | --- | --- |\n| rawChangeCount | 原图引擎字段/脚本证据事件 | provenance可另记；现有runtimeRaw计数须标口径 |\n| canonicalFactChangeCount | FactIdentity的typed状态/值变化 | 聚合projection不计新增fact |\n| gameplayMechanicChangeCount | 证据闭环MechanicIdentity的语义事件 | 不同form/level/trigger规则明确；含3等级各变化时不能3+aggregate |\n| presentationRowCount | 实际UI输出行 | 可1行聚合3事实，不能当3+1 gameplay |\n| supplementCount | parser correction/资料补齐事件 | 来源两侧证据闭环；不计buff/nerf |\n| uncertainCount | 待复核canonical/机制事件（固定定义） | 不按多个presentation重复累计 |\n| provenanceChangeCount | source位置/变量/layout/evidence变动 | 保留原始证据，不进入玩法数 |\n\nnew semantic即证据闭环玩家机制事件；source-description-scope-change且runtime unknown单独sourceSemantic/uncertain类，不硬算runtime玩法变化。每个summary应给指标定义/version并可反算到event IDs。不能为了凑726而保留重复或删真变化；新的计数口径若改变，应另行审核映射ledger，旧Known-Good事实内容保持。"
+    },
+    {
+      "title": "13. Coverage regression behavior",
+      "content": "Mammoth本轮源检查：旧完整输出A0M8/A0MA、新输出{}，源码公式仍可读；humanize把未知array替换玩家系数后更低粒度。当前Primary中文玩家系数被needs_review挡住，不能声称它已经被确认成伤害下降；Common Fact仍将值差异放modified/uncertain并纳入semanticChanges，没有显式coverage-regression事件。confirmed20→unsupported20值相同时甚至没有事件。\n\n应新增ComparisonKnowledgeEvent(type=PARSER_COVERAGE_REGRESSION, oldCoverage=interpreted, newCoverage=unsupported/unresolved, ruleId, sourceRegions, retainedOldEvidence, currentRawEvidence, direction=unknown)。它是解释能力变化，不是作者游戏修改；禁止完整公式和fragment正常计算magnitude。源改变和coverage改变可同时存在，分别记录，不简单取消所有来源变化。\n\n失败fallback清单：humanize_formula未知array玩家系数、未知函数“实际计算规则需要进一步确认”；clean_player_text泛ASCII删除；status_for漏认文本；GraphBuilder省略空值；_activated_attack_form空interval按0无效（引擎缺省是否可证明须保留证据）；native/alias defaults应验证继承关系和引擎版本。不是所有fallback都错误，问题在证据不足时是否被当confirmed canonical。"
+    },
+    {
+      "title": "14. Current confirmed bugs",
+      "content": "9类RCA逐项独立核验如下，不复述上轮计数冒充本轮实测：\n\n| RCA | 本轮证据 | 结论/限制 |\n| --- | --- | --- |\n| 01 | 本轮分类器实测FAIL，原图A0WJ /2→/3重新读取确认 | 确认方向错误；不是新版parser混用 |\n| 02 | 当前dedupe源码+三投影构造返回3 | 同机制需要lineage；上一轮最新图3行数未重新跑整pair |\n| 03 | 原图A9IS Cool1/2/3读取1→5；构造3等级+聚合计4 | 源事实3，聚合非第4个；纠正名字：A9IS为切换成长技能，不是A9IF本体冷却 |\n| 04 | 两图weapTp1 hID1/hID5读取missile→msplash；构造raw+semantic计2 | 每form一mechanic，两form保留；引擎字段父子尚缺 |\n| 05 | 真实源两函数hash复核，与旧报告一致；基础IG/IH/IF公式仍在 | 旧完整输出2、新0；仅重命名旧函数也0；LF换行规范化与生产read_text一致 |\n| 06 | 实际skill_source_decisions版本/hash/指纹条件复核 | A06W fail-closed安全，new unresolved不是0；本轮未重跑新图A06W整个派生模块 |\n| 07 | 直接调用现有read_map_info读取原图，旧<E/newDE/版本空 | W3I版本25实际offset12含V901/V902；不采用文件名推版本 |\n| 08 | Common Fact构造同公式仅sourceLine变化→semantic1；adapter稍后局部规范化 | 93/24是上一轮隔离报告数，TEMP已退休，本轮不冒充重新计算24条 |\n| 09 | 当前buildTowerComparisonReport构造CD12→CD14输出等值confirmed行 | 已独立复现，无需UI或改DB |\n\n本轮新发现还包括P0固定公式marker、P0无源约束monster人工覆盖、P1状态-only丢失、P1worker identity丢失、P2构建name顺序依赖。最新V901/V902 whole comparison没有重新生成；该候选不在正式DB，上轮受管TEMP已经清除。本轮从原地图验证关键源字段及实际函数，并用最小真实服务/合成图证明机制。这样能重新核查架构，不能声称重新逐条核算所有93或24。\n\n分级清单（计问题族，不把Giant三行算三个Bug；明确区分已运行反例、真实源码错误、模型风险）：\n\n| ID | 级别 | 验证性质 | 问题 | 证据位置 |\n| --- | --- | --- | --- | --- |\n| P0-01 | P0 | confirmed_contract_failure | 稀疏全局 marker 命中后输出未经闭环的整套固定公式 | tools/verified_tower_damage_text.py:10-39,85-145；tools/build_player_tower_modules.py:3045-3059 |\n| P0-02 | P0 | confirmed_contract_failure | 怪物人工确认只绑定 rawcode，压过当前地图推导 | tools/build_monster_repository.py:28-38,1658-1685,1841-1891 |\n| P0-03 | P0 | structural_risk_with_contract_evidence | 完整度只覆盖已提取工件，地图未提取变化可完全漏报 | tools/build_common_fact_layer.py:313-354,647,1021,1449,1574；tools/analyze_w3x.py:779-791 |\n| P1-01 | P1 | confirmed | 公式分母方向判反 | src/modules/comparison/utils/change-magnitude.ts:12-139 |\n| P1-02 | P1 | confirmed_contract_failure | 机制投影、等级聚合和引擎映射重复计数 | src/modules/comparison/utils/comparison-change-deduplication.ts:8-49；tools/build_common_fact_layer.py:809-854；src/modules/comparison/services/common-fact-comparison-service.ts:338-403 |\n| P1-03 | P1 | confirmed | 解析覆盖退化没有专用事件，值相同时退化完全漏报 | tools/mammoth_damage_text.py:8-20；src/modules/comparison/services/common-fact-comparison-service.ts:71-77,208-235,313-320 |\n| P1-04 | P1 | confirmed_contract_failure | 缺失、空容器、未知文案混用，补录与真新增不能由源证据区分 | tools/build_common_fact_layer.py:239-250,510-512；src/modules/comparison/utils/change-assessment.ts:3-14；src/shared/types/common-fact-layer.ts:1-6 |\n| P1-05 | P1 | structural_risk_with_contract_evidence | 快照新鲜度身份不完整 | tools/parse_registered_map.py:901-919；src/modules/comparison/services/comparison-service.ts:345-347,438-446；src/modules/maps/utils/parser-compatibility.ts:4-8 |\n| P1-06 | P1 | confirmed_contract_failure | 稳定 identity 在真实线程传输契约中丢失 | src/modules/comparison/services/tower-comparison-service.ts:129-135；src/modules/comparison/services/classified-tower-comparison-service.ts:33-39；src/electron/comparison-worker.ts:41 |\n| P1-07 | P1 | confirmed_source_reproduction | W3I 元数据起始偏移错误 | tools/import_map_version.py:134-181；tools/parse_registered_map.py:1066-1080,1124 |\n| P1-08 | P1 | model_gap | 说明作用范围变化与运行时未知缺少双轴状态 | src/modules/comparison/types/comparison.ts:8-34；src/shared/types/common-fact-layer.ts:1-6 |\n| P2-01 | P2 | confirmed_contract_failure_prior_pair_count_not_rerun | 来源漂移及 technical 字段污染 semanticChanges | src/modules/comparison/services/common-fact-comparison-service.ts:338-346,403；src/modules/comparison/services/common-fact-domain-adapter.ts:230-249,613-618 |\n| P2-02 | P2 | confirmed_contract_failure | 清洗吞真实业务token，生成相等展示伪行 | src/modules/comparison/services/tower-comparison-service.ts:308-329,522-544；tools/build_player_tower_modules.py:165-217 |\n| P2-03 | P2 | confirmed_real_artifact_order_failure | canonical 名称选择依赖领域装载顺序 | tools/build_common_fact_layer.py:450-469 |\n| P3-01 | P3 | test_design_gap | 现有 Gate 证明一致性，未证明原图业务真值 | scripts/analysis/comparison-final-accuracy-gate.ts:137-263；docs/comparison-final-accuracy-gate.md |\n| P3-02 | P3 | maintainability_risk | 规则分散、显式语义版本与证明范围欠缺 | tools/verified_tower_damage_text.py；tools/skill_source_decisions.py；tools/build_monster_repository.py；tools/build_pet_repository.py |\n\nP0-03是有已运行遗漏反例支持的结构风险，非宣称当前所有版本已有多少漏报；P0-01/P0-02是函数契约反例，不能误写成已经证明最新游戏运行结果错误。详证保存在JSON findings及diagnostics。"
+    },
+    {
+      "title": "15. Current structural risks",
+      "content": "最危险三项：\n\n1. **已提取工件闭环冒充原图完整闭环**：未识别的JASS/helper/实体事实不进入coverage分母，complete也可能漏真变化。\n2. **人工/审核解释混入source事实且适用范围不统一**：A06W有指纹保护，怪物表仅rawcode；固定formula文案又不验证全部数字与条件。\n3. **缺少typed knowledge、公式证明和lineage**：missing/parse loss、方向、投影与原始语义数被同一字符串通道处理，内部对称仍可自信错误。\n\nSnapshot freshness、身份运输和canonical首写name将上述风险放大。Known-Good447历史通过不是任意未来地图真值证明；62本轮专项通过也不消除新公理失败。原图SHA匹配只证明绑定对了源，不证明全部值从源正确导出。"
+    },
+    {
+      "title": "16. Future-map robustness risks",
+      "content": "**Future Unknown Map Robustness：LOW；Comparison Reliability：LOW。** 支持已知scalar/domain不等于任意编译输出可正确解释。\n\n| 作者改动 | 当前风险 | 未来契约 |\n| --- | --- | --- |\n| 函数/局部变量改名 | mammoth SHA、BbV/BUw/Jv/Ju/Gq等门槛失败；来源noise | AST alpha-normalize保留系统函数/变量类型/数据依赖；不证明时unsupported |\n| 函数重排/脚本位置 | SHA和provenance漂移；固定marker偶合 | raw保留、canonical排位置noise，selector可追溯 |\n| 拆分/合并/helper | 局部regex和函数窗口缺调用依赖 | 有界调用图和返回值/副作用分析；未闭环coverage gap |\n| 换rawcode/名字 | 静态spec/manual/binding失配或误套 | 当前源定位与稳定语义身份分离；映射未知需审核 |\n| 改描述位置 | 20%仍在但语境变，不能新增/无变二选一 | source scope与runtime proof双轴 |\n| 改SLK/对象表达 | 基础defaults/w3a继承可能误解释missing | 源presence/default继承/engine锁版本 |\n| 修改结构/编译输出 | 函数hash或语法pattern不认；可能回退碎片 | coverage diff显性、raw source region兜底、绝不自信解释 |\n| 新机制/随机池分支 | 已提取图不一定枚举新对象/条件 | unknown content registry+全源区域coverage，业务不支持明确报告 |\n\n稳健性的目标不是“任何未来地图自动给buff/nerf”；是已证明才给结论，未知和覆盖下降真实可见。避免把误解释比unsupported更完整地呈现。"
+    },
+    {
+      "title": "17. Contract test plan",
+      "content": "已实际运行：fresh/sequence/cache/source读取纯度诊断、两图各两次canonical建图、V901反转领域建图、direct原图W3I/JASS/SLK/TXT读取、函数重命名、公理调用当前分类器/Common Fact/Tower service、structuredClone传输、rawcode人工覆盖。另执行6组现有Vitest文件 **62/62 PASS**，不是完整447测试重跑。\n\n公理验收矩阵：\n\n| 契约 | 实测 | 下一阶段验收 |\n| --- | --- | --- |\n| damage100→120 /120→100 | buff/nerf PASS | typed enemy-damage，两方向old/new逆转 |\n| cooldown5→6 /interval1→1.2 | nerf PASS | scalar单位与未知状态不可混 |\n| 敌方armorReduction20→30 | 中文heuristic buff，条件样例PASS | fieldSemantic+actor/target证明 |\n| x/2→x/3 | buff50% FAIL | AST证明后nerf33.3%，域未知needs_review |\n| unknownExpressionA→B | neutral但assessment confirmed FAIL | source changed + runtime direction unknown/needs_review |\n| missing→20，old source也有20 | Primary supplement；CF added confirmed，无source判别 | PARSER_CORRECTION；原源presence proof |\n| missing→20，old source无20 | 和上一例同snapshot输出，无法区分 | 双图源闭环后GAMEPLAY_ADDITION |\n| missile→msplash+single→splash | CF semantic2 FAIL | 每form 1mechanic+raw证据 |\n| Cool1–3+aggregate | CF semantic4 FAIL | 3 canonical变化，presentation可1行 |\n| old0/newmissing | Primary needs_review PASS；CF removed confirmed FAIL | knowledge loss，不判0游戏删除 |\n| complete formula→unsupported | 仅modified uncertain，无专用事件FAIL | coverage regression，禁止正常公式比幅度 |\n| confirmed20→unsupported20 | 0条事件 FAIL | 值相同也发knowledge/coverage事件 |\n| sourceLine变化同公式 | semantic1 FAIL | provenance1 semantic0 |\n| CD12→14展示 | 等文本confirmed modified FAIL | 保留数值或源变化链接；no-op展示保护 |\n| identity worker transport | structuredClone丢identity FAIL | 后台真实worker→renderer字段完整 |\n| 同源不同领域装载顺序 | 一个A0A9 entity name不同 FAIL | canonical字节/结构等价，展示首名不能改身份 |\n| 稀疏marker/已知rawcode新执行链 | 输出未经证明公式/人工覆盖 FAIL | 缺proof只能unsupported，stale人工待重新确认 |\n\n这些是诊断式公理检查：FAIL按产品期望对照当前实际输出，不伪装成新的正式测试已PASS。未来落为持久独立fixtures，原始source存在性、引擎defaults、公式变量域、角色/触发/target/form/level同样构造，不能只靠历史导出expected。JSON保留临时诊断源码与结果以复现，正式src/tests未添加改动。"
+    },
+    {
+      "title": "18. Migration plan",
+      "content": "分阶段、双轨、可回滚：先冻结当前source和Known-Good事实集合；新identity/schema/type/lineage以旁路schemaV2实验输出，legacy仍可读；当前正式DB不批量更新。手工决策从actual source值中分离overlay并保留原报告证据；UNKNOWN/unsupported迁移从原源规则和现有review标记判定，不能对所有旧中文字符串自动确认。\n\n旧parser51/52资料缺全identity标legacy_unverified；只重解释当前参与版本失效侧。规则升级优先受管TEMP，从原源重新提取并对照，列 source change / parser correction / coverage change / manual decision / presentation drift 的迁移ledger。不要用新图结果反填旧图，不因为旧snapshot缺值就声明作者新增。\n\n四层lineage成熟后再新增mechanic计数；保留legacyMetric并将口径变更逐条说明。人工审核后才能采用新gold及发布工件；本轮不触发迁移、不写正式数据库、不改旧Known-Good文件。实验规则任何P0不允许自动发布。"
+    },
+    {
+      "title": "19. Regression plan",
+      "content": "本轮已重新调用V8.8.2→V9.0.1，legacy semanticChanges=726；完整输出在同固定输入的重复、缓存和干扰读取后相同。此前17/17 adjacent、2/2 cross、forward/reverse不对称0、identity缺失0、447历史测试只引用现存报告，不冒称本轮重新运行所有这些。\n\n下一阶段每次真实补丁前后运行：17个adjacent正反向、至少2cross正反向、Known-Good字段身份/old/new/certainty/classification事件集合逐项差分、legacy726、worker transport、mechanic/projection重复、缺失identity、数据supplement原源验证、representation/provenance-only噪音、公式域与未知状态、coverage退化、DB/sourceSHA。符号逆转不替代真实公式方向公理；列表顺序及序列化契约也单独测试。\n\nV901→V902登记为gold candidate（现阶段未进入正式DB）：A0WJ伤害/2→/3、A9IS Cool1–3、hID1/hID5 weapon、Ghost/Giant间隔、CorrosionRain cooldown等采用原源证据；IceBreath runtime scope及A06W成本仍待复核；Mammoth是解释覆盖下降候选而非已证实玩法下降。新增gold只收已闭环事实，绝不把当前UI整页结果复制为expected。\n\n新mechanic计数不要求等于legacy726；必须建立审核映射，不能为不变总数硬保重复或隐藏真变。受影响真实事实应逐项人工验收，已知良好未受影响事实必须精确保持。"
+    },
+    {
+      "title": "20. Recommended fix order",
+      "content": "**第一阶段建议：止住自信误判，并补齐可观察性和契约；先不大拆parser。**\n\n1. 将本轮失败公理固定成独立source-backed tests；增加真正worker传输验收与静态规则proof测试。\n2. Formula direction fail-closed：无AST/变量语义证明复杂表达式不出buff/nerf；unknown direction与neutral分开。覆盖退化、状态变化、source correction独立knowledge事件。\n3. 限定monster人工确认到source/implementation证据；失配只pending，保留旧上下文；固定公式marker未闭环不得输出confirmed完整文案。\n4. identity可序列化，补足cache身份；修W3I结构解析与版本字段状态，减少错误身份被ready接受。\n5. Canonical规范化与lineage小范围落在A9IS等级、IceDragon形态、Giant投影；旧计数保留，新计数旁路，不按数值骨架合并不同机制。provenance-only与等文本伪行留raw evidence、退出玩法统计。\n6. 第二阶段才做更深parser AST/依赖图、全原始区域coverage、规则注册及未知地图鲁棒性；受管TEMP验证后按审批发布。\n\n预计风险MEDIUM到HIGH：第一阶段fail-closed会增加needs_review，人工范围收紧会使旧确认变pending；lineage/计数口径及native默认影响大量历史事实，不可一锅修。优先新增独立事件与旁路指标，保持可读兼容和正式数据不变。仅减少审核数/追平726不是成功标准。\n\n本轮边界：无实验性业务补丁，未修改src/scripts/tools/config/package文件；仅两份本报告+本轮受管TEMP/生命周期记录，未build、未完整测试、未完整解析、未UI操作、未发布、未commit/push。正式DB与两图源SHA前后相同；已有工作区修改及未跟踪资料原样保留。临时脚本/SLK副本/结果在报告保存后仅通过生命周期结束本轮TEMP，未治理或删除历史.packaging。\n\n待用户审核本报告后再实施。"
+    }
+  ],
+  "fragilityInventory": [
+    {
+      "path": "tools/analyze_w3x.py",
+      "line": 783,
+      "categories": [
+        "name_gate"
+      ],
+      "text": "if not block or not block[0].startswith(\"function BbV \"):"
+    },
+    {
+      "path": "tools/build_monster_repository.py",
+      "line": 28,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "MANUAL_CAPTURE_CONFIRMATIONS = {\"nder\", \"e004\", \"enec\", \"nalb\"}"
+    },
+    {
+      "path": "tools/build_monster_repository.py",
+      "line": 29,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "MANUAL_BASIC_ATTACK_CONFIRMATIONS = {"
+    },
+    {
+      "path": "tools/build_monster_repository.py",
+      "line": 173,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "NATIVE_ALIAS_DEFAULTS = {\"Aihn\": {\"code\": \"AInv\", \"DataC1\": \"0\"}}"
+    },
+    {
+      "path": "tools/build_monster_repository.py",
+      "line": 985,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "alias_defaults = NATIVE_ALIAS_DEFAULTS.get(ability_id, {})"
+    },
+    {
+      "path": "tools/build_monster_repository.py",
+      "line": 1667,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "if unit_id in MANUAL_CAPTURE_CONFIRMATIONS:"
+    },
+    {
+      "path": "tools/build_monster_repository.py",
+      "line": 1865,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "confirmed_status = MANUAL_BASIC_ATTACK_CONFIRMATIONS.get(unit_id)"
+    },
+    {
+      "path": "tools/build_pet_repository.py",
+      "line": 48,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "PET_SPECS = ("
+    },
+    {
+      "path": "tools/build_pet_repository.py",
+      "line": 64,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "PET_SPEC_BY_ID = {spec.unit_id: spec for spec in PET_SPECS}"
+    },
+    {
+      "path": "tools/build_pet_repository.py",
+      "line": 80,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "PET_TOWER_LINK_SPECS: dict[str, tuple[PetTowerLinkSpec, ...]] = {"
+    },
+    {
+      "path": "tools/build_pet_repository.py",
+      "line": 621,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "link_specs = PET_TOWER_LINK_SPECS.get(spec.unit_id, ())"
+    },
+    {
+      "path": "tools/build_pet_repository.py",
+      "line": 1144,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "for order, spec in enumerate(PET_SPECS, start=1):"
+    },
+    {
+      "path": "tools/build_pet_repository.py",
+      "line": 1159,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "expected_link_count = len(PET_TOWER_LINK_SPECS.get(spec.unit_id, ()))"
+    },
+    {
+      "path": "tools/build_player_tower_modules.py",
+      "line": 39,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "PLAYER_BASE_ABILITY_DEFAULTS: dict[str, dict[str, str]] = {"
+    },
+    {
+      "path": "tools/build_player_tower_modules.py",
+      "line": 56,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "SCRIPT_EVIDENCE_LINKS = {"
+    },
+    {
+      "path": "tools/build_player_tower_modules.py",
+      "line": 3996,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "inherited = deepcopy(PLAYER_BASE_ABILITY_DEFAULTS.get(base_code, {}))"
+    },
+    {
+      "path": "tools/build_player_tower_modules.py",
+      "line": 4380,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "for linked_id in SCRIPT_EVIDENCE_LINKS.get(source_id, ()):"
+    },
+    {
+      "path": "tools/extract_hero_skill_panels.py",
+      "line": 1411,
+      "categories": [
+        "name_gate"
+      ],
+      "text": "rows = function_rows(script_text, \"BUw\") or line_rows(script_text)"
+    },
+    {
+      "path": "tools/extract_hero_skill_panels.py",
+      "line": 1443,
+      "categories": [
+        "name_gate"
+      ],
+      "text": "rows = function_rows(script_text, \"BUw\") or line_rows(script_text)"
+    },
+    {
+      "path": "tools/extract_tower_mechanisms.py",
+      "line": 34,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "KNOWN_HIDDEN_MECHANISMS = ["
+    },
+    {
+      "path": "tools/extract_tower_mechanisms.py",
+      "line": 364,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "return [item for item in KNOWN_HIDDEN_MECHANISMS if item[\"tower_id\"] == tower_id]"
+    },
+    {
+      "path": "tools/import_map_version.py",
+      "line": 1380,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "CONFIRMED_DIRECT_HERO_TOWERS = ("
+    },
+    {
+      "path": "tools/import_map_version.py",
+      "line": 1403,
+      "categories": [
+        "static_spec"
+      ],
+      "text": "for confirmed in CONFIRMED_DIRECT_HERO_TOWERS:"
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 3,
+      "categories": [
+        "fingerprint_gate"
+      ],
+      "text": "REVIEWED_MAP_HASHES = frozenset({"
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 4,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 5,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 6,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 7,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 8,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 9,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 10,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 11,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 12,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 13,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 14,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 15,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 16,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 17,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 18,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 19,
+      "categories": [
+        "hash_literal"
+      ],
+      "text": "\"395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c\","
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 21,
+      "categories": [
+        "hash_literal",
+        "fingerprint_gate"
+      ],
+      "text": "LATEST_CONFIRMED_MAP = \"395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c\""
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 22,
+      "categories": [
+        "hash_literal",
+        "fingerprint_gate"
+      ],
+      "text": "GROUP_ATTACK_SCRIPT_FINGERPRINT = \"1be84e26b9548989213cf6e26068e619b0847d05ae60f69a4c472da852fdabc3\""
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 23,
+      "categories": [
+        "hash_literal",
+        "fingerprint_gate"
+      ],
+      "text": "THUNDER_CLAP_SCRIPT_FINGERPRINT = \"3dcd3f99fdffe54e99c6c1123e72ba86b2b8259b31d5b0df22340ffd5a394340\""
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 60,
+      "categories": [
+        "fingerprint_gate"
+      ],
+      "text": "map_sha256 in REVIEWED_MAP_HASHES"
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 61,
+      "categories": [
+        "fingerprint_gate"
+      ],
+      "text": "or script_fingerprint == GROUP_ATTACK_SCRIPT_FINGERPRINT"
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 83,
+      "categories": [
+        "fingerprint_gate"
+      ],
+      "text": "map_sha256 == LATEST_CONFIRMED_MAP"
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "line": 86,
+      "categories": [
+        "fingerprint_gate"
+      ],
+      "text": "and script_fingerprint == THUNDER_CLAP_SCRIPT_FINGERPRINT"
+    },
+    {
+      "path": "tools/verified_tower_damage_text.py",
+      "line": 24,
+      "categories": [
+        "name_gate"
+      ],
+      "text": "if _has(source, '$6E303634', 'GetHeroStatBJ(bj_HEROSTAT_AGI', '*120)', 'I2R(Jv*50)'):"
+    },
+    {
+      "path": "tools/verified_tower_damage_text.py",
+      "line": 31,
+      "categories": [
+        "name_gate"
+      ],
+      "text": "if _has(source, '$6E303635', 'GetHeroStatBJ(bj_HEROSTAT_INT', '*150)', 'I2R(Ju*50)'):"
+    },
+    {
+      "path": "tools/verified_tower_damage_text.py",
+      "line": 92,
+      "categories": [
+        "name_gate"
+      ],
+      "text": "if _has(source, '$41304B51', '/50*', '*120)', 'set HQ['):"
+    }
+  ],
+  "diagnostics": {
+    "sequence": {
+      "mode": "sequence",
+      "maps": [
+        {
+          "version": "V8.8.2",
+          "id": "017fa366-23ee-4d51-9cfd-d238667d3cf1",
+          "sourceSha": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689"
+        },
+        {
+          "version": "V9.0.1",
+          "id": "34705375-2984-4b48-a679-6a3158532461",
+          "sourceSha": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938"
+        },
+        {
+          "version": "V8.8.1",
+          "id": "7961faf2-4336-4922-8a3f-540e8a8e1e68",
+          "sourceSha": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c"
+        }
+      ],
+      "checks": [
+        {
+          "id": "orderAB",
+          "pass": true
+        },
+        {
+          "id": "evidenceReads",
+          "pass": true
+        },
+        {
+          "id": "coldWarm",
+          "pass": true
+        }
+      ],
+      "firstAB": {
+        "full": "be3bdc2a28607b90b02637410fff24237e859622ad81fbe272f7abfa35f7b34c",
+        "core": "2c155fd57be30cd678af012b488de3e937abbfd26b54f7ab034a845604757f55",
+        "semanticChanges": 726,
+        "announcementHash": "fa853b09cdc705bae0f427b35dab5670812fc4f6f60cc8f9b7d92ecdcd2ac3c6"
+      },
+      "afterAB_BC": {
+        "full": "eb61853a2dbddfb7a322f0530d46f6fa58b28a97a42d82ae60367b595b326f92",
+        "core": "fbed3260dabb3a627e6eb1f69cb25cda12da2a564898648b0bb6eb85a40325da",
+        "semanticChanges": 1026,
+        "announcementHash": "458f37ff596a849979e475054b711c04e3b7446fb40a236c4e00fe452faeaa1a"
+      },
+      "afterBC_AB": {
+        "full": "be3bdc2a28607b90b02637410fff24237e859622ad81fbe272f7abfa35f7b34c",
+        "core": "2c155fd57be30cd678af012b488de3e937abbfd26b54f7ab034a845604757f55",
+        "semanticChanges": 726,
+        "announcementHash": "fa853b09cdc705bae0f427b35dab5670812fc4f6f60cc8f9b7d92ecdcd2ac3c6"
+      },
+      "readEvidenceHashes": [
+        {
+          "path": "tools/skill_source_decisions.py",
+          "sha": "89ac834051ea60af0c8ce6d8b05e0dd3af027b2d989a31d6763f08acf5186873"
+        },
+        {
+          "path": "docs/latest-map-comparison-root-cause-audit.json",
+          "sha": "389a60e937f8f567c6d9ac3c830745dcac762b90c6c870d9c7b340108d79f7d3"
+        },
+        {
+          "path": "docs/comparison-final-accuracy-gate.md",
+          "sha": "d7fbe7ab049d3ed903aab5c8c54eebdb1e9aef7c75a4f47b6b2085b784a6bf9e"
+        }
+      ],
+      "afterEvidence_AB": {
+        "full": "be3bdc2a28607b90b02637410fff24237e859622ad81fbe272f7abfa35f7b34c",
+        "core": "2c155fd57be30cd678af012b488de3e937abbfd26b54f7ab034a845604757f55",
+        "semanticChanges": 726,
+        "announcementHash": "fa853b09cdc705bae0f427b35dab5670812fc4f6f60cc8f9b7d92ecdcd2ac3c6"
+      },
+      "coldAB": {
+        "full": "be3bdc2a28607b90b02637410fff24237e859622ad81fbe272f7abfa35f7b34c",
+        "core": "2c155fd57be30cd678af012b488de3e937abbfd26b54f7ab034a845604757f55",
+        "semanticChanges": 726,
+        "announcementHash": "fa853b09cdc705bae0f427b35dab5670812fc4f6f60cc8f9b7d92ecdcd2ac3c6"
+      },
+      "warmAB": {
+        "full": "be3bdc2a28607b90b02637410fff24237e859622ad81fbe272f7abfa35f7b34c",
+        "core": "2c155fd57be30cd678af012b488de3e937abbfd26b54f7ab034a845604757f55",
+        "semanticChanges": 726,
+        "announcementHash": "fa853b09cdc705bae0f427b35dab5670812fc4f6f60cc8f9b7d92ecdcd2ac3c6"
+      },
+      "withoutThirdA_BC": {
+        "full": "eb61853a2dbddfb7a322f0530d46f6fa58b28a97a42d82ae60367b595b326f92",
+        "core": "fbed3260dabb3a627e6eb1f69cb25cda12da2a564898648b0bb6eb85a40325da",
+        "semanticChanges": 1026,
+        "announcementHash": "458f37ff596a849979e475054b711c04e3b7446fb40a236c4e00fe452faeaa1a"
+      },
+      "withThirdA_CB": {
+        "full": "49f3fb35ba8f79aa88449c120ec7f94413f7eab2418d1e90f1095c748f854850",
+        "core": "9e02367c9a58fee6b3c56de8ff2f72578f4c0f6fe93bedc930646f8ef2632096",
+        "semanticChanges": 1026,
+        "announcementHash": "98a96bcedf72f31bd0b47143e97b420cd82eeed456a9042648ea89b022a76ea5"
+      },
+      "withoutThirdA_CB": {
+        "full": "406a135e2d504c8dd69053b3001ec141b2f1152993bd34ea1e139cc44b08f2ca",
+        "core": "9e02367c9a58fee6b3c56de8ff2f72578f4c0f6fe93bedc930646f8ef2632096",
+        "semanticChanges": 1026,
+        "announcementHash": "a43bd77d7f18e9f14e722a10680625a0bd689857d4b6a65f6b7d4b42bece4865"
+      },
+      "thirdMap": {
+        "coreEqual": true,
+        "fullEqual": false
+      },
+      "snapshotManifests": [
+        {
+          "version": "V8.8.2",
+          "manifest": {
+            "schemaVersion": 1,
+            "profileSchemaVersion": 4,
+            "parserVersion": "52",
+            "mapId": "017fa366-23ee-4d51-9cfd-d238667d3cf1",
+            "mapSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+            "sourceFile": "qcloud_20195651.w3x",
+            "parsedAt": "2026-09-20T08:29:50+00:00",
+            "status": "ready",
+            "counts": {
+              "heroTowers": 35,
+              "growthTowers": 17,
+              "classifiedTowers": 51,
+              "skills": 274,
+              "monsters": 207,
+              "waves": 48,
+              "announcementEntries": 6,
+              "commonFactEntities": 2788,
+              "commonFactRelations": 3473,
+              "commonFacts": 268822
+            },
+            "completeness": {
+              "towerInventory": true,
+              "skillText": true,
+              "skillValues": true,
+              "monsterData": true,
+              "factCoverage": true
+            },
+            "review": {
+              "potentialTowerCount": 0,
+              "unresolvedMonsterCount": 0,
+              "unresolvedAbilityCount": 0
+            },
+            "commonFactBuilderVersion": "9",
+            "mapVersion": "V8.8.2"
+          },
+          "commonManifest": {
+            "schemaVersion": 1,
+            "identityVersion": 1,
+            "builderVersion": "9",
+            "mapSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+            "graphFile": "common_fact_layer.json.gz",
+            "graphEncoding": "gzip+json",
+            "graphSha256": "0f9bf2f3ef6cba3e1df1c807c32251f4f7214ef902d8e51de43c70adf553e612",
+            "archiveSha256": "e63a7c4250207f142f455a920cb90df5ab5e73066c0a70dae97766187767f1cd",
+            "sourceCoverageComplete": true,
+            "semanticCoverageStatus": "diff_ready",
+            "counts": {
+              "sourceArtifacts": 106,
+              "entities": 2788,
+              "relations": 3473,
+              "facts": 268822,
+              "comparableFacts": 259719,
+              "rawCoverageFacts": 182412
+            },
+            "factStatusCounts": {
+              "confirmed": 261654,
+              "inferred": 1046,
+              "conflicting": 10,
+              "unresolved": 6112,
+              "unsupported": 0
+            },
+            "issues": []
+          }
+        },
+        {
+          "version": "V9.0.1",
+          "manifest": {
+            "schemaVersion": 1,
+            "profileSchemaVersion": 4,
+            "parserVersion": "52",
+            "mapId": "34705375-2984-4b48-a679-6a3158532461",
+            "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "sourceFile": "qcloud_20196412.w3x",
+            "parsedAt": "2026-09-20T13:09:24+00:00",
+            "status": "ready",
+            "counts": {
+              "heroTowers": 35,
+              "growthTowers": 18,
+              "classifiedTowers": 51,
+              "skills": 281,
+              "monsters": 207,
+              "waves": 48,
+              "announcementEntries": 5,
+              "commonFactEntities": 2844,
+              "commonFactRelations": 3528,
+              "commonFacts": 272816
+            },
+            "completeness": {
+              "towerInventory": true,
+              "skillText": true,
+              "skillValues": true,
+              "monsterData": true,
+              "factCoverage": true
+            },
+            "review": {
+              "potentialTowerCount": 0,
+              "unresolvedMonsterCount": 0,
+              "unresolvedAbilityCount": 0
+            },
+            "commonFactBuilderVersion": "9",
+            "mapVersion": "V9.0.1"
+          },
+          "commonManifest": {
+            "schemaVersion": 1,
+            "identityVersion": 1,
+            "builderVersion": "9",
+            "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "graphFile": "common_fact_layer.json.gz",
+            "graphEncoding": "gzip+json",
+            "graphSha256": "991ee86021ccce394b3f021e062ce0de5e86bc35788cba68ea4837a972234216",
+            "archiveSha256": "76460f085b7d94e1a01e1bfe038abd8e25ef2feff39447ac843363665617d2a1",
+            "sourceCoverageComplete": true,
+            "semanticCoverageStatus": "diff_ready",
+            "counts": {
+              "sourceArtifacts": 107,
+              "entities": 2844,
+              "relations": 3528,
+              "facts": 272816,
+              "comparableFacts": 263505,
+              "rawCoverageFacts": 185549
+            },
+            "factStatusCounts": {
+              "confirmed": 265469,
+              "inferred": 1053,
+              "conflicting": 10,
+              "unresolved": 6284,
+              "unsupported": 0
+            },
+            "issues": []
+          }
+        },
+        {
+          "version": "V8.8.1",
+          "manifest": {
+            "schemaVersion": 1,
+            "profileSchemaVersion": 4,
+            "parserVersion": "52",
+            "mapId": "7961faf2-4336-4922-8a3f-540e8a8e1e68",
+            "mapSha256": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+            "sourceFile": "qcloud_20195402.w3x",
+            "parsedAt": "2026-09-20T08:28:00+00:00",
+            "status": "ready",
+            "counts": {
+              "heroTowers": 35,
+              "growthTowers": 17,
+              "classifiedTowers": 51,
+              "skills": 274,
+              "monsters": 208,
+              "waves": 48,
+              "announcementEntries": 6,
+              "commonFactEntities": 2791,
+              "commonFactRelations": 3479,
+              "commonFacts": 268925
+            },
+            "completeness": {
+              "towerInventory": true,
+              "skillText": true,
+              "skillValues": true,
+              "monsterData": true,
+              "factCoverage": true
+            },
+            "review": {
+              "potentialTowerCount": 0,
+              "unresolvedMonsterCount": 0,
+              "unresolvedAbilityCount": 0
+            },
+            "commonFactBuilderVersion": "9",
+            "mapVersion": "V8.8.1"
+          },
+          "commonManifest": {
+            "schemaVersion": 1,
+            "identityVersion": 1,
+            "builderVersion": "9",
+            "mapSha256": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+            "graphFile": "common_fact_layer.json.gz",
+            "graphEncoding": "gzip+json",
+            "graphSha256": "e2cf2315b4c47d851e98eb45a2dbf94b1c2a1c4a2121cffd7763d280e5f531e9",
+            "archiveSha256": "31e3119091df1529ce6d610efe3c2bc5f79122e5768d6f9fd7dc8d8b55d242c9",
+            "sourceCoverageComplete": true,
+            "semanticCoverageStatus": "diff_ready",
+            "counts": {
+              "sourceArtifacts": 106,
+              "entities": 2791,
+              "relations": 3479,
+              "facts": 268925,
+              "comparableFacts": 259822,
+              "rawCoverageFacts": 182307
+            },
+            "factStatusCounts": {
+              "confirmed": 261757,
+              "inferred": 1046,
+              "conflicting": 10,
+              "unresolved": 6112,
+              "unsupported": 0
+            },
+            "issues": []
+          }
+        }
+      ],
+      "formulaContracts": [
+        {
+          "id": "damageUp",
+          "old": "100",
+          "new": "120",
+          "expected": "buff",
+          "actual": "buff",
+          "magnitude": [
+            "提升 20（20%）"
+          ],
+          "pass": true
+        },
+        {
+          "id": "damageDown",
+          "old": "120",
+          "new": "100",
+          "expected": "nerf",
+          "actual": "nerf",
+          "magnitude": [
+            "降低 20（16.7%）"
+          ],
+          "pass": true
+        },
+        {
+          "id": "cooldown",
+          "old": "5",
+          "new": "6",
+          "expected": "nerf",
+          "actual": "nerf",
+          "magnitude": [
+            "延长 1（20%）"
+          ],
+          "pass": true
+        },
+        {
+          "id": "interval",
+          "old": "1.0",
+          "new": "1.2",
+          "expected": "nerf",
+          "actual": "nerf",
+          "magnitude": [
+            "延长 0.2（20%）"
+          ],
+          "pass": true
+        },
+        {
+          "id": "armorReduction",
+          "old": "20%",
+          "new": "30%",
+          "expected": "buff",
+          "actual": "buff",
+          "magnitude": [
+            "增加 10 个百分点"
+          ],
+          "pass": true
+        },
+        {
+          "id": "division",
+          "old": "x/2",
+          "new": "x/3",
+          "expected": "nerf",
+          "actual": "buff",
+          "magnitude": [
+            "提升 1（50%）"
+          ],
+          "pass": false
+        },
+        {
+          "id": "unknownFormula",
+          "old": "unknownExpressionA",
+          "new": "unknownExpressionB",
+          "expected": "needs_review",
+          "actual": "neutral",
+          "magnitude": [],
+          "pass": false
+        }
+      ],
+      "factContracts": {
+        "zeroMissing": {
+          "availability": "complete",
+          "coverageComplete": true,
+          "summary": {
+            "comparableFacts": 1,
+            "added": 0,
+            "removed": 1,
+            "modified": 0,
+            "uncertain": 0,
+            "rawChanges": 0,
+            "semanticChanges": 1,
+            "structureChanges": 0,
+            "changedArtifacts": 0,
+            "unresolvedArtifacts": 0
+          },
+          "changes": [
+            {
+              "factId": "cost",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "cost",
+              "kind": "removed",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": "confirmed",
+              "currentStatus": null,
+              "oldValue": 0,
+              "sourceArtifactIds": []
+            }
+          ],
+          "rawChanges": [],
+          "structureChanges": [],
+          "artifacts": [],
+          "issues": []
+        },
+        "missingTwentyOldSourceHad20": {
+          "availability": "complete",
+          "coverageComplete": true,
+          "summary": {
+            "comparableFacts": 1,
+            "added": 1,
+            "removed": 0,
+            "modified": 0,
+            "uncertain": 0,
+            "rawChanges": 0,
+            "semanticChanges": 1,
+            "structureChanges": 0,
+            "changedArtifacts": 0,
+            "unresolvedArtifacts": 0
+          },
+          "changes": [
+            {
+              "factId": "armor",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "armor",
+              "kind": "added",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": null,
+              "currentStatus": "confirmed",
+              "newValue": 20,
+              "sourceArtifactIds": []
+            }
+          ],
+          "rawChanges": [],
+          "structureChanges": [],
+          "artifacts": [],
+          "issues": []
+        },
+        "missingTwentyTrueSourceAddition": {
+          "availability": "complete",
+          "coverageComplete": true,
+          "summary": {
+            "comparableFacts": 1,
+            "added": 1,
+            "removed": 0,
+            "modified": 0,
+            "uncertain": 0,
+            "rawChanges": 0,
+            "semanticChanges": 1,
+            "structureChanges": 0,
+            "changedArtifacts": 0,
+            "unresolvedArtifacts": 0
+          },
+          "changes": [
+            {
+              "factId": "armor",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "armor",
+              "kind": "added",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": null,
+              "currentStatus": "confirmed",
+              "newValue": 20,
+              "sourceArtifactIds": []
+            }
+          ],
+          "rawChanges": [],
+          "structureChanges": [],
+          "artifacts": [],
+          "issues": []
+        },
+        "formulaUnsupported": {
+          "availability": "complete",
+          "coverageComplete": true,
+          "summary": {
+            "comparableFacts": 1,
+            "added": 0,
+            "removed": 0,
+            "modified": 1,
+            "uncertain": 1,
+            "rawChanges": 0,
+            "semanticChanges": 1,
+            "structureChanges": 0,
+            "changedArtifacts": 0,
+            "unresolvedArtifacts": 0
+          },
+          "changes": [
+            {
+              "factId": "damage",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "damage",
+              "kind": "modified",
+              "certainty": "uncertain",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": "confirmed",
+              "currentStatus": "unsupported",
+              "oldValue": "x*2",
+              "newValue": "玩家系数*2",
+              "sourceArtifactIds": []
+            }
+          ],
+          "rawChanges": [],
+          "structureChanges": [],
+          "artifacts": [],
+          "issues": []
+        },
+        "equalValueStatusLoss": {
+          "availability": "complete",
+          "coverageComplete": true,
+          "summary": {
+            "comparableFacts": 1,
+            "added": 0,
+            "removed": 0,
+            "modified": 0,
+            "uncertain": 0,
+            "rawChanges": 0,
+            "semanticChanges": 0,
+            "structureChanges": 0,
+            "changedArtifacts": 0,
+            "unresolvedArtifacts": 0
+          },
+          "changes": [],
+          "rawChanges": [],
+          "structureChanges": [],
+          "artifacts": [],
+          "issues": []
+        },
+        "nullEmpty": {
+          "availability": "complete",
+          "coverageComplete": true,
+          "summary": {
+            "comparableFacts": 1,
+            "added": 0,
+            "removed": 0,
+            "modified": 1,
+            "uncertain": 0,
+            "rawChanges": 0,
+            "semanticChanges": 1,
+            "structureChanges": 0,
+            "changedArtifacts": 0,
+            "unresolvedArtifacts": 0
+          },
+          "changes": [
+            {
+              "factId": "cost",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "cost",
+              "kind": "modified",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": "confirmed",
+              "currentStatus": "confirmed",
+              "oldValue": null,
+              "newValue": "",
+              "sourceArtifactIds": []
+            }
+          ],
+          "rawChanges": [],
+          "structureChanges": [],
+          "artifacts": [],
+          "issues": []
+        },
+        "projection": {
+          "availability": "complete",
+          "coverageComplete": true,
+          "summary": {
+            "comparableFacts": 2,
+            "added": 0,
+            "removed": 0,
+            "modified": 2,
+            "uncertain": 0,
+            "rawChanges": 0,
+            "semanticChanges": 2,
+            "structureChanges": 0,
+            "changedArtifacts": 0,
+            "unresolvedArtifacts": 0
+          },
+          "changes": [
+            {
+              "factId": "engine.weapon",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "engine.weapon",
+              "kind": "modified",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": "confirmed",
+              "currentStatus": "confirmed",
+              "oldValue": "missile",
+              "newValue": "msplash",
+              "sourceArtifactIds": []
+            },
+            {
+              "factId": "semantic.weapon",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "semantic.weapon",
+              "kind": "modified",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": "confirmed",
+              "currentStatus": "confirmed",
+              "oldValue": "single",
+              "newValue": "splash",
+              "sourceArtifactIds": []
+            }
+          ],
+          "rawChanges": [],
+          "structureChanges": [],
+          "artifacts": [],
+          "issues": []
+        },
+        "levelsAndAggregate": {
+          "availability": "complete",
+          "coverageComplete": true,
+          "summary": {
+            "comparableFacts": 4,
+            "added": 0,
+            "removed": 0,
+            "modified": 4,
+            "uncertain": 0,
+            "rawChanges": 0,
+            "semanticChanges": 4,
+            "structureChanges": 0,
+            "changedArtifacts": 0,
+            "unresolvedArtifacts": 0
+          },
+          "changes": [
+            {
+              "factId": "Cool1",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "Cool1",
+              "kind": "modified",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": "confirmed",
+              "currentStatus": "confirmed",
+              "oldValue": 1,
+              "newValue": 5,
+              "sourceArtifactIds": []
+            },
+            {
+              "factId": "Cool2",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "Cool2",
+              "kind": "modified",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": "confirmed",
+              "currentStatus": "confirmed",
+              "oldValue": 1,
+              "newValue": 5,
+              "sourceArtifactIds": []
+            },
+            {
+              "factId": "Cool3",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "Cool3",
+              "kind": "modified",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": "confirmed",
+              "currentStatus": "confirmed",
+              "oldValue": 1,
+              "newValue": 5,
+              "sourceArtifactIds": []
+            },
+            {
+              "factId": "aggregate",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "aggregate",
+              "kind": "modified",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": "confirmed",
+              "currentStatus": "confirmed",
+              "oldValue": [
+                1,
+                1,
+                1
+              ],
+              "newValue": [
+                5,
+                5,
+                5
+              ],
+              "sourceArtifactIds": []
+            }
+          ],
+          "rawChanges": [],
+          "structureChanges": [],
+          "artifacts": [],
+          "issues": []
+        },
+        "provenance": {
+          "availability": "complete",
+          "coverageComplete": true,
+          "summary": {
+            "comparableFacts": 1,
+            "added": 0,
+            "removed": 0,
+            "modified": 1,
+            "uncertain": 0,
+            "rawChanges": 0,
+            "semanticChanges": 1,
+            "structureChanges": 0,
+            "changedArtifacts": 0,
+            "unresolvedArtifacts": 0
+          },
+          "changes": [
+            {
+              "factId": "ability.monster.scriptDamageEffects",
+              "subjectKind": "entity",
+              "subjectId": "e",
+              "subjectType": "skill",
+              "subjectName": "fixture",
+              "fieldPath": "ability.monster.scriptDamageEffects",
+              "kind": "modified",
+              "certainty": "confirmed",
+              "comparisonClass": "player",
+              "displayPolicy": "summary",
+              "baselineStatus": "confirmed",
+              "currentStatus": "confirmed",
+              "oldValue": {
+                "formula": "x*2",
+                "sourceLine": 1
+              },
+              "newValue": {
+                "formula": "x*2",
+                "sourceLine": 2
+              },
+              "sourceArtifactIds": []
+            }
+          ],
+          "rawChanges": [],
+          "structureChanges": [],
+          "artifacts": [],
+          "issues": []
+        }
+      },
+      "dedup": [
+        {
+          "field": "实际伤害",
+          "oldValue": "敏捷*敏捷/2",
+          "newValue": "敏捷*敏捷/3"
+        },
+        {
+          "field": "实际效果",
+          "oldValue": "敏捷乘敏捷/2",
+          "newValue": "敏捷乘敏捷/3"
+        },
+        {
+          "field": "游戏内中文说明",
+          "oldValue": "造成[敏捷*敏捷/2]伤害",
+          "newValue": "造成[敏捷*敏捷/3]伤害"
+        }
+      ]
+    },
+    "direct": {
+      "mode": "direct",
+      "maps": [
+        {
+          "version": "V8.8.2",
+          "id": "017fa366-23ee-4d51-9cfd-d238667d3cf1",
+          "sourceSha": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689"
+        },
+        {
+          "version": "V9.0.1",
+          "id": "34705375-2984-4b48-a679-6a3158532461",
+          "sourceSha": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938"
+        },
+        {
+          "version": "V8.8.1",
+          "id": "7961faf2-4336-4922-8a3f-540e8a8e1e68",
+          "sourceSha": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c"
+        }
+      ],
+      "checks": [],
+      "directBC": {
+        "full": "eb61853a2dbddfb7a322f0530d46f6fa58b28a97a42d82ae60367b595b326f92",
+        "core": "fbed3260dabb3a627e6eb1f69cb25cda12da2a564898648b0bb6eb85a40325da",
+        "semanticChanges": 1026,
+        "announcementHash": "458f37ff596a849979e475054b711c04e3b7446fb40a236c4e00fe452faeaa1a"
+      }
+    },
+    "source": {
+      "databaseShaBefore": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+      "sources": [
+        {
+          "map": "qcloud_20196412.w3x",
+          "sha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "w3iWords": [
+            25,
+            17724,
+            6052
+          ],
+          "w3iTitleOffset12": "绿色循环圈|cff20c000外传|rV9.0.1",
+          "currentImporter": {
+            "map_title": "<E",
+            "map_author": "",
+            "map_description": "¤\u0017",
+            "map_recommended": "",
+            "detected_version": ""
+          },
+          "mammothResolvedSkills": [
+            "A0M8",
+            "A0MA"
+          ],
+          "renamedResolvedSkills": [],
+          "mammothBaseLines": [
+            "set IG[GetConvertedPlayerId(GetTriggerPlayer())]=I2R(GetHeroStatBJ(bj_HEROSTAT_AGI,GetTriggerUnit(),false)+IF[GetConvertedPlayerId(GetTriggerPlayer())])*150.*I2R(KL[GetConvertedPlayerId(GetTriggerPlayer())])+100.",
+            "set IH[GetConvertedPlayerId(GetTriggerPlayer())]=I2R(GetHeroStatBJ(bj_HEROSTAT_INT,GetTriggerUnit(),false)+IF[GetConvertedPlayerId(GetTriggerPlayer())])*240.*KM[GetConvertedPlayerId(GetTriggerPlayer())]+200.",
+            "set IF[GetConvertedPlayerId(GetTriggerPlayer())]=GetHeroStatBJ(bj_HEROSTAT_STR,GetTriggerUnit(),false)"
+          ],
+          "verifiedResolvedSkills": [
+            "A0JC",
+            "A0JB",
+            "A0JE",
+            "A0NC",
+            "A0O0",
+            "A0QI",
+            "A056",
+            "A03O",
+            "A0CB",
+            "A0KQ",
+            "A06W",
+            "A0B8",
+            "A0BA",
+            "A0BB",
+            "A0C1",
+            "A0CH"
+          ],
+          "abilityEvidence": {
+            "A0WJ": "[A0WJ]\r\nArt=ReplaceableTextures\\CommandButtons\\BTNBearBlink.blp\r\nButtonpos=,2\r\nHotkey=K\r\nName=****----1\r\nTip=|cffffcc00链接巨人|r,|cffffcc00链接巨人|rMax\r\nUbertip=两个巨人会向对方传递链接之力，相遇会造成神圣之光。链接之力路径敌人造成[敏捷*敏捷/2]点穿刺伤害，神圣之光造成[敏捷*敏捷/2]无视护甲穿刺伤害。|n[每相遇12次会释放圣光群],两个巨人会[快速]向对方传递链接之力，相遇会造成神圣之光。链接之力路径敌人造成[敏捷*敏捷/2]点穿刺伤害，神圣之光造成[敏捷*敏捷/2]无视护甲穿刺伤害。|n[每相遇12次会释放圣光群]\r\n\r",
+            "A9IB": "[A9IB]\r\nArt=ReplaceableTextures\\PassiveButtons\\PASBTNFreezingBreath.blp\r\nButtonpos=2,1\r\nName=吐息\r\nResearchArt=ReplaceableTextures\\CommandButtons\\BTNEvasion.blp\r\nResearchbuttonpos=2\r\nResearchhotkey=E\r\nResearchtip=学习闪避(|cffffcc00E|r) - [|cffffcc00等级 %d|r]\r\nResearchubertip=给予一定的概率使得恶魔猎手躲避掉敌人的攻击。|n|n|cffffcc00等级 1|r - 50%的概率躲避掉敌人的攻击。|n|cffffcc00等级 2|r - 0%的概率躲避掉敌人的攻击。|n|cffffcc00等级 3|r - 0%的概率躲避掉敌人的攻击。\r\nTip=吐息|cffffcc00[1级]|r,吐息|cffffcc00[2级]|r,吐息|cffffcc00[3级]|r,吐息|cffffcc00[4级]|r,吐息|cffffcc00[5级]|r,吐息|cffffcc00[6级]|r,吐息|cffffcc00[7级]|r,吐息|cffffcc00[8级]|r,吐息|cffffcc00[9级]|r,吐息|cffffcc00[10级]|r,吐息|cffffcc00[Max]|r\r\nUbertip=召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc001600点魔法伤害|r，冷却5.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲20%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc006400点魔法伤害|r，冷却5.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲20%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc0014400点魔法伤害|r，冷却5.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲20%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc0025600点魔法伤害|r，冷却5.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲20%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc0040000点魔法伤害|r，冷却5.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲20%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc0057600点魔法伤害|r，冷却4.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲30%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc0078400点魔法伤害|r，冷却4.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲30%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc00102400点魔法伤害|r，冷却4.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲30%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc00129600点魔法伤害|r，冷却4.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲30%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc00160000点魔法伤害|r，冷却4秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲40%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc00193600点魔法伤害|r，冷却3秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害，并降低20%移动速度，减少护甲40%。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r\r\n\r",
+            "A9IS": "[A9IS]\r\nArt=ReplaceableTextures\\CommandButtons\\BTNDarkRitual.blp\r\nButtonpos=,1\r\nCasterattach=origin\r\nHotkey=R\r\nName=切换成长技能\r\nOrder=channel\r\nTargetattach=origin\r\nTip=当前成长技能：冰封(|cffffcc00R|r),当前成长技能：吐息(|cffffcc00R|r),当前成长技能：狂龙(|cffffcc00R|r)\r\nUbertip=按冰封→吐息→狂龙的顺序切换当前成长技能。|n击杀敌人获得魔法值，当前技能升至2→7级消耗160点，升至8→10级消耗280点，升至11级消耗500点。|n当前选中的技能生效；其它技能达到5级后仍然生效。每个技能最高11级（Max），三项技能中只能有一项达到11级。|r(技能升级到6/7/8/9—11级需要冰龙等级2/3/4/Max)\r\n\r"
+          },
+          "rawCRLFBlockSha": "a25ae0d33338713c10fdac7bc407b7765a229a44fa3d1743fcb505e9f8ac340f",
+          "mammothBlockSha": "df810c355d6632cb347c8d6745b46114cfeee6bfa7510c0a845611691c438467"
+        },
+        {
+          "map": "qcloud_20197228.w3x",
+          "sha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+          "w3iWords": [
+            25,
+            17732,
+            6052
+          ],
+          "w3iTitleOffset12": "绿色循环圈|cff20c000外传|rV9.0.2",
+          "currentImporter": {
+            "map_title": "DE",
+            "map_author": "",
+            "map_description": "¤\u0017",
+            "map_recommended": "",
+            "detected_version": ""
+          },
+          "mammothResolvedSkills": [],
+          "renamedResolvedSkills": [],
+          "mammothBaseLines": [
+            "set IG[GetConvertedPlayerId(GetTriggerPlayer())]=I2R(GetHeroStatBJ(bj_HEROSTAT_AGI,GetTriggerUnit(),false)+IF[GetConvertedPlayerId(GetTriggerPlayer())])*150.*I2R(KL[GetConvertedPlayerId(GetTriggerPlayer())])+100.",
+            "set IH[GetConvertedPlayerId(GetTriggerPlayer())]=I2R(GetHeroStatBJ(bj_HEROSTAT_INT,GetTriggerUnit(),false)+IF[GetConvertedPlayerId(GetTriggerPlayer())])*240.*KM[GetConvertedPlayerId(GetTriggerPlayer())]+200.",
+            "set IF[GetConvertedPlayerId(GetTriggerPlayer())]=GetHeroStatBJ(bj_HEROSTAT_STR,GetTriggerUnit(),false)"
+          ],
+          "verifiedResolvedSkills": [
+            "A0JC",
+            "A0JB",
+            "A0JE",
+            "A0NC",
+            "A0O0",
+            "A0QI",
+            "A056",
+            "A03O",
+            "A0CB",
+            "A0KQ",
+            "A06W",
+            "A0B8",
+            "A0BA",
+            "A0BB",
+            "A0C1",
+            "A0CH"
+          ],
+          "abilityEvidence": {
+            "A0WJ": "[A0WJ]\r\nArt=ReplaceableTextures\\CommandButtons\\BTNBearBlink.blp\r\nButtonpos=,2\r\nHotkey=K\r\nName=****----1\r\nTip=|cffffcc00链接巨人|r,|cffffcc00链接巨人|rMax\r\nUbertip=两个巨人会向对方传递链接之力，相遇会造成神圣之光。链接之力路径敌人造成[敏捷*敏捷/3]点穿刺伤害，神圣之光造成[敏捷*敏捷/3]无视护甲穿刺伤害。|n[每相遇12次会释放圣光群],两个巨人会[快速]向对方传递链接之力，相遇会造成神圣之光。链接之力路径敌人造成[敏捷*敏捷/3]点穿刺伤害，神圣之光造成[敏捷*敏捷/3]无视护甲穿刺伤害。|n[每相遇12次会释放圣光群]\r\n\r",
+            "A9IB": "[A9IB]\r\nArt=ReplaceableTextures\\PassiveButtons\\PASBTNFreezingBreath.blp\r\nButtonpos=2,1\r\nName=吐息\r\nResearchArt=ReplaceableTextures\\CommandButtons\\BTNEvasion.blp\r\nResearchbuttonpos=2\r\nResearchhotkey=E\r\nResearchtip=学习闪避(|cffffcc00E|r) - [|cffffcc00等级 %d|r]\r\nResearchubertip=给予一定的概率使得恶魔猎手躲避掉敌人的攻击。|n|n|cffffcc00等级 1|r - 50%的概率躲避掉敌人的攻击。|n|cffffcc00等级 2|r - 0%的概率躲避掉敌人的攻击。|n|cffffcc00等级 3|r - 0%的概率躲避掉敌人的攻击。\r\nTip=吐息|cffffcc00[1级]|r,吐息|cffffcc00[2级]|r,吐息|cffffcc00[3级]|r,吐息|cffffcc00[4级]|r,吐息|cffffcc00[5级]|r,吐息|cffffcc00[6级]|r,吐息|cffffcc00[7级]|r,吐息|cffffcc00[8级]|r,吐息|cffffcc00[9级]|r,吐息|cffffcc00[10级]|r,吐息|cffffcc00[Max]|r\r\nUbertip=召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc001600点魔法伤害|r，减少护甲20%，冷却5.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc006400点魔法伤害|r，减少护甲20%，冷却5.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc0014400点魔法伤害|r，减少护甲20%，冷却5.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc0025600点魔法伤害|r，减少护甲20%，冷却5.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc0040000点魔法伤害|r，减少护甲20%，冷却5.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc0057600点魔法伤害|r，减少护甲30%，冷却4.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc0078400点魔法伤害|r，减少护甲30%，冷却4.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc00102400点魔法伤害|r，减少护甲30%，冷却4.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc00129600点魔法伤害|r，减少护甲30%，冷却4.5秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc00160000点魔法伤害|r，减少护甲40%，冷却4秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r,召唤一条幽灵冰龙喷吐冰冻吐息，造成一次|cffffcc00193600点魔法伤害|r，减少护甲40%，冷却3秒。|n吐息后冰冻路径2秒，进入的敌人每0.3秒受到本塔攻击力20%的伤害。|n|cff80ffff达到5级后，切换到其它技能时仍然生效。|r\r\n\r",
+            "A9IS": "[A9IS]\r\nArt=ReplaceableTextures\\CommandButtons\\BTNDarkRitual.blp\r\nButtonpos=,1\r\nCasterattach=origin\r\nHotkey=R\r\nName=切换成长技能\r\nOrder=channel\r\nTargetattach=origin\r\nTip=当前成长技能：冰封(|cffffcc00R|r),当前成长技能：吐息(|cffffcc00R|r),当前成长技能：狂龙(|cffffcc00R|r)\r\nUbertip=按冰封→吐息→狂龙的顺序切换当前成长技能。|n击杀敌人获得魔法值，当前技能升至2→7级消耗160点，升至8→10级消耗280点，升至11级消耗500点。|n当前选中的技能生效；其它技能达到5级后仍然生效。每个技能最高11级（Max），三项技能中只能有一项达到11级。|r(技能升级到6/7/8/9—11级需要冰龙等级2/3/4/Max)\r\n\r"
+          },
+          "rawCRLFBlockSha": "60798ab2ef47a03ac481995d53489f5932896e767b7b9b53fdcff7e36f038a2f",
+          "mammothBlockSha": "39e257c161aeca788cd061fd96c94c43ed77d54b76945899571bbb2e5ccbaa9f"
+        }
+      ],
+      "contracts": {
+        "verifiedUnboundMarkers": {
+          "A0JB": "战霆每次攻击造成两段范围伤害：\n属性伤害 = 基础敏捷 × 档位倍率；敏捷＜100时×10，≥100时×30，≥200时×60，≥300时×90，≥400时×120。\n成长伤害 = 战霆累计击杀数 × 50。\n两段范围均为250；属性段为魔法攻击类型、普通伤害，成长段为魔法攻击类型、强化伤害。"
+        },
+        "cacheIgnoresExtraVersions": true
+      },
+      "determinism": [
+        {
+          "version": "V8.8.2",
+          "graphHashes": [
+            "0f9bf2f3ef6cba3e1df1c807c32251f4f7214ef902d8e51de43c70adf553e612",
+            "0f9bf2f3ef6cba3e1df1c807c32251f4f7214ef902d8e51de43c70adf553e612"
+          ],
+          "pass": true,
+          "coverage": {
+            "coverage": {
+              "sourceCoverageComplete": true,
+              "semanticCoverageStatus": "diff_ready",
+              "sourceArtifactCount": 106,
+              "sourceArtifactKindCounts": {
+                "monster_repository": 1,
+                "pet_repository": 1,
+                "system_rule": 1,
+                "tower_module": 103
+              },
+              "entityCount": 2788,
+              "entityKindCounts": {
+                "ability": 591,
+                "attack_variant": 267,
+                "pet_level": 56,
+                "repository": 2,
+                "skill": 362,
+                "skill_level": 733,
+                "source_artifact": 106,
+                "summon_role": 2,
+                "system_rule": 1,
+                "tower_category": 3,
+                "tower_reference": 15,
+                "unit": 324,
+                "wave": 50,
+                "weapon": 276
+              },
+              "relationCount": 3473,
+              "relationTypeCounts": {
+                "category_contains_tower": 103,
+                "pet_affects_tower": 18,
+                "pet_has_ability": 15,
+                "pet_has_candy_level": 56,
+                "rule_has_member": 2,
+                "skill_binds_ability": 531,
+                "skill_has_level": 733,
+                "summon_role_includes_unit": 364,
+                "tower_has_skill": 362,
+                "unit_gains_capture_ability": 6,
+                "unit_has_attack_variant": 267,
+                "unit_has_weapon": 276,
+                "unit_retains_ability": 265,
+                "variant_enables_weapon": 263,
+                "wave_contains_monster": 212
+              },
+              "factCount": 268822,
+              "factStatusCounts": {
+                "confirmed": 261654,
+                "inferred": 1046,
+                "conflicting": 10,
+                "unresolved": 6112,
+                "unsupported": 0
+              },
+              "comparableFactCount": 259719,
+              "rawCoverageArtifactCount": 106,
+              "rawCoverageFactCount": 182412,
+              "issues": [],
+              "rules": [
+                "Every source artifact has an integrity hash and a noise-reduced comparable hash.",
+                "Unresolved or conflicting facts are never treated as confirmed.",
+                "Source coordinates are provenance and do not alter semantic comparable hashes.",
+                "A future comparator must explain every changed comparable artifact hash with facts or mark it unresolved.",
+                "Every normalized source leaf is retained as a hidden raw fact for lossless diff coverage."
+              ]
+            },
+            "entityKinds": {
+              "ability": 591,
+              "attack_variant": 267,
+              "pet_level": 56,
+              "repository": 2,
+              "skill": 362,
+              "skill_level": 733,
+              "source_artifact": 106,
+              "summon_role": 2,
+              "system_rule": 1,
+              "tower_category": 3,
+              "tower_reference": 15,
+              "unit": 324,
+              "wave": 50,
+              "weapon": 276
+            },
+            "status": {
+              "confirmed": 261654,
+              "inferred": 1046,
+              "conflicting": 10,
+              "unresolved": 6112,
+              "unsupported": 0
+            }
+          }
+        },
+        {
+          "version": "V9.0.1",
+          "graphHashes": [
+            "991ee86021ccce394b3f021e062ce0de5e86bc35788cba68ea4837a972234216",
+            "991ee86021ccce394b3f021e062ce0de5e86bc35788cba68ea4837a972234216"
+          ],
+          "pass": true,
+          "coverage": {
+            "coverage": {
+              "sourceCoverageComplete": true,
+              "semanticCoverageStatus": "diff_ready",
+              "sourceArtifactCount": 107,
+              "sourceArtifactKindCounts": {
+                "monster_repository": 1,
+                "pet_repository": 1,
+                "system_rule": 1,
+                "tower_module": 104
+              },
+              "entityCount": 2844,
+              "entityKindCounts": {
+                "ability": 599,
+                "attack_variant": 267,
+                "pet_level": 56,
+                "repository": 2,
+                "skill": 369,
+                "skill_level": 772,
+                "source_artifact": 107,
+                "summon_role": 2,
+                "system_rule": 1,
+                "tower_category": 3,
+                "tower_reference": 15,
+                "unit": 325,
+                "wave": 50,
+                "weapon": 276
+              },
+              "relationCount": 3528,
+              "relationTypeCounts": {
+                "category_contains_tower": 104,
+                "pet_affects_tower": 18,
+                "pet_has_ability": 15,
+                "pet_has_candy_level": 56,
+                "rule_has_member": 3,
+                "skill_binds_ability": 538,
+                "skill_has_level": 772,
+                "summon_role_includes_unit": 364,
+                "tower_has_skill": 369,
+                "unit_gains_capture_ability": 6,
+                "unit_has_attack_variant": 267,
+                "unit_has_weapon": 276,
+                "unit_retains_ability": 265,
+                "variant_enables_weapon": 263,
+                "wave_contains_monster": 212
+              },
+              "factCount": 272816,
+              "factStatusCounts": {
+                "confirmed": 265469,
+                "inferred": 1053,
+                "conflicting": 10,
+                "unresolved": 6284,
+                "unsupported": 0
+              },
+              "comparableFactCount": 263505,
+              "rawCoverageArtifactCount": 107,
+              "rawCoverageFactCount": 185549,
+              "issues": [],
+              "rules": [
+                "Every source artifact has an integrity hash and a noise-reduced comparable hash.",
+                "Unresolved or conflicting facts are never treated as confirmed.",
+                "Source coordinates are provenance and do not alter semantic comparable hashes.",
+                "A future comparator must explain every changed comparable artifact hash with facts or mark it unresolved.",
+                "Every normalized source leaf is retained as a hidden raw fact for lossless diff coverage."
+              ]
+            },
+            "entityKinds": {
+              "ability": 599,
+              "attack_variant": 267,
+              "pet_level": 56,
+              "repository": 2,
+              "skill": 369,
+              "skill_level": 772,
+              "source_artifact": 107,
+              "summon_role": 2,
+              "system_rule": 1,
+              "tower_category": 3,
+              "tower_reference": 15,
+              "unit": 325,
+              "wave": 50,
+              "weapon": 276
+            },
+            "status": {
+              "confirmed": 265469,
+              "inferred": 1053,
+              "conflicting": 10,
+              "unresolved": 6284,
+              "unsupported": 0
+            }
+          }
+        }
+      ],
+      "databaseShaAfter": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a"
+    },
+    "sourceRecheck": {
+      "qcloud_20196412.w3x": {
+        "rawJassSha": "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb",
+        "normalizedBlockSha": "df810c355d6632cb347c8d6745b46114cfeee6bfa7510c0a845611691c438467",
+        "resolved": {
+          "A0M8": {
+            "text": "基础伤害 =（基础敏捷 + 附加力量）× 150 × 原始塔数量（最多8座）+ 100\n随机伤害 = 基础伤害的50%～100%\n通常：15%概率造成基础伤害 × 8，否则造成随机伤害\n元神距本体≥1000：15%概率造成基础伤害 × 3.2，否则造成随机伤害 ÷ 2.5\n基础属性不含额外加成。附加力量初始为0；拥有对应强化时，每次施法结算后记录基础力量，供后续施法使用。元神使用本体最近记录的伤害值。以上为护甲结算前伤害。",
+            "source_lines": [
+              41134,
+              41135,
+              41136,
+              41137,
+              41138,
+              41141,
+              41142,
+              41145,
+              41146,
+              41149,
+              41150,
+              41151,
+              41152,
+              41156,
+              41157,
+              41158,
+              41159,
+              41166,
+              41174,
+              41175,
+              41182,
+              41193,
+              41194,
+              41195,
+              41196,
+              41203,
+              41211,
+              41212,
+              41219,
+              41231,
+              41232,
+              41236
+            ]
+          },
+          "A0MA": {
+            "text": "基础伤害 =（基础智力 + 附加力量）× 240 × 另类塔数量（最多8座）+ 200\n随机伤害 = 1～基础伤害\n通常：5%概率造成随机伤害 × 20，否则造成随机伤害\n元神距本体≥1000：5%概率造成随机伤害 × 8，否则造成随机伤害 ÷ 2.5\n基础属性不含额外加成。附加力量初始为0；拥有对应强化时，每次施法结算后记录基础力量，供后续施法使用。元神使用本体最近记录的伤害值。以上为护甲结算前伤害。",
+            "source_lines": [
+              41134,
+              41135,
+              41136,
+              41137,
+              41138,
+              41141,
+              41142,
+              41145,
+              41146,
+              41149,
+              41150,
+              41151,
+              41152,
+              41156,
+              41157,
+              41158,
+              41159,
+              41166,
+              41174,
+              41175,
+              41182,
+              41193,
+              41194,
+              41195,
+              41196,
+              41203,
+              41211,
+              41212,
+              41219,
+              41231,
+              41232,
+              41236
+            ]
+          }
+        },
+        "afterFunctionRename": {},
+        "baseLines": [
+          "set IG[GetConvertedPlayerId(GetTriggerPlayer())]=I2R(GetHeroStatBJ(bj_HEROSTAT_AGI,GetTriggerUnit(),false)+IF[GetConvertedPlayerId(GetTriggerPlayer())])*150.*I2R(KL[GetConvertedPlayerId(GetTriggerPlayer())])+100.",
+          "set IH[GetConvertedPlayerId(GetTriggerPlayer())]=I2R(GetHeroStatBJ(bj_HEROSTAT_INT,GetTriggerUnit(),false)+IF[GetConvertedPlayerId(GetTriggerPlayer())])*240.*KM[GetConvertedPlayerId(GetTriggerPlayer())]+200.",
+          "set IF[GetConvertedPlayerId(GetTriggerPlayer())]=GetHeroStatBJ(bj_HEROSTAT_STR,GetTriggerUnit(),false)"
+        ],
+        "slk": {
+          "Units\\AbilityData.slk": {
+            "A9IF": {
+              "alias": "A9IF",
+              "code": "AEev",
+              "Cool1": "6.5",
+              "Cool2": "6.5",
+              "Cool3": "6.5",
+              "Cool4": "6.5"
+            },
+            "A9IB": {
+              "alias": "A9IB",
+              "code": "AEev",
+              "Cool1": "5.5",
+              "Cool2": "5.5",
+              "Cool3": "5.5",
+              "Cool4": "5.5"
+            },
+            "A9IS": {
+              "alias": "A9IS",
+              "code": "ANcl",
+              "Cool1": "1.0",
+              "Cool2": "1.0",
+              "Cool3": "1.0"
+            }
+          },
+          "Units\\UnitWeapons.slk": {
+            "hID1": {
+              "dmgplus1": "199",
+              "dmgpt1": "0.2",
+              "dmgpt2": "0.3",
+              "weapsOn": "1",
+              "weapTp1": "missile",
+              "weapTp2": "missile"
+            },
+            "hID5": {
+              "dmgplus1": "15999",
+              "dmgpt1": "0.2",
+              "dmgpt2": "0.3",
+              "weapsOn": "1",
+              "weapTp1": "missile",
+              "weapTp2": "missile"
+            }
+          }
+        }
+      },
+      "qcloud_20197228.w3x": {
+        "rawJassSha": "45da7e3836e9d07a494dee60aaa753b0be2a70497ae98356e83e9f7c714bdd30",
+        "normalizedBlockSha": "39e257c161aeca788cd061fd96c94c43ed77d54b76945899571bbb2e5ccbaa9f",
+        "resolved": {},
+        "afterFunctionRename": {},
+        "baseLines": [
+          "set IG[GetConvertedPlayerId(GetTriggerPlayer())]=I2R(GetHeroStatBJ(bj_HEROSTAT_AGI,GetTriggerUnit(),false)+IF[GetConvertedPlayerId(GetTriggerPlayer())])*150.*I2R(KL[GetConvertedPlayerId(GetTriggerPlayer())])+100.",
+          "set IH[GetConvertedPlayerId(GetTriggerPlayer())]=I2R(GetHeroStatBJ(bj_HEROSTAT_INT,GetTriggerUnit(),false)+IF[GetConvertedPlayerId(GetTriggerPlayer())])*240.*KM[GetConvertedPlayerId(GetTriggerPlayer())]+200.",
+          "set IF[GetConvertedPlayerId(GetTriggerPlayer())]=GetHeroStatBJ(bj_HEROSTAT_STR,GetTriggerUnit(),false)"
+        ],
+        "slk": {
+          "Units\\AbilityData.slk": {
+            "A9IF": {
+              "alias": "A9IF",
+              "code": "AEev",
+              "Cool1": "6.5",
+              "Cool2": "6.5",
+              "Cool3": "6.5",
+              "Cool4": "6.5"
+            },
+            "A9IB": {
+              "alias": "A9IB",
+              "code": "AEev",
+              "Cool1": "5.5",
+              "Cool2": "5.5",
+              "Cool3": "5.5",
+              "Cool4": "5.5"
+            },
+            "A9IS": {
+              "alias": "A9IS",
+              "code": "ANcl",
+              "Cool1": "5.0",
+              "Cool2": "5.0",
+              "Cool3": "5.0"
+            }
+          },
+          "Units\\UnitWeapons.slk": {
+            "hID1": {
+              "dmgplus1": "199",
+              "dmgpt1": "0.2",
+              "dmgpt2": "0.3",
+              "weapsOn": "1",
+              "weapTp1": "msplash",
+              "weapTp2": "missile"
+            },
+            "hID5": {
+              "dmgplus1": "15999",
+              "dmgpt1": "0.2",
+              "dmgpt2": "0.3",
+              "weapsOn": "1",
+              "weapTp1": "msplash",
+              "weapTp2": "missile"
+            }
+          }
+        }
+      },
+      "manualCaptureUnscoped": {
+        "nder": {
+          "eligible": true,
+          "reason": "玩家已确认可作为宝宝",
+          "source": "manual_confirmation"
+        },
+        "some_future_unit": {
+          "eligible": false,
+          "reason": "未找到有效等级，需要人工核对",
+          "source": "needs_review"
+        }
+      },
+      "manualAttackOverrides": {
+        "even": {
+          "status": "wandering",
+          "label": "逛街",
+          "wanderingChance": 100,
+          "manualConfirmed": true,
+          "source": "manual_confirmation",
+          "branchCount": 1,
+          "groundAttackBranchCount": 0
+        },
+        "nder": {
+          "status": "wandering",
+          "label": "逛街",
+          "wanderingChance": 100,
+          "manualConfirmed": true,
+          "source": "manual_confirmation",
+          "branchCount": 1,
+          "groundAttackBranchCount": 0
+        },
+        "some_future_unit": {
+          "status": "wandering",
+          "label": "逛街",
+          "wanderingChance": 100,
+          "manualConfirmed": false,
+          "source": "map_attack_enable_chain",
+          "branchCount": 1,
+          "groundAttackBranchCount": 0
+        }
+      },
+      "manualAttackConflict": {
+        "even": {
+          "status": "wandering",
+          "label": "逛街",
+          "wanderingChance": 100,
+          "manualConfirmed": true,
+          "source": "manual_confirmation",
+          "branchCount": 1,
+          "groundAttackBranchCount": 1
+        },
+        "some_future_unit": {
+          "status": "attacks",
+          "label": "",
+          "wanderingChance": 0,
+          "manualConfirmed": false,
+          "source": "map_attack_enable_chain",
+          "branchCount": 1,
+          "groundAttackBranchCount": 1
+        }
+      },
+      "hardcodedFunctionRename": {
+        "before": {
+          "VP": [
+            "h001"
+          ]
+        },
+        "after": {}
+      },
+      "statusBuilderContracts": [
+        {
+          "id": "fact:82f892c60b3f137b943a4530",
+          "subjectKind": "entity",
+          "subjectId": "e",
+          "fieldPath": "notApplicable",
+          "valueType": "string",
+          "status": "confirmed",
+          "comparable": true,
+          "comparisonClass": "player",
+          "displayPolicy": "detail",
+          "sourceIds": [],
+          "reviewReasons": [],
+          "value": "不适用"
+        },
+        {
+          "id": "fact:5b27e28ee8001b39b7c16a1e",
+          "subjectKind": "entity",
+          "subjectId": "e",
+          "fieldPath": "unknownCN",
+          "valueType": "string",
+          "status": "confirmed",
+          "comparable": true,
+          "comparisonClass": "player",
+          "displayPolicy": "detail",
+          "sourceIds": [],
+          "reviewReasons": [],
+          "value": "未解析"
+        },
+        {
+          "id": "fact:30a9e77735c6bac3a296c3f1",
+          "subjectKind": "entity",
+          "subjectId": "e",
+          "fieldPath": "unknownEnglish",
+          "valueType": "string",
+          "status": "confirmed",
+          "comparable": true,
+          "comparisonClass": "player",
+          "displayPolicy": "detail",
+          "sourceIds": [],
+          "reviewReasons": [],
+          "value": "unsupported"
+        },
+        {
+          "id": "fact:156c7f3e351362661abc3dd7",
+          "subjectKind": "entity",
+          "subjectId": "e",
+          "fieldPath": "zero",
+          "valueType": "integer",
+          "status": "confirmed",
+          "comparable": true,
+          "comparisonClass": "player",
+          "displayPolicy": "detail",
+          "sourceIds": [],
+          "reviewReasons": [],
+          "value": 0
+        }
+      ]
+    },
+    "canonicalOrder": {
+      "hash": "5a1da85e32ce3a1ae90daea8b057c71cabc64844bfe2c6421195250128beaa25",
+      "expected": "991ee86021ccce394b3f021e062ce0de5e86bc35788cba68ea4837a972234216",
+      "pass": false,
+      "differences": {
+        "entities": {
+          "count": 1,
+          "examples": [
+            {
+              "id": "ability:A0A9",
+              "forward": {
+                "id": "ability:A0A9",
+                "kind": "ability",
+                "nativeId": "A0A9",
+                "name": ",天赋：无视粉碎",
+                "aliases": [
+                  "粉碎（分裂）"
+                ],
+                "roles": [
+                  "bound_ability",
+                  "retained_monster_ability"
+                ],
+                "status": "confirmed",
+                "sourceIds": [
+                  "source:0d4ec0872dab87299e039ac9",
+                  "source:115a4987b71526ea8d146c99",
+                  "source:346d7f4416dc4debdaeedb92",
+                  "source:56fff407a83cadca192c621a",
+                  "source:98f86e46a3479af604064d05",
+                  "source:9d35f309f5687750085595d2",
+                  "source:aedf33469dbe3adcb3d4c225",
+                  "source:c2e0a6041b09f088085fc52a",
+                  "source:c5329e47c0f2cc0292192c24",
+                  "source:c825221b6901dc5e7d497a7d",
+                  "source:c8389963f1b0b0ea6d1d0d74",
+                  "source:da4f89537feadad5654fd110",
+                  "source:dbd8f5a151ffb69e6a8223a6",
+                  "source:e5a392a9930e3b5f61d125a8"
+                ]
+              },
+              "reverse": {
+                "id": "ability:A0A9",
+                "kind": "ability",
+                "nativeId": "A0A9",
+                "name": "粉碎（分裂）",
+                "aliases": [
+                  ",天赋：无视粉碎"
+                ],
+                "roles": [
+                  "bound_ability",
+                  "retained_monster_ability"
+                ],
+                "status": "confirmed",
+                "sourceIds": [
+                  "source:0d4ec0872dab87299e039ac9",
+                  "source:115a4987b71526ea8d146c99",
+                  "source:346d7f4416dc4debdaeedb92",
+                  "source:56fff407a83cadca192c621a",
+                  "source:98f86e46a3479af604064d05",
+                  "source:9d35f309f5687750085595d2",
+                  "source:aedf33469dbe3adcb3d4c225",
+                  "source:c2e0a6041b09f088085fc52a",
+                  "source:c5329e47c0f2cc0292192c24",
+                  "source:c825221b6901dc5e7d497a7d",
+                  "source:c8389963f1b0b0ea6d1d0d74",
+                  "source:da4f89537feadad5654fd110",
+                  "source:dbd8f5a151ffb69e6a8223a6",
+                  "source:e5a392a9930e3b5f61d125a8"
+                ]
+              }
+            }
+          ]
+        },
+        "relations": {
+          "count": 0,
+          "examples": []
+        },
+        "facts": {
+          "count": 0,
+          "examples": []
+        },
+        "sources": {
+          "count": 0,
+          "examples": []
+        },
+        "sourceArtifacts": {
+          "count": 0,
+          "examples": []
+        },
+        "coverage": {
+          "forward": {
+            "sourceCoverageComplete": true,
+            "semanticCoverageStatus": "diff_ready",
+            "sourceArtifactCount": 107,
+            "sourceArtifactKindCounts": {
+              "monster_repository": 1,
+              "pet_repository": 1,
+              "system_rule": 1,
+              "tower_module": 104
+            },
+            "entityCount": 2844,
+            "entityKindCounts": {
+              "ability": 599,
+              "attack_variant": 267,
+              "pet_level": 56,
+              "repository": 2,
+              "skill": 369,
+              "skill_level": 772,
+              "source_artifact": 107,
+              "summon_role": 2,
+              "system_rule": 1,
+              "tower_category": 3,
+              "tower_reference": 15,
+              "unit": 325,
+              "wave": 50,
+              "weapon": 276
+            },
+            "relationCount": 3528,
+            "relationTypeCounts": {
+              "category_contains_tower": 104,
+              "pet_affects_tower": 18,
+              "pet_has_ability": 15,
+              "pet_has_candy_level": 56,
+              "rule_has_member": 3,
+              "skill_binds_ability": 538,
+              "skill_has_level": 772,
+              "summon_role_includes_unit": 364,
+              "tower_has_skill": 369,
+              "unit_gains_capture_ability": 6,
+              "unit_has_attack_variant": 267,
+              "unit_has_weapon": 276,
+              "unit_retains_ability": 265,
+              "variant_enables_weapon": 263,
+              "wave_contains_monster": 212
+            },
+            "factCount": 272816,
+            "factStatusCounts": {
+              "confirmed": 265469,
+              "inferred": 1053,
+              "conflicting": 10,
+              "unresolved": 6284,
+              "unsupported": 0
+            },
+            "comparableFactCount": 263505,
+            "rawCoverageArtifactCount": 107,
+            "rawCoverageFactCount": 185549,
+            "issues": [],
+            "rules": [
+              "Every source artifact has an integrity hash and a noise-reduced comparable hash.",
+              "Unresolved or conflicting facts are never treated as confirmed.",
+              "Source coordinates are provenance and do not alter semantic comparable hashes.",
+              "A future comparator must explain every changed comparable artifact hash with facts or mark it unresolved.",
+              "Every normalized source leaf is retained as a hidden raw fact for lossless diff coverage."
+            ]
+          },
+          "reverse": {
+            "sourceCoverageComplete": true,
+            "semanticCoverageStatus": "diff_ready",
+            "sourceArtifactCount": 107,
+            "sourceArtifactKindCounts": {
+              "monster_repository": 1,
+              "pet_repository": 1,
+              "system_rule": 1,
+              "tower_module": 104
+            },
+            "entityCount": 2844,
+            "entityKindCounts": {
+              "ability": 599,
+              "attack_variant": 267,
+              "pet_level": 56,
+              "repository": 2,
+              "skill": 369,
+              "skill_level": 772,
+              "source_artifact": 107,
+              "summon_role": 2,
+              "system_rule": 1,
+              "tower_category": 3,
+              "tower_reference": 15,
+              "unit": 325,
+              "wave": 50,
+              "weapon": 276
+            },
+            "relationCount": 3528,
+            "relationTypeCounts": {
+              "category_contains_tower": 104,
+              "pet_affects_tower": 18,
+              "pet_has_ability": 15,
+              "pet_has_candy_level": 56,
+              "rule_has_member": 3,
+              "skill_binds_ability": 538,
+              "skill_has_level": 772,
+              "summon_role_includes_unit": 364,
+              "tower_has_skill": 369,
+              "unit_gains_capture_ability": 6,
+              "unit_has_attack_variant": 267,
+              "unit_has_weapon": 276,
+              "unit_retains_ability": 265,
+              "variant_enables_weapon": 263,
+              "wave_contains_monster": 212
+            },
+            "factCount": 272816,
+            "factStatusCounts": {
+              "confirmed": 265469,
+              "inferred": 1053,
+              "conflicting": 10,
+              "unresolved": 6284,
+              "unsupported": 0
+            },
+            "comparableFactCount": 263505,
+            "rawCoverageArtifactCount": 107,
+            "rawCoverageFactCount": 185549,
+            "issues": [],
+            "rules": [
+              "Every source artifact has an integrity hash and a noise-reduced comparable hash.",
+              "Unresolved or conflicting facts are never treated as confirmed.",
+              "Source coordinates are provenance and do not alter semantic comparable hashes.",
+              "A future comparator must explain every changed comparable artifact hash with facts or mark it unresolved.",
+              "Every normalized source leaf is retained as a hidden raw fact for lossless diff coverage."
+            ]
+          }
+        }
+      }
+    },
+    "fieldContracts": {
+      "formatting": [
+        {
+          "scope": "技能",
+          "skillName": "测试",
+          "field": "游戏内中文说明",
+          "oldValue": "持续3秒，秒",
+          "newValue": "持续3秒，秒",
+          "kind": "modified",
+          "assessment": "confirmed_change",
+          "direction": "neutral",
+          "note": null
+        }
+      ],
+      "identityTransport": {
+        "before": [
+          {
+            "entityId": "h001",
+            "skillId": "A001",
+            "fieldId": "description"
+          }
+        ],
+        "afterStructuredClone": [
+          null
+        ]
+      },
+      "assessment": {
+        "zeroMissing": "needs_review",
+        "missingTwenty": "data_supplement",
+        "unknownFormula": "confirmed_change"
+      },
+      "limits": "synthetic evidence; no official artifact modified"
+    },
+    "vitest": {
+      "success": true,
+      "numTotalTests": 62,
+      "numPassedTests": 62,
+      "numFailedTests": 0,
+      "numTotalTestSuites": 12
+    }
+  },
+  "integrity": {
+    "databaseBefore": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+    "databaseAfter": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+    "protectedTrackedFiles": 573,
+    "changedProtectedFiles": [],
+    "sourceMaps": [
+      {
+        "name": "qcloud_20196412.w3x",
+        "before": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "after": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938"
+      },
+      {
+        "name": "qcloud_20197228.w3x",
+        "before": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+        "after": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+      }
+    ],
+    "gitBranch": "main",
+    "preexistingTrackedChangesPreserved": true,
+    "businessChanges": false,
+    "fullMapParse": false,
+    "fullSuite": false,
+    "build": false,
+    "commit": false,
+    "push": false,
+    "temporaryWorkspaceRetired": {
+      "id": "comparison-system-audit-v2-20261001",
+      "state": "succeeded",
+      "removed": true,
+      "scope": "only this audit temporary workspace"
+    },
+    "finalGitStatus": [
+      " M config/release-evidence-baseline.json",
+      " M docs/audits/version-data-integrity.json",
+      " M docs/audits/version-data-integrity.md",
+      " M docs/packaging-storage-v2.md",
+      " M package-lock.json",
+      " M package.json",
+      " M scripts/analysis/complete-registered-data.py",
+      " M scripts/analysis/refresh-common-fact-contexts.py",
+      " M scripts/analysis/refresh-mammoth-damage.py",
+      " M scripts/analysis/refresh-monster-release-data.py",
+      " M scripts/analysis/refresh-staged-common-facts.py",
+      " M scripts/analysis/report-data-completion.py",
+      " M scripts/analysis/review-latest-five-ui.mjs",
+      " M scripts/analysis/verify-packaged-add-and-compare.ts",
+      " M scripts/build-map-parser.ps1",
+      " M scripts/package-friends-release.ps1",
+      " M scripts/package-internal-preview.ps1",
+      " M scripts/release-gate.ps1",
+      " M src/electron/__tests__/comparison-worker.test.ts",
+      " M src/modules/comparison/services/__tests__/announcement-audit-service.test.ts",
+      " M src/modules/comparison/services/__tests__/common-fact-comparison-service.test.ts",
+      " M src/modules/comparison/services/__tests__/real-map-comparison-regression.test.ts",
+      " M src/modules/comparison/services/__tests__/tower-comparison-service.test.ts",
+      " M src/modules/comparison/services/classified-tower-comparison-service.ts",
+      " M src/modules/comparison/services/common-fact-comparison-service.ts",
+      " M src/modules/comparison/services/tower-comparison-service.ts",
+      " M src/modules/comparison/types/comparison.ts",
+      " M src/modules/comparison/utils/comparison-change-deduplication.ts",
+      " M tests/test_backfill_common_fact_layers.py",
+      " M tests/test_packaging_history.py",
+      " M tests/test_release_gate_scripts.py",
+      " M tests/test_skill_mechanisms.py",
+      " M tests/test_verify_friend_release_package.py",
+      " M tools/backfill_common_fact_layers.py",
+      " M tools/packaging_history.py",
+      " M tools/reparse_history.py",
+      " M tools/verify_friend_release_package.py",
+      "?? docs/audits/common-fact-context-48.json",
+      "?? docs/audits/comparison-coverage-2026-09-10/",
+      "?? docs/audits/comparison-root-cause-diagnostics.json",
+      "?? docs/audits/context-separation-48.json",
+      "?? docs/audits/data-completeness-2026-09-10/",
+      "?? docs/audits/data-completion-2026-09-11/",
+      "?? docs/audits/monster-rules-2026-09-11/",
+      "?? docs/audits/page-skills-2026-09-10/",
+      "?? docs/audits/pet-skill-pool-2026-09-10/",
+      "?? docs/audits/release-47-uncertainty-review.json",
+      "?? docs/audits/v901-identity-root-cause/",
+      "?? docs/audits/v901-semantic-integrity/",
+      "?? docs/audits/v901-target-field/",
+      "?? docs/changes/v1.0.23.md",
+      "?? docs/comparison-final-accuracy-gate.md",
+      "?? docs/comparison-root-cause-repair.md",
+      "?? docs/comparison-system-audit-v2.json",
+      "?? docs/comparison-system-audit-v2.md",
+      "?? docs/latest-map-comparison-root-cause-audit.json",
+      "?? docs/latest-map-comparison-root-cause-audit.md",
+      "?? docs/screenshots/design-system/closeout-backup-minimal.png",
+      "?? docs/screenshots/design-system/closeout-classified-anime-1280.png",
+      "?? docs/screenshots/design-system/closeout-classified-minimal-1280.png",
+      "?? docs/screenshots/design-system/closeout-classified-technology.png",
+      "?? docs/screenshots/design-system/closeout-clean-growth-modal-technology.png",
+      "?? docs/screenshots/design-system/closeout-comparison-technology-1920.png",
+      "?? docs/screenshots/design-system/closeout-comparison-technology.png",
+      "?? docs/screenshots/design-system/closeout-maps-minimal.png",
+      "?? docs/screenshots/design-system/closeout-monsters-minimal-1920.png",
+      "?? docs/screenshots/design-system/closeout-parse-minimal.png",
+      "?? docs/screenshots/design-system/closeout-pets-anime.png",
+      "?? docs/screenshots/design-system/closeout-pets-technology-960.png",
+      "?? docs/screenshots/design-system/closeout-settings-anime.png",
+      "?? docs/screenshots/design-system/color-finish/",
+      "?? docs/screenshots/design-system/comparison-technology.png",
+      "?? docs/screenshots/design-system/deep-finish/",
+      "?? docs/screenshots/design-system/final-rollout/",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-backup.png",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-classified.png",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-comparison-result.png",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-comparison.png",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-growth.png",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-hero-1366.png",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-hero.png",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-pets-1366.png",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-pets.png",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-random.png",
+      "?? docs/screenshots/design-system/finish-round-1/fantasy-settings.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-classified.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-comparison-result.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-comparison.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-growth.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-hero.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-home-1366.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-inspection.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-pets.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-random-1366.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-random.png",
+      "?? docs/screenshots/design-system/finish-round-1/tech-settings.png",
+      "?? docs/screenshots/design-system/growth-technology.png",
+      "?? docs/screenshots/design-system/hero-dialog-anime.png",
+      "?? docs/screenshots/design-system/home-anime.png",
+      "?? docs/screenshots/design-system/home-artwork-pass/",
+      "?? docs/screenshots/design-system/home-minimal.png",
+      "?? docs/screenshots/design-system/home-recomposition/",
+      "?? docs/screenshots/design-system/home-technology.png",
+      "?? docs/screenshots/design-system/monsters-minimal.png",
+      "?? docs/screenshots/design-system/phase2-classified-anime.png",
+      "?? docs/screenshots/design-system/phase2-growth-modal-technology.png",
+      "?? docs/screenshots/design-system/phase2-growth-technology-final.png",
+      "?? docs/screenshots/design-system/phase2-growth-technology.png",
+      "?? docs/screenshots/design-system/phase2-hero-anime.png",
+      "?? docs/screenshots/design-system/phase2-hero-modal-anime.png",
+      "?? docs/screenshots/design-system/phase2-home-anime.png",
+      "?? docs/screenshots/design-system/phase2-home-technology.png",
+      "?? docs/screenshots/design-system/phase2-monsters-technology.png",
+      "?? docs/screenshots/design-system/phase2-pets-technology.png",
+      "?? docs/screenshots/design-system/phase3-entity-anime.png",
+      "?? docs/screenshots/design-system/phase3-entity-minimal.png",
+      "?? docs/screenshots/design-system/phase3-entity-technology.png",
+      "?? docs/screenshots/design-system/phase3-home-anime.png",
+      "?? docs/screenshots/design-system/phase3-home-minimal.png",
+      "?? docs/screenshots/design-system/phase3-home-technology.png",
+      "?? docs/screenshots/design-system/phase3-modal-anime.png",
+      "?? docs/screenshots/design-system/phase3-modal-minimal.png",
+      "?? docs/screenshots/design-system/phase3-modal-technology.png",
+      "?? docs/screenshots/design-system/phase4-comparison-anime-before.png",
+      "?? docs/screenshots/design-system/phase4-comparison-anime.png",
+      "?? docs/screenshots/design-system/phase4-entity-anime.png",
+      "?? docs/screenshots/design-system/phase4-home-anime-grayscale.png",
+      "?? docs/screenshots/design-system/phase4-home-anime.png",
+      "?? docs/screenshots/design-system/phase4-home-minimal-grayscale.png",
+      "?? docs/screenshots/design-system/phase4-home-technology-grayscale.png",
+      "?? docs/screenshots/design-system/phase4-modal-anime.png",
+      "?? docs/screenshots/design-system/sample-entity-anime.png",
+      "?? docs/screenshots/design-system/sample-entity-minimal.png",
+      "?? docs/screenshots/design-system/sample-entity-technology.png",
+      "?? docs/screenshots/design-system/sample-home-anime.png",
+      "?? docs/screenshots/design-system/sample-home-minimal.png",
+      "?? docs/screenshots/design-system/sample-home-technology.png",
+      "?? docs/screenshots/design-system/sample-modal-anime.png",
+      "?? docs/screenshots/design-system/sample-modal-minimal.png",
+      "?? docs/screenshots/design-system/sample-modal-technology.png",
+      "?? docs/screenshots/design-system/settings-technology.png",
+      "?? docs/screenshots/design-system/sidebar-library-anime.png",
+      "?? docs/screenshots/design-system/sidebar-library-minimal.png",
+      "?? docs/screenshots/design-system/sidebar-library-technology.png",
+      "?? docs/screenshots/design-system/tech-channel-system/",
+      "?? docs/screenshots/design-system/tech-terminal-finish/",
+      "?? docs/screenshots/design-system/theme-assets/fantasy-classified-after.png",
+      "?? docs/screenshots/design-system/theme-assets/fantasy-hero-after.png",
+      "?? docs/screenshots/design-system/theme-assets/fantasy-monsters-after.png",
+      "?? docs/screenshots/design-system/theme-assets/fantasy-pets-after.png",
+      "?? docs/screenshots/design-system/theme-assets/fantasy-random-after.png",
+      "?? docs/screenshots/design-system/theme-assets/tech-classified-after.png",
+      "?? docs/screenshots/design-system/theme-assets/tech-hero-after.png",
+      "?? docs/screenshots/design-system/theme-assets/tech-monsters-after.png",
+      "?? docs/screenshots/design-system/theme-assets/tech-pets-after.png",
+      "?? docs/screenshots/design-system/theme-assets/tech-random-after.png",
+      "?? docs/screenshots/design-system/theme-effects/",
+      "?? docs/screenshots/design-system/visual-direction/overview-33.png",
+      "?? docs/screenshots/design-system/visual-direction/overview-details-33.png",
+      "?? docs/screenshots/design-system/visual-direction/overview-modals-33.png",
+      "?? docs/screenshots/fantasy-theme-v1-5/",
+      "?? docs/screenshots/minimal-theme-v1/",
+      "?? docs/screenshots/theme-typography-v1/after/fantasy-comparison-1270x714.jpg",
+      "?? docs/screenshots/theme-typography-v1/after/fantasy-hero-1270x714.jpg",
+      "?? docs/screenshots/theme-typography-v1/after/fantasy-hero-detail-1270x714.jpg",
+      "?? docs/screenshots/theme-typography-v1/after/fantasy-home-1270x714.jpg",
+      "?? docs/screenshots/theme-typography-v1/after/tech-comparison-1270x714.jpg",
+      "?? docs/screenshots/theme-typography-v1/after/tech-growth-detail-1270x714.jpg",
+      "?? docs/screenshots/theme-typography-v1/after/tech-hero-1270x714.jpg",
+      "?? docs/screenshots/theme-typography-v1/after/tech-home-1270x714.jpg",
+      "?? docs/screenshots/verification/context-comparison-48.png",
+      "?? docs/screenshots/verification/ice-dragon.png",
+      "?? docs/screenshots/verification/mammoth-formula-49.png",
+      "?? docs/screenshots/verification/page-skills-hero.png",
+      "?? docs/storage-lifecycle-v1.md",
+      "?? scripts/StorageLifecycle.psm1",
+      "?? scripts/analysis/comparison-final-accuracy-gate.ts",
+      "?? src/modules/comparison/utils/__tests__/comparison-change-deduplication.test.ts",
+      "?? src/modules/comparison/utils/__tests__/comparison-inversion.test.ts",
+      "?? src/modules/comparison/utils/comparison-inversion.ts",
+      "?? tests/test_storage_lifecycle.py",
+      "?? tools/storage_lifecycle.py"
+    ],
+    "head": "2bed62fbc0e5dffd3c60f8dfdc00e6ab6685c1e0",
+    "databaseAfterCleanup": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a"
+  },
+  "limitations": [
+    "Latest candidate full pair semantic93/normalizedEqual24 not recomputed; prior report evidence distinguished.",
+    "Canonical builder tested from fixed runtime artifacts; full source parser timing/import-order determinism not completely tested.",
+    "No runtime gameplay execution proof for Ice Breath scope or A06W latest cost.",
+    "No experimental fixes or full historical gate/full test rerun."
+  ],
+  "reproduction": {
+    "note": "Scripts were temporary, no business patch. Materialize these sources in an isolated managed workspace at the original relative depth; SQLite uses readOnly/query_only; execute from project root. Do not run source_diagnostics.py except to repeat explicitly scoped read-only audit.",
+    "commands": [
+      "TSX_TSCONFIG_PATH=tsconfig.electron.json node --max-old-space-size=6144 --import tsx <managed-workspace>/purity.ts sequence",
+      "TSX_TSCONFIG_PATH=tsconfig.electron.json node --max-old-space-size=6144 --import tsx <managed-workspace>/purity.ts direct",
+      "TSX_TSCONFIG_PATH=tsconfig.electron.json node --import tsx <managed-workspace>/field_contracts.ts",
+      "python -B <managed-workspace>/source_diagnostics.py",
+      "python -B <managed-workspace>/source_recheck.py",
+      "python -B <managed-workspace>/additional.py"
+    ],
+    "sources": {
+      "purity.ts": "import { DatabaseSync } from 'node:sqlite';\nimport { readFileSync, writeFileSync } from 'node:fs';\nimport path from 'node:path';\nimport {fileURLToPath} from 'node:url';\nimport {createHash} from 'node:crypto';\nimport {MapRepository} from '../../../../src/modules/maps/repository/map-repository.js';\nimport {ComparisonService} from '../../../../src/modules/comparison/services/comparison-service.js';\nimport {classifyChangeDirection,buildChangeMagnitude} from '../../../../src/modules/comparison/utils/change-magnitude.js';\nimport {buildCommonFactComparisonReport} from '../../../../src/modules/comparison/services/common-fact-comparison-service.js';\nimport {deduplicateComparisonChanges} from '../../../../src/modules/comparison/utils/comparison-change-deduplication.js';\nconst dir=path.dirname(fileURLToPath(import.meta.url));\nconst db=new DatabaseSync(path.resolve('app_data/database/green-circle.db'),{readOnly:true});\ndb.exec('PRAGMA query_only=ON');\nconst repo=new MapRepository(db);\nconst maps=repo.listMaps('withArchived');\nconst select=(v:string)=>{const m=maps.find(m=>m.version===v);if(!m)throw Error(v);return m;};\nconst A=select('V8.8.2'),B=select('V9.0.1'),C=select('V8.8.1');\nconst cfg=JSON.parse(readFileSync('config/map-parser.json','utf8'));\nconst service=(repository:any=repo)=>new ComparisonService({repository,expectedParserVersion:cfg.parserVersion,expectedProfileSchemaVersion:cfg.profileSchemaVersion});\nconst stable=(v:any):any=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.getOwnPropertyNames(v).sort().map(k=>[k,stable(v[k])])):v;\nconst hash=(v:any)=>createHash('sha256').update(JSON.stringify(stable(v))).digest('hex');\nconst digest=(r:any)=>{const {announcementAudit,...core}=r;return {full:hash(r),core:hash(core),semanticChanges:r.commonFactComparison.summary.semanticChanges,announcementHash:hash(announcementAudit)};};\nconst compare=(s:any,a:any,b:any)=>s.compare({baselineMapId:a.id,currentMapId:b.id});\nconst mode=process.argv[2]??'sequence';\nconst out:any={mode,maps:[A,B,C].map(m=>({version:m.version,id:m.id,sourceSha:m.fileHash})),checks:[]};\nif(mode==='direct')out.directBC=digest(await compare(service(),B,C));\nelse {\n const s=service(); const ab=digest(await compare(s,A,B));out.firstAB=ab;\n out.afterAB_BC=digest(await compare(s,B,C));\n out.afterBC_AB=digest(await compare(s,A,B));\n out.checks.push({id:'orderAB',pass:hash(ab)===hash(out.afterBC_AB)});\n // Read manual-confirmation evidence and existing supplementary audits. No mutation.\n out.readEvidenceHashes=['tools/skill_source_decisions.py','docs/latest-map-comparison-root-cause-audit.json','docs/comparison-final-accuracy-gate.md'].map(p=>({path:p,sha:createHash('sha256').update(readFileSync(p)).digest('hex')}));\n await s.listComparableMaps(); await compare(s,A,C);\n out.afterEvidence_AB=digest(await compare(s,A,B));\n out.checks.push({id:'evidenceReads',pass:hash(ab)===hash(out.afterEvidence_AB)});\n out.coldAB=digest(await compare(service(),A,B));\n out.warmAB=digest(await compare(s,A,B));\n out.checks.push({id:'coldWarm',pass:hash(out.coldAB)===hash(out.warmAB)});\n // Actual third-map A lies between C/B: remove it only from an in-memory repository.\n const subset=maps.filter(m=>m.id!==A.id);\n const scoped={listMaps:()=>subset,getByIds:(ids:string[])=>new Map(subset.filter(m=>ids.includes(m.id)).map(m=>[m.id,m]))};\n out.withoutThirdA_BC=digest(await compare(service(scoped),B,C));\n // Forward C/B makes adjacency audit meaningful.\n out.withThirdA_CB=digest(await compare(service(),C,B));\n out.withoutThirdA_CB=digest(await compare(service(scoped),C,B));\n out.thirdMap={coreEqual:out.withThirdA_CB.core===out.withoutThirdA_CB.core,fullEqual:out.withThirdA_CB.full===out.withoutThirdA_CB.full};\n out.snapshotManifests=[A,B,C].map(m=>({version:m.version,manifest:JSON.parse(readFileSync(path.join(m.dataDirectory,'artifacts/manifest.json'),'utf8')),commonManifest:JSON.parse(readFileSync(path.join(m.dataDirectory,'artifacts/common_facts/manifest.json'),'utf8'))}));\n const cases=[['damageUp','100','120','实际伤害','buff'],['damageDown','120','100','实际伤害','nerf'],['cooldown','5','6','冷却','nerf'],['interval','1.0','1.2','攻击间隔','nerf'],['armorReduction','20%','30%','敌方护甲减少','buff'],['division','x/2','x/3','实际伤害','nerf'],['unknownFormula','unknownExpressionA','unknownExpressionB','实际伤害','needs_review']];\n out.formulaContracts=cases.map(([id,a,b,f,expected])=>({id,old:a,new:b,expected,actual:classifyChangeDirection(a,b,f),magnitude:buildChangeMagnitude(a,b,f),pass:classifyChangeDirection(a,b,f)===expected}));\n const layer=(facts:any[])=>({schemaVersion:1,identityVersion:1,builderVersion:'9',mapSha256:'fixture',generatedFrom:'normalized_runtime_artifacts',sourceArtifacts:[],sources:[],entities:[{id:'e',kind:'skill',name:'fixture',nativeId:'e',roles:[],aliases:[],status:'confirmed',sourceIds:[]}],relations:[],facts,coverage:{issues:[],sourceCoverageComplete:true,semanticCoverageStatus:'diff_ready'}} as any);\n const fact=(id:string,value:any,status='confirmed')=>({id,subjectKind:'entity',subjectId:'e',fieldPath:id,valueType:typeof value,status,comparable:true,comparisonClass:'player',displayPolicy:'summary',sourceIds:[],reviewReasons:[],value});\n const cf=(a:any[],b:any[])=>buildCommonFactComparisonReport(layer(a),layer(b));\n out.factContracts={\n  zeroMissing:cf([fact('cost',0)],[]),\n  missingTwentyOldSourceHad20:cf([],[fact('armor',20)]),\n  missingTwentyTrueSourceAddition:cf([],[fact('armor',20)]),\n  formulaUnsupported:cf([fact('damage','x*2')],[fact('damage','玩家系数*2','unsupported')]),\n  equalValueStatusLoss:cf([fact('damage',20)],[fact('damage',20,'unsupported')]),\n  nullEmpty:cf([fact('cost',null)],[fact('cost','')]),\n  projection:cf([fact('engine.weapon','missile'),fact('semantic.weapon','single')],[fact('engine.weapon','msplash'),fact('semantic.weapon','splash')]),\n  levelsAndAggregate:cf([fact('Cool1',1),fact('Cool2',1),fact('Cool3',1),fact('aggregate',[1,1,1])],[fact('Cool1',5),fact('Cool2',5),fact('Cool3',5),fact('aggregate',[5,5,5])]),\n  provenance:cf([fact('ability.monster.scriptDamageEffects',{formula:'x*2',sourceLine:1})],[fact('ability.monster.scriptDamageEffects',{formula:'x*2',sourceLine:2})])\n };\n out.dedup=deduplicateComparisonChanges([{field:'实际伤害',oldValue:'敏捷*敏捷/2',newValue:'敏捷*敏捷/3'},{field:'实际效果',oldValue:'敏捷乘敏捷/2',newValue:'敏捷乘敏捷/3'},{field:'游戏内中文说明',oldValue:'造成[敏捷*敏捷/2]伤害',newValue:'造成[敏捷*敏捷/3]伤害'}],()=> 'same-mechanic');\n}\nwriteFileSync(path.join(dir,`${mode}.json`),JSON.stringify(out,null,2));\nconsole.log(JSON.stringify({mode,checks:out.checks,firstAB:out.firstAB,directBC:out.directBC,thirdMap:out.thirdMap,formulaContracts:out.formulaContracts}));\ndb.close();\n",
+      "field_contracts.ts": "import {writeFileSync} from 'node:fs';\nimport {fileURLToPath} from 'node:url';\nimport {buildTowerComparisonReport} from '../../../../src/modules/comparison/services/tower-comparison-service.js';\nimport {assessDataChange} from '../../../../src/modules/comparison/utils/change-assessment.js';\nconst manifest:any={schemaVersion:1,profileSchemaVersion:4,parserVersion:'52',mapId:'fixture',mapSha256:'a'.repeat(64),status:'ready',counts:{heroTowers:1,growthTowers:0,skills:1},completeness:{towerInventory:true,skillText:true,skillValues:true}};\nconst profile:any={schema_version:2,map_sha256:manifest.mapSha256,hero_towers:[{tower_id:'h001',tower_name:'fixture',tower_type:'英雄塔',stats:{},skills:[]}],growth_towers:[]};\nconst evidence=(description:string):any=>({schema_version:1,map_sha256:manifest.mapSha256,hero_towers:[{tower_key:'h001',tower_name:'fixture',fields:{},skills:[{skill_key:'A001',name:'测试',fields:{description},sources:[]}]}],growth_towers:[]});\nconst report=buildTowerComparisonReport({baselineLabel:'old',currentLabel:'new',baselineManifest:manifest,currentManifest:manifest,baselineProfiles:profile,currentProfiles:profile,baselineEvidence:evidence('持续3秒，CD12秒'),currentEvidence:evidence('持续3秒，CD14秒')});\nconst changes=report.towers[0].changes;\nconst out={formatting:changes,identityTransport:{before:changes.map(c=>c.identity),afterStructuredClone:structuredClone(changes).map(c=>c.identity??null)},assessment:{zeroMissing:assessDataChange('0','未提取到',true),missingTwenty:assessDataChange('未提取到','20',true),unknownFormula:assessDataChange('unknownExpressionA','unknownExpressionB',false)},limits:'synthetic evidence; no official artifact modified'};\nwriteFileSync(fileURLToPath(new URL('./field-contracts.json',import.meta.url)),JSON.stringify(out,null,2));\nconsole.log(JSON.stringify(out));\n",
+      "source_diagnostics.py": "import sys, os, json, sqlite3, hashlib, subprocess, re, gc, time\nfrom pathlib import Path\nsys.dont_write_bytecode=True\nROOT=Path.cwd(); OUT=Path(__file__).resolve().parent\nsys.path.insert(0,str(ROOT/'tools'))\nimport import_map_version as imp\nimport mammoth_damage_text as mam\nimport verified_tower_damage_text as ver\nimport build_common_fact_layer as cf\nimport parse_registered_map as parser\ndef sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()\ndbpath=ROOT/'app_data/database/green-circle.db'\ndb=sqlite3.connect(dbpath.as_uri()+'?mode=ro',uri=True);db.execute('PRAGMA query_only=ON');db.row_factory=sqlite3.Row\nmaps=[dict(r) for r in db.execute('select * from maps')]\npaths=subprocess.check_output(['git','ls-files','-z','src','scripts','tools','config','package.json','package-lock.json']).decode().split('\\0')\nprotected={p:sha(ROOT/p) for p in paths if p and (ROOT/p).is_file()}\n(OUT/'protected-before.json').write_text(json.dumps({'files':protected,'database':sha(dbpath),'gitStatus':subprocess.check_output(['git','status','--porcelain=v1']).decode()}),encoding='utf8')\nresult={'databaseShaBefore':sha(dbpath),'sources':[],'contracts':{}}\nanalyzer=imp.load_analyzer()\nfor name in ['qcloud_20196412.w3x','qcloud_20197228.w3x']:\n p=Path('external_candidate')/name\n arc=analyzer.MpqArchive(p)\n script=arc.read_file('war3map.j').decode('utf8',errors='replace')\n w3i=arc.read_file('war3map.w3i')\n block=mam.damage_block(script)\n resolved=mam.resolve_mammoth_damage(script)\n oldname=re.match(r'function (\\w+)',block.group()).group(1)\n renamed=script[:block.start()]+block.group().replace('function '+oldname+' ','function AuditRenamed ',1)+script[block.end():]\n strings=arc.read_file('Units\\\\CampaignAbilityStrings.txt') or arc.read_file('Units__CampaignAbilityStrings.txt')\n # Read only archive members. No map import or parse pipeline.\n row={'map':name,'sha256':sha(p),'w3iWords':[int.from_bytes(w3i[i:i+4],'little') for i in [0,4,8]],'w3iTitleOffset12':w3i[12:].split(b'\\0',1)[0].decode('utf8',errors='replace'),'currentImporter':imp.read_map_info(analyzer,arc,p),'mammothBlockSha':hashlib.sha256(block.group().encode()).hexdigest(),'mammothResolvedSkills':list(resolved),'renamedResolvedSkills':list(mam.resolve_mammoth_damage(renamed)),'mammothBaseLines':[line for line in block.group().splitlines() if re.search(r'set \\w+=I2R\\(GetHeroStatBJ',line)],'verifiedResolvedSkills':list(ver.resolve_verified_tower_damage(script))}\n # Locate requested ability strings with a small section parser.\n if strings:\n  text=strings.decode('utf8',errors='replace')\n  row['abilityEvidence']={k:re.search(r'\\['+k+r'\\][\\s\\S]*?(?=\\n\\[|$)',text).group() for k in ['A0WJ','A9IB','A9IS'] if re.search(r'\\['+k+r'\\][\\s\\S]*?(?=\\n\\[|$)',text)}\n result['sources'].append(row)\n del script,arc;gc.collect()\nresult['contracts']['verifiedUnboundMarkers']=ver.resolve_verified_tower_damage('$6E303634 GetHeroStatBJ(bj_HEROSTAT_AGI *120) I2R(Jv*50)')\nm={'status':'ready','mapId':'m','mapSha256':'s','parserVersion':'52','profileSchemaVersion':4,'commonFactBuilderVersion':'9','parserConfigVersion':'old','manualDecisionVersion':'old','domainAdapterVersion':'old'}\nresult['contracts']['cacheIgnoresExtraVersions']=parser._cache_matches(m,'m','s','52',4,'9')\nresult['determinism']=[]\nfor version in ['V8.8.2','V9.0.1']:\n row=next(m for m in maps if m['version']==version)\n ar=Path(row['data_directory'])/'artifacts'; hashes=[]; manifests=[]\n for run in range(2):\n  b=cf.GraphBuilder(row['file_hash']);cf.load_tower_modules(b,ar,row['file_hash']);cf.load_monsters(b,ar,row['file_hash']);cf.load_pets(b,ar,row['file_hash']);doc=b.document();cf.validate_document(doc,row['file_hash'])\n  hashes.append(hashlib.sha256(cf.canonical_json(doc).encode()).hexdigest()); manifests.append({'coverage':doc['coverage'],'entityKinds':doc['coverage']['entityKindCounts'],'status':doc['coverage']['factStatusCounts']})\n  del doc,b;gc.collect()\n  print(version,run,hashes[-1],flush=True)\n result['determinism'].append({'version':version,'graphHashes':hashes,'pass':hashes[0]==hashes[1],'coverage':manifests[0]})\nresult['databaseShaAfter']=sha(dbpath)\n(OUT/'source.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')\nprint(json.dumps({'databaseUnchanged':result['databaseShaBefore']==result['databaseShaAfter'],'cacheIgnoresExtraVersions':result['contracts']['cacheIgnoresExtraVersions'],'determinism':[{'version':x['version'],'pass':x['pass']} for x in result['determinism']]}),flush=True)\ndb.close()\n",
+      "source_recheck.py": "import sys,json,re,hashlib\nfrom pathlib import Path\nsys.dont_write_bytecode=True\nroot=Path.cwd();out=Path(__file__).resolve().parent;sys.path.insert(0,str(root/'tools'))\nimport import_map_version as imp\nimport mammoth_damage_text as mam\nimport build_monster_repository as mon\nimport build_common_fact_layer as cf\nan=imp.load_analyzer();result={}\nfor name in ['qcloud_20196412.w3x','qcloud_20197228.w3x']:\n arc=an.MpqArchive(Path('external_candidate')/name)\n raw=arc.read_file('war3map.j');text=raw.decode('utf8',errors='replace').replace('\\r\\n','\\n').replace('\\r','\\n')\n b=mam.damage_block(text);f=re.match(r'function (\\w+)',b.group()).group(1)\n renamed=text[:b.start()]+b.group().replace('function '+f+' ','function AuditRenamed ',1)+text[b.end():]\n record={'rawJassSha':hashlib.sha256(raw).hexdigest(),'normalizedBlockSha':hashlib.sha256(b.group().encode()).hexdigest(),'resolved':mam.resolve_mammoth_damage(text),'afterFunctionRename':mam.resolve_mammoth_damage(renamed),'baseLines':[l for l in b.group().splitlines() if 'GetHeroStatBJ' in l or re.match(r'set (IG|IH|II)=',l)],'slk':{}}\n for member in ['Units\\\\AbilityData.slk','Units\\\\UnitWeapons.slk']:\n  p=out/(name+'-'+member.split('\\\\')[-1]); p.write_bytes(arc.read_file(member));table=an.parse_slk(p)\n  ids=['A9IF','A9IB','A9IS'] if 'Ability' in member else ['hID1','hID5']\n  record['slk'][member]={i:{k:v for k,v in table.get(i,{}).items() if k.startswith(('Cool','weap','dmg')) or k in ['Name','code','alias','ID']} for i in ids}\n result[name]=record\nresult['manualCaptureUnscoped']={id:mon.capture_eligibility(id,{}) for id in ['nder','some_future_unit']}\nresult['manualAttackOverrides']= {id:mon.build_pet_basic_attack_audit({},[],{},[],[],id) for id in ['even','nder','some_future_unit']}\nground=[{'slot':1,'interval':'1','targets':'ground','enabledState':'原始状态已启用'}]\nresult['manualAttackConflict']={id:mon.build_pet_basic_attack_audit({},ground,{},[],[],id) for id in ['even','some_future_unit']}\nfixture='function BbV takes nothing returns nothing\\nset Ul=$68303031\\nendfunction'\nresult['hardcodedFunctionRename']={'before':an.extract_special_trigger_units(fixture),'after':an.extract_special_trigger_units(fixture.replace('BbV','Renamed'))}\nbuilder=cf.GraphBuilder('fixture');builder.add_entity('e',kind='fixture',native_id='e',name='e',roles=[],source_ids=[])\nfor id,v in [('zero',0),('null',None),('empty',''),('emptyList',[]),('notApplicable','不适用'),('unknownEnglish','unsupported'),('unknownCN','未解析')]:\n builder.add_fact(subject_kind='entity',subject_id='e',field_path=id,value=v)\nresult['statusBuilderContracts']=builder.document()['facts']\n(out/'source-recheck.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')\nprint(json.dumps({name:{'hash':result[name]['normalizedBlockSha'],'resolved':list(result[name]['resolved']),'renamed':list(result[name]['afterFunctionRename']),'slk':result[name]['slk']} for name in ['qcloud_20196412.w3x','qcloud_20197228.w3x']},ensure_ascii=False))\n",
+      "additional.py": "import sys,json,sqlite3,hashlib,gc,re\nfrom pathlib import Path\nsys.dont_write_bytecode=True\nroot=Path.cwd();out=Path(__file__).resolve().parent;sys.path.insert(0,str(root/'tools'))\nimport build_common_fact_layer as cf\ndb=sqlite3.connect((root/'app_data/database/green-circle.db').as_uri()+'?mode=ro',uri=True);db.execute('PRAGMA query_only=ON');db.row_factory=sqlite3.Row\nm=dict(db.execute(\"select * from maps where version='V9.0.1'\").fetchone());ar=Path(m['data_directory'])/'artifacts'\nb=cf.GraphBuilder(m['file_hash']);cf.load_pets(b,ar,m['file_hash']);cf.load_monsters(b,ar,m['file_hash']);cf.load_tower_modules(b,ar,m['file_hash']);doc=b.document();cf.validate_document(doc,m['file_hash']);h=hashlib.sha256(cf.canonical_json(doc).encode()).hexdigest()\nexisting=json.loads((out/'source.json').read_text(encoding='utf8'))['determinism'][1]['graphHashes'][0]\nforward=cf.GraphBuilder(m['file_hash']);cf.load_tower_modules(forward,ar,m['file_hash']);cf.load_monsters(forward,ar,m['file_hash']);cf.load_pets(forward,ar,m['file_hash']);forwardDoc=forward.document()\ndiffs={}\nfor key in ['entities','relations','facts','sources','sourceArtifacts']:\n a={r['id']:r for r in forwardDoc[key]};c={r['id']:r for r in doc[key]}\n changed=[{'id':i,'forward':a.get(i),'reverse':c.get(i)} for i in sorted(set(a)|set(c)) if a.get(i)!=c.get(i)]\n diffs[key]={'count':len(changed),'examples':changed[:20]}\ndiffs['coverage']={'forward':forwardDoc['coverage'],'reverse':doc['coverage']}\nrefs=[]\npatterns=[('hash_literal',r'\\b[0-9a-f]{64}\\b'),('fingerprint_gate',r'FINGERPRINT|REVIEWED_MAP_HASHES|LATEST_CONFIRMED_MAP'),('static_spec',r'KNOWN_HIDDEN_MECHANISMS|SCRIPT_EVIDENCE_LINKS|CONFIRMED_DIRECT_HERO_TOWERS|MANUAL_.*CONFIRMATIONS|PET_SPECS|PET_TOWER_LINK_SPECS|NATIVE_ALIAS_DEFAULTS|PLAYER_BASE_ABILITY_DEFAULTS'),('name_gate',r'function_rows\\(script_text, \"BUw\"|function BbV |I2R\\(Jv\\*50\\)|I2R\\(Ju\\*50\\)|set HQ\\[')]\nfor p in sorted((root/'tools').glob('*.py')):\n for n,l in enumerate(p.read_text(encoding='utf8').splitlines(),1):\n  categories=[name for name,pattern in patterns if re.search(pattern,l)]\n  if categories:refs.append({'path':p.relative_to(root).as_posix(),'line':n,'categories':categories,'text':l.strip()})\nresult={'reverseDomainBuild':{'hash':h,'expected':existing,'pass':h==existing,'differences':diffs},'inventory':refs}\n(out/'additional.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')\nprint(json.dumps({'reverseDomainBuild':result['reverseDomainBuild'],'inventoryReferences':len(refs)}));db.close()\n"
+    }
+  },
+  "_portableExport": {
+    "originalSha256": "f18e0b5775f2bf156f618eaec7ac7c58db798e93388cd43f5f15283e6f9303c5",
+    "originalBytes": 198593,
+    "retainedLocationClass": "local CAS",
+    "archiveId": "github-checkpoint-original-reports-20261003",
+    "pathMappingOnly": true
+  }
+}

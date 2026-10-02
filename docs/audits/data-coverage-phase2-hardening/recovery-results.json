@@ -1,0 +1,21 @@
+{
+  "gate": "PASS",
+  "maps": [
+    {
+      "snapshotId": "map:6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "unknownFacts": 6609,
+      "gaps": 6609,
+      "evidence": 1803
+    },
+    {
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "unknownFacts": 6646,
+      "gaps": 6646,
+      "evidence": 1803
+    }
+  ],
+  "events": 8813,
+  "featureCatalogueSha256": "2b48dea1fd52354c6d60e6854e36d2a2865dfc2d7584f91834a3cb262fe2f4e9",
+  "rawEvidenceAvailable": true,
+  "archiveEqual": true
+}

@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class VerifiedTowerDamageTextTests(unittest.TestCase):
-    def test_every_registered_map_resolves_all_sixteen_skills(self):
-        with closing(sqlite3.connect(ROOT / 'app_data' / 'database' / 'green-circle.db')) as database:
+    def test_legacy_global_markers_cannot_certify_any_complete_formula(self):
+        with closing(sqlite3.connect(f"file:{(ROOT / 'app_data/database/green-circle.db').as_posix()}?mode=ro", uri=True)) as database:
             database.row_factory = sqlite3.Row
             maps = list(database.execute('SELECT version, data_directory FROM maps'))
         for map_row in maps:
@@ -20,14 +20,10 @@ class VerifiedTowerDamageTextTests(unittest.TestCase):
                 encoding='utf-8', errors='replace'
             )
             resolved = resolve_verified_tower_damage(source)
-            self.assertEqual(
-                UNRESOLVED_SKILLS,
-                UNRESOLVED_SKILLS.intersection(resolved),
-                map_row['version'],
-            )
+            self.assertEqual({}, resolved, map_row['version'])
 
-    def test_published_artifacts_contain_verified_damage_for_all_sixteen_skills(self):
-        with closing(sqlite3.connect(ROOT / 'app_data' / 'database' / 'green-circle.db')) as database:
+    def test_read_only_legacy_artifacts_retain_original_formula_evidence(self):
+        with closing(sqlite3.connect(f"file:{(ROOT / 'app_data/database/green-circle.db').as_posix()}?mode=ro", uri=True)) as database:
             database.row_factory = sqlite3.Row
             maps = list(database.execute('SELECT version, data_directory FROM maps'))
         for map_row in maps:

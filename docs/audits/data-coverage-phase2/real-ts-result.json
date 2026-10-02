@@ -1,0 +1,83 @@
+{
+  "gate": "PASS",
+  "issues": [],
+  "real": [
+    {
+      "name": "known-normal",
+      "availability": "available",
+      "counts": {
+        "evidence": 1748,
+        "facts": 5456,
+        "gaps": 5456
+      },
+      "readSeconds": 0.1974208000000001,
+      "issues": []
+    },
+    {
+      "name": "v901",
+      "availability": "available",
+      "counts": {
+        "evidence": 1803,
+        "facts": 6609,
+        "gaps": 6609
+      },
+      "readSeconds": 0.20568460000000027,
+      "issues": []
+    },
+    {
+      "name": "v902",
+      "availability": "available",
+      "counts": {
+        "evidence": 1803,
+        "facts": 6646,
+        "gaps": 6646
+      },
+      "readSeconds": 0.20201600000000008,
+      "issues": []
+    }
+  ],
+  "comparisonSeconds": 7.6748384000000005,
+  "comparisonBeforeSeconds": 3.7214393,
+  "originalCompleteReportEquality": true,
+  "workerSeconds": 7.862179599999999,
+  "workerFullEquality": true,
+  "jsonRoundtripEquality": true,
+  "candidateGameplaySummary": {
+    "legacySemanticChanges": 88,
+    "gameplaySemanticChanges": 75,
+    "projectionChanges": 9,
+    "provenanceChanges": 2,
+    "knowledgeEvents": 5,
+    "comparableFacts": 273571,
+    "added": 4,
+    "removed": 2,
+    "modified": 487,
+    "uncertain": 10,
+    "rawChanges": 396,
+    "semanticChanges": 88,
+    "structureChanges": 0,
+    "changedArtifacts": 9,
+    "unresolvedArtifacts": 0
+  },
+  "auditSummary": {
+    "total": 8813,
+    "byType": {
+      "unknown_mechanic_added": 0,
+      "unknown_mechanic_change": 4036,
+      "coverage_regression": 4,
+      "knowledge_gain": 0,
+      "source_unavailable": 4508,
+      "provenance_change": 265,
+      "technical_change": 0
+    },
+    "gameplayChanges": 0
+  },
+  "auditGapCount": 4,
+  "defaultShown": 8548,
+  "retained": 8813,
+  "candidateSets": 4,
+  "candidateRelationsRetained": 9200508,
+  "eventArchive": "v902\\artifacts\\coverage\\comparisons\\73d65a9bdb3e4b5cc9d8c3718ca4d8c03a2820851d2e428c4d8c370769039228.json",
+  "eventArchiveBytes": 8210231,
+  "eventArchiveSha256": "77c0d84e2e0b57ce8c166df296cf1f90017ab134f0c20ebd73405932339c4eb6"
+}

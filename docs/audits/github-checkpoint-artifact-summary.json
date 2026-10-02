@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Portable evidence index; full payloads are deliberately not committed",
+  "originalReportsArchive": {
+    "id": "github-checkpoint-original-reports-20261003",
+    "retainedLocationClass": "local CAS",
+    "records": [
+      {
+        "path": "config/snapshot-rule-identity.json",
+        "sha256": "d0dea1652077f60cf99925c91e0002104a798539453deaac625db0f1a5fbe664",
+        "bytes": 747
+      },
+      {
+        "path": "docs/audits/data-coverage-phase-a1/final-checks.json",
+        "sha256": "d50a9364916e6d984a85c63a914b7baf6a3ceb3f4d40bff68d68a206a27ce35a",
+        "bytes": 261
+      },
+      {
+        "path": "docs/audits/data-coverage-phase-a1/real-backup-final-results.json",
+        "sha256": "f2e1ec14465aa426fe0615d46833fa5cf230b3d97d252e2b38dd91ecee79ee77",
+        "bytes": 452
+      },
+      {
+        "path": "docs/audits/data-coverage-phase-a1/standalone-comparison-results.json",
+        "sha256": "b5038d9f5dcf30a8d4d1907938af989d3636eba7210b75b9ba8361f8ec7e72fa",
+        "bytes": 1024
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/benchmark-after.json",
+        "sha256": "4355686204969cac9f658e2b5a71f7c9f03873ddecf8a1cfb9135ac88ce8edc4",
+        "bytes": 1141
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/benchmark-before.json",
+        "sha256": "52182a473b52c51e693a5596261e9cb01b5c63c90e5f3b03474a4e0038c26bcd",
+        "bytes": 1101
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/benchmark-worker-after.json",
+        "sha256": "615d41b7603472d98f2422342831fb6929159117eed03b0bda18455c796c92b8",
+        "bytes": 1140
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/benchmark-worker-before.json",
+        "sha256": "667669538d82f46b77be10ea0f4317567dc3842b2a435781e1f935b88a1fee76",
+        "bytes": 1106
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/hardening-real-audit.json",
+        "sha256": "96574553566ddd6d2b553e914a625cd690a871c5fd9bded19df5f01c70c964eb",
+        "bytes": 2242
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/python-tests.json",
+        "sha256": "6c9b376ec73bb8a4fa3192b394a49993456d67559aa8a460831152b4c82f3e99",
+        "bytes": 111
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/real-map-clusters.json",
+        "sha256": "f6c942335e4f6c4267da68c8e0c32fc348368f70be4af63c6bea4b0c4bd92ecd",
+        "bytes": 70346
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/recovery-results.json",
+        "sha256": "07f318e04a6aa5f7ce2686ca5c247e0fa7e75e48d6646217c7091194ea92f817",
+        "bytes": 578
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/source-integrity.json",
+        "sha256": "9f1e1999ee9eb916088527681ed638658835149aa42ea04ebeac80e7c0e82e9e",
+        "bytes": 19461
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/storage-compare.json",
+        "sha256": "b365f60695eb5a5e12686c1a7d5cc35844094dca8e7350fe6786870548532240",
+        "bytes": 266
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/v901-hardening-result.json",
+        "sha256": "c36a7488848095cc702597b43598afb18dc34208715b902c974d6589102a296b",
+        "bytes": 2686
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2-hardening/v902-hardening-result.json",
+        "sha256": "7ae26b58e7c3007efa6cba25b2784ec6cf58bac733329706b7a5186c9f7b85e6",
+        "bytes": 2684
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2/a2-gate-final.json",
+        "sha256": "81a60c1e83523245e773a718e8771e3fc7e020208f8a0e4972e0b1e6b7db7249",
+        "bytes": 683
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2/a3-gate.json",
+        "sha256": "19c8f876a524e450a49cfb0061b0d21b306cf2c55811e7d84e1ee8ff319607fb",
+        "bytes": 386
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2/candidate-normalization-proof.json",
+        "sha256": "df0a1ec24d9cea90c0a2cbbb1365a5aa3234fdde0b0932d508c8080dd03f5d8e",
+        "bytes": 144
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2/official-final.json",
+        "sha256": "8f96d08229ac7e8c973a6483c68c73acd529aac16657e9d348e93f17d5123a39",
+        "bytes": 151
+      },
+      {
+        "path": "docs/audits/data-coverage-phase2/real-ts-result.json",
+        "sha256": "85302e6bfbc4cb876a984342d7256edace8b6bc18d21f2dbc5ce9e220d09347b",
+        "bytes": 2099
+      },
+      {
+        "path": "docs/audits/data-coverage-phase3/README.md",
+        "sha256": "ebb2fb7b1e1fb2994c1c9deb448c79d897732cbc3e6bd4e3eae7fcbec21539c6",
+        "bytes": 570
+      },
+      {
+        "path": "docs/audits/data-coverage-phase3/formal-data-integrity.json",
+        "sha256": "82d2569f6c326d7d7ded244b71074a36cf64532e30e03cd2cafe4ec5c9b387f0",
+        "bytes": 12908
+      },
+      {
+        "path": "docs/audits/data-coverage-phase3/gate.json",
+        "sha256": "9868fa9462123b76e611ce2cdd9c9d6ff7700bfdd5dbf6ec66643519ec5e1189",
+        "bytes": 1466
+      },
+      {
+        "path": "docs/audits/data-coverage-phase3/performance-storage.json",
+        "sha256": "3826ad37c160876dc0bee4b82aa02d00c393012cdaf34e94cd7071cd6b98e281",
+        "bytes": 6215
+      },
+      {
+        "path": "docs/audits/data-coverage-phase3/reconciliation-summary.json",
+        "sha256": "a9f4b395e4123aeb389cbba71ea378eac27ed37aa01a23b96c193bed2802b5c1",
+        "bytes": 1441
+      },
+      {
+        "path": "docs/audits/data-coverage-phase3/unknown-density-summary.json",
+        "sha256": "3c03b3763b2ca53a60c7e643a2d441a178cd5413ebafc53b59b0a60bd9d8cabe",
+        "bytes": 24625
+      },
+      {
+        "path": "docs/audits/data-coverage-phase3/validation-summary.json",
+        "sha256": "a45fb72db5e6a2393805f8c89af33fa2d1079390ceca2665ee14c823b618c778",
+        "bytes": 55132
+      },
+      {
+        "path": "docs/changes/v1.0.23.md",
+        "sha256": "f9e9ac05721ff0520cb19859df617028a7ad422b33aafdb491932940615a773e",
+        "bytes": 656
+      },
+      {
+        "path": "docs/comparison-final-accuracy-gate.md",
+        "sha256": "d7fbe7ab049d3ed903aab5c8c54eebdb1e9aef7c75a4f47b6b2085b784a6bf9e",
+        "bytes": 7388
+      },
+      {
+        "path": "docs/comparison-root-cause-repair.md",
+        "sha256": "965d047ad252d9be67ca9fe9718ae787ace0759acfd5a92a4133b020381fa97c",
+        "bytes": 12124
+      },
+      {
+        "path": "docs/comparison-system-audit-v2.json",
+        "sha256": "f18e0b5775f2bf156f618eaec7ac7c58db798e93388cd43f5f15283e6f9303c5",
+        "bytes": 198593
+      },
+      {
+        "path": "docs/comparison-system-audit-v2.md",
+        "sha256": "fa2ad21b7ca32faa666247edba120c3323811753bbea1107a29a2d731fba33be",
+        "bytes": 42886
+      },
+      {
+        "path": "docs/comparison-system-phase1-repair.json",
+        "sha256": "f9a0503960c0a7685a4629a702c4ae65b2e19838bf775f3faaa1dc2c9bac7e34",
+        "bytes": 464608
+      },
+      {
+        "path": "docs/comparison-system-phase1-repair.md",
+        "sha256": "cd40c990bb06ffe9cbaebc8b86782f94c362ba68e1ede35c73002bd0d9df35f8",
+        "bytes": 10955
+      },
+      {
+        "path": "docs/data-coverage-phase-a1-repair.json",
+        "sha256": "94ad28e221f7c1a628c6df5bdc98d80bd141654465955f89b8516d5b8f16c20a",
+        "bytes": 47567
+      },
+      {
+        "path": "docs/data-coverage-phase-a1-repair.md",
+        "sha256": "db6f9799f89aa06fcb99a4288ac421e8c6913f55534cd1f78d51c1c3e4f17841",
+        "bytes": 23702
+      },
+      {
+        "path": "docs/data-coverage-phase2-hardening.json",
+        "sha256": "11111362c0b4d12e531b69c566f34d8a337a50fcfcccb5ae0d57864db33320ef",
+        "bytes": 36170
+      },
+      {
+        "path": "docs/data-coverage-phase2-hardening.md",
+        "sha256": "5ff47f1d987ac7fd6bade6e813059d9f1199fc9d9e968254d98745f2a40bd616",
+        "bytes": 13905
+      },
+      {
+        "path": "docs/data-coverage-phase2-report.json",
+        "sha256": "6be47bc6a5d37cf9f39904a8fde524150db56412f028363c8a621ab9cb25bccf",
+        "bytes": 404814
+      },
+      {
+        "path": "docs/data-coverage-phase2-report.md",
+        "sha256": "45eb6f52af632a91b88fdf3be0f78e3717e286ed3af617681f5738d59cfc6795",
+        "bytes": 10772
+      },
+      {
+        "path": "docs/data-coverage-phase3-report.json",
+        "sha256": "eb7c26934f0d1109075484eede9ecdde6a4536549794fdf3c3d064919ffb19be",
+        "bytes": 114274
+      },
+      {
+        "path": "docs/data-coverage-phase3-report.md",
+        "sha256": "68a7f2a8efaebfc81405cd47ed877b6c30faed42ab8b5c70fad83681fa78f332",
+        "bytes": 16708
+      },
+      {
+        "path": "docs/github-checkpoint-preflight.md",
+        "sha256": "657e8a63869ad619b765bf74b5149e8264c80140f25524c0a8315b63a32ecaba",
+        "bytes": 35322
+      },
+      {
+        "path": "docs/latest-map-comparison-root-cause-audit.json",
+        "sha256": "389a60e937f8f567c6d9ac3c830745dcac762b90c6c870d9c7b340108d79f7d3",
+        "bytes": 19116
+      },
+      {
+        "path": "docs/latest-map-comparison-root-cause-audit.md",
+        "sha256": "c9e72db01d267ce96916d3217f6b571d663c641a57c059edc659e5a3a0eec1d5",
+        "bytes": 20058
+      },
+      {
+        "path": "docs/packaging-storage-v2.md",
+        "sha256": "070c7013784b2638b53a7209a6a6e229f9f908b0d43f7c51a1ccbce293fe8988",
+        "bytes": 10166
+      },
+      {
+        "path": "docs/storage-lifecycle-v1.md",
+        "sha256": "fc07686f43306db0704868da449e21b02153a7e4de9783b21d3aa4ae1d816907",
+        "bytes": 8321
+      }
+    ]
+  },
+  "largeLocalAuditArtifacts": [
+    {
+      "role": "docs/audits/common-fact-closeout-reconciliation.json",
+      "sha256": "ad002fc8c6be27283cef939b8d69adf2c70dec2550858998efac4f8178623db3",
+      "logicalBytes": 21058528,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/common-fact-uncertainty-groups.json",
+      "sha256": "aca4653b434d280549b40a03f456b8e67bdc30fc5c8b44c111fd491ea9262c91",
+      "logicalBytes": 3574157,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/common-fact-uncertainty-source-resolution.json",
+      "sha256": "e54a5caf391f550065709c0e887af25c88273571e20ca533c816372a72bfe691",
+      "logicalBytes": 1854791,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/comparison-coverage-2026-09-10/report.json",
+      "sha256": "476ed8b6de1131571d45d2b4ef4fc0645391aa54f27c4f53c778376bbdcde8f0",
+      "logicalBytes": 1471704,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/comparison-root-cause-diagnostics.json",
+      "sha256": "223d034c22e46a146b625bcf1cdc54f99a44ed59cf358822c4e83d7b15632a47",
+      "logicalBytes": 1368268,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-completeness-2026-09-10/pages/skill-data-audit.json",
+      "sha256": "1f33cca6896c208802506122131da4f418a04f88c8b5a378474d7714a63327c4",
+      "logicalBytes": 2668993,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-completeness-2026-09-10/towers/tower_skill_completeness.json",
+      "sha256": "619f706fc7a9dc36fc1596b376d125957336a4cb90b8f839cbdc7791d5dacaa3",
+      "logicalBytes": 1396352,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-completion-2026-09-11/comparison-report.json",
+      "sha256": "476ed8b6de1131571d45d2b4ef4fc0645391aa54f27c4f53c778376bbdcde8f0",
+      "logicalBytes": 1471704,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-completion-2026-09-11/page-audit.json",
+      "sha256": "efe7d97ffbe698f624ee51bf8860bd465bd154ba0053a60726f0b4a39e8bc753",
+      "logicalBytes": 2693414,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase-a1/ledger-samples/known-normal/evidence.jsonl",
+      "sha256": "1be6feadc1ab23bbd44c6b297d530ac431455194ecc35c751dabf38a188819f9",
+      "logicalBytes": 2571710,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase-a1/ledger-samples/known-normal/source_inventory.json",
+      "sha256": "8407899af80bf29b0423273021af7d3d58f3033c11314499eff3077126fcfb9c",
+      "logicalBytes": 1133075,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase-a1/ledger-samples/v901/evidence.jsonl",
+      "sha256": "0c8e136750f0c319929b3800da14e542860107275351c211c99bc0b6d1a58076",
+      "logicalBytes": 2652288,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase-a1/ledger-samples/v901/source_inventory.json",
+      "sha256": "c60d9b4a5b104f6dc3a1756b6b535f05e1ebfd3e7c86666e26cf38fba0ae9998",
+      "logicalBytes": 1165416,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase-a1/ledger-samples/v902/evidence.jsonl",
+      "sha256": "11a2bd0d66846f37fa2de8d5d9d3d65f4519f8c9b296004812cc19d36a1c55a5",
+      "logicalBytes": 2652412,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase-a1/ledger-samples/v902/source_inventory.json",
+      "sha256": "a1b26558185d3d6f6ef7c0dc6a0777f1438d7690a274efc36a6c5dfca0e4ca7d",
+      "logicalBytes": 1165478,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase2/candidate-report.json",
+      "sha256": "4c818ecbeb8749c241140c52033cde8ed10016b4bc136028d88299fadc04f67a",
+      "logicalBytes": 8435134,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase2/official-before.json",
+      "sha256": "586c9b3c63bbc4dae37e791bc1ca62694faf970f6a873135de786b8b0597cbb3",
+      "logicalBytes": 8382,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase2-hardening/official-after.json",
+      "sha256": "29a917fb37621cafafcd2e3b199c3295f2d1778eb95167f0b69b85870308ac84",
+      "logicalBytes": 8384,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase2-hardening/official-before.json",
+      "sha256": "586c9b3c63bbc4dae37e791bc1ca62694faf970f6a873135de786b8b0597cbb3",
+      "logicalBytes": 8382,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/data-coverage-phase2-hardening/unknown-hardening-reconciliation.json",
+      "sha256": "88e912deae0e69e7eafeb964171f11c7e88b334bcc17218de95ef4d9541c9c50",
+      "logicalBytes": 8597597,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/monster-rules-2026-09-11/8.7.7-to-8.8.2.json",
+      "sha256": "862e6e5d04a3bb7fd00fb540517d44e92a2046edb3dc494c5ded4f4d9631701d",
+      "logicalBytes": 1700134,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/monster-rules-2026-09-11/8.7.8-to-8.8.2.json",
+      "sha256": "4c2fae58226101a42021dcf6ec8750b9a003f3423eea914ea0d9364d7ed19ecd",
+      "logicalBytes": 1700134,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/page-skills-2026-09-10/skill-data-audit.json",
+      "sha256": "1f33cca6896c208802506122131da4f418a04f88c8b5a378474d7714a63327c4",
+      "logicalBytes": 2668993,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/project-data-2026-08-10/project_data_completeness.json",
+      "sha256": "50663ab6f597ef7cded8443c9de87ca9f6105915fbe90fce6b98740d7f344978",
+      "logicalBytes": 1070700,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-identity-root-cause/after-final-report.json",
+      "sha256": "1187d526331784173d0371aedc58fa4611ecf71bcc61c23b45d5fc5b746ac3f6",
+      "logicalBytes": 3445939,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-identity-root-cause/after-related-units-report.json",
+      "sha256": "8c17a70bd4736948f083411018ca8b75336a4b2b3d45a77b64534702761a755a",
+      "logicalBytes": 3533296,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-identity-root-cause/after-report.json",
+      "sha256": "5f84d67912adf5ffb7e2b6d441fa9849fd81f4a62a46e520b8a270a77f99831b",
+      "logicalBytes": 5959621,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-identity-root-cause/before-report.json",
+      "sha256": "6e1d15049d47f8ff4eb20783edde90246bdb5808abca69777e6ac9200a714c90",
+      "logicalBytes": 98623881,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-identity-root-cause/final-forward-report.json",
+      "sha256": "ae33f83926bd0f04b757e91e0fd1383cc3ffbe52e6e0693f494642363f70bc92",
+      "logicalBytes": 3248641,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-identity-root-cause/final-reverse-report.json",
+      "sha256": "514b4f0ed2ca7126865bef4ef43df984fe392619882d58b87447d1e7874d8b8b",
+      "logicalBytes": 3257919,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-semantic-integrity/after-report.json",
+      "sha256": "b235e1b0c8679e92d10958ae07afdfa6f38cdebf14ce6326eba62811b283c912",
+      "logicalBytes": 4005977,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-semantic-integrity/after-reverse-report.json",
+      "sha256": "585169a0113b7b2ace0f5777bf3502fd253b232c96f2ab3437ba7e8486ea82ba",
+      "logicalBytes": 4015905,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-semantic-integrity/history-v858-v871.json",
+      "sha256": "823371cf2519d5a0d095b61d98f70cad59cb0b7cd76711f5a25266a5079363af",
+      "logicalBytes": 1954252,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-semantic-integrity/history-v879-v881.json",
+      "sha256": "6f5d217047536d46c02aa3026a98d45ba4d12a210db843b2d8703cb286207d1a",
+      "logicalBytes": 1185497,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-semantic-integrity/staged-forward-report.json",
+      "sha256": "b235e1b0c8679e92d10958ae07afdfa6f38cdebf14ce6326eba62811b283c912",
+      "logicalBytes": 4005977,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    },
+    {
+      "role": "docs/audits/v901-semantic-integrity/staged-reverse-report.json",
+      "sha256": "585169a0113b7b2ace0f5777bf3502fd253b232c96f2ab3437ba7e8486ea82ba",
+      "logicalBytes": 4015905,
+      "retainedLocationClass": "local audit archive / CAS",
+      "committedPayload": false
+    }
+  ],
+  "eventCounts": {
+    "knownGoodLegacySemanticChanges": 726,
+    "candidate": {
+      "gameplay": 75,
+      "projection": 9,
+      "provenance": 2,
+      "knowledge": 5
+    },
+    "hardeningUnknownEvents": 8813,
+    "candidatePoolUnion": 9200508,
+    "phase3RetainedUnknowns": 18676,
+    "phase3PartiallyExplainedUnknowns": 1297,
+    "newlyDiscoveredGameplayChange": 0
+  },
+  "phase3FullArtifacts": {
+    "snapshotId": "data-coverage-phase3-final-validation-20261002",
+    "logicalBytes": 9004853884,
+    "files": 14547,
+    "retainedLocationClass": "local CAS",
+    "committedPayload": false
+  }
+}

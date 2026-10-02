@@ -206,7 +206,8 @@ class ParseRegisteredMapTests(unittest.TestCase):
                 )
 
             self.assertEqual(calls, 0)
-            self.assertFalse((root / "map-data" / "artifacts").exists())
+            self.assertFalse((root / "map-data" / "artifacts" / "player_profiles").exists())
+            self.assertTrue((root / "map-data" / "artifacts" / "coverage").exists())
 
     def test_publishes_once_and_reuses_matching_cache(self):
         with TemporaryDirectory() as tmp:
@@ -757,7 +758,8 @@ class ParseRegisteredMapTests(unittest.TestCase):
                     pipeline=invalid_pipeline,
                 )
 
-            self.assertFalse((root / "map-data" / "artifacts").exists())
+            self.assertFalse((root / "map-data" / "artifacts" / "player_profiles").exists())
+            self.assertTrue((root / "map-data" / "artifacts" / "coverage").exists())
 
     def test_zero_growth_towers_cannot_be_marked_as_complete(self):
         with TemporaryDirectory() as tmp:

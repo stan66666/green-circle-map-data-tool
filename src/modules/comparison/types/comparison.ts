@@ -7,11 +7,35 @@ import type { ChangeAssessment } from '../utils/change-assessment.js';
 
 export type PlayerTowerCategory = '英雄塔' | '成长塔';
 export type ComparisonChangeKind = 'added' | 'removed' | 'modified' | 'uncertain';
-export type PlayerChangeDirection = 'buff' | 'nerf' | 'mixed' | 'neutral';
+export type PlayerChangeDirection = 'buff' | 'nerf' | 'mixed' | 'neutral' | 'unknown';
 export type TowerComparisonStatus = ComparisonChangeKind | 'unchanged';
 
+export interface PlayerFieldIdentity {
+  mechanicId?: string;
+  formId?: string;
+  levelId?: string;
+  variantId?: string;
+  entityId: string;
+  skillId: string | null;
+  skillIds?: string[];
+  fieldId: string;
+  sources?: Array<{
+    side: 'baseline' | 'current';
+    abilityId: string;
+    sourceFile: string;
+    sourceLine: string;
+    sourceType: string;
+    rawField: string;
+  }>;
+}
+
 export interface PlayerFieldChange {
+  sourceTextChange?: 'observed';
+  runtimeEffectState?: 'unknown' | 'scalar_field_known';
+  semanticEventId?: string;
+  projectionOf?: string;
   assessment?: ChangeAssessment;
+  identity?: PlayerFieldIdentity;
   scope: '塔' | '技能';
   skillName: string | null;
   field: string;
@@ -91,6 +115,7 @@ export type ClassifiedTowerComparisonCategoryId =
 
 export interface ClassifiedTowerFieldChange {
   assessment?: ChangeAssessment;
+  identity?: { entityId: string; fieldId: string };
   subjectName: string;
   field: string;
   oldValue: string;
@@ -157,6 +182,12 @@ export type CommonFactChangeKind = 'added' | 'removed' | 'modified';
 export type CommonFactChangeCertainty = 'confirmed' | 'uncertain';
 
 export interface CommonFactValueChange {
+  runtimeEffectState?: 'unknown' | 'scalar_field_known';
+  semanticEventId?: string;
+  lineageRole?: 'canonical' | 'projection' | 'aggregate' | 'raw';
+  derivedFrom?: string[];
+  assessment?: ChangeAssessment;
+  evidenceAxis?: 'source_change' | 'knowledge_change' | 'provenance_change' | 'unknown';
   factId: string;
   subjectKind: 'entity' | 'relation';
   subjectId: string;
@@ -199,6 +230,12 @@ export interface CommonFactArtifactChange {
 }
 
 export interface CommonFactComparisonSummary {
+  /** Compatibility metric; not a count of unique gameplay mechanisms. */
+  legacySemanticChanges?: number;
+  gameplaySemanticChanges?: number;
+  projectionChanges?: number;
+  provenanceChanges?: number;
+  knowledgeEvents?: number;
   comparableFacts: number;
   added: number;
   removed: number;
@@ -212,6 +249,12 @@ export interface CommonFactComparisonSummary {
 }
 
 export interface CommonFactComparisonReport {
+  legacySummary?: CommonFactComparisonSummary;
+  legacyChanges?: CommonFactValueChange[];
+  projections?: CommonFactValueChange[];
+  provenanceChanges?: CommonFactValueChange[];
+  knowledgeEvents?: ComparisonKnowledgeEvent[];
+  knownCoverage?: KnownCoverageSummary;
   availability: CommonFactComparisonAvailability;
   coverageComplete: boolean;
   summary: CommonFactComparisonSummary;
@@ -220,6 +263,28 @@ export interface CommonFactComparisonReport {
   structureChanges: CommonFactStructureChange[];
   artifacts: CommonFactArtifactChange[];
   issues: string[];
+}
+
+export interface ComparisonKnowledgeEvent {
+  factId: string;
+  type: 'PARSER_COVERAGE_REGRESSION' | 'KNOWLEDGE_GAIN' | 'KNOWLEDGE_STATUS_CHANGE' | 'SOURCE_PRESENCE_UNPROVEN' | 'UNINTERPRETED_SOURCE_CHANGE';
+  baselineState: string;
+  currentState: string;
+  gameplayDirection: 'unknown';
+  oldValue?: unknown;
+  newValue?: unknown;
+}
+
+export interface KnownCoverageSummary {
+  scope: 'normalized_runtime_artifacts';
+  originalMapCoverageComplete: false;
+  runtimeArtifactCoverageComplete: boolean;
+  baselineSnapshotIdentity: 'verified' | 'legacy_unverified';
+  currentSnapshotIdentity: 'verified' | 'legacy_unverified';
+  knownFacts: number;
+  uncertainFacts: number;
+  coverageRegressions: number;
+  unknownRegions: string[];
 }
 
 export type CommonFactDomainId =
@@ -271,6 +336,8 @@ export interface CommonFactDomainCoverageReport {
 }
 
 export interface MapComparisonReport extends TowerComparisonReport {
+  mechanicComparison?: import('@/shared/types/mechanic-fact.js').MechanicComparisonReport;
+  dataCoverageComparison?: import('@/shared/types/data-coverage.js').DataCoverageComparisonReport;
   monsterSummary: MonsterComparisonSummary;
   monsters: PlayerMonsterComparison[];
   classifiedTowerSummary: ClassifiedTowerComparisonSummary;

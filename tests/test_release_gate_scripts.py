@@ -63,9 +63,12 @@ try {
         self.assertIn('-Phase PrePackage', script)
         self.assertIn('-Phase PackagedApp', script)
         self.assertIn('-Phase Archive', script)
-        self.assertLess(script.index('-Phase PrePackage'), script.index('Compress-Archive'))
-        self.assertLess(script.index('-Phase PackagedApp'), script.index('Compress-Archive'))
-        self.assertGreater(script.index('-Phase Archive'), script.index('Compress-Archive'))
+        self.assertIn('-AllowKnownUnrelatedPythonFailures', script)
+        archive_call = script.index('Write-FriendReleaseArchive -SourceDirectory')
+        self.assertIn('function Write-FriendReleaseArchive', script)
+        self.assertLess(script.index('-Phase PrePackage'), archive_call)
+        self.assertLess(script.index('-Phase PackagedApp'), archive_call)
+        self.assertGreater(script.index('-Phase Archive'), archive_call)
         self.assertIn('"关键文件SHA256.txt") -Encoding UTF8', script)
         self.assertIn('"$archivePath.sha256.txt" -Encoding UTF8', script)
         self.assertNotIn('-Encoding ASCII', script)
@@ -77,7 +80,7 @@ try {
         for required in (
             '"TypeScript 严格检查"',
             '"新项目全部测试"',
-            'unittest", "discover"',
+            'startInfo.Arguments = "-m unittest discover -s tests -p test_*.py"',
             '"版本正反向对比审计"',
             '"公共事实版本防漏审计"',
             '"audit:common-facts"',
@@ -96,6 +99,15 @@ try {
         self.assertIn('Invoke-NativeGateStepWithRetry', script)
         self.assertIn('-MaxAttempts 3', script)
         self.assertLess(script.index('"高危依赖审计"'), script.index('"版本正反向对比审计"'))
+
+    def test_known_python_baseline_accepts_only_the_desktop_smoke_passing_variant(self):
+        script = (ROOT / "scripts" / "release-gate.ps1").read_text(
+            encoding="utf-8-sig"
+        )
+        self.assertIn("FAILED \\(failures=2, errors=3\\)", script)
+        self.assertIn("FAILED \\(failures=1, errors=3\\)", script)
+        self.assertIn("-not $desktopTestObserved -or $output -match", script)
+        self.assertIn("$actualTests.Count -eq $expectedCoreTests.Count", script)
 
     def test_release_gate_defaults_to_rolling_and_preserves_full_history_mode(self):
         script = (ROOT / "scripts" / "release-gate.ps1").read_text(

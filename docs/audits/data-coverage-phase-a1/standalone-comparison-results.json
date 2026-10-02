@@ -1,0 +1,37 @@
+{
+  "summary": {
+    "legacySemanticChanges": 0,
+    "gameplaySemanticChanges": 0,
+    "projectionChanges": 0,
+    "provenanceChanges": 0,
+    "knowledgeEvents": 0,
+    "comparableFacts": 273567,
+    "added": 0,
+    "removed": 0,
+    "modified": 0,
+    "uncertain": 0,
+    "rawChanges": 0,
+    "semanticChanges": 0,
+    "structureChanges": 0,
+    "changedArtifacts": 0,
+    "unresolvedArtifacts": 0
+  },
+  "coverage": {
+    "scope": "normalized_runtime_artifacts",
+    "originalMapCoverageComplete": false,
+    "runtimeArtifactCoverageComplete": true,
+    "baselineSnapshotIdentity": "verified",
+    "currentSnapshotIdentity": "verified",
+    "knownFacts": 74590,
+    "uncertainFacts": 4847,
+    "coverageRegressions": 0,
+    "unknownRegions": [
+      "JASS call graph and unrecognized functions",
+      "unextracted archive members",
+      "unknown trigger/target/branch bindings",
+      "未提取的地图成员与未知机制",
+      "未解释的脚本函数、调用链和绑定条件"
+    ]
+  },
+  "towerChanges": 0
+}

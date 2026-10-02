@@ -1,0 +1,47 @@
+{
+  "hardeningEvents": 8813,
+  "allHardeningEventFactsRetained": true,
+  "unknownRows": 18676,
+  "partialUnknowns": 1297,
+  "fullyResolvedUnknowns": 0,
+  "dispositions": {
+    "retained_unknown": 17376,
+    "partial_mechanic": 1297,
+    "identity_ambiguous": 3
+  },
+  "perMap": [
+    {
+      "name": "v882",
+      "dispositions": {
+        "retained_unknown": 5001,
+        "partial_mechanic": 419,
+        "identity_ambiguous": 1
+      },
+      "proofPolicy": "exact evidence, canonical Unknown, native call site, source location and rule identity; no runtime certification"
+    },
+    {
+      "name": "v901",
+      "dispositions": {
+        "retained_unknown": 6169,
+        "partial_mechanic": 439,
+        "identity_ambiguous": 1
+      },
+      "proofPolicy": "exact evidence, canonical Unknown, native call site, source location and rule identity; no runtime certification"
+    },
+    {
+      "name": "v902",
+      "dispositions": {
+        "partial_mechanic": 439,
+        "retained_unknown": 6206,
+        "identity_ambiguous": 1
+      },
+      "proofPolicy": "exact evidence, canonical Unknown, native call site, source location and rule identity; no runtime certification"
+    }
+  ],
+  "fullLedgersInCAS": [
+    "v882-resolution-reconciliation.json",
+    "v901-resolution-reconciliation.json",
+    "v902-resolution-reconciliation.json",
+    "hardening-event-reconciliation.json"
+  ]
+}

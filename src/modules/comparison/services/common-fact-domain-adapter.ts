@@ -648,7 +648,7 @@ export function buildCommonFactDomainCoverage(
         kind: change.kind,
         certainty: change.certainty,
       };
-      candidate.assessment = assessDataChange(candidate.oldValue, candidate.newValue, change.certainty === 'uncertain');
+      candidate.assessment = change.assessment ?? assessDataChange(candidate.oldValue, candidate.newValue, change.certainty === 'uncertain');
       if (change.baselineStatus === 'unresolved' && change.currentStatus === 'confirmed') {
         candidate.assessment = 'data_supplement';
       }

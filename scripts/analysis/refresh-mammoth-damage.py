@@ -1,6 +1,7 @@
 """Refresh only source-resolved mammoth damage and the dependent common facts."""
 import json
 import hashlib
+import argparse
 from pathlib import Path
 import shutil
 import sqlite3
@@ -10,23 +11,27 @@ from datetime import datetime, timezone
 root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / 'tools'))
 from packaging_history import HistoryStore
+from storage_lifecycle import TaskWorkspace
 from mammoth_damage_text import resolve_mammoth_damage
 from build_common_fact_layer import build_common_fact_layer
 from parse_registered_map import _publish_artifact, audit_artifact
 
-run = root / '.packaging/work/mammoth-damage-49'
+args = argparse.ArgumentParser(description=__doc__)
+args.add_argument('--keep-milestone', action='store_true',
+                   help='显式保留本轮 before/after 完整快照；默认只用临时 workspace')
+KEEP_MILESTONE = args.parse_args().keep_milestone
+workspace = TaskWorkspace(root, 'refresh mammoth damage and dependent facts', auto_finish_on_exit=True)
+run = workspace.path
 store = HistoryStore(root)
 snapshot_id = 'mammoth-damage-49'
-if (store.snapshots_root / snapshot_id).exists():
+if KEEP_MILESTONE and (store.snapshots_root / snapshot_id).exists():
     raise RuntimeError(f'历史 snapshot 已存在，拒绝覆盖：{snapshot_id}')
 with sqlite3.connect(f'file:{(root/"app_data/database/green-circle.db").as_posix()}?mode=ro', uri=True) as db:
     db.row_factory = sqlite3.Row
     maps = [dict(row) for row in db.execute('select * from maps')]
-if run.exists():
-    raise RuntimeError(f'发现未完成的 work 目录，先检查再处理：{run}')
 for row in maps:
     before_id = f'{snapshot_id}-before-{row["id"]}'
-    if (store.snapshots_root / before_id).exists():
+    if KEEP_MILESTONE and (store.snapshots_root / before_id).exists():
         raise RuntimeError(f'更新前 snapshot 已存在，拒绝覆盖：{before_id}')
 
 def save(path, value):
@@ -38,18 +43,13 @@ for row in maps:
     stage = run/row['id']/'artifacts'
     shutil.copytree(target, stage, dirs_exist_ok=True)
     before_id = f'{snapshot_id}-before-{row["id"]}'
-    store.create(
-        stage,
-        before_id,
-        f'Mammoth damage refresh before-state for {row["version"]}',
-        {
-            'mapId': row['id'],
-            'mapVersion': row['version'],
-            'mapSha256': row['file_hash'],
-            'parserVersion': '48',
-            'phase': 'before',
-        },
-    )
+    if KEEP_MILESTONE:
+        purpose = f'Mammoth damage refresh before-state for {row["version"]}'
+        store.create(stage, before_id, purpose, {
+            'mapId': row['id'], 'mapVersion': row['version'],
+            'mapSha256': row['file_hash'], 'parserVersion': '48', 'phase': 'before',
+        }, keep_milestone=True)
+        store.promote(before_id, before_id, purpose)
     resolved = resolve_mammoth_damage((stage/'raw/war3map.j').read_text(encoding='utf-8'))
     assert set(resolved) == {'A0M8', 'A0MA'}, row['version']
     evidence_path = stage/'player_profiles/comparison_evidence.json'
@@ -95,16 +95,12 @@ for row in maps:
     print('Prepared ' + row['version'], flush=True)
 for row in maps:
     _publish_artifact(run/row['id']/'artifacts', Path(row['data_directory'])/'artifacts')
-store.create(
-    run,
-    snapshot_id,
-    'Source-resolved mammoth damage and dependent common-fact results',
-    {
-        'parserVersion': '49',
-        'mapIds': [row['id'] for row in maps],
-        'phase': 'after',
+if KEEP_MILESTONE:
+    purpose = 'Source-resolved mammoth damage and dependent common-fact results'
+    store.create(run, snapshot_id, purpose, {
+        'parserVersion': '49', 'mapIds': [row['id'] for row in maps], 'phase': 'after',
         'beforeSnapshotIds': [f'{snapshot_id}-before-{row["id"]}' for row in maps],
-    },
-)
-shutil.rmtree(run)
+    }, keep_milestone=True)
+    store.promote(snapshot_id, snapshot_id, purpose)
+workspace.finish(succeeded=True)
 print(f'Published {len(maps)} maps', flush=True)

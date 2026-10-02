@@ -49,6 +49,9 @@ export interface CommonFactRelation {
 }
 
 export interface CommonFactRecord {
+  knowledgeState?: 'known' | 'empty' | 'unknown' | 'not_applicable';
+  sourcePresence?: { state: 'present' | 'absent' | 'unknown'; evidenceId: string };
+  lineage?: { semanticEventId: string; role: 'canonical' | 'projection' | 'aggregate' | 'raw'; derivedFrom: string[]; proof: string };
   id: string;
   subjectKind: 'entity' | 'relation';
   subjectId: string;
@@ -65,6 +68,9 @@ export interface CommonFactRecord {
 }
 
 export interface CommonFactCoverage {
+  coverageScope?: 'normalized_runtime_artifacts';
+  originalMapCoverageComplete?: false;
+  uninterpretedSourceRegions?: string[];
   sourceCoverageComplete: boolean;
   semanticCoverageStatus: 'foundation' | 'diff_ready';
   sourceArtifactCount: number;

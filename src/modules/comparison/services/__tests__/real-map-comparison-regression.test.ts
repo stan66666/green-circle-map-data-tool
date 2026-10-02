@@ -171,7 +171,7 @@ test('shows every real hero attack interval change in the newest map', async () 
   ]);
 });
 
-test('newest tower comparison and announcement keep one concise thunder effect row', async () => {
+test('newest tower comparison and announcement preserve full skill-effect values', async () => {
   const baseline = await artifact('fa24c4f3-aa5a-4225-bf0b-c194995732cf');
   const current = await artifact('f7e1a768-b1c3-4223-aee6-56e1a5bf92b8');
   const report = compare(baseline, current);
@@ -179,25 +179,42 @@ test('newest tower comparison and announcement keep one concise thunder effect r
   const thunderChanges = mammoth?.changes.filter((change) => change.skillName === '雷霆') ?? [];
   const thunderEffectChanges = thunderChanges.filter((change) => change.field === '实际效果');
 
-  expect(thunderEffectChanges).toEqual([
-    expect.objectContaining({
-      field: '实际效果',
-      oldValue: '无',
-      newValue: '释放技能降低敌人4点护甲',
-    }),
-  ]);
+  expect(thunderEffectChanges).toHaveLength(1);
+  expect(thunderEffectChanges[0]).toMatchObject({
+    field: '实际效果',
+    oldValue: '让附近敌人降低30%-60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低30%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒',
+    newValue: '让附近敌人降低30%-60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；[原始或另类塔个数不能超过10个否则计算为10个] 【释放技能降低敌人4点护甲】；让附近敌人降低30%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒',
+    identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0M8', fieldId: 'effect' }),
+  });
   expect(thunderChanges).toEqual(expect.arrayContaining([
     expect.objectContaining({ field: '实际伤害' }),
   ]));
   expect(mammoth?.changes).toEqual(expect.arrayContaining([
-    expect.objectContaining({ skillName: '雷霆', oldValue: '无', newValue: '释放技能降低敌人4点护甲' }),
-    expect.objectContaining({ skillName: '狂妄', oldValue: '无', newValue: '释放技能降低敌人10点护甲' }),
-    expect.objectContaining({ skillName: '践踏', oldValue: '无', newValue: '释放技能降低敌人6点护甲' }),
-    expect.objectContaining({ skillName: '力量', oldValue: '无', newValue: '释放技能降低敌人14点护甲' }),
     expect.objectContaining({
-      skillName: '元神',
-      oldValue: '在猛犸1000范围外释放造成猛犸33%的伤害；无',
-      newValue: '在猛犸1000范围外释放造成猛犸40%的伤害；释放技能降低敌人8点护甲',
+      skillName: '雷霆', field: '实际效果', identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0M8', fieldId: 'effect' }),
+      oldValue: '让附近敌人降低30%-60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低30%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒',
+      newValue: '让附近敌人降低30%-60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；[原始或另类塔个数不能超过10个否则计算为10个] 【释放技能降低敌人4点护甲】；让附近敌人降低30%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒',
+    }),
+    expect.objectContaining({
+      skillName: '狂妄', field: '实际效果', identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0M9', fieldId: 'effect' }),
+      oldValue: '每次释放技能有45%几率自动刷新技能，雷霆技能降低移动速度增加30%，践踏晕眩时间增加1秒，有20%几率晕眩敌人2秒且造成攻击的20倍伤害',
+      newValue: '每次释放技能有45%几率自动刷新技能，雷霆技能降低移动速度增加30%，践踏晕眩时间增加1秒，有20%几率晕眩敌人2秒且造成攻击的20倍伤害；[元神只继承刷新技能效果] 【释放技能降低敌人10点护甲】',
+    }),
+    expect.objectContaining({
+      skillName: '践踏', field: '实际效果', identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0MA', fieldId: 'effect' }),
+      oldValue: '让附近敌人晕眩1秒，且受到最大[210乘智力乘上限另类塔+200]（最小0%）点的通用伤害，冷却2.5秒',
+      newValue: '让附近敌人晕眩1秒，且受到最大[210乘智力乘上限另类塔+200]（最小0%）点的通用伤害，冷却2.5秒；[原始或另类塔个数不能超过10个否则计算为10个] 【释放技能降低敌人6点护甲】',
+    }),
+    expect.objectContaining({
+      skillName: '力量', field: '实际效果', kind: 'uncertain',
+      identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0MB', fieldId: 'effect' }),
+      oldValue: '未提取到',
+      newValue: '雷霆：40乘（力量+敏捷）乘上限原始个数+100 践踏：210乘（力量+智力）乘上限另类个数+200 [元神可继承该技能] 【释放技能降低敌人14点护甲】',
+    }),
+    expect.objectContaining({
+      skillName: '元神', field: '实际效果', identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0PL', fieldId: 'effect' }),
+      oldValue: '猛犸可在地图任意地点召唤元神，在猛犸1000范围内释放造成与猛犸同等伤害，在猛犸1000范围外释放造成猛犸33%的伤害，持续3秒，冷却12秒；猛犸可在地图任意地点召唤元神，在猛犸1000范围内释放造成与猛犸同等伤害，在猛犸1000范围外释放造成猛犸33%的伤害，持续3秒，冷却12秒（技能冷却可被刷新）；[当前为自动释放技能，点击学习该技能可切换为手动释放]；[当前为手动释放技能，点击学习该技能可切换为自动释放]',
+      newValue: '猛犸可在地图任意地点召唤元神，在猛犸1000范围内释放造成与猛犸同等伤害，在猛犸1000范围外释放造成猛犸40%的伤害，持续3秒，冷却12秒；[可刷新技能冷却] 【释放技能降低敌人8点护甲】；猛犸可在地图任意地点召唤元神，在猛犸1000范围内释放造成与猛犸同等伤害，在猛犸1000范围外释放造成猛犸40%的伤害，持续3秒，冷却12秒（技能冷却可被刷新）；[当前为自动释放技能，点击学习该技能可切换为手动释放] 【释放技能降低敌人8点护甲】；[当前为手动释放技能，点击学习该技能可切换为自动释放] 【释放技能降低敌人8点护甲】',
     }),
   ]));
   expect(JSON.stringify(mammoth)).not.toContain('未找到');
@@ -220,7 +237,10 @@ test('newest tower comparison and announcement keep one concise thunder effect r
       (change) => change.skillName === '雷霆' && change.field === '实际效果',
     ),
   ).toEqual([
-    expect.objectContaining({ oldValue: '无', newValue: '释放技能降低敌人4点护甲' }),
+    expect.objectContaining({
+      oldValue: thunderEffectChanges[0]!.oldValue,
+      newValue: thunderEffectChanges[0]!.newValue,
+    }),
   ]);
 });
 
@@ -390,7 +410,7 @@ describe('真实地图对比回归', () => {
     expect(report.towers).not.toContainEqual(
       expect.objectContaining({ towerName: '剑圣塔1级', category: '英雄塔' }),
     );
-    expect(JSON.stringify(report)).not.toMatch(
+    expect(JSON.stringify(report, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value)).not.toMatch(
       /A01H|DataA1|source_file|source_line|war3map\.j|GetUnit|UnitDamage/,
     );
   });
@@ -497,7 +517,7 @@ describe('真实地图对比回归', () => {
       expect(changed.find((monster) => monster.monsterName === name)?.changes)
         .toEqual([expect.objectContaining({ field: expect.stringMatching(/出现概率$/u) })]);
     }
-    expect(JSON.stringify(report)).not.toMatch(
+    expect(JSON.stringify(report, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value)).not.toMatch(
       /monsterId|unitId|sourceLine|war3map\.j/,
     );
   });
@@ -532,7 +552,7 @@ describe('真实地图对比回归', () => {
         },
       ],
     });
-    expect(JSON.stringify(report)).not.toMatch(/n09J|monsterId|unitId|sourceLine/);
+    expect(JSON.stringify(report, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value)).not.toMatch(/n09J|monsterId|unitId|sourceLine/);
   });
 
   it('V8.7.9 到 V8.8.1 单列剑士同名分支并汇总出现概率', async () => {

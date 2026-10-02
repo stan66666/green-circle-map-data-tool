@@ -1,5 +1,6 @@
 """Rebuild all selectable maps, including archived history; retain backups."""
 import concurrent.futures
+import argparse
 import json
 from pathlib import Path
 import shutil
@@ -11,18 +12,21 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from packaging_history import HistoryStore
 from parse_registered_map import _publish_artifact
+from storage_lifecycle import TaskWorkspace
 
-RUN = ROOT / '.packaging' / 'work' / 'verified-tower-damage-50'
+ARGS = argparse.ArgumentParser(description=__doc__)
+ARGS.add_argument('--keep-milestone', action='store_true',
+                  help='显式保留本轮 before/after 完整快照；默认只用临时 workspace')
+KEEP_MILESTONE = ARGS.parse_args().keep_milestone
+WORKSPACE = TaskWorkspace(ROOT, 'rebuild all registered map artifacts', auto_finish_on_exit=True)
+RUN = WORKSPACE.path
 STORE = HistoryStore(ROOT)
 SNAPSHOT_ID = 'verified-tower-damage-50'
 BEFORE_SNAPSHOT_ID = f'{SNAPSHOT_ID}-before'
-if (STORE.snapshots_root / SNAPSHOT_ID).exists():
+if KEEP_MILESTONE and (STORE.snapshots_root / SNAPSHOT_ID).exists():
     raise RuntimeError(f'历史 snapshot 已存在，拒绝覆盖：{SNAPSHOT_ID}')
-if (STORE.snapshots_root / BEFORE_SNAPSHOT_ID).exists():
+if KEEP_MILESTONE and (STORE.snapshots_root / BEFORE_SNAPSHOT_ID).exists():
     raise RuntimeError(f'更新前 snapshot 已存在，拒绝覆盖：{BEFORE_SNAPSHOT_ID}')
-if RUN.exists():
-    raise RuntimeError(f'发现未完成的 work 目录，先检查再处理：{RUN}')
-RUN.mkdir(parents=True)
 with sqlite3.connect(f'file:{(ROOT / "app_data/database/green-circle.db").as_posix()}?mode=ro', uri=True) as database:
     database.row_factory = sqlite3.Row
     maps = [dict(row) for row in database.execute('SELECT * FROM maps')]
@@ -55,33 +59,28 @@ for row in maps:
         raise RuntimeError(f'Backup already exists: {backup}')
     shutil.copytree(target, backup)
 
-STORE.create(
-    RUN / 'before',
-    BEFORE_SNAPSHOT_ID,
-    'Formal map artifacts immediately before verified tower damage publication',
-    {
+if KEEP_MILESTONE:
+    before_purpose = 'Formal map artifacts immediately before verified tower damage publication'
+    STORE.create(RUN / 'before', BEFORE_SNAPSHOT_ID, before_purpose, {
         'mapIds': [row['id'] for row in maps],
         'mapVersions': [row['version'] for row in maps],
         'mapSha256': {row['id']: row['file_hash'] for row in maps},
         'phase': 'before',
-    },
-)
+    }, keep_milestone=True)
+    STORE.promote(BEFORE_SNAPSHOT_ID, BEFORE_SNAPSHOT_ID, before_purpose)
 for row in maps:
     target = (Path(row['data_directory']) / 'artifacts').resolve()
     _publish_artifact(RUN / row['id'] / 'artifacts', target)
     print(f"Published {row['version']}", flush=True)
 (RUN / 'completed.json').write_text(json.dumps([{'id': row['id'], 'version': row['version']} for row in maps], indent=2), encoding='utf-8')
 shutil.rmtree(RUN / 'before')
-STORE.create(
-    RUN,
-    SNAPSHOT_ID,
-    'Verified tower damage rebuild output',
-    {
+if KEEP_MILESTONE:
+    after_purpose = 'Verified tower damage rebuild output'
+    STORE.create(RUN, SNAPSHOT_ID, after_purpose, {
         'mapIds': [row['id'] for row in maps],
         'mapVersions': [row['version'] for row in maps],
         'parserVersion': json.loads((ROOT / 'config/map-parser.json').read_text(encoding='utf-8'))['parserVersion'],
-        'phase': 'after',
-        'beforeSnapshotId': BEFORE_SNAPSHOT_ID,
-    },
-)
-shutil.rmtree(RUN)
+        'phase': 'after', 'beforeSnapshotId': BEFORE_SNAPSHOT_ID,
+    }, keep_milestone=True)
+    STORE.promote(SNAPSHOT_ID, SNAPSHOT_ID, after_purpose)
+WORKSPACE.finish(succeeded=True)

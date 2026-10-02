@@ -408,7 +408,8 @@ endfunction
 
         self.assertEqual(audit["status"], "wandering")
         self.assertEqual(audit["wanderingChance"], 100)
-        self.assertTrue(audit["manualConfirmed"])
+        self.assertFalse(audit["manualConfirmed"])
+        self.assertEqual(audit["manualDecisionStatus"], "pending_scope_verification")
 
     def test_random_air_only_branch_is_chance_wandering(self):
         audit = self.builder.build_pet_basic_attack_audit(
@@ -428,7 +429,8 @@ endfunction
 
         self.assertEqual(audit["status"], "chance_wandering")
         self.assertEqual(audit["wanderingChance"], 50)
-        self.assertTrue(audit["manualConfirmed"])
+        self.assertFalse(audit["manualConfirmed"])
+        self.assertEqual(audit["manualDecisionStatus"], "pending_scope_verification")
 
     def test_original_ground_attack_keeps_attacking_when_random_extra_slot_is_empty(self):
         audit = self.builder.build_pet_basic_attack_audit(
@@ -448,11 +450,12 @@ endfunction
         self.assertEqual(audit["status"], "attacks")
         self.assertEqual(audit["wanderingChance"], 0)
 
-    def test_manual_capture_confirmation_keeps_missing_level_pets(self):
+    def test_unscoped_capture_confirmation_is_pending_when_level_is_missing(self):
         for unit_id in ("nder", "e004", "enec", "nalb"):
             result = self.builder.capture_eligibility(unit_id, {"Primary": "_"})
-            self.assertTrue(result["eligible"])
-            self.assertEqual(result["source"], "manual_confirmation")
+            self.assertIsNone(result["eligible"])
+            self.assertEqual(result["source"], "needs_review")
+            self.assertEqual(result["manualDecisionStatus"], "pending_scope_verification")
 
     def test_pet_record_adds_skill_cast_timing_without_changing_wave_record(self):
         monster = {

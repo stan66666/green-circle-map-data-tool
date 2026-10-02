@@ -1,3 +1,4 @@
+vi.mock('../coverage-ledger-service.js', () => ({ensureRootReceipt: vi.fn(), beginProcess: vi.fn(async () => ({})), finishProcess: vi.fn()}));
 import type { MapArtifactManifest } from '@/modules/comparison/types/map-artifact.js';
 import { PythonMapArtifactRunner } from '../map-artifact-runner.js';
 

@@ -40,6 +40,11 @@ def write_json(path: Path, value: object) -> None:
 
 
 class BackfillCommonFactLayersTests(unittest.TestCase):
+    def managed_workspace(self, root: Path) -> Path:
+        workspace = root / "managed-workspace"
+        workspace.mkdir(exist_ok=True)
+        return workspace
+
     def make_map(
         self,
         maps_root: Path,
@@ -81,8 +86,10 @@ class BackfillCommonFactLayersTests(unittest.TestCase):
             preview = BACKFILL.run(maps_root, set(), False)
             self.assertEqual(preview["summary"]["pendingRebuild"], 1)
             self.assertFalse((artifact_root / "common_facts").exists())
+            with self.assertRaisesRegex(ValueError, "受管理 workspace"):
+                BACKFILL.run(maps_root, set(), True)
 
-            result = BACKFILL.run(maps_root, set(), True)
+            result = BACKFILL.run(maps_root, set(), True, self.managed_workspace(Path(temp_dir)))
             self.assertEqual(result["summary"]["rebuilt"], 1)
             layer = BACKFILL.validate_common_layer(artifact_root, "a" * 64)
             manifest = BACKFILL.read_json(artifact_root / "manifest.json")
@@ -102,7 +109,7 @@ class BackfillCommonFactLayersTests(unittest.TestCase):
         with TemporaryDirectory() as temp_dir:
             maps_root = Path(temp_dir) / "maps"
             artifact_root = self.make_map(maps_root)
-            BACKFILL.run(maps_root, set(), True)
+            BACKFILL.run(maps_root, set(), True, self.managed_workspace(Path(temp_dir)))
             graph = artifact_root / "common_facts" / "common_fact_layer.json.gz"
             graph.write_bytes(graph.read_bytes() + b"tampered")
 
@@ -119,7 +126,7 @@ class BackfillCommonFactLayersTests(unittest.TestCase):
             selected = self.make_map(maps_root, selected_id)
             skipped = self.make_map(maps_root, skipped_id)
 
-            result = BACKFILL.run(maps_root, {selected_id}, True)
+            result = BACKFILL.run(maps_root, {selected_id}, True, self.managed_workspace(Path(temp_dir)))
 
             self.assertEqual(result["summary"]["mapCount"], 1)
             self.assertTrue((selected / "common_facts").is_dir())
@@ -129,7 +136,8 @@ class BackfillCommonFactLayersTests(unittest.TestCase):
         with TemporaryDirectory() as temp_dir:
             maps_root = Path(temp_dir) / "maps"
             artifact_root = self.make_map(maps_root)
-            BACKFILL.run(maps_root, set(), True)
+            work = self.managed_workspace(Path(temp_dir))
+            BACKFILL.run(maps_root, set(), True, work)
             tracked = [
                 artifact_root / "manifest.json",
                 artifact_root / "audit" / "integrity.json",
@@ -151,6 +159,7 @@ class BackfillCommonFactLayersTests(unittest.TestCase):
                         artifact_root.parent.name,
                         artifact_root,
                         BACKFILL.read_json(artifact_root / "manifest.json"),
+                        work,
                     )
             for path, content in originals.items():
                 self.assertEqual(path.read_bytes(), content)
@@ -160,7 +169,7 @@ class BackfillCommonFactLayersTests(unittest.TestCase):
         with TemporaryDirectory() as temp_dir:
             maps_root = Path(temp_dir) / "maps"
             artifact_root = self.make_map(maps_root)
-            BACKFILL.run(maps_root, set(), True)
+            BACKFILL.run(maps_root, set(), True, self.managed_workspace(Path(temp_dir)))
             manifest_path = artifact_root / "common_facts" / "manifest.json"
             manifest = BACKFILL.read_json(manifest_path)
             manifest["graphFile"] = "../outside.json.gz"
@@ -186,7 +195,7 @@ class BackfillCommonFactLayersTests(unittest.TestCase):
                 return real_replace(source, target)
 
             with patch.object(BACKFILL.os, "replace", side_effect=check_publication_source):
-                result = BACKFILL.run(maps_root, set(), True)
+                result = BACKFILL.run(maps_root, set(), True, self.managed_workspace(Path(temp_dir)))
             self.assertEqual(result["summary"]["rebuilt"], 1)
             self.assertFalse(list(artifact_root.glob(".common-facts-*")))
 

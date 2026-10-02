@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "分享包允许保留的、已逐项确认其来源未声明的证据缺口，以及经引擎结构和地图启用链确认的无效方案。任何新增、消失或身份变化都必须重新人工审计。第50版已将16项塔技能的脚本伤害公式核实并写入全部17个版本，不再作为允许缺口。",
+  "description": "分享包允许保留的、已逐项确认其来源未声明的证据缺口，以及经引擎结构和地图启用链确认的无效方案。任何新增、消失或身份变化都必须重新人工审计。第50版已将16项塔技能的脚本伤害公式核实并写入当时全部17个版本，不再作为允许缺口；当前精确版本清单另含 V9.0.1。",
   "versionGroups": {
     "all": [
       "V8.2.4",
@@ -19,7 +19,8 @@
       "V8.7.8",
       "V8.7.9",
       "V8.8.1",
-      "V8.8.2"
+      "V8.8.2",
+      "V9.0.1"
     ],
     "source_needs_review": [
       "V8.2.4",
@@ -50,8 +51,8 @@
     ]
   },
   "requiredSummaryValues": {
-    "versionCount": 17,
-    "latestVersion": "V8.8.2",
+    "versionCount": 18,
+    "latestVersion": "V9.0.1",
     "latestConfirmedTowerDamageGapCount": 0,
     "latestUnresolvedTowerDamageCount": 0,
     "latestMissingDamageWithScriptSourceCount": 0,

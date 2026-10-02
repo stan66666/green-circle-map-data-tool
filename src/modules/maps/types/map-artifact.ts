@@ -44,5 +44,6 @@ export interface MapArtifactRunInput {
 }
 
 export interface MapArtifactRunner {
+  ensureCoverage?(input: MapArtifactRunInput): Promise<void>;
   run(input: MapArtifactRunInput): Promise<MapArtifactManifest>;
 }

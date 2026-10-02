@@ -1,0 +1,271 @@
+{
+  "gate": "PASS",
+  "fileCount": 44,
+  "files": [
+    {
+      "source": "app_data/maps/fa24c4f3-aa5a-4225-bf0b-c194995732cf/source/qcloud_20192932.w3x",
+      "before": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "after": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/f8db1bb5-a01e-40f2-8011-caa3d08c56d4/source/qcloud_20192538.w3x",
+      "before": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286",
+      "after": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/f7e1a768-b1c3-4223-aee6-56e1a5bf92b8/source/qcloud_20193602.w3x",
+      "before": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
+      "after": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/f209a262-4f72-4c9b-b7f4-75af2a9c8036/source/qcloud_20193610.w3x",
+      "before": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
+      "after": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/d29d68a2-4248-4041-8c66-6a906e6b343f/source/qcloud_20190293.w3x",
+      "before": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
+      "after": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/c302b47d-5734-4c55-997c-06a7efd5d3f9/source/qcloud_20192821.w3x",
+      "before": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
+      "after": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/b47f4674-19ce-44df-9579-f77b41bcd284/source/qcloud_20174595.w3x",
+      "before": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
+      "after": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/b01e5ffc-31bb-4574-aea1-57d2776b2275/source/qcloud_20191837.w3x",
+      "before": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
+      "after": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/a8b28dcf-8d49-4986-bc8d-5fb002209a40/source/qcloud_20176138.w3x",
+      "before": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
+      "after": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/847a516b-74db-4e06-aa1b-33840baf5ba7/source/qcloud_20186736.w3x",
+      "before": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+      "after": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/819987a4-bede-4d98-b56d-75c2f149c7f0/source/qcloud_20193660.w3x",
+      "before": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
+      "after": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/7961faf2-4336-4922-8a3f-540e8a8e1e68/source/qcloud_20195402.w3x",
+      "before": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+      "after": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/5c1106ee-7347-4d6e-9039-4995922bea10/source/qcloud_20188313.w3x",
+      "before": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
+      "after": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/5af54bd3-b387-4ed6-982d-5cc1d3e5d355/source/qcloud_20193720.w3x",
+      "before": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+      "after": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/4b71b5ae-da9d-40d9-90ce-9452ca29eb35/source/qcloud_20192511.w3x",
+      "before": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
+      "after": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/44034ea2-1d28-4bf0-9da3-549072827188/source/qcloud_20191880.w3x",
+      "before": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+      "after": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/34705375-2984-4b48-a679-6a3158532461/source/qcloud_20196412.w3x",
+      "before": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "after": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/maps/017fa366-23ee-4d51-9cfd-d238667d3cf1/source/qcloud_20195651.w3x",
+      "before": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+      "after": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/backups/green-circle-before-growth-reclassification-2026-07-23T02-31-42-725.db",
+      "before": "dc487bbc447e39307a365678be67dd16f3abd206aeeabcc3c7c12e6bf902504f",
+      "after": "dc487bbc447e39307a365678be67dd16f3abd206aeeabcc3c7c12e6bf902504f",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/backups/green-circle-before-hero-interval-resync-2026-08-01T22-51-12.db",
+      "before": "9006027d2b1d200f9f807f7704089e7ba29f338760e57f7dbbc887aa67c2e0a4",
+      "after": "9006027d2b1d200f9f807f7704089e7ba29f338760e57f7dbbc887aa67c2e0a4",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/backups/green-circle-before-map-version-backfill-2026-07-19T01-21-56-327.db",
+      "before": "3df6eddfe5969017118505c33912023d446509beda08647c6b1153a428b69ebb",
+      "after": "3df6eddfe5969017118505c33912023d446509beda08647c6b1153a428b69ebb",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/backups/green-circle-before-map-version-backfill-2026-07-19T01-22-58-746.db",
+      "before": "3df6eddfe5969017118505c33912023d446509beda08647c6b1153a428b69ebb",
+      "after": "3df6eddfe5969017118505c33912023d446509beda08647c6b1153a428b69ebb",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/backups/green-circle-before-schema-v8-2026-08-01T19-11-40-866Z.db",
+      "before": "ceb71762876c84ecd6f256ca84376d2905dfd575f0a86e274cfbb9fcc1a3c677",
+      "after": "ceb71762876c84ecd6f256ca84376d2905dfd575f0a86e274cfbb9fcc1a3c677",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/backups/green-circle-before-tower-catalog-sync-2026-07-18T17-52-25-982Z.db",
+      "before": "0ce5b93a81aff3b48981ef741efde508f29927d01a2ca42a5bc9c8cc4af3cc33",
+      "after": "0ce5b93a81aff3b48981ef741efde508f29927d01a2ca42a5bc9c8cc4af3cc33",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/backups/green-circle-first-acceptance-20260717-011500.db",
+      "before": "605cff06b534491ec84596b34fb476c0ba808baa032579adbc3e47dc8c92cfa3",
+      "after": "605cff06b534491ec84596b34fb476c0ba808baa032579adbc3e47dc8c92cfa3",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/database/green-circle.db",
+      "before": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+      "after": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+      "unchanged": true
+    },
+    {
+      "source": "app_data/backups/.full-backup-2026-07-22T18-30-44-986Z.partial/green-circle.db",
+      "before": "3d7f57eb56e3e00bc9fe415df0ee76f5ec7b2eca1cf126d5e389fd4f6d022ac6",
+      "after": "3d7f57eb56e3e00bc9fe415df0ee76f5ec7b2eca1cf126d5e389fd4f6d022ac6",
+      "unchanged": true
+    },
+    {
+      "source": "maps_inbox/qcloud_20191880.w3x",
+      "before": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+      "after": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20188313.w3x",
+      "before": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
+      "after": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20191837.w3x",
+      "before": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
+      "after": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20176138.w3x",
+      "before": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
+      "after": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20174595.w3x",
+      "before": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
+      "after": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20192821.w3x",
+      "before": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
+      "after": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20192932.w3x",
+      "before": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "after": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20186736.w3x",
+      "before": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+      "after": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20190293.w3x",
+      "before": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
+      "after": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20193602.w3x",
+      "before": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
+      "after": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20193610.w3x",
+      "before": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
+      "after": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20193660.w3x",
+      "before": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
+      "after": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20193720.w3x",
+      "before": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+      "after": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20195402.w3x",
+      "before": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+      "after": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20195651.w3x",
+      "before": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+      "after": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20196412.w3x",
+      "before": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "after": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "unchanged": true
+    },
+    {
+      "source": "external_candidate/qcloud_20197228.w3x",
+      "before": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "after": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "unchanged": true
+    }
+  ],
+  "candidateRegistered": false
+}

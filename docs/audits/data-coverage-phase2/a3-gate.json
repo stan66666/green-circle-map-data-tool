@@ -1,0 +1,15 @@
+{
+  "gate": "PASS",
+  "serviceTests": 12,
+  "componentTests": 1,
+  "cases": [
+    "new_unknown_trigger",
+    "existing_unknown_content_change",
+    "known_formula_coverage_regression",
+    "same_source_knowledge_gain",
+    "proven_local_alpha_rename",
+    "no_unknown_buff_or_nerf"
+  ],
+  "normalizedCandidateReferences": true,
+  "allCandidateRelationsRetained": 9200508
+}

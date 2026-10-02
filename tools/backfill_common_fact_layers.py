@@ -211,14 +211,22 @@ def inspect_map(map_id: str, artifact_root: Path, manifest: dict[str, Any]) -> d
     }
 
 
-def rebuild_map(map_id: str, artifact_root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
+def rebuild_map(
+    map_id: str,
+    artifact_root: Path,
+    manifest: dict[str, Any],
+    workspace_path: Path | None = None,
+) -> dict[str, Any]:
+    if workspace_path is None:
+        raise ValueError("重建公共事实层必须显式提供受管理 workspace 路径")
+    workspace_path.mkdir(parents=True, exist_ok=True)
     expected_sha256 = str(manifest["mapSha256"])
     common_root = artifact_root / "common_facts"
     backup_root = artifact_root / f".common-facts-backup-{uuid.uuid4().hex}"
     publication_root = artifact_root / f".common-facts-publish-{uuid.uuid4().hex}"
     build_report: dict[str, Any] | None = None
     replaced = False
-    with tempfile.TemporaryDirectory(prefix=".common-facts-build-", dir=artifact_root) as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"common-facts-build-{map_id}-", dir=workspace_path) as temp_dir:
         staging_root = Path(temp_dir) / "common_facts"
         build_report = BUILDER.build_common_fact_layer(
             artifact_root,
@@ -249,7 +257,12 @@ def rebuild_map(map_id: str, artifact_root: Path, manifest: dict[str, Any]) -> d
     return {"mapId": map_id, "action": "rebuilt", **layer}
 
 
-def run(maps_root: Path, map_ids: set[str], execute: bool) -> dict[str, Any]:
+def run(
+    maps_root: Path,
+    map_ids: set[str],
+    execute: bool,
+    workspace_path: Path | None = None,
+) -> dict[str, Any]:
     records = published_artifacts(maps_root, map_ids)
     results: list[dict[str, Any]] = []
     for map_id, artifact_root, manifest in records:
@@ -262,7 +275,7 @@ def run(maps_root: Path, map_ids: set[str], execute: bool) -> dict[str, Any]:
             apply_metadata(artifact_root, manifest, layer, None)
             results.append({"mapId": map_id, "action": "metadata_updated", **layer})
             continue
-        results.append(rebuild_map(map_id, artifact_root, manifest))
+        results.append(rebuild_map(map_id, artifact_root, manifest, workspace_path))
 
     summary = {
         "mapCount": len(records),
@@ -288,7 +301,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
-    report = run(args.maps_root, set(args.map_id), args.execute)
+    if args.execute:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from storage_lifecycle import TaskWorkspace
+
+        with TaskWorkspace(ROOT, "backfill published common-fact layers") as workspace:
+            report = run(args.maps_root, set(args.map_id), True, workspace.path)
+            summary = report["summary"]
+            succeeded = not summary["errors"] and not summary["pendingRebuild"] and not summary["pendingMetadata"]
+            workspace.finish(succeeded=succeeded)
+    else:
+        report = run(args.maps_root, set(args.map_id), False)
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

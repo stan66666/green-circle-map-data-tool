@@ -1,0 +1,1413 @@
+{
+  "tests": {
+    "typescript": {
+      "passed": 339,
+      "failed": 0,
+      "suites": 101,
+      "files": 50,
+      "assertions": [
+        {
+          "file": "electron/__tests__/comparison-worker.test.ts",
+          "passed": 1
+        },
+        {
+          "file": "electron/ipc/__tests__/backup-ipc.test.ts",
+          "passed": 4
+        },
+        {
+          "file": "electron/ipc/__tests__/comparison-ipc-readiness.test.ts",
+          "passed": 1
+        },
+        {
+          "file": "electron/ipc/__tests__/comparison-ipc.test.ts",
+          "passed": 3
+        },
+        {
+          "file": "electron/ipc/__tests__/map-artifacts-ipc.test.ts",
+          "passed": 3
+        },
+        {
+          "file": "modules/comparison/__tests__/comparison-store.test.ts",
+          "passed": 15
+        },
+        {
+          "file": "modules/comparison/__tests__/ComparisonPage.test.tsx",
+          "passed": 18
+        },
+        {
+          "file": "modules/backup/pages/__tests__/BackupRestorePage.test.tsx",
+          "passed": 2
+        },
+        {
+          "file": "modules/backup/services/__tests__/backup-service.test.ts",
+          "passed": 4
+        },
+        {
+          "file": "modules/backup/services/__tests__/coverage-fact-retention.test.ts",
+          "passed": 1
+        },
+        {
+          "file": "modules/comparison/components/__tests__/DataCoveragePanel.test.tsx",
+          "passed": 1
+        },
+        {
+          "file": "modules/comparison/utils/__tests__/change-assessment.test.ts",
+          "passed": 2
+        },
+        {
+          "file": "modules/comparison/utils/__tests__/change-magnitude.test.ts",
+          "passed": 14
+        },
+        {
+          "file": "modules/comparison/utils/__tests__/comparison-change-deduplication.test.ts",
+          "passed": 3
+        },
+        {
+          "file": "modules/comparison/utils/__tests__/comparison-inversion.test.ts",
+          "passed": 3
+        },
+        {
+          "file": "modules/comparison/utils/__tests__/phase1-formula-contract.test.ts",
+          "passed": 6
+        },
+        {
+          "file": "modules/comparison/utils/__tests__/text-diff.test.ts",
+          "passed": 5
+        },
+        {
+          "file": "modules/comparison/services/__tests__/announcement-audit-service.test.ts",
+          "passed": 7
+        },
+        {
+          "file": "modules/comparison/services/__tests__/background-comparison-service.test.ts",
+          "passed": 9
+        },
+        {
+          "file": "modules/comparison/services/__tests__/classified-tower-comparison-service.test.ts",
+          "passed": 7
+        },
+        {
+          "file": "modules/comparison/services/__tests__/common-fact-comparison-service.test.ts",
+          "passed": 20
+        },
+        {
+          "file": "modules/comparison/services/__tests__/common-fact-domain-adapter.test.ts",
+          "passed": 15
+        },
+        {
+          "file": "modules/comparison/services/__tests__/common-fact-release-audit-service.test.ts",
+          "passed": 11
+        },
+        {
+          "file": "modules/comparison/services/__tests__/comparison-readiness.test.ts",
+          "passed": 2
+        },
+        {
+          "file": "modules/comparison/services/__tests__/comparison-service.test.ts",
+          "passed": 11
+        },
+        {
+          "file": "modules/comparison/services/__tests__/data-coverage-comparison-service.test.ts",
+          "passed": 13
+        },
+        {
+          "file": "modules/comparison/services/__tests__/mechanic-comparison-service.test.ts",
+          "passed": 12
+        },
+        {
+          "file": "modules/comparison/services/__tests__/monster-comparison-service.test.ts",
+          "passed": 12
+        },
+        {
+          "file": "modules/comparison/services/__tests__/new-content-extreme.test.ts",
+          "passed": 1
+        },
+        {
+          "file": "modules/comparison/services/__tests__/phase1-snapshot-identity.test.ts",
+          "passed": 3
+        },
+        {
+          "file": "modules/comparison/services/__tests__/real-map-comparison-entry.test.ts",
+          "passed": 5
+        },
+        {
+          "file": "modules/comparison/services/__tests__/real-map-comparison-regression.test.ts",
+          "passed": 15
+        },
+        {
+          "file": "modules/comparison/services/__tests__/tower-comparison-service.test.ts",
+          "passed": 18
+        },
+        {
+          "file": "modules/comparison/services/__tests__/unknown-hardening.test.ts",
+          "passed": 25
+        },
+        {
+          "file": "modules/maps/services/__tests__/canonical-coverage-service.test.ts",
+          "passed": 5
+        },
+        {
+          "file": "modules/maps/services/__tests__/coverage-ledger-service.test.ts",
+          "passed": 5
+        },
+        {
+          "file": "modules/maps/services/__tests__/friend-release-seed-service.test.ts",
+          "passed": 1
+        },
+        {
+          "file": "modules/maps/services/__tests__/map-artifact-identity-regression.test.ts",
+          "passed": 1
+        },
+        {
+          "file": "modules/maps/services/__tests__/map-artifact-readiness.test.ts",
+          "passed": 1
+        },
+        {
+          "file": "modules/maps/services/__tests__/map-artifact-runner.test.ts",
+          "passed": 2
+        },
+        {
+          "file": "modules/maps/services/__tests__/map-artifact-service.test.ts",
+          "passed": 21
+        },
+        {
+          "file": "modules/maps/services/__tests__/map-data-role-service.test.ts",
+          "passed": 1
+        },
+        {
+          "file": "modules/maps/services/__tests__/map-file-service.test.ts",
+          "passed": 5
+        },
+        {
+          "file": "modules/maps/services/__tests__/map-file-time-backfill-service.test.ts",
+          "passed": 1
+        },
+        {
+          "file": "modules/maps/services/__tests__/map-service.test.ts",
+          "passed": 6
+        },
+        {
+          "file": "modules/maps/services/__tests__/map-tower-catalog-sync-service.test.ts",
+          "passed": 7
+        },
+        {
+          "file": "modules/maps/services/__tests__/map-version-backfill-service.test.ts",
+          "passed": 3
+        },
+        {
+          "file": "modules/maps/services/__tests__/mechanic-fact-service.test.ts",
+          "passed": 3
+        },
+        {
+          "file": "modules/maps/services/__tests__/packaged-artifact-refresh-service.test.ts",
+          "passed": 2
+        },
+        {
+          "file": "modules/maps/services/__tests__/packaged-map-role-service.test.ts",
+          "passed": 3
+        }
+      ]
+    },
+    "python": {
+      "gate": "PASS",
+      "suites": [
+        {
+          "pattern": "test_data_coverage_a2.py",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_coverage_ledger.py",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_comparison_phase1_contract.py",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_snapshot_identity.py",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_analyze_w3x.py",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_extract_tower_profiles.py",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_build_raw_evidence_layer.py",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_parse_registered_map.py",
+          "tests": 26,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_storage_lifecycle.py",
+          "tests": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_packaging_history.py",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_build_monster_repository.py",
+          "tests": 41,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_monster_basic_attack_artifacts.py",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_jass_static_graph.py",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_mechanic_facts.py",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_mechanic_domains.py",
+          "tests": 23,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "pattern": "test_mechanic_persistence.py",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "totalTests": 184
+    },
+    "build": {
+      "gate": "PASS",
+      "log": "references-repair-build.log"
+    },
+    "phase3NewPythonTests": 45,
+    "phase3NewTypeScriptTests": 15,
+    "unknownHardeningTypeScriptTests": 25,
+    "knownGood": 726,
+    "candidate": {
+      "legacySemanticChanges": 88,
+      "gameplaySemanticChanges": 75,
+      "projectionChanges": 9,
+      "provenanceChanges": 2,
+      "knowledgeEvents": 5,
+      "comparableFacts": 273571,
+      "added": 4,
+      "removed": 2,
+      "modified": 487,
+      "uncertain": 10,
+      "rawChanges": 396,
+      "semanticChanges": 88,
+      "structureChanges": 0,
+      "changedArtifacts": 9,
+      "unresolvedArtifacts": 0
+    },
+    "completeKnownReportSha256": "acde76269e1578568765d896b28d9d8f0e3fff6981fea0fe615240046e44fd4c",
+    "workerEqual": true
+  },
+  "realMaps": [
+    {
+      "before": {
+        "unknown": "legacy_missing",
+        "gap": "legacy_missing",
+        "mechanics": 0,
+        "known": 268822
+      },
+      "after": {
+        "name": "v882",
+        "version": "V8.8.2",
+        "sourceSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+        "parseElapsedSeconds": 39.165675700001884,
+        "pipelineMode": "source_only_sidecar",
+        "mechanicBuilderElapsedSeconds": 15.282122299991897,
+        "mechanicCacheSeconds": 4.049617699987721,
+        "knownIdentityUnchanged": true,
+        "knownFactsEqualExceptNonComparableHash": true,
+        "knownDeltas": [],
+        "unknownCount": 5421,
+        "gapCount": 5421,
+        "historicalUnknownRetained": true,
+        "interpretationDoesNotChangeCanonicalBytes": true,
+        "sourceUnchanged": true,
+        "mechanicGraphBytes": 348591466,
+        "unknownGraphBytes": 15424049,
+        "metrics": {
+          "builderElapsedSeconds": 15.282122299991897,
+          "unknownCountBefore": 5421,
+          "unknownCountAfter": 5421,
+          "gapCountBefore": 5421,
+          "remainingGapCount": 5421,
+          "mechanicCount": 1487,
+          "partialUnknownCount": 419,
+          "resolvedUnknownCount": 0,
+          "staticFunctionCount": 2657,
+          "operationCount": 135627,
+          "unknownOperationCount": 123809
+        },
+        "domains": {
+          "statuses": 56,
+          "economyRules": 9,
+          "items": 36,
+          "globalRules": 795,
+          "spawnRandomRules": 1382
+        },
+        "operations": {
+          "random_select": 1010,
+          "unit_spawn": 43,
+          "unknown_operation": 64,
+          "item_grant": 3,
+          "unit_remove": 329,
+          "item_remove": 33,
+          "damage": 4,
+          "movement_speed_change": 1
+        },
+        "dynamicUnknowns": 116410,
+        "nativeEffectProvenSites": 259,
+        "playerEffectStates": {
+          "unknown": 1275,
+          "partial": 212
+        },
+        "reconciliation": {
+          "retained_unknown": 5001,
+          "partial_mechanic": 419,
+          "identity_ambiguous": 1
+        },
+        "parserIdentity": {
+          "sourceSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+          "identitySchemaVersion": 1,
+          "parserVersion": "52",
+          "parserBuildSha256": "e2d855971243f77dfb6b8fe1c07f888e2686841c75fdb9eec9f670dbcdcad6d6",
+          "parserConfigVersion": "4",
+          "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+          "factSchemaVersion": "1",
+          "factSchemaSha256": "859ce3e5d51a1ec3fffe0750d8e66402bed686f38c00d85be6f2358729d26368",
+          "domainAdapterVersion": "phase1-1",
+          "adapterSha256": "ded97d41d2f84cae3151ed1812363495621d8898b74cce3c11732f870732f369",
+          "manualDecisionVersion": "source-scoped-1",
+          "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+          "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+        },
+        "ruleIdentity": {
+          "ruleIdentity": "mechanic-rule:770ffeaf66c10356f256480a53b07cdd6f0db2d47ca56380ddf94c1315181fd4",
+          "ruleVersion": "phase3-mechanics-1",
+          "policy": "conditional_static_native_semantics_no_execution"
+        },
+        "originalCanonicalManifestSha": "d705a06433cf9add8e0047caada31ac95fc696bb482c0276cb31fe4a8432c1d4",
+        "cacheSameMechanicIds": true,
+        "snapshotIdentityCurrent": true,
+        "peakMemoryBytes": 3212124160,
+        "gate": "PASS",
+        "sourceLedgerElapsedSeconds": 1.577178
+      },
+      "focus": [
+        {
+          "name": "冰龙",
+          "ownerCandidates": [
+            "owar"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "owar"
+          ],
+          "staticFunctions": 2,
+          "mechanicFacts": 24,
+          "partial": 24,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:d40aa36856afd79556faf103f24b572d",
+            "mechanic:f0b5f435e15ce48945973fc1bded8074",
+            "mechanic:fe788072e60bf914c52f6b7327a22055",
+            "mechanic:7cf34a9853f769acbdb3e7408439a760",
+            "mechanic:769d9d49730bc19006e14ab218c5551c",
+            "mechanic:e218be004abd1648f67d40f290528b62",
+            "mechanic:1d766dd0231fd3aebb81b86ad7ca8bea",
+            "mechanic:ae2c36c990fcbf87ed0f3afd10d7ec10",
+            "mechanic:974586c210ff807eccc8b3fe51269ab3",
+            "mechanic:2b92c58d6106a36da7b9da045867f3ff",
+            "mechanic:9b86e9260049f0aa8668f781c239b23c",
+            "mechanic:35eec75bd839ce0da1fcb038c327a4cf",
+            "mechanic:598cd0efcf9477f9b7bafb023f41164b",
+            "mechanic:23a63271ee32d753be40753e67d42d42",
+            "mechanic:98c09df79f4703579b1882770057b2f4",
+            "mechanic:f3f1d91cea467aefd0ee5590aee2c8b1",
+            "mechanic:9bcd9d2f6e2302b2cdc3dcc9fe30ce77",
+            "mechanic:145f84c36ac0f7e5f31a8fff5a0ec4f6",
+            "mechanic:2eb40a60e08963bf424522c3781fee6b",
+            "mechanic:257d493d8ab7b704adaf1c75f1fc0866"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "巨人",
+          "ownerCandidates": [
+            "h098",
+            "emtg",
+            "n082",
+            "nsgn"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "h098",
+            "emtg",
+            "n082",
+            "nsgn",
+            "A0WE",
+            "A0WF",
+            "A0WG",
+            "A0WH",
+            "A03Z",
+            "Assk"
+          ],
+          "staticFunctions": 8,
+          "mechanicFacts": 26,
+          "partial": 26,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:dd9e5da073d85156988d1d161eb2403c",
+            "mechanic:a446c9f058c00e5dc8813dc346c3622b",
+            "mechanic:cb88628e77319e525362ce94b32689de",
+            "mechanic:51ce5afab42ac5bc02eab8294b45411c",
+            "mechanic:ee851bddcb882b0ee753e986e3360246",
+            "mechanic:1297f421f3a82e529b0e9d97ca6ac61e",
+            "mechanic:2ff2d65dd9e1294c56b952a49fc6dc1c",
+            "mechanic:df2fd235e5797c30d912b5ba3a89adef",
+            "mechanic:7ffa6ebeff50140b19a48435aab8d677",
+            "mechanic:d85bcb0a11b1e8b7bd3b2fc38b1f6be1",
+            "mechanic:bd3c73a119da9c3c941a6cb2ed7ebfc1",
+            "mechanic:d4f12fec9282f06ac3b52433c88d5442",
+            "mechanic:498af63ca9ae8512dc76277bc8f73fdc",
+            "mechanic:72920d1d0e8d123024c11740f44f7983",
+            "mechanic:f8f69f6edd96a963774795c72fc1ed4c",
+            "mechanic:23cf885d817b82dd231ae78f2643bc87",
+            "mechanic:56fde8e04740a93bea9ba22c4fa0dd7e",
+            "mechanic:bd882fe447f95df65cfefd1a91fd6fd0",
+            "mechanic:eede7e9cb813c38be1497221e0e478d5",
+            "mechanic:a05262e8213d294e60742030668d000b"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "猛犸",
+          "ownerCandidates": [
+            "h05R"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "h05R",
+            "A0M8",
+            "A0MA",
+            "A0M9",
+            "A0MB",
+            "A0PL"
+          ],
+          "staticFunctions": 13,
+          "mechanicFacts": 69,
+          "partial": 69,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:dd9e5da073d85156988d1d161eb2403c",
+            "mechanic:a446c9f058c00e5dc8813dc346c3622b",
+            "mechanic:cb88628e77319e525362ce94b32689de",
+            "mechanic:51ce5afab42ac5bc02eab8294b45411c",
+            "mechanic:ee851bddcb882b0ee753e986e3360246",
+            "mechanic:1297f421f3a82e529b0e9d97ca6ac61e",
+            "mechanic:2ff2d65dd9e1294c56b952a49fc6dc1c",
+            "mechanic:df2fd235e5797c30d912b5ba3a89adef",
+            "mechanic:7ffa6ebeff50140b19a48435aab8d677",
+            "mechanic:d85bcb0a11b1e8b7bd3b2fc38b1f6be1",
+            "mechanic:bd3c73a119da9c3c941a6cb2ed7ebfc1",
+            "mechanic:d4f12fec9282f06ac3b52433c88d5442",
+            "mechanic:498af63ca9ae8512dc76277bc8f73fdc",
+            "mechanic:72920d1d0e8d123024c11740f44f7983",
+            "mechanic:eede7e9cb813c38be1497221e0e478d5",
+            "mechanic:a05262e8213d294e60742030668d000b",
+            "mechanic:651ba8185c586b81dd5b18192a7f5e84",
+            "mechanic:03fbba80c5f7f8e40fc4cd4540db1ce7",
+            "mechanic:af83b916a0382db5fff48ac97bec6275",
+            "mechanic:b105e1ae69209cb0499633728c459b9c"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "幽魂",
+          "ownerCandidates": [
+            "n081",
+            "nsgh"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "n081",
+            "nsgh",
+            "A0OX"
+          ],
+          "staticFunctions": 3,
+          "mechanicFacts": 44,
+          "partial": 44,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:733a88769a505a4cb9d815cb73c13afa",
+            "mechanic:1d9a63880f71ea9999c751056f7fb730",
+            "mechanic:81e2858cf90e8c128f2d94dada1741d4",
+            "mechanic:e5763ecf967cbc019e29e4bf32b6b87a",
+            "mechanic:997f3977582c112b71629a5bd573069d",
+            "mechanic:7f42f911ec1950f88379492251f56d33",
+            "mechanic:f2f243c6bf893d8b71d77585c7dbfea5",
+            "mechanic:26135cd9c03f71bcb80c93357d05878f",
+            "mechanic:2d535261518119ca9b045d552881eb33",
+            "mechanic:ea989f9c1561a895ae9f1cf3bc8e254d",
+            "mechanic:c2769f890fa9afa9e309a9bbc7c5da83",
+            "mechanic:347ffb9ede47840ec17eacaa326a5687",
+            "mechanic:f0fb22b7550fcb50394a1c340ae99fe0",
+            "mechanic:fb0ca7c6c4f1fcc266d822f335d503f7",
+            "mechanic:04269db3b4e37de5fe0620f7c99f7263",
+            "mechanic:14cff5805ec2286449f895d69c48b574",
+            "mechanic:7204a58b15267cbf43c6438ab8fb9e76",
+            "mechanic:611072ec9cbf00570cd0de2c2fdc0232",
+            "mechanic:eec367cbec940b920e44c0e40cab354b",
+            "mechanic:041ae2692ff8a01cc268b60925d83a7b"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "腐蚀之雨",
+          "ownerCandidates": [
+            "h098"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "h098",
+            "A0WE",
+            "A0WF",
+            "A0WG",
+            "A0WH"
+          ],
+          "staticFunctions": 6,
+          "mechanicFacts": 22,
+          "partial": 22,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:dd9e5da073d85156988d1d161eb2403c",
+            "mechanic:a446c9f058c00e5dc8813dc346c3622b",
+            "mechanic:cb88628e77319e525362ce94b32689de",
+            "mechanic:51ce5afab42ac5bc02eab8294b45411c",
+            "mechanic:ee851bddcb882b0ee753e986e3360246",
+            "mechanic:1297f421f3a82e529b0e9d97ca6ac61e",
+            "mechanic:2ff2d65dd9e1294c56b952a49fc6dc1c",
+            "mechanic:df2fd235e5797c30d912b5ba3a89adef",
+            "mechanic:7ffa6ebeff50140b19a48435aab8d677",
+            "mechanic:d85bcb0a11b1e8b7bd3b2fc38b1f6be1",
+            "mechanic:bd3c73a119da9c3c941a6cb2ed7ebfc1",
+            "mechanic:d4f12fec9282f06ac3b52433c88d5442",
+            "mechanic:498af63ca9ae8512dc76277bc8f73fdc",
+            "mechanic:72920d1d0e8d123024c11740f44f7983",
+            "mechanic:eede7e9cb813c38be1497221e0e478d5",
+            "mechanic:a05262e8213d294e60742030668d000b",
+            "mechanic:651ba8185c586b81dd5b18192a7f5e84",
+            "mechanic:03fbba80c5f7f8e40fc4cd4540db1ce7",
+            "mechanic:af83b916a0382db5fff48ac97bec6275",
+            "mechanic:b105e1ae69209cb0499633728c459b9c"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        }
+      ],
+      "mechanicReadSeconds": 2.4613385000000005
+    },
+    {
+      "before": {
+        "unknown": 6609,
+        "gap": 6609,
+        "unknownGraphSha256": "76afd8e97e2cbddd4cb913b36a4bbee35d9890d275db95b8d20691a02c4cbb28",
+        "mechanics": 0,
+        "known": 283839
+      },
+      "after": {
+        "name": "v901",
+        "version": "V9.0.1",
+        "sourceSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "parseElapsedSeconds": 255.59636720000708,
+        "pipelineMode": "isolated_full_parse",
+        "mechanicBuilderElapsedSeconds": 23.613596699986374,
+        "mechanicCacheSeconds": 8.298483999999007,
+        "knownIdentityUnchanged": true,
+        "knownFactsEqualExceptNonComparableHash": true,
+        "knownDeltas": [
+          {
+            "id": "fact:972bd638edd2c17e65e6fea4",
+            "field": "artifact.sha256",
+            "comparable": false
+          },
+          {
+            "id": "fact:256f29e9417242654596ccd3",
+            "field": "artifact.sha256",
+            "comparable": false
+          }
+        ],
+        "unknownCount": 6609,
+        "gapCount": 6609,
+        "historicalUnknownRetained": true,
+        "interpretationDoesNotChangeCanonicalBytes": true,
+        "sourceUnchanged": true,
+        "mechanicGraphBytes": 242676185,
+        "unknownGraphBytes": 17172929,
+        "metrics": {
+          "builderElapsedSeconds": 23.613596699986374,
+          "unknownCountBefore": 6609,
+          "unknownCountAfter": 6609,
+          "gapCountBefore": 6609,
+          "remainingGapCount": 6609,
+          "mechanicCount": 1538,
+          "partialUnknownCount": 439,
+          "resolvedUnknownCount": 0,
+          "staticFunctionCount": 3753,
+          "operationCount": 105245,
+          "unknownOperationCount": 80606
+        },
+        "domains": {
+          "statuses": 80,
+          "economyRules": 11,
+          "items": 36,
+          "globalRules": 813,
+          "spawnRandomRules": 1406
+        },
+        "operations": {
+          "random_select": 1026,
+          "unit_spawn": 48,
+          "unknown_operation": 72,
+          "item_grant": 3,
+          "unit_remove": 332,
+          "item_remove": 33,
+          "movement_speed_change": 3,
+          "resource_change": 2,
+          "damage": 5,
+          "ability_remove": 8,
+          "ability_add": 6
+        },
+        "dynamicUnknowns": 50159,
+        "nativeEffectProvenSites": 268,
+        "playerEffectStates": {
+          "unknown": 1319,
+          "partial": 219
+        },
+        "reconciliation": {
+          "retained_unknown": 6169,
+          "partial_mechanic": 439,
+          "identity_ambiguous": 1
+        },
+        "parserIdentity": {
+          "sourceSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "identitySchemaVersion": 1,
+          "parserVersion": "52",
+          "parserBuildSha256": "e2d855971243f77dfb6b8fe1c07f888e2686841c75fdb9eec9f670dbcdcad6d6",
+          "parserConfigVersion": "4",
+          "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+          "factSchemaVersion": "1",
+          "factSchemaSha256": "859ce3e5d51a1ec3fffe0750d8e66402bed686f38c00d85be6f2358729d26368",
+          "domainAdapterVersion": "phase1-1",
+          "adapterSha256": "ded97d41d2f84cae3151ed1812363495621d8898b74cce3c11732f870732f369",
+          "manualDecisionVersion": "source-scoped-1",
+          "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+          "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+        },
+        "ruleIdentity": {
+          "ruleIdentity": "mechanic-rule:770ffeaf66c10356f256480a53b07cdd6f0db2d47ca56380ddf94c1315181fd4",
+          "ruleVersion": "phase3-mechanics-1",
+          "policy": "conditional_static_native_semantics_no_execution"
+        },
+        "originalCanonicalManifestSha": "adc66172c90954da556b5c542e8853a49839483abb1e1b9fead7ded0a89abeee",
+        "cacheSameMechanicIds": true,
+        "snapshotIdentityCurrent": true,
+        "peakMemoryBytes": 2512056320,
+        "gate": "PASS",
+        "sourceLedgerElapsedSeconds": 189.631247
+      },
+      "focus": [
+        {
+          "name": "冰龙",
+          "ownerCandidates": [
+            "hID1",
+            "owar"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "hID1",
+            "owar",
+            "A9IF",
+            "A9IB",
+            "A9IR",
+            "A9IS",
+            "A9IG",
+            "A9IC",
+            "A9IM"
+          ],
+          "staticFunctions": 31,
+          "mechanicFacts": 56,
+          "partial": 52,
+          "unknown": 4,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:8a22db9df8084dffc995c7115179bb9a",
+            "mechanic:55fc586f15f325c19681deec90cd5dfd",
+            "mechanic:9207dc5749a0532221fda424dc6982d9",
+            "mechanic:07c96b8413e8e9ebf3500de2259ba79b",
+            "mechanic:5a5ea46a699850492be8b214cac6eefa",
+            "mechanic:e3164572bab57db8fb27ed29aefebef4",
+            "mechanic:9147cce4f790bf709da688add57cbfe6",
+            "mechanic:d78cd01822305f3e5de04e2496ea9d08",
+            "mechanic:85dd172900d058a4267fd35900d0c773",
+            "mechanic:bb3ec6184611761ff1b8a805dddbf401",
+            "mechanic:ab9e36602da6da6dbb7c8ed6439452ae",
+            "mechanic:8e7434c7d64be79daa4290a260633b17",
+            "mechanic:44303566a984f9cb1cb6954c689d3340",
+            "mechanic:2f8670c67bb5e1c8bfc0860b98342a21",
+            "mechanic:29fe74d290b2f941f2fbfad87eee5b06",
+            "mechanic:729af4ece47f8106e9cffdf7b1044a75",
+            "mechanic:788eafcab2374ef34803e62f3d6c7f5e",
+            "mechanic:cc4288944238079fac038e397d908235",
+            "mechanic:b11ff2ebef910d23b9f4cb7f260806e4",
+            "mechanic:d838d13e00736890b1ac1692d84b3117"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "巨人",
+          "ownerCandidates": [
+            "h098",
+            "emtg",
+            "n082",
+            "nsgn"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "h098",
+            "emtg",
+            "n082",
+            "nsgn",
+            "A0WE",
+            "A0WF",
+            "A0WG",
+            "A0WH",
+            "A03Z",
+            "Assk"
+          ],
+          "staticFunctions": 8,
+          "mechanicFacts": 26,
+          "partial": 26,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:85dd172900d058a4267fd35900d0c773",
+            "mechanic:bb3ec6184611761ff1b8a805dddbf401",
+            "mechanic:ab9e36602da6da6dbb7c8ed6439452ae",
+            "mechanic:8e7434c7d64be79daa4290a260633b17",
+            "mechanic:44303566a984f9cb1cb6954c689d3340",
+            "mechanic:2f8670c67bb5e1c8bfc0860b98342a21",
+            "mechanic:29fe74d290b2f941f2fbfad87eee5b06",
+            "mechanic:729af4ece47f8106e9cffdf7b1044a75",
+            "mechanic:788eafcab2374ef34803e62f3d6c7f5e",
+            "mechanic:cc4288944238079fac038e397d908235",
+            "mechanic:b11ff2ebef910d23b9f4cb7f260806e4",
+            "mechanic:d838d13e00736890b1ac1692d84b3117",
+            "mechanic:0473bc8dd94722a32f39357d6829f076",
+            "mechanic:86c29676b7129ad08f80bd37b5bc6b43",
+            "mechanic:35f8fd500186bf903db1a7006b0999b7",
+            "mechanic:36d84b5892b7aa03c3e9511ff146fc9a",
+            "mechanic:ede332d08f2911496dad68da38f154da",
+            "mechanic:247cc00bc95e2984789ffdd0668d3357",
+            "mechanic:f1da9a234ea0f1587f7e2d2588e256b2",
+            "mechanic:1566a8e0419363cc9bf16459e421b05a"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "猛犸",
+          "ownerCandidates": [
+            "h05R"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "h05R",
+            "A0M8",
+            "A0MA",
+            "A0M9",
+            "A0MB",
+            "A0PL"
+          ],
+          "staticFunctions": 13,
+          "mechanicFacts": 69,
+          "partial": 69,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:85dd172900d058a4267fd35900d0c773",
+            "mechanic:bb3ec6184611761ff1b8a805dddbf401",
+            "mechanic:ab9e36602da6da6dbb7c8ed6439452ae",
+            "mechanic:8e7434c7d64be79daa4290a260633b17",
+            "mechanic:44303566a984f9cb1cb6954c689d3340",
+            "mechanic:2f8670c67bb5e1c8bfc0860b98342a21",
+            "mechanic:29fe74d290b2f941f2fbfad87eee5b06",
+            "mechanic:729af4ece47f8106e9cffdf7b1044a75",
+            "mechanic:788eafcab2374ef34803e62f3d6c7f5e",
+            "mechanic:cc4288944238079fac038e397d908235",
+            "mechanic:b11ff2ebef910d23b9f4cb7f260806e4",
+            "mechanic:d838d13e00736890b1ac1692d84b3117",
+            "mechanic:0473bc8dd94722a32f39357d6829f076",
+            "mechanic:86c29676b7129ad08f80bd37b5bc6b43",
+            "mechanic:f1da9a234ea0f1587f7e2d2588e256b2",
+            "mechanic:1566a8e0419363cc9bf16459e421b05a",
+            "mechanic:896d4517262bb3fd88f1825fb4df6198",
+            "mechanic:0ed04ad5e2aa0b05780d0f7f773f3960",
+            "mechanic:8702120786ecf073dec459722beec5c0",
+            "mechanic:b4090c6e6846229c6113e521f43378c6"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "幽魂",
+          "ownerCandidates": [
+            "n081",
+            "nsgh"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "n081",
+            "nsgh",
+            "A0OX"
+          ],
+          "staticFunctions": 3,
+          "mechanicFacts": 44,
+          "partial": 44,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:f2c6aa22888ba8051e39f6ab5cb40e0f",
+            "mechanic:7e517d78ee7edcf55371c826248a481a",
+            "mechanic:f469fd4c130594faa26a598fdbf569ab",
+            "mechanic:6aa8756d164fd8f08319e0f9450a6dc4",
+            "mechanic:ca698220df4bff189c793291586c696c",
+            "mechanic:8084a33c9aa3acdaedabb7b484ec46fe",
+            "mechanic:c4a9ac83e15a94ed1899d1ec6081c4a7",
+            "mechanic:f461b6aa8e426f802da28ca7eb9a0fa1",
+            "mechanic:373d2c23a59831767300ed64989d2ad6",
+            "mechanic:5cccf46a62a1789fb06348143b2c83d1",
+            "mechanic:8488babf271ee7f39c9b3d77038eb8ae",
+            "mechanic:5926509cef16cd564c23f263ad60243c",
+            "mechanic:01acb17e22ac7568a5215399a52b38cf",
+            "mechanic:ee1d4e4e8b326dcf7039b804be69ebb3",
+            "mechanic:526852a4ed388d9232b60ac56ee47027",
+            "mechanic:c7e6d6a348cbfcc559c6822f4a861f90",
+            "mechanic:8ae65d5320198ecc61532472421f274e",
+            "mechanic:351e0852eaae1851ade30e2f44c98fec",
+            "mechanic:a66904f8e1e425884c67ffca579c1d15",
+            "mechanic:2c71960ddca205f5cd981eba80b59d7a"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "腐蚀之雨",
+          "ownerCandidates": [
+            "h098"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "h098",
+            "A0WE",
+            "A0WF",
+            "A0WG",
+            "A0WH"
+          ],
+          "staticFunctions": 6,
+          "mechanicFacts": 22,
+          "partial": 22,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:85dd172900d058a4267fd35900d0c773",
+            "mechanic:bb3ec6184611761ff1b8a805dddbf401",
+            "mechanic:ab9e36602da6da6dbb7c8ed6439452ae",
+            "mechanic:8e7434c7d64be79daa4290a260633b17",
+            "mechanic:44303566a984f9cb1cb6954c689d3340",
+            "mechanic:2f8670c67bb5e1c8bfc0860b98342a21",
+            "mechanic:29fe74d290b2f941f2fbfad87eee5b06",
+            "mechanic:729af4ece47f8106e9cffdf7b1044a75",
+            "mechanic:788eafcab2374ef34803e62f3d6c7f5e",
+            "mechanic:cc4288944238079fac038e397d908235",
+            "mechanic:b11ff2ebef910d23b9f4cb7f260806e4",
+            "mechanic:d838d13e00736890b1ac1692d84b3117",
+            "mechanic:0473bc8dd94722a32f39357d6829f076",
+            "mechanic:86c29676b7129ad08f80bd37b5bc6b43",
+            "mechanic:f1da9a234ea0f1587f7e2d2588e256b2",
+            "mechanic:1566a8e0419363cc9bf16459e421b05a",
+            "mechanic:896d4517262bb3fd88f1825fb4df6198",
+            "mechanic:0ed04ad5e2aa0b05780d0f7f773f3960",
+            "mechanic:8702120786ecf073dec459722beec5c0",
+            "mechanic:b4090c6e6846229c6113e521f43378c6"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        }
+      ],
+      "mechanicReadSeconds": 2.4982844999999996
+    },
+    {
+      "before": {
+        "unknown": 6646,
+        "gap": 6646,
+        "unknownGraphSha256": "7775127cd0ce988d13d12dc51cbb4881a317e0c2ce2e07e7daccaf6f00ad5b9d",
+        "mechanics": 0,
+        "known": 283841
+      },
+      "after": {
+        "name": "v902",
+        "version": "V9.0.2",
+        "sourceSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+        "parseElapsedSeconds": 337.58013709999796,
+        "pipelineMode": "isolated_full_parse",
+        "mechanicBuilderElapsedSeconds": 22.900659199993243,
+        "mechanicCacheSeconds": 8.42448780000268,
+        "knownIdentityUnchanged": true,
+        "knownFactsEqualExceptNonComparableHash": true,
+        "knownDeltas": [
+          {
+            "id": "fact:972bd638edd2c17e65e6fea4",
+            "field": "artifact.sha256",
+            "comparable": false
+          },
+          {
+            "id": "fact:256f29e9417242654596ccd3",
+            "field": "artifact.sha256",
+            "comparable": false
+          }
+        ],
+        "unknownCount": 6646,
+        "gapCount": 6646,
+        "historicalUnknownRetained": true,
+        "interpretationDoesNotChangeCanonicalBytes": true,
+        "sourceUnchanged": true,
+        "mechanicGraphBytes": 242980098,
+        "unknownGraphBytes": 17258665,
+        "metrics": {
+          "builderElapsedSeconds": 22.900659199993243,
+          "unknownCountBefore": 6646,
+          "unknownCountAfter": 6646,
+          "gapCountBefore": 6646,
+          "remainingGapCount": 6646,
+          "mechanicCount": 1541,
+          "partialUnknownCount": 439,
+          "resolvedUnknownCount": 0,
+          "staticFunctionCount": 3790,
+          "operationCount": 105638,
+          "unknownOperationCount": 80704
+        },
+        "domains": {
+          "statuses": 83,
+          "economyRules": 11,
+          "items": 36,
+          "globalRules": 814,
+          "spawnRandomRules": 1406
+        },
+        "operations": {
+          "random_select": 1026,
+          "unit_spawn": 48,
+          "unknown_operation": 75,
+          "item_grant": 3,
+          "unit_remove": 332,
+          "item_remove": 33,
+          "movement_speed_change": 3,
+          "resource_change": 2,
+          "damage": 5,
+          "ability_remove": 8,
+          "ability_add": 6
+        },
+        "dynamicUnknowns": 50175,
+        "nativeEffectProvenSites": 270,
+        "playerEffectStates": {
+          "unknown": 1320,
+          "partial": 221
+        },
+        "reconciliation": {
+          "partial_mechanic": 439,
+          "retained_unknown": 6206,
+          "identity_ambiguous": 1
+        },
+        "parserIdentity": {
+          "sourceSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+          "identitySchemaVersion": 1,
+          "parserVersion": "52",
+          "parserBuildSha256": "e2d855971243f77dfb6b8fe1c07f888e2686841c75fdb9eec9f670dbcdcad6d6",
+          "parserConfigVersion": "4",
+          "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+          "factSchemaVersion": "1",
+          "factSchemaSha256": "859ce3e5d51a1ec3fffe0750d8e66402bed686f38c00d85be6f2358729d26368",
+          "domainAdapterVersion": "phase1-1",
+          "adapterSha256": "ded97d41d2f84cae3151ed1812363495621d8898b74cce3c11732f870732f369",
+          "manualDecisionVersion": "source-scoped-1",
+          "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+          "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+        },
+        "ruleIdentity": {
+          "ruleIdentity": "mechanic-rule:770ffeaf66c10356f256480a53b07cdd6f0db2d47ca56380ddf94c1315181fd4",
+          "ruleVersion": "phase3-mechanics-1",
+          "policy": "conditional_static_native_semantics_no_execution"
+        },
+        "originalCanonicalManifestSha": "2ea94a058efee6929a838a0fe17248069502ca29523978613da7a0e998d0e14f",
+        "cacheSameMechanicIds": true,
+        "snapshotIdentityCurrent": true,
+        "peakMemoryBytes": 2512326656,
+        "gate": "PASS",
+        "sourceLedgerElapsedSeconds": 271.286539
+      },
+      "focus": [
+        {
+          "name": "冰龙",
+          "ownerCandidates": [
+            "hID1",
+            "owar"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "hID1",
+            "owar",
+            "A9IF",
+            "A9IB",
+            "A9IR",
+            "A9IS",
+            "A9IG",
+            "A9IC",
+            "A9IM"
+          ],
+          "staticFunctions": 32,
+          "mechanicFacts": 56,
+          "partial": 52,
+          "unknown": 4,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:8bad0a0fafef1186d2d2de23be5b0c19",
+            "mechanic:6c5f390eb04e217d9c4ba80ce8591729",
+            "mechanic:79e708c1023d5f88a6a33e81a012dc87",
+            "mechanic:329413a4b26dd24e818fa926e223bbff",
+            "mechanic:185e4fbfc3c2e01848cc7da685223306",
+            "mechanic:6c3af01a0df92d48435ebc7cfed7bed6",
+            "mechanic:82b5af80c1ccbf87196c5d9476735ecb",
+            "mechanic:fd2a898d29d814b919fbf094030d7cac",
+            "mechanic:2e495ddefbb425403e98a4a40903fecf",
+            "mechanic:a744cd024869ded15aaad28108c8faac",
+            "mechanic:2d0cf3c29fa00875b9d15b7812f7f3d4",
+            "mechanic:ab2aa8702eaa99f0f0c550505a941339",
+            "mechanic:580c056bf042b83f0a56ac152a9fc241",
+            "mechanic:9a41ae00c49bc6fbcfe9482eb114680a",
+            "mechanic:5f15df3827d5b9864cd8db08b9b06f8d",
+            "mechanic:830f535bf4b152d1991f5df292fd84df",
+            "mechanic:89f9b2b04048d0ddcfdf1e77ce8ba64e",
+            "mechanic:6cfc1b0e69b96dc9cabdd5297698b14f",
+            "mechanic:8e7070b6afb587e93b331042600c1364",
+            "mechanic:ce5aec09df6c8c4576480e04f2e2d82b"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "巨人",
+          "ownerCandidates": [
+            "h098",
+            "emtg",
+            "n082",
+            "nsgn"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "h098",
+            "emtg",
+            "n082",
+            "nsgn",
+            "A0WE",
+            "A0WF",
+            "A0WG",
+            "A0WH",
+            "A03Z",
+            "Assk"
+          ],
+          "staticFunctions": 8,
+          "mechanicFacts": 26,
+          "partial": 26,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:2e495ddefbb425403e98a4a40903fecf",
+            "mechanic:a744cd024869ded15aaad28108c8faac",
+            "mechanic:2d0cf3c29fa00875b9d15b7812f7f3d4",
+            "mechanic:ab2aa8702eaa99f0f0c550505a941339",
+            "mechanic:580c056bf042b83f0a56ac152a9fc241",
+            "mechanic:9a41ae00c49bc6fbcfe9482eb114680a",
+            "mechanic:5f15df3827d5b9864cd8db08b9b06f8d",
+            "mechanic:830f535bf4b152d1991f5df292fd84df",
+            "mechanic:89f9b2b04048d0ddcfdf1e77ce8ba64e",
+            "mechanic:6cfc1b0e69b96dc9cabdd5297698b14f",
+            "mechanic:8e7070b6afb587e93b331042600c1364",
+            "mechanic:ce5aec09df6c8c4576480e04f2e2d82b",
+            "mechanic:2d76d0ef86a366edbe8aeae14db4bc0e",
+            "mechanic:de88c65a1728ddda67f1cd699f707bc2",
+            "mechanic:56190b1a007085d45f76eec7e7c349d1",
+            "mechanic:c7566b9925461f7c1fa28865a5a564bd",
+            "mechanic:e9d02840c19783489c6327343f699468",
+            "mechanic:bece750a6b1a940851481ef7392d8aea",
+            "mechanic:fa285d7c297af6a711453c4b0a11c513",
+            "mechanic:fd809f6d0530c0457b1579e564c650a2"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "猛犸",
+          "ownerCandidates": [
+            "h05R"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "h05R",
+            "A0M8",
+            "A0MA",
+            "A0M9",
+            "A0MB",
+            "A0PL"
+          ],
+          "staticFunctions": 13,
+          "mechanicFacts": 69,
+          "partial": 69,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:2e495ddefbb425403e98a4a40903fecf",
+            "mechanic:a744cd024869ded15aaad28108c8faac",
+            "mechanic:2d0cf3c29fa00875b9d15b7812f7f3d4",
+            "mechanic:ab2aa8702eaa99f0f0c550505a941339",
+            "mechanic:580c056bf042b83f0a56ac152a9fc241",
+            "mechanic:9a41ae00c49bc6fbcfe9482eb114680a",
+            "mechanic:5f15df3827d5b9864cd8db08b9b06f8d",
+            "mechanic:830f535bf4b152d1991f5df292fd84df",
+            "mechanic:89f9b2b04048d0ddcfdf1e77ce8ba64e",
+            "mechanic:6cfc1b0e69b96dc9cabdd5297698b14f",
+            "mechanic:8e7070b6afb587e93b331042600c1364",
+            "mechanic:ce5aec09df6c8c4576480e04f2e2d82b",
+            "mechanic:2d76d0ef86a366edbe8aeae14db4bc0e",
+            "mechanic:de88c65a1728ddda67f1cd699f707bc2",
+            "mechanic:fa285d7c297af6a711453c4b0a11c513",
+            "mechanic:fd809f6d0530c0457b1579e564c650a2",
+            "mechanic:c38a7bbe038af8dcc96c0f06b8b316dc",
+            "mechanic:3474175da268a2b47607dd86d87cd6b8",
+            "mechanic:1b09ff85495de75a770a912d0db43f64",
+            "mechanic:0e4a31c03451c458e5c3502766b96453"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "幽魂",
+          "ownerCandidates": [
+            "n081",
+            "nsgh"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "n081",
+            "nsgh",
+            "A0OX"
+          ],
+          "staticFunctions": 3,
+          "mechanicFacts": 26,
+          "partial": 26,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:a26ca438f9bb5a7bf79c9293e4080262",
+            "mechanic:82ef2959e485d996286721accdd54c05",
+            "mechanic:02e333d3c43ff4ba7a0d0877d4651b86",
+            "mechanic:1fb803d24bda3178ab8e965ef4444004",
+            "mechanic:ca51df08f6c3d5e5743f5bd612c98596",
+            "mechanic:0d4be3af3ff791b7e193cbe370a8df2c",
+            "mechanic:5bce447e2d14c2dd3da2805aba34e2c5",
+            "mechanic:08d67f4ba6f8c04b51e95b778e991051",
+            "mechanic:e1c64bd62013c0f76ba3eec897a017dd",
+            "mechanic:8f2fc84ba40d9c9a50156704bb3348cf",
+            "mechanic:792f0006ca170d6bf0a7cc6bbe09820f",
+            "mechanic:1338ce384ea77a1655e91f889b06897c",
+            "mechanic:1737870bb00b84391790a910de2a9400",
+            "mechanic:c80de4641cf4e91684f0b430441b5bcd",
+            "mechanic:191f38030c7d29e409b012082291e008",
+            "mechanic:857ecfbd69c8bbb9ce4e9ff9b482678e",
+            "mechanic:615e4700aa1100d89e66279ce72bb58e",
+            "mechanic:16a7f08c46f434bf2cbb31417eb7830d",
+            "mechanic:e6193e5933b0daf15363ffe6bbf9d083",
+            "mechanic:f5b32de489dc410e745c883e82d61ab7"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        },
+        {
+          "name": "腐蚀之雨",
+          "ownerCandidates": [
+            "h098"
+          ],
+          "lookupStatus": "candidates_found",
+          "relatedObjectCandidates": [
+            "h098",
+            "A0WE",
+            "A0WF",
+            "A0WG",
+            "A0WH"
+          ],
+          "staticFunctions": 6,
+          "mechanicFacts": 22,
+          "partial": 22,
+          "unknown": 0,
+          "confirmedPlayerEffects": 0,
+          "mechanicIds": [
+            "mechanic:2e495ddefbb425403e98a4a40903fecf",
+            "mechanic:a744cd024869ded15aaad28108c8faac",
+            "mechanic:2d0cf3c29fa00875b9d15b7812f7f3d4",
+            "mechanic:ab2aa8702eaa99f0f0c550505a941339",
+            "mechanic:580c056bf042b83f0a56ac152a9fc241",
+            "mechanic:9a41ae00c49bc6fbcfe9482eb114680a",
+            "mechanic:5f15df3827d5b9864cd8db08b9b06f8d",
+            "mechanic:830f535bf4b152d1991f5df292fd84df",
+            "mechanic:89f9b2b04048d0ddcfdf1e77ce8ba64e",
+            "mechanic:6cfc1b0e69b96dc9cabdd5297698b14f",
+            "mechanic:8e7070b6afb587e93b331042600c1364",
+            "mechanic:ce5aec09df6c8c4576480e04f2e2d82b",
+            "mechanic:2d76d0ef86a366edbe8aeae14db4bc0e",
+            "mechanic:de88c65a1728ddda67f1cd699f707bc2",
+            "mechanic:fa285d7c297af6a711453c4b0a11c513",
+            "mechanic:fd809f6d0530c0457b1579e564c650a2",
+            "mechanic:c38a7bbe038af8dcc96c0f06b8b316dc",
+            "mechanic:3474175da268a2b47607dd86d87cd6b8",
+            "mechanic:1b09ff85495de75a770a912d0db43f64",
+            "mechanic:0e4a31c03451c458e5c3502766b96453"
+          ],
+          "sourceEvidenceIds": [
+            "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+          ],
+          "scope": "object/ability literals including decimal rawcode candidates; runtime owner binding remains unproven"
+        }
+      ],
+      "mechanicReadSeconds": 2.464376399999999
+    }
+  ],
+  "mechanicComparison": {
+    "mechanicChanges": 44,
+    "knowledgeGains": 907,
+    "coverageRegressions": 905,
+    "unknownDirections": 2908,
+    "newlyDiscoveredGameplayChanges": 0
+  },
+  "mechanicEventTypes": {
+    "provenance_change": 119,
+    "coverage_regression": 905,
+    "knowledge_gain": 907,
+    "identity_ambiguous": 933,
+    "mechanic_change": 44
+  },
+  "failuresAndRepairs": [
+    "最初缓存 tuple/list 序列化不一致已修，原结果保留。",
+    "验证助手导入、Windows 内存计数 HANDLE 类型和旧 manifest 版本字段问题已修；观察失败记录保留，没有以空结果替代。",
+    "早期机制图重复载荷导致 2.88/1.99 GB 原型；改用完整 operation catalogue、条件池和 A1 body 引用，原失败图保留在 CAS，未删除未知信息。",
+    "V8.8.2 完整图超过原 256 MiB 读取限额；上调至有限 512 MiB，并用完整历史图验证，超限仍拒绝。",
+    "首次真实 TS 启动缺少 electron tsconfig；正确参数后运行，原失败日志保留。",
+    "完整旧报告标题不一致；统一隔离输入名称后完整 SHA 与 Hardening 一致。",
+    "最终抽查发现 lineage/trigger ID 改名误记机制变化；比较投影剔除纯 canonical lineage 身份，保留原图，比较静态注册结构/唯一回调证明，新增计时参数反例，正常更新 adapter 身份并刷新隔离工件。",
+    "临时源码归档副本被 Vitest 子串选择；本轮命令显式排除 .packaging，生产源 339 项均通过，不把归档副本当工程测试。",
+    "V8.8.2 旧来源账本缓存保留旧身份导致 current-identity 门禁拒绝；建立新 source_only 观察 run，旧 run 未改名或覆写。",
+    "CAS 增量统计的路径分隔符不一致已更正，原测量值与更正结果均保留。",
+    "专项验证遇到宠物合法缺少 skills 字段；仅修观察助手的可选字段处理，没有重新解析业务数据。",
+    "独立性能观察最初把内存可选 undefined 属性与 JSON 中已省略属性直接比较而报错；完整 JSON 逐字段无差异，直接测量从实际已保存报告恢复验证，Worker 重新验证 JSON 边界通过；原失败结果/日志保留，实际 Gate 的结构克隆对账仍为严格全量一致。"
+  ]
+}

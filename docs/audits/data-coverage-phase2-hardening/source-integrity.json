@@ -1,0 +1,358 @@
+{
+  "config/snapshot-rule-identity.json": {
+    "before": "d0dea1652077f60cf99925c91e0002104a798539453deaac625db0f1a5fbe664",
+    "after": "d0dea1652077f60cf99925c91e0002104a798539453deaac625db0f1a5fbe664"
+  },
+  "scripts/build-map-parser.ps1": {
+    "before": "575f7aa8d6939d344fa28f427d0cdd0142838c7cc422ad8d4085a29df6294d7e",
+    "after": "575f7aa8d6939d344fa28f427d0cdd0142838c7cc422ad8d4085a29df6294d7e"
+  },
+  "tools/add_map_gui.ps1": {
+    "before": "f146d757f89d9f5fadad2689be6052857549b52ed7bb24d8ecef0e8a3d2456d1",
+    "after": "f146d757f89d9f5fadad2689be6052857549b52ed7bb24d8ecef0e8a3d2456d1"
+  },
+  "tools/analyze_w3x.py": {
+    "before": "7c169dbd0ccf351d4db9a60cd810f35f494e2b14fac7a27093c0f3700c9062b6",
+    "after": "7c169dbd0ccf351d4db9a60cd810f35f494e2b14fac7a27093c0f3700c9062b6"
+  },
+  "tools/audit_common_fact_uncertainties.py": {
+    "before": "09f29565a4dbad5bdc1678ea43cba3d2c9fbaea274ce5a83d6739947265e2533",
+    "after": "09f29565a4dbad5bdc1678ea43cba3d2c9fbaea274ce5a83d6739947265e2533"
+  },
+  "tools/audit_current_comparison_coverage.py": {
+    "before": "3fcbdc529876f42da958368f2315eecbaf68a076c0f42aa0d76ab9dc1ec3cdb4",
+    "after": "3fcbdc529876f42da958368f2315eecbaf68a076c0f42aa0d76ab9dc1ec3cdb4"
+  },
+  "tools/audit_hero_chinese_text_coverage.py": {
+    "before": "311bd39a67a2c7e09730c4bc89f3c4dc5c4ab5910a03783e1263a76f127af37d",
+    "after": "311bd39a67a2c7e09730c4bc89f3c4dc5c4ab5910a03783e1263a76f127af37d"
+  },
+  "tools/audit_page_skill_data.py": {
+    "before": "c917d14ffe7d8b082ef6849e3a6ad9542dbc042986762b40cdb52761efe565bd",
+    "after": "c917d14ffe7d8b082ef6849e3a6ad9542dbc042986762b40cdb52761efe565bd"
+  },
+  "tools/audit_pet_skill_pool.py": {
+    "before": "2056f97ee9516c3cdcb773a30b86c0dbed6c8f831f80d359af4a317de53d7046",
+    "after": "2056f97ee9516c3cdcb773a30b86c0dbed6c8f831f80d359af4a317de53d7046"
+  },
+  "tools/audit_project_data_completeness.py": {
+    "before": "b90e084fa30bf1e23d7aeda1fa99dd332f38f67d3bb6be7145d732df228573ce",
+    "after": "b90e084fa30bf1e23d7aeda1fa99dd332f38f67d3bb6be7145d732df228573ce"
+  },
+  "tools/audit_tower_skill_completeness.py": {
+    "before": "b6af42874ad6bdefb46203b15d5147ec9d0d34f594871f6a92d5f87c43ea7d2b",
+    "after": "b6af42874ad6bdefb46203b15d5147ec9d0d34f594871f6a92d5f87c43ea7d2b"
+  },
+  "tools/audit_uncertainty_source_resolution.py": {
+    "before": "50ab057cac100ba333142ad902957eea02a6b6e915f51799105c8930c2a0d627",
+    "after": "50ab057cac100ba333142ad902957eea02a6b6e915f51799105c8930c2a0d627"
+  },
+  "tools/backfill_common_fact_layers.py": {
+    "before": "10f22f44811e1a021b1ce08f85a1a13109dc4e9c30e9c4727a6453459103e064",
+    "after": "10f22f44811e1a021b1ce08f85a1a13109dc4e9c30e9c4727a6453459103e064"
+  },
+  "tools/build_chinese_skill_text_index.py": {
+    "before": "b3a1e7f38d7e18418b249ae9abc5fab7c65d7c8da362610c28b23da2f5c8f918",
+    "after": "b3a1e7f38d7e18418b249ae9abc5fab7c65d7c8da362610c28b23da2f5c8f918"
+  },
+  "tools/build_common_fact_layer.py": {
+    "before": "28e633cb742584fddfc7a2ac59bd53f78c19b3f9c35977965fbd893a2fd8b7c4",
+    "after": "28e633cb742584fddfc7a2ac59bd53f78c19b3f9c35977965fbd893a2fd8b7c4"
+  },
+  "tools/build_coverage_evidence.py": {
+    "before": "6b6b69c5356eb57cb5216acdad4217ddf77bc48c3b11a0755acc34e5d3ea1c3f",
+    "after": "6b6b69c5356eb57cb5216acdad4217ddf77bc48c3b11a0755acc34e5d3ea1c3f"
+  },
+  "tools/build_coverage_facts.py": {
+    "before": "45461598212991a7e4b52ea21b42f4dd706af70245c24c4b74b448c6daae77fa",
+    "after": "45461598212991a7e4b52ea21b42f4dd706af70245c24c4b74b448c6daae77fa"
+  },
+  "tools/build_fact_layer.py": {
+    "before": "33eea10d68716e227b41eb5928e64eff3e74d6ab281097d8c028839e215813f9",
+    "after": "33eea10d68716e227b41eb5928e64eff3e74d6ab281097d8c028839e215813f9"
+  },
+  "tools/build_monster_repository.py": {
+    "before": "0404c2be030ccc72d1ff9aac41d4c8ac7adbd028546fec4667fde47d48aea450",
+    "after": "0404c2be030ccc72d1ff9aac41d4c8ac7adbd028546fec4667fde47d48aea450"
+  },
+  "tools/build_pet_repository.py": {
+    "before": "6ac4e9c9bfbb2f3151f37e99d86f1cd553491d6878f4946b40419a5eb7c9ce9d",
+    "after": "6ac4e9c9bfbb2f3151f37e99d86f1cd553491d6878f4946b40419a5eb7c9ce9d"
+  },
+  "tools/build_player_tower_modules.py": {
+    "before": "35b854a5e24648e02d55e44847d1b0211d00b913dc5348e2cfdd822dda68695c",
+    "after": "35b854a5e24648e02d55e44847d1b0211d00b913dc5348e2cfdd822dda68695c"
+  },
+  "tools/build_raw_evidence_layer.py": {
+    "before": "361840554b5d8ab31a085ed6b0b3d2a68493ac87aedbcd46dd0427bb053da3d4",
+    "after": "361840554b5d8ab31a085ed6b0b3d2a68493ac87aedbcd46dd0427bb053da3d4"
+  },
+  "tools/build_script_index.py": {
+    "before": "8fc5306b7d9d82b3513933ec7f2978b8fd1d85ae790aec9df03cbf5cffcb7761",
+    "after": "8fc5306b7d9d82b3513933ec7f2978b8fd1d85ae790aec9df03cbf5cffcb7761"
+  },
+  "tools/build_source_inventory.py": {
+    "before": "c8e903ee5c7431f74534836a69345249be748f70994fe26850347d039dd06242",
+    "after": "c8e903ee5c7431f74534836a69345249be748f70994fe26850347d039dd06242"
+  },
+  "tools/compare_tower_versions.py": {
+    "before": "52814b452ba116f04bbe5d8f34d780437f1ae72ebe47bccde28e26350f5369e9",
+    "after": "52814b452ba116f04bbe5d8f34d780437f1ae72ebe47bccde28e26350f5369e9"
+  },
+  "tools/coverage_ledger.py": {
+    "before": "34333a6489b78012e529847c0ecec8cf8b0e5dc4a1fe422b3fd2ed1eefef9a9b",
+    "after": "34333a6489b78012e529847c0ecec8cf8b0e5dc4a1fe422b3fd2ed1eefef9a9b"
+  },
+  "tools/extract_hero_skill_panels.py": {
+    "before": "920fa3b1160b1755182594296435ef9a05129f75e5befc8b57dc20561572ac76",
+    "after": "920fa3b1160b1755182594296435ef9a05129f75e5befc8b57dc20561572ac76"
+  },
+  "tools/extract_tower_mechanisms.py": {
+    "before": "7669443e1ad3861894de7b8b7ba8c08e66a258f6154bd5405af11af00336dcf1",
+    "after": "7669443e1ad3861894de7b8b7ba8c08e66a258f6154bd5405af11af00336dcf1"
+  },
+  "tools/extract_tower_profiles.py": {
+    "before": "380d28256d604b2ae15159baaa81db20abfa2a8ba57393408b75773249ddd331",
+    "after": "380d28256d604b2ae15159baaa81db20abfa2a8ba57393408b75773249ddd331"
+  },
+  "tools/extract_update_announcement.py": {
+    "before": "dee707246e5ac994b97964f4e5ec27299339ce9b463ee2a42d96e7770e016ad1",
+    "after": "dee707246e5ac994b97964f4e5ec27299339ce9b463ee2a42d96e7770e016ad1"
+  },
+  "tools/generate_player_skill_db.py": {
+    "before": "c09b71496edf205f501a286bd18e1a1fd85367d71a858320fa3f91dc46049d0e",
+    "after": "c09b71496edf205f501a286bd18e1a1fd85367d71a858320fa3f91dc46049d0e"
+  },
+  "tools/import_map_version.py": {
+    "before": "eddf27e1ce1c04fc55fcaa2a5e260a4080a0f0e875ff340f6f26258f6389e406",
+    "after": "eddf27e1ce1c04fc55fcaa2a5e260a4080a0f0e875ff340f6f26258f6389e406"
+  },
+  "tools/mammoth_damage_text.py": {
+    "before": "195a4fb9a7d3c09e983e7d080b7a4f47de51459648490656d23db23042803af0",
+    "after": "195a4fb9a7d3c09e983e7d080b7a4f47de51459648490656d23db23042803af0"
+  },
+  "tools/packaging_history.py": {
+    "before": "6ba6e5b246fea907d130836252c86dbb3e5fa16cf1c411d169c38e34c75df43a",
+    "after": "6ba6e5b246fea907d130836252c86dbb3e5fa16cf1c411d169c38e34c75df43a"
+  },
+  "tools/parse_registered_map.py": {
+    "before": "aaeb76968eb88e91dea3016696b7244b05c10e44e814fbad3ccca89e74da5a33",
+    "after": "aaeb76968eb88e91dea3016696b7244b05c10e44e814fbad3ccca89e74da5a33"
+  },
+  "tools/reparse_history.py": {
+    "before": "0db2bb76cd01b119f3d79a1ef17833d1cb82d768346b30ac32e6af55db193732",
+    "after": "0db2bb76cd01b119f3d79a1ef17833d1cb82d768346b30ac32e6af55db193732"
+  },
+  "tools/skill_mechanisms.py": {
+    "before": "91701b4096a6b015f57f5cc665a4563a876c4f39db82236e0b37f8c63bbc7ef0",
+    "after": "91701b4096a6b015f57f5cc665a4563a876c4f39db82236e0b37f8c63bbc7ef0"
+  },
+  "tools/skill_source_decisions.py": {
+    "before": "ca01745f28af2a5bdbd162cd20bf457e1bfeab9d18e155076b3119dfc574f732",
+    "after": "ca01745f28af2a5bdbd162cd20bf457e1bfeab9d18e155076b3119dfc574f732"
+  },
+  "tools/snapshot_identity.py": {
+    "before": "a9d347668000d031dcf9d981aa2dc0d8f699c366083f8e99fdb612c20f4156c0",
+    "after": "a9d347668000d031dcf9d981aa2dc0d8f699c366083f8e99fdb612c20f4156c0"
+  },
+  "tools/storage_lifecycle.py": {
+    "before": "dd4a06590d8868f29002d720813e7bd7854587804ef17333764bc65bd20396bc",
+    "after": "dd4a06590d8868f29002d720813e7bd7854587804ef17333764bc65bd20396bc"
+  },
+  "tools/tower_output_layout.py": {
+    "before": "7c033a6b43530889f021c9418eb1d9f92fe50c4cceb72d3b2089e8f8a9c46423",
+    "after": "7c033a6b43530889f021c9418eb1d9f92fe50c4cceb72d3b2089e8f8a9c46423"
+  },
+  "tools/verified_tower_damage_text.py": {
+    "before": "9a787d94f97b7bbf334fc4dea74cfc2500f95e9a57182a30757ef5e15f41ff6b",
+    "after": "9a787d94f97b7bbf334fc4dea74cfc2500f95e9a57182a30757ef5e15f41ff6b"
+  },
+  "tools/verify_friend_release_package.py": {
+    "before": "02ebff263391d9300978d8610c5f5c12167d353401de0f0c6cb645fbf8c3e382",
+    "after": "02ebff263391d9300978d8610c5f5c12167d353401de0f0c6cb645fbf8c3e382"
+  },
+  "tools/verify_mechanism_closeout.py": {
+    "before": "cbdb359f511bdd3a60436c88d365dddebf0ba2d5197c1a78a6e8b9dbb43ed77d",
+    "after": "cbdb359f511bdd3a60436c88d365dddebf0ba2d5197c1a78a6e8b9dbb43ed77d"
+  },
+  "tools/verify_release_evidence_gate.py": {
+    "before": "c28d7e4f9b847bed2071385a314d92d28024c325f22da126c08a1f5221b09903",
+    "after": "c28d7e4f9b847bed2071385a314d92d28024c325f22da126c08a1f5221b09903"
+  },
+  "tools/data/comparison-proof-policy.json": {
+    "before": "08885de4e6de4b1e6cc0033355d5f139d6d5c90ce8d7dbcc0ad1f30250f31ffb",
+    "after": "08885de4e6de4b1e6cc0033355d5f139d6d5c90ce8d7dbcc0ad1f30250f31ffb"
+  },
+  "tools/data/mammoth-damage-blocks.json": {
+    "before": "4514731f5a7a16a5170f4859bf18a762a7b11e53804a44153eba6880725426cb",
+    "after": "4514731f5a7a16a5170f4859bf18a762a7b11e53804a44153eba6880725426cb"
+  },
+  "tools/data/monster-display-rules.json": {
+    "before": "eb2250c1cbad9df0cc4aefe778503b669d07e54a55f322ef0bb6047a00236a5b",
+    "after": "eb2250c1cbad9df0cc4aefe778503b669d07e54a55f322ef0bb6047a00236a5b"
+  },
+  "tools/data/native-ability-defaults.json": {
+    "before": "e09c348291ec36ab4ae62f8c7dbee794a01beb4327cd5c2215bcb1e3351bd76e",
+    "after": "e09c348291ec36ab4ae62f8c7dbee794a01beb4327cd5c2215bcb1e3351bd76e"
+  },
+  "src/shared/types/common-fact-layer.ts": {
+    "before": "ad97c5b089ca4e43ed9f1442bf6dddf05d1ba1c042e81ce6bca6c50aa7cc6ec3",
+    "after": "ad97c5b089ca4e43ed9f1442bf6dddf05d1ba1c042e81ce6bca6c50aa7cc6ec3"
+  },
+  "src/shared/types/data-coverage.ts": {
+    "before": "8b65914c8633248b8f8f338fa0194fceda37fb5d5b52a6791bf1945da5ad0304",
+    "after": "88b9651d737c7abb5e1a6b812883c39b9a4f836996fd46376da91f56df49e61b"
+  },
+  "src/shared/types/desktop-api.ts": {
+    "before": "1995c69e960da0841ffd235a2e8e3e84c40836f23f057f30c3c943d7c82f5f62",
+    "after": "1995c69e960da0841ffd235a2e8e3e84c40836f23f057f30c3c943d7c82f5f62"
+  },
+  "src/shared/types/react-snake-lib.d.ts": {
+    "before": "9dba25e59fecdb99803cbab75150db0a2bddfb0bd3ad5d538205d4fcf2498d3b",
+    "after": "9dba25e59fecdb99803cbab75150db0a2bddfb0bd3ad5d538205d4fcf2498d3b"
+  },
+  "src/shared/types/safe-ipc.ts": {
+    "before": "3565faea075e6cd5fc094859e957e8f00263d98d7c96822e4b8b6f9b595ff23a",
+    "after": "3565faea075e6cd5fc094859e957e8f00263d98d7c96822e4b8b6f9b595ff23a"
+  },
+  "src/shared/types/snapshot-identity.ts": {
+    "before": "57d1f11ed99931dde8476b0434a6c03f7cec4a3f8727ad674ebe8b7992690e42",
+    "after": "57d1f11ed99931dde8476b0434a6c03f7cec4a3f8727ad674ebe8b7992690e42"
+  },
+  "src/shared/types/window.d.ts": {
+    "before": "60b49711b23c6316b0e90c3a88ba83e1de464c8befc239b8b6c97d6149a0cb1f",
+    "after": "60b49711b23c6316b0e90c3a88ba83e1de464c8befc239b8b6c97d6149a0cb1f"
+  },
+  "src/modules/comparison/README.md": {
+    "before": "2de16793526c7aa78ff5a26e5a5c27332955df1b31d9cadb9a06d51f44371f75",
+    "after": "2de16793526c7aa78ff5a26e5a5c27332955df1b31d9cadb9a06d51f44371f75"
+  },
+  "src/modules/maps/services/canonical-coverage-service.ts": {
+    "before": "65d676410aa3009729e140b73709e339bbe74fc45d2b385529c2310ee4960096",
+    "after": "ade12ca4655d77e872ca52230b1ab5115b76e94fe217b80b89dea44a0f0452d4"
+  },
+  "src/modules/comparison/components/.gitkeep": {
+    "before": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "after": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "src/modules/comparison/components/DataCoveragePanel.tsx": {
+    "before": "4dbde535cad4d3a6803c5cc609afcb7d792d0e7937458a563879e0c877b18acc",
+    "after": "87b4846173f71eb48eabe03b8d253266947b26e3e9090be1f1615d422ac5e47f"
+  },
+  "src/modules/comparison/pages/.gitkeep": {
+    "before": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "after": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "src/modules/comparison/pages/ComparisonPage.tsx": {
+    "before": "9d33e64f764bcc5eaf7682242f55f3abff9bdb3c0001f8435d37f2ac9eaded20",
+    "after": "9d33e64f764bcc5eaf7682242f55f3abff9bdb3c0001f8435d37f2ac9eaded20"
+  },
+  "src/modules/comparison/repository/.gitkeep": {
+    "before": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "after": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "src/modules/comparison/services/.gitkeep": {
+    "before": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "after": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "src/modules/comparison/services/announcement-audit-service.ts": {
+    "before": "7a88f1cd4d7f83732850e0845d4555d9a8a5b1cb277e9cbe22222c0829cfc6b8",
+    "after": "7a88f1cd4d7f83732850e0845d4555d9a8a5b1cb277e9cbe22222c0829cfc6b8"
+  },
+  "src/modules/comparison/services/background-comparison-service.ts": {
+    "before": "f61e459afb6b81217f3c57a3922615b9723f5aa1f86bba61b07543e3dfbb4a1d",
+    "after": "f61e459afb6b81217f3c57a3922615b9723f5aa1f86bba61b07543e3dfbb4a1d"
+  },
+  "src/modules/comparison/services/classified-tower-comparison-service.ts": {
+    "before": "a44514739ead74b70e0a6917f7df79214e16e6a1e051a4e49131d0881ea4cb18",
+    "after": "a44514739ead74b70e0a6917f7df79214e16e6a1e051a4e49131d0881ea4cb18"
+  },
+  "src/modules/comparison/services/common-fact-comparison-service.ts": {
+    "before": "82c08b795bb3f45a5b29f8fef7f7f4e3f525e28bf98386d9813c95597ec37188",
+    "after": "82c08b795bb3f45a5b29f8fef7f7f4e3f525e28bf98386d9813c95597ec37188"
+  },
+  "src/modules/comparison/services/common-fact-domain-adapter.ts": {
+    "before": "2910b1f94cdfb3347f86b0bd52468454945cfaae720b52762890e106b3a6b968",
+    "after": "2910b1f94cdfb3347f86b0bd52468454945cfaae720b52762890e106b3a6b968"
+  },
+  "src/modules/comparison/services/common-fact-release-audit-service.ts": {
+    "before": "d5bf5d5598692ba37acdb2a468da3b0783330a2602a3889b47fa4050d74697ca",
+    "after": "d5bf5d5598692ba37acdb2a468da3b0783330a2602a3889b47fa4050d74697ca"
+  },
+  "src/modules/comparison/services/comparison-client.ts": {
+    "before": "7b8caaa6a29dd1a807f07e2f3fbfde1e35e42596d352ce724739e17d099051cb",
+    "after": "7b8caaa6a29dd1a807f07e2f3fbfde1e35e42596d352ce724739e17d099051cb"
+  },
+  "src/modules/comparison/services/comparison-service.ts": {
+    "before": "fca8793bfa0cbee7b448689a5448aae358bfb235389cdeaa15489512a6ccd8b7",
+    "after": "fca8793bfa0cbee7b448689a5448aae358bfb235389cdeaa15489512a6ccd8b7"
+  },
+  "src/modules/comparison/services/data-coverage-comparison-service.ts": {
+    "before": "4c40f2ef1a9d935ab42f8b27f48a7dd99008b25b59100be74f4427e982d4fce1",
+    "after": "2dc6f5760210017357c8e684a43bd423f251743af9b1b7c56d758936e302ee8b"
+  },
+  "src/modules/comparison/services/legacy-proof-boundary.ts": {
+    "before": "dd0bf8502cde871d6b04bab78378cc0f685e8d45c74e9ba3fc60c1288138908b",
+    "after": "dd0bf8502cde871d6b04bab78378cc0f685e8d45c74e9ba3fc60c1288138908b"
+  },
+  "src/modules/comparison/services/monster-comparison-service.ts": {
+    "before": "1e6d81b5fc924048561c5a8a3a32631a91ff42659c4717d84a209840a3287de5",
+    "after": "1e6d81b5fc924048561c5a8a3a32631a91ff42659c4717d84a209840a3287de5"
+  },
+  "src/modules/comparison/services/snapshot-identity.ts": {
+    "before": "2daec244b74d8af658c05ba61ca575b77c797549b33649627ff850a7202a1c0d",
+    "after": "2daec244b74d8af658c05ba61ca575b77c797549b33649627ff850a7202a1c0d"
+  },
+  "src/modules/comparison/services/tower-comparison-service.ts": {
+    "before": "16d99f86d3f89ebda9fc79d6d2fdcaa352c75b6a558d7cfae182f132a30cbda6",
+    "after": "16d99f86d3f89ebda9fc79d6d2fdcaa352c75b6a558d7cfae182f132a30cbda6"
+  },
+  "src/modules/comparison/store/comparison-store.ts": {
+    "before": "de7ae45e5f80fcb5f56ce18951c00e5b5c51ac063be6a8b905027e06336d4dd4",
+    "after": "de7ae45e5f80fcb5f56ce18951c00e5b5c51ac063be6a8b905027e06336d4dd4"
+  },
+  "src/modules/comparison/types/.gitkeep": {
+    "before": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "after": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "src/modules/comparison/types/comparison.ts": {
+    "before": "8f4f74cee822e08ffde1cb286b3badb016db4521c1bef48c64f4b0769ad4648c",
+    "after": "8f4f74cee822e08ffde1cb286b3badb016db4521c1bef48c64f4b0769ad4648c"
+  },
+  "src/modules/comparison/types/map-artifact.ts": {
+    "before": "ccab975334e7e27cc4eabb2738c5bc9b1d26916015d57fd7421254458e29eab3",
+    "after": "ccab975334e7e27cc4eabb2738c5bc9b1d26916015d57fd7421254458e29eab3"
+  },
+  "src/modules/comparison/utils/change-assessment.ts": {
+    "before": "1b00775db071e38259f9e459527d6b0b014a5a331fdff1f6e9b7a5e5aa4e9464",
+    "after": "1b00775db071e38259f9e459527d6b0b014a5a331fdff1f6e9b7a5e5aa4e9464"
+  },
+  "src/modules/comparison/utils/change-magnitude.ts": {
+    "before": "15a9eeb756654236e8d49960e70736c716e76bdcb23eb11c35f66c72e4f2d871",
+    "after": "15a9eeb756654236e8d49960e70736c716e76bdcb23eb11c35f66c72e4f2d871"
+  },
+  "src/modules/comparison/utils/comparison-change-deduplication.ts": {
+    "before": "73c048969d28720b2ff31f810c2e3e0b5749db2243e6b3c4783fd5a1d08e4793",
+    "after": "73c048969d28720b2ff31f810c2e3e0b5749db2243e6b3c4783fd5a1d08e4793"
+  },
+  "src/modules/comparison/utils/comparison-filters.ts": {
+    "before": "595f0ad5bf61274df17a0df2856f420a12938c8e7821d1f1fa8fa416215f8952",
+    "after": "595f0ad5bf61274df17a0df2856f420a12938c8e7821d1f1fa8fa416215f8952"
+  },
+  "src/modules/comparison/utils/comparison-inversion.ts": {
+    "before": "039e407d0a9b152fad65fe39f3bbb97244c7b3c365304a00646672ee11472e46",
+    "after": "039e407d0a9b152fad65fe39f3bbb97244c7b3c365304a00646672ee11472e46"
+  },
+  "src/modules/comparison/utils/data-coverage-presentation.ts": {
+    "before": "d1099d6acce29acd5629f736846d84926f647ea6682858e717faccec62f793e4",
+    "after": "bde88ae05993959697a8861df28625655f56ce684a532c8eb00248a6ce309230"
+  },
+  "src/modules/comparison/utils/fact-knowledge.ts": {
+    "before": "3f3491c5c883ae9ac00555fe9e766f5d2dfaada6f8247272bb5b10f12a4fe841",
+    "after": "3f3491c5c883ae9ac00555fe9e766f5d2dfaada6f8247272bb5b10f12a4fe841"
+  },
+  "src/modules/comparison/utils/text-diff.ts": {
+    "before": "ff211c8486ab96f09d639f4374d755e5e430c18e347bce63e22f786baf0355d9",
+    "after": "ff211c8486ab96f09d639f4374d755e5e430c18e347bce63e22f786baf0355d9"
+  }
+}

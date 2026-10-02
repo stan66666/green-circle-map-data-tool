@@ -11,6 +11,11 @@ import csv
 import json
 import re
 from pathlib import Path
+import sys
+from pathlib import Path
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coverage_ledger import observed, diagnostic, LedgerWriteError
 from typing import Any
 
 
@@ -126,10 +131,14 @@ def strip_war3_color(value: str) -> str:
 
 def parse_slk_if_exists(analyzer: Any, path: Path) -> dict[str, dict[str, str]]:
     if analyzer is None or not path.exists():
+        diagnostic("optional_input", "not_attempted", path, reason="input_missing_or_parser_unavailable")
         return {}
     try:
-        return analyzer.parse_slk(path)
-    except Exception:
+        return observed("parse_slk", analyzer.parse_slk, path, input_path=path)
+    except LedgerWriteError:
+        raise
+    except Exception as exc:
+        diagnostic("parse_slk", "parse_failed", path, error=exc)
         return {}
 
 
@@ -164,10 +173,14 @@ def load_txt_sections(raw_dir: Path, patterns: list[str]) -> dict[str, dict[str,
 def parse_w3a_ability_mods(analyzer: Any, raw_dir: Path) -> dict[str, dict[str, list[dict[str, str]]]]:
     path = raw_dir / "war3map.w3a"
     if analyzer is None or not path.exists():
+        diagnostic("optional_input", "not_attempted", path, reason="input_missing_or_parser_unavailable")
         return {}
     try:
-        _version, original, custom = analyzer.parse_w3u(path.read_bytes())
-    except Exception:
+        _version, original, custom = observed("parse_w3a", analyzer.parse_w3u, path.read_bytes(), input_path=path)
+    except LedgerWriteError:
+        raise
+    except Exception as exc:
+        diagnostic("parse_w3a", "parse_failed", path, error=exc)
         return {}
 
     result: dict[str, dict[str, list[dict[str, str]]]] = {}

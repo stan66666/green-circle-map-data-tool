@@ -134,7 +134,8 @@ describe('公共事实统一差异引擎', () => {
     );
 
     expect(report.availability).toBe('complete');
-    expect(report.coverageComplete).toBe(true);
+    expect(report.coverageComplete).toBe(false);
+    expect(report.knownCoverage?.runtimeArtifactCoverageComplete).toBe(true);
     expect(report.summary).toMatchObject({
       semanticChanges: 1,
       rawChanges: 2,
@@ -169,6 +170,65 @@ describe('公共事实统一差异引擎', () => {
 
     expect(attackChange?.certainty).toBe('uncertain');
     expect(report.summary.uncertain).toBe(1);
+  });
+
+  it('相同技能目标的 comparison/actual 投影只计一条语义变化并保留 raw 证据', () => {
+    const baseline = document('1'.repeat(64), 100, 100);
+    const current = document('2'.repeat(64), 100, 100);
+    const oldTargets = '玩家12所属的存活非建筑单位';
+    const newTargets = '敌方存活非建筑单位';
+    const subjectId = 'skill:h001:A001';
+    const rawTargetPath = 'artifact.raw/skills/@skill_id=A001/actual_data/targets';
+
+    baseline.facts.push(
+      fact('fact:skill-comparison-targets', subjectId, 'skill.comparison.targets', oldTargets),
+      fact('fact:skill-actual-targets', subjectId, 'skill.actual.targets', oldTargets),
+      fact('fact:raw-targets', 'artifact:tower', rawTargetPath, oldTargets),
+    );
+    current.facts.push(
+      fact('fact:skill-comparison-targets', subjectId, 'skill.comparison.targets', newTargets),
+      fact('fact:skill-actual-targets', subjectId, 'skill.actual.targets', newTargets),
+      fact('fact:raw-targets', 'artifact:tower', rawTargetPath, newTargets),
+    );
+
+    const report = buildCommonFactComparisonReport(baseline, current);
+
+    expect(report.changes).toEqual([
+      expect.objectContaining({
+        subjectId,
+        fieldPath: 'skill.actual.targets',
+        oldValue: oldTargets,
+        newValue: newTargets,
+      }),
+    ]);
+    expect(report.summary.semanticChanges).toBe(1);
+    expect(report.rawChanges).toEqual(expect.arrayContaining([
+      expect.objectContaining({ fieldPath: rawTargetPath, oldValue: oldTargets, newValue: newTargets }),
+    ]));
+    expect(report.rawChanges).toHaveLength(2);
+  });
+
+  it('comparison 与 actual 目标事实不相等时保留两条语义变化', () => {
+    const baseline = document('1'.repeat(64), 100, 100);
+    const current = document('2'.repeat(64), 100, 100);
+    const subjectId = 'skill:h001:A001';
+
+    baseline.facts.push(
+      fact('fact:skill-comparison-targets', subjectId, 'skill.comparison.targets', '敌方单位'),
+      fact('fact:skill-actual-targets', subjectId, 'skill.actual.targets', '建筑单位'),
+    );
+    current.facts.push(
+      fact('fact:skill-comparison-targets', subjectId, 'skill.comparison.targets', '友方单位'),
+      fact('fact:skill-actual-targets', subjectId, 'skill.actual.targets', '自身单位'),
+    );
+
+    const report = buildCommonFactComparisonReport(baseline, current);
+
+    expect(report.changes.map((change) => change.fieldPath).sort()).toEqual([
+      'skill.actual.targets',
+      'skill.comparison.targets',
+    ]);
+    expect(report.summary.semanticChanges).toBe(2);
   });
 
   it('只改变核对状态时不冒充地图玩法变化', () => {
@@ -332,4 +392,79 @@ describe('公共事实压缩工件读取', () => {
     await writeArtifact(false, 100);
     expect(await reader(root, MAP_HASH)).not.toBe(first);
   });
+});
+
+describe('Phase 1 knowledge and lineage contracts', () => {
+  it('detects status-only loss without asserting a gameplay removal', () => {
+    const before = document('1'.repeat(64), 20, 20);
+    const after = structuredClone(before);
+    after.facts.find(f => f.id === 'fact:attack')!.status = 'unsupported';
+    const report = buildCommonFactComparisonReport(before, after);
+    expect(report.knowledgeEvents).toContainEqual(expect.objectContaining({factId: 'fact:attack', type: 'PARSER_COVERAGE_REGRESSION', gameplayDirection: 'unknown'}));
+    expect(report.changes).toEqual([]);
+    expect(report.knownCoverage?.originalMapCoverageComplete).toBe(false);
+  });
+  it('does not declare zero disappearing to be a confirmed gameplay removal', () => {
+    const before = document('1'.repeat(64), 0, 0);
+    const after = structuredClone(before);
+    after.facts = after.facts.filter(f => f.id !== 'fact:attack');
+    const report = buildCommonFactComparisonReport(before, after);
+    expect(report.changes[0]).toMatchObject({oldValue: 0, assessment: 'needs_review', certainty: 'uncertain'});
+    expect(report.knowledgeEvents?.[0]?.type).toBe('PARSER_COVERAGE_REGRESSION');
+  });
+  it('retains source coordinate changes as provenance, outside gameplay', () => {
+    const before = document('1'.repeat(64), 0, 0);
+    const after = structuredClone(before);
+    before.facts.push(fact('fact:effects', 'unit:h001', 'ability.monster.scriptDamageEffects', [{damage: 20, sourceLine: 10}]));
+    after.facts.push(fact('fact:effects', 'unit:h001', 'ability.monster.scriptDamageEffects', [{damage: 20, sourceLine: 20}]));
+    const report = buildCommonFactComparisonReport(before, after);
+    expect(report.summary.legacySemanticChanges).toBe(1);
+    expect(report.summary.gameplaySemanticChanges).toBe(0);
+    expect(report.provenanceChanges).toHaveLength(1);
+  });
+  it('requires explicit stable lineage rather than a numeric skeleton', () => {
+    const before = document('1'.repeat(64), 100, 100);
+    const after = document('2'.repeat(64), 150, 150);
+    for (const [doc, value] of [[before, 100], [after, 150]] as const) {
+      const canonical = doc.facts.find(f => f.id === 'fact:attack')!;
+      canonical.lineage = {semanticEventId: 'event:attack', role: 'canonical', derivedFrom: [], proof: 'same-bound-engine-field'};
+      const projection = fact('fact:projection', 'unit:h001', 'tower.comparison.attack', value);
+      projection.lineage = {...canonical.lineage, role: 'projection', derivedFrom: [canonical.id]};
+      doc.facts.push(projection);
+    }
+    const report = buildCommonFactComparisonReport(before, after);
+    expect(report.changes).toHaveLength(1);
+    expect(report.projections).toHaveLength(1);
+    expect(report.rawChanges.length).toBeGreaterThan(0);
+  });
+});
+
+it('Phase 1 source presence proof is required for a true addition', () => {
+  const before = document('1'.repeat(64), 0, 0);
+  const after = structuredClone(before);
+  const old = before.facts.find(f => f.id === 'fact:attack')!;
+  const current = after.facts.find(f => f.id === 'fact:attack')!;
+  old.value = null;
+  old.sourcePresence = {state: 'absent', evidenceId: 'source:old-absence'};
+  current.value = 20;
+  current.sourcePresence = {state: 'present', evidenceId: 'source:new-presence'};
+  const proven = buildCommonFactComparisonReport(before, after);
+  expect(proven.changes[0]).toMatchObject({kind: 'added', assessment: 'confirmed_change', evidenceAxis: 'source_change'});
+  expect(proven.knowledgeEvents).not.toContainEqual(expect.objectContaining({type: 'PARSER_COVERAGE_REGRESSION'}));
+  const reverse = buildCommonFactComparisonReport(after, before);
+  expect(reverse.changes[0]).toMatchObject({kind: 'removed', assessment: 'confirmed_change'});
+  expect(reverse.knowledgeEvents).not.toContainEqual(expect.objectContaining({type: 'PARSER_COVERAGE_REGRESSION'}));
+  delete old.sourcePresence;
+  const unproven = buildCommonFactComparisonReport(before, after);
+  expect(unproven.changes[0]).toMatchObject({assessment: 'data_supplement', certainty: 'uncertain'});
+});
+
+it('Phase 1 hidden original-source changes never get a full-map completeness claim', () => {
+  const before = document('1'.repeat(64), 20, 20);
+  const after = structuredClone(before);
+  after.mapSha256 = 'b'.repeat(64);
+  const report = buildCommonFactComparisonReport(before, after);
+  expect(report.changes).toHaveLength(0);
+  expect(report.coverageComplete).toBe(false);
+  expect(report.knowledgeEvents).toContainEqual(expect.objectContaining({type: 'UNINTERPRETED_SOURCE_CHANGE'}));
 });

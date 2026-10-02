@@ -35,3 +35,30 @@ docs/screenshots/responsive-audit/
 docs/screenshots/theme-dynamic-depth/
 docs/screenshots/theme-premium-interactions/
 docs/screenshots/theme-premium-motion/
+
+# Runtime data and local build/validation outputs; retain tracked placeholders.
+/app_data/**
+!/app_data/.gitkeep
+!/app_data/database/
+!/app_data/database/.gitkeep
+!/app_data/maps/
+!/app_data/maps/.gitkeep
+/TEMP/
+/validation/
+/cache/
+/parser-build/
+/release/
+/releases/
+/.env
+/.env.*
+!/.env.example
+!/.env.sample
+
+# Full audit payloads stay in the local validation archive, not the source repo.
+/docs/audits/data-coverage-phase-a1/ledger-samples/
+/docs/audits/v901-semantic-integrity/before-report.json
+/docs/audits/v901-semantic-integrity/after-report.json
+/docs/audits/data-coverage-phase2/candidate-report.json
+/docs/audits/data-coverage-phase2-hardening/before-report.json
+/docs/audits/data-coverage-phase2-hardening/after-report.json
+/docs/audits/data-coverage-phase2-hardening/unknown-hardening-reconciliation.json

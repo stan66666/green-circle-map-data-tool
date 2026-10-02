@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "audit": {
+    "title": "Latest map Comparison root-cause audit",
+    "date": "2026-10-01",
+    "mode": "read_only",
+    "scope": "V9.0.1 qcloud_20196412 to candidate qcloud_20197228",
+    "reportMarkdown": "docs/latest-map-comparison-root-cause-audit.md",
+    "mutations": {
+      "businessCode": false,
+      "comparisonImplementation": false,
+      "formalDatabase": false,
+      "formalMaps": false,
+      "appData": false,
+      "ui": false,
+      "release": false,
+      "gitHistory": false,
+      "fullMapReparse": false,
+      "testsOrBuild": false
+    }
+  },
+  "maps": {
+    "baseline": {
+      "mapId": "qcloud_20196412",
+      "filename": "qcloud_20196412.w3x",
+      "mapVersion": "V9.0.1",
+      "formalDatabaseRegistered": true,
+      "formalRecordId": "34705375-2984-4b48-a679-6a3158532461",
+      "sourcePath": "external_candidate/qcloud_20196412.w3x",
+      "sizeBytes": 2143466,
+      "sha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "parserVersion": 52,
+      "temporaryReparseStatus": "ready",
+      "temporaryManifestCountsMatchFormalArtifacts": true,
+      "counts": {
+        "heroTowers": 35,
+        "growthTowers": 18,
+        "classifiedTowers": 51,
+        "skills": 281,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 5,
+        "commonFacts": 272816
+      },
+      "completeness": true
+    },
+    "candidate": {
+      "mapId": "qcloud_20197228",
+      "filename": "qcloud_20197228.w3x",
+      "mapVersion": "V9.0.2",
+      "mapVersionEvidence": [
+        "war3map.w3i title: 绿色循环圈|cff20c000外传|rV9.0.2",
+        "war3map.w3i loading-screen string includes [V9.0.2]"
+      ],
+      "formalDatabaseRegistered": false,
+      "sourcePath": "external_candidate/qcloud_20197228.w3x",
+      "sizeBytes": 2144798,
+      "lastWriteTimeUtc": "2026-10-01T06:04:06Z",
+      "sha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "parserVersion": 52,
+      "temporaryReparseStatus": "ready",
+      "counts": {
+        "heroTowers": 35,
+        "growthTowers": 18,
+        "classifiedTowers": 51,
+        "skills": 281,
+        "monsters": 207,
+        "waves": 48,
+        "announcementEntries": 4,
+        "commonFacts": 272805
+      },
+      "completeness": true,
+      "manifestMapVersion": null,
+      "pipelineDetectedVersion": "",
+      "pipelineMapInfo": {
+        "map_title": "DE",
+        "map_author": "",
+        "map_description": "corrupt_or_misaligned",
+        "detected_version": ""
+      },
+      "manifestVersionMissingDespiteSourceEvidence": true
+    },
+    "formalDatabase": {
+      "path": "app_data/database/green-circle.db",
+      "sha256Before": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+      "sha256After": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+      "registeredMapCount": 18,
+      "formalLatestRemains": "V9.0.1"
+    }
+  },
+  "method": {
+    "parserScope": "Targeted parser 52 reparse of only the baseline and candidate map in managed TEMP.",
+    "comparisonScope": "ComparisonService executed against an isolated copy of the formal database with a temporary candidate row labeled V9.0.2.",
+    "formalRegistrationClaim": "This is an isolated reconstruction, not a comparison between two maps registered in the formal database.",
+    "fullMapParse": false,
+    "knownGoodRegression": {
+      "expectedPair": "V8.8.2 to V9.0.1",
+      "expectedSemanticChanges": 726,
+      "rerun": false,
+      "source": "User-provided previously accepted gate value; must be protected in future fixes."
+    },
+    "temporaryWorkspace": ".packaging/work/managed/latest-map-rca-20261001",
+    "temporaryCleanupMethod": "tools/storage_lifecycle.py finish --id latest-map-rca-20261001 --state success"
+  },
+  "comparison": {
+    "baselineLabel": "qcloud_20196412 V9.0.1",
+    "currentLabel": "qcloud_20197228 V9.0.2",
+    "primaryUiChanges": {
+      "rows": 23,
+      "confirmed": 20,
+      "needsReview": 3,
+      "displayDirections": {
+        "buff": 4,
+        "nerf": 9,
+        "neutral": 10
+      },
+      "directionCaveat": "Three Giant Link Giant projection rows show buff but the source formula denominator change is a damage nerf."
+    },
+    "towers": {
+      "total": 53,
+      "added": 0,
+      "removed": 0,
+      "modified": 3,
+      "uncertain": 2,
+      "unchanged": 48
+    },
+    "monsters": {
+      "baselineTotal": 207,
+      "currentTotal": 207,
+      "comparable": 207,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "unchanged": 207
+    },
+    "classifiedTowers": {
+      "total": 51,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "uncertain": 0,
+      "unchanged": 51
+    },
+    "commonFacts": {
+      "comparableFacts": 263505,
+      "added": 0,
+      "removed": 10,
+      "modified": 492,
+      "uncertain": 1,
+      "rawChanges": 401,
+      "semanticChanges": 93,
+      "semanticChangeKinds": {
+        "confirmedModified": 91,
+        "uncertainModified": 1,
+        "confirmedRemoved": 1
+      },
+      "structureChanges": 0,
+      "changedArtifacts": 8,
+      "unresolvedArtifacts": 0,
+      "availability": "complete",
+      "coverageComplete": true
+    },
+    "domainCoverage": {
+      "translated": 21,
+      "alreadyDisplayed": 13,
+      "supplemental": 8,
+      "uncertain": 1,
+      "unassigned": 0,
+      "supplementalBreakdown": {
+        "iceDragonWeaponTypeAcrossBaseAndMaxForms": 2,
+        "iceSealCooldownByLevel": 3,
+        "a06wResourceCost": 1,
+        "corrosionRainCooldownByLevel": 2
+      }
+    },
+    "countsAreNotAdditive": "Primary UI rows, Common Fact semanticChanges, rawChanges, and supplemental rows are different projections and must not be summed as independent gameplay changes."
+  },
+  "pairScan": {
+    "dimensionsReviewed": 12,
+    "dimensions": [
+      {
+        "id": "P01",
+        "name": "Map identity and version metadata",
+        "result": "Candidate is V9.0.2; parser manifest omitted version; candidate is not formally registered."
+      },
+      {
+        "id": "P02",
+        "name": "Tower identity and additions",
+        "result": "53 comparable towers; no additions."
+      },
+      {
+        "id": "P03",
+        "name": "Tower removals and identity mismatches",
+        "result": "No tower removals or identity mismatches observed."
+      },
+      {
+        "id": "P04",
+        "name": "Attack intervals and numeric tower fields",
+        "result": "Ghost and Giant intervals changed; Giant has three repeated projection rows for one formula mechanic."
+      },
+      {
+        "id": "P05",
+        "name": "Skill formulas, damage, and direction",
+        "result": "Link Giant direction is wrong; two Mammoth formulas lose completeness and correctly require review."
+      },
+      {
+        "id": "P06",
+        "name": "Growth tower forms and weapon modes",
+        "result": "Ice Dragon base and max forms each change weapon type missile to msplash."
+      },
+      {
+        "id": "P07",
+        "name": "Cooldowns, rank fields, and aggregates",
+        "result": "Ice Seal has three canonical rank changes plus repeated aggregate projections."
+      },
+      {
+        "id": "P08",
+        "name": "Descriptions, effects, and display formatting",
+        "result": "Ice Breath is represented twice; Corrosion Rain has one equal-display phantom row because CD tokens are stripped."
+      },
+      {
+        "id": "P09",
+        "name": "Monster entities and script facts",
+        "result": "207 of 207 monster entities unchanged; source/provenance facts still vary."
+      },
+      {
+        "id": "P10",
+        "name": "Classified towers, skills, and bindings",
+        "result": "51 of 51 classified towers unchanged; no entity identity mismatch; A06W cost evidence becomes unresolved."
+      },
+      {
+        "id": "P11",
+        "name": "Null, missing, and uncertain values",
+        "result": "A06W missing extraction remains unresolved and is not treated as zero or a confirmed change."
+      },
+      {
+        "id": "P12",
+        "name": "Artifacts, raw facts, and coverage",
+        "result": "Eight changed artifacts, 401 raw changes, complete artifact coverage, and 24 normalized-equal facts still counted semantically."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "A",
+      "title": "Link Giant denominator change has inverted direction",
+      "rootCauseId": "RCA-01",
+      "sourceEvidence": "Units__CampaignAbilityStrings.txt ability A0WJ changes [敏捷*敏捷/2] to [敏捷*敏捷/3]. For positive agility the new formula yields two thirds of the old value.",
+      "comparisonEvidence": "Three primary projections (actual damage, description, actual effect) are classified buff.",
+      "finding": "Confirmed damage nerf of approximately 33.3%; current direction and inferred +50% magnitude are wrong.",
+      "certainty": "confirmed"
+    },
+    {
+      "id": "B",
+      "title": "One Link Giant mechanic is duplicated across projections",
+      "rootCauseId": "RCA-02",
+      "finding": "Three primary rows and multiple Common Fact fields represent one source rule change through A0WJ/A0WE bindings, not separate mechanics.",
+      "certainty": "confirmed"
+    },
+    {
+      "id": "C",
+      "title": "Ice Seal rank cooldown changes repeat as aggregates",
+      "rootCauseId": "RCA-03",
+      "sourceEvidence": "A9IS Cool1, Cool2, Cool3 each change 1.0 to 5.0 seconds.",
+      "comparisonEvidence": "Four UI rows: one aggregate plus three level rows; five Common Fact modified fields: two aggregates plus three level facts.",
+      "finding": "Three canonical rank-level source changes; derived aggregate projections should not be independently counted.",
+      "certainty": "confirmed"
+    },
+    {
+      "id": "D",
+      "title": "Ice Dragon base and max forms change weapon mode",
+      "rootCauseId": "RCA-04",
+      "sourceEvidence": "Units__UnitWeapons.slk rows 645 hID1 and 649 hID5: X57 missile to msplash; X58 remains missile.",
+      "finding": "Two form-specific source changes. Raw engine values and mapped semantic values describe the same respective form changes and must not be double counted.",
+      "certainty": "confirmed"
+    },
+    {
+      "id": "E",
+      "title": "Ice Breath description and actual effect are duplicate projections",
+      "rootCauseId": "RCA-02",
+      "finding": "Two primary rows stem from the same A9IB source/profile, not two independent effects.",
+      "certainty": "confirmed"
+    },
+    {
+      "id": "F",
+      "title": "Ice Breath armor text relocates while runtime scope remains unknown",
+      "rootCauseId": "RCA-02",
+      "sourceEvidence": "V9.0.1 tooltip already states armor reduction 20% in the ice-path clause; V9.0.2 moves that clause to the breath-hit text and removes it from the path clause.",
+      "finding": "Not a newly added 20% value and not safely dismissible as formatting; textual scope changed, runtime target/scope is unknown from the inspected extraction/script evidence.",
+      "certainty": "sourceTextConfirmed_runtimeUnknown"
+    },
+    {
+      "id": "G",
+      "title": "Mammoth formula extraction falls back to coefficient fragments",
+      "rootCauseId": "RCA-05",
+      "sourceEvidence": "Both JASS source functions contain the complete formula family. Old function hash df810c355d6632cb347c8d6745b46114cfeee6bfa7510c0a845611691c438467 is allowlisted; new hash 39e257c161aeca788cd061fd96c94c43ed77d54b76945899571bbb2e5ccbaa9f is not.",
+      "finding": "The parser's whole-function SHA allowlist misses the renamed/restructured function; generic humanization emits coefficient-only fragments. Both UI formula rows correctly require review; this does not prove a damage formula change.",
+      "certainty": "sourceCompletenessConfirmed_comparisonNeedsReview"
+    },
+    {
+      "id": "H",
+      "title": "A06W manually confirmed resource cost is not carried to the new source",
+      "rootCauseId": "RCA-06",
+      "finding": "Old side has user-confirmed 0 mana; new side is unresolved/not found under a source-fingerprint guard. No evidence here proves cost changed or is zero.",
+      "certainty": "unknown"
+    }
+  ],
+  "additionalFindings": [
+    {
+      "id": "FINDING-01",
+      "rootCauseId": "RCA-07",
+      "title": "W3I version import/parser metadata is broken for candidate",
+      "evidence": "tools/import_map_version.py:134-181 begins W3I parsing at offset 4; parser pipeline reports title DE/corrupt description/empty detected_version; parse_registered_map.py:1066-1080 trusts detected_version and 1124 writes mapVersion only when resolved. Raw W3I directly confirms V9.0.2.",
+      "impact": "The candidate can be marked ready/complete without carrying its map version. Filename/build ID must not be used as a version substitute.",
+      "certainty": "confirmed"
+    },
+    {
+      "id": "FINDING-02",
+      "rootCauseId": "RCA-08",
+      "title": "24 provenance/name-only fact changes inflate semanticChanges",
+      "evidence": "Six ability.monster.scriptDamageEffects and 18 captureRules facts compare equal after the existing withoutPetSourceLocations normalization, but remain included in semanticChanges.",
+      "impact": "Semantic count overstates player-semantic changes by 24 for this pair; raw/provenance changes remain useful and should be reported separately.",
+      "certainty": "confirmed"
+    },
+    {
+      "id": "FINDING-03",
+      "rootCauseId": "RCA-09",
+      "title": "Corrosion Rain CD token removal creates an equal-display phantom row",
+      "evidence": "tower-comparison-service.ts:323 removes any four-character ASCII token, stripping CD12 and CD14. The primary description row consequently has identical rendered old/new text while separate cooldown rows correctly show 12 to 14 seconds.",
+      "certainty": "confirmed"
+    }
+  ],
+  "rootCauses": [
+    {
+      "id": "RCA-01",
+      "name": "Direction classifier ignores formula operator/denominator structure",
+      "affectedCases": [
+        "A"
+      ],
+      "affectedPrimaryRows": 3,
+      "severity": "high"
+    },
+    {
+      "id": "RCA-02",
+      "name": "Mechanic/source projections are not grouped by canonical fact identity",
+      "affectedCases": [
+        "B",
+        "E",
+        "F"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "RCA-03",
+      "name": "Aggregate and per-rank cooldown facts are counted together",
+      "affectedCases": [
+        "C"
+      ],
+      "affectedPrimaryRows": 4,
+      "severity": "medium"
+    },
+    {
+      "id": "RCA-04",
+      "name": "Raw and mapped weapon values lack parent-child count semantics",
+      "affectedCases": [
+        "D"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "RCA-05",
+      "name": "Mammoth reviewed extraction is tied to exact whole-function hash",
+      "affectedCases": [
+        "G"
+      ],
+      "affectedPrimaryRows": 2,
+      "severity": "medium"
+    },
+    {
+      "id": "RCA-06",
+      "name": "Manual source decision is scoped to confirmed map/script fingerprint",
+      "affectedCases": [
+        "H"
+      ],
+      "severity": "medium",
+      "behavior": "fail_closed"
+    },
+    {
+      "id": "RCA-07",
+      "name": "W3I importer offset/parser fails to populate map metadata",
+      "affectedFindings": [
+        "FINDING-01"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "RCA-08",
+      "name": "Normalized-equal provenance changes remain in semantic count",
+      "affectedFindings": [
+        "FINDING-02"
+      ],
+      "affectedFacts": 24,
+      "severity": "medium"
+    },
+    {
+      "id": "RCA-09",
+      "name": "Generic four-character token stripping deletes cooldown notation",
+      "affectedFindings": [
+        "FINDING-03"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "trueSourceBackedChanges": [
+    {
+      "entity": "Ghost tower",
+      "field": "attack interval",
+      "old": "2",
+      "new": "1.6"
+    },
+    {
+      "entity": "Giant tower",
+      "field": "base attack interval",
+      "old": "1.18",
+      "new": "1.23"
+    },
+    {
+      "entity": "Giant tower",
+      "field": "skill attack intervals",
+      "old": "1.16",
+      "new": "1.21"
+    },
+    {
+      "entity": "Link Giant",
+      "field": "damage formula",
+      "old": "agility squared / 2",
+      "new": "agility squared / 3",
+      "direction": "nerf"
+    },
+    {
+      "entity": "Corrosion Rain",
+      "field": "cooldown seconds",
+      "old": 12,
+      "new": 14
+    },
+    {
+      "entity": "Ice Dragon hID1",
+      "field": "weapon type",
+      "old": "missile",
+      "new": "msplash"
+    },
+    {
+      "entity": "Ice Dragon hID5",
+      "field": "weapon type",
+      "old": "missile",
+      "new": "msplash"
+    },
+    {
+      "entity": "Ice Seal",
+      "field": "slow percent",
+      "old": 20,
+      "new": 30
+    },
+    {
+      "entity": "Ice Seal",
+      "field": "cooldown by level",
+      "old": [
+        1,
+        1,
+        1
+      ],
+      "new": [
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "entity": "Ice Breath A9IB",
+      "field": "armor reduction tooltip scope",
+      "old": "ice path",
+      "new": "breath-hit text",
+      "runtimeScope": "unknown"
+    }
+  ],
+  "representationNoise": {
+    "normalizedEqualSemanticFacts": 24,
+    "breakdown": {
+      "ability.monster.scriptDamageEffects": 6,
+      "captureRules": 18
+    },
+    "phantomPrimaryRows": 1,
+    "phantomRowCause": "Four-character ASCII token formatter strips CD12 and CD14 from Corrosion Rain descriptions, making rendered old/new values equal."
+  },
+  "unknowns": [
+    "Runtime target/scope of the Ice Breath armor text relocation.",
+    "V9.0.2 A06W actual resource cost; current extracted value is unresolved.",
+    "Candidate qcloud_20197228 formal registration and production comparison remain absent; only isolated comparison was reconstructed.",
+    "Known-good V8.8.2 to V9.0.1 semanticChanges=726 was not rerun in this read-only audit."
+  ],
+  "sourceReferences": [
+    {
+      "path": "tools/import_map_version.py",
+      "lines": "134-181",
+      "purpose": "W3I title/version extraction; current offset and detected-version behavior."
+    },
+    {
+      "path": "tools/parse_registered_map.py",
+      "lines": "1066-1080,1124",
+      "purpose": "Version regex gate and manifest mapVersion write."
+    },
+    {
+      "path": "tools/mammoth_damage_text.py",
+      "lines": "8,13-20",
+      "purpose": "Whole-function SHA-256 reviewed formula whitelist."
+    },
+    {
+      "path": "tools/build_player_tower_modules.py",
+      "lines": "748,803,3042-3047,4396",
+      "purpose": "Formula fallback, array humanization and reviewed formula application."
+    },
+    {
+      "path": "tools/skill_source_decisions.py",
+      "lines": "21-23,83-93",
+      "purpose": "Manual source decision hash and script fingerprint guard."
+    },
+    {
+      "path": "src/modules/comparison/utils/change-magnitude.ts",
+      "lines": "12,64-75,97-139",
+      "purpose": "Numeric-token and field-preference direction classification."
+    },
+    {
+      "path": "src/modules/comparison/services/tower-comparison-service.ts",
+      "lines": "175,308-324,421,439,506,540,636",
+      "purpose": "Weapon-mode mapping, display formatting, comparison field selection/classification and dedupe invocation."
+    },
+    {
+      "path": "src/modules/comparison/utils/comparison-change-deduplication.ts",
+      "lines": "8-36",
+      "purpose": "Deduplication identity and equal-value conditions."
+    },
+    {
+      "path": "src/modules/comparison/services/common-fact-comparison-service.ts",
+      "lines": "208-235,288,403",
+      "purpose": "Fact identity/value comparison and semantic count."
+    },
+    {
+      "path": "src/modules/comparison/services/common-fact-domain-adapter.ts",
+      "lines": "230-249,490,525,613-618,737",
+      "purpose": "Source-name normalization, display classification and supplemental projection."
+    },
+    {
+      "path": "src/modules/comparison/pages/ComparisonPage.tsx",
+      "lines": "144-148",
+      "purpose": "UI reads direction from service report."
+    }
+  ],
+  "nextFixGuardrails": {
+    "doNotTreatUnknownAsZero": true,
+    "retainSourceProvenance": true,
+    "retainRawChangesSeparately": true,
+    "knownGoodV882ToV901SemanticChanges": 726,
+    "recommendedRegressionDimensions": [
+      "Known-good V8.8.2 to V9.0.1 count remains 726.",
+      "Adjacent/cross-pair comparisons and identity completeness remain stable.",
+      "Forward and reverse pair consistency, duplicate detection, and missing-identity checks.",
+      "Ratio formulas, description formatting, aggregate/per-level cooldowns, weapon forms, source fingerprints, unresolved costs, and W3I version extraction."
+    ]
+  },
+  "_portableExport": {
+    "originalSha256": "389a60e937f8f567c6d9ac3c830745dcac762b90c6c870d9c7b340108d79f7d3",
+    "originalBytes": 19116,
+    "retainedLocationClass": "local CAS",
+    "archiveId": "github-checkpoint-original-reports-20261003",
+    "pathMappingOnly": true
+  }
+}

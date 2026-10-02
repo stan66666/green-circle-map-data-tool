@@ -1,0 +1,1092 @@
+{
+  "schemaVersion": 1,
+  "title": "Data Coverage Phase A1 Repair",
+  "generatedAt": "2026-10-01T20:32:10.978369+00:00",
+  "gate": "PASS",
+  "scope": "A1 sidecar source inventory, persistent evidence and processing results only",
+  "modifiedFiles": [
+    {
+      "path": "tools/coverage_ledger.py",
+      "purpose": "新增 A1 契约、运行账本、内容散列、诊断、校验及中断恢复；不生成业务事实。",
+      "sha256": "34333a6489b78012e529847c0ecec8cf8b0e5dc4a1fe422b3fd2ed1eefef9a9b",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "tools/build_source_inventory.py",
+      "purpose": "新增 MPQ 哈希表/块表来源枚举、未知名称、读取失败和未分类区域登记。",
+      "sha256": "c8e903ee5c7431f74534836a69345249be748f70994fe26850347d039dd06242",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "tools/build_coverage_evidence.py",
+      "purpose": "新增字节保真文本、持久派生证据及旧缓存仅补来源账本入口。",
+      "sha256": "5fcfc69bae0e23274b17c84b3a751a32b6cd6763e5be712f2f339f78e8fe6c8c",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "tools/analyze_w3x.py",
+      "purpose": "增加解包诊断与边界/解压大小保护；保留正常地图既有解包结果。",
+      "sha256": "7c169dbd0ccf351d4db9a60cd810f35f494e2b14fac7a27093c0f3700c9062b6",
+      "sessionBeforeSha256": "9fbdbdf44834fcd7a69a4eb1eef5ba326c230c60aed8576b100f428305a08e51"
+    },
+    {
+      "path": "tools/import_map_version.py",
+      "purpose": "给已确认 W3A/SLK/W3I 吞异常点增加旁路诊断。",
+      "sha256": "eddf27e1ce1c04fc55fcaa2a5e260a4080a0f0e875ff340f6f26258f6389e406",
+      "sessionBeforeSha256": "ed65a4932b235e1ed32ff1f3dfc75651d0802f8ff1657c84d894f8b485bfb4cd"
+    },
+    {
+      "path": "tools/extract_tower_profiles.py",
+      "purpose": "给 SLK/W3A 输入失败增加旁路证据及结果；不改识别规则。",
+      "sha256": "380d28256d604b2ae15159baaa81db20abfa2a8ba57393408b75773249ddd331",
+      "sessionBeforeSha256": "3f4b3e73987976112bd541402a19594c69b038e070d54203fb6577ba145d88de"
+    },
+    {
+      "path": "tools/build_raw_evidence_layer.py",
+      "purpose": "缺 CSV 与元数据损坏不再只表现为空；将既有派生证据归档进 A1。",
+      "sha256": "361840554b5d8ab31a085ed6b0b3d2a68493ac87aedbcd46dd0427bb053da3d4",
+      "sessionBeforeSha256": "3e9a0e941fc8aa65f4e145ffd6b333dbe164238fc35480af9a02c84b410a39a6"
+    },
+    {
+      "path": "tools/build_script_index.py",
+      "purpose": "缺脚本来源有 not_attempted 记录。",
+      "sha256": "8fc5306b7d9d82b3513933ec7f2978b8fd1d85ae790aec9df03cbf5cffcb7761",
+      "sessionBeforeSha256": "0d44f1ebc014de29271d6c35c1dee7c9e7805f7c9b2dfe5603b20e4e53a9cb39"
+    },
+    {
+      "path": "tools/parse_registered_map.py",
+      "purpose": "外围 A1 接入、独立 coverage-only、工具调用结果、发布/回滚保护 coverage。",
+      "sha256": "336b069e0de63b90b6bc2ecba2c86970e9ee1073415e725831fca97eca845c45",
+      "sessionBeforeSha256": "0b8145d023db032281c2a9b6551634144e3739901f743936e376731e90d5ec93"
+    },
+    {
+      "path": "src/modules/maps/services/coverage-ledger-service.ts",
+      "purpose": "新增接收记录、共享原字节留存、根来源与 Parser 进程边界账本。",
+      "sha256": "7d4178bcec843a2fcbe726e5b8c57a9b69bfc1a0c5fbd418f7d141c169efafee",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "src/modules/maps/services/map-file-service.ts",
+      "purpose": "接收/登记前留存，登记回滚保留接收失败记录。",
+      "sha256": "fe1696a8a93194bb6814137fc9b26c42930f1a8c773888d097821bab337dd5d3",
+      "sessionBeforeSha256": "691d6d851c2ebfa20b14a6115a0de7a905edf34fefe0b644a30aba9281525052"
+    },
+    {
+      "path": "src/modules/maps/services/map-artifact-runner.ts",
+      "purpose": "启动 Parser 前确保根来源；可仅补 A1；启动失败有进程结果。",
+      "sha256": "301f2a2d9f30e3c428212390411f1bb9b075f4702ac89ef81f15952c725d64a9",
+      "sessionBeforeSha256": "062d9e28a655046dd5fb2b940d00efa26837ad772b0f18d1f6eb30eb790bacef"
+    },
+    {
+      "path": "src/modules/maps/services/map-artifact-service.ts",
+      "purpose": "业务缓存命中时独立补 A1，不强制业务重解析。",
+      "sha256": "61be367eb405dcb15a97438da7eee96906ea6176e483b0ea747dc0f2dbf66a8d",
+      "sessionBeforeSha256": "09dd246c396fca32797144b521b9e4e34a003873851b579bde987bbd2ee6797d"
+    },
+    {
+      "path": "src/modules/maps/types/map-artifact.ts",
+      "purpose": "增加可选 ensureCoverage Runner 能力。",
+      "sha256": "b13acd84a00d559865cf3cefdde07e8841ec0895c1284462062b56fd04b9609b",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "scripts/build-map-parser.ps1",
+      "purpose": "独立 Parser 显式收集新增 Python 模块。",
+      "sha256": "cd031398f43dd495df10079e195f05920469a4061e44ae19a09d1a7da1baf75c",
+      "sessionBeforeSha256": "3b610f3bcf008cac7a18b77cd51c958f33dc49898d7f2f45ef1f56f58578d9af"
+    },
+    {
+      "path": "tests/test_coverage_ledger.py",
+      "purpose": "新增 16 项 A1 字节、来源、失败、安全、缓存、发布、中断测试。",
+      "sha256": "8da4a5ec808ee28fc7201a31b4dfbc2108ce0fe21b46e7fd26bcd5cced9a1afb",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "tests/test_parse_registered_map.py",
+      "purpose": "失败路径验收改为无业务工件但必须保留 coverage，不再要求目录全空。",
+      "sha256": "331736857ca6844a33f03a707bdac2e127f6002db48c0efb7e4fe3e241f5bc75",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "src/modules/maps/services/__tests__/coverage-ledger-service.test.ts",
+      "purpose": "新增 5 项接收/跨语言/启动失败/真实 BackupService 测试。",
+      "sha256": "506a8bac802f955313cf7f822b4f3ea8c1b9776ac1b0648bffb6c6d7cff6a5a5",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "src/modules/maps/services/__tests__/map-artifact-runner.test.ts",
+      "purpose": "旧 Runner 单测隔离新增旁路文件边界，账本由专用集成测试验收。",
+      "sha256": "782a809ebe8622269bf71c2f6a6076fa8dc95055e7b6be3859aafb8b9af1e0c3",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "src/modules/maps/services/__tests__/map-artifact-service.test.ts",
+      "purpose": "验证缓存只调用 ensureCoverage，不调用业务 run。",
+      "sha256": "003fd9dcffa0c58223c3e8bf22e14b9c5577d60bb0af472af9e0a73ca1144b57",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "scripts/analysis/validate-data-coverage-a1.py",
+      "purpose": "三份隔离地图有/无 A1 对照；正式 DB 只读。",
+      "sha256": "1efbd85047a4aedd05635d019ce0417db5c22fa31b86fc57292003cc873701f8",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "scripts/analysis/refresh-data-coverage-a1.py",
+      "purpose": "构建身份变化后只更新本轮隔离样本，验证事实与缓存。",
+      "sha256": "a78bac8d7d8a85eb025a88375507171d99939be65702aaba863399c59b23e7ec",
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "docs/data-coverage-phase-a1-repair.md",
+      "purpose": "本轮人工审核报告。",
+      "sha256": null,
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "docs/data-coverage-phase-a1-repair.json",
+      "purpose": "本轮机器可读门禁报告。",
+      "sha256": null,
+      "sessionBeforeSha256": null
+    },
+    {
+      "path": "docs/audits/data-coverage-phase-a1",
+      "purpose": "本轮日志、结果、完整性证明及账本样例的可读副本。",
+      "sha256": null,
+      "sessionBeforeSha256": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A1-01",
+      "title": "契约与账本基础",
+      "status": "DONE",
+      "result": "schemaVersion=1；独立 runId、三类记录、JSON/JSONL、严格引用校验。"
+    },
+    {
+      "id": "A1-02",
+      "title": "来源接收记录",
+      "status": "DONE",
+      "result": "接收副本独立保存；登记失败/回滚和 Parser 启动失败仍有根来源。"
+    },
+    {
+      "id": "A1-03",
+      "title": "MPQ 来源清单",
+      "status": "DONE",
+      "result": "枚举活跃 hash slot；缺 listfile、未知名称、加密/读取失败、未分类区域有账。"
+    },
+    {
+      "id": "A1-04",
+      "title": "原始证据持久化",
+      "status": "DONE",
+      "result": "source 字节区间引用与 blobs SHA；清洗后文件标为 derived；原字节不引用 working。"
+    },
+    {
+      "id": "A1-05",
+      "title": "Processing Result 与吞异常点诊断",
+      "status": "DONE",
+      "result": "已登记调用有结果；W3A/SLK/W3I/CSV/脚本异常留存；内部未观察范围明确标记。"
+    },
+    {
+      "id": "A1-06",
+      "title": "生命周期、缓存、中断、发布与回滚",
+      "status": "DONE",
+      "result": "缓存独立补账；legacy_missing；新 run 重试；coverage 不进入业务替换删除；备份恢复验证。"
+    },
+    {
+      "id": "A1-07",
+      "title": "独立 Parser 与回归验收",
+      "status": "DONE",
+      "result": "冻结 Parser 完整/来源补账/损坏输入；Phase 1、Known-Good、Worker、build 均完成。"
+    }
+  ],
+  "acceptanceCases": [
+    {
+      "case": "正常地图",
+      "status": "PASS",
+      "evidence": "test_normal_and_no_listfile；三份真实隔离地图",
+      "expectedObserved": "每个已发现 hash slot 有成员记录、证据 SHA 与处理结果；不声称全部机制已解释。"
+    },
+    {
+      "case": "没有 listfile",
+      "status": "PASS",
+      "evidence": "test_normal_and_no_listfile",
+      "expectedObserved": "仍遍历 hash/block table；未知名称使用 locator 身份，不把不存在 listfile 当作全图没有未知。"
+    },
+    {
+      "case": "成员无法读取/解密",
+      "status": "PASS",
+      "evidence": "test_oversized_and_failed_read；test_unknown_encrypted_and_unattempted_member",
+      "expectedObserved": "read_failed/unsupported + 原储存字节 + 诊断；禁止成员消失。"
+    },
+    {
+      "case": "损坏地图",
+      "status": "PASS",
+      "evidence": "test_damaged_map_root_survives；standalone-damaged-final",
+      "expectedObserved": "根来源 1、证据 1、处理记录 14；冻结 Parser 退出 1，运行 failed。"
+    },
+    {
+      "case": "Parser 内部异常",
+      "status": "PASS",
+      "evidence": "test_confirmed_swallowed_parser_failures；test_outer_success_never_overwrites_swallowed_inner_failure",
+      "expectedObserved": "旧业务回退表示保留，但 parse_failed 同步留存；外层 success 不覆盖内层失败。"
+    },
+    {
+      "case": "合法空结果",
+      "status": "PASS",
+      "evidence": "test_bytes_roundtrip_and_legal_empty",
+      "expectedObserved": "success + outputCount=0；与 parse_failed/not_attempted 区分。"
+    },
+    {
+      "case": "中断恢复",
+      "status": "PASS",
+      "evidence": "test_interruption_and_truncated_tail；test_retry_preserves_interrupted_run_and_uses_new_identity",
+      "expectedObserved": "未结束 started -> recovery interrupted；新 runId；旧日志不覆盖。"
+    },
+    {
+      "case": "原始字节完整性",
+      "status": "PASS",
+      "evidence": "test_bytes_roundtrip_and_legal_empty；test_named_member_requires_exact_input_bytes；所有真实/冻结 run 校验",
+      "expectedObserved": "字节还原与 SHA 一致；同名不同语言成员不能假借另一个输入证据。"
+    },
+    {
+      "case": "未尝试处理来源",
+      "status": "PASS",
+      "evidence": "test_unknown_encrypted_and_unattempted_member",
+      "expectedObserved": "not_attempted 与 outcome_unobserved 不伪装 success。"
+    },
+    {
+      "case": "旧工件与缓存",
+      "status": "PASS",
+      "evidence": "test_legacy_cache_only_and_retry；map-artifact-service.test.ts；三个真实样本缓存",
+      "expectedObserved": "只补 A1，业务 bytes 不改；历史处理 legacy_missing，缓存命中不伪造当年成功。"
+    },
+    {
+      "case": "发布失败与回滚",
+      "status": "PASS",
+      "evidence": "test_publish_failure_rollback_preserves_ledger",
+      "expectedObserved": "故障注入失败后旧业务树恢复；失败与成功发布都保留 coverage。"
+    },
+    {
+      "case": "独立 Parser 及备份恢复",
+      "status": "PASS",
+      "evidence": "冻结完整/来源补账/损坏样本；coverage-ledger-service.test.ts；real-backup-final-results.json",
+      "expectedObserved": "独立进程生成/读取有效 Ledger；真实 V9.0.1 副本经 BackupService 恢复全部引用。"
+    },
+    {
+      "case": "路径穿越",
+      "status": "PASS",
+      "evidence": "test_path_traversal_bounds_and_disk_failure",
+      "expectedObserved": "../ 越界引用拒绝；不读写范围外来源。"
+    },
+    {
+      "case": "字节引用越界",
+      "status": "PASS",
+      "evidence": "test_path_traversal_bounds_and_disk_failure",
+      "expectedObserved": "引用长度超过文件大小拒绝；不伪造证据。"
+    },
+    {
+      "case": "超大解压声明",
+      "status": "PASS",
+      "evidence": "test_oversized_and_failed_read",
+      "expectedObserved": "300 MiB 声明超过 256 MiB 限制；unsupported，保留储存字节，不分配超大解压结果。"
+    },
+    {
+      "case": "磁盘写入失败",
+      "status": "PASS",
+      "evidence": "test_path_traversal_bounds_and_disk_failure",
+      "expectedObserved": "注入 fsync OSError；抛出 LedgerWriteError，不返回空结果/成功工件。"
+    },
+    {
+      "case": "JSONL 尾部截断",
+      "status": "PASS",
+      "evidence": "test_interruption_and_truncated_tail",
+      "expectedObserved": "保留原损坏日志；recovery 记录错误行，validation=false，禁止缓存复用。"
+    }
+  ],
+  "gates": [
+    {
+      "id": 1,
+      "condition": "每个收到地图都有根来源",
+      "status": "PASS",
+      "evidence": "接收、登记回滚、缺源与启动失败测试"
+    },
+    {
+      "id": 2,
+      "condition": "可发现成员都有来源账本",
+      "status": "PASS",
+      "evidence": "hash/block 枚举及真实 inventory 校验"
+    },
+    {
+      "id": 3,
+      "condition": "缺 listfile/未知名/读取失败不静默",
+      "status": "PASS",
+      "evidence": "合成 MPQ 故障与真实 36 个失败成员留存"
+    },
+    {
+      "id": 4,
+      "condition": "原字节可恢复、验 SHA、不依赖 TEMP",
+      "status": "PASS",
+      "evidence": "原字节引用、三份真实及冻结 run validation"
+    },
+    {
+      "id": 5,
+      "condition": "派生与原字节明确区分",
+      "status": "PASS",
+      "evidence": "stored_bytes/decoded_bytes/decoded_text/derived_evidence"
+    },
+    {
+      "id": 6,
+      "condition": "已登记处理尝试均有结果",
+      "status": "PASS",
+      "evidence": "终态校验、中断恢复、新 run 重试"
+    },
+    {
+      "id": 7,
+      "condition": "已确认吞异常入口不只返回空",
+      "status": "PASS",
+      "evidence": "SLK/W3A/W3I/CSV/缺脚本的旁路诊断"
+    },
+    {
+      "id": 8,
+      "condition": "合法空/不支持/未尝试/不可观察区分",
+      "status": "PASS",
+      "evidence": "状态契约及专用验收"
+    },
+    {
+      "id": 9,
+      "condition": "Processing Result 不夸大范围",
+      "status": "PASS",
+      "evidence": "observationScope；内部未观测 outcome_unobserved"
+    },
+    {
+      "id": 10,
+      "condition": "缓存/重试/发布/回滚/备份保护 Ledger",
+      "status": "PASS",
+      "evidence": "独立缓存、故障发布、真实备份恢复、生命周期测试"
+    },
+    {
+      "id": 11,
+      "condition": "独立 Parser 可生成并读取 Ledger",
+      "status": "PASS",
+      "evidence": "冻结环境完整、coverage-only 与损坏样本"
+    },
+    {
+      "id": 12,
+      "condition": "Comparison Phase 1 无业务回归",
+      "status": "PASS",
+      "evidence": "38 文件 266 项 TS；123 项 Python 定向；历史/候选/冻结比较门禁；build"
+    }
+  ],
+  "testCommandsExitCodes": {
+    "python-a1-final": 0,
+    "python-targeted-final": 0,
+    "vitest-a1-final": 0,
+    "vitest-targeted-final": 0,
+    "parser-build-final": 0,
+    "build-final": 0,
+    "phase1-gate-final": 0,
+    "frozen-comparison-final": 0,
+    "standalone-full-final": 0,
+    "standalone-source-damaged-final": 0,
+    "real-backup-final": 0
+  },
+  "tests": {
+    "a1Python": {
+      "passed": 16
+    },
+    "targetedPython": {
+      "passed": 123,
+      "overlapWithA1": true
+    },
+    "a1Typescript": {
+      "files": 4,
+      "passed": 33,
+      "subsetOfTargeted": true
+    },
+    "targetedTypescript": {
+      "files": 38,
+      "passed": 266
+    },
+    "broadPython": {
+      "run": 433,
+      "failures": 5,
+      "errors": 3,
+      "status": "FAIL_OUTSIDE_A1",
+      "baselineReproducedFailures": 3,
+      "remainingUntouchedStyleContractIssues": 4,
+      "environmentPermissionFailure": 1
+    }
+  },
+  "realMaps": [
+    {
+      "version": "V8.8.2",
+      "source": "app_data/maps/017fa366-23ee-4d51-9cfd-d238667d3cf1/source/qcloud_20195651.w3x",
+      "sha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+      "directory": ".packaging/work/managed/data-coverage-a1-20261002/data/known-normal",
+      "baselineSeconds": 103.38806250000198,
+      "a1Seconds": 144.14843839999958,
+      "incrementSeconds": 40.7603758999976,
+      "coverageBytes": 216175916,
+      "validation": {
+        "valid": true,
+        "issues": [],
+        "evidenceCount": 1748,
+        "processingRecordCount": 532,
+        "memberCount": 1680
+      },
+      "membersByKind": {
+        "map_root": 1,
+        "archive_member": 87,
+        "unclassified_region": 2,
+        "derived_artifact": 1590
+      },
+      "readsByStatus": {
+        "read_ok": 1644,
+        "read_failed": 36
+      },
+      "processingByStatus": {
+        "started": 195,
+        "success": 152,
+        "not_attempted": 77,
+        "parse_failed": 61,
+        "read_failed": 36,
+        "outcome_unobserved": 11
+      },
+      "factsEqual": false,
+      "factIdsEqual": true,
+      "cacheHit": true,
+      "cacheBusinessUnchanged": true,
+      "cacheSeconds": 3.343822899998486,
+      "sourceUnchanged": true,
+      "coverageAvailable": true,
+      "technicalHashDifferences": [
+        {
+          "factId": "fact:972bd638edd2c17e65e6fea4",
+          "fieldPath": "artifact.sha256",
+          "comparable": false
+        },
+        {
+          "factId": "fact:256f29e9417242654596ccd3",
+          "fieldPath": "artifact.sha256",
+          "comparable": false
+        }
+      ],
+      "domainFactsEqual": true,
+      "normalizedArtifactsEqual": true,
+      "totalCoverageBytes": 432357266,
+      "passed": true
+    },
+    {
+      "version": "V9.0.1",
+      "source": "app_data/maps/34705375-2984-4b48-a679-6a3158532461/source/qcloud_20196412.w3x",
+      "sha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "directory": ".packaging/work/managed/data-coverage-a1-20261002/data/v901",
+      "baselineSeconds": 123.31666050000058,
+      "a1Seconds": 172.44142940000165,
+      "incrementSeconds": 49.12476890000107,
+      "coverageBytes": 218910025,
+      "validation": {
+        "valid": true,
+        "issues": [],
+        "evidenceCount": 1803,
+        "processingRecordCount": 580,
+        "memberCount": 1719
+      },
+      "membersByKind": {
+        "map_root": 1,
+        "archive_member": 103,
+        "unclassified_region": 2,
+        "derived_artifact": 1613
+      },
+      "readsByStatus": {
+        "read_ok": 1683,
+        "read_failed": 36
+      },
+      "processingByStatus": {
+        "started": 211,
+        "success": 168,
+        "not_attempted": 93,
+        "parse_failed": 61,
+        "read_failed": 36,
+        "outcome_unobserved": 11
+      },
+      "factsEqual": false,
+      "factIdsEqual": true,
+      "cacheHit": true,
+      "cacheBusinessUnchanged": true,
+      "cacheSeconds": 3.2225524999994377,
+      "sourceUnchanged": true,
+      "coverageAvailable": true,
+      "technicalHashDifferences": [
+        {
+          "factId": "fact:972bd638edd2c17e65e6fea4",
+          "fieldPath": "artifact.sha256",
+          "comparable": false
+        },
+        {
+          "factId": "fact:256f29e9417242654596ccd3",
+          "fieldPath": "artifact.sha256",
+          "comparable": false
+        }
+      ],
+      "domainFactsEqual": true,
+      "normalizedArtifactsEqual": true,
+      "totalCoverageBytes": 437825468,
+      "passed": true
+    },
+    {
+      "version": "V9.0.2",
+      "source": "external_candidate/qcloud_20197228.w3x",
+      "sha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "directory": ".packaging/work/managed/data-coverage-a1-20261002/data/v902",
+      "baselineSeconds": 132.71085849999872,
+      "a1Seconds": 173.81439150000006,
+      "incrementSeconds": 41.103533000001335,
+      "coverageBytes": 218521921,
+      "validation": {
+        "valid": true,
+        "issues": [],
+        "evidenceCount": 1803,
+        "processingRecordCount": 580,
+        "memberCount": 1719
+      },
+      "membersByKind": {
+        "map_root": 1,
+        "archive_member": 103,
+        "unclassified_region": 2,
+        "derived_artifact": 1613
+      },
+      "readsByStatus": {
+        "read_ok": 1683,
+        "read_failed": 36
+      },
+      "processingByStatus": {
+        "started": 211,
+        "success": 168,
+        "not_attempted": 93,
+        "parse_failed": 61,
+        "read_failed": 36,
+        "outcome_unobserved": 11
+      },
+      "factsEqual": false,
+      "factIdsEqual": true,
+      "cacheHit": true,
+      "cacheBusinessUnchanged": true,
+      "cacheSeconds": 3.2541237000004912,
+      "sourceUnchanged": true,
+      "coverageAvailable": true,
+      "technicalHashDifferences": [
+        {
+          "factId": "fact:256f29e9417242654596ccd3",
+          "fieldPath": "artifact.sha256",
+          "comparable": false
+        },
+        {
+          "factId": "fact:972bd638edd2c17e65e6fea4",
+          "fieldPath": "artifact.sha256",
+          "comparable": false
+        }
+      ],
+      "domainFactsEqual": true,
+      "normalizedArtifactsEqual": true,
+      "totalCoverageBytes": 437049260,
+      "passed": true
+    }
+  ],
+  "ledgerSamples": [
+    {
+      "name": "known-normal",
+      "runId": "f8081fc0cbeb491792e6cbad448e64b7",
+      "unknownNames": 37,
+      "evidenceKinds": {
+        "stored_bytes": 90,
+        "decoded_bytes": 51,
+        "decoded_text": 17,
+        "derived_evidence": 1590
+      },
+      "diagnosticRecords": 97
+    },
+    {
+      "name": "v901",
+      "runId": "329c8bb4b717433d8d6c89bf5b13694a",
+      "unknownNames": 53,
+      "evidenceKinds": {
+        "stored_bytes": 106,
+        "decoded_bytes": 67,
+        "decoded_text": 17,
+        "derived_evidence": 1613
+      },
+      "diagnosticRecords": 97
+    },
+    {
+      "name": "v902",
+      "runId": "fed3e4b101cd471796aafd7569facbe4",
+      "unknownNames": 53,
+      "evidenceKinds": {
+        "stored_bytes": 106,
+        "decoded_bytes": 67,
+        "decoded_text": 17,
+        "derived_evidence": 1613
+      },
+      "diagnosticRecords": 97
+    }
+  ],
+  "standaloneFull": {
+    "returnCode": 0,
+    "seconds": 165.82421630000317,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "evidenceCount": 1803,
+      "processingRecordCount": 580,
+      "memberCount": 1719
+    },
+    "factsEqual": false,
+    "factIdsEqual": true,
+    "domainFactsEqual": true,
+    "normalizedArtifactsEqual": true,
+    "parserIdentitiesEqual": true,
+    "executableSha256": "5534df9b14414f62639f3c506e48c7c51335bdba0ba828759820767839a5b885",
+    "technicalHashDifferences": [
+      {
+        "factId": "fact:972bd638edd2c17e65e6fea4",
+        "fieldPath": "artifact.sha256",
+        "comparable": false
+      },
+      {
+        "factId": "fact:256f29e9417242654596ccd3",
+        "fieldPath": "artifact.sha256",
+        "comparable": false
+      }
+    ],
+    "sourceUnchanged": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+    "passed": true
+  },
+  "standaloneSourceAndDamaged": [
+    {
+      "name": "standalone-source-final",
+      "returnCode": 0,
+      "seconds": 2.6399880000026315,
+      "runStatus": "completed",
+      "validation": {
+        "valid": true,
+        "issues": [],
+        "evidenceCount": 190,
+        "processingRecordCount": 338,
+        "memberCount": 106
+      },
+      "sourceHashPreserved": true,
+      "passed": true
+    },
+    {
+      "name": "standalone-damaged-final",
+      "returnCode": 1,
+      "seconds": 0.6406190999987302,
+      "runStatus": "failed",
+      "validation": {
+        "valid": true,
+        "issues": [],
+        "evidenceCount": 1,
+        "processingRecordCount": 14,
+        "memberCount": 1
+      },
+      "sourceHashPreserved": true,
+      "passed": true
+    }
+  ],
+  "realBackupRestore": {
+    "backup": {
+      "id": "full-backup-2026-10-01T20-23-16-847Z",
+      "createdAt": "2026-10-01T20:23:16.847Z",
+      "databaseSha256": "bdce49f98cb937ac1e5b76d43ea8f6c9bff955df8c61702c4e94de5ceffac38a",
+      "mapFileCount": 3608,
+      "totalBytes": 494259819
+    },
+    "seconds": 38.8139866,
+    "restoredLedger": {
+      "valid": true,
+      "issues": [],
+      "evidenceCount": 1803,
+      "processingRecordCount": 580,
+      "memberCount": 1719
+    },
+    "passed": true
+  },
+  "phase1": {
+    "historyGate": "PASS",
+    "issues": [],
+    "directions": 38,
+    "adjacentPairs": 17,
+    "crossPairs": 2,
+    "knownGoodLegacySemanticChanges": 726,
+    "knownGoodSourceEvolutionPassed": true,
+    "knownGoodRepeatEquality": true,
+    "candidateSummary": {
+      "legacySemanticChanges": 88,
+      "gameplaySemanticChanges": 75,
+      "projectionChanges": 9,
+      "provenanceChanges": 2,
+      "knowledgeEvents": 5,
+      "comparableFacts": 273571,
+      "added": 4,
+      "removed": 2,
+      "modified": 487,
+      "uncertain": 10,
+      "rawChanges": 396,
+      "semanticChanges": 88,
+      "structureChanges": 0,
+      "changedArtifacts": 9,
+      "unresolvedArtifacts": 0
+    },
+    "candidateCoverage": {
+      "scope": "normalized_runtime_artifacts",
+      "originalMapCoverageComplete": false,
+      "runtimeArtifactCoverageComplete": true,
+      "baselineSnapshotIdentity": "verified",
+      "currentSnapshotIdentity": "verified",
+      "knownFacts": 74586,
+      "uncertainFacts": 4851,
+      "coverageRegressions": 4,
+      "unknownRegions": [
+        "JASS call graph and unrecognized functions",
+        "unextracted archive members",
+        "unknown trigger/target/branch bindings",
+        "未提取的地图成员与未知机制",
+        "未解释的脚本函数、调用链和绑定条件"
+      ]
+    },
+    "sameSourceFrozenComparison": {
+      "summary": {
+        "legacySemanticChanges": 0,
+        "gameplaySemanticChanges": 0,
+        "projectionChanges": 0,
+        "provenanceChanges": 0,
+        "knowledgeEvents": 0,
+        "comparableFacts": 273567,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "rawChanges": 0,
+        "semanticChanges": 0,
+        "structureChanges": 0,
+        "changedArtifacts": 0,
+        "unresolvedArtifacts": 0
+      },
+      "coverage": {
+        "scope": "normalized_runtime_artifacts",
+        "originalMapCoverageComplete": false,
+        "runtimeArtifactCoverageComplete": true,
+        "baselineSnapshotIdentity": "verified",
+        "currentSnapshotIdentity": "verified",
+        "knownFacts": 74590,
+        "uncertainFacts": 4847,
+        "coverageRegressions": 0,
+        "unknownRegions": [
+          "JASS call graph and unrecognized functions",
+          "unextracted archive members",
+          "unknown trigger/target/branch bindings",
+          "未提取的地图成员与未知机制",
+          "未解释的脚本函数、调用链和绑定条件"
+        ]
+      },
+      "towerChanges": 0
+    }
+  },
+  "officialIntegrity": {
+    "fileCount": 44,
+    "files": [
+      {
+        "path": "app_data/maps/fa24c4f3-aa5a-4225-bf0b-c194995732cf/source/qcloud_20192932.w3x",
+        "before": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+        "after": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1"
+      },
+      {
+        "path": "app_data/maps/f8db1bb5-a01e-40f2-8011-caa3d08c56d4/source/qcloud_20192538.w3x",
+        "before": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286",
+        "after": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286"
+      },
+      {
+        "path": "app_data/maps/f7e1a768-b1c3-4223-aee6-56e1a5bf92b8/source/qcloud_20193602.w3x",
+        "before": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
+        "after": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e"
+      },
+      {
+        "path": "app_data/maps/f209a262-4f72-4c9b-b7f4-75af2a9c8036/source/qcloud_20193610.w3x",
+        "before": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
+        "after": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8"
+      },
+      {
+        "path": "app_data/maps/d29d68a2-4248-4041-8c66-6a906e6b343f/source/qcloud_20190293.w3x",
+        "before": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
+        "after": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43"
+      },
+      {
+        "path": "app_data/maps/c302b47d-5734-4c55-997c-06a7efd5d3f9/source/qcloud_20192821.w3x",
+        "before": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
+        "after": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05"
+      },
+      {
+        "path": "app_data/maps/b47f4674-19ce-44df-9579-f77b41bcd284/source/qcloud_20174595.w3x",
+        "before": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
+        "after": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109"
+      },
+      {
+        "path": "app_data/maps/b01e5ffc-31bb-4574-aea1-57d2776b2275/source/qcloud_20191837.w3x",
+        "before": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
+        "after": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e"
+      },
+      {
+        "path": "app_data/maps/a8b28dcf-8d49-4986-bc8d-5fb002209a40/source/qcloud_20176138.w3x",
+        "before": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
+        "after": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a"
+      },
+      {
+        "path": "app_data/maps/847a516b-74db-4e06-aa1b-33840baf5ba7/source/qcloud_20186736.w3x",
+        "before": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+        "after": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9"
+      },
+      {
+        "path": "app_data/maps/819987a4-bede-4d98-b56d-75c2f149c7f0/source/qcloud_20193660.w3x",
+        "before": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
+        "after": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e"
+      },
+      {
+        "path": "app_data/maps/7961faf2-4336-4922-8a3f-540e8a8e1e68/source/qcloud_20195402.w3x",
+        "before": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+        "after": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c"
+      },
+      {
+        "path": "app_data/maps/5c1106ee-7347-4d6e-9039-4995922bea10/source/qcloud_20188313.w3x",
+        "before": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
+        "after": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793"
+      },
+      {
+        "path": "app_data/maps/5af54bd3-b387-4ed6-982d-5cc1d3e5d355/source/qcloud_20193720.w3x",
+        "before": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+        "after": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0"
+      },
+      {
+        "path": "app_data/maps/4b71b5ae-da9d-40d9-90ce-9452ca29eb35/source/qcloud_20192511.w3x",
+        "before": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
+        "after": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09"
+      },
+      {
+        "path": "app_data/maps/44034ea2-1d28-4bf0-9da3-549072827188/source/qcloud_20191880.w3x",
+        "before": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+        "after": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996"
+      },
+      {
+        "path": "app_data/maps/34705375-2984-4b48-a679-6a3158532461/source/qcloud_20196412.w3x",
+        "before": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "after": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938"
+      },
+      {
+        "path": "app_data/maps/017fa366-23ee-4d51-9cfd-d238667d3cf1/source/qcloud_20195651.w3x",
+        "before": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+        "after": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689"
+      },
+      {
+        "path": "app_data/backups/green-circle-before-growth-reclassification-2026-07-23T02-31-42-725.db",
+        "before": "dc487bbc447e39307a365678be67dd16f3abd206aeeabcc3c7c12e6bf902504f",
+        "after": "dc487bbc447e39307a365678be67dd16f3abd206aeeabcc3c7c12e6bf902504f"
+      },
+      {
+        "path": "app_data/backups/green-circle-before-hero-interval-resync-2026-08-01T22-51-12.db",
+        "before": "9006027d2b1d200f9f807f7704089e7ba29f338760e57f7dbbc887aa67c2e0a4",
+        "after": "9006027d2b1d200f9f807f7704089e7ba29f338760e57f7dbbc887aa67c2e0a4"
+      },
+      {
+        "path": "app_data/backups/green-circle-before-map-version-backfill-2026-07-19T01-21-56-327.db",
+        "before": "3df6eddfe5969017118505c33912023d446509beda08647c6b1153a428b69ebb",
+        "after": "3df6eddfe5969017118505c33912023d446509beda08647c6b1153a428b69ebb"
+      },
+      {
+        "path": "app_data/backups/green-circle-before-map-version-backfill-2026-07-19T01-22-58-746.db",
+        "before": "3df6eddfe5969017118505c33912023d446509beda08647c6b1153a428b69ebb",
+        "after": "3df6eddfe5969017118505c33912023d446509beda08647c6b1153a428b69ebb"
+      },
+      {
+        "path": "app_data/backups/green-circle-before-schema-v8-2026-08-01T19-11-40-866Z.db",
+        "before": "ceb71762876c84ecd6f256ca84376d2905dfd575f0a86e274cfbb9fcc1a3c677",
+        "after": "ceb71762876c84ecd6f256ca84376d2905dfd575f0a86e274cfbb9fcc1a3c677"
+      },
+      {
+        "path": "app_data/backups/green-circle-before-tower-catalog-sync-2026-07-18T17-52-25-982Z.db",
+        "before": "0ce5b93a81aff3b48981ef741efde508f29927d01a2ca42a5bc9c8cc4af3cc33",
+        "after": "0ce5b93a81aff3b48981ef741efde508f29927d01a2ca42a5bc9c8cc4af3cc33"
+      },
+      {
+        "path": "app_data/backups/green-circle-first-acceptance-20260717-011500.db",
+        "before": "605cff06b534491ec84596b34fb476c0ba808baa032579adbc3e47dc8c92cfa3",
+        "after": "605cff06b534491ec84596b34fb476c0ba808baa032579adbc3e47dc8c92cfa3"
+      },
+      {
+        "path": "app_data/database/green-circle.db",
+        "before": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+        "after": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a"
+      },
+      {
+        "path": "app_data/backups/.full-backup-2026-07-22T18-30-44-986Z.partial/green-circle.db",
+        "before": "3d7f57eb56e3e00bc9fe415df0ee76f5ec7b2eca1cf126d5e389fd4f6d022ac6",
+        "after": "3d7f57eb56e3e00bc9fe415df0ee76f5ec7b2eca1cf126d5e389fd4f6d022ac6"
+      },
+      {
+        "path": "maps_inbox\\qcloud_20191880.w3x",
+        "before": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+        "after": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996"
+      },
+      {
+        "path": "local_user_home/Desktop\\AI启动器\\绿圈地图\\qcloud_20188313.w3x",
+        "before": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
+        "after": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793"
+      },
+      {
+        "path": "external_candidate/qcloud_20191837.w3x",
+        "before": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
+        "after": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e"
+      },
+      {
+        "path": "external_candidate/qcloud_20176138.w3x",
+        "before": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
+        "after": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a"
+      },
+      {
+        "path": "external_candidate/qcloud_20174595.w3x",
+        "before": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
+        "after": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109"
+      },
+      {
+        "path": "external_candidate/qcloud_20192821.w3x",
+        "before": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
+        "after": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05"
+      },
+      {
+        "path": "external_candidate/qcloud_20192932.w3x",
+        "before": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+        "after": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1"
+      },
+      {
+        "path": "external_candidate/qcloud_20186736.w3x",
+        "before": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+        "after": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9"
+      },
+      {
+        "path": "external_candidate/qcloud_20190293.w3x",
+        "before": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
+        "after": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43"
+      },
+      {
+        "path": "external_candidate/qcloud_20193602.w3x",
+        "before": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
+        "after": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e"
+      },
+      {
+        "path": "external_candidate/qcloud_20193610.w3x",
+        "before": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
+        "after": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8"
+      },
+      {
+        "path": "external_candidate/qcloud_20193660.w3x",
+        "before": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
+        "after": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e"
+      },
+      {
+        "path": "external_candidate/qcloud_20193720.w3x",
+        "before": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+        "after": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0"
+      },
+      {
+        "path": "external_candidate/qcloud_20195402.w3x",
+        "before": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+        "after": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c"
+      },
+      {
+        "path": "external_candidate/qcloud_20195651.w3x",
+        "before": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+        "after": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689"
+      },
+      {
+        "path": "external_candidate/qcloud_20196412.w3x",
+        "before": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "after": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938"
+      },
+      {
+        "path": "external_candidate/qcloud_20197228.w3x",
+        "before": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+        "after": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+      }
+    ],
+    "allUnchanged": true
+  },
+  "retention": {
+    "snapshotId": "data-coverage-a1-validation-20261002",
+    "milestoneId": "data-coverage-a1-review-20261002",
+    "auditDirectory": "docs/audits/data-coverage-phase-a1",
+    "sampleCopiesAreInspectionOnly": true,
+    "longPathInvocationAdapter": true,
+    "initialArchiveFailedWithoutDeletion": true,
+    "result": {
+      "workspaceId": "data-coverage-a1-20261002",
+      "state": "succeeded",
+      "removed": true,
+      "milestone": {
+        "milestoneId": "data-coverage-a1-review-20261002",
+        "snapshotId": "data-coverage-a1-validation-20261002"
+      },
+      "snapshot": {
+        "snapshotId": "data-coverage-a1-validation-20261002",
+        "fileCount": 30120,
+        "directoryCount": 463,
+        "logicalBytes": 4349094489,
+        "compressedFiles": 28834,
+        "manifest": ".packaging/snapshots/data-coverage-a1-validation-20261002/manifest.json"
+      },
+      "longPathInvocation": true,
+      "referencedUniqueObjects": 13702,
+      "referencedStoredBytes": 254608818
+    },
+    "status": "archived_verified"
+  },
+  "unresolved": [
+    "A1 does not interpret all JASS or unknown mechanics; originalMapCoverageComplete stays false.",
+    "Full Python suite has 8 failures/errors outside A1; 3 semantic-review failures reproduced using pre-A1 tools.",
+    "Full evidence retention costs about 206-209 MiB per parse; earlier runs remain retained.",
+    "Cross-process JSON key ordering differs in two existing noncomparable artifact.sha256 facts; normalized content and gameplay are equal.",
+    "If storage cannot write, the run fails closed; an unwritable medium cannot persist additional diagnostics.",
+    "Existing HistoryStore ordinary Windows path reads fail on deeply nested backup paths; final validation archive uses extended path names in an invocation adapter, without production changes."
+  ],
+  "notPerformed": [
+    "A2",
+    "A3",
+    "Unknown Fact/Common Fact integration",
+    "Coverage Gap/Common Fact integration",
+    "new Comparison events",
+    "full JASS execution",
+    "new gameplay interpreters",
+    "historical bulk reparse",
+    "formal DB migration",
+    "UI redesign",
+    "commit",
+    "push",
+    "formal sharing package"
+  ],
+  "finalChecks": {
+    "officialFiles": 44,
+    "officialChanges": [],
+    "snapshotIdentityMatchesCurrentRules": {
+      "known-normal": true,
+      "v901": true,
+      "v902": true
+    },
+    "parserBuildSha256": "b563d82a4e710e78b1ca924d21f4033e2b5f43860415bd62a459988e601ddd70"
+  },
+  "_portableExport": {
+    "originalSha256": "94ad28e221f7c1a628c6df5bdc98d80bd141654465955f89b8516d5b8f16c20a",
+    "originalBytes": 47567,
+    "retainedLocationClass": "local CAS",
+    "archiveId": "github-checkpoint-original-reports-20261003",
+    "pathMappingOnly": true
+  }
+}

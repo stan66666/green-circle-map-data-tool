@@ -33,6 +33,7 @@ export interface MapArtifactStructuralAnomaly {
 }
 
 export interface MapArtifactManifest {
+  snapshotIdentity?: import('@/shared/types/snapshot-identity.js').SnapshotIdentity;
   schemaVersion: number;
   profileSchemaVersion: number;
   parserVersion: string;
@@ -40,6 +41,9 @@ export interface MapArtifactManifest {
   mapId: string;
   mapSha256: string;
   mapVersion?: string;
+  versionIdentityStatus?: 'source_verified' | 'source_version_unknown' | 'registered_source_conflict';
+  registeredMapVersion?: string;
+  detectedMapVersion?: string;
   sourceFile: string;
   parsedAt: string;
   status: 'ready' | 'needs_review';

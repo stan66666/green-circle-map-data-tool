@@ -1,0 +1,18 @@
+{
+  "backup": {
+    "id": "full-backup-2026-10-01T20-23-16-847Z",
+    "createdAt": "2026-10-01T20:23:16.847Z",
+    "databaseSha256": "bdce49f98cb937ac1e5b76d43ea8f6c9bff955df8c61702c4e94de5ceffac38a",
+    "mapFileCount": 3608,
+    "totalBytes": 494259819
+  },
+  "seconds": 38.8139866,
+  "restoredLedger": {
+    "valid": true,
+    "issues": [],
+    "evidenceCount": 1803,
+    "processingRecordCount": 580,
+    "memberCount": 1719
+  },
+  "passed": true
+}

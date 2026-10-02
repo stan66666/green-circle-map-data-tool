@@ -1,0 +1,43 @@
+{
+  "mode": "worker-after",
+  "gate": "PASS",
+  "issues": [],
+  "seconds": 8.2201178,
+  "peakRssBytes": 2270625792,
+  "rssAfterBytes": 1018462208,
+  "peakMethod": "OS process.resourceUsage maxRSS including worker isolate",
+  "reportBytes": 13264985,
+  "auditBytes": 11645194,
+  "knownReportSha256": "acde76269e1578568765d896b28d9d8f0e3fff6981fea0fe615240046e44fd4c",
+  "summary": {
+    "total": 8813,
+    "byType": {
+      "unknown_mechanic_added": 0,
+      "unknown_mechanic_change": 4040,
+      "coverage_regression": 4,
+      "knowledge_gain": 0,
+      "source_unavailable": 36,
+      "provenance_change": 225,
+      "technical_change": 0,
+      "identity_ambiguous": 4508
+    },
+    "gameplayChanges": 0
+  },
+  "candidateGameplaySummary": {
+    "legacySemanticChanges": 88,
+    "gameplaySemanticChanges": 75,
+    "projectionChanges": 9,
+    "provenanceChanges": 2,
+    "knowledgeEvents": 5,
+    "comparableFacts": 273571,
+    "added": 4,
+    "removed": 2,
+    "modified": 487,
+    "uncertain": 10,
+    "rawChanges": 396,
+    "semanticChanges": 88,
+    "structureChanges": 0,
+    "changedArtifacts": 9,
+    "unresolvedArtifacts": 0
+  }
+}

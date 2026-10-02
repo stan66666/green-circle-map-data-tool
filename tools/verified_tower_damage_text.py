@@ -1,10 +1,9 @@
 """Source-verified Chinese formulas for tower mechanics spanning several JASS calls."""
 import re
+import json
+from pathlib import Path
 
-UNRESOLVED_SKILLS = frozenset({
-    'A0JC', 'A0JB', 'A0JE', 'A0NC', 'A0O0', 'A0QI', 'A056', 'A03O',
-    'A0CB', 'A0KQ', 'A06W', 'A0BB', 'A0BA', 'A0B8', 'A0C1', 'A0CH',
-})
+UNRESOLVED_SKILLS = frozenset(json.loads((Path(__file__).parent / 'data/comparison-proof-policy.json').read_text(encoding='utf-8'))['unprovenFixedFormulaSkills'])
 
 
 def _has(source: str, *parts: str) -> bool:
@@ -12,6 +11,17 @@ def _has(source: str, *parts: str) -> bool:
 
 
 def resolve_verified_tower_damage(source: str) -> dict[str, str]:
+    """Fail closed: global markers do not prove binding, branches or constants.
+
+    The old descriptions remain historical evidence, not an extraction rule.
+    Re-enabling requires a local, complete source proof, including bindings,
+    trigger, targets, branch conditions, damage calls and object dependencies.
+    Phase 1 deliberately does not build a full JASS call graph.
+    """
+    return {}
+
+
+def _legacy_marker_candidates(source: str) -> dict[str, str]:
     result: dict[str, str] = {}
 
     if _has(source, '$6E303633', 'GetHeroStatBJ(bj_HEROSTAT_STR', '*90)') and re.search(r'I2R\(\w+\*50\)', source):

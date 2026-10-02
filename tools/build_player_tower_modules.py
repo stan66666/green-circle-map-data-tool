@@ -213,7 +213,9 @@ def clean_player_text(value: Any) -> str:
     text = text.replace("*", "乘").replace("×", "乘")
     text = re.sub(r"(?<=[\u4e00-\u9fff0-9])\s*[xX]\s*(?=[\u4e00-\u9fff0-9])", "倍率", text)
     text = text.replace("相乘乘", "相乘")
-    text = re.sub(r"[A-Za-z_][A-Za-z0-9_]*", "", text)
+    # Preserve unrecognized atoms: deleting identifiers can collapse distinct
+    # descriptions/formulas to equal text and manufacture a confirmed change.
+    text = re.sub(r"(?i)\bCD\s*(?=\d)", "冷却", text)
     text = re.sub(r"\s+", " ", text)
     text = re.sub(r"\s+([，。；：、）】])", r"\1", text)
     text = re.sub(r"([（【])\s+", r"\1", text)
@@ -355,6 +357,9 @@ def chinese_ordinal(index: int) -> str:
 
 def clean_skill_name(value: Any) -> str:
     text = clean_player_text(value)
+    # Name decorations are presentation; value/formula cleaning must preserve
+    # unknown atoms. Keep this name-only rule out of clean_player_text.
+    text = re.sub(r"[A-Za-z_][A-Za-z0-9_]*", "", text)
     if not text:
         return ""
     text = text.split("；", 1)[0].split(",", 1)[0]
@@ -664,6 +669,7 @@ def ability_level_records(
                 name=growth_skill_display_name(tip) or fallback_name,
             )
         )
+        records[-1]["source_binding"] = {"abilityId": ability_id, "level": index, "field": f"Cool{index}"}
     return records
 
 
@@ -1679,6 +1685,7 @@ def structured_skill_level(level: dict[str, Any]) -> dict[str, Any]:
     descriptions = level.get("descriptions") or []
     return {
         "key": level.get("level_key") or level.get("skill_key") or "",
+        "source_binding": level.get("source_binding") or {},
         "label": level.get("level_label") or "当前",
         "summary_lines": concise_description_lines(descriptions),
         "descriptions": descriptions,
@@ -3039,7 +3046,13 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
         result[ability_id]["_execution_functions"] = fields["_execution_functions"]
         source_lines = result[ability_id].setdefault("_source_lines", [])
         source_lines.extend(line for line in fields["_source_lines"] if line not in source_lines)
-    for ability_id, resolved in resolve_mammoth_damage(script_text).items():
+    mammoth_resolved = resolve_mammoth_damage(script_text)
+    for ability_id in ('A0M8', 'A0MA'):
+        result.setdefault(ability_id, {})['_formula_coverage'] = {
+            'status': 'supported' if ability_id in mammoth_resolved else 'unsupported',
+            'reason': 'reviewed_local_damage_block' if ability_id in mammoth_resolved else 'local_damage_block_proof_missing',
+        }
+    for ability_id, resolved in mammoth_resolved.items():
         result.setdefault(ability_id, {})['_resolved_damage'] = resolved['text']
         result[ability_id].setdefault('_source_lines', []).extend(resolved['source_lines'])
     for ability_id, value in resolve_verified_tower_damage(script_text).items():
@@ -4410,6 +4423,7 @@ def _actual_tower_evidence(
                 "skill_key": skill_key,
                 "name": skill.get("name") or UNKNOWN,
                 "fields": fields,
+                "formula_coverage": script_rule_fields.get(skill_key, {}).get('_formula_coverage'),
                 "mechanism_contract": build_contract(source_ids, unit_catalog.get("skill_mechanisms") or {}),
                 "sources": _actual_skill_source_refs(
                     source_ids,
@@ -4653,10 +4667,38 @@ def _tower_database_module(
             "comparison_fields": dict(sorted(fields.items())),
             "mechanism_contract": actual.get("mechanism_contract") or {"schemaVersion": 1, "roles": ["unclassified"], "mechanisms": [], "coverage": "unresolved"},
         }
+        for ability in record["abilities"]:
+            raw = ability.get("raw_values") or {}
+            rendered = _level_values(raw, ("Cool",), "秒")
+            if rendered and rendered == record["actual_data"].get("cooldown"):
+                record.setdefault("field_lineage", {})["cooldown"] = {
+                    "role": "aggregate", "proof": "bound_engine_level_values_renderer",
+                    "abilityId": ability["ability_id"],
+                    "engineFields": sorted(k for k in raw if re.fullmatch(r"Cool\d+", k)),
+                }
         if profile_skill.get("detail_rows"):
             record["detail_rows"] = profile_skill["detail_rows"]
         if profile_skill.get("five_element_branches"):
             record["five_element_branches"] = profile_skill["five_element_branches"]
+        # Keep extracted fragments as evidence; never elevate a legacy template
+        # candidate or partial formula to a source-certified complete damage.
+        from verified_tower_damage_text import UNRESOLVED_SKILLS
+        formula_coverage = actual.get("formula_coverage") or {}
+        if formula_coverage:
+            record["formula_coverage"] = formula_coverage
+        if skill_key in UNRESOLVED_SKILLS or formula_coverage.get("status") == "unsupported":
+            record["damage_fragments"] = record["actual_data"].get("damage")
+            record["formula_coverage"] = {"status": "unsupported", "reason": "complete_local_formula_proof_missing"}
+            pending = "无法确认完整伤害公式（证据不足，需人工核对）"
+            record["actual_data"]["damage"] = pending
+            record["comparison_fields"]["damage"] = pending
+            for ability in record["abilities"]:
+                if ability.get("ability_id") == skill_key:
+                    ability["actual_data"]["damage"] = pending
+            if "damage" not in record["unresolved_fields"]:
+                record["unresolved_fields"].append("damage")
+            record["review_notes"].append(pending)
+            record["needs_manual_review"] = True
         apply_source_decisions(
             record,
             str(profile.get("tower_id", "")),

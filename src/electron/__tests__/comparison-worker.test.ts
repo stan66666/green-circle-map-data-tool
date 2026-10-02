@@ -1,6 +1,6 @@
-import { build } from 'esbuild';
-import { mkdtemp, rm } from 'node:fs/promises';
-import os from 'node:os';
+import { build } from 'vite';
+import { spawnSync } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
@@ -12,18 +12,31 @@ import { ComparisonService } from '../../modules/comparison/services/comparison-
 
 describe('real comparison worker', () => {
   it('returns the entire unchanged report through a real worker without blocking the parent', async () => {
-    const directory = await mkdtemp(path.join(os.tmpdir(), 'comparison-worker-test-'));
-    const outfile = path.join(directory, 'worker.mjs');
-    const database = new DatabaseSync(path.join(process.cwd(), 'app_data/database/green-circle.db'), { readOnly: true });
-    const repository = new MapRepository(database);
+    const projectRoot = process.cwd();
+    const lifecycleCli = path.join(projectRoot, 'tools/storage_lifecycle.py');
+    const begin = spawnSync('python', [lifecycleCli, '--project-root', projectRoot,
+      'begin', '--purpose', 'comparison worker test bundle'], { encoding: 'utf8' });
+    if (begin.status !== 0) throw new Error(begin.stderr || 'Could not create comparison worker test workspace');
+    const workspace = JSON.parse(begin.stdout) as { workspaceId: string; path: string };
+    const workspacePath = path.join(projectRoot, '.packaging', 'work', 'managed', workspace.workspaceId, 'data');
+    const bundleRoot = path.join(workspacePath, 'electron-build');
+    const outfile = path.join(bundleRoot, 'comparison-worker.js');
+    let database: DatabaseSync | undefined;
     let background: BackgroundComparisonService | undefined;
     let timer: ReturnType<typeof setInterval> | undefined;
+    let succeeded = false;
     try {
+      database = new DatabaseSync(path.join(projectRoot, 'app_data/database/green-circle.db'), { readOnly: true });
+      const repository = new MapRepository(database);
+      await mkdir(bundleRoot, { recursive: true });
       await build({
-        absWorkingDir: process.cwd(),
-        entryPoints: [path.join(process.cwd(), 'src/electron/comparison-worker.ts')],
-        outfile, bundle: true, platform: 'node', format: 'esm', target: 'node24',
-        tsconfig: path.join(process.cwd(), 'tsconfig.electron.json'),
+        configFile: path.join(projectRoot, 'vite.main.config.ts'),
+        mode: 'test',
+        build: {
+          outDir: bundleRoot,
+          emptyOutDir: true,
+          sourcemap: false,
+        },
       });
       const input = {
         baselineMapId: '5af54bd3-b387-4ed6-982d-5cc1d3e5d355',
@@ -48,15 +61,23 @@ describe('real comparison worker', () => {
       const actual = await background.compare(input);
       clearInterval(timer);
       expect(actual).toEqual(expected);
+      const identities = actual.towers.flatMap(tower => tower.changes.map(change => change.identity));
+      expect(identities.length).toBeGreaterThan(0);
+      expect(identities.every(identity => identity?.entityId && identity.fieldId)).toBe(true);
+      expect(JSON.parse(JSON.stringify(actual))).toEqual(actual);
       expect(gaps.length).toBeGreaterThan(3);
       expect(Math.max(...gaps)).toBeLessThan(1000);
       const current = repository.getByIds([input.currentMapId], 'withArchived').get(input.currentMapId)!;
       await expect(background.assertMapReadyForComparison(current)).resolves.toBeUndefined();
+      succeeded = true;
     } finally {
       if (timer) clearInterval(timer);
       await background?.dispose();
-      database.close();
-      await rm(directory, { recursive: true, force: true });
+      database?.close();
+      const finish = spawnSync('python', [lifecycleCli, '--project-root', projectRoot,
+        'finish', '--id', workspace.workspaceId, '--state', succeeded ? 'success' : 'failure'],
+      { encoding: 'utf8' });
+      if (finish.status !== 0) throw new Error(finish.stderr || 'Could not finish comparison worker test workspace');
     }
   }, 60_000);
 });

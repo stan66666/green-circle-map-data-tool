@@ -5,8 +5,77 @@
 )
 
 $ErrorActionPreference = "Stop"
+
+function Write-FriendReleaseArchive {
+    param(
+        [Parameter(Mandatory = $true)][string]$SourceDirectory,
+        [Parameter(Mandatory = $true)][string]$DestinationPath,
+        [Parameter(Mandatory = $true)][string]$ArchiveRootName
+    )
+
+    $env:GREEN_CIRCLE_ZIP_SOURCE = [System.IO.Path]::GetFullPath($SourceDirectory)
+    $env:GREEN_CIRCLE_ZIP_DESTINATION = [System.IO.Path]::GetFullPath($DestinationPath)
+    $env:GREEN_CIRCLE_ZIP_ROOT_NAME = $ArchiveRootName
+    $archiveCode = @"
+import json
+import os
+import stat
+import zipfile
+
+source_root = os.path.abspath(os.environ["GREEN_CIRCLE_ZIP_SOURCE"])
+destination = os.path.abspath(os.environ["GREEN_CIRCLE_ZIP_DESTINATION"])
+archive_root = os.environ["GREEN_CIRCLE_ZIP_ROOT_NAME"].replace("\\", "/").strip("/")
+if os.name == "nt":
+    source_root = "\\\\?\\" + source_root
+    destination = "\\\\?\\" + destination
+
+reparse_flag = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+entry_count = 0
+try:
+    with zipfile.ZipFile(
+        destination,
+        mode="w",
+        compression=zipfile.ZIP_DEFLATED,
+        compresslevel=6,
+        allowZip64=True,
+    ) as archive:
+        for current, directories, filenames in os.walk(source_root, topdown=True, followlinks=False):
+            directories.sort()
+            filenames.sort()
+            for name in list(directories):
+                item_path = os.path.join(current, name)
+                item_stat = os.stat(item_path, follow_symlinks=False)
+                if getattr(item_stat, "st_file_attributes", 0) & reparse_flag:
+                    raise RuntimeError("release staging contains a reparse directory: " + name)
+            relative_directory = os.path.relpath(current, source_root)
+            relative_directory = "" if relative_directory == os.curdir else relative_directory.replace(os.sep, "/")
+            entry_directory = archive_root if not relative_directory else archive_root + "/" + relative_directory
+            for name in filenames:
+                source_path = os.path.join(current, name)
+                item_stat = os.stat(source_path, follow_symlinks=False)
+                if not stat.S_ISREG(item_stat.st_mode) or getattr(item_stat, "st_file_attributes", 0) & reparse_flag:
+                    raise RuntimeError("release staging contains a non-regular file: " + name)
+                archive.write(source_path, entry_directory + "/" + name)
+                entry_count += 1
+except BaseException:
+    try:
+        os.unlink(destination)
+    except FileNotFoundError:
+        pass
+    raise
+
+print(json.dumps({"entryCount": entry_count, "archiveBytes": os.path.getsize(destination)}))
+"@
+    $result = $archiveCode | python -
+    if ($LASTEXITCODE -ne 0) {
+        throw "朋友版 ZIP 创建失败"
+    }
+    $result | Out-Host
+}
+
 Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+Import-Module (Join-Path $PSScriptRoot "StorageLifecycle.psm1") -Force
 $packageMetadata = Get-Content -LiteralPath (Join-Path $projectRoot "package.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 $sourceVersion = [string]$packageMetadata.version
 if (-not $Version) {
@@ -25,26 +94,40 @@ $outputBase = [System.IO.Path]::GetFullPath((Join-Path $projectRoot $OutputRoot)
 $packagingRoot = [System.IO.Path]::GetFullPath((Join-Path $projectRoot ".packaging"))
 $productName = "无聊的小工具"
 $portableName = "$productName-v$Version-Windows-x64"
-$portableRoot = Join-Path $outputBase $portableName
+$portableRoot = ""
 $archivePath = Join-Path $outputBase "$portableName.zip"
-$parserRoot = Join-Path $projectRoot ".packaging\parser-dist\green-circle-parser"
+$parserRoot = ""
+$releaseMetadataPath = Join-Path $outputBase "$portableName.release.json"
+$releaseNotesSource = Join-Path $projectRoot "docs\changes\v$Version.md"
 $parserConfig = Get-Content -LiteralPath (Join-Path $projectRoot "config\map-parser.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 $parserVersion = [string]$parserConfig.parserVersion
 $profileSchemaVersion = [int]$parserConfig.profileSchemaVersion
 
-if (-not $outputBase.StartsWith($packagingRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+if (-not $outputBase.StartsWith($packagingRoot.TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
     throw "输出目录必须位于项目 .packaging 目录内"
 }
+if ((Test-Path -LiteralPath $archivePath) -or (Test-Path -LiteralPath "$archivePath.sha256.txt") -or (Test-Path -LiteralPath $releaseMetadataPath)) {
+    throw "此版本的 ZIP、SHA 或 metadata 已存在；发布脚本不会覆盖正式 release 工件：$archivePath"
+}
+if (-not (Test-Path -LiteralPath $releaseNotesSource -PathType Leaf)) {
+    throw "缺少此版本的用户更新说明：$releaseNotesSource"
+}
 
-& (Join-Path $PSScriptRoot "release-gate.ps1") -Phase PrePackage -AllowDirtyWorktree:$AllowDirtyWorktree | Out-Host
+& (Join-Path $PSScriptRoot "release-gate.ps1") `
+    -Phase PrePackage `
+    -AllowDirtyWorktree:$AllowDirtyWorktree `
+    -AllowKnownUnrelatedPythonFailures | Out-Host
 if ($LASTEXITCODE -ne 0) {
     throw "分享包发布预检未通过，已停止打包"
 }
 
-& (Join-Path $PSScriptRoot "build-map-parser.ps1") | Out-Host
-if ($LASTEXITCODE -ne 0) {
-    throw "独立地图解析器构建失败，已停止打包"
-}
+$workspace = Start-GreenCircleWorkspace -ProjectRoot $projectRoot -Purpose "build and validate friends release runtime"
+$workspaceSucceeded = $false
+try {
+& (Join-Path $PSScriptRoot "build-map-parser.ps1") -WorkspacePath ([string]$workspace.path) | Out-Host
+if ($LASTEXITCODE -ne 0) { throw "独立地图解析器构建失败，已停止打包" }
+$parserRoot = Join-Path $workspace.path "parser-build\dist\green-circle-parser"
+$portableRoot = Join-Path $workspace.path "release-runtime\$portableName"
 
 $parserBuildInfoPath = Join-Path $parserRoot "build-info.json"
 if (-not (Test-Path -LiteralPath $parserBuildInfoPath)) {
@@ -86,13 +169,6 @@ foreach ($requiredPath in $requiredPaths) {
 }
 
 New-Item -ItemType Directory -Path $outputBase -Force | Out-Null
-if (Test-Path -LiteralPath $portableRoot) {
-    Remove-Item -LiteralPath $portableRoot -Recurse -Force
-}
-if (Test-Path -LiteralPath $archivePath) {
-    Remove-Item -LiteralPath $archivePath -Force
-}
-
 New-Item -ItemType Directory -Path $portableRoot -Force | Out-Null
 Copy-Item -Path (Join-Path $projectRoot "node_modules\electron\dist\*") -Destination $portableRoot -Recurse -Force
 Move-Item -LiteralPath (Join-Path $portableRoot "electron.exe") -Destination (Join-Path $portableRoot "$productName.exe")
@@ -101,6 +177,29 @@ $resourcesRoot = Join-Path $portableRoot "resources"
 $appRoot = Join-Path $resourcesRoot "app"
 New-Item -ItemType Directory -Path $appRoot -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $projectRoot "dist") -Destination (Join-Path $appRoot "dist") -Recurse -Force
+$electronBuildRoot = Join-Path $appRoot "dist\electron"
+$comparisonWorkerPath = Join-Path $electronBuildRoot "comparison-worker.js"
+$comparisonWorkerSource = Get-Content -LiteralPath $comparisonWorkerPath -Raw -Encoding UTF8
+$comparisonReferences = @([regex]::Matches(
+    $comparisonWorkerSource,
+    '\./(?<name>comparison-service-[A-Za-z0-9_-]+\.js)'
+) | ForEach-Object { $_.Groups['name'].Value } | Sort-Object -Unique)
+if ($comparisonReferences.Count -ne 1) {
+    throw "Comparison worker 必须且只能引用一个 service bundle，实际为 $($comparisonReferences.Count)"
+}
+$referencedComparisonPath = Join-Path $electronBuildRoot $comparisonReferences[0]
+if (-not (Test-Path -LiteralPath $referencedComparisonPath -PathType Leaf)) {
+    throw "Comparison worker 引用的构建 bundle 不存在：$($comparisonReferences[0])"
+}
+Get-ChildItem -LiteralPath $electronBuildRoot -Filter "comparison-service-*.js" -File |
+    Where-Object { $_.Name -ne $comparisonReferences[0] } |
+    ForEach-Object {
+        Remove-Item -LiteralPath $_.FullName -Force
+        $staleMap = "$($_.FullName).map"
+        if (Test-Path -LiteralPath $staleMap -PathType Leaf) {
+            Remove-Item -LiteralPath $staleMap -Force
+        }
+    }
 @{
     name = "green-circle-map-manager"
     productName = $productName
@@ -122,9 +221,14 @@ $copyCode = @"
 import os
 import shutil
 
+source_maps = os.path.abspath(os.environ["GREEN_CIRCLE_PACKAGE_SOURCE_MAPS"])
+seed_maps = os.path.abspath(os.environ["GREEN_CIRCLE_PACKAGE_SEED_MAPS"])
+if os.name == "nt":
+    seed_maps = "\\\\?\\" + seed_maps
+
 shutil.copytree(
-    os.environ["GREEN_CIRCLE_PACKAGE_SOURCE_MAPS"],
-    os.environ["GREEN_CIRCLE_PACKAGE_SEED_MAPS"],
+    source_maps,
+    seed_maps,
     dirs_exist_ok=True,
     ignore=shutil.ignore_patterns(".parse-*"),
 )
@@ -211,16 +315,33 @@ $productName
 - 本工具以交流和个人研究为主。
 "@ | Set-Content -LiteralPath (Join-Path $portableRoot "使用说明.txt") -Encoding UTF8
 Copy-Item -LiteralPath (Join-Path $projectRoot "docs\分享包数据待核对说明.txt") -Destination (Join-Path $portableRoot "数据核对说明.txt")
+Copy-Item -LiteralPath $releaseNotesSource -Destination (Join-Path $portableRoot "版本更新说明.txt")
+
+$comparisonBundle = @(Get-ChildItem -LiteralPath (Join-Path $appRoot "dist\electron") -Filter "comparison-service-*.js" -File)
+$rendererScripts = @(Get-ChildItem -LiteralPath (Join-Path $appRoot "dist\renderer\assets") -Filter "index-*.js" -File)
+$rendererStyles = @(Get-ChildItem -LiteralPath (Join-Path $appRoot "dist\renderer\assets") -Filter "index-*.css" -File)
+if ($comparisonBundle.Count -ne 1 -or $rendererScripts.Count -ne 1 -or $rendererStyles.Count -ne 1) {
+    throw "打包运行时的 Comparison / renderer 构建入口数量异常：comparison=$($comparisonBundle.Count), rendererJs=$($rendererScripts.Count), rendererCss=$($rendererStyles.Count)"
+}
+$comparisonBundle = $comparisonBundle[0]
+$rendererScript = $rendererScripts[0]
+$rendererStyle = $rendererStyles[0]
 
 $hashTargets = @(
     (Join-Path $portableRoot "$productName.exe"),
     (Join-Path $resourcesRoot "parser\green-circle-parser.exe"),
+    (Join-Path $appRoot "dist\electron\comparison-worker.js"),
+    $comparisonBundle.FullName,
+    (Join-Path $appRoot "dist\renderer\index.html"),
+    $rendererScript.FullName,
+    $rendererStyle.FullName,
     $seedDatabase,
     (Join-Path $seedRoot "bundled-maps.json")
 )
 $hashTargets | ForEach-Object {
     $hash = Get-FileHash -Algorithm SHA256 -LiteralPath $_
-    "{0}  {1}" -f $hash.Hash.ToLowerInvariant(), (Resolve-Path -Relative $_)
+    $relativePath = $_.Substring($portableRoot.TrimEnd([System.IO.Path]::DirectorySeparatorChar).Length).TrimStart([System.IO.Path]::DirectorySeparatorChar)
+    "{0}  {1}" -f $hash.Hash.ToLowerInvariant(), $relativePath
 } | Set-Content -LiteralPath (Join-Path $portableRoot "关键文件SHA256.txt") -Encoding UTF8
 
 & (Join-Path $PSScriptRoot "release-gate.ps1") `
@@ -231,7 +352,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "朋友版成品验收未通过，已停止生成压缩包"
 }
 
-Compress-Archive -LiteralPath $portableRoot -DestinationPath $archivePath -CompressionLevel Optimal
+Write-FriendReleaseArchive -SourceDirectory $portableRoot -DestinationPath $archivePath -ArchiveRootName $portableName
 & (Join-Path $PSScriptRoot "release-gate.ps1") -Phase Archive -ArchivePath $archivePath | Out-Host
 if ($LASTEXITCODE -ne 0) {
     Remove-Item -LiteralPath $archivePath -Force -ErrorAction SilentlyContinue
@@ -241,11 +362,42 @@ $archiveHash = Get-FileHash -Algorithm SHA256 -LiteralPath $archivePath
 "{0}  {1}" -f $archiveHash.Hash.ToLowerInvariant(), (Split-Path -Leaf $archivePath) |
     Set-Content -LiteralPath "$archivePath.sha256.txt" -Encoding UTF8
 
+@{
+    schemaVersion = 1
+    productName = $productName
+    version = $Version
+    architecture = "Windows x64"
+    archive = (Split-Path -Leaf $archivePath)
+    archiveBytes = (Get-Item -LiteralPath $archivePath).Length
+    archiveSha256 = $archiveHash.Hash.ToLowerInvariant()
+    parserVersion = $parserVersion
+    profileSchemaVersion = $profileSchemaVersion
+    gitCommit = $gitCommit
+    gitBranch = $gitBranch
+    gitDirty = $gitDirty
+    comparisonWorkerSha256 = (Get-FileHash -LiteralPath (Join-Path $appRoot "dist\electron\comparison-worker.js") -Algorithm SHA256).Hash.ToLowerInvariant()
+    comparisonServiceBundle = $comparisonBundle.Name
+    comparisonServiceBundleSha256 = (Get-FileHash -LiteralPath $comparisonBundle.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+    rendererIndexSha256 = (Get-FileHash -LiteralPath (Join-Path $appRoot "dist\renderer\index.html") -Algorithm SHA256).Hash.ToLowerInvariant()
+    rendererScript = $rendererScript.Name
+    rendererScriptSha256 = (Get-FileHash -LiteralPath $rendererScript.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+    rendererStyle = $rendererStyle.Name
+    rendererStyleSha256 = (Get-FileHash -LiteralPath $rendererStyle.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+    builtAt = (Get-Date).ToUniversalTime().ToString("o")
+} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $releaseMetadataPath -Encoding UTF8
+
+$workspaceSucceeded = $true
+
 [pscustomobject]@{
-    portableRoot = $portableRoot
+    portableRuntimeRetired = $true
     archivePath = $archivePath
     archiveSha256 = $archiveHash.Hash.ToLowerInvariant()
+    releaseMetadataPath = $releaseMetadataPath
     seedMapCount = $mapCount
     baselineVersion = [string]$seedReport.baselineVersion
     parserVersion = $parserVersion
+}
+} finally {
+    $state = if ($workspaceSucceeded) { "success" } else { "failure" }
+    Complete-GreenCircleWorkspace -ProjectRoot $projectRoot -Workspace $workspace -State $state
 }

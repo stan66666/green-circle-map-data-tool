@@ -30,6 +30,12 @@ import {
   createCommonFactLayerReader,
 } from './common-fact-comparison-service.js';
 import { buildCommonFactDomainCoverage } from './common-fact-domain-adapter.js';
+import { currentSnapshotRules, snapshotIdentityMatches } from './snapshot-identity.js';
+import { constrainLegacyEvidence, constrainLegacyFacts } from './legacy-proof-boundary.js';
+import { readCanonicalFactSnapshot } from '@/modules/maps/services/canonical-coverage-service.js';
+import { buildDataCoverageComparison } from './data-coverage-comparison-service.js';
+import { readMechanicComparisonSnapshot } from '@/modules/maps/services/mechanic-fact-service.js';
+import { compareMechanics } from './mechanic-comparison-service.js';
 
 interface FreshMonsterRepositoryDocument {
   schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
@@ -342,6 +348,20 @@ export class ComparisonService {
     ]);
     const baselineArtifact = baselineData.artifact;
     const currentArtifact = currentData.artifact;
+    const rules = currentSnapshotRules();
+    for (const [map, artifact] of [[baselineMap, baselineArtifact], [currentMap, currentArtifact]] as const) {
+      if (artifact.manifest.snapshotIdentity && !snapshotIdentityMatches(artifact.manifest.snapshotIdentity, map.fileHash, rules)) {
+        throw new ComparisonDataError(map.id, map.version || map.name, 'Snapshot Identity 已失效：请在隔离环境按当前规则重提取参与比较的一侧');
+      }
+      if (artifact.manifest.snapshotIdentity) {
+        const sourcePath = map.repositoryFilePath || map.filePath;
+        const actualHash = createHash('sha256').update(await readFile(sourcePath)).digest('hex');
+        if (actualHash !== map.fileHash) throw new ComparisonDataError(map.id, map.version || map.name, '当前源地图与 Snapshot Identity 不一致');
+      }
+    }
+    if (Boolean(baselineArtifact.manifest.snapshotIdentity) !== Boolean(currentArtifact.manifest.snapshotIdentity)) {
+      throw new ComparisonDataError(baselineMap.id, baselineMap.version || baselineMap.name, '不能混合旧身份工件和新身份工件作为同规则比较');
+    }
     if (baselineArtifact.manifest.parserVersion !== currentArtifact.manifest.parserVersion) {
       throw new ComparisonDataError(baselineMap.id, baselineMap.version || baselineMap.name,
         '两张地图使用的解析规则不同，请按相同规则重新解析后再对比');
@@ -368,6 +388,10 @@ export class ComparisonService {
       baselineArtifact.commonFacts,
       currentArtifact.commonFacts,
     );
+    if (commonFactComparison.knownCoverage) {
+      commonFactComparison.knownCoverage.baselineSnapshotIdentity = baselineArtifact.manifest.snapshotIdentity ? 'verified' : 'legacy_unverified';
+      commonFactComparison.knownCoverage.currentSnapshotIdentity = currentArtifact.manifest.snapshotIdentity ? 'verified' : 'legacy_unverified';
+    }
     const commonFactDomainCoverage = buildCommonFactDomainCoverage({
       baseline: baselineArtifact.commonFacts,
       current: currentArtifact.commonFacts,
@@ -390,8 +414,20 @@ export class ComparisonService {
         currentMap.id,
       ),
     });
+    const [baselineCanonical,currentCanonical]=await Promise.all([
+      readCanonicalFactSnapshot(baselineMap.dataDirectory,baselineMap.fileHash,baselineArtifact.commonFacts),
+      readCanonicalFactSnapshot(currentMap.dataDirectory,currentMap.fileHash,currentArtifact.commonFacts),
+    ]);
+    const dataCoverageComparison=buildDataCoverageComparison(baselineCanonical,currentCanonical,
+      baselineMap.fileHash,currentMap.fileHash,commonFactComparison.knowledgeEvents);
+    const baselineMechanics=await readMechanicComparisonSnapshot(baselineMap.dataDirectory,baselineCanonical);
+    const currentMechanics=await readMechanicComparisonSnapshot(currentMap.dataDirectory,currentCanonical);
+    const mechanicComparison=compareMechanics(baselineMechanics,currentMechanics);
     return {
       ...towerReport,
+      ...(baselineMechanics.availability==='legacy_missing'&&currentMechanics.availability==='legacy_missing'?{}:{mechanicComparison}),
+      ...(baselineCanonical.unknownAvailability==='legacy_missing'&&currentCanonical.unknownAvailability==='legacy_missing'
+        ? {} : {dataCoverageComparison}),
       monsterSummary: monsterReport.summary,
       monsters: monsterReport.monsters,
       classifiedTowerSummary: classifiedTowerReport.summary,
@@ -500,6 +536,10 @@ export class ComparisonService {
         map.version || map.name,
         '地图声明具备公共事实差异层，但对应工件缺失',
       );
+    }
+    if (!manifest.snapshotIdentity) {
+      constrainLegacyEvidence(evidence);
+      if (commonFacts) commonFacts = constrainLegacyFacts(commonFacts);
     }
     return { manifest, profiles, evidence, monsters, announcement, commonFacts };
   }

@@ -30,7 +30,7 @@ class PackagingHistoryTests(unittest.TestCase):
         self.write_source("history-a", "database/stage.db", b"\x00sqlite-stage-one")
 
         created_a = self.store.create(
-            source_a, "history-a", "unit test first historical stage"
+            source_a, "history-a", "unit test first historical stage", keep_milestone=True
         )
         self.assertEqual(created_a["fileCount"], 2)
         self.assertTrue(self.store.verify("history-a")["valid"])
@@ -43,7 +43,7 @@ class PackagingHistoryTests(unittest.TestCase):
         source_b = self.packaging / "history-b"
         self.write_source("history-b", "different-name.txt", payload)
         created_b = self.store.create(
-            source_b, "history-b", "unit test repeated payload"
+            source_b, "history-b", "unit test repeated payload", keep_milestone=True
         )
         self.assertEqual(created_b["fileCount"], 1)
         report = self.store.report()
@@ -54,7 +54,7 @@ class PackagingHistoryTests(unittest.TestCase):
 
     def test_restore_refuses_existing_or_outside_work_target(self):
         self.write_source("history", "a.txt", b"content")
-        self.store.create(self.packaging / "history", "snapshot", "test")
+        self.store.create(self.packaging / "history", "snapshot", "test", keep_milestone=True)
         existing = self.packaging / "work" / "existing"
         existing.mkdir(parents=True)
         with self.assertRaises(HistoryError):
@@ -64,7 +64,7 @@ class PackagingHistoryTests(unittest.TestCase):
 
     def test_manifest_path_traversal_fails_closed(self):
         self.write_source("history", "a.txt", b"content")
-        self.store.create(self.packaging / "history", "snapshot", "test")
+        self.store.create(self.packaging / "history", "snapshot", "test", keep_milestone=True)
         manifest_path = self.packaging / "snapshots" / "snapshot" / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest["files"][0]["path"] = "../outside"
@@ -74,7 +74,7 @@ class PackagingHistoryTests(unittest.TestCase):
 
     def test_gc_defaults_to_dry_run_and_apply_only_removes_orphans(self):
         self.write_source("history", "a.txt", b"referenced")
-        self.store.create(self.packaging / "history", "snapshot", "test")
+        self.store.create(self.packaging / "history", "snapshot", "test", keep_milestone=True)
         orphan_dir = self.packaging / "objects" / "sha256" / "ff"
         orphan_dir.mkdir(parents=True, exist_ok=True)
         orphan = orphan_dir / ("f" * 64)
@@ -90,7 +90,7 @@ class PackagingHistoryTests(unittest.TestCase):
     def test_retire_requires_exact_double_confirmation_and_cleans_restore(self):
         source = self.packaging / "history"
         self.write_source("history", "a.txt", b"recoverable")
-        self.store.create(source, "snapshot", "test historical stage")
+        self.store.create(source, "snapshot", "test historical stage", keep_milestone=True)
         restored = self.packaging / "work" / "restore"
         self.store.restore("snapshot", restored)
         with self.assertRaises(HistoryError):
@@ -124,6 +124,7 @@ class PackagingHistoryTests(unittest.TestCase):
             retire_source=True,
             confirm_retire="history",
             confirm_source=".packaging/history",
+            keep_milestone=True,
         )
         self.assertTrue(result["verification"]["valid"])
         self.assertTrue(result["comparison"]["valid"])
@@ -136,7 +137,7 @@ class PackagingHistoryTests(unittest.TestCase):
         source = self.packaging / "history"
         first = self.write_source("history", "a.txt", b"first")
         self.write_source("history", "nested/b.txt", b"second")
-        self.store.create(source, "snapshot", "partial retirement recovery test")
+        self.store.create(source, "snapshot", "partial retirement recovery test", keep_milestone=True)
         restored = self.packaging / "work" / "restore-validation" / "snapshot"
         self.store.restore("snapshot", restored)
 
@@ -167,9 +168,15 @@ class PackagingHistoryTests(unittest.TestCase):
         outside = self.project / "outside"
         outside.mkdir()
         with self.assertRaises(HistoryError):
-            self.store.create(reserved, "reserved", "must not archive the CAS")
+            self.store.create(reserved, "reserved", "must not archive the CAS", keep_milestone=True)
         with self.assertRaises(HistoryError):
-            self.store.create(outside, "outside", "must not archive outside .packaging")
+            self.store.create(outside, "outside", "must not archive outside .packaging", keep_milestone=True)
+
+    def test_snapshot_creation_requires_explicit_milestone_opt_in(self):
+        source = self.packaging / "history"
+        self.write_source("history", "a.txt", b"content")
+        with self.assertRaisesRegex(HistoryError, "显式确认"):
+            self.store.create(source, "snapshot", "implicit retention is forbidden")
 
 
 if __name__ == "__main__":

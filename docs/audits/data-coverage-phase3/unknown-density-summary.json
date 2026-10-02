@@ -1,0 +1,648 @@
+[
+  {
+    "name": "v882",
+    "unknownTypes": {
+      "unknown_binding": 2478,
+      "unknown_script_region": 2658,
+      "unknown_object_behavior": 161,
+      "opaque_source_member": 87,
+      "unsupported_structure": 37
+    },
+    "highDensityRegions": [
+      {
+        "unknownFactId": "unknown:1582daecd0110518190cc2f56745e3e7",
+        "location": {
+          "characterStart": 3749721,
+          "characterEnd": 3864583,
+          "functionId": "BeG",
+          "startLine": 55359,
+          "endLine": 55649
+        },
+        "factType": "unknown_binding",
+        "contentHash": "a1498c7f6fc6a61c0ab31546b3416b5407fc8c25aa2ddbccb91e5fe758ea1a59",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:69241d0a466c519f61c7e8b7645c78a2",
+        "location": {
+          "characterStart": 5834018,
+          "characterEnd": 5939457,
+          "functionId": "BfI",
+          "startLine": 60930,
+          "endLine": 61183
+        },
+        "factType": "unknown_binding",
+        "contentHash": "9ab3dc4d7b795ed5a609b1efd63893712300bbdfec1601fa98f8ad61f222a071",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:61b9253d008471681e6fc783fea3b50f",
+        "location": {
+          "characterStart": 2033174,
+          "characterEnd": 2133900,
+          "functionId": "BJ5",
+          "startLine": 30108,
+          "endLine": 30344
+        },
+        "factType": "unknown_binding",
+        "contentHash": "3619115bb9654349767c0e66d705ffb9c48d82276b905eae67f71491dd3b1e71",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:1a66aba40e9ae1c47f71871ab8dce68d",
+        "location": {
+          "characterStart": 3865146,
+          "characterEnd": 3954850,
+          "functionId": "BeI",
+          "startLine": 55662,
+          "endLine": 55878
+        },
+        "factType": "unknown_binding",
+        "contentHash": "a32efc097ae472cf18a0743d124c2adc55d05b11077891958c40eb7c0c6af229",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:3d16d382e78820aa100da0369e1ad822",
+        "location": {
+          "characterStart": 4380556,
+          "characterEnd": 4446343,
+          "functionId": "Bed",
+          "startLine": 56981,
+          "endLine": 57190
+        },
+        "factType": "unknown_binding",
+        "contentHash": "e38863dbfc5b79aa0d88e6b4b721fc9911124448808c56784902006b817ea825",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:bd31e8a01bfe6eec9093ba9727bf6569",
+        "location": {
+          "characterStart": 5741756,
+          "characterEnd": 5833455,
+          "functionId": "BfG",
+          "startLine": 60700,
+          "endLine": 60917
+        },
+        "factType": "unknown_binding",
+        "contentHash": "9c405ed85515a44dbe7d40a09ed7e573da2a620858d88f45c8ba7038b6db5b80",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:0d345cc4c7565b7eca124e9cef0808cd",
+        "location": {
+          "characterStart": 5232045,
+          "characterEnd": 5316287,
+          "functionId": "Be1",
+          "startLine": 59375,
+          "endLine": 59616
+        },
+        "factType": "unknown_binding",
+        "contentHash": "91fa61fc26fe672ddb0f3341ecee0257613a396518518ca1afde2cbd70eb1cb6",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:273be5146101921825bab64d3f15edc8",
+        "location": {
+          "characterStart": 319088,
+          "characterEnd": 410980,
+          "functionId": "ud",
+          "startLine": 11252,
+          "endLine": 11519
+        },
+        "factType": "unknown_binding",
+        "contentHash": "3ccb2363da250bde0174788eea4ec42d005787a85157684d4d7a10eb6bd1db97",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:cd1d80a88f43cd2a9a58f62655e22c1f",
+        "location": {
+          "characterStart": 5940020,
+          "characterEnd": 6025650,
+          "functionId": "BfK",
+          "startLine": 61196,
+          "endLine": 61420
+        },
+        "factType": "unknown_binding",
+        "contentHash": "3dfb69199dbdab2a61f723e9e44d269755859943c46564df08a6089078f57e3a",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:ba97b36a7a7f35e93ac38aee7fd1e48a",
+        "location": {
+          "characterStart": 5026953,
+          "characterEnd": 5102011,
+          "functionId": "Bev",
+          "startLine": 58784,
+          "endLine": 58988
+        },
+        "factType": "unknown_binding",
+        "contentHash": "18875cb0778f64f441bef8b7e4d9c036d500ca52cb91ad31321b8aa0abc8bf51",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:73f182f6c5401dd142f8a6b6ea39a0531314d5ad45e87f68971738bf855a63d2"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      }
+    ]
+  },
+  {
+    "name": "v901",
+    "unknownTypes": {
+      "unknown_script_region": 3754,
+      "unknown_binding": 2515,
+      "unknown_object_behavior": 165,
+      "opaque_source_member": 103,
+      "unsupported_structure": 72
+    },
+    "highDensityRegions": [
+      {
+        "unknownFactId": "unknown:57079b119973c968a1c57d96e9404738",
+        "location": {
+          "characterStart": 4268304,
+          "characterEnd": 4287351,
+          "functionId": "B2T",
+          "startLine": 102272,
+          "endLine": 103036
+        },
+        "factType": "unknown_binding",
+        "contentHash": "e633d3e9f0bf954e2df26ded16d6a00304b50fdec5fb5721b925833c3b2971e7",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:29264a0cafd468cb647ea3fae3ccd023",
+        "location": {
+          "characterStart": 2120323,
+          "characterEnd": 2139429,
+          "functionId": "Bgg",
+          "startLine": 51162,
+          "endLine": 51669
+        },
+        "factType": "unknown_binding",
+        "contentHash": "e6ccffc60a8f44935450ff10880790cc177725ff83951fab3c2863750b1f1955",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:09c58bd7f1a141aad7f1dbfe600514bf",
+        "location": {
+          "characterStart": 88898,
+          "characterEnd": 91479,
+          "functionId": "tB",
+          "startLine": 5784,
+          "endLine": 5836
+        },
+        "factType": "unknown_binding",
+        "contentHash": "9e949fb1046d8d948773afe468f8a4d5b63ff964e2b9184a6e8ef4882e8923c5",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:8cb6a4f5fe593a5fd43483ed55d9ec9b",
+        "location": {
+          "characterStart": 606256,
+          "characterEnd": 660450,
+          "functionId": "BHE",
+          "startLine": 20348,
+          "endLine": 21442
+        },
+        "factType": "unknown_binding",
+        "contentHash": "0f8432fc17c627e8a7898c58e26c6fc571608b93355e523499c90c86c5a0c1ee",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:764fd0e234dc26ee234efd0057c98d6e",
+        "location": {
+          "characterStart": 3803106,
+          "characterEnd": 3813302,
+          "functionId": "Byc",
+          "startLine": 90288,
+          "endLine": 90555
+        },
+        "factType": "unknown_binding",
+        "contentHash": "2a3d9c89e256468f32ee1614f0b6c3701e6040d3fc088b301af06732fe060e11",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:229be0b02a684a3d98582bf18dae44ea",
+        "location": {
+          "characterStart": 465310,
+          "characterEnd": 472989,
+          "functionId": "BEb",
+          "startLine": 16153,
+          "endLine": 16341
+        },
+        "factType": "unknown_binding",
+        "contentHash": "75ffdd7d35ccb73e6b02d71ce8705c62ce2350a22f332ac5315ec5d4b3ddaef5",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:1043432c6aa0b022d18b248551350bdf2438c583bb2a0881d652ac56f8f97d56"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:33f7ca4b7703c5445c60176e25723f50",
+        "location": {
+          "memberId": "member:ca7fb297cba5b41db654a848dc096bfec05d4aae76967f5a2f3fa215e01a4d0d",
+          "archiveLocator": {
+            "hashIndex": 57,
+            "nameHashA": 3164994953,
+            "nameHashB": 3180933751,
+            "blockIndex": 30,
+            "locale": 0,
+            "platform": 65280
+          },
+          "objectId": "A07Z"
+        },
+        "factType": "unknown_object_behavior",
+        "contentHash": "4adbf59be491728fdc94e535c23edf8784667c71cc0809a84e39cd455902eb62",
+        "reason": "Object fields observed; no certified runtime behavior binding",
+        "evidenceIds": [
+          "evidence:2706535f2a807af6e014f3e9a1476d2ece7c46330eee3e3e073952c4eb62723d"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:b2e57d3f16c07d7380044f4dfd5c064e",
+        "location": {
+          "memberId": "member:ca7fb297cba5b41db654a848dc096bfec05d4aae76967f5a2f3fa215e01a4d0d",
+          "archiveLocator": {
+            "hashIndex": 57,
+            "nameHashA": 3164994953,
+            "nameHashB": 3180933751,
+            "blockIndex": 30,
+            "locale": 0,
+            "platform": 65280
+          },
+          "objectId": "A091"
+        },
+        "factType": "unknown_object_behavior",
+        "contentHash": "ef690d39c80b47f70fd0871750937bd38ed9669ff1da86dce50cfc7d64deb67a",
+        "reason": "Object fields observed; no certified runtime behavior binding",
+        "evidenceIds": [
+          "evidence:2706535f2a807af6e014f3e9a1476d2ece7c46330eee3e3e073952c4eb62723d"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:0f8f0375a76eaf8f6d4206fa95069775",
+        "location": {
+          "memberId": "member:ca7fb297cba5b41db654a848dc096bfec05d4aae76967f5a2f3fa215e01a4d0d",
+          "archiveLocator": {
+            "hashIndex": 57,
+            "nameHashA": 3164994953,
+            "nameHashB": 3180933751,
+            "blockIndex": 30,
+            "locale": 0,
+            "platform": 65280
+          },
+          "objectId": "A037"
+        },
+        "factType": "unknown_object_behavior",
+        "contentHash": "3ad0762dcb109d20e9428b49393388484b8838877fe6e91e554ad51eec03543c",
+        "reason": "Object fields observed; no certified runtime behavior binding",
+        "evidenceIds": [
+          "evidence:2706535f2a807af6e014f3e9a1476d2ece7c46330eee3e3e073952c4eb62723d"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:938c9324e02cb24763d27e78f0bce828",
+        "location": {
+          "memberId": "member:ca7fb297cba5b41db654a848dc096bfec05d4aae76967f5a2f3fa215e01a4d0d",
+          "archiveLocator": {
+            "hashIndex": 57,
+            "nameHashA": 3164994953,
+            "nameHashB": 3180933751,
+            "blockIndex": 30,
+            "locale": 0,
+            "platform": 65280
+          },
+          "objectId": "A0NO"
+        },
+        "factType": "unknown_object_behavior",
+        "contentHash": "88e06a1dfffc6ffd45d49a52466274107a9c83a7af4bd5e58b4c91def933dda9",
+        "reason": "Object fields observed; no certified runtime behavior binding",
+        "evidenceIds": [
+          "evidence:2706535f2a807af6e014f3e9a1476d2ece7c46330eee3e3e073952c4eb62723d"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      }
+    ]
+  },
+  {
+    "name": "v902",
+    "unknownTypes": {
+      "unknown_script_region": 3791,
+      "unknown_binding": 2515,
+      "unknown_object_behavior": 165,
+      "opaque_source_member": 103,
+      "unsupported_structure": 72
+    },
+    "highDensityRegions": [
+      {
+        "unknownFactId": "unknown:12163959d6f11345cf87988a6a0b80bd",
+        "location": {
+          "characterStart": 4275942,
+          "characterEnd": 4295011,
+          "functionId": "B3l",
+          "startLine": 103393,
+          "endLine": 104157
+        },
+        "factType": "unknown_binding",
+        "contentHash": "36ef63f6df8b8f3ef59f004a1c8a35cc475f9f66d067989b64ecacb62cac3ccc",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:3ce2c59a56e24334e3c819f6ad2bd61a",
+        "location": {
+          "characterStart": 2128393,
+          "characterEnd": 2147499,
+          "functionId": "Bhy",
+          "startLine": 52283,
+          "endLine": 52790
+        },
+        "factType": "unknown_binding",
+        "contentHash": "57c006cdd2bd457fa1072ccc987faf9b8ffbccf4b71907fe91e21d5877ba75e3",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:51246de73a11ab7197b82b3f3e2affb7",
+        "location": {
+          "characterStart": 89408,
+          "characterEnd": 91989,
+          "functionId": "to",
+          "startLine": 5817,
+          "endLine": 5869
+        },
+        "factType": "unknown_binding",
+        "contentHash": "9e949fb1046d8d948773afe468f8a4d5b63ff964e2b9184a6e8ef4882e8923c5",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:1f364e3fa8d3d5325535e865dbd2e72f",
+        "location": {
+          "characterStart": 624551,
+          "characterEnd": 677039,
+          "functionId": "BIW",
+          "startLine": 21454,
+          "endLine": 22548
+        },
+        "factType": "unknown_binding",
+        "contentHash": "073e627866a8e6a3cc8865021619f2a78dbbc3bf16974c2f79e10a6749c25747",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:cb189a518b59bcef6ddc92dcb9f53fdd",
+        "location": {
+          "characterStart": 3810744,
+          "characterEnd": 3820940,
+          "functionId": "Bzu",
+          "startLine": 91409,
+          "endLine": 91676
+        },
+        "factType": "unknown_binding",
+        "contentHash": "2784f8df0393dd96ba7826d3de9ee5561ab7f359379c1b1887b1a8f3879611b3",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:50c281b5f6da45bc7107a999a676ea6a",
+        "location": {
+          "characterStart": 483583,
+          "characterEnd": 491262,
+          "functionId": "BFt",
+          "startLine": 17257,
+          "endLine": 17445
+        },
+        "factType": "unknown_binding",
+        "contentHash": "e75d31689991ec0fc8ca6fbdcf0d84dab6780a038a117f659b15d992d1a025eb",
+        "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+        "evidenceIds": [
+          "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:33f7ca4b7703c5445c60176e25723f50",
+        "location": {
+          "memberId": "member:9804c26e02490251a45f3f02356a6fb9e7c6b02f898b003dd0f753b1b1fbc967",
+          "archiveLocator": {
+            "hashIndex": 57,
+            "nameHashA": 3164994953,
+            "nameHashB": 3180933751,
+            "blockIndex": 90,
+            "locale": 0,
+            "platform": 65280
+          },
+          "objectId": "A07Z"
+        },
+        "factType": "unknown_object_behavior",
+        "contentHash": "4adbf59be491728fdc94e535c23edf8784667c71cc0809a84e39cd455902eb62",
+        "reason": "Object fields observed; no certified runtime behavior binding",
+        "evidenceIds": [
+          "evidence:07e9df07f210be3a473e792c5400517ad63772faa42b97ba3c334f71d9cf21c5"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:b2e57d3f16c07d7380044f4dfd5c064e",
+        "location": {
+          "memberId": "member:9804c26e02490251a45f3f02356a6fb9e7c6b02f898b003dd0f753b1b1fbc967",
+          "archiveLocator": {
+            "hashIndex": 57,
+            "nameHashA": 3164994953,
+            "nameHashB": 3180933751,
+            "blockIndex": 90,
+            "locale": 0,
+            "platform": 65280
+          },
+          "objectId": "A091"
+        },
+        "factType": "unknown_object_behavior",
+        "contentHash": "ef690d39c80b47f70fd0871750937bd38ed9669ff1da86dce50cfc7d64deb67a",
+        "reason": "Object fields observed; no certified runtime behavior binding",
+        "evidenceIds": [
+          "evidence:07e9df07f210be3a473e792c5400517ad63772faa42b97ba3c334f71d9cf21c5"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:0f8f0375a76eaf8f6d4206fa95069775",
+        "location": {
+          "memberId": "member:9804c26e02490251a45f3f02356a6fb9e7c6b02f898b003dd0f753b1b1fbc967",
+          "archiveLocator": {
+            "hashIndex": 57,
+            "nameHashA": 3164994953,
+            "nameHashB": 3180933751,
+            "blockIndex": 90,
+            "locale": 0,
+            "platform": 65280
+          },
+          "objectId": "A037"
+        },
+        "factType": "unknown_object_behavior",
+        "contentHash": "3ad0762dcb109d20e9428b49393388484b8838877fe6e91e554ad51eec03543c",
+        "reason": "Object fields observed; no certified runtime behavior binding",
+        "evidenceIds": [
+          "evidence:07e9df07f210be3a473e792c5400517ad63772faa42b97ba3c334f71d9cf21c5"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      },
+      {
+        "unknownFactId": "unknown:938c9324e02cb24763d27e78f0bce828",
+        "location": {
+          "memberId": "member:9804c26e02490251a45f3f02356a6fb9e7c6b02f898b003dd0f753b1b1fbc967",
+          "archiveLocator": {
+            "hashIndex": 57,
+            "nameHashA": 3164994953,
+            "nameHashB": 3180933751,
+            "blockIndex": 90,
+            "locale": 0,
+            "platform": 65280
+          },
+          "objectId": "A0NO"
+        },
+        "factType": "unknown_object_behavior",
+        "contentHash": "88e06a1dfffc6ffd45d49a52466274107a9c83a7af4bd5e58b4c91def933dda9",
+        "reason": "Object fields observed; no certified runtime behavior binding",
+        "evidenceIds": [
+          "evidence:07e9df07f210be3a473e792c5400517ad63772faa42b97ba3c334f71d9cf21c5"
+        ],
+        "disposition": "retained_unknown",
+        "mechanicIds": [],
+        "resolutionIds": []
+      }
+    ]
+  }
+]

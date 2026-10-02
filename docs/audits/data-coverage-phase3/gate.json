@@ -1,0 +1,62 @@
+{
+  "gate": "PASS",
+  "conditions": [
+    {
+      "requirement": "静态 Function/Call/Trigger 图",
+      "status": "PASS"
+    },
+    {
+      "requirement": "动态调用保留 Unknown",
+      "status": "PASS"
+    },
+    {
+      "requirement": "Mechanic evidence/lineage/coverage 完整",
+      "status": "PASS"
+    },
+    {
+      "requirement": "五类高价值领域的有条件解释/未知回退",
+      "status": "PASS"
+    },
+    {
+      "requirement": "Resolution 可追溯且旧 Unknown 留存",
+      "status": "PASS"
+    },
+    {
+      "requirement": "知识与玩法严格隔离",
+      "status": "PASS"
+    },
+    {
+      "requirement": "Known-Good 不改写",
+      "status": "PASS"
+    },
+    {
+      "requirement": "A1/A2/A3/Hardening 回归",
+      "status": "PASS"
+    },
+    {
+      "requirement": "真实地图/Worker/恢复验证",
+      "status": "PASS"
+    },
+    {
+      "requirement": "正式数据 SHA 不变",
+      "status": "PASS"
+    },
+    {
+      "requirement": "build PASS",
+      "status": "PASS"
+    },
+    {
+      "requirement": "性能/CAS/存储有真实测量",
+      "status": "PASS"
+    },
+    {
+      "requirement": "未删除 Unknown 造指标",
+      "status": "PASS"
+    },
+    {
+      "requirement": "未使用 VM/eval/动态执行",
+      "status": "PASS"
+    }
+  ],
+  "scope": "bounded_static_evidence_and_comparison; not full-map runtime certification"
+}

@@ -107,8 +107,8 @@ describe('真实地图总对比入口回归', () => {
 
       expect(report.commonFactComparison).toMatchObject({
         availability: 'complete',
-        coverageComplete: true,
-        summary: {
+        coverageComplete: false,
+        legacySummary: {
           uncertain: 2,
           rawChanges: 623,
           semanticChanges: 181,
@@ -119,7 +119,7 @@ describe('真实地图总对比入口回归', () => {
       });
       expect(report.commonFactDomainCoverage).toMatchObject({
         availability: 'complete',
-        coverageComplete: true,
+        coverageComplete: false,
         summary: {
           translated: 92,
           alreadyDisplayed: 91,

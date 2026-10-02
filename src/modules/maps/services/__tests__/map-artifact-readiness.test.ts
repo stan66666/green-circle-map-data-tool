@@ -5,6 +5,7 @@ import path from 'node:path';
 import type { MapArtifactManifest } from '@/modules/comparison/types/map-artifact.js';
 import type { MapRecord } from '../../types/map.js';
 import { MapArtifactService } from '../map-artifact-service.js';
+import { currentSnapshotRules } from '@/modules/comparison/services/snapshot-identity.js';
 
 describe('map artifact comparison readiness', () => {
   it('reparses a manifest cache when its comparison bundle is stale', async () => {
@@ -27,6 +28,7 @@ describe('map artifact comparison readiness', () => {
         deletedAt: null,
       };
       const manifest: MapArtifactManifest = {
+        snapshotIdentity: { ...currentSnapshotRules(), parserVersion: '25', sourceSha256: map.fileHash },
         schemaVersion: 1,
         profileSchemaVersion: 4,
         parserVersion: '25',

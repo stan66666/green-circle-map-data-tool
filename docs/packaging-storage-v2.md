@@ -41,7 +41,7 @@ metadata.json 是 manifest metadata 的单独可读副本。恢复与去重以 m
 创建 snapshot。--metadata 可提供 UTF-8 JSON object，保留地图身份、阶段、审核和版本上下文：
 
 ```bash
-python tools/packaging_history.py create --source .packaging/work/example-task/before --id example-task-before --purpose "更新前完整工件" --metadata .packaging/work/example-task/metadata.json
+python tools/packaging_history.py create --source .packaging/work/managed/example-task/data/before --id example-task-before --purpose "更新前完整工件" --metadata .packaging/work/managed/example-task/data/metadata.json --keep-milestone
 ```
 
 完整校验 object 存在、可解压、SHA-256 和原始长度：
@@ -73,7 +73,7 @@ python tools/packaging_history.py retire --id example-task-before --original .pa
 单棵历史树也可用 migrate 按顺序执行 create → verify → restore → compare → retire → 删除后 verify。只有同时提供 --retire、精确 snapshot ID 和精确来源路径时才会删除原树：
 
 ```bash
-python tools/packaging_history.py migrate --source .packaging/example-history --id example-history --purpose "历史快照用途" --metadata-json '{"parserVersion":"52","mapIds":["..."],"phase":"before"}' --retire --confirm-retire example-history --confirm-source .packaging/example-history
+python tools/packaging_history.py migrate --source .packaging/example-history --id example-history --purpose "历史快照用途" --metadata-json '{"parserVersion":"52","mapIds":["..."],"phase":"before"}' --keep-milestone --retire --confirm-retire example-history --confirm-source .packaging/example-history
 ```
 
 若 Windows 拒绝发布默认 restore 目录，migrate 会保留原历史目录和 snapshot。可改用另一个此前不存在的 .packaging/work 子目录运行 restore，再把该路径传给 compare 和 retire；工具不会覆盖恢复目标。
@@ -122,11 +122,11 @@ GC 默认 dry-run。--apply 只删除任何 snapshot / milestone / release manif
 
 ## 临时工作区生命周期与脚本规则
 
-新任务把 staging、预览、比较数据库、截图运行环境、回滚展开目录写到 .packaging/work/<task-id>/。任务正常完成后清理 work；验证失败时可暂留供诊断。只有明确的 snapshot ID 才能将历史结果转入 CAS；只有明确 promote 才成为长期 milestone。
+新任务用 `tools/storage_lifecycle.py begin` 创建 `.packaging/work/managed/<task-id>/data`。成功时默认登记一条小型 workspace event 后自动删除；失败最多保留最近 3 个、最长 14 天，超过 7 天仍处于 running 的目录可被 cleanup 识别。完整 CAS snapshot 还必须显式传入 `--keep-milestone`；普通 `HistoryStore.create()` 调用也拒绝隐式保留。
 
 全目录副本不得直接作为永久 before / formal-backup。需要执行事务回滚的任务可以在 work 里短暂展开备份；完成发布后必须将历史证据写入 CAS，并清理展开副本。通用历史解析发布器只接受 work 路径，发布时显式要求 snapshot ID，把正式前状态和解析结果分别作为 snapshot 保存，再清理 work。
 
-已按此规则调整的数据刷新脚本：complete-registered-data.py、refresh-common-fact-contexts.py、refresh-mammoth-damage.py、refresh-monster-release-data.py 将 before 状态存入 CAS，任务结果也存为 snapshot；发布后清理展开工作树。report-data-completion.py 在历史目录退役后按需恢复 snapshot 到 work，进程结束时清理。UI 验收脚本将运行副本写入 work，默认成功后删除；设置 GREEN_CIRCLE_RETAIN_REVIEW=1 可为人工审查暂留。
+已按此规则调整的数据刷新脚本：complete-registered-data.py、refresh-common-fact-contexts.py、refresh-mammoth-damage.py、refresh-monster-release-data.py 默认把 staging 放进生命周期 workspace，不创建长期 snapshot；只有显式传入 `--keep-milestone` 才创建并 promote before/after CAS 快照。失败工作区使用有限保留策略。其余 legacy work 和历史目录不自动迁移，也不会被生命周期 cleanup 扫描。
 
 例外是 parser 单图内部发布期间创建的同目录临时副本：它仅在短事务里用于恢复，发布完成立即移除，不作为历史备份。
 

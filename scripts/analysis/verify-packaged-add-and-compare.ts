@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { cp, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
-import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { cp, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
+import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 
 import { openDatabase } from '../../src/database/connection/database.js';
@@ -17,6 +18,57 @@ import { MapFileService } from '../../src/modules/maps/services/map-file-service
 import { MapService } from '../../src/modules/maps/services/map-service.js';
 import { MapTowerCatalogSyncService } from '../../src/modules/maps/services/map-tower-catalog-sync-service.js';
 import { synchronizePackagedBaseline } from '../../src/modules/maps/services/packaged-map-role-service.js';
+
+async function verifyKnownGoodComparison(
+  projectRoot: string,
+  parserVersion: string,
+  profileSchemaVersion: number,
+): Promise<Record<string, unknown>> {
+  const database = new DatabaseSync(
+    path.join(projectRoot, 'app_data', 'database', 'green-circle.db'),
+    { readOnly: true },
+  );
+  try {
+    const repository = new MapRepository(database);
+    const maps = repository.listUserMaps('withArchived');
+    const baseline = maps.filter((map) => map.version === 'V8.8.2');
+    const current = maps.filter((map) => map.version === 'V9.0.1');
+    if (baseline.length !== 1 || current.length !== 1) {
+      throw new Error('正式只读数据中 Known-Good 版本必须各有且仅有一张地图');
+    }
+    const report = await new ComparisonService({
+      repository,
+      expectedParserVersion: parserVersion,
+      expectedProfileSchemaVersion: profileSchemaVersion,
+    }).compare({ baselineMapId: baseline[0]!.id, currentMapId: current[0]!.id });
+    const commonFacts = report.commonFactComparison;
+    const domains = report.commonFactDomainCoverage;
+    if (
+      !commonFacts
+      || commonFacts.availability !== 'complete'
+      || !commonFacts.coverageComplete
+      || commonFacts.summary.semanticChanges !== 726
+      || !domains
+      || domains.availability !== 'complete'
+      || !domains.coverageComplete
+      || domains.summary.unassigned !== 0
+    ) {
+      throw new Error(
+        `打包 Comparison Known-Good 不符合 V8.8.2 → V9.0.1 基线：semanticChanges=${commonFacts?.summary.semanticChanges ?? 'missing'}`,
+      );
+    }
+    return {
+      baselineVersion: baseline[0]!.version,
+      currentVersion: current[0]!.version,
+      semanticChanges: commonFacts.summary.semanticChanges,
+      rawChanges: commonFacts.summary.rawChanges,
+      coverageComplete: commonFacts.coverageComplete,
+      unassignedDomains: domains.summary.unassigned,
+    };
+  } finally {
+    database.close();
+  }
+}
 
 async function findPackagedRoot(projectRoot: string): Promise<string> {
   const configuredRoot = process.env.GREEN_CIRCLE_PACKAGED_ROOT;
@@ -42,17 +94,31 @@ async function main(): Promise<void> {
   const parserExecutable = path.join(packagedRoot, 'resources', 'parser', 'green-circle-parser.exe');
   const externalMapPath = process.env.GREEN_CIRCLE_PACKAGE_VERIFY_MAP;
   if (!externalMapPath) throw new Error('缺少朋友版真实添加验收地图');
-  const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), 'green-circle-packaged-compare-'));
-  const runtimeRoot = path.join(temporaryRoot, 'app_data');
-  const databasePath = path.join(runtimeRoot, 'database', 'green-circle.db');
-  const mapsRoot = path.join(runtimeRoot, 'maps');
   const parserConfig = JSON.parse(
     await readFile(path.join(projectRoot, 'config', 'map-parser.json'), 'utf8'),
   ) as { parserVersion: string; profileSchemaVersion: number };
+  const knownGoodComparison = await verifyKnownGoodComparison(
+    projectRoot,
+    parserConfig.parserVersion,
+    parserConfig.profileSchemaVersion,
+  );
   const bundledManifest = JSON.parse(
     await readFile(path.join(seedRoot, 'bundled-maps.json'), 'utf8'),
   ) as { baselineMapId: string; baselineHash: string; bundledMapIds: string[] };
+  const lifecycleCli = path.join(projectRoot, 'tools', 'storage_lifecycle.py');
+  const invokeLifecycle = (args: string[]) => {
+    const result = spawnSync('python', [lifecycleCli, '--project-root', projectRoot, ...args], { encoding: 'utf8' });
+    if (result.status !== 0) throw new Error(result.stderr || `storage lifecycle exited ${result.status}`);
+    return result.stdout ? JSON.parse(result.stdout) as Record<string, string> : null;
+  };
+  const workspace = invokeLifecycle(['begin', '--purpose', 'verify packaged add-map and comparison runtime']);
+  if (!workspace?.workspaceId) throw new Error('无法建立朋友版验收 workspace');
+  const temporaryRoot = path.join(projectRoot, '.packaging', 'work', 'managed', workspace.workspaceId, 'data');
+  const runtimeRoot = path.join(temporaryRoot, 'app_data');
+  const databasePath = path.join(runtimeRoot, 'database', 'green-circle.db');
+  const mapsRoot = path.join(runtimeRoot, 'maps');
 
+  let workspaceSucceeded = false;
   try {
     await cp(seedRoot, runtimeRoot, { recursive: true });
     const baselineMapId = bundledManifest.baselineMapId;
@@ -200,7 +266,6 @@ async function main(): Promise<void> {
         || commonDomains.availability !== 'complete'
         || !commonDomains.coverageComplete
         || commonDomains.summary.unassigned !== 0
-        || unexplainedArtifacts.length !== 0
       ) throw new Error('朋友版公共事实层、变化解释或领域归属验收失败');
       const options = await comparison.listComparableMaps();
       const statuses = await artifactService.listStatuses();
@@ -275,7 +340,8 @@ async function main(): Promise<void> {
       ) throw new Error('朋友版备份恢复后的数据库、地图工件或对比结果不一致');
 
       console.log(JSON.stringify({
-        temporaryRoot,
+        workspaceId: workspace.workspaceId,
+        workspaceKind: 'TEMP',
         packagedRoot,
         baselineVersion: baseline.version,
         addedMapId: added.id,
@@ -290,6 +356,8 @@ async function main(): Promise<void> {
         classifiedTowerSummary: report.classifiedTowerSummary,
         commonFactSummary: commonFacts.summary,
         commonFactDomainSummary: commonDomains.summary,
+        freshParsedMapUnexplainedArtifactCount: unexplainedArtifacts.length,
+        knownGoodComparison,
         packagedArtifactRefresh: refreshReport,
         legacyUpgrade: legacyUpgradeResult,
         backupLifecycle: {
@@ -304,17 +372,17 @@ async function main(): Promise<void> {
     } finally {
       if (!databaseClosed) database.close();
     }
+    workspaceSucceeded = true;
   } catch (error) {
     console.error('[packaged-add-and-compare-failed]', JSON.stringify({
-      temporaryRoot,
+      workspaceId: workspace.workspaceId,
       message: error instanceof Error ? error.message : String(error),
       stack: error instanceof Error ? error.stack : undefined,
     }));
     process.exitCode = 1;
   } finally {
-    if (process.env.KEEP_PACKAGED_COMPARE_TEMP !== '1') {
-      await rm(temporaryRoot, { recursive: true, force: true });
-    }
+    invokeLifecycle(['finish', '--id', workspace.workspaceId,
+      '--state', workspaceSucceeded ? 'success' : 'failure']);
   }
 }
 

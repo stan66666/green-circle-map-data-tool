@@ -20,6 +20,11 @@ import struct
 import sys
 import zipfile
 import zlib
+import sys
+from pathlib import Path
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coverage_ledger import observed, diagnostic, LedgerWriteError
 from dataclasses import dataclass
 from pathlib import Path
 from typing import BinaryIO, Callable, Iterable
@@ -150,6 +155,13 @@ class MpqArchive:
         ) = struct.unpack("<4sIIHHIIII", header)
         if signature != b"MPQ\x1a":
             raise ValueError("MPQ 签名不正确。")
+        if self.block_size_power > 16 or self.hash_table_size > 1048576 or self.block_table_size > 1048576:
+            raise ValueError("mpq_table_resource_limit")
+        if self.hash_table_size == 0 or self.hash_table_size & (self.hash_table_size - 1):
+            raise ValueError("invalid_mpq_hash_table_size")
+        for pos, size in [(self.hash_table_pos, self.hash_table_size * 16), (self.block_table_pos, self.block_table_size * 16)]:
+            if not 0 <= self.base_offset + pos <= self.base_offset + pos + size <= len(self.data):
+                raise ValueError("mpq_table_out_of_bounds")
         self.sector_size = 512 << self.block_size_power
 
     def _read_hash_table(self) -> list[HashEntry]:
@@ -194,6 +206,10 @@ class MpqArchive:
         block = self.block_table[block_index]
         if not (block.flags & MPQ_FILE_EXISTS):
             return None
+        if block.file_size > 256 * 1024 * 1024:
+            raise NotImplementedError("member_size_resource_limit")
+        if not 0 <= self.base_offset + block.offset <= self.base_offset + block.offset + block.compressed_size <= len(self.data):
+            raise ValueError("mpq_member_out_of_bounds")
         blob = self.data[
             self.base_offset + block.offset : self.base_offset + block.offset + block.compressed_size
         ]
@@ -240,9 +256,17 @@ def decompress_mpq_chunk(chunk: bytes, expected_size: int, flags: int) -> bytes:
         payload = chunk[1:]
         # 魔兽 3 地图常见为 zlib；少数地图可能用 bzip2。
         if compression == 0x02:
-            return zlib.decompress(payload)
+            decoder = zlib.decompressobj()
+            result = decoder.decompress(payload, expected_size + 1)
+            if len(result) > expected_size or not decoder.eof:
+                raise ValueError("mpq_decompression_size_mismatch")
+            return result
         if compression == 0x10:
-            return bz2.decompress(payload)
+            decoder = bz2.BZ2Decompressor()
+            result = decoder.decompress(payload, max_length=expected_size + 1)
+            if len(result) > expected_size or not decoder.eof:
+                raise ValueError("mpq_decompression_size_mismatch")
+            return result
         if compression == 0:
             return payload
         raise ValueError(f"暂不支持的 MPQ 压缩方式: 0x{compression:02X}")
@@ -1348,7 +1372,13 @@ def unique_names(names: Iterable[str]) -> list[str]:
 def extract_known_files(archive: MpqArchive, out_dir: Path) -> dict[str, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     names = list(KNOWN_FILES)
-    listfile_data = archive.read_file("(listfile)")
+    try:
+        listfile_data = observed("extract_listfile", archive.read_file, "(listfile)", stage="read")
+    except LedgerWriteError:
+        raise
+    except Exception as exc:
+        diagnostic("extract_listfile", "read_failed", error=exc)
+        listfile_data = None
     if listfile_data:
         names.extend(
             line.strip()
@@ -1358,12 +1388,15 @@ def extract_known_files(archive: MpqArchive, out_dir: Path) -> dict[str, Path]:
     extracted: dict[str, Path] = {}
     for name in unique_names(names):
         try:
-            data = archive.read_file(name)
+            data = observed("extract_member:" + name, archive.read_file, name, stage="read")
+        except LedgerWriteError:
+            raise
         except Exception as exc:
             if name in CORE_FILES:
                 print(f"[WARN] 读取失败 {name}: {exc}")
             continue
         if data is None:
+            diagnostic("extract_member:" + name, "not_attempted", reason="member_probe_absent")
             continue
         safe_name = name.replace("\\", "__").replace("/", "__").replace(":", "_")
         path = out_dir / safe_name

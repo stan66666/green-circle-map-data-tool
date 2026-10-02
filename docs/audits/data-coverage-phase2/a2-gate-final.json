@@ -1,0 +1,28 @@
+{
+  "gate": "PASS",
+  "initialGateBeforeA3": {
+    "gate": "PASS",
+    "stage": "A2",
+    "cases": [
+      "new_function_evidence_fact_gap",
+      "stable_region_identity",
+      "parse_failure_not_deletion",
+      "knowledge_gain_history",
+      "display_off_retention"
+    ],
+    "pythonTests": 9,
+    "typescriptTests": 4,
+    "A3Started": false
+  },
+  "pythonTests": 10,
+  "canonicalReaderTests": 4,
+  "cases": [
+    "new_function_evidence_fact_gap",
+    "stable_region_identity",
+    "parse_failure_not_deletion",
+    "knowledge_gain_history",
+    "display_off_retention"
+  ],
+  "archiveHistoryRetained": true,
+  "unknownDoesNotAssertGameplay": true
+}

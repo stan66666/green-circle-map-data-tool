@@ -25,6 +25,20 @@ function clean(value: string): string {
   return value.replace(/\s+/gu, ' ').trim();
 }
 
+function attachIdentity<T extends ClassifiedTowerFieldChange>(
+  change: T,
+  entityId: string,
+  fieldId: string,
+): T {
+  Object.defineProperty(change, 'identity', {
+    configurable: true,
+    enumerable: true,
+    value: { entityId, fieldId },
+    writable: true,
+  });
+  return change;
+}
+
 function known(value: string): boolean {
   const normalized = clean(value);
   return normalized.length > 0 && normalized !== UNKNOWN;
@@ -68,7 +82,8 @@ function flattenTower(tower: ClassifiedTower): Map<string, FlatField> {
   for (const skill of tower.skills) {
     const skillName = clean(skill.name) || '技能';
     const scope = clean(skill.scope);
-    const identity = occurrenceIdentity(skillCounts, `${skillName}|${scope}`);
+    const skillKey = clean(skill.key) || `${skillName}|${scope}`;
+    const identity = occurrenceIdentity(skillCounts, `skill:${skillKey}`);
     const subject = scope ? `${skillName} · ${scope}` : skillName;
     addField(fields, `skill:${identity}:effect`, subject, '技能效果', skill.effect);
     addField(fields, `skill:${identity}:levelOne`, subject, '1级效果', skill.levelOne);
@@ -99,6 +114,7 @@ function flattenInteraction(
 function fieldChanges(
   baseline: Map<string, FlatField>,
   current: Map<string, FlatField>,
+  entityId: string,
   addedOrRemoved?: 'added' | 'removed',
 ): ClassifiedTowerFieldChange[] {
   const identities = [...new Set([...baseline.keys(), ...current.keys()])].sort();
@@ -113,7 +129,7 @@ function fieldChanges(
     if (oldValue === newValue) continue;
     if (kind === 'modified' && oldValue === newValue) continue;
     const field = newField?.field ?? oldField?.field ?? '内容';
-    changes.push({
+    changes.push(attachIdentity({
       subjectName: newField?.subjectName ?? oldField?.subjectName ?? '塔本体',
       field,
       oldValue,
@@ -124,7 +140,7 @@ function fieldChanges(
         kind === 'modified'
           ? classifyChangeDirection(oldValue, newValue, field)
           : 'neutral',
-    });
+    }, entityId, identity));
   }
   return changes;
 }
@@ -134,15 +150,15 @@ function status(changes: ClassifiedTowerFieldChange[]): TowerComparisonStatus {
   return changes.length > 0 ? 'modified' : 'unchanged';
 }
 
-function presenceChange(kind: 'added' | 'removed'): ClassifiedTowerFieldChange {
-  return {
+function presenceChange(kind: 'added' | 'removed', entityId: string): ClassifiedTowerFieldChange {
+  return attachIdentity({
     subjectName: '塔本体',
     field: '塔状态',
     oldValue: kind === 'added' ? '旧版本不存在' : '旧版本存在',
     newValue: kind === 'added' ? '新版本新增' : '新版本已删除',
     kind,
     direction: 'neutral',
-  };
+  }, entityId, '__status__');
 }
 
 function towerIdentity(categoryId: string, tower: ClassifiedTower): string {
@@ -203,13 +219,14 @@ function compareTowers(
         towerName: clean(record.tower.name),
         subgroup: clean(record.tower.subgroup),
         status: kind,
-        changes: [presenceChange(kind)],
+        changes: [presenceChange(kind, towerIdentity(record.category.id, record.tower))],
       });
       continue;
     }
     const changes = fieldChanges(
       flattenTower(oldRecord.tower),
       flattenTower(newRecord.tower),
+      towerIdentity(newRecord.category.id, newRecord.tower),
     );
     results.push({
       categoryId: newRecord.category.id,
@@ -227,17 +244,17 @@ function compareTowers(
     const newCategory = newCategories.get(categoryId);
     const categoryLabel = newCategory?.label ?? oldCategory?.label ?? '分类塔';
     const oldInteractions = new Map(
-      (oldCategory?.interactions ?? []).map((item) => [clean(item.name), item]),
+      (oldCategory?.interactions ?? []).map((item) => [clean(item.key), item]),
     );
     const newInteractions = new Map(
-      (newCategory?.interactions ?? []).map((item) => [clean(item.name), item]),
+      (newCategory?.interactions ?? []).map((item) => [clean(item.key), item]),
     );
     const interactionNames = [...new Set([...oldInteractions.keys(), ...newInteractions.keys()])]
       .filter(Boolean)
       .sort();
-    for (const name of interactionNames) {
-      const oldInteraction = oldInteractions.get(name);
-      const newInteraction = newInteractions.get(name);
+    for (const interactionKey of interactionNames) {
+      const oldInteraction = oldInteractions.get(interactionKey);
+      const newInteraction = newInteractions.get(interactionKey);
       if (!oldInteraction || !newInteraction) {
         coverageOnly += 1;
         continue;
@@ -245,7 +262,9 @@ function compareTowers(
       const changes = fieldChanges(
         flattenInteraction(oldInteraction),
         flattenInteraction(newInteraction),
+        `${categoryId}:interaction:${interactionKey}`,
       );
+      const name = clean(newInteraction.name || oldInteraction.name);
       results.push({
         categoryId,
         categoryLabel,

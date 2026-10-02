@@ -394,9 +394,9 @@ describe('新增内容跨版本极限验收', () => {
           expect.objectContaining({ oldValue: '100-120', newValue: '150-180' }),
         ]));
 
-      expect(JSON.stringify(modification)).not.toContain('hN00');
-      expect(JSON.stringify(modification)).not.toContain('gN00');
-      expect(JSON.stringify(modification)).not.toContain('m000');
+      expect(JSON.stringify(modification, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value)).not.toContain('hN00');
+      expect(JSON.stringify(modification, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value)).not.toContain('gN00');
+      expect(JSON.stringify(modification, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value)).not.toContain('m000');
     } finally {
       database.close();
       await rm(root, { recursive: true, force: true });

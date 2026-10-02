@@ -219,10 +219,16 @@ endfunction
 
     def test_stage_resume_rejects_changed_source_and_implicit_overwrite(self):
         import reparse_history
-        with tempfile.TemporaryDirectory(dir=ROOT / ".packaging") as temporary:
-            stage = Path(temporary)
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture_root = Path(temporary)
+            stage = fixture_root / ".packaging" / "work" / "managed" / "resume-fixture" / "data"
+            stage.mkdir(parents=True)
+            (stage.parent / ".lifecycle.json").write_text(
+                json.dumps({"workspaceId": "resume-fixture", "kind": "TEMP", "state": "running"}),
+                encoding="utf-8",
+            )
             (stage / "reparse-report.json").write_text(json.dumps({"parserVersion": "41", "codeHashes": {}, "maps": []}), encoding="utf-8")
-            with patch.object(reparse_history, "inventory", return_value=[]):
+            with patch.object(reparse_history, "ROOT", fixture_root), patch.object(reparse_history, "inventory", return_value=[]):
                 with self.assertRaisesRegex(ValueError, "requires --resume"):
                     reparse_history.stage_history(stage, execute=True)
                 with self.assertRaisesRegex(ValueError, "different source code"):

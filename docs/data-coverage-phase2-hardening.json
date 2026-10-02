@@ -1,0 +1,975 @@
+{
+  "title": "Data Coverage Phase 2 Hardening",
+  "gate": "PASS",
+  "scope": "H1-H10; independent unknown audit only; no Phase 3",
+  "checks": {
+    "all15HardeningContracts": true,
+    "typescript": true,
+    "python": true,
+    "phase1History": true,
+    "build": true,
+    "isolatedRealMaps": true,
+    "workerRoundtrip": true,
+    "beforeAfterKnownReportEqual": true,
+    "knownGood726": true,
+    "candidate75_9_2_5": true,
+    "reconciliationComplete": true,
+    "all9200508CandidatesAccounted": true,
+    "featureCatalogueRecoverable": true,
+    "storageBackupRestore": true,
+    "workspaceRetired": true,
+    "comparisonCpuImproved": true,
+    "workerCpuImproved": true,
+    "formal44ShaUnchanged": true,
+    "protectedSourcesUnchanged": true,
+    "noCandidateRegistration": true
+  },
+  "baseline": {
+    "original": {
+      "total": 8813,
+      "byType": {
+        "unknown_mechanic_added": 0,
+        "unknown_mechanic_change": 4036,
+        "coverage_regression": 4,
+        "knowledge_gain": 0,
+        "source_unavailable": 4508,
+        "provenance_change": 265,
+        "technical_change": 0
+      },
+      "gameplayChanges": 0
+    },
+    "logicalCandidates": 9200508,
+    "physicalCandidateIds": 4507,
+    "candidatePools": 4,
+    "sameInputBenchmark": {
+      "mode": "before",
+      "gate": "PASS",
+      "issues": [],
+      "seconds": 10.0519956,
+      "peakRssBytes": 2266460160,
+      "rssAfterBytes": 1030422528,
+      "peakMethod": "OS process.resourceUsage maxRSS including worker isolate",
+      "reportBytes": 8435134,
+      "auditBytes": 6815343,
+      "knownReportSha256": "acde76269e1578568765d896b28d9d8f0e3fff6981fea0fe615240046e44fd4c",
+      "summary": {
+        "total": 8813,
+        "byType": {
+          "unknown_mechanic_added": 0,
+          "unknown_mechanic_change": 4036,
+          "coverage_regression": 4,
+          "knowledge_gain": 0,
+          "source_unavailable": 4508,
+          "provenance_change": 265,
+          "technical_change": 0
+        },
+        "gameplayChanges": 0
+      },
+      "candidateGameplaySummary": {
+        "legacySemanticChanges": 88,
+        "gameplaySemanticChanges": 75,
+        "projectionChanges": 9,
+        "provenanceChanges": 2,
+        "knowledgeEvents": 5,
+        "comparableFacts": 273571,
+        "added": 4,
+        "removed": 2,
+        "modified": 487,
+        "uncertain": 10,
+        "rawChanges": 396,
+        "semanticChanges": 88,
+        "structureChanges": 0,
+        "changedArtifacts": 9,
+        "unresolvedArtifacts": 0
+      }
+    }
+  },
+  "rootCauses": [
+    "原 compareDataCoverage 两次 unmatched.filter：同 sourceKey 即列入候选，形成同成员/同类型近笛卡尔积。共享 candidateSets 只缩小序列化，并未消除筛选扫描与临时数组。",
+    "身份候选与读不到来源共同进入 source_unavailable；4508 条不能理解为文件消失。",
+    "位置移动/相同 semanticHash 原来可直接技术归类；现在必须复核原始区域、解码完整来源和动态风险。"
+  ],
+  "actualModifiedFiles": [
+    "src/shared/types/data-coverage.ts",
+    "src/modules/maps/services/canonical-coverage-service.ts",
+    "src/modules/comparison/services/unknown-identity-matcher.ts",
+    "src/modules/comparison/services/data-coverage-comparison-service.ts",
+    "src/modules/comparison/utils/data-coverage-presentation.ts",
+    "src/modules/comparison/components/DataCoveragePanel.tsx",
+    "src/modules/comparison/services/__tests__/unknown-hardening.test.ts",
+    "src/modules/comparison/services/__tests__/data-coverage-comparison-service.test.ts",
+    "src/modules/maps/services/__tests__/canonical-coverage-service.test.ts",
+    "src/modules/comparison/components/__tests__/DataCoveragePanel.test.tsx",
+    "scripts/analysis/restore-hardening-samples.py",
+    "scripts/analysis/validate-coverage-hardening.py",
+    "scripts/analysis/validate-coverage-hardening.ts",
+    "scripts/analysis/verify-hardening-recovery.ts",
+    "scripts/analysis/report-coverage-hardening.py",
+    "docs/data-coverage-phase2-hardening.md",
+    "docs/data-coverage-phase2-hardening.json",
+    "docs/audits/data-coverage-phase2-hardening/baseline-performance.json",
+    "docs/audits/data-coverage-phase2-hardening/benchmark-after.json",
+    "docs/audits/data-coverage-phase2-hardening/benchmark-before.json",
+    "docs/audits/data-coverage-phase2-hardening/benchmark-worker-after.json",
+    "docs/audits/data-coverage-phase2-hardening/benchmark-worker-before.json",
+    "docs/audits/data-coverage-phase2-hardening/execution-results.json",
+    "docs/audits/data-coverage-phase2-hardening/final-build.log",
+    "docs/audits/data-coverage-phase2-hardening/final-regression-ts.log",
+    "docs/audits/data-coverage-phase2-hardening/final-typescript-tests.json",
+    "docs/audits/data-coverage-phase2-hardening/hardening-real-audit.json",
+    "docs/audits/data-coverage-phase2-hardening/official-after.json",
+    "docs/audits/data-coverage-phase2-hardening/official-before.json",
+    "docs/audits/data-coverage-phase2-hardening/phase1-gate.log",
+    "docs/audits/data-coverage-phase2-hardening/python-tests.json",
+    "docs/audits/data-coverage-phase2-hardening/real-map-clusters.json",
+    "docs/audits/data-coverage-phase2-hardening/recovery-read.log",
+    "docs/audits/data-coverage-phase2-hardening/recovery-results.json",
+    "docs/audits/data-coverage-phase2-hardening/regression-python.log",
+    "docs/audits/data-coverage-phase2-hardening/restore-retirement.json",
+    "docs/audits/data-coverage-phase2-hardening/source-integrity.json",
+    "docs/audits/data-coverage-phase2-hardening/storage-compare.json",
+    "docs/audits/data-coverage-phase2-hardening/storage-create.json",
+    "docs/audits/data-coverage-phase2-hardening/storage-promote.json",
+    "docs/audits/data-coverage-phase2-hardening/storage-restore-errors.log",
+    "docs/audits/data-coverage-phase2-hardening/storage-restore-failed.json",
+    "docs/audits/data-coverage-phase2-hardening/storage-restore.json",
+    "docs/audits/data-coverage-phase2-hardening/storage-results.json",
+    "docs/audits/data-coverage-phase2-hardening/unknown-hardening-reconciliation.json",
+    "docs/audits/data-coverage-phase2-hardening/v901-hardening-result.json",
+    "docs/audits/data-coverage-phase2-hardening/v902-hardening-result.json",
+    "docs/audits/data-coverage-phase2-hardening/workspace-retirement.json"
+  ],
+  "identityMatching": {
+    "ruleVersion": "unknown-identity-h1",
+    "structuralFingerprintVersion": "lexical-structure-h1",
+    "tiers": [
+      "exact stable canonical identity",
+      "unique exact body plus ordered stable caller/owner proof",
+      "versioned structure index, candidate only",
+      "ambiguous with active/deferred pools"
+    ],
+    "legacyIdentityUnchanged": true,
+    "rawOffsetsAreIdentity": false
+  },
+  "blocking": {
+    "active": 1009622,
+    "deferred": 8190886,
+    "logical": 9200508,
+    "physicalStoredIds": 8533,
+    "pools": 820,
+    "safeRules": [
+      "separate canonical fact domains",
+      "proved one-to-one stable identity within variant"
+    ],
+    "heuristicRules": [
+      "source family",
+      "arity",
+      "context",
+      "owner structural shape",
+      "binding category"
+    ],
+    "heuristicExclusionsRetained": true,
+    "allOriginalCandidatesRetained": true
+  },
+  "reasonCodes": [
+    "source_missing",
+    "source_read_failed",
+    "source_identity_ambiguous",
+    "candidate_unresolved",
+    "member_repacked",
+    "function_renamed_candidate",
+    "owner_unresolved",
+    "coverage_artifact_missing",
+    "legacy_missing",
+    "integrity_failure"
+  ],
+  "equivalenceProof": {
+    "fields": [
+      "proofType",
+      "ruleVersion",
+      "oldEvidenceIds",
+      "newEvidenceIds",
+      "constraints",
+      "result"
+    ],
+    "realProofTypes": {
+      "exact_content_relocation": 225
+    },
+    "catalogue": {
+      "sha256": "2b48dea1fd52354c6d60e6854e36d2a2865dfc2d7584f91834a3cb262fe2f4e9",
+      "bytes": 35551397,
+      "reference": {
+        "representation": "reconstructable_raw_evidence_reference",
+        "sha256": "2b48dea1fd52354c6d60e6854e36d2a2865dfc2d7584f91834a3cb262fe2f4e9",
+        "featureCount": 13255,
+        "verifiedCount": 7543,
+        "referenceCount": 231976,
+        "ruleVersion": "unknown-identity-h1",
+        "baselineSnapshot": "map:6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "currentSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+      }
+    },
+    "forbiddenAutomaticDowngrades": [
+      "dynamic lookup",
+      "string/name binding",
+      "changed values/types/parameters",
+      "changed conditions/order",
+      "unread source"
+    ]
+  },
+  "reconciliation": {
+    "beforeEvents": 8813,
+    "afterEvents": 8813,
+    "dispositions": {
+      "retained": 4044,
+      "identity_ambiguous": 4508,
+      "proven_equivalent": 225,
+      "still_source_unavailable": 36
+    },
+    "unreconciled": 0,
+    "ledger": "docs/audits/data-coverage-phase2-hardening/unknown-hardening-reconciliation.json"
+  },
+  "performance": {
+    "before": {
+      "mode": "before",
+      "gate": "PASS",
+      "issues": [],
+      "seconds": 10.0519956,
+      "peakRssBytes": 2266460160,
+      "rssAfterBytes": 1030422528,
+      "peakMethod": "OS process.resourceUsage maxRSS including worker isolate",
+      "reportBytes": 8435134,
+      "auditBytes": 6815343,
+      "knownReportSha256": "acde76269e1578568765d896b28d9d8f0e3fff6981fea0fe615240046e44fd4c",
+      "summary": {
+        "total": 8813,
+        "byType": {
+          "unknown_mechanic_added": 0,
+          "unknown_mechanic_change": 4036,
+          "coverage_regression": 4,
+          "knowledge_gain": 0,
+          "source_unavailable": 4508,
+          "provenance_change": 265,
+          "technical_change": 0
+        },
+        "gameplayChanges": 0
+      },
+      "candidateGameplaySummary": {
+        "legacySemanticChanges": 88,
+        "gameplaySemanticChanges": 75,
+        "projectionChanges": 9,
+        "provenanceChanges": 2,
+        "knowledgeEvents": 5,
+        "comparableFacts": 273571,
+        "added": 4,
+        "removed": 2,
+        "modified": 487,
+        "uncertain": 10,
+        "rawChanges": 396,
+        "semanticChanges": 88,
+        "structureChanges": 0,
+        "changedArtifacts": 9,
+        "unresolvedArtifacts": 0
+      }
+    },
+    "after": {
+      "mode": "after",
+      "gate": "PASS",
+      "issues": [],
+      "seconds": 8.148529400000001,
+      "peakRssBytes": 2247892992,
+      "rssAfterBytes": 1150349312,
+      "peakMethod": "OS process.resourceUsage maxRSS including worker isolate",
+      "reportBytes": 13264985,
+      "auditBytes": 11645194,
+      "knownReportSha256": "acde76269e1578568765d896b28d9d8f0e3fff6981fea0fe615240046e44fd4c",
+      "summary": {
+        "total": 8813,
+        "byType": {
+          "unknown_mechanic_added": 0,
+          "unknown_mechanic_change": 4040,
+          "coverage_regression": 4,
+          "knowledge_gain": 0,
+          "source_unavailable": 36,
+          "provenance_change": 225,
+          "technical_change": 0,
+          "identity_ambiguous": 4508
+        },
+        "gameplayChanges": 0
+      },
+      "candidateGameplaySummary": {
+        "legacySemanticChanges": 88,
+        "gameplaySemanticChanges": 75,
+        "projectionChanges": 9,
+        "provenanceChanges": 2,
+        "knowledgeEvents": 5,
+        "comparableFacts": 273571,
+        "added": 4,
+        "removed": 2,
+        "modified": 487,
+        "uncertain": 10,
+        "rawChanges": 396,
+        "semanticChanges": 88,
+        "structureChanges": 0,
+        "changedArtifacts": 9,
+        "unresolvedArtifacts": 0
+      }
+    },
+    "workerBefore": {
+      "mode": "worker-before",
+      "gate": "PASS",
+      "issues": [],
+      "seconds": 9.8624807,
+      "peakRssBytes": 2270044160,
+      "rssAfterBytes": 903503872,
+      "peakMethod": "OS process.resourceUsage maxRSS including worker isolate",
+      "reportBytes": 8435134,
+      "auditBytes": 6815343,
+      "knownReportSha256": "acde76269e1578568765d896b28d9d8f0e3fff6981fea0fe615240046e44fd4c",
+      "summary": {
+        "total": 8813,
+        "byType": {
+          "unknown_mechanic_added": 0,
+          "unknown_mechanic_change": 4036,
+          "coverage_regression": 4,
+          "knowledge_gain": 0,
+          "source_unavailable": 4508,
+          "provenance_change": 265,
+          "technical_change": 0
+        },
+        "gameplayChanges": 0
+      },
+      "candidateGameplaySummary": {
+        "legacySemanticChanges": 88,
+        "gameplaySemanticChanges": 75,
+        "projectionChanges": 9,
+        "provenanceChanges": 2,
+        "knowledgeEvents": 5,
+        "comparableFacts": 273571,
+        "added": 4,
+        "removed": 2,
+        "modified": 487,
+        "uncertain": 10,
+        "rawChanges": 396,
+        "semanticChanges": 88,
+        "structureChanges": 0,
+        "changedArtifacts": 9,
+        "unresolvedArtifacts": 0
+      }
+    },
+    "workerAfter": {
+      "mode": "worker-after",
+      "gate": "PASS",
+      "issues": [],
+      "seconds": 8.2201178,
+      "peakRssBytes": 2270625792,
+      "rssAfterBytes": 1018462208,
+      "peakMethod": "OS process.resourceUsage maxRSS including worker isolate",
+      "reportBytes": 13264985,
+      "auditBytes": 11645194,
+      "knownReportSha256": "acde76269e1578568765d896b28d9d8f0e3fff6981fea0fe615240046e44fd4c",
+      "summary": {
+        "total": 8813,
+        "byType": {
+          "unknown_mechanic_added": 0,
+          "unknown_mechanic_change": 4040,
+          "coverage_regression": 4,
+          "knowledge_gain": 0,
+          "source_unavailable": 36,
+          "provenance_change": 225,
+          "technical_change": 0,
+          "identity_ambiguous": 4508
+        },
+        "gameplayChanges": 0
+      },
+      "candidateGameplaySummary": {
+        "legacySemanticChanges": 88,
+        "gameplaySemanticChanges": 75,
+        "projectionChanges": 9,
+        "provenanceChanges": 2,
+        "knowledgeEvents": 5,
+        "comparableFacts": 273571,
+        "added": 4,
+        "removed": 2,
+        "modified": 487,
+        "uncertain": 10,
+        "rawChanges": 396,
+        "semanticChanges": 88,
+        "structureChanges": 0,
+        "changedArtifacts": 9,
+        "unresolvedArtifacts": 0
+      }
+    },
+    "cpuPercentImprovement": 18.936202081107144,
+    "workerPercentImprovement": 16.65263486903452,
+    "payloadBytesDelta": 4829851,
+    "payloadImprovementComplete": false,
+    "method": "sequential fresh processes, same restored inputs; single measurement, not statistical benchmark"
+  },
+  "storage": {
+    "valid": true,
+    "snapshotId": "data-coverage-phase2-hardening-validation-20261002",
+    "fileCount": 22725,
+    "logicalBytes": 3553023798,
+    "uniquePhysicalBytes": 284886711,
+    "uniqueObjects": 21585,
+    "baselineLogicalBytes": 3621675049,
+    "baselineUniquePhysicalBytes": 458348780,
+    "baselineUniqueObjects": 20080,
+    "newReferencedUniqueBytesRelativeToPriorMilestone": 242361348,
+    "sharedObjectReferences": 3675,
+    "comparison": {
+      "snapshotId": "data-coverage-phase2-hardening-validation-20261002",
+      "originalFiles": 22725,
+      "restoredFiles": 22725,
+      "manifestFiles": 22725,
+      "pathDifferences": 0,
+      "originalHashDifferences": 0,
+      "restoredHashDifferences": 0,
+      "valid": true
+    },
+    "restoreFailureRetained": "storage-restore-failed.json",
+    "noHistoricalFailedRunsDeleted": true,
+    "measurement": "physical referenced CAS object file lengths, deduplicated by blob path; excludes small manifest/milestone metadata and does not measure NTFS allocation",
+    "milestone": {
+      "milestoneId": "data-coverage-phase2-hardening-review-20261002",
+      "snapshotId": "data-coverage-phase2-hardening-validation-20261002"
+    },
+    "workspaceRetirement": {
+      "workspaceId": "coverage-hardening",
+      "state": "succeeded",
+      "removed": true,
+      "milestone": null,
+      "snapshot": null
+    },
+    "restoreRetirement": {
+      "path": ".packaging/work/restore-validation/hardening",
+      "guardedByVerifiedCAS": true,
+      "removed": true
+    },
+    "durableMilestoneProtected": true
+  },
+  "realMaps": [
+    {
+      "name": "v901",
+      "version": "V9.0.1",
+      "sourceSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "fullPipelineSeconds": 191.81391569999687,
+      "a2RebuildSeconds": 8.697249500008184,
+      "a2CacheSeconds": 1.4806734000012511,
+      "businessCacheSeconds": 4.725082000004477,
+      "businessFactsEqualExceptNonComparableHash": true,
+      "factIdsEqual": true,
+      "relationsEqual": true,
+      "entitiesEqual": true,
+      "nonComparableDeltas": [
+        {
+          "id": "fact:972bd638edd2c17e65e6fea4",
+          "fieldPath": "artifact.sha256",
+          "comparable": false
+        },
+        {
+          "id": "fact:256f29e9417242654596ccd3",
+          "fieldPath": "artifact.sha256",
+          "comparable": false
+        }
+      ],
+      "cacheHit": true,
+      "cacheKnownBytesUnchanged": true,
+      "cacheUnknownManifestUnchanged": true,
+      "sourceUnchanged": true,
+      "a1Validation": {
+        "valid": true,
+        "issues": [],
+        "evidenceCount": 1803,
+        "processingRecordCount": 580,
+        "memberCount": 1719
+      },
+      "unknownFacts": 6609,
+      "gaps": 6609,
+      "evidenceIds": 1803,
+      "factTypes": {
+        "unknown_script_region": 3754,
+        "unknown_binding": 2515,
+        "unknown_object_behavior": 165,
+        "opaque_source_member": 103,
+        "unsupported_structure": 72
+      },
+      "gapCategories": {
+        "unbound": 2515,
+        "unexplained": 4022,
+        "unread": 72
+      },
+      "candidateIdentities": 1,
+      "parserIdentity": {
+        "sourceSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "identitySchemaVersion": 1,
+        "parserVersion": "52",
+        "parserBuildSha256": "47ae303ec09e5309c231962a47a33cd693cc7384cd23f91e730b6627d73c8d6e",
+        "parserConfigVersion": "4",
+        "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+        "factSchemaVersion": "1",
+        "factSchemaSha256": "9e6822dd51003fd152308ce617909784b18532220819781fce1303eebe05ea5d",
+        "domainAdapterVersion": "phase1-1",
+        "adapterSha256": "aaf63daf02b571eeb4fab0dd7af0d6eae82768e6f21ea24c585cd0aa5229253c",
+        "manualDecisionVersion": "source-scoped-1",
+        "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+        "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+      },
+      "storage": {
+        "latestGraphBytes": 17172929,
+        "retainedUnknownBytes": 188902819
+      },
+      "baselineUnknownGraph": {
+        "graphFile": "runs/a290da627c844402851f98dbd1e7f891-b6e4a2d02f9af683.json",
+        "sha256": "ae4b4c3b864fb8666802895118ab32017d4c1acf5d9b1301d15c0bbeccc0c110"
+      },
+      "unknownFactIdsEqual": true,
+      "coverageGapIdsEqual": true,
+      "historicalGraphRetained": true,
+      "pass": true
+    },
+    {
+      "name": "v902",
+      "version": "V9.0.2",
+      "sourceSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "fullPipelineSeconds": 192.58456119999755,
+      "a2RebuildSeconds": 8.68188079999527,
+      "a2CacheSeconds": 1.4846720000059577,
+      "businessCacheSeconds": 4.79730489999929,
+      "businessFactsEqualExceptNonComparableHash": true,
+      "factIdsEqual": true,
+      "relationsEqual": true,
+      "entitiesEqual": true,
+      "nonComparableDeltas": [
+        {
+          "id": "fact:972bd638edd2c17e65e6fea4",
+          "fieldPath": "artifact.sha256",
+          "comparable": false
+        },
+        {
+          "id": "fact:256f29e9417242654596ccd3",
+          "fieldPath": "artifact.sha256",
+          "comparable": false
+        }
+      ],
+      "cacheHit": true,
+      "cacheKnownBytesUnchanged": true,
+      "cacheUnknownManifestUnchanged": true,
+      "sourceUnchanged": true,
+      "a1Validation": {
+        "valid": true,
+        "issues": [],
+        "evidenceCount": 1803,
+        "processingRecordCount": 580,
+        "memberCount": 1719
+      },
+      "unknownFacts": 6646,
+      "gaps": 6646,
+      "evidenceIds": 1803,
+      "factTypes": {
+        "unknown_script_region": 3791,
+        "unknown_binding": 2515,
+        "unknown_object_behavior": 165,
+        "opaque_source_member": 103,
+        "unsupported_structure": 72
+      },
+      "gapCategories": {
+        "unbound": 2515,
+        "unexplained": 4059,
+        "unread": 72
+      },
+      "candidateIdentities": 1,
+      "parserIdentity": {
+        "sourceSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+        "identitySchemaVersion": 1,
+        "parserVersion": "52",
+        "parserBuildSha256": "47ae303ec09e5309c231962a47a33cd693cc7384cd23f91e730b6627d73c8d6e",
+        "parserConfigVersion": "4",
+        "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+        "factSchemaVersion": "1",
+        "factSchemaSha256": "9e6822dd51003fd152308ce617909784b18532220819781fce1303eebe05ea5d",
+        "domainAdapterVersion": "phase1-1",
+        "adapterSha256": "aaf63daf02b571eeb4fab0dd7af0d6eae82768e6f21ea24c585cd0aa5229253c",
+        "manualDecisionVersion": "source-scoped-1",
+        "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+        "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+      },
+      "storage": {
+        "latestGraphBytes": 17258665,
+        "retainedUnknownBytes": 189845915
+      },
+      "baselineUnknownGraph": {
+        "graphFile": "runs/69096859ea4b4e39a9041e3fe3308ccf-f78cbb90d611ac08.json",
+        "sha256": "c8402aed96ceffb7f2c7d2fcd9b490e69a38c45d48af42e4ec1fae15307eb9ae"
+      },
+      "unknownFactIdsEqual": true,
+      "coverageGapIdsEqual": true,
+      "historicalGraphRetained": true,
+      "pass": true
+    }
+  ],
+  "after": {
+    "gate": "PASS",
+    "issues": [],
+    "real": [
+      {
+        "name": "v901",
+        "unknownFacts": 6609,
+        "coverageGaps": 6609,
+        "evidence": 1803
+      },
+      {
+        "name": "v902",
+        "unknownFacts": 6646,
+        "coverageGaps": 6646,
+        "evidence": 1803
+      }
+    ],
+    "beforeSummary": {
+      "total": 8813,
+      "byType": {
+        "unknown_mechanic_added": 0,
+        "unknown_mechanic_change": 4036,
+        "coverage_regression": 4,
+        "knowledge_gain": 0,
+        "source_unavailable": 4508,
+        "provenance_change": 265,
+        "technical_change": 0
+      },
+      "gameplayChanges": 0
+    },
+    "afterSummary": {
+      "total": 8813,
+      "byType": {
+        "unknown_mechanic_added": 0,
+        "unknown_mechanic_change": 4040,
+        "coverage_regression": 4,
+        "knowledge_gain": 0,
+        "source_unavailable": 36,
+        "provenance_change": 225,
+        "technical_change": 0,
+        "identity_ambiguous": 4508
+      },
+      "gameplayChanges": 0
+    },
+    "oldCandidates": 9200508,
+    "preservedCandidates": 9200508,
+    "safelyExcluded": 0,
+    "logicalCandidates": 9200508,
+    "activeCandidates": 1009622,
+    "deferredCandidates": 8190886,
+    "physicalCandidateIds": 8533,
+    "candidatePools": 820,
+    "featureCatalogue": {
+      "sha256": "2b48dea1fd52354c6d60e6854e36d2a2865dfc2d7584f91834a3cb262fe2f4e9",
+      "bytes": 35551397,
+      "reference": {
+        "representation": "reconstructable_raw_evidence_reference",
+        "sha256": "2b48dea1fd52354c6d60e6854e36d2a2865dfc2d7584f91834a3cb262fe2f4e9",
+        "featureCount": 13255,
+        "verifiedCount": 7543,
+        "referenceCount": 231976,
+        "ruleVersion": "unknown-identity-h1",
+        "baselineSnapshot": "map:6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "currentSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+      }
+    },
+    "reconciliationCount": 8813,
+    "proofTypes": {
+      "exact_content_relocation": 225
+    },
+    "priorities": {
+      "medium": 8175,
+      "informational": 225,
+      "high": 413
+    },
+    "archive": "v902\\artifacts\\coverage\\comparisons\\9cf013ced3e7e050e2ced9adca3e2a0a2151f13fc961456816f02ee2d53eca80.json",
+    "archiveBytes": 14163329,
+    "archiveSha256": "b9b2e0a6d76f97c442b32ea2c966fb2e4a1755fbdff75546264ceb834b56a9af"
+  },
+  "topProblemFamilies": [
+    {
+      "count": 4284,
+      "eventType": "identity_ambiguous",
+      "factType": "unknown_binding",
+      "identityStatus": "stable",
+      "reason": "function_renamed_candidate",
+      "sourceMember": "mpq:3382118375:2511869006:0:65280"
+    },
+    {
+      "count": 3661,
+      "eventType": "unknown_mechanic_change",
+      "factType": "unknown_script_region",
+      "identityStatus": "stable",
+      "reason": "静态正文发生变化或等价约束不满足，运行效果仍未知",
+      "sourceMember": "mpq:3382118375:2511869006:0:65280"
+    },
+    {
+      "count": 369,
+      "eventType": "unknown_mechanic_change",
+      "factType": "unknown_binding",
+      "identityStatus": "stable",
+      "reason": "静态正文发生变化或等价约束不满足，运行效果仍未知",
+      "sourceMember": "mpq:3382118375:2511869006:0:65280"
+    },
+    {
+      "count": 223,
+      "eventType": "identity_ambiguous",
+      "factType": "unknown_script_region",
+      "identityStatus": "stable",
+      "reason": "function_renamed_candidate",
+      "sourceMember": "mpq:3382118375:2511869006:0:65280"
+    },
+    {
+      "count": 165,
+      "eventType": "provenance_change",
+      "factType": "unknown_object_behavior",
+      "identityStatus": "stable",
+      "reason": "原始内容保持相同，仅来源位置或声明顺序改变",
+      "sourceMember": "mpq:3164994953:3180933751:0:65280"
+    },
+    {
+      "count": 4,
+      "eventType": "coverage_regression",
+      "factType": "known_phase1",
+      "identityStatus": "known_phase1",
+      "reason": "现有 Phase 1 已记录公式/事实解释下降；保持方向未知",
+      "sourceMember": "known_phase1"
+    },
+    {
+      "count": 4,
+      "eventType": "unknown_mechanic_change",
+      "factType": "unknown_binding",
+      "identityStatus": "stable",
+      "reason": "来源位置发生变化，但动态或无法校验的解码内容阻止等价证明",
+      "sourceMember": "mpq:3382118375:2511869006:0:65280"
+    },
+    {
+      "count": 1,
+      "eventType": "identity_ambiguous",
+      "factType": "opaque_source_member",
+      "identityStatus": "candidate",
+      "reason": "source_identity_ambiguous",
+      "sourceMember": "storage:unclassified"
+    }
+  ],
+  "phase1A1A2A3Regression": {
+    "officialFiles": 44,
+    "officialHashesEqual": true,
+    "protectedSourceEqual": true,
+    "changedBeforeSources": [
+      "src/shared/types/data-coverage.ts",
+      "src/modules/maps/services/canonical-coverage-service.ts",
+      "src/modules/comparison/components/DataCoveragePanel.tsx",
+      "src/modules/comparison/services/data-coverage-comparison-service.ts",
+      "src/modules/comparison/utils/data-coverage-presentation.ts"
+    ],
+    "typescript": {
+      "tests": 324,
+      "passed": 324,
+      "failed": 0,
+      "files": 48,
+      "success": true
+    },
+    "hardeningContracts": [
+      {
+        "test": "H-G01 local rename has an ordered exact proof",
+        "status": "passed"
+      },
+      {
+        "test": "H-G02 function rename requires unique body and stable ordered caller owner",
+        "status": "passed"
+      },
+      {
+        "test": "H-G03 ambiguous rename never forces a merge",
+        "status": "passed"
+      },
+      {
+        "test": "H-G04 changed values, conditions, parameters and order remain unknown",
+        "status": "passed"
+      },
+      {
+        "test": "H-G05 repack requires verified identical decoded bytes",
+        "status": "passed"
+      },
+      {
+        "test": "H-G06 actual member read failure is unavailable, never technical",
+        "status": "passed"
+      },
+      {
+        "test": "H-G07 proven new object is unknown added without asserting gameplay",
+        "status": "passed"
+      },
+      {
+        "test": "H-G08 uncertain addition or rename remains ambiguous",
+        "status": "passed"
+      },
+      {
+        "test": "H-G09 one fact with multiple evidence produces one event and keeps all evidence",
+        "status": "passed"
+      },
+      {
+        "test": "H-G10 similar but distinct functions cannot prove equivalence",
+        "status": "passed"
+      },
+      {
+        "test": "H-G11 shared blocking plus deferred pools equals exhaustive safe baseline",
+        "status": "passed"
+      },
+      {
+        "test": "H-G12 panel off does not alter facts gaps events or pools",
+        "status": "passed"
+      },
+      {
+        "test": "H-G13 transport preserves complete identity pools proof and lineage",
+        "status": "passed"
+      },
+      {
+        "test": "H-G14 repeat inputs keep graph and event identities deterministic",
+        "status": "passed"
+      },
+      {
+        "test": "H-G15 source loader enumeration order cannot change identity or candidates",
+        "status": "passed"
+      }
+    ],
+    "python": {
+      "tests": 130,
+      "failures": [],
+      "errors": [],
+      "seconds": 31.6715089000063,
+      "successful": true
+    },
+    "history": {
+      "historyGate": "PASS",
+      "issues": [],
+      "adjacentPairs": 17,
+      "crossPairs": 2,
+      "directions": 38,
+      "databaseBefore": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+      "databaseAfter": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a"
+    },
+    "knownGoodExpected": 726,
+    "knownGoodActual": 726,
+    "knownGoodLegacyActual": 726,
+    "build": {
+      "status": "PASS",
+      "log": "final-build.log",
+      "checkedDuringThisRun": true
+    },
+    "candidateRegistered": false,
+    "sourceFiles": [
+      {
+        "path": "src/shared/types/data-coverage.ts",
+        "sha256": "88b9651d737c7abb5e1a6b812883c39b9a4f836996fd46376da91f56df49e61b"
+      },
+      {
+        "path": "src/modules/maps/services/canonical-coverage-service.ts",
+        "sha256": "ade12ca4655d77e872ca52230b1ab5115b76e94fe217b80b89dea44a0f0452d4"
+      },
+      {
+        "path": "src/modules/comparison/services/unknown-identity-matcher.ts",
+        "sha256": "3f8aabb4cfa7f7504199079d7718576be5df9658026c3ad178a8ecd239845a74"
+      },
+      {
+        "path": "src/modules/comparison/services/data-coverage-comparison-service.ts",
+        "sha256": "2dc6f5760210017357c8e684a43bd423f251743af9b1b7c56d758936e302ee8b"
+      },
+      {
+        "path": "src/modules/comparison/utils/data-coverage-presentation.ts",
+        "sha256": "bde88ae05993959697a8861df28625655f56ce684a532c8eb00248a6ce309230"
+      },
+      {
+        "path": "src/modules/comparison/components/DataCoveragePanel.tsx",
+        "sha256": "87b4846173f71eb48eabe03b8d253266947b26e3e9090be1f1615d422ac5e47f"
+      },
+      {
+        "path": "src/modules/comparison/services/__tests__/unknown-hardening.test.ts",
+        "sha256": "46e6827fff95c7f0b052583e510e1b5c95353e52f8bf236e7bdef2b4d7b4e593"
+      },
+      {
+        "path": "src/modules/comparison/services/__tests__/data-coverage-comparison-service.test.ts",
+        "sha256": "c9272870b1178be7f9f163cdeb2075ca10e3f3022abe4cf1fc61bc8831c3b140"
+      },
+      {
+        "path": "src/modules/maps/services/__tests__/canonical-coverage-service.test.ts",
+        "sha256": "9df1027b2301ed41713df6c487b9c97849b2d1262e4bc0ac890f2007b8bf5a96"
+      },
+      {
+        "path": "src/modules/comparison/components/__tests__/DataCoveragePanel.test.tsx",
+        "sha256": "72c040ddc6b8174fcfcee5c5c8ee2d288944e403a1ffa201164e0d8883dd5c3a"
+      },
+      {
+        "path": "scripts/analysis/restore-hardening-samples.py",
+        "sha256": "23f285dacd5fd259f042c016778a58db89336e3eaf708a922a608064f1661ac9"
+      },
+      {
+        "path": "scripts/analysis/validate-coverage-hardening.py",
+        "sha256": "a41c315b98dad5268d32b96567f9dfa8340332ebaf49b35be275ea0358c78396"
+      },
+      {
+        "path": "scripts/analysis/validate-coverage-hardening.ts",
+        "sha256": "909e11f0dd0e8be6076906c9f7c83eed37763e026c3207dabca89b63919cdbe3"
+      },
+      {
+        "path": "scripts/analysis/verify-hardening-recovery.ts",
+        "sha256": "a5b16728f80c1d3431b307d3c378c286b781dd9e8644d2c25f9391172a335430"
+      },
+      {
+        "path": "scripts/analysis/report-coverage-hardening.py",
+        "sha256": "04731a293efff53b689b381697d6838f492e61a1a59144b1416a71924cf49ad8"
+      }
+    ],
+    "allOldValidationAttemptsRetained": true
+  },
+  "recovery": {
+    "gate": "PASS",
+    "maps": [
+      {
+        "snapshotId": "map:6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "unknownFacts": 6609,
+        "gaps": 6609,
+        "evidence": 1803
+      },
+      {
+        "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+        "unknownFacts": 6646,
+        "gaps": 6646,
+        "evidence": 1803
+      }
+    ],
+    "events": 8813,
+    "featureCatalogueSha256": "2b48dea1fd52354c6d60e6854e36d2a2865dfc2d7584f91834a3cb262fe2f4e9",
+    "rawEvidenceAvailable": true,
+    "archiveEqual": true
+  },
+  "formalIntegrity": {
+    "files": 44,
+    "equal": true,
+    "databaseSha256": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+    "candidateRegistered": false,
+    "before": "docs/audits/data-coverage-phase2-hardening/official-before.json",
+    "after": "docs/audits/data-coverage-phase2-hardening/official-after.json"
+  },
+  "remainingIssues": [
+    "仅为静态、保守、词法与来源关系加固；不证明全地图机制覆盖或真实运行效果。",
+    "实际地图未获得函数重命名/局部变量等价证明：动态、字符串及 owner 证据限制使其继续保持未知，不能按示例强行归类。",
+    "8,190,886 个逻辑候选仍留在延迟池；降低主动生成成本并不消除身份歧义。",
+    "审计 JSON 和完整 Worker payload 比原 Phase 2 增大；CPU 改善，传输体积进一步优化未完成。",
+    "当前约 2.1 GiB 进程峰值主要来自原完整 Comparison；本轮未改其 reducer 或历史数据装载。",
+    "编码等价、跨 locale/platform、动态绑定和完整调用语义不自动证明，留作未来任务。",
+    "初次并行压力回归出现 Worker 父线程 1 秒响应门禁超时；未放宽阈值，最终空闲串行完整回归通过。",
+    "早期 Worker 校验器把可选 undefined 键与 JSON 省略键误比为差异；修正验证器进行 JSON 规范化，实际完整往返通过，失败记录保留。",
+    "首次 CAS 恢复遇到 WinError 206；使用现有工具的 extended-length project root 和较短恢复目录重试，失败诊断单独保留，未修改归档内容或放宽 SHA 门禁。",
+    "正式分享包和完整 JASS AST/执行器未制作；未进入 Phase 3。"
+  ],
+  "stoppedAt": "Hardening Gate; no commit, push, formal package or Phase 3",
+  "_portableExport": {
+    "originalSha256": "11111362c0b4d12e531b69c566f34d8a337a50fcfcccb5ae0d57864db33320ef",
+    "originalBytes": 36170,
+    "retainedLocationClass": "local CAS",
+    "archiveId": "github-checkpoint-original-reports-20261003",
+    "pathMappingOnly": true
+  }
+}

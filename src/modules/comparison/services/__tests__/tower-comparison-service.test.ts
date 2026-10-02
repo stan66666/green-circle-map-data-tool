@@ -147,6 +147,56 @@ function compare(
 }
 
 describe('纯中文塔版本差异', () => {
+  it('保留邪冰 A0FZ 的公式原值，并用稳定塔/技能/字段身份精确反转', () => {
+    const profile = profiles([tower('h035', '邪冰')]);
+    const makeEvidence = (effect: string): ActualMapEvidenceDocument => evidence([{
+      tower_key: 'h035',
+      tower_name: '邪冰',
+      fields: {},
+      skills: [{
+        skill_key: 'A0FZ',
+        name: '疯狂爆冰术',
+        fields: { effect },
+        sources: [{
+          ability_id: 'A0FZ',
+          source_file: 'war3map.j',
+          source_line: effect.includes('=40') ? '200' : '300',
+          source_type: 'script_expression',
+          raw_field: 'effect',
+        }],
+      }],
+    }]);
+    const oldEffect = '敏捷>400 X=40；敏捷>300 X=120；敏捷>200 X=80';
+    const newEffect = '敏捷>400 X=90；敏捷>300 X=240；敏捷>200 X=120';
+    const forward = compare(profile, profile, manifest(), makeEvidence(oldEffect), makeEvidence(newEffect))
+      .towers[0]!.changes[0]!;
+    const reverse = compare(profile, profile, manifest(), makeEvidence(newEffect), makeEvidence(oldEffect))
+      .towers[0]!.changes[0]!;
+
+    expect(forward).toMatchObject({
+      identity: expect.objectContaining({ entityId: 'h035', skillId: 'A0FZ', fieldId: 'effect' }),
+      field: '实际效果',
+      oldValue: oldEffect,
+      newValue: newEffect,
+      kind: 'modified',
+    });
+    expect(reverse).toMatchObject({
+      identity: expect.objectContaining({ entityId: 'h035', skillId: 'A0FZ', fieldId: 'effect' }),
+      oldValue: newEffect,
+      newValue: oldEffect,
+      kind: 'modified',
+    });
+    expect(forward.direction).toBe(
+      reverse.direction === 'buff' ? 'nerf'
+        : reverse.direction === 'nerf' ? 'buff'
+          : reverse.direction,
+    );
+    expect(forward.identity?.sources).toEqual(expect.arrayContaining([
+      expect.objectContaining({ side: 'baseline', sourceFile: 'war3map.j', rawField: 'effect' }),
+      expect.objectContaining({ side: 'current', sourceFile: 'war3map.j', rawField: 'effect' }),
+    ]));
+  });
+
   it('脚本证据指纹变化只属于来源变化，不生成业务改动', () => {
     const profile = profiles([tower('h001', '测试塔')]);
     const actual = (fingerprint: string): ActualMapEvidenceDocument => evidence([{
@@ -383,7 +433,7 @@ describe('纯中文塔版本差异', () => {
       skills: [{ ...oldTower.skills[0], damage: '120' }],
     });
 
-    const serialized = JSON.stringify(compare(profiles([oldTower]), profiles([newTower])));
+    const serialized = JSON.stringify(compare(profiles([oldTower]), profiles([newTower])), (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value);
 
     for (const forbidden of ['h001', 'A001', 'source_file', 'source_line', 'war3map.j']) {
       expect(serialized).not.toContain(forbidden);
@@ -419,7 +469,7 @@ describe('纯中文塔版本差异', () => {
         newValue: '120',
       }),
     );
-    const serialized = JSON.stringify(report);
+    const serialized = JSON.stringify(report, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value);
     expect(serialized).not.toContain('A001');
     expect(serialized).not.toContain('DataA1');
   });
@@ -459,7 +509,7 @@ describe('纯中文塔版本差异', () => {
         newValue: expect.stringContaining('每攻击6次'),
       }),
     );
-    expect(JSON.stringify(report)).not.toMatch(/A01H|war3map|source_line|function\s/i);
+    expect(JSON.stringify(report, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value)).not.toMatch(/A01H|war3map|source_line|function\s/i);
   });
 
   it('关联子技能变化使用子技能中文名并隐藏重复的整段说明', () => {
@@ -503,7 +553,7 @@ describe('纯中文塔版本差异', () => {
     ]);
   });
 
-  it('同一技能的重复差异只保留最精简的一条', () => {
+  it('不同原始字段各自保留完整差异值', () => {
     const mammoth = tower('h001', '猛犸');
     const oldActual = actualTower('h001', '猛犸');
     oldActual.skills = [{
@@ -539,12 +589,19 @@ describe('纯中文塔版本差异', () => {
       (change) => change.skillName === '雷霆',
     );
 
-    expect(thunderChanges).toEqual([
+    expect(thunderChanges).toEqual(expect.arrayContaining([
       expect.objectContaining({
-        oldValue: '无',
-        newValue: '降低4点护甲',
+        field: '游戏内中文说明',
+        oldValue: '降低30%移动速度；造成100点伤害；15%概率造成10倍伤害',
+        newValue: '降低30%移动速度；降低4点护甲；造成100点伤害；15%概率造成10倍伤害',
       }),
-    ]);
+      expect.objectContaining({
+        field: '实际效果',
+        oldValue: '降低30%-60%移动速度；降低30%移动速度；造成100点伤害',
+        newValue: '降低30%-60%移动速度；降低4点护甲；降低30%移动速度；造成100点伤害',
+      }),
+    ]));
+    expect(thunderChanges).toHaveLength(2);
   });
 
   it('既有技能只在新解析工件中补出的字段不算地图改动', () => {
@@ -579,7 +636,7 @@ describe('纯中文塔版本差异', () => {
     expect(report.towers[0]?.changes.every(change => change.kind === 'uncertain')).toBe(true);
   });
 
-  it('实际效果与中文说明内容完全相同时只保留实际效果', () => {
+  it('相同展示文本仍保留不同稳定字段身份', () => {
     const towerProfile = tower('h001', '测试塔');
     const oldActual = actualTower('h001', '测试塔');
     oldActual.skills = [{
@@ -608,13 +665,26 @@ describe('纯中文塔版本差异', () => {
       evidence([newActual]),
     );
 
-    expect(report.towers[0].changes).toEqual([
+    expect(report.towers[0].changes).toEqual(expect.arrayContaining([
       expect.objectContaining({
         skillName: '测试技能',
         field: '实际效果',
         oldValue: '造成100点伤害',
         newValue: '造成120点伤害',
       }),
+      expect.objectContaining({
+        skillName: '测试技能',
+        field: '游戏内中文说明',
+        oldValue: '造成100点伤害',
+        newValue: '造成120点伤害',
+      }),
+    ]));
+    expect(report.towers[0].changes).toHaveLength(2);
+    expect(new Set(report.towers[0].changes.map(change => change.identity?.mechanicId)).size).toBe(1);
+    expect(JSON.parse(JSON.stringify(report.towers[0].changes))).toEqual(report.towers[0].changes);
+    expect(report.towers[0].changes.map((change) => change.identity?.fieldId).sort()).toEqual([
+      'description',
+      'effect',
     ]);
   });
 
@@ -692,6 +762,6 @@ describe('纯中文塔版本差异', () => {
         expect.objectContaining({ field: expect.stringContaining('7级') }),
       ]),
     );
-    expect(JSON.stringify(report)).not.toMatch(/h008|h02V|unit\.form/);
+    expect(JSON.stringify(report, (key, value) => ['identity', 'semanticEventId', 'projectionOf'].includes(key) ? undefined : value)).not.toMatch(/h008|h02V|unit\.form/);
   });
 });

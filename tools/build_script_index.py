@@ -11,6 +11,11 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+import sys
+from pathlib import Path
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coverage_ledger import observed, diagnostic, LedgerWriteError
 from typing import Any
 
 
@@ -219,6 +224,8 @@ def build_rawcode_refs(functions: list[dict[str, Any]]) -> dict[str, list[dict[s
 
 def build_script_index(raw_dir: Path) -> dict[str, Any]:
     path = script_path_from_raw_dir(raw_dir)
+    if not path.exists():
+        diagnostic("script_index", "not_attempted", path, reason="input_missing")
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines() if path.exists() else []
     functions = [summarize_function(function) for function in parse_functions(lines)]
     return {

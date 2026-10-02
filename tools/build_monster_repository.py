@@ -1664,16 +1664,12 @@ def capture_eligibility(unit_id: str, balance: dict[str, str]) -> dict[str, Any]
     try:
         level = int(float(balance.get("level", "")))
     except (TypeError, ValueError):
-        if unit_id in MANUAL_CAPTURE_CONFIRMATIONS:
-            return {
-                "eligible": True,
-                "reason": "玩家已确认可作为宝宝",
-                "source": "manual_confirmation",
-            }
         return {
-            "eligible": False,
+            "eligible": None,
             "reason": "未找到有效等级，需要人工核对",
             "source": "needs_review",
+            "knowledgeStatus": "unresolved",
+            "manualDecisionStatus": "pending_scope_verification" if unit_id in MANUAL_CAPTURE_CONFIRMATIONS else "none",
         }
     if level > 12:
         return {"eligible": False, "reason": "等级超过12级", "source": "map_data"}
@@ -1862,8 +1858,10 @@ def build_pet_basic_attack_audit(
     else:
         calculated_status = "chance_wandering"
 
-    confirmed_status = MANUAL_BASIC_ATTACK_CONFIRMATIONS.get(unit_id)
-    status = confirmed_status or calculated_status
+    # Historical rawcode-only adjudications are not portable source evidence.
+    # Use the current attack-enable chain; keep old assertions as pending overlay.
+    confirmed_status = None
+    status = calculated_status
     if status == "attacks":
         wandering_chance = 0
         label = ""
@@ -1888,6 +1886,8 @@ def build_pet_basic_attack_audit(
         ),
         "branchCount": len(branches),
         "groundAttackBranchCount": sum(ground_results),
+        "manualDecisionStatus": "pending_scope_verification" if unit_id in MANUAL_BASIC_ATTACK_CONFIRMATIONS else "none",
+        "historicalManualStatus": MANUAL_BASIC_ATTACK_CONFIRMATIONS.get(unit_id),
     }
 
 

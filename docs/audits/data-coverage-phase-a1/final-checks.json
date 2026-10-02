@@ -1,0 +1,10 @@
+{
+  "officialFiles": 44,
+  "officialChanges": [],
+  "snapshotIdentityMatchesCurrentRules": {
+    "known-normal": true,
+    "v901": true,
+    "v902": true
+  },
+  "parserBuildSha256": "b563d82a4e710e78b1ca924d21f4033e2b5f43860415bd62a459988e601ddd70"
+}

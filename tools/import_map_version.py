@@ -21,6 +21,11 @@ import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
+import sys
+from pathlib import Path
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coverage_ledger import observed, diagnostic, LedgerWriteError
 from typing import Any
 
 
@@ -138,6 +143,7 @@ def read_map_info(analyzer, archive, map_path: Path) -> dict[str, str]:
     recommended = ""
     version = ""
     wts: dict[str, str] = {}
+    version_parse_status = "missing_w3i"
 
     wts_data = archive.read_file("war3map.wts")
     if wts_data:
@@ -145,15 +151,27 @@ def read_map_info(analyzer, archive, map_path: Path) -> dict[str, str]:
 
     w3i = archive.read_file("war3map.w3i")
     if w3i and len(w3i) > 8:
-        offset = 4
+        # W3I: format version, save count, editor version; 28+ additionally
+        # contains four game-version integers before the four strings.
+        format_version = int.from_bytes(w3i[:4], "little")
+        offset = 28 if format_version in {28, 31} else 12
+        if format_version not in {18, 25, 28, 31} or len(w3i) <= offset:
+            diagnostic("w3i_format", "unsupported", reason="unsupported_w3i_format")
+            return {"map_title": title, "map_author": "", "map_description": "", "map_recommended": "", "detected_version": "", "version_parse_status": "unsupported_w3i_format"}
         strings: list[str] = []
         for _ in range(4):
             try:
+                if offset >= len(w3i) or w3i.find(b"\x00", offset) < 0:
+                    raise ValueError("Truncated W3I string table")
                 text, offset = analyzer.read_c_string(w3i, offset)
-            except Exception:
+            except Exception as exc:
+                diagnostic("w3i_strings", "parse_failed", error=exc)
+                strings = []
+                version_parse_status = "malformed_w3i_strings"
                 break
             strings.append(resolve_trigstr(text, wts))
         if strings:
+            version_parse_status = "parsed"
             title = strings[0] or title
         if len(strings) > 1:
             author = strings[1]
@@ -167,7 +185,7 @@ def read_map_info(analyzer, archive, map_path: Path) -> dict[str, str]:
         r"(?:版本|版|ver(?:sion)?|v)\s*[:：]?\s*([0-9]+(?:\.[0-9]+){1,4}[a-zA-Z0-9_-]*)",
         r"([0-9]+(?:\.[0-9]+){2,4}[a-zA-Z0-9_-]*)",
     ]
-    for pattern in version_patterns:
+    for pattern in version_patterns if version_parse_status == "parsed" else []:
         match = re.search(pattern, search_text, re.I)
         if match:
             version = match.group(1)
@@ -179,6 +197,7 @@ def read_map_info(analyzer, archive, map_path: Path) -> dict[str, str]:
         "map_description": description,
         "map_recommended": recommended,
         "detected_version": version,
+        "version_parse_status": version_parse_status,
     }
 
 
@@ -390,9 +409,9 @@ def load_tables(analyzer, raw_dir: Path) -> dict[str, list[dict[str, str]]]:
     if missing:
         raise RuntimeError("缺少核心解析文件: " + "、".join(missing))
 
-    ui_rows = analyzer.parse_slk(raw_dir / "Units__UnitUI.slk")
-    balance_rows = analyzer.parse_slk(raw_dir / "Units__UnitBalance.slk")
-    weapon_rows = analyzer.parse_slk(raw_dir / "Units__UnitWeapons.slk")
+    ui_rows = observed("parse_slk:Units__UnitUI.slk", analyzer.parse_slk, raw_dir / "Units__UnitUI.slk", input_path=raw_dir / "Units__UnitUI.slk")
+    balance_rows = observed("parse_slk:Units__UnitBalance.slk", analyzer.parse_slk, raw_dir / "Units__UnitBalance.slk", input_path=raw_dir / "Units__UnitBalance.slk")
+    weapon_rows = observed("parse_slk:Units__UnitWeapons.slk", analyzer.parse_slk, raw_dir / "Units__UnitWeapons.slk", input_path=raw_dir / "Units__UnitWeapons.slk")
     unit_ability_path = raw_dir / "Units__UnitAbilities.slk"
     unit_ability_rows = analyzer.parse_slk(unit_ability_path) if unit_ability_path.exists() else {}
     unit_txt = load_txt_sections(
@@ -484,9 +503,9 @@ def load_tower_tables(analyzer, raw_dir: Path) -> dict[str, list[dict[str, str]]
     if missing:
         raise RuntimeError("缺少核心塔解析文件: " + "、".join(missing))
 
-    ui_rows = analyzer.parse_slk(raw_dir / "Units__UnitUI.slk")
-    balance_rows = analyzer.parse_slk(raw_dir / "Units__UnitBalance.slk")
-    weapon_rows = analyzer.parse_slk(raw_dir / "Units__UnitWeapons.slk")
+    ui_rows = observed("parse_slk:Units__UnitUI.slk", analyzer.parse_slk, raw_dir / "Units__UnitUI.slk", input_path=raw_dir / "Units__UnitUI.slk")
+    balance_rows = observed("parse_slk:Units__UnitBalance.slk", analyzer.parse_slk, raw_dir / "Units__UnitBalance.slk", input_path=raw_dir / "Units__UnitBalance.slk")
+    weapon_rows = observed("parse_slk:Units__UnitWeapons.slk", analyzer.parse_slk, raw_dir / "Units__UnitWeapons.slk", input_path=raw_dir / "Units__UnitWeapons.slk")
     unit_ability_path = raw_dir / "Units__UnitAbilities.slk"
     unit_ability_rows = analyzer.parse_slk(unit_ability_path) if unit_ability_path.exists() else {}
     unit_txt = load_txt_sections(
@@ -960,10 +979,14 @@ def valid_rawcode(value: str) -> bool:
 def parse_w3a_ability_mods(analyzer, raw_dir: Path) -> dict[str, dict[str, list[dict[str, str]]]]:
     path = raw_dir / "war3map.w3a"
     if not path.exists():
+        diagnostic("parse_w3a", "not_attempted", path, reason="input_missing")
         return {}
     try:
-        _version, original, custom = analyzer.parse_w3u(path.read_bytes())
-    except Exception:
+        _version, original, custom = observed("parse_w3a", analyzer.parse_w3u, path.read_bytes(), input_path=path)
+    except LedgerWriteError:
+        raise
+    except Exception as exc:
+        diagnostic("parse_w3a", "parse_failed", path, error=exc)
         return {}
 
     result: dict[str, dict[str, list[dict[str, str]]]] = {}

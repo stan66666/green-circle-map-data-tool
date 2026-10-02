@@ -14,6 +14,11 @@ import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys
+from pathlib import Path
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coverage_ledger import observed, diagnostic, LedgerWriteError
 from typing import Any
 
 
@@ -61,6 +66,7 @@ def compact(value: Any) -> str:
 
 def read_csv_rows(path: Path) -> list[dict[str, str]]:
     if not path.exists():
+        diagnostic("evidence_csv_input", "not_attempted", path, reason="input_missing")
         return []
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         return [dict(row) for row in csv.DictReader(handle)]
@@ -86,7 +92,10 @@ def load_version(version_dir: Path) -> str:
         return version_dir.name
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+    except LedgerWriteError:
+        raise
+    except Exception as exc:
+        diagnostic("evidence_version", "parse_failed", path, error=exc)
         return version_dir.name
     return compact(data.get("version")) or version_dir.name
 

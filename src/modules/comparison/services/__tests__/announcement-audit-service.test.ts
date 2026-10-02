@@ -139,7 +139,7 @@ describe('announcement audit service', () => {
     expect(result.checks[0]?.status).toBe('carried_over');
   });
 
-  it('公告中的相同或被完整包含的改动只展示一条', () => {
+  it('公告核对只折叠完全相同的行并保留不等价的完整证据', () => {
     const duplicateReport: TowerComparisonReport = {
       baselineLabel: '旧地图',
       currentLabel: '新地图',
@@ -205,8 +205,14 @@ describe('announcement audit service', () => {
       expect.objectContaining({
         entityName: '猛犸',
         skillName: '雷霆',
-        oldValue: '无',
-        newValue: '降低4点护甲',
+        oldValue: '降低30%-60%移动速度；降低30%移动速度；造成100点伤害',
+        newValue: '降低30%-60%移动速度；降低4点护甲；降低30%移动速度；造成100点伤害',
+      }),
+      expect.objectContaining({
+        entityName: '猛犸',
+        skillName: '雷霆',
+        oldValue: '降低30%移动速度；造成100点伤害',
+        newValue: '降低30%移动速度；降低4点护甲；造成100点伤害',
       }),
     ]);
   });

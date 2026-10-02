@@ -1,28 +1,28 @@
 """Record actual before/after changes and unresolved fields after rebuilding."""
-import atexit
 import json
 from pathlib import Path
-import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from audit_page_skill_data import audit
 from packaging_history import HistoryStore
+from storage_lifecycle import TaskWorkspace
 
 MAP = '017fa366-23ee-4d51-9cfd-d238667d3cf1'
 RUN = ROOT / '.packaging/data-completion-2026-09-11'
 BEFORE = RUN / 'before' / MAP / 'artifacts'
 RESTORED_RUN = None
+RESTORE_WORKSPACE = None
 if not BEFORE.exists():
     history = HistoryStore(ROOT)
     manifest = history.snapshots_root / 'data-completion-2026-09-11' / 'manifest.json'
     if not manifest.is_file():
         raise FileNotFoundError(f'未找到旧态工件或 CAS snapshot：{BEFORE}')
-    RESTORED_RUN = ROOT / '.packaging/work/restore-data-completion-report'
+    RESTORE_WORKSPACE = TaskWorkspace(ROOT, 'restore historical data-completion report input', auto_finish_on_exit=True)
+    RESTORED_RUN = RESTORE_WORKSPACE.path / 'restored-history'
     history.restore('data-completion-2026-09-11', RESTORED_RUN)
     BEFORE = RESTORED_RUN / 'before' / MAP / 'artifacts'
-    atexit.register(shutil.rmtree, RESTORED_RUN, ignore_errors=True)
 AFTER = ROOT / 'app_data/maps' / MAP / 'artifacts'
 OUT = ROOT / 'docs/audits/data-completion-2026-09-11'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -96,3 +96,5 @@ lines += [f"- 怪物技能尚无实际效果说明：{page_audit['categories']['
           f'更新前数据备份：{RUN / "before"}']
 (OUT / '完成内容与剩余缺口.md').write_text('\n'.join(lines), encoding='utf-8')
 print(json.dumps({'monsterDescriptionsChanged': len(monster_changes), 'towerFieldsChanged': len(tower_changes), 'remaining': {k: v['reviewCount'] for k,v in page_audit['categories'].items()}, 'unbalancedFormulas': len(unbalanced)}, ensure_ascii=False))
+if RESTORE_WORKSPACE:
+    RESTORE_WORKSPACE.finish(succeeded=True)

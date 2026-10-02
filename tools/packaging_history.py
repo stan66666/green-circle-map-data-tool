@@ -457,7 +457,13 @@ class HistoryStore:
         snapshot_id: str,
         purpose: str,
         metadata: dict[str, Any] | None = None,
+        *,
+        keep_milestone: bool = False,
     ) -> dict[str, Any]:
+        if not keep_milestone:
+            raise HistoryError(
+                "创建永久内容寻址 snapshot 必须显式确认 keep_milestone=True / --keep-milestone"
+            )
         self._ensure_layout()
         snapshot_id = self._snapshot_id(snapshot_id)
         if not purpose.strip():
@@ -944,7 +950,11 @@ class HistoryStore:
         retire_source: bool = False,
         confirm_retire: str | None = None,
         confirm_source: str | None = None,
+        *,
+        keep_milestone: bool = False,
     ) -> dict[str, Any]:
+        if not keep_milestone:
+            raise HistoryError("迁移到永久历史存储必须显式指定 --keep-milestone")
         source_root = self._source_under_packaging(source)
         source_relative = source_root.relative_to(self.project_root).as_posix()
         if retire_source:
@@ -952,7 +962,7 @@ class HistoryStore:
                 raise HistoryError(
                     "迁移退役需要与 snapshot ID 和来源相符的 --confirm-retire / --confirm-source"
                 )
-        creation = self.create(source_root, snapshot_id, purpose, metadata)
+        creation = self.create(source_root, snapshot_id, purpose, metadata, keep_milestone=True)
         self._verified_objects.clear()
         verification = self.verify(snapshot_id)
         restore_path = self.work_root / "restore-validation" / snapshot_id
@@ -989,6 +999,8 @@ def build_parser() -> argparse.ArgumentParser:
     create.add_argument("--purpose", required=True)
     create.add_argument("--metadata", type=Path, help="optional UTF-8 JSON object with map/version/audit context")
     create.add_argument("--metadata-json", help="inline JSON object; mutually exclusive with --metadata")
+    create.add_argument("--keep-milestone", action="store_true", required=True,
+                        help="explicitly allow a durable content-addressed snapshot")
 
     migrate = sub.add_parser("migrate", help="create, verify, restore, compare, and optionally retire one tree")
     migrate.add_argument("--source", required=True)
@@ -996,6 +1008,8 @@ def build_parser() -> argparse.ArgumentParser:
     migrate.add_argument("--purpose", required=True)
     migrate.add_argument("--metadata", type=Path)
     migrate.add_argument("--metadata-json")
+    migrate.add_argument("--keep-milestone", action="store_true", required=True,
+                         help="explicitly allow a durable content-addressed snapshot")
     migrate.add_argument("--retire", action="store_true")
     migrate.add_argument("--confirm-retire")
     migrate.add_argument("--confirm-source")
@@ -1061,7 +1075,7 @@ def main(argv: list[str] | None = None) -> int:
                     raise HistoryError(f"--metadata-json 不是有效 JSON：{exc}") from exc
             if not isinstance(metadata, dict):
                 raise HistoryError("metadata 必须是 JSON object")
-            result = store.create(args.source, args.id, args.purpose, metadata)
+            result = store.create(args.source, args.id, args.purpose, metadata, keep_milestone=args.keep_milestone)
         elif args.command == "migrate":
             metadata = {}
             if args.metadata and args.metadata_json:
@@ -1086,6 +1100,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.retire,
                 args.confirm_retire,
                 args.confirm_source,
+                keep_milestone=args.keep_milestone,
             )
         elif args.command == "verify":
             result = store.verify(args.id)

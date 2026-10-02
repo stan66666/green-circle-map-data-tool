@@ -1,7 +1,7 @@
 export type ChangeAssessment = 'confirmed_change' | 'data_supplement' | 'needs_review';
 
 export function hasUnresolvedData(value: string): boolean {
-  return !value.trim() || /未提取到|未找到|未核实|尚未核实|未解析|无法确认|需要确认|需要核对|需核对|需要人工核对|没有完整中文公式|玩家系数|[旧新]值缺失/u.test(value);
+  return !value.trim() || /未提取到|未找到|未核实|尚未核实|未解析|无法确认|需要确认|需要核对|需核对|需要人工核对|没有完整中文公式|玩家系数|[旧新]值缺失|未知|unknown|unsupported|unresolved|证据不足/iu.test(value);
 }
 
 export function assessDataChange(oldValue: string, newValue: string, uncertain = false): ChangeAssessment {

@@ -34,7 +34,7 @@ STATUS_PRIORITY = {
     "conflicting": 3,
     "unsupported": 4,
 }
-UNKNOWN_MARKERS = ("未找到", "无法确认", "需要人工核对", "疑似", "unknown")
+UNKNOWN_MARKERS = ("未找到", "未解析", "未核实", "无法确认", "需要人工核对", "证据不足", "疑似", "unknown", "unsupported", "unresolved")
 CONFLICT_MARKERS = ("来源冲突", "不一致", "冲突")
 VOLATILE_COMPARE_KEYS = {
     "map_sha256",
@@ -240,6 +240,8 @@ def value_type(value: Any) -> str:
 
 def status_for(value: Any, review_reasons: Iterable[str] = (), inferred: bool = False) -> str:
     text = compact(value).lower()
+    if "证据不足" in text or "unsupported" in text:
+        return "unsupported"
     if any(marker in text for marker in CONFLICT_MARKERS):
         return "conflicting"
     if any(marker.lower() in text for marker in UNKNOWN_MARKERS):
@@ -289,6 +291,8 @@ class GraphBuilder:
         self._sources: dict[str, dict[str, Any]] = {}
         self._source_artifacts: dict[str, dict[str, Any]] = {}
         self.issues: list[str] = []
+        self._lineage_links: dict[tuple, tuple] = {}
+        self._aggregate_links: dict[tuple, list[tuple]] = {}
 
     def add_source(
         self,
@@ -463,10 +467,10 @@ class GraphBuilder:
         if current["kind"] != kind and kind not in current["roles"]:
             current["roles"].add(kind)
         incoming_name = compact(name)
-        if incoming_name and current["name"] and incoming_name != current["name"]:
-            current["aliases"].add(incoming_name)
-        elif incoming_name and not current["name"]:
-            current["name"] = incoming_name
+        names = {current["name"], incoming_name, *current["aliases"]} - {""}
+        if names:
+            current["name"] = min(names)
+            current["aliases"] = names - {current["name"]}
         current["roles"].update(compact(item) for item in roles if compact(item))
         current["sourceIds"].update(source_ids)
         current["status"] = merge_status([current["status"], status])
@@ -513,12 +517,12 @@ class GraphBuilder:
         classification: str | None = None,
         policy: str | None = None,
     ) -> None:
-        if value is None or value == "" or value == [] or value == {}:
-            return
+        # Empty collections, empty strings, null and zero are different states.
+        # Null is an unresolved observation, never a confirmed gameplay removal.
         if subject_kind not in {"entity", "relation"}:
             raise ValueError(f"Unsupported fact subject kind: {subject_kind}")
         reasons = sorted({compact(item) for item in review_reasons if compact(item)})
-        resolved_status = status or status_for(value, reasons)
+        resolved_status = status or ("unresolved" if value is None else status_for(value, reasons))
         key = (subject_kind, subject_id, field_path)
         entry = self._facts.setdefault(
             key,
@@ -553,7 +557,7 @@ class GraphBuilder:
         review_reasons: Iterable[str] = (),
         comparable: bool = True,
     ) -> None:
-        if isinstance(value, dict):
+        if isinstance(value, dict) and value:
             for key in sorted(value):
                 child_prefix = f"{prefix}.{key}" if prefix else str(key)
                 self.add_flat_facts(
@@ -640,10 +644,27 @@ class GraphBuilder:
             facts.append(fact)
 
         status_counts = Counter(item["status"] for item in facts)
+        attach_minimal_lineage(facts, entities, relations)
+        by_key = {(f["subjectKind"], f["subjectId"], f["fieldPath"]): f for f in facts}
+        for child_key, parent_key in sorted(self._lineage_links.items()):
+            child, parent = by_key.get(child_key), by_key.get(parent_key)
+            if child and parent:
+                # The source binding proves which engine field produced this
+                # projection; it does not merge different level/form subjects.
+                child["lineage"] = {"semanticEventId": parent["id"], "role": "projection", "derivedFrom": [parent["id"]], "proof": "bound_ability_level_engine_field"}
+                parent["lineage"] = {"semanticEventId": parent["id"], "role": "canonical", "derivedFrom": [], "proof": "bound_ability_level_engine_field"}
+        for child_key, parent_keys in sorted(self._aggregate_links.items()):
+            child = by_key.get(child_key)
+            parents = [by_key.get(key) for key in parent_keys]
+            if child and parents and all(parents):
+                child["lineage"] = {"semanticEventId": child["id"], "role": "aggregate", "derivedFrom": sorted(parent["id"] for parent in parents), "proof": "bound_engine_level_values_renderer"}
         kind_counts = Counter(item["kind"] for item in entities)
         relation_counts = Counter(item["type"] for item in relations)
         artifact_kind_counts = Counter(item["kind"] for item in self._source_artifacts.values())
         coverage = {
+            "coverageScope": "normalized_runtime_artifacts",
+            "originalMapCoverageComplete": False,
+            "uninterpretedSourceRegions": ["JASS call graph and unrecognized functions", "unextracted archive members", "unknown trigger/target/branch bindings"],
             "sourceCoverageComplete": not self.issues,
             "semanticCoverageStatus": SEMANTIC_COVERAGE_STATUS,
             "sourceArtifactCount": len(self._source_artifacts),
@@ -677,6 +698,7 @@ class GraphBuilder:
             "schemaVersion": SCHEMA_VERSION,
             "identityVersion": IDENTITY_VERSION,
             "builderVersion": BUILDER_VERSION,
+            "interpretationVersion": "phase1-1",
             "mapSha256": self.map_sha256,
             "generatedFrom": "normalized_runtime_artifacts",
             "sourceArtifacts": [self._source_artifacts[key] for key in sorted(self._source_artifacts)],
@@ -686,6 +708,57 @@ class GraphBuilder:
             "facts": facts,
             "coverage": coverage,
         }
+
+
+def attach_minimal_lineage(facts, entities, relations):
+    """Bounded lineage, using stable field identity and exact value equality.
+
+    No name/numeric-skeleton matching. Different forms, levels and conditions
+    keep their own subjects. Raw leaves stay evidence and are never added to a
+    semantic total. Unproven aliases deliberately remain independent.
+    """
+    by_key = {(f["subjectKind"], f["subjectId"], f["fieldPath"]): f for f in facts}
+    for fact in facts:
+        path = fact["fieldPath"]
+        value = fact.get("values", fact.get("value"))
+        state = "unknown" if fact["status"] != "confirmed" or value is None else "not_applicable" if isinstance(value, str) and "不适用" in value else "empty" if value in ("", [], {}) else "known"
+        fact["knowledgeState"] = state
+        role = "raw" if path.startswith("artifact.") else "canonical"
+        parent = None
+        projection = re.match(r"^(skill|tower)\.comparison\.(.+)$", path)
+        if projection:
+            candidate = by_key.get((fact["subjectKind"], fact["subjectId"], f"{projection[1]}.actual.{projection[2]}"))
+            if candidate and canonical_json(candidate.get("values", candidate.get("value"))) == canonical_json(value) and candidate["status"] == fact["status"]:
+                parent, role = candidate, "projection"
+        if path in {"level.summary_lines", "level.key", "level.label"}:
+            role = "aggregate"
+        fact["lineage"] = {
+            "semanticEventId": parent["id"] if parent else fact["id"],
+            "role": role, "derivedFrom": [parent["id"]] if parent else [],
+            "proof": "same_subject_same_field_exact_value" if parent else "stable_subject_and_field",
+        }
+        if parent:
+            parent["lineage"] = {"semanticEventId": parent["id"], "role": "canonical", "derivedFrom": [], "proof": "same_subject_same_field_exact_value"}
+    entity_by_id = {entity["id"]: entity for entity in entities}
+    for fact in facts:
+        tower_leaf = re.fullmatch(r"artifact\.raw/tower/actual_fields/(.+)", fact["fieldPath"])
+        artifact = entity_by_id.get(fact["subjectId"], {})
+        if tower_leaf and artifact.get("nativeId", "").startswith("tower_database/"):
+            tower_id = Path(artifact["nativeId"]).stem
+            target = by_key.get(("entity", f"unit:{tower_id}", f"tower.actual.{tower_leaf[1]}"))
+            if target and canonical_json(target.get("values", target.get("value"))) == canonical_json(fact.get("values", fact.get("value"))):
+                fact["lineage"] = {"semanticEventId": target["lineage"]["semanticEventId"], "role": "raw", "derivedFrom": [target["id"]], "proof": "normalized_leaf_of_bound_unit_form_field"}
+        match = re.fullmatch(r"artifact\.raw/skills/@skill_id=([^/]+)/(actual_data|comparison_fields)/([^/]+)", fact["fieldPath"])
+        artifact = entity_by_id.get(fact["subjectId"], {})
+        if not match or not artifact.get("nativeId", "").startswith("tower_database/"):
+            continue
+        tower_id = Path(artifact["nativeId"]).stem
+        skill_id, source_kind, field = match.groups()
+        subject = f"skill:{tower_id}:{safe_identity(skill_id)}"
+        prefix = "actual" if source_kind == "actual_data" else "comparison"
+        target = by_key.get(("entity", subject, f"skill.{prefix}.{field}"))
+        if target and canonical_json(target.get("values", target.get("value"))) == canonical_json(fact.get("values", fact.get("value"))):
+            fact["lineage"] = {"semanticEventId": target["lineage"]["semanticEventId"], "role": "raw", "derivedFrom": [target["id"]], "proof": "normalized_leaf_of_stable_subject_field"}
 
 
 def skill_sources(builder: GraphBuilder, skill: dict[str, Any], fallback_source_id: str) -> list[str]:
@@ -980,6 +1053,23 @@ def add_tower_module(
                 source_ids=source_ids,
                 status=skill_status,
             )
+            for field, lineage in (skill.get("field_lineage") or {}).items():
+                if lineage.get("abilityId") == ability_id and lineage.get("proof") == "bound_engine_level_values_renderer":
+                    parents = [("relation", ability_relation_id, f"ability.raw.{engine_field}") for engine_field in lineage.get("engineFields", [])]
+                    for prefix in ("actual", "comparison"):
+                        builder._aggregate_links[("entity", skill_entity_id, f"skill.{prefix}.{field}")] = parents
+            for level in skill.get("player_levels") or []:
+                binding = level.get("source_binding") or {}
+                if binding.get("abilityId") != ability_id or not isinstance(binding.get("level"), int):
+                    continue
+                level_key = compact(level.get("key"))
+                if not level_key:
+                    continue
+                level_subject = f"skill-level:{tower_id}:{safe_identity(skill_id)}:{safe_identity(level_key)}"
+                engine_field = f"Cool{binding['level']}"
+                raw_value = (ability.get("raw_values") or {}).get(engine_field)
+                if raw_value is not None and compact(level.get("cooldown")) == compact(raw_value) + "秒":
+                    builder._lineage_links[("entity", level_subject, "level.cooldown")] = ("relation", ability_relation_id, f"ability.raw.{engine_field}")
             ability_actual = dict(ability.get("actual_data") or {})
             authoritative_actual = skill.get("actual_data") or {}
             for field_key in list(ability_actual):
@@ -1850,6 +1940,7 @@ def build_common_fact_layer(
         "schemaVersion": SCHEMA_VERSION,
         "identityVersion": IDENTITY_VERSION,
         "builderVersion": BUILDER_VERSION,
+        "interpretationVersion": "phase1-1",
         "mapSha256": map_sha256,
         "graphFile": graph_path.name,
         "graphEncoding": "gzip+json",
