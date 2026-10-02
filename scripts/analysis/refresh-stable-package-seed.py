@@ -1,5 +1,6 @@
 """Reparse only the disposable share seed with the newly built frozen Parser."""
 import json
+import os
 import pathlib
 import shutil
 import sqlite3
@@ -29,7 +30,7 @@ assert target.is_relative_to(seed / 'maps') and target.name == map_id
 artifacts = (target / 'artifacts').resolve()
 assert artifacts.parent == target
 if artifacts.exists():
-    shutil.rmtree(artifacts)
+    shutil.rmtree('\\\\?\\' + str(artifacts) if os.name == 'nt' else artifacts)
 subprocess.run([str(binary), '--map-path', str(source), '--output-directory', str(target),
                 '--expected-sha256', row[2], '--map-id', map_id, '--map-version', row[3], '--force'], check=True)
 manifest = json.loads((artifacts / 'manifest.json').read_text(encoding='utf-8'))

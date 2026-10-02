@@ -3,10 +3,13 @@
 function Start-GreenCircleWorkspace {
     param(
         [Parameter(Mandatory = $true)][string]$ProjectRoot,
-        [Parameter(Mandatory = $true)][string]$Purpose
+        [Parameter(Mandatory = $true)][string]$Purpose,
+        [string]$WorkspaceId = ""
     )
     $cli = Join-Path $ProjectRoot "tools\storage_lifecycle.py"
-    $raw = & python $cli --project-root $ProjectRoot begin --purpose $Purpose
+    $arguments = @($cli, "--project-root", $ProjectRoot, "begin", "--purpose", $Purpose)
+    if ($WorkspaceId) { $arguments += @("--id", $WorkspaceId) }
+    $raw = & python @arguments
     if ($LASTEXITCODE -ne 0) { throw "无法创建托管临时 workspace" }
     $created = (($raw -join "`n") | ConvertFrom-Json)
     $workspaceId = [string]$created.workspaceId

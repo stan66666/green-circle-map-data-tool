@@ -122,13 +122,13 @@ if ($LASTEXITCODE -ne 0) {
     throw "分享包发布预检未通过，已停止打包"
 }
 
-$workspace = Start-GreenCircleWorkspace -ProjectRoot $projectRoot -Purpose "build and validate friends release runtime"
+$workspace = Start-GreenCircleWorkspace -ProjectRoot $projectRoot -Purpose "build and validate friends release runtime" -WorkspaceId ("pkg-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
 $workspaceSucceeded = $false
 try {
 & (Join-Path $PSScriptRoot "build-map-parser.ps1") -WorkspacePath ([string]$workspace.path) | Out-Host
 if ($LASTEXITCODE -ne 0) { throw "独立地图解析器构建失败，已停止打包" }
 $parserRoot = Join-Path $workspace.path "parser-build\dist\green-circle-parser"
-$portableRoot = Join-Path $workspace.path "release-runtime\$portableName"
+$portableRoot = Join-Path $workspace.path "r"
 
 $parserBuildInfoPath = Join-Path $parserRoot "build-info.json"
 if (-not (Test-Path -LiteralPath $parserBuildInfoPath)) {

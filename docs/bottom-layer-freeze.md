@@ -4,7 +4,7 @@
 
 冻结日期：2026-10-03（Asia/Shanghai）。功能完工、精装修前稳定版，package version 1.0.23。
 
-底层恢复点：`74bf33fd16ce37ff60173c36f2040672639130f4`。稳定源码提交为本文件首次所属提交，可用 `git log -1 --format=%H -- docs/bottom-layer-freeze.md` 精确查询；发布 ZIP metadata 另记录 literal SHA。
+底层恢复点：`74bf33fd16ce37ff60173c36f2040672639130f4`。稳定源码提交为本文件最新所属提交，可用 `git log -1 --format=%H -- docs/bottom-layer-freeze.md` 精确查询；发布 ZIP metadata 另记录 literal SHA。
 
 冻结范围：Parser、Common Fact、Comparison、Coverage、Unknown、Mechanic、Snapshot Identity、Gold、Evidence、Storage Lifecycle 和 Backup。
 
