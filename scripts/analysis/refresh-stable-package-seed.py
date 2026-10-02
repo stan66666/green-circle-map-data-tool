@@ -2,6 +2,7 @@
 import json
 import os
 import pathlib
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -40,5 +41,18 @@ copied_source = (target / 'source').resolve()
 assert copied_source.parent == target and copied_source.name == 'source'
 if copied_source.exists():
     shutil.rmtree('\\\\?\\' + str(copied_source) if os.name == 'nt' else copied_source)
+def portable_path(value):
+    if isinstance(value, dict):
+        return {key: portable_path(child) for key, child in value.items()}
+    if isinstance(value, list):
+        return [portable_path(child) for child in value]
+    if isinstance(value, str) and re.match(r'(?i)^(?:[a-z]:[\\/]|\\\\|file://)', value):
+        return '[分享包已移除本机路径]/' + pathlib.PureWindowsPath(value).name
+    return value
+# Human-facing pipeline summary is not the immutable source/evidence ledger.
+summary = artifacts / 'audit/pipeline_report.json'
+if summary.exists():
+    content = json.loads(summary.read_text(encoding='utf-8'))
+    summary.write_text(json.dumps(portable_path(content), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 assert not list(seed.rglob('*.w3x')) and not list(seed.rglob('*.w3m'))
 print(json.dumps({'status': 'PASS', 'baselineVersion': row[3], 'snapshotIdentityCurrent': True}))
