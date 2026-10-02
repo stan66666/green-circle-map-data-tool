@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import parserConfig from '../../../../../config/map-parser.json' with { type: 'json' };
+import reviewedGold from '../../../../../config/historical-comparison-gold.json' with { type: 'json' };
 
 import { MapRepository } from '../../../maps/repository/map-repository.js';
 import { ComparisonService } from '../comparison-service.js';
@@ -120,13 +121,7 @@ describe('真实地图总对比入口回归', () => {
       expect(report.commonFactDomainCoverage).toMatchObject({
         availability: 'complete',
         coverageComplete: false,
-        summary: {
-          translated: 92,
-          alreadyDisplayed: 91,
-          supplemental: 1,
-          uncertain: 1,
-          unassigned: 0,
-        },
+        summary: reviewedGold.historicalDomain.expected,
       });
 
       const supplements = report.commonFactDomainCoverage?.groups.flatMap(
@@ -139,7 +134,16 @@ describe('真实地图总对比入口回归', () => {
         change.certainty,
       ])).toEqual([
         ['天神塔', '雷霆一击', '费用', 'uncertain'],
+        ['怪物公共规则', 'monster repository', '伤害', 'uncertain'],
+        ['怪物公共规则', 'monster repository', 'randomSkillPool', 'uncertain'],
       ]);
+      expect(supplements.slice(1).map((change) => change.id.split(':monster:')[0]))
+        .toEqual(reviewedGold.historicalDomain.newReviewEvents.map((event) => event.eventId));
+      expect(supplements.slice(1).every((change) => change.assessment === 'needs_review')).toBe(true);
+      for (const expected of reviewedGold.historicalDomain.newReviewEvents) {
+        expect(report.commonFactComparison?.changes.find((change) => change.factId === expected.eventId))
+          .toMatchObject({ assessment: 'needs_review', certainty: 'uncertain', runtimeEffectState: 'unknown' });
+      }
       expect(supplements[0]).toMatchObject({
         oldValue: '未找到',
         newValue: '0点魔法（用户确认）',

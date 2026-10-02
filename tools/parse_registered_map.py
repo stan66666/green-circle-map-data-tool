@@ -1040,7 +1040,12 @@ def _parse_registered_map_business(
 
     output_directory.mkdir(parents=True, exist_ok=True)
     final_artifact = output_directory / "artifacts"
-    current_manifest = read_json(final_artifact / "manifest.json")
+    cache_path = final_artifact / "manifest.json"
+    if not cache_path.exists():
+        diagnostic("cache_json", "not_attempted", reason="cache_manifest_absent")
+        current_manifest = None
+    else:
+        current_manifest = read_json(cache_path)
     identity = snapshot_identity(actual_sha256)
     identity["parserVersion"] = parser_version
     identity["parserConfigVersion"] = str(profile_schema_version)

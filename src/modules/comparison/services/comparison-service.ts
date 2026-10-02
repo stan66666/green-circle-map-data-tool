@@ -541,6 +541,22 @@ export class ComparisonService {
       constrainLegacyEvidence(evidence);
       if (commonFacts) commonFacts = constrainLegacyFacts(commonFacts);
     }
+    if (commonFacts) {
+      const proofFacts = new Map(commonFacts.facts.filter(f => f.semanticProof
+        && f.semanticProof.sourceSha256 === map.fileHash && f.semanticProof.evidenceId && f.semanticProof.scriptHash)
+        .map(f => [`${f.subjectId}:${f.fieldPath}`, f]));
+      for (const tower of [...evidence.hero_towers, ...evidence.growth_towers]) {
+        for (const skill of tower.skills) {
+          const proofs: NonNullable<typeof skill.semanticProofs> = {};
+          for (const key of Object.keys(skill.fields)) {
+            const fact = proofFacts.get(`skill:${tower.tower_key}:${skill.skill_key}:skill.comparison.${key}`);
+            const proof = fact?.semanticProof?.operands['$'];
+            if (proof) proofs[key] = proof;
+          }
+          skill.semanticProofs = proofs;
+        }
+      }
+    }
     return { manifest, profiles, evidence, monsters, announcement, commonFacts };
   }
 

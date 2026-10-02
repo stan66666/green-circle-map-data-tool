@@ -74,7 +74,7 @@ export interface CanonicalFactSnapshot {
   decodedEvidenceHashes?: Record<string,string>;
 }
 
-export type DataCoverageEventType = 'unknown_mechanic_added' | 'unknown_mechanic_change' | 'coverage_regression' | 'knowledge_gain' | 'source_unavailable' | 'provenance_change' | 'technical_change' | 'identity_ambiguous';
+export type DataCoverageEventType = 'unknown_mechanic_added' | 'unknown_observation_removed' | 'unknown_mechanic_change' | 'coverage_regression' | 'knowledge_gain' | 'source_unavailable' | 'provenance_change' | 'technical_change' | 'identity_ambiguous';
 export type CoverageReasonCode = 'source_missing'|'source_read_failed'|'source_identity_ambiguous'|'candidate_unresolved'|'member_repacked'|'function_renamed_candidate'|'owner_unresolved'|'coverage_artifact_missing'|'legacy_missing'|'integrity_failure';
 export interface EquivalenceProof {
   proofType:string; ruleVersion:string; oldEvidenceIds:string[]; newEvidenceIds:string[];

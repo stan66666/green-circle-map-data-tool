@@ -179,16 +179,17 @@ function emptyMonsterReport(): MonsterComparisonReport {
 }
 
 describe('公共事实领域适配层', () => {
-  it.each([false, true])('宝宝来源位置改动不冒充技能变化，真实公式变化仍保留：%s', (damageChanged) => {
+  it.each([false, true])('没有绑定证明的宝宝脚本引用变化保留待核实，不由中文公式猜测等价：%s', (damageChanged) => {
     const unit = entity('repository:monsters', '怪物公共规则', 'repository', ['monster_repository']);
     const graph = document([unit], []);
     const effect = { formula: '等级 × 10', rawFormula: 'level*10', centerText: '以技能目标的位置为中心', rawCenter: 'Qu', sourceLine: 10, sourceFunction: 'Aa' };
     const report = buildCommonFactDomainCoverage({
       baseline: graph, current: graph,
-      commonReport: commonReport([valueChange({ subjectId: unit.id, fieldPath: 'captureRules.beastmaster.scriptDamageByAbility.A001', oldValue: [effect], newValue: [{ ...effect, rawCenter: 'Qw', sourceLine: 20, sourceFunction: 'Ab', rawFormula: damageChanged ? 'other*20' : 'other*10' }] })]),
+      commonReport: commonReport([valueChange({ subjectId: unit.id, fieldPath: 'captureRules.beastmaster.scriptDamageByAbility.A001', assessment: 'needs_review', certainty: 'uncertain', oldValue: [effect], newValue: [{ ...effect, rawCenter: 'Qw', sourceLine: 20, sourceFunction: 'Ab', rawFormula: damageChanged ? 'other*20' : 'other*10' }] })]),
       towerReport: emptyTowerReport(), classifiedTowerReport: emptyClassifiedReport(), monsterReport: emptyMonsterReport(),
     });
-    expect(report.summary.supplemental).toBe(damageChanged ? 1 : 0);
+    expect(report.summary.supplemental).toBe(1);
+    expect(report.groups[0].changes[0].assessment).toBe('needs_review');
   });
   it('底层物品栏配置不再补充为怪物可用能力变化', () => {
     const unit = entity('unit:monster', '测试怪物', 'unit', ['monster']);

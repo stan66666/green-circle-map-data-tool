@@ -166,6 +166,12 @@ endfunction
                   "descriptions": ["攻击力20%"], "abilities": [{"ability_id": "A0A8", "actual_data": {}, "raw_values": {"DataC1": "25", "DataA1": "100"}}]}
         unknown = copy.deepcopy(record)
         decisions.apply_source_decisions(unknown, "h004", "f" * 64, towers._object_damage_evidence)
+        # Source-scoped decisions retain a pending overlay on unreviewed sources;
+        # the overlay is evidence of non-application, not a gameplay replacement.
+        self.assertEqual(unknown.pop("manual_decision_overlay"), {
+            "status": "pending_scope_verification", "sourceSha256": "f" * 64,
+            "scriptFingerprint": "", "applied": False,
+        })
         self.assertEqual(unknown, record)
         decisions.apply_source_decisions(record, "h004", decisions.LATEST_CONFIRMED_MAP, towers._object_damage_evidence)
         self.assertEqual(record["actual_data"]["damage"], "额外伤害25点")
@@ -176,6 +182,10 @@ endfunction
         record = {"skill_id": "A06W", "actual_data": {"resource_cost": "未找到"}, "comparison_fields": {}, "abilities": []}
         old = copy.deepcopy(record)
         decisions.apply_source_decisions(old, "n00W", next(value for value in decisions.REVIEWED_MAP_HASHES if value != decisions.LATEST_CONFIRMED_MAP), towers._object_damage_evidence)
+        overlay = old.pop("manual_decision_overlay")
+        self.assertEqual(overlay["status"], "pending_scope_verification")
+        self.assertFalse(overlay["applied"])
+        self.assertNotEqual(overlay["sourceSha256"], decisions.LATEST_CONFIRMED_MAP)
         self.assertEqual(old, record)
         decisions.apply_source_decisions(record, "n00W", decisions.LATEST_CONFIRMED_MAP, towers._object_damage_evidence)
         self.assertEqual(record["actual_data"]["resource_cost"], "0点魔法（用户确认）")
@@ -189,13 +199,28 @@ endfunction
             towers._object_damage_evidence,
             "V8.8.2",
         )
-        self.assertEqual(future["actual_data"]["resource_cost"], "0点魔法（用户确认）")
+        self.assertEqual(future["actual_data"]["resource_cost"], "未找到")
+        self.assertEqual(future["comparison_fields"], {
+            "script.fingerprint": decisions.THUNDER_CLAP_SCRIPT_FINGERPRINT,
+        })
+        self.assertNotIn("source_decisions", future)
+        self.assertEqual(future["manual_decision_overlay"], {
+            "status": "pending_scope_verification", "sourceSha256": "e" * 64,
+            "scriptFingerprint": decisions.THUNDER_CLAP_SCRIPT_FINGERPRINT,
+            "applied": False,
+        })
 
-    def test_group_attack_decision_follows_reviewed_semantics_on_new_map(self):
+    def test_group_attack_fingerprint_alone_cannot_extend_reviewed_source_scope(self):
         record = {"skill_id": "A0A8", "actual_data": {"damage": "来源冲突"}, "comparison_fields": {"script.fingerprint": decisions.GROUP_ATTACK_SCRIPT_FINGERPRINT}, "review_notes": ["来源冲突"], "unresolved_fields": [], "needs_manual_review": True,
                   "descriptions": ["攻击力20%"], "abilities": [{"ability_id": "A0A8", "actual_data": {}, "raw_values": {"DataC1": "25", "DataA1": "100"}}]}
+        original = copy.deepcopy(record)
         decisions.apply_source_decisions(record, "h004", "e" * 64, towers._object_damage_evidence, "V8.8.2")
-        self.assertEqual(record["actual_data"]["damage"], "额外伤害25点")
+        self.assertEqual(record.pop("manual_decision_overlay"), {
+            "status": "pending_scope_verification", "sourceSha256": "e" * 64,
+            "scriptFingerprint": decisions.GROUP_ATTACK_SCRIPT_FINGERPRINT,
+            "applied": False,
+        })
+        self.assertEqual(record, original)
 
     def test_shared_phoenix_runtime_keeps_all_eighteen_damage_calls(self):
         script = (ROOT / "app_data/maps/7961faf2-4336-4922-8a3f-540e8a8e1e68/artifacts/raw/war3map.j").read_text(encoding="utf-8-sig")

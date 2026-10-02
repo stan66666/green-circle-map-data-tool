@@ -21,8 +21,9 @@ import type {
   CommonFactValueChange,
   ComparisonKnowledgeEvent,
 } from '../types/comparison.js';
-import { isKnownState, knowledgeState, semanticValue } from '../utils/fact-knowledge.js';
+import { isKnownState, knowledgeState } from '../utils/fact-knowledge.js';
 import { requiresFormulaProof } from '../utils/change-magnitude.js';
+import { compareScriptSemantics, hasNestedFormula, semanticBindingsChanged } from '../utils/script-semantic-comparison.js';
 
 const gunzipAsync = promisify(gunzip);
 const MAX_GRAPH_BYTES = 256 * 1024 * 1024;
@@ -225,6 +226,7 @@ function buildFactChange(
     factId: fact.id,
     semanticEventId: fact.lineage?.semanticEventId ?? fact.id,
     runtimeEffectState: /description|effect|mechanism/iu.test(fact.fieldPath)
+      || [factValue(baseline), factValue(current)].some(hasNestedFormula)
       || [factValue(baseline), factValue(current)].some(value => typeof value === 'string' && requiresFormulaProof(value))
       ? 'unknown' : 'scalar_field_known',
     lineageRole: fact.lineage?.role ?? 'canonical',
@@ -345,7 +347,10 @@ export function buildCommonFactComparisonReport(
         ...(newFact ? { newValue: factValue(newFact) } : {}),
       });
     }
-    if (!comparableFactChanged(oldFact, newFact)) continue;
+    const trustedBinding = (fact: CommonFactRecord, sha: string) => fact.semanticProof?.sourceSha256 === sha
+      ? fact : { ...fact, semanticProof: undefined };
+    const bindingChanged = oldFact && newFact && semanticBindingsChanged(trustedBinding(oldFact, baseline.mapSha256), trustedBinding(newFact, current.mapSha256));
+    if (!comparableFactChanged(oldFact, newFact) && !bindingChanged) continue;
     factChanges.push(buildFactChange(
       oldFact,
       newFact,
@@ -369,10 +374,27 @@ export function buildCommonFactComparisonReport(
   const changes: CommonFactValueChange[] = [];
   const byEvent = new Map<string, CommonFactValueChange>();
   for (const change of legacyChanges) {
+    const oldFact = oldFacts.get(change.factId), newFact = newFacts.get(change.factId);
+    const trusted = (fact: CommonFactRecord, sourceSha: string) => fact.semanticProof?.sourceSha256 === sourceSha
+      ? fact : { ...fact, semanticProof: undefined };
+    const semantic = oldFact && newFact ? compareScriptSemantics(trusted(oldFact, baseline.mapSha256), trusted(newFact, current.mapSha256)) : 'changed';
     if (change.comparisonClass === 'technical'
-      || change.kind === 'modified' && sameValue(semanticValue(change.oldValue), semanticValue(change.newValue))) {
+      || change.kind === 'modified' && semantic === 'equal') {
       provenanceChanges.push({ ...change, evidenceAxis: 'provenance_change' });
       continue;
+    }
+    if (semantic === 'unknown') {
+      change.assessment = 'needs_review';
+      change.certainty = 'uncertain';
+      change.runtimeEffectState = 'unknown';
+      change.evidenceAxis = 'unknown';
+      const oldOperands = Object.values(oldFact?.semanticProof?.operands ?? {}), newOperands = Object.values(newFact?.semanticProof?.operands ?? {});
+      const oldProven = oldOperands.length > 0 && oldOperands.every(p => p.state === 'proven');
+      const newProven = newOperands.length > 0 && newOperands.every(p => p.state === 'proven');
+      knowledgeEvents.push({ factId: change.factId, type: oldProven && !newProven ? 'PARSER_COVERAGE_REGRESSION'
+        : !oldProven && newProven ? 'KNOWLEDGE_GAIN' : 'KNOWLEDGE_STATUS_CHANGE',
+        baselineState: 'semantic_binding_unproven', currentState: 'semantic_binding_unproven',
+        gameplayDirection: 'unknown', oldValue: change.oldValue, newValue: change.newValue });
     }
     const oldLineage = oldFacts.get(change.factId)?.lineage;
     const newLineage = newFacts.get(change.factId)?.lineage;

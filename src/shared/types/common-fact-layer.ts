@@ -48,7 +48,14 @@ export interface CommonFactRelation {
   sourceIds: string[];
 }
 
+export interface ScriptOperandProof {
+  state: 'proven' | 'unknown';
+  canonical?: unknown;
+  reason?: string;
+  rule?: string;
+}
 export interface CommonFactRecord {
+  semanticProof?: { ruleVersion: string; sourceSha256: string; evidenceId: string | null; scriptHash: string | null; operands: Record<string, ScriptOperandProof> };
   knowledgeState?: 'known' | 'empty' | 'unknown' | 'not_applicable';
   sourcePresence?: { state: 'present' | 'absent' | 'unknown'; evidenceId: string };
   lineage?: { semanticEventId: string; role: 'canonical' | 'projection' | 'aggregate' | 'raw'; derivedFrom: string[]; proof: string };

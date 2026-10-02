@@ -48,6 +48,7 @@ try {
         "build_coverage_facts"
         "jass_static_graph"
         "build_mechanic_facts"
+        "script_semantics"
         "mammoth_damage_text"
         "verified_tower_damage_text"
     ) | Sort-Object -Unique

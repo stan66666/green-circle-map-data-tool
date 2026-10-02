@@ -1,0 +1,30 @@
+/* Shared defaults survive theme replacements. Theme-specific durations may
+   override them; reduced/off settings and OS accessibility win last. */
+:root {
+  --motion-duration-instant: 80ms;
+  --motion-duration-press: 100ms;
+  --motion-duration-fast: 160ms;
+  --motion-duration-base: 220ms;
+  --motion-duration-panel: 280ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-shell:is([data-motion='reduced'], [data-motion='off']),
+.app-shell:is([data-motion='reduced'], [data-motion='off']) *,
+.app-shell:is([data-motion='reduced'], [data-motion='off']) *::before,
+.app-shell:is([data-motion='reduced'], [data-motion='off']) *::after,
+html:has(.app-shell:is([data-motion='reduced'], [data-motion='off'])) .dialog-panel,
+html:has(.app-shell:is([data-motion='reduced'], [data-motion='off'])) .dialog-panel * {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

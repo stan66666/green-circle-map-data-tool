@@ -18,6 +18,7 @@ import type {
 import { classifyChangeDirection } from '../utils/change-magnitude.js';
 import { assessDataChange, assessmentNotes } from '../utils/change-assessment.js';
 import { deduplicateComparisonChanges } from '../utils/comparison-change-deduplication.js';
+import { compareOperand, isScriptAliasValue } from '../utils/script-semantic-comparison.js';
 
 const UNKNOWN = '未找到';
 const UNCERTAIN = '当前无法确认';
@@ -452,6 +453,8 @@ function compareFieldMaps(
   currentSources: ActualSkillEvidence['sources'],
   completeness: MapArtifactCompleteness,
   category?: PlayerTowerCategory,
+  oldProofs: ActualSkillEvidence['semanticProofs'] = {},
+  newProofs: ActualSkillEvidence['semanticProofs'] = {},
 ): PlayerFieldChange[] {
   const keys = [...new Set([...Object.keys(oldFields), ...Object.keys(newFields)])].sort();
   const semanticValue = (key: string, value: unknown): string => {
@@ -463,7 +466,9 @@ function compareFieldMaps(
       .join('、');
   };
   const rawChangedKeys = keys.filter(
-    (key) => semanticValue(key, oldFields[key]) !== semanticValue(key, newFields[key]),
+    (key) => semanticValue(key, oldFields[key]) !== semanticValue(key, newFields[key])
+      || /(?:attack_type|damage_type)$/u.test(key) && (oldProofs[key]?.state === 'proven' || newProofs[key]?.state === 'proven')
+        && compareOperand(oldProofs[key], newProofs[key]) !== 'equal',
   );
   const specificFields = new Set(['damage', 'probability', 'trigger', 'effect']);
   const changedKeys = rawChangedKeys.filter((key) => key !== 'script.fingerprint').filter((key) => {
@@ -483,6 +488,9 @@ function compareFieldMaps(
   const labelFields = { ...oldFields, ...newFields };
 
   for (const key of changedKeys) {
+    const aliasField = /(?:attack_type|damage_type)$/u.test(key) && (isScriptAliasValue(oldFields[key]) || isScriptAliasValue(newFields[key]));
+    const aliasComparison = aliasField ? compareOperand(oldProofs[key], newProofs[key]) : null;
+    if (aliasComparison === 'equal') continue;
     const oneSidedField = oldFields[key] === undefined || newFields[key] === undefined;
     const nestedAbility = key.match(/^ability:([^:]+):/u)?.[1];
     const nestedName = nestedAbility
@@ -526,7 +534,7 @@ function compareFieldMaps(
     }
     const oldValue = oldFields[key] === undefined ? '未提取到' : playerValue(key, oldFields[key], 'old');
     const rawNew = newFields[key] === undefined ? '未提取到' : playerValue(key, newFields[key], 'new');
-    const assessment = oldValue === rawNew ? 'needs_review' : assessDataChange(oldValue, rawNew, oneSidedField);
+    const assessment = aliasComparison === 'unknown' || oldValue === rawNew ? 'needs_review' : assessDataChange(oldValue, rawNew, oneSidedField);
     const kind: ComparisonChangeKind = assessment === 'confirmed_change' ? 'modified' : 'uncertain';
     const newValue = rawNew;
     const label = fieldLabel(key, labelFields, category);
@@ -634,6 +642,9 @@ function compareSkills(
         oldSkill.sources,
         newSkill.sources,
         completeness,
+        undefined,
+        oldSkill.semanticProofs,
+        newSkill.semanticProofs,
       ),
     );
   }

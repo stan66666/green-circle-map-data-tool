@@ -28,6 +28,29 @@ describe('A3 unknown changes never become gameplay direction',()=>{
     expect(report.events.every(e=>e.gameplayDirection==='unknown'&&!e.gameplayEffectConfirmed)).toBe(true);
     expect(report.summary.gameplayChanges).toBe(0);
   });
+  it('inverts an unmatched stable observation without claiming gameplay deletion',()=>{
+    const old=source(functionText(1));
+    const now=source(functionText(1)+'\nfunction Hidden takes nothing returns nothing\ncall TriggerAddAction(t,function Action)\nendfunction',b);
+    const forward=buildDataCoverageComparison(old,now,a,b);
+    const reverse=buildDataCoverageComparison(now,old,b,a);
+    const additions=forward.events.filter(e=>e.type==='unknown_mechanic_added');
+    const removals=reverse.events.filter(e=>e.type==='unknown_observation_removed');
+    expect(additions.length).toBeGreaterThan(0);
+    expect(removals.map(e=>e.baselineFactId).sort()).toEqual(additions.map(e=>e.currentFactId).sort());
+    expect(removals.every(e=>e.currentFactId===null&&!e.gameplayEffectConfirmed&&e.gameplayDirection==='unknown')).toBe(true);
+    const partial=structuredClone(old);partial.unknownLayer!.sourceStatus='partial';
+    const incomplete=buildDataCoverageComparison(now,partial,b,a);
+    expect(incomplete.summary.byType.unknown_observation_removed).toBe(0);
+    expect(incomplete.events.filter(e=>removals.some(r=>r.baselineFactId===e.baselineFactId)).every(e=>e.type==='identity_ambiguous')).toBe(true);
+  });
+  it('transports Phase 1 knowledge inverses on different source maps without gameplay',()=>{
+    const old=source(functionText(1)),now=source(functionText(1),b);
+    const forward=buildDataCoverageComparison(old,now,a,b,[{factId:'fact:formula',type:'PARSER_COVERAGE_REGRESSION',baselineState:'known',currentState:'unknown',gameplayDirection:'unknown'}]);
+    const reverse=buildDataCoverageComparison(now,old,b,a,[{factId:'fact:formula',type:'KNOWLEDGE_GAIN',baselineState:'unknown',currentState:'known',gameplayDirection:'unknown'}]);
+    expect(forward.events.filter(e=>e.factId==='fact:formula')).toHaveLength(1);
+    expect(reverse.events.filter(e=>e.factId==='fact:formula')).toHaveLength(1);
+    expect(reverse.events.find(e=>e.factId==='fact:formula')).toMatchObject({type:'knowledge_gain',knowledgeScope:'interpretation',gameplayEffectConfirmed:false,gameplayDirection:'unknown'});
+  });
   it('matches a function across changed values and locations',()=>{
     const report=buildDataCoverageComparison(source(functionText(1)),source('// moved\n'+functionText(2),b),a,b);
     expect(report.summary.byType.unknown_mechanic_change).toBe(1);expect(report.summary.byType.unknown_mechanic_added).toBe(0);

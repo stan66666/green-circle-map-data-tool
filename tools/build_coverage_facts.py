@@ -289,6 +289,11 @@ def build_coverage_facts(map_directory, *, baseline=None, force=False):
         key=source_key(member);ids=member.get('evidenceIds',[])
         decoded=next((evidence[i] for i in ids if evidence[i]['evidenceKind']=='decoded_bytes'),None)
         location={'memberId':member['memberId'],'archiveLocator':member['archiveLocator']}
+        if member['readStatus']=='read_ok_empty' and decoded:
+            builder.add({'sourceKey':key},'opaque_source_member',ids,location,member.get('hash',{}),
+                        reason='Existing empty member; no behavior assertion or read failure',
+                        tokens_value={'decoded':decoded['rawHash']})
+            continue
         if member['sourceKind']=='archive_member' and member['readStatus']=='read_ok' and decoded:
             name=(member.get('sourceName') or '').replace('\\','/').lower()
             data=evidence_bytes(directory,decoded)

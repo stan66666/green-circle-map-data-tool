@@ -49,7 +49,9 @@ def build_source_inventory(ledger, analyzer=None):
             continue
         block = archive.block_table[block_index]
         start, end = archive.base_offset + block.offset, archive.base_offset + block.offset + block.compressed_size
+        member["blockMetadata"] = vars(block).copy()
         try:
+            archive.validate_member(block)
             stored = ledger.add_reference(member, ledger.source, start, end, "stored_bytes")
             member["hash"]["stored"] = stored["rawHash"]
             intervals.append((start, end))
@@ -57,17 +59,21 @@ def build_source_inventory(ledger, analyzer=None):
                 raise ValueError("member_block_not_present")
             if block.file_size > MAX_MEMBER_BYTES:
                 raise NotImplementedError("member_size_resource_limit")
-            if name is None and block.flags & analyzer.MPQ_FILE_ENCRYPTED:
+            empty = block.file_size == 0 and block.compressed_size == 0
+            if not empty and name is None and block.flags & analyzer.MPQ_FILE_ENCRYPTED:
                 raise NotImplementedError("encrypted_member_name_unknown")
             data = ledger.call("mpq_member", archive._decode_file_blob, name or "", block,
                                archive.data[start:end], stage="read", input_ids=[stored["evidenceId"]])
             if len(data) != block.file_size:
                 raise ValueError("member_decoded_size_mismatch")
             evidence = ledger.bytes_evidence(member, data)
-            member["readStatus"] = "read_ok"
+            member["readStatus"] = "read_ok_empty" if empty else "read_ok"
+            member["sourcePresent"] = True
+            member["parseApplicability"] = "empty" if empty else "unclassified"
+            member["reasonCode"] = "legal_empty_member" if empty else "decoded_member"
             member["hash"]["decoded"] = evidence["rawHash"]
             ledger.event("parse", "member_parser_dispatch", "not_attempted", inputs=[evidence["evidenceId"]],
-                         reason="no_registered_member_parser_yet", scope="member_bytes")
+                         reason="empty_member_not_applicable" if empty else "no_registered_member_parser_yet", scope="member_bytes")
             if name:
                 ledger.named_evidence[name.replace("\\", "/").lower()] = evidence["evidenceId"]
         except LedgerWriteError:

@@ -1,0 +1,2082 @@
+{
+  "schemaVersion": 1,
+  "title": "Historical Gold Evidence Review & Final Regression Closure",
+  "date": "2026-10-02T21:56:33.058283+00:00",
+  "historicalGoldReview": "PASS",
+  "freshMapValidation": "PASS",
+  "readyForFinalCheckpoint": true,
+  "gateChecks": [
+    {
+      "check": "21 historical final dispositions",
+      "status": "PASS"
+    },
+    {
+      "check": "no migrated event disappears",
+      "status": "PASS"
+    },
+    {
+      "check": "2 historical extra reviews",
+      "status": "PASS"
+    },
+    {
+      "check": "Known-Good actual 726",
+      "status": "PASS"
+    },
+    {
+      "check": "candidate reviewed Gold",
+      "status": "PASS"
+    },
+    {
+      "check": "fresh false positives remain unconfirmed",
+      "status": "PASS"
+    },
+    {
+      "check": "36 legal empty members",
+      "status": "PASS"
+    },
+    {
+      "check": "genuine failure detection intact",
+      "status": "PASS"
+    },
+    {
+      "check": "all formal Python suites",
+      "status": "PASS"
+    },
+    {
+      "check": "all formal TypeScript tests",
+      "status": "PASS"
+    },
+    {
+      "check": "build",
+      "status": "PASS"
+    },
+    {
+      "check": "full Worker/cache/new-process equality",
+      "status": "PASS"
+    },
+    {
+      "check": "bidirectional all buckets",
+      "status": "PASS"
+    },
+    {
+      "check": "Snapshot/Parser identity",
+      "status": "PASS"
+    },
+    {
+      "check": "44 formal files and new source unchanged",
+      "status": "PASS"
+    },
+    {
+      "check": "no map-specific production exception",
+      "status": "PASS"
+    },
+    {
+      "check": "no Gold suppression",
+      "status": "PASS"
+    },
+    {
+      "check": "no skip/xfail/weaken",
+      "status": "PASS"
+    }
+  ],
+  "dispositionCounts": {
+    "unknown_needs_review": 21
+  },
+  "historical21": [
+    {
+      "eventId": "fact:0d35048a54e2824b82c580ba",
+      "factId": "fact:0d35048a54e2824b82c580ba",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.beastmaster.scriptDamageByAbility.A0U7",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/0"
+    },
+    {
+      "eventId": "fact:10f606992a6510e9b46369cb",
+      "factId": "fact:10f606992a6510e9b46369cb",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.fumo.scriptDamageByAbility.A0ML",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/1"
+    },
+    {
+      "eventId": "fact:17a853328fec31d022091e0e",
+      "factId": "fact:17a853328fec31d022091e0e",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.beastmaster.scriptDamageByAbility.A0MW",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/2"
+    },
+    {
+      "eventId": "fact:1909e4a15c95a6848e0d9f21",
+      "factId": "fact:1909e4a15c95a6848e0d9f21",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.beastmaster.randomSkillPool",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/3"
+    },
+    {
+      "eventId": "fact:19aa565bee184c870c703783",
+      "factId": "fact:19aa565bee184c870c703783",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.beastmaster.scriptDamageByAbility.A0MK",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/4"
+    },
+    {
+      "eventId": "fact:4433e29f8f16e9ab622d4f0b",
+      "factId": "fact:4433e29f8f16e9ab622d4f0b",
+      "subject": {
+        "id": "skill:n00W:A06W",
+        "name": "雷霆一击"
+      },
+      "field": "skill.comparison.attack_type",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/5"
+    },
+    {
+      "eventId": "fact:477ecf9ffaf8552107636728",
+      "factId": "fact:477ecf9ffaf8552107636728",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.fumo.randomSkillPool",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/6"
+    },
+    {
+      "eventId": "fact:4c769a8fbeaebc547d3f0a43",
+      "factId": "fact:4c769a8fbeaebc547d3f0a43",
+      "subject": {
+        "id": "relation:72181e323b290ecbaec8f558",
+        "name": "船长 -> 雷霆一击"
+      },
+      "field": "ability.monster.scriptDamageEffects",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/7"
+    },
+    {
+      "eventId": "fact:82ccc6471d9060097e766953",
+      "factId": "fact:82ccc6471d9060097e766953",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.fumo.scriptDamageByAbility.A0U7",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/8"
+    },
+    {
+      "eventId": "fact:8af261d41fa78aee1f41259f",
+      "factId": "fact:8af261d41fa78aee1f41259f",
+      "subject": {
+        "id": "relation:5e088f80aaa508a3d22cca15",
+        "name": "船长 -> 雷霆一击"
+      },
+      "field": "ability.monster.scriptDamageEffects",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/9"
+    },
+    {
+      "eventId": "fact:a0fd7a3f9963b7ea3ed58c09",
+      "factId": "fact:a0fd7a3f9963b7ea3ed58c09",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.fumo.scriptDamageByAbility.A0MM",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/10"
+    },
+    {
+      "eventId": "fact:a235bd78f6341e5497fc211e",
+      "factId": "fact:a235bd78f6341e5497fc211e",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.fumo.additionalRandomSkillRolls",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/11"
+    },
+    {
+      "eventId": "fact:aab55f7928393212271dc022",
+      "factId": "fact:aab55f7928393212271dc022",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.beastmaster.scriptDamageByAbility.A0JN",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/12"
+    },
+    {
+      "eventId": "fact:b96c9d9e45e9c2d76a7efcfb",
+      "factId": "fact:b96c9d9e45e9c2d76a7efcfb",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.beastmaster.scriptDamageByAbility.A0MM",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/13"
+    },
+    {
+      "eventId": "fact:ca266d76a69527abb9f941d5",
+      "factId": "fact:ca266d76a69527abb9f941d5",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.beastmaster.scriptDamageByAbility.A0ML",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/14"
+    },
+    {
+      "eventId": "fact:d4b2d6711be9a9464b83c134",
+      "factId": "fact:d4b2d6711be9a9464b83c134",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.fumo.scriptDamageByAbility.A0R7",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/15"
+    },
+    {
+      "eventId": "fact:d88614b50055e451525ba263",
+      "factId": "fact:d88614b50055e451525ba263",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.fumo.scriptDamageByAbility.A0MW",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/16"
+    },
+    {
+      "eventId": "fact:d909696cc539256668b0c4ad",
+      "factId": "fact:d909696cc539256668b0c4ad",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.beastmaster.additionalRandomSkillRolls",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/17"
+    },
+    {
+      "eventId": "fact:e0dda2a02776f6163a4f96b4",
+      "factId": "fact:e0dda2a02776f6163a4f96b4",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.fumo.scriptDamageByAbility.A0JN",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/18"
+    },
+    {
+      "eventId": "fact:f249297c79ee7a63bd9a9c1b",
+      "factId": "fact:f249297c79ee7a63bd9a9c1b",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.fumo.scriptDamageByAbility.A0MK",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/19"
+    },
+    {
+      "eventId": "fact:fd60a0a2de73d7d40b492c26",
+      "factId": "fact:fd60a0a2de73d7d40b492c26",
+      "subject": {
+        "id": "repository:monsters",
+        "name": "monster repository"
+      },
+      "field": "captureRules.beastmaster.scriptDamageByAbility.A0R7",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical21/20"
+    }
+  ],
+  "historical2": [
+    {
+      "eventId": "fact:0d35048a54e2824b82c580ba",
+      "factId": "fact:0d35048a54e2824b82c580ba",
+      "field": "captureRules.beastmaster.scriptDamageByAbility.A0U7",
+      "reason": "旧 adapter 仅按中文含义/去除 rawCenter/改写 rawFormula 视作等价；原图绑定未获得严格双边证明，故必须保留 review。",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical2/0"
+    },
+    {
+      "eventId": "fact:1909e4a15c95a6848e0d9f21",
+      "factId": "fact:1909e4a15c95a6848e0d9f21",
+      "field": "captureRules.beastmaster.randomSkillPool",
+      "reason": "旧 adapter 仅按中文含义/去除 rawCenter/改写 rawFormula 视作等价；原图绑定未获得严格双边证明，故必须保留 review。",
+      "evidenceDetailsRef": "final-documents/historical-gold-review.json#historical2/1"
+    }
+  ],
+  "goldMigrationLedger": {
+    "schemaVersion": 1,
+    "semantics": "Evidence-reviewed expectations; legacySemanticChanges is not confirmed gameplay. Unknown/review stays visible and is never gameplay.",
+    "reviewReport": "docs/historical-gold-review.json",
+    "ruleIdentity": {
+      "identitySchemaVersion": 1,
+      "parserVersion": "52",
+      "parserBuildSha256": "c91350275ab64a69e9e646655a192a2b4a3927a52d2fc9069b6cdb823e7f26d3",
+      "parserConfigVersion": "4",
+      "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+      "factSchemaVersion": "1",
+      "factSchemaSha256": "2cd806e59125180c0dfd98c4f2d646bce133ca8644cf0c171d89eb855f2ca512",
+      "domainAdapterVersion": "phase1-1",
+      "adapterSha256": "f20e86897053b2a0907ffedbd59ea829e9cffb66d3ab6093827387d7d798dd1b",
+      "manualDecisionVersion": "source-scoped-1",
+      "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+      "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+    },
+    "knownGood": {
+      "pair": "V8.8.2 -> V9.0.1",
+      "metric": "legacySemanticChanges",
+      "expected": 726,
+      "autoMigrationAllowed": false
+    },
+    "candidate": {
+      "pair": "V9.0.1 -> V9.0.2",
+      "oldGold": {
+        "gameplaySemanticChanges": 75,
+        "projectionChanges": 9,
+        "provenanceChanges": 2,
+        "knowledgeEvents": 5
+      },
+      "expected": {
+        "gameplaySemanticChanges": 54,
+        "projectionChanges": 9,
+        "provenanceChanges": 2,
+        "knowledgeEvents": 26
+      },
+      "retainedLegacySemanticChanges": 88,
+      "migrations": [
+        {
+          "eventId": "fact:0d35048a54e2824b82c580ba",
+          "factId": "fact:0d35048a54e2824b82c580ba",
+          "field": "captureRules.beastmaster.scriptDamageByAbility.A0U7",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:10f606992a6510e9b46369cb",
+          "factId": "fact:10f606992a6510e9b46369cb",
+          "field": "captureRules.fumo.scriptDamageByAbility.A0ML",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:17a853328fec31d022091e0e",
+          "factId": "fact:17a853328fec31d022091e0e",
+          "field": "captureRules.beastmaster.scriptDamageByAbility.A0MW",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:1909e4a15c95a6848e0d9f21",
+          "factId": "fact:1909e4a15c95a6848e0d9f21",
+          "field": "captureRules.beastmaster.randomSkillPool",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:19aa565bee184c870c703783",
+          "factId": "fact:19aa565bee184c870c703783",
+          "field": "captureRules.beastmaster.scriptDamageByAbility.A0MK",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:4433e29f8f16e9ab622d4f0b",
+          "factId": "fact:4433e29f8f16e9ab622d4f0b",
+          "field": "skill.comparison.attack_type",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:477ecf9ffaf8552107636728",
+          "factId": "fact:477ecf9ffaf8552107636728",
+          "field": "captureRules.fumo.randomSkillPool",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:4c769a8fbeaebc547d3f0a43",
+          "factId": "fact:4c769a8fbeaebc547d3f0a43",
+          "field": "ability.monster.scriptDamageEffects",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:82ccc6471d9060097e766953",
+          "factId": "fact:82ccc6471d9060097e766953",
+          "field": "captureRules.fumo.scriptDamageByAbility.A0U7",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:8af261d41fa78aee1f41259f",
+          "factId": "fact:8af261d41fa78aee1f41259f",
+          "field": "ability.monster.scriptDamageEffects",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:a0fd7a3f9963b7ea3ed58c09",
+          "factId": "fact:a0fd7a3f9963b7ea3ed58c09",
+          "field": "captureRules.fumo.scriptDamageByAbility.A0MM",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:a235bd78f6341e5497fc211e",
+          "factId": "fact:a235bd78f6341e5497fc211e",
+          "field": "captureRules.fumo.additionalRandomSkillRolls",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:aab55f7928393212271dc022",
+          "factId": "fact:aab55f7928393212271dc022",
+          "field": "captureRules.beastmaster.scriptDamageByAbility.A0JN",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:b96c9d9e45e9c2d76a7efcfb",
+          "factId": "fact:b96c9d9e45e9c2d76a7efcfb",
+          "field": "captureRules.beastmaster.scriptDamageByAbility.A0MM",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:ca266d76a69527abb9f941d5",
+          "factId": "fact:ca266d76a69527abb9f941d5",
+          "field": "captureRules.beastmaster.scriptDamageByAbility.A0ML",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:d4b2d6711be9a9464b83c134",
+          "factId": "fact:d4b2d6711be9a9464b83c134",
+          "field": "captureRules.fumo.scriptDamageByAbility.A0R7",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:d88614b50055e451525ba263",
+          "factId": "fact:d88614b50055e451525ba263",
+          "field": "captureRules.fumo.scriptDamageByAbility.A0MW",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:d909696cc539256668b0c4ad",
+          "factId": "fact:d909696cc539256668b0c4ad",
+          "field": "captureRules.beastmaster.additionalRandomSkillRolls",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:e0dda2a02776f6163a4f96b4",
+          "factId": "fact:e0dda2a02776f6163a4f96b4",
+          "field": "captureRules.fumo.scriptDamageByAbility.A0JN",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:f249297c79ee7a63bd9a9c1b",
+          "factId": "fact:f249297c79ee7a63bd9a9c1b",
+          "field": "captureRules.fumo.scriptDamageByAbility.A0MK",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        },
+        {
+          "eventId": "fact:fd60a0a2de73d7d40b492c26",
+          "factId": "fact:fd60a0a2de73d7d40b492c26",
+          "field": "captureRules.beastmaster.scriptDamageByAbility.A0R7",
+          "oldChannel": "gameplay",
+          "newChannel": "knowledge/review",
+          "disposition": "unknown_needs_review",
+          "proof": {
+            "twoSidedSourceVerified": true,
+            "twoSidedEffectProven": false,
+            "unresolvedReasons": [
+              "multiple_or_missing_writes"
+            ]
+          },
+          "sourceSha256": {
+            "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+          },
+          "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+          "ruleIdentityRef": "ruleIdentity"
+        }
+      ]
+    },
+    "historicalDomain": {
+      "pair": "V8.7.9 -> V8.8.1",
+      "oldGold": {
+        "translated": 92,
+        "alreadyDisplayed": 91,
+        "supplemental": 1,
+        "uncertain": 1,
+        "unassigned": 0
+      },
+      "expected": {
+        "translated": 94,
+        "alreadyDisplayed": 91,
+        "supplemental": 3,
+        "uncertain": 3,
+        "unassigned": 0
+      },
+      "newReviewEvents": [
+        {
+          "eventId": "fact:0d35048a54e2824b82c580ba",
+          "field": "captureRules.beastmaster.scriptDamageByAbility.A0U7",
+          "disposition": "unknown_needs_review"
+        },
+        {
+          "eventId": "fact:1909e4a15c95a6848e0d9f21",
+          "field": "captureRules.beastmaster.randomSkillPool",
+          "disposition": "unknown_needs_review"
+        }
+      ],
+      "migrations": [
+        {
+          "eventId": "fact:0d35048a54e2824b82c580ba",
+          "field": "captureRules.beastmaster.scriptDamageByAbility.A0U7",
+          "oldChannel": "suppressed_as_unproven_equivalence",
+          "newChannel": "supplemental_needs_review",
+          "disposition": "unknown_needs_review",
+          "sourceSha256": {
+            "v879": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+            "v881": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c"
+          },
+          "proofRef": "docs/historical-gold-review.json#historical2/fact:0d35048a54e2824b82c580ba",
+          "ruleIdentityRef": "ruleIdentity",
+          "reason": "旧 adapter 仅按中文含义/去除 rawCenter/改写 rawFormula 视作等价；原图绑定未获得严格双边证明，故必须保留 review。"
+        },
+        {
+          "eventId": "fact:1909e4a15c95a6848e0d9f21",
+          "field": "captureRules.beastmaster.randomSkillPool",
+          "oldChannel": "suppressed_as_unproven_equivalence",
+          "newChannel": "supplemental_needs_review",
+          "disposition": "unknown_needs_review",
+          "sourceSha256": {
+            "v879": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+            "v881": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c"
+          },
+          "proofRef": "docs/historical-gold-review.json#historical2/fact:1909e4a15c95a6848e0d9f21",
+          "ruleIdentityRef": "ruleIdentity",
+          "reason": "旧 adapter 仅按中文含义/去除 rawCenter/改写 rawFormula 视作等价；原图绑定未获得严格双边证明，故必须保留 review。"
+        }
+      ]
+    }
+  },
+  "whyOld75WasIncorrect": "21 raw script-reference changes previously passed a top-level object/array comparison without two-sided operand binding proof. All 21 events remain reviewable; Chinese wording, source position and alpha-renaming alone do not prove equivalence or gameplay difference.",
+  "knowledgeVsGameplay": "726/88/21 are legacy comparison metrics, not confirmed gameplay counts. Candidate confirmed gameplay 54; review/knowledge 26 includes 21 unresolved events. Canonical stored knowledgeState and a two-sided runtime effect proof are separate contracts.",
+  "tests": {
+    "python": {
+      "pass": 531,
+      "total": 531,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suiteFiles": 51
+    },
+    "typescript": {
+      "pass": 548,
+      "total": 548,
+      "failures": 0,
+      "pending": 0
+    },
+    "build": "PASS"
+  },
+  "failureClosure": {
+    "threeManualDecisionTests": "Exact reviewed source SHA is the sole scope. Unreviewed source retains pending_scope_verification/applied=false; fingerprint/version cannot extend scope. Tests preserve all original fields and verify positive exact-SHA application.",
+    "tsGoldTest": "2 original-W3X-backed unknown binding events are retained as supplemental needs_review. Counts follow the migration fixture and exact event IDs, with uncertain/runtimeEffectState unknown assertions.",
+    "fullPythonAdditionalFailures": "Full discovery exposed 4 obsolete motion tests and sandbox CScript initialization denial. Theme files were removed in 2ac60a7; current import graph and existing token use proved missing shared defaults. Added generic defaults and final reduced/off/OS guards; revised contract checks actual imports, token resolution and live settings. Native isolated renderer checks normal mode plus all three themes/portals. Launcher passed outside sandbox; full final suite runs there without application launch.",
+    "deeperInverseFailure": "Strict inverse audit exposed 3 unpaired static observations classified asymmetrically plus cross-map Phase 1 knowledge recovery dropped by A3. Added unknown_observation_removed (observation only, not gameplay deletion) for stable unmatched complete readable sources; partial/dynamic/candidate cases remain ambiguous. Forwarded Phase 1 KNOWLEDGE_GAIN symmetrically. Added 2 synthetic regression tests, refreshed schema/adapter hashes, reparsed only 3 isolated samples and rebuilt frozen Parser."
+  },
+  "comparison": {
+    "status": "PASS",
+    "issues": [],
+    "results": [
+      {
+        "key": "candidate",
+        "seconds": 12.7760775,
+        "workerSeconds": 13.085498,
+        "reverseSeconds": 9.521878699999997,
+        "workerEqual": true,
+        "repeatEqual": true,
+        "symmetry": [],
+        "duplicates": [
+          {
+            "duplicateCounts": {
+              "tower": 0,
+              "classified": 0,
+              "monster": 0,
+              "commonFact": 0,
+              "supplement": 0
+            },
+            "missingIdentity": 0
+          },
+          {
+            "duplicateCounts": {
+              "tower": 0,
+              "classified": 0,
+              "monster": 0,
+              "commonFact": 0,
+              "supplement": 0
+            },
+            "missingIdentity": 0
+          }
+        ],
+        "unknownIdentitySymmetric": true,
+        "mechanicSymmetric": true,
+        "common": {
+          "legacySemanticChanges": 88,
+          "gameplaySemanticChanges": 54,
+          "projectionChanges": 9,
+          "provenanceChanges": 2,
+          "knowledgeEvents": 26,
+          "comparableFacts": 273571,
+          "added": 4,
+          "removed": 2,
+          "modified": 487,
+          "uncertain": 31,
+          "rawChanges": 396,
+          "semanticChanges": 88,
+          "structureChanges": 0,
+          "changedArtifacts": 9,
+          "unresolvedArtifacts": 0
+        },
+        "unknown": {
+          "total": 8813,
+          "byType": {
+            "unknown_mechanic_added": 0,
+            "unknown_observation_removed": 0,
+            "unknown_mechanic_change": 4040,
+            "coverage_regression": 4,
+            "knowledge_gain": 0,
+            "source_unavailable": 0,
+            "provenance_change": 261,
+            "technical_change": 0,
+            "identity_ambiguous": 4508
+          },
+          "gameplayChanges": 0
+        },
+        "mechanic": {
+          "mechanicChanges": 44,
+          "knowledgeGains": 907,
+          "coverageRegressions": 905,
+          "unknownDirections": 2908,
+          "newlyDiscoveredGameplayChanges": 0
+        },
+        "fingerprint": "27215357c843db6c0a00da92683e0a36a2c6ce50ed4f6721eb8fa6b4a4982b04"
+      },
+      {
+        "key": "fresh",
+        "seconds": 10.9975786,
+        "workerSeconds": 11.832001799999999,
+        "reverseSeconds": 8.936472699999998,
+        "workerEqual": true,
+        "repeatEqual": true,
+        "symmetry": [],
+        "duplicates": [
+          {
+            "duplicateCounts": {
+              "tower": 0,
+              "classified": 0,
+              "monster": 0,
+              "commonFact": 0,
+              "supplement": 0
+            },
+            "missingIdentity": 0
+          },
+          {
+            "duplicateCounts": {
+              "tower": 0,
+              "classified": 0,
+              "monster": 0,
+              "commonFact": 0,
+              "supplement": 0
+            },
+            "missingIdentity": 0
+          }
+        ],
+        "unknownIdentitySymmetric": true,
+        "mechanicSymmetric": true,
+        "common": {
+          "legacySemanticChanges": 21,
+          "gameplaySemanticChanges": 0,
+          "projectionChanges": 0,
+          "provenanceChanges": 0,
+          "knowledgeEvents": 22,
+          "comparableFacts": 273569,
+          "added": 0,
+          "removed": 0,
+          "modified": 120,
+          "uncertain": 21,
+          "rawChanges": 96,
+          "semanticChanges": 21,
+          "structureChanges": 0,
+          "changedArtifacts": 3,
+          "unresolvedArtifacts": 0
+        },
+        "unknown": {
+          "total": 6874,
+          "byType": {
+            "unknown_mechanic_added": 0,
+            "unknown_observation_removed": 3,
+            "unknown_mechanic_change": 4497,
+            "coverage_regression": 0,
+            "knowledge_gain": 0,
+            "source_unavailable": 0,
+            "provenance_change": 1677,
+            "technical_change": 96,
+            "identity_ambiguous": 601
+          },
+          "gameplayChanges": 0
+        },
+        "mechanic": {
+          "mechanicChanges": 23,
+          "knowledgeGains": 862,
+          "coverageRegressions": 862,
+          "unknownDirections": 2218,
+          "newlyDiscoveredGameplayChanges": 0
+        },
+        "fingerprint": "14af2df0cdd87c2dbdff3f0bba301329e3d5df0b68b2565daaba64a5c90b82d8"
+      },
+      {
+        "key": "known-good",
+        "seconds": 6.149338999999992,
+        "workerSeconds": 5.526352599999998,
+        "reverseSeconds": 3.6602216000000043,
+        "workerEqual": true,
+        "repeatEqual": true,
+        "symmetry": [],
+        "duplicates": [
+          {
+            "duplicateCounts": {
+              "tower": 0,
+              "classified": 0,
+              "monster": 0,
+              "commonFact": 0,
+              "supplement": 0
+            },
+            "missingIdentity": 0
+          },
+          {
+            "duplicateCounts": {
+              "tower": 0,
+              "classified": 0,
+              "monster": 0,
+              "commonFact": 0,
+              "supplement": 0
+            },
+            "missingIdentity": 0
+          }
+        ],
+        "unknownIdentitySymmetric": true,
+        "mechanicSymmetric": true,
+        "common": {
+          "legacySemanticChanges": 726,
+          "gameplaySemanticChanges": 56,
+          "projectionChanges": 0,
+          "provenanceChanges": 2,
+          "knowledgeEvents": 671,
+          "comparableFacts": 263507,
+          "added": 3788,
+          "removed": 2,
+          "modified": 401,
+          "uncertain": 3812,
+          "rawChanges": 3439,
+          "semanticChanges": 726,
+          "structureChanges": 110,
+          "changedArtifacts": 25,
+          "unresolvedArtifacts": 0
+        },
+        "fingerprint": "8bcb7f5f00d8d74cbc0b4a581aef11ed67a0d10f800bae6ce144e9f217b75cef"
+      }
+    ],
+    "mode": "direct-worker-reverse-repeat",
+    "registeredMapCount": 18,
+    "peakRssBytes": 4365660160
+  },
+  "cacheNewProcess": {
+    "status": "PASS",
+    "issues": [],
+    "results": [
+      {
+        "key": "candidate",
+        "seconds": 12.9861145,
+        "workerSeconds": 17.958955000000003,
+        "workerEqual": true,
+        "newProcessEqual": true,
+        "fingerprint": "27215357c843db6c0a00da92683e0a36a2c6ce50ed4f6721eb8fa6b4a4982b04"
+      },
+      {
+        "key": "fresh",
+        "seconds": 19.953304200000005,
+        "workerSeconds": 20.98525370000001,
+        "workerEqual": true,
+        "newProcessEqual": true,
+        "fingerprint": "14af2df0cdd87c2dbdff3f0bba301329e3d5df0b68b2565daaba64a5c90b82d8"
+      },
+      {
+        "key": "known-good",
+        "seconds": 11.808234199999992,
+        "workerSeconds": 10.174043099999995,
+        "workerEqual": true,
+        "newProcessEqual": true,
+        "fingerprint": "8bcb7f5f00d8d74cbc0b4a581aef11ed67a0d10f800bae6ce144e9f217b75cef"
+      }
+    ],
+    "mode": "new-process-after-parser-cache",
+    "ruleIdentity": {
+      "identitySchemaVersion": 1,
+      "parserVersion": "52",
+      "parserBuildSha256": "c91350275ab64a69e9e646655a192a2b4a3927a52d2fc9069b6cdb823e7f26d3",
+      "parserConfigVersion": "4",
+      "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+      "factSchemaVersion": "1",
+      "factSchemaSha256": "2cd806e59125180c0dfd98c4f2d646bce133ca8644cf0c171d89eb855f2ca512",
+      "domainAdapterVersion": "phase1-1",
+      "adapterSha256": "f20e86897053b2a0907ffedbd59ea829e9cffb66d3ab6093827387d7d798dd1b",
+      "manualDecisionVersion": "source-scoped-1",
+      "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+      "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+    },
+    "registeredMapCount": 18,
+    "peakRssBytes": 4359290880
+  },
+  "fullInverse": {
+    "status": "PASS",
+    "pairs": [
+      {
+        "pair": "candidate",
+        "buckets": [
+          {
+            "bucket": "changes",
+            "count": 77,
+            "symmetric": true
+          },
+          {
+            "bucket": "rawChanges",
+            "count": 396,
+            "symmetric": true
+          },
+          {
+            "bucket": "projections",
+            "count": 9,
+            "symmetric": true
+          },
+          {
+            "bucket": "provenanceChanges",
+            "count": 2,
+            "symmetric": true
+          },
+          {
+            "bucket": "knowledgeEvents",
+            "count": 26,
+            "symmetric": true,
+            "unmatchedForward": [],
+            "unmatchedReverse": []
+          },
+          {
+            "bucket": "unknownEvents",
+            "count": 8813,
+            "symmetric": true,
+            "unmatchedForward": [],
+            "unmatchedReverse": []
+          }
+        ]
+      },
+      {
+        "pair": "fresh",
+        "buckets": [
+          {
+            "bucket": "changes",
+            "count": 21,
+            "symmetric": true
+          },
+          {
+            "bucket": "rawChanges",
+            "count": 96,
+            "symmetric": true
+          },
+          {
+            "bucket": "projections",
+            "count": 0,
+            "symmetric": true
+          },
+          {
+            "bucket": "provenanceChanges",
+            "count": 0,
+            "symmetric": true
+          },
+          {
+            "bucket": "knowledgeEvents",
+            "count": 22,
+            "symmetric": true,
+            "unmatchedForward": [],
+            "unmatchedReverse": []
+          },
+          {
+            "bucket": "unknownEvents",
+            "count": 6874,
+            "symmetric": true,
+            "unmatchedForward": [],
+            "unmatchedReverse": []
+          }
+        ]
+      },
+      {
+        "pair": "known-good",
+        "buckets": [
+          {
+            "bucket": "changes",
+            "count": 724,
+            "symmetric": true
+          },
+          {
+            "bucket": "rawChanges",
+            "count": 3439,
+            "symmetric": true
+          },
+          {
+            "bucket": "projections",
+            "count": 0,
+            "symmetric": true
+          },
+          {
+            "bucket": "provenanceChanges",
+            "count": 2,
+            "symmetric": true
+          },
+          {
+            "bucket": "knowledgeEvents",
+            "count": 671,
+            "symmetric": true,
+            "unmatchedForward": [],
+            "unmatchedReverse": []
+          }
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "sample": "v901",
+      "sourceSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "snapshotIdentityCurrent": true,
+      "validation": {
+        "valid": true,
+        "issues": [],
+        "evidenceCount": 1864,
+        "processingRecordCount": 605,
+        "memberCount": 1719
+      },
+      "archiveMemberReadStatus": {
+        "read_ok_empty": 36,
+        "read_ok": 67
+      },
+      "sourceFailures": 0,
+      "processingFailures": 0,
+      "outcomeUnobserved": 11
+    },
+    {
+      "sample": "v902",
+      "sourceSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "snapshotIdentityCurrent": true,
+      "validation": {
+        "valid": true,
+        "issues": [],
+        "evidenceCount": 1864,
+        "processingRecordCount": 605,
+        "memberCount": 1719
+      },
+      "archiveMemberReadStatus": {
+        "read_ok_empty": 36,
+        "read_ok": 67
+      },
+      "sourceFailures": 0,
+      "processingFailures": 0,
+      "outcomeUnobserved": 11
+    },
+    {
+      "sample": "v903",
+      "sourceSha256": "a08f17b630867d635ed382401246c9640b7fffa8dc43d107777096cfbcf26182",
+      "snapshotIdentityCurrent": true,
+      "validation": {
+        "valid": true,
+        "issues": [],
+        "evidenceCount": 1864,
+        "processingRecordCount": 605,
+        "memberCount": 1719
+      },
+      "archiveMemberReadStatus": {
+        "read_ok_empty": 36,
+        "read_ok": 67
+      },
+      "sourceFailures": 0,
+      "processingFailures": 0,
+      "outcomeUnobserved": 11
+    }
+  ],
+  "identity": {
+    "identitySchemaVersion": 1,
+    "parserVersion": "52",
+    "parserBuildSha256": "c91350275ab64a69e9e646655a192a2b4a3927a52d2fc9069b6cdb823e7f26d3",
+    "parserConfigVersion": "4",
+    "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+    "factSchemaVersion": "1",
+    "factSchemaSha256": "2cd806e59125180c0dfd98c4f2d646bce133ca8644cf0c171d89eb855f2ca512",
+    "domainAdapterVersion": "phase1-1",
+    "adapterSha256": "f20e86897053b2a0907ffedbd59ea829e9cffb66d3ab6093827387d7d798dd1b",
+    "manualDecisionVersion": "source-scoped-1",
+    "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+    "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+  },
+  "frozenParser": {
+    "status": "PASS",
+    "seconds": 226.61415750000742,
+    "exitCode": 0,
+    "parserExecutableSha256": "b6a67281f5c9781be76f873e6e81e3a22bcd92aee0442bdd8058d4c7cc2e9407",
+    "snapshotIdentityCurrent": true,
+    "rules": {
+      "identitySchemaVersion": 1,
+      "parserVersion": "52",
+      "parserBuildSha256": "c91350275ab64a69e9e646655a192a2b4a3927a52d2fc9069b6cdb823e7f26d3",
+      "parserConfigVersion": "4",
+      "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+      "factSchemaVersion": "1",
+      "factSchemaSha256": "2cd806e59125180c0dfd98c4f2d646bce133ca8644cf0c171d89eb855f2ca512",
+      "domainAdapterVersion": "phase1-1",
+      "adapterSha256": "f20e86897053b2a0907ffedbd59ea829e9cffb66d3ab6093827387d7d798dd1b",
+      "manualDecisionVersion": "source-scoped-1",
+      "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+      "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+    },
+    "ledger": {
+      "valid": true,
+      "issues": [],
+      "evidenceCount": 1864,
+      "processingRecordCount": 605,
+      "memberCount": 1719
+    },
+    "sourceSha256": "a08f17b630867d635ed382401246c9640b7fffa8dc43d107777096cfbcf26182",
+    "semanticProofCount": 21,
+    "members": {
+      "read_ok_empty": 36,
+      "read_ok": 67
+    },
+    "processing": {
+      "started": 211,
+      "success": 254,
+      "not_attempted": 129,
+      "outcome_unobserved": 11
+    },
+    "logicalArtifactBytes": 1492760496,
+    "semanticProofOverhead": {
+      "scopeWriteIndexSeconds": 1.670070799998939,
+      "operandProofSeconds": 0.025753900001291186,
+      "cacheEntries": 36,
+      "sourceScans": 1,
+      "note": "isolated replay measurement, not a controlled full-parser speed comparison"
+    }
+  },
+  "backupRestore": {
+    "status": "PASS",
+    "seconds": 170.864774200003,
+    "snapshotId": "historical-gold-frozen-final-20261003",
+    "filesVerified": 5375,
+    "logicalBytes": 1492772074,
+    "verification": {
+      "snapshotId": "historical-gold-frozen-final-20261003",
+      "filesVerified": 5375,
+      "objectsVerified": 5116,
+      "cacheHits": 5375,
+      "directoriesVerified": 49,
+      "logicalBytes": 1492772074,
+      "bytesRead": 0,
+      "logicalBytesVerified": 1492772074,
+      "valid": true
+    },
+    "restore": {
+      "snapshotId": "historical-gold-frozen-final-20261003",
+      "restoredTo": ".packaging/work/managed/hr-20261003/data/r",
+      "fileCount": 5375,
+      "logicalBytes": 1492772074
+    },
+    "ledger": {
+      "valid": true,
+      "issues": [],
+      "evidenceCount": 1864,
+      "processingRecordCount": 605,
+      "memberCount": 1719
+    },
+    "everyFileShaVerified": true,
+    "commonGraphAndSemanticProofEqual": true,
+    "snapshotIdentityCurrent": true,
+    "restoreWorkspaceRetirement": {
+      "workspaceId": "hr-20261003",
+      "state": "succeeded",
+      "removed": true,
+      "milestone": null,
+      "snapshot": null
+    }
+  },
+  "motionRuntimeSmoke": {
+    "status": "PASS",
+    "observations": [
+      {
+        "theme": "minimal",
+        "mode": "standard",
+        "token": "cubic-bezier(.2, 0, 0, 1)",
+        "controls": [
+          {
+            "id": "control",
+            "animation": "probe",
+            "transition": "opacity"
+          },
+          {
+            "id": "portal",
+            "animation": "probe",
+            "transition": "opacity"
+          }
+        ]
+      },
+      {
+        "theme": "minimal",
+        "mode": "reduced",
+        "token": "cubic-bezier(.2, 0, 0, 1)",
+        "controls": [
+          {
+            "id": "control",
+            "animation": "none",
+            "transition": "none"
+          },
+          {
+            "id": "portal",
+            "animation": "none",
+            "transition": "none"
+          }
+        ]
+      },
+      {
+        "theme": "minimal",
+        "mode": "off",
+        "token": "cubic-bezier(.2, 0, 0, 1)",
+        "controls": [
+          {
+            "id": "control",
+            "animation": "none",
+            "transition": "none"
+          },
+          {
+            "id": "portal",
+            "animation": "none",
+            "transition": "none"
+          }
+        ]
+      },
+      {
+        "theme": "technology",
+        "mode": "standard",
+        "token": "cubic-bezier(.2, 0, 0, 1)",
+        "controls": [
+          {
+            "id": "control",
+            "animation": "probe",
+            "transition": "opacity"
+          },
+          {
+            "id": "portal",
+            "animation": "probe",
+            "transition": "opacity"
+          }
+        ]
+      },
+      {
+        "theme": "technology",
+        "mode": "reduced",
+        "token": "cubic-bezier(.2, 0, 0, 1)",
+        "controls": [
+          {
+            "id": "control",
+            "animation": "none",
+            "transition": "none"
+          },
+          {
+            "id": "portal",
+            "animation": "none",
+            "transition": "none"
+          }
+        ]
+      },
+      {
+        "theme": "technology",
+        "mode": "off",
+        "token": "cubic-bezier(.2, 0, 0, 1)",
+        "controls": [
+          {
+            "id": "control",
+            "animation": "none",
+            "transition": "none"
+          },
+          {
+            "id": "portal",
+            "animation": "none",
+            "transition": "none"
+          }
+        ]
+      },
+      {
+        "theme": "anime",
+        "mode": "standard",
+        "token": "cubic-bezier(.2, 0, 0, 1)",
+        "controls": [
+          {
+            "id": "control",
+            "animation": "probe",
+            "transition": "opacity"
+          },
+          {
+            "id": "portal",
+            "animation": "probe",
+            "transition": "opacity"
+          }
+        ]
+      },
+      {
+        "theme": "anime",
+        "mode": "reduced",
+        "token": "cubic-bezier(.2, 0, 0, 1)",
+        "controls": [
+          {
+            "id": "control",
+            "animation": "none",
+            "transition": "none"
+          },
+          {
+            "id": "portal",
+            "animation": "none",
+            "transition": "none"
+          }
+        ]
+      },
+      {
+        "theme": "anime",
+        "mode": "off",
+        "token": "cubic-bezier(.2, 0, 0, 1)",
+        "controls": [
+          {
+            "id": "control",
+            "animation": "none",
+            "transition": "none"
+          },
+          {
+            "id": "portal",
+            "animation": "none",
+            "transition": "none"
+          }
+        ]
+      }
+    ],
+    "osReduced": [
+      {
+        "id": "control",
+        "animation": "none",
+        "transition": "none"
+      },
+      {
+        "id": "portal",
+        "animation": "none",
+        "transition": "none"
+      }
+    ],
+    "formalAppLoaded": false
+  },
+  "performance": {
+    "frozenV903FullParseSeconds": 226.61415750000742,
+    "semanticProofOverhead": {
+      "scopeWriteIndexSeconds": 1.670070799998939,
+      "operandProofSeconds": 0.025753900001291186,
+      "cacheEntries": 36,
+      "sourceScans": 1,
+      "note": "isolated replay measurement, not a controlled full-parser speed comparison"
+    },
+    "storage": [
+      {
+        "sample": "v901",
+        "activeArtifactBytes": 535185942,
+        "retainedArtifactAndAttemptHistoryBytes": 1013939836,
+        "note": "Active source/graph/latest processing bytes separated from retained immutable earlier attempts; backup logical bytes include history."
+      },
+      {
+        "sample": "v902",
+        "activeArtifactBytes": 535084437,
+        "retainedArtifactAndAttemptHistoryBytes": 1013839907,
+        "note": "Active source/graph/latest processing bytes separated from retained immutable earlier attempts; backup logical bytes include history."
+      },
+      {
+        "sample": "v903",
+        "activeArtifactBytes": 535147853,
+        "retainedArtifactAndAttemptHistoryBytes": 1492772074,
+        "note": "Active source/graph/latest processing bytes separated from retained immutable earlier attempts; backup logical bytes include history."
+      }
+    ],
+    "parserCache": [
+      {
+        "sample": "v901",
+        "seconds": 11.842851900000824,
+        "cacheHit": true,
+        "factMechanicAndProofBytesUnchanged": true,
+        "ledger": {
+          "valid": true,
+          "issues": [],
+          "evidenceCount": 1864,
+          "processingRecordCount": 605,
+          "memberCount": 1719
+        }
+      },
+      {
+        "sample": "v902",
+        "seconds": 12.105288099992322,
+        "cacheHit": true,
+        "factMechanicAndProofBytesUnchanged": true,
+        "ledger": {
+          "valid": true,
+          "issues": [],
+          "evidenceCount": 1864,
+          "processingRecordCount": 605,
+          "memberCount": 1719
+        }
+      },
+      {
+        "sample": "v903",
+        "seconds": 12.456220799998846,
+        "cacheHit": true,
+        "factMechanicAndProofBytesUnchanged": true,
+        "ledger": {
+          "valid": true,
+          "issues": [],
+          "evidenceCount": 1864,
+          "processingRecordCount": 605,
+          "memberCount": 1719
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "key": "candidate",
+        "seconds": 12.7760775,
+        "workerSeconds": 13.085498,
+        "reverseSeconds": 9.521878699999997
+      },
+      {
+        "key": "fresh",
+        "seconds": 10.9975786,
+        "workerSeconds": 11.832001799999999,
+        "reverseSeconds": 8.936472699999998
+      },
+      {
+        "key": "known-good",
+        "seconds": 6.149338999999992,
+        "workerSeconds": 5.526352599999998,
+        "reverseSeconds": 3.6602216000000043
+      }
+    ],
+    "sourceReview": {
+      "historical21": {
+        "unknown_needs_review": 21
+      },
+      "historical2": [
+        {
+          "eventId": "fact:0d35048a54e2824b82c580ba",
+          "field": "captureRules.beastmaster.scriptDamageByAbility.A0U7",
+          "disposition": "unknown_needs_review"
+        },
+        {
+          "eventId": "fact:1909e4a15c95a6848e0d9f21",
+          "field": "captureRules.beastmaster.randomSkillPool",
+          "disposition": "unknown_needs_review"
+        }
+      ],
+      "sourceSha256": {
+        "v901": {
+          "map": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "rawJass": "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb"
+        },
+        "v902": {
+          "map": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+          "rawJass": "45da7e3836e9d07a494dee60aaa753b0be2a70497ae98356e83e9f7c714bdd30"
+        },
+        "v879": {
+          "map": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+          "rawJass": "be449a4603fb9116d7f864a6bc18e37a87221e6493497161dd83f347d8ef3974"
+        },
+        "v881": {
+          "map": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+          "rawJass": "a067bf391b212f9f2e246a5c49713b2f26e1b3e82f7ec047419cc95434ba4624"
+        }
+      },
+      "seconds": 36.211273600012646,
+      "indexPolicy": "one symbol/write/call/branch index per source; cached proof; static reachability only"
+    },
+    "comparisonPeakRssBytes": 4365660160,
+    "note": "Concurrent bounded validation on this host; timings are not a controlled speedup comparison. The source reviewer is an offline index, not a production per-event map scan."
+  },
+  "protectedData": {
+    "unchanged": 44,
+    "total": 44,
+    "files": [
+      {
+        "path": "app_data/maps/fa24c4f3-aa5a-4225-bf0b-c194995732cf/source/qcloud_20192932.w3x",
+        "sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/f8db1bb5-a01e-40f2-8011-caa3d08c56d4/source/qcloud_20192538.w3x",
+        "sha256": "ccdf4cfb58c384fbe85097f1618adabd5181daac6e8ad50c70b36c4f6e9ea286",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/f7e1a768-b1c3-4223-aee6-56e1a5bf92b8/source/qcloud_20193602.w3x",
+        "sha256": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/f209a262-4f72-4c9b-b7f4-75af2a9c8036/source/qcloud_20193610.w3x",
+        "sha256": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/d29d68a2-4248-4041-8c66-6a906e6b343f/source/qcloud_20190293.w3x",
+        "sha256": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/c302b47d-5734-4c55-997c-06a7efd5d3f9/source/qcloud_20192821.w3x",
+        "sha256": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/b47f4674-19ce-44df-9579-f77b41bcd284/source/qcloud_20174595.w3x",
+        "sha256": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/b01e5ffc-31bb-4574-aea1-57d2776b2275/source/qcloud_20191837.w3x",
+        "sha256": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/a8b28dcf-8d49-4986-bc8d-5fb002209a40/source/qcloud_20176138.w3x",
+        "sha256": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/847a516b-74db-4e06-aa1b-33840baf5ba7/source/qcloud_20186736.w3x",
+        "sha256": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/819987a4-bede-4d98-b56d-75c2f149c7f0/source/qcloud_20193660.w3x",
+        "sha256": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/7961faf2-4336-4922-8a3f-540e8a8e1e68/source/qcloud_20195402.w3x",
+        "sha256": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/5c1106ee-7347-4d6e-9039-4995922bea10/source/qcloud_20188313.w3x",
+        "sha256": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/5af54bd3-b387-4ed6-982d-5cc1d3e5d355/source/qcloud_20193720.w3x",
+        "sha256": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/4b71b5ae-da9d-40d9-90ce-9452ca29eb35/source/qcloud_20192511.w3x",
+        "sha256": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/44034ea2-1d28-4bf0-9da3-549072827188/source/qcloud_20191880.w3x",
+        "sha256": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/34705375-2984-4b48-a679-6a3158532461/source/qcloud_20196412.w3x",
+        "sha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/maps/017fa366-23ee-4d51-9cfd-d238667d3cf1/source/qcloud_20195651.w3x",
+        "sha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/backups/green-circle-before-growth-reclassification-2026-07-23T02-31-42-725.db",
+        "sha256": "dc487bbc447e39307a365678be67dd16f3abd206aeeabcc3c7c12e6bf902504f",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/backups/green-circle-before-hero-interval-resync-2026-08-01T22-51-12.db",
+        "sha256": "9006027d2b1d200f9f807f7704089e7ba29f338760e57f7dbbc887aa67c2e0a4",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/backups/green-circle-before-map-version-backfill-2026-07-19T01-21-56-327.db",
+        "sha256": "3df6eddfe5969017118505c33912023d446509beda08647c6b1153a428b69ebb",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/backups/green-circle-before-map-version-backfill-2026-07-19T01-22-58-746.db",
+        "sha256": "3df6eddfe5969017118505c33912023d446509beda08647c6b1153a428b69ebb",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/backups/green-circle-before-schema-v8-2026-08-01T19-11-40-866Z.db",
+        "sha256": "ceb71762876c84ecd6f256ca84376d2905dfd575f0a86e274cfbb9fcc1a3c677",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/backups/green-circle-before-tower-catalog-sync-2026-07-18T17-52-25-982Z.db",
+        "sha256": "0ce5b93a81aff3b48981ef741efde508f29927d01a2ca42a5bc9c8cc4af3cc33",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/backups/green-circle-first-acceptance-20260717-011500.db",
+        "sha256": "605cff06b534491ec84596b34fb476c0ba808baa032579adbc3e47dc8c92cfa3",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/database/green-circle.db",
+        "sha256": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+        "unchanged": true
+      },
+      {
+        "path": "app_data/backups/.full-backup-2026-07-22T18-30-44-986Z.partial/green-circle.db",
+        "sha256": "3d7f57eb56e3e00bc9fe415df0ee76f5ec7b2eca1cf126d5e389fd4f6d022ac6",
+        "unchanged": true
+      },
+      {
+        "path": "maps_inbox/qcloud_20191880.w3x",
+        "sha256": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20188313.w3x",
+        "sha256": "55fb48ce7e373b435e776c779cd8747acd9164d93661bedf7fcbade35613a793",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20191837.w3x",
+        "sha256": "1627da90fa78905ba7e034215e504b8c7b1738bf19f5267b9f29b1cbd366c03e",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20176138.w3x",
+        "sha256": "8e859f621677b1303d03574d64d87109a8741c787b659c03325d4e38579a9d3a",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20174595.w3x",
+        "sha256": "4b4d4d9d22659b670e39656beb99ea7567e8ff492fd29a9aa51010db55bef109",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20192821.w3x",
+        "sha256": "40a9f1f9cf2d2b64260ae825425032763bcbd1fd75d0d16b296a29fff284bc05",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20192932.w3x",
+        "sha256": "1d860d71751dd45d0d84b38c09368c963a7e7cf3c3dfb0d18f4242f7ac73e1c1",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20186736.w3x",
+        "sha256": "fa5bebccae7dd0bb587bb6beb00129201c8cae023441263bfa00616f91c4a0d9",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20190293.w3x",
+        "sha256": "4380fdcb2e03d48a7259fc59e293fb36b120c7f65471ebaa94445674a9d24a43",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20193602.w3x",
+        "sha256": "107d803fae60a78c9510f824d3bdbc0159f34fd4f4481630056a51e8cf77130e",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20193610.w3x",
+        "sha256": "60a2b40c90e0e2e4aa314f9b796802bbad90842302462ba0bf9ba23e872de5d8",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20193660.w3x",
+        "sha256": "e9beb8394a000a68d256529416fc0bf44c6ed849ee949445a4ef7a6fadff240e",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20193720.w3x",
+        "sha256": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20195402.w3x",
+        "sha256": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20195651.w3x",
+        "sha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20196412.w3x",
+        "sha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "unchanged": true
+      },
+      {
+        "path": "external-protected/qcloud_20197228.w3x",
+        "sha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+        "unchanged": true
+      }
+    ],
+    "candidateOriginalUnchanged": true,
+    "freshOriginalUnchanged": true,
+    "registeredMaps": 18,
+    "candidateOrFreshRegistered": false
+  },
+  "git": {
+    "head": "06e1b34f5f3baf473ecc3beeaf9285f375078b33",
+    "expectedHead": "06e1b34f5f3baf473ecc3beeaf9285f375078b33",
+    "stagedEmpty": true,
+    "deletedTrackedFiles": [],
+    "committed": false,
+    "pushed": false
+  },
+  "modifiedFilesThisClosure": [
+    "config/historical-comparison-gold.json",
+    "config/snapshot-rule-identity.json",
+    "docs/fresh-map-post-phase3-repair.json",
+    "docs/fresh-map-post-phase3-repair.md",
+    "docs/historical-gold-review.json",
+    "docs/historical-gold-review.md",
+    "scripts/analysis/historical-gold-archive-closeout.py",
+    "scripts/analysis/historical-gold-backup-validation.py",
+    "scripts/analysis/historical-gold-closeout-report.py",
+    "scripts/analysis/historical-gold-evidence-review.py",
+    "scripts/analysis/historical-gold-final-regression.ts",
+    "scripts/analysis/historical-gold-inverse-audit.py",
+    "scripts/analysis/historical-gold-motion-smoke.cjs",
+    "scripts/analysis/historical-gold-runtime-validation.py",
+    "scripts/analysis/historical-gold-workspace.py",
+    "scripts/analysis/validate-phase3.ts",
+    "src/app/styles.css",
+    "src/app/styles/motion-accessibility.css",
+    "src/modules/comparison/components/DataCoveragePanel.tsx",
+    "src/modules/comparison/components/__tests__/DataCoveragePanel.test.tsx",
+    "src/modules/comparison/services/__tests__/data-coverage-comparison-service.test.ts",
+    "src/modules/comparison/services/__tests__/real-map-comparison-entry.test.ts",
+    "src/modules/comparison/services/data-coverage-comparison-service.ts",
+    "src/shared/types/data-coverage.ts",
+    "tests/test_interaction_motion_system.py",
+    "tests/test_skill_mechanisms.py"
+  ],
+  "evidenceSnapshot": "historical-gold-review-final-20261003",
+  "evidenceFiles": {
+    "45da7e3836e9d07a494dee60aaa753b0be2a70497ae98356e83e9f7c714bdd30-scope-index.json": {
+      "sha256": "6714d341b4f0d932ec845a1c84d980c738d9aa09d42cd99439ff00d0cc36b7bc",
+      "bytes": 31823220
+    },
+    "a067bf391b212f9f2e246a5c49713b2f26e1b3e82f7ec047419cc95434ba4624-scope-index.json": {
+      "sha256": "1d3c37eccd1520d586142d0dab8a9ec14ddbc24ddc566d9a9d51d4da0ed45834",
+      "bytes": 39443408
+    },
+    "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb-scope-index.json": {
+      "sha256": "00bea8ef9513120025411cb785f67aedc59408490c5c60fff0511ea21988053d",
+      "bytes": 31755705
+    },
+    "be449a4603fb9116d7f864a6bc18e37a87221e6493497161dd83f347d8ef3974-scope-index.json": {
+      "sha256": "ac7e76226843ee98d92647721e7836170daf17d0cf82e2e89c5f95d62ac63b24",
+      "bytes": 39414583
+    },
+    "historical-21-source-review.json": {
+      "sha256": "4d0a4626316edbb9a6d5de5ad076a7edd41f1c4a52fd629ccd3c25fa33748d91",
+      "bytes": 6118948
+    },
+    "historical-2-source-review.json": {
+      "sha256": "edb30478f2f1b00f5ebbe79a184d67bf16960dcd1bd57589173b4a01806f3815",
+      "bytes": 1308394
+    },
+    "regression-final.json": {
+      "sha256": "a775b8de12fcce9062a9bc371e298a85a11280b4199d595274fa0d923136f986",
+      "bytes": 5554
+    },
+    "regression-new-process.json": {
+      "sha256": "c9778ccf4e975239da98e8cf41a00be72a841921acd3ab91f0ed5a423021efb3",
+      "bytes": 1720
+    },
+    "full-inverse-review.json": {
+      "sha256": "0ce8ecc734ee2a4eacbc785f7bb6a991dc19cdacc9ff321c5c011cb9e83a5733",
+      "bytes": 2529
+    },
+    "python-final.log": {
+      "sha256": "980f292d0e9995186bdf74478660a964036d37f5848f46c53594bbc23e942535",
+      "bytes": 92663
+    },
+    "typescript-full.json": {
+      "sha256": "af8fb3871dfb9cb8bd78de35000f7611e0d9176c5165a8ca02579194cdfd9348",
+      "bytes": 195375
+    },
+    "backup-review-result.json": {
+      "sha256": "f4f59599c229e925c8c14a75b83b4f286444fd378f9c60b6fbd4c543796dee3f",
+      "bytes": 1083
+    },
+    "frozen-review-result.json": {
+      "sha256": "9fb10cccb6fe72ce4dee6221a993875fc0eb4c651f724837aed16e0bdb9e7177",
+      "bytes": 1716
+    }
+  },
+  "priorIntermediateFailureReceipt": "prior-to-inverse-repair/full-inverse-review.json",
+  "limitations": [
+    "This is a bounded source/Gold/regression gate, not full-map runtime certification.",
+    "No JASS VM or runtime simulation. Unclosed bindings stay Unknown.",
+    "No formal DB writes, version registration, full historical reparse or share packaging.",
+    "The old Phase 3 validator keeps its immutable full Hardening-report equality check; old-rule fixtures cannot be relabeled with current identity. Use the new current-identity full-result closure gate."
+  ],
+  "evidenceArchiveClosure": {
+    "archive": {
+      "snapshotId": "historical-gold-review-final-20261003",
+      "fileCount": 13089,
+      "directoryCount": 185,
+      "logicalBytes": 4090523213,
+      "compressedFiles": 12406,
+      "manifest": ".packaging/snapshots/historical-gold-review-final-20261003/manifest.json"
+    },
+    "verification": {
+      "snapshotId": "historical-gold-review-final-20261003",
+      "filesVerified": 13089,
+      "objectsVerified": 12152,
+      "cacheHits": 13089,
+      "directoriesVerified": 185,
+      "logicalBytes": 4090523213,
+      "bytesRead": 0,
+      "logicalBytesVerified": 4090523213,
+      "valid": true
+    },
+    "promotion": {
+      "milestoneId": "historical-gold-review-final-20261003",
+      "snapshotId": "historical-gold-review-final-20261003"
+    },
+    "retirement": {
+      "workspaceId": "hg-20261003",
+      "state": "succeeded",
+      "removed": true,
+      "milestone": null,
+      "snapshot": null
+    },
+    "protectedAfterArchiveUnchanged": 44,
+    "seconds": 136.90714179999486
+  },
+  "signedReportSha256": "e6c5d0f967995bbc98e23b28212082064fbc8c1b03437f51adaa354274506dd5",
+  "rawEvidenceArchive": {
+    "snapshotId": "historical-gold-review-final-20261003",
+    "path": "final-documents/historical-gold-review.json",
+    "sha256": "e6c5d0f967995bbc98e23b28212082064fbc8c1b03437f51adaa354274506dd5",
+    "localPostArchiveOriginalSha256": "5e45eb608040d2d9df67af3454c8ed87512233008e8a285a255cfd27efcea8fd",
+    "note": "Full immutable signed evidence retained in CAS; this portable source view omits raw line extracts only."
+  }
+}

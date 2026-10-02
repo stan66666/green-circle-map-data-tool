@@ -13,7 +13,7 @@ export function DataCoveragePanel({report}:{report:DataCoverageComparisonReport}
   if (!report.events.length) return null;
   return <section className="common-fact-coverage has-issues" aria-label="未知变化与解释覆盖">
     <h2>未知变化与解释覆盖</h2>
-    <p>发现 {report.summary.byType.unknown_mechanic_added+report.summary.byType.unknown_mechanic_change} 项尚未解释的来源变化；身份待核实 {report.summary.byType.identity_ambiguous??0} 项；解释下降 {report.summary.byType.coverage_regression} 项。运行效果需要核实。</p>
+    <p>发现 {report.summary.byType.unknown_mechanic_added+report.summary.byType.unknown_mechanic_change+(report.summary.byType.unknown_observation_removed??0)} 项尚未解释的来源变化；身份待核实 {report.summary.byType.identity_ambiguous??0} 项；解释下降 {report.summary.byType.coverage_regression} 项。运行效果需要核实。</p>
     <button type="button" onClick={()=>{setExpanded(!expanded);setLimit(20);}}>{expanded?'收起来源与技术记录':'查看来源与技术记录'}</button>
     <ul>{events.slice(0,limit).map(event=><li key={event.eventId}>
       <strong>{event.title}</strong>：{event.reason}

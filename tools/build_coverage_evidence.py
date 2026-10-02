@@ -8,7 +8,7 @@ def persist_text(ledger):
     text_extensions = {".j", ".txt", ".slk", ".lua", ".ini", ".fdf", ".toc"}
     for member in ledger.members:
         name = member.get("sourceName") or ""
-        if Path(name).suffix.lower() not in text_extensions or member["readStatus"] != "read_ok":
+        if Path(name).suffix.lower() not in text_extensions or member["readStatus"] not in {"read_ok", "read_ok_empty"}:
             continue
         decoded = next((ledger.evidence[eid] for eid in member.get("evidenceIds", [])
                         if ledger.evidence[eid]["evidenceKind"] == "decoded_bytes"), None)

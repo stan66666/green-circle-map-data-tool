@@ -24,6 +24,6 @@ export function semanticValue(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(semanticValue);
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(Object.entries(value as Record<string, unknown>)
-    .filter(([key]) => !/^(?:source_?(?:line|lines|file|files|type)|script_?fingerprint|evidence_?id|generated_?at|parsed_?at|review_?notes|manual_?confirmed|manual_?decision_?status)$/iu.test(key))
+    .filter(([key]) => !/^(?:source_?(?:line|lines|file|files|type|function)|script_?fingerprint|evidence_?id|generated_?at|parsed_?at|review_?notes|manual_?confirmed|manual_?decision_?status)$/iu.test(key))
     .map(([key, child]) => [key, semanticValue(child)]));
 }

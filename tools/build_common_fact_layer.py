@@ -1930,6 +1930,13 @@ def build_common_fact_layer(
     load_monsters(builder, artifact_root, map_sha256)
     load_pets(builder, artifact_root, map_sha256)
     document = builder.document()
+    try:
+        from script_semantics import attach_semantic_proofs
+    except ModuleNotFoundError as exc:
+        if exc.name != 'script_semantics':
+            raise
+        from tools.script_semantics import attach_semantic_proofs
+    attach_semantic_proofs(document)
     validate_document(document, map_sha256)
 
     output_dir = output_dir or artifact_root / "common_facts"

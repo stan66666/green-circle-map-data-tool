@@ -155,12 +155,14 @@ class MpqArchive:
         ) = struct.unpack("<4sIIHHIIII", header)
         if signature != b"MPQ\x1a":
             raise ValueError("MPQ 签名不正确。")
+        if self.header_size < 32 or self.archive_size < self.header_size or start + self.archive_size > len(self.data):
+            raise ValueError("mpq_archive_truncated_or_invalid")
         if self.block_size_power > 16 or self.hash_table_size > 1048576 or self.block_table_size > 1048576:
             raise ValueError("mpq_table_resource_limit")
         if self.hash_table_size == 0 or self.hash_table_size & (self.hash_table_size - 1):
             raise ValueError("invalid_mpq_hash_table_size")
         for pos, size in [(self.hash_table_pos, self.hash_table_size * 16), (self.block_table_pos, self.block_table_size * 16)]:
-            if not 0 <= self.base_offset + pos <= self.base_offset + pos + size <= len(self.data):
+            if not self.header_size <= pos <= pos + size <= self.archive_size:
                 raise ValueError("mpq_table_out_of_bounds")
         self.sector_size = 512 << self.block_size_power
 
@@ -201,21 +203,37 @@ class MpqArchive:
 
     def read_file(self, name: str) -> bytes | None:
         block_index = self.find_block_index(name)
-        if block_index is None or block_index >= len(self.block_table):
+        if block_index is None:
             return None
+        if block_index >= len(self.block_table):
+            raise ValueError("invalid_block_index")
         block = self.block_table[block_index]
-        if not (block.flags & MPQ_FILE_EXISTS):
-            return None
-        if block.file_size > 256 * 1024 * 1024:
-            raise NotImplementedError("member_size_resource_limit")
-        if not 0 <= self.base_offset + block.offset <= self.base_offset + block.offset + block.compressed_size <= len(self.data):
-            raise ValueError("mpq_member_out_of_bounds")
+        self.validate_member(block)
         blob = self.data[
             self.base_offset + block.offset : self.base_offset + block.offset + block.compressed_size
         ]
-        return self._decode_file_blob(name, block, blob)
+        data = self._decode_file_blob(name, block, blob)
+        if len(data) != block.file_size:
+            raise ValueError("member_decoded_size_mismatch")
+        return data
+
+    def validate_member(self, block: BlockEntry) -> None:
+        if not block.flags & MPQ_FILE_EXISTS:
+            raise ValueError("member_block_not_present")
+        if block.file_size > 256 * 1024 * 1024:
+            raise NotImplementedError("member_size_resource_limit")
+        if not self.header_size <= block.offset <= block.offset + block.compressed_size <= self.archive_size:
+            raise ValueError("mpq_member_out_of_bounds")
+        if block.file_size > 0 and block.compressed_size == 0:
+            raise ValueError("nonempty_member_without_storage")
 
     def _decode_file_blob(self, name: str, block: BlockEntry, blob: bytes) -> bytes:
+        self.validate_member(block)
+        if len(blob) != block.compressed_size:
+            raise ValueError("mpq_member_storage_truncated")
+        # An existing, bounded zero-byte member has no sector table or key.
+        if block.file_size == 0 and block.compressed_size == 0:
+            return b""
         if block.flags & MPQ_FILE_ENCRYPTED:
             key = mpq_hash(Path(name.replace("\\", "/")).name, HASH_FILE_KEY)
             if block.flags & MPQ_FILE_FIX_KEY:
@@ -236,6 +254,8 @@ class MpqArchive:
         if len(blob) < table_size:
             raise ValueError(f"{name} 的分区表不完整。")
         offsets = list(struct.unpack(f"<{offset_count}I", blob[:table_size]))
+        if offsets[0] < table_size or any(a > b for a, b in zip(offsets, offsets[1:])) or offsets[-1] > len(blob):
+            raise ValueError("mpq_sector_offsets_invalid")
         result = bytearray()
         for index in range(sector_count):
             start = offsets[index]
@@ -251,7 +271,7 @@ def decompress_mpq_chunk(chunk: bytes, expected_size: int, flags: int) -> bytes:
         return chunk
     if flags & MPQ_FILE_COMPRESS:
         if not chunk:
-            return b""
+            raise ValueError("mpq_empty_compressed_chunk")
         compression = chunk[0]
         payload = chunk[1:]
         # 魔兽 3 地图常见为 zlib；少数地图可能用 bzip2。

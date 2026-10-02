@@ -1,4 +1,4 @@
-/** Independent Phase 3 metrics; existing gold and worker transport stay immutable. */
+/** Independent Phase 3 metrics; reviewed Gold migrations retain event history. */
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
@@ -14,6 +14,7 @@ import {stable,fingerprint} from '../../src/modules/comparison/services/unknown-
 import type {MapRecord} from '../../src/modules/maps/types/map.js';
 
 const root=process.cwd(),work=path.resolve(process.env.GREEN_CIRCLE_VALIDATION_WORKSPACE??path.join(root,'.packaging/work/managed/data-coverage-phase3/data'));
+const reviewedGold=JSON.parse(readFileSync(path.join(root,'config/historical-comparison-gold.json'),'utf8'));
 if(!work.startsWith(path.join(root,'.packaging/work/managed')+path.sep))throw new Error('Validation output must use a managed workspace');
 const json=(name:string)=>JSON.parse(readFileSync(path.join(work,name),'utf8'));
 const save=(name:string,value:unknown)=>writeFileSync(path.join(work,name),JSON.stringify(value,null,2));
@@ -88,7 +89,7 @@ try {
   const {dataCoverageComparison:oldUnknown,...oldKnown}=json('hardening-report.json');
   check(stable(known)===stable(oldKnown),'Complete Phase 1 known report differs from Hardening');
   const summary=report.commonFactComparison!.summary;
-  check(summary.gameplaySemanticChanges===75&&summary.projectionChanges===9&&summary.provenanceChanges===2&&summary.knowledgeEvents===5,'Candidate 75/9/2/5 changed');
+  check(Object.entries(reviewedGold.candidate.expected).every(([k,v])=>(summary as any)[k]===v),'Candidate differs from source-reviewed Gold');
   check(mechanicComparison?.legacyGameplayProjection==='unchanged','Mechanic channel affects legacy projection');
   check(!mechanicComparison!.summary.newlyDiscoveredGameplayChanges,'Newly discovered certified gameplay requires review');
   check(!official.listMaps('withArchived').some(m=>m.version==='V9.0.2'),'Candidate formally registered');

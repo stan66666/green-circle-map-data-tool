@@ -5,6 +5,7 @@ import type {
 } from '@/shared/types/common-fact-layer.js';
 import { isMonsterGameplayAbility } from '@/modules/monsters/services/monster-ability-visibility.js';
 import { assessDataChange } from '../utils/change-assessment.js';
+import { semanticValue } from '../utils/fact-knowledge.js';
 import type {
   ClassifiedTowerComparisonReport,
   CommonFactComparisonReport,
@@ -228,25 +229,9 @@ function formatValue(value: unknown, missing: string): string {
 }
 
 function withoutPetSourceLocations(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(withoutPetSourceLocations);
-  if (!value || typeof value !== 'object') return value;
-  const row = value as Record<string, unknown>;
-  const resolvedCenter = typeof row.centerText === 'string' && row.centerText.length > 0
-    && !/未确认|未解析|核对/.test(row.centerText);
-  const resolvedFormula = typeof row.formula === 'string' && row.formula.length > 0
-    && !/未确认|未解析|核对|玩家系数|没有完整/.test(row.formula);
-  const variables = new Map<string, string>();
-  return Object.fromEntries(Object.entries(row).sort(([a], [b]) => a.localeCompare(b))
-    .filter(([key]) => !['sourceFile', 'sourceLine', 'sourceFunction'].includes(key)
-      && !(key === 'rawCenter' && resolvedCenter))
-    .map(([key, child]) => [key, key === 'rawFormula' && resolvedFormula && typeof child === 'string'
-      ? child.replace(/\b[A-Za-z_]\w*\b/g, (token, offset: number) => {
-        if (/^(?:ATTACK_TYPE_|DAMAGE_TYPE_|UNIT_STATE_|PLAYER_STATE_|EVENT_|UNIT_TYPE_|bj_)/.test(token)
-          || ['true', 'false', 'null'].includes(token)
-          || child[offset - 1] === '$' || /^\s*\(/.test(child.slice(offset + token.length))) return token;
-        if (!variables.has(token)) variables.set(token, `variable${variables.size + 1}`);
-        return variables.get(token)!;
-      }) : withoutPetSourceLocations(child)]));
+  // Common Fact comparison owns operand proofs. Translated descriptions do
+  // not establish target or variable equivalence, and raw evidence stays here.
+  return semanticValue(value);
 }
 
 function formatFactValue(fieldPath: string, value: unknown, missing: string): string {

@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "semantics": "Evidence-reviewed expectations; legacySemanticChanges is not confirmed gameplay. Unknown/review stays visible and is never gameplay.",
+  "reviewReport": "docs/historical-gold-review.json",
+  "ruleIdentity": {
+    "identitySchemaVersion": 1,
+    "parserVersion": "52",
+    "parserBuildSha256": "c91350275ab64a69e9e646655a192a2b4a3927a52d2fc9069b6cdb823e7f26d3",
+    "parserConfigVersion": "4",
+    "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+    "factSchemaVersion": "1",
+    "factSchemaSha256": "2cd806e59125180c0dfd98c4f2d646bce133ca8644cf0c171d89eb855f2ca512",
+    "domainAdapterVersion": "phase1-1",
+    "adapterSha256": "f20e86897053b2a0907ffedbd59ea829e9cffb66d3ab6093827387d7d798dd1b",
+    "manualDecisionVersion": "source-scoped-1",
+    "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+    "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+  },
+  "knownGood": {
+    "pair": "V8.8.2 -> V9.0.1",
+    "metric": "legacySemanticChanges",
+    "expected": 726,
+    "autoMigrationAllowed": false
+  },
+  "candidate": {
+    "pair": "V9.0.1 -> V9.0.2",
+    "oldGold": {
+      "gameplaySemanticChanges": 75,
+      "projectionChanges": 9,
+      "provenanceChanges": 2,
+      "knowledgeEvents": 5
+    },
+    "expected": {
+      "gameplaySemanticChanges": 54,
+      "projectionChanges": 9,
+      "provenanceChanges": 2,
+      "knowledgeEvents": 26
+    },
+    "retainedLegacySemanticChanges": 88,
+    "migrations": [
+      {
+        "eventId": "fact:0d35048a54e2824b82c580ba",
+        "factId": "fact:0d35048a54e2824b82c580ba",
+        "field": "captureRules.beastmaster.scriptDamageByAbility.A0U7",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:10f606992a6510e9b46369cb",
+        "factId": "fact:10f606992a6510e9b46369cb",
+        "field": "captureRules.fumo.scriptDamageByAbility.A0ML",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:17a853328fec31d022091e0e",
+        "factId": "fact:17a853328fec31d022091e0e",
+        "field": "captureRules.beastmaster.scriptDamageByAbility.A0MW",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:1909e4a15c95a6848e0d9f21",
+        "factId": "fact:1909e4a15c95a6848e0d9f21",
+        "field": "captureRules.beastmaster.randomSkillPool",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:19aa565bee184c870c703783",
+        "factId": "fact:19aa565bee184c870c703783",
+        "field": "captureRules.beastmaster.scriptDamageByAbility.A0MK",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:4433e29f8f16e9ab622d4f0b",
+        "factId": "fact:4433e29f8f16e9ab622d4f0b",
+        "field": "skill.comparison.attack_type",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:477ecf9ffaf8552107636728",
+        "factId": "fact:477ecf9ffaf8552107636728",
+        "field": "captureRules.fumo.randomSkillPool",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:4c769a8fbeaebc547d3f0a43",
+        "factId": "fact:4c769a8fbeaebc547d3f0a43",
+        "field": "ability.monster.scriptDamageEffects",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:82ccc6471d9060097e766953",
+        "factId": "fact:82ccc6471d9060097e766953",
+        "field": "captureRules.fumo.scriptDamageByAbility.A0U7",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:8af261d41fa78aee1f41259f",
+        "factId": "fact:8af261d41fa78aee1f41259f",
+        "field": "ability.monster.scriptDamageEffects",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:a0fd7a3f9963b7ea3ed58c09",
+        "factId": "fact:a0fd7a3f9963b7ea3ed58c09",
+        "field": "captureRules.fumo.scriptDamageByAbility.A0MM",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:a235bd78f6341e5497fc211e",
+        "factId": "fact:a235bd78f6341e5497fc211e",
+        "field": "captureRules.fumo.additionalRandomSkillRolls",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:aab55f7928393212271dc022",
+        "factId": "fact:aab55f7928393212271dc022",
+        "field": "captureRules.beastmaster.scriptDamageByAbility.A0JN",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:b96c9d9e45e9c2d76a7efcfb",
+        "factId": "fact:b96c9d9e45e9c2d76a7efcfb",
+        "field": "captureRules.beastmaster.scriptDamageByAbility.A0MM",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:ca266d76a69527abb9f941d5",
+        "factId": "fact:ca266d76a69527abb9f941d5",
+        "field": "captureRules.beastmaster.scriptDamageByAbility.A0ML",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:d4b2d6711be9a9464b83c134",
+        "factId": "fact:d4b2d6711be9a9464b83c134",
+        "field": "captureRules.fumo.scriptDamageByAbility.A0R7",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:d88614b50055e451525ba263",
+        "factId": "fact:d88614b50055e451525ba263",
+        "field": "captureRules.fumo.scriptDamageByAbility.A0MW",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:d909696cc539256668b0c4ad",
+        "factId": "fact:d909696cc539256668b0c4ad",
+        "field": "captureRules.beastmaster.additionalRandomSkillRolls",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:e0dda2a02776f6163a4f96b4",
+        "factId": "fact:e0dda2a02776f6163a4f96b4",
+        "field": "captureRules.fumo.scriptDamageByAbility.A0JN",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:f249297c79ee7a63bd9a9c1b",
+        "factId": "fact:f249297c79ee7a63bd9a9c1b",
+        "field": "captureRules.fumo.scriptDamageByAbility.A0MK",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      },
+      {
+        "eventId": "fact:fd60a0a2de73d7d40b492c26",
+        "factId": "fact:fd60a0a2de73d7d40b492c26",
+        "field": "captureRules.beastmaster.scriptDamageByAbility.A0R7",
+        "oldChannel": "gameplay",
+        "newChannel": "knowledge/review",
+        "disposition": "unknown_needs_review",
+        "proof": {
+          "twoSidedSourceVerified": true,
+          "twoSidedEffectProven": false,
+          "unresolvedReasons": [
+            "multiple_or_missing_writes"
+          ]
+        },
+        "sourceSha256": {
+          "v901": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "v902": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417"
+        },
+        "reason": "原图引用、写入和静态调用闭包已记录；未闭合的作用域/全局多写/动态绑定不支持玩法差异或等价结论。事件保留在 review 通道。",
+        "ruleIdentityRef": "ruleIdentity"
+      }
+    ]
+  },
+  "historicalDomain": {
+    "pair": "V8.7.9 -> V8.8.1",
+    "oldGold": {
+      "translated": 92,
+      "alreadyDisplayed": 91,
+      "supplemental": 1,
+      "uncertain": 1,
+      "unassigned": 0
+    },
+    "expected": {
+      "translated": 94,
+      "alreadyDisplayed": 91,
+      "supplemental": 3,
+      "uncertain": 3,
+      "unassigned": 0
+    },
+    "newReviewEvents": [
+      {
+        "eventId": "fact:0d35048a54e2824b82c580ba",
+        "field": "captureRules.beastmaster.scriptDamageByAbility.A0U7",
+        "disposition": "unknown_needs_review"
+      },
+      {
+        "eventId": "fact:1909e4a15c95a6848e0d9f21",
+        "field": "captureRules.beastmaster.randomSkillPool",
+        "disposition": "unknown_needs_review"
+      }
+    ],
+    "migrations": [
+      {
+        "eventId": "fact:0d35048a54e2824b82c580ba",
+        "field": "captureRules.beastmaster.scriptDamageByAbility.A0U7",
+        "oldChannel": "suppressed_as_unproven_equivalence",
+        "newChannel": "supplemental_needs_review",
+        "disposition": "unknown_needs_review",
+        "sourceSha256": {
+          "v879": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+          "v881": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c"
+        },
+        "proofRef": "docs/historical-gold-review.json#historical2/fact:0d35048a54e2824b82c580ba",
+        "ruleIdentityRef": "ruleIdentity",
+        "reason": "旧 adapter 仅按中文含义/去除 rawCenter/改写 rawFormula 视作等价；原图绑定未获得严格双边证明，故必须保留 review。"
+      },
+      {
+        "eventId": "fact:1909e4a15c95a6848e0d9f21",
+        "field": "captureRules.beastmaster.randomSkillPool",
+        "oldChannel": "suppressed_as_unproven_equivalence",
+        "newChannel": "supplemental_needs_review",
+        "disposition": "unknown_needs_review",
+        "sourceSha256": {
+          "v879": "ce8d92aea94584c31393f936c0b14b383ebc1db1a5934b9358dd9ea4f74b38f0",
+          "v881": "395b05084d9abf70ecdf5acc3a5fe8fd6a4c2b97fb074efa28afb6326859541c"
+        },
+        "proofRef": "docs/historical-gold-review.json#historical2/fact:1909e4a15c95a6848e0d9f21",
+        "ruleIdentityRef": "ruleIdentity",
+        "reason": "旧 adapter 仅按中文含义/去除 rawCenter/改写 rawFormula 视作等价；原图绑定未获得严格双边证明，故必须保留 review。"
+      }
+    ]
+  }
+}

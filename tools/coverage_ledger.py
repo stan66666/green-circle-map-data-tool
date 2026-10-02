@@ -269,7 +269,7 @@ class CoverageLedger:
                        attempt_id=attempt, inputs=inputs, error=exc)
             raise
         self.event(stage, processor, "success", attempt_id=attempt, inputs=inputs,
-                   output_count=len(value) if isinstance(value, (list, dict)) else None)
+                   output_count=len(value) if isinstance(value, (list, dict, bytes)) else None)
         return value
 
     def finish(self, status="completed", published=False):
@@ -340,9 +340,9 @@ def validate_run(map_directory, run):
     for member in inventory["members"]:
         if not set(member.get("evidenceIds", [])).issubset(ids):
             issues.append("dangling_member_evidence")
-        if member["readStatus"] not in {"not_attempted", "read_ok", "read_failed", "unsupported"}:
+        if member["readStatus"] not in {"not_attempted", "read_ok", "read_ok_empty", "read_failed", "unsupported"}:
             issues.append("invalid_member_read_status")
-        if member["readStatus"] == "read_ok" and not member.get("evidenceIds"):
+        if member["readStatus"] in {"read_ok", "read_ok_empty"} and not member.get("evidenceIds"):
             issues.append("member_evidence_missing")
     return {"valid": not issues, "issues": issues, "evidenceCount": len(evidence),
             "processingRecordCount": len(results), "memberCount": len(inventory["members"])}

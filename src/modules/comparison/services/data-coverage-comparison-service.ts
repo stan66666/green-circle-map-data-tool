@@ -8,13 +8,13 @@ import {matchUnknownIdentities,equivalence,compactIdentityFeatures} from './unkn
 import type {IdentityDisposition,CoverageReasonCode,EquivalenceProof} from '@/shared/types/data-coverage.js';
 
 const classes = {
-  unknown_mechanic_added:'unknown_change', unknown_mechanic_change:'unknown_change',
+  unknown_mechanic_added:'unknown_change', unknown_observation_removed:'unknown_change', unknown_mechanic_change:'unknown_change',
   coverage_regression:'coverage_change', knowledge_gain:'knowledge_change', source_unavailable:'coverage_change',
   provenance_change:'provenance_change', technical_change:'technical_change',
   identity_ambiguous:'unknown_change',
 } as const;
 const titles = {
-  unknown_mechanic_added:'发现新的未知来源或脚本对象', unknown_mechanic_change:'发现尚未解释的内容变化',
+  unknown_mechanic_added:'发现新的未知来源或脚本对象', unknown_observation_removed:'历史未知观察在当前来源中未再发现；机制去留待核实', unknown_mechanic_change:'发现尚未解释的内容变化',
   coverage_regression:'采集或解释能力下降', knowledge_gain:'获得更多来源认识', source_unavailable:'暂时无法继续核对',
   provenance_change:'来源定位变化', technical_change:'已证明等价的技术变化',
   identity_ambiguous:'来源仍在，跨版本身份需要核实',
@@ -112,6 +112,7 @@ export function buildDataCoverageComparison(
       const baselineSources=new Map<unknown,UnknownFact[]>();
       for(const f of a.unknownFacts){const list=baselineSources.get(f.identity.sourceKey)??[];list.push(f);baselineSources.set(f.identity.sourceKey,list);}
       const incompleteSources=new Set(a.unknownFacts.filter(f=>unread(a,f)||f.coverageStatus==='unsupported').map(f=>f.identity.sourceKey));
+      const currentIncompleteSources=new Set(b.unknownFacts.filter(f=>unread(b,f)||f.coverageStatus==='unsupported').map(f=>f.identity.sourceKey));
       const decodedEqual=(before:UnknownFact,fact:UnknownFact)=>{
         const hashes=new Set(before.sourceEvidenceIds.map(e=>baseline.decodedEvidenceHashes?.[e]).filter(Boolean));
         return fact.sourceEvidenceIds.some(e=>current.decodedEvidenceHashes?.[e]&&hashes.has(current.decodedEvidenceHashes[e]));
@@ -130,7 +131,12 @@ export function buildDataCoverageComparison(
           const f=fact??before!;
           const hasHypotheses=Boolean(match.activePoolId||match.deferredPoolId);
           if(before&&(before.coverageStatus==='confirmed'||before.coverageStatus==='partial'))event('coverage_regression',id,before,fact,'旧解释无法继续核对；未判定删除',[],undefined,detail);
-          else if(f.identityStatus!=='stable'||hasHypotheses||before)event('identity_ambiguous',id,before,fact,'来源证据仍保留，跨版本对应关系无法证明；候选及延迟假设可追踪',[],undefined,{...detail,reasonCode:(match.ambiguityReason??'candidate_unresolved') as CoverageReasonCode});
+          else if(f.identityStatus!=='stable'||hasHypotheses)event('identity_ambiguous',id,before,fact,'来源证据仍保留，跨版本对应关系无法证明；候选及延迟假设可追踪',[],undefined,{...detail,reasonCode:(match.ambiguityReason??'candidate_unresolved') as CoverageReasonCode});
+          else if(before) {
+            if(sameSource||b.sourceStatus==='partial'||currentIncompleteSources.has(f.identity.sourceKey))
+              event('identity_ambiguous',id,before,fact,'当前来源未完整读取或同图观察不一致，不能确认历史观察的去留',[],undefined,{...detail,reasonCode:'candidate_unresolved'});
+            else event('unknown_observation_removed',id,before,fact,'完整可读来源中未再发现该静态观察，且没有未决后继；不声称玩法机制已删除',[],undefined,detail);
+          }
           else if(!sameSource&&(a.sourceStatus==='partial'||incompleteSources.has(f.identity.sourceKey)))event('identity_ambiguous',id,before,fact,'基线来源未能完整读取或解释；当前观察不能证明是新增机制',[],undefined,{...detail,reasonCode:'candidate_unresolved',context:baselineSources.get(f.identity.sourceKey)??baselineSources.get('map:root')});
           else if(sameSource)event('knowledge_gain',id,before,fact,'同一地图增加来源观察；不是地图新增玩法',[],'discovery',detail);
           else event('unknown_mechanic_added',id,before,fact,'可读来源中存在新的静态对象，且没有未决前身；运行效果仍待核实',[],undefined,detail);
@@ -170,7 +176,7 @@ export function buildDataCoverageComparison(
   }
   for (const known of knownEvents) {
     if (known.type==='PARSER_COVERAGE_REGRESSION') event('coverage_regression',known.factId,null,null,'现有 Phase 1 已记录公式/事实解释下降；保持方向未知');
-    else if (known.type==='KNOWLEDGE_GAIN' && baselineSha===currentSha) event('knowledge_gain',known.factId,null,null,'现有事实在同一地图获得更多解释',[],'interpretation');
+    else if (known.type==='KNOWLEDGE_GAIN') event('knowledge_gain',known.factId,null,null,'现有 Phase 1 已记录事实解释回升；不声称地图玩法变化',[],'interpretation');
   }
   report.events.sort((x,y)=>x.eventId.localeCompare(y.eventId));report.summary.total=report.events.length;
   return report;

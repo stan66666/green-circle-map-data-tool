@@ -109,6 +109,7 @@ export interface InternalPlayerProfileDocument {
 }
 
 export interface ActualSkillEvidence {
+  semanticProofs?: Record<string, import('@/shared/types/common-fact-layer.js').ScriptOperandProof>;
   skill_key: string;
   name: string;
   fields: Record<string, string>;
