@@ -50,3 +50,5 @@ Known-Good 726、54/9/2/26、Fresh confirmed gameplay 0、21 reviews、36 read_o
 底层已按 [冻结规则](bottom-layer-freeze.md) 正式冻结。本提交完成卫生/稳定源码 checkpoint，普通推送后由本地执行收据验证远端 SHA。成品 ZIP、直接启动、三主题资源、隐私、SHA 和桌面放置仍属于提交后的独立验收；本报告不预写它们通过。最终状态在同一 `.packaging/audits/stable-final-20261003/` 执行收据及交付说明中记录。
 
 施工前已有三项无关修改与旧未跟踪材料保留；打包使用同历史的独立 clean committed checkout，禁止从脏工作区打包。到稳定分享包交付后停止，不开始 UI 精装修。
+
+成品基座重解析会由 Parser 自动保存原图副本。发布收尾在身份验证后剥离该专用临时 source 目录，ZIP 门禁继续要求没有 W3X/W3M；失败收据保留。

@@ -36,5 +36,9 @@ subprocess.run([str(binary), '--map-path', str(source), '--output-directory', ou
                 '--expected-sha256', row[2], '--map-id', map_id, '--map-version', row[3], '--force'], check=True)
 manifest = json.loads((artifacts / 'manifest.json').read_text(encoding='utf-8'))
 assert manifest['snapshotIdentity'] == snapshot_identity(row[2])
+copied_source = (target / 'source').resolve()
+assert copied_source.parent == target and copied_source.name == 'source'
+if copied_source.exists():
+    shutil.rmtree('\\\\?\\' + str(copied_source) if os.name == 'nt' else copied_source)
 assert not list(seed.rglob('*.w3x')) and not list(seed.rglob('*.w3m'))
 print(json.dumps({'status': 'PASS', 'baselineVersion': row[3], 'snapshotIdentityCurrent': True}))
