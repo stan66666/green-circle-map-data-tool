@@ -32,7 +32,7 @@
 
 | 项目 | 前 | 后 |
 |---|---:|---:|
-| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34084905 |
+| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34084948 |
 | scripts 文件 | 75 | 77 |
 | UI 资源/CSS | 221 | 221 |
 | production / development dependencies | 5 / 19 | 5 / 19 |
@@ -60,3 +60,5 @@ Known-Good 726、54/9/2/26、Fresh confirmed gameplay 0、21 reviews、36 read_o
 不同版本之间的已知到缺失等知识状态退化属于 unknown 比较输出，发布脚本原样记录并检查其 gameplayDirection=unknown；不把它们当成来源读取失败，也不为了通过门禁删除。实际 source_inventory 逐侧确认 member failure=0、read_ok_empty=36；同源缓存和完整比较证据继续约束真正 Parser/采集退化。
 
 冻结 Parser 进程遇到深层 Windows 路径限制，仅修正调用参数的扩展路径处理，正式源码模式和系统设置保持原状。已有调用测试扩展覆盖普通/coverage-only 冻结模式，测试总数仍为 549；真实成品解析、比较、备份恢复再次通过，失败日志保留。当前规则身份不变，因此复用已匹配的完整 Gold/Worker/cache/reverse/Snapshot 证据。
+
+成品验收脚本在基座目录重定位后仍使用旧仓库对象读取来源清单，造成 ENOENT；仅修正验收脚本，使用已重定位的隔离目录。实际冻结解析成功，原失败日志保留；完整 Python 531/531、TypeScript 549/549 与构建再次通过，底层规则身份未变。

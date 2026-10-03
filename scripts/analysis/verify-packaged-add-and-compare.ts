@@ -275,7 +275,7 @@ async function main(): Promise<void> {
       });
       const commonFacts = report.commonFactComparison;
       const commonDomains = report.commonFactDomainCoverage;
-      const parsedSourceReceipts = await Promise.all([baseline, added].map(verifySourceInventory));
+      const parsedSourceReceipts = await Promise.all([{ dataDirectory: path.join(mapsRoot, baseline.id) }, added].map(verifySourceInventory));
       const unexplainedArtifacts = commonFacts?.artifacts.filter(
         (artifact) => artifact.kind !== 'unchanged' && artifact.semanticChangeCount === 0,
       ) ?? [];

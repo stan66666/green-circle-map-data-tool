@@ -70,3 +70,5 @@ Python 531/531 PASS，0 FAIL / ERROR / SKIP；TypeScript 549/549 PASS，0 FAIL /
 该最小修复会改变 adapter 身份，因此重新提取三个隔离样本、重新核验完整 Gold/Worker/cache/reverse/backup；没有给旧快照改身份标签。新增一项回归，正式 TypeScript 数量从 548 增至 549。原底层恢复点和旧身份验收轨迹继续保留。功能修复验收通过后按相同边界重新冻结，UI 阶段仍禁止顺手修改底层。
 
 冻结解析器实际解析在深层 Windows 工件目录发生长路径失败。仅修正 MapArtifactRunner 的冻结进程参数：Windows 使用扩展路径，源码 Python 模式保留原调用。普通解析和 coverage-only 均覆盖；真实冻结解析、比较、备份恢复与正式全量回归再次通过。解析算法/规则、Snapshot 身份及已通过的当前 Gold 保持不变。
+
+最终成品验收的基座来源清单检查使用重定位后的隔离目录，修正验收脚本的旧路径引用。底层实现与规则身份保持不变，完整 Python 531/531、TypeScript 549/549 与构建再次通过。
