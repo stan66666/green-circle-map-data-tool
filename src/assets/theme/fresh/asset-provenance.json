@@ -1,0 +1,59 @@
+{
+  "strategy": "Fresh Visual Direction, 2026-10-03; Final Visual Experience review",
+  "finalExperienceSelection": {
+    "rasterAssets": "Existing generated hero assets were reviewed in actual Electron compositions and retained for their text-safe map/archive and precision-terminal direction. No new raster generation in this pass.",
+    "newAssets": "Two project-authored decorative SVGs; no third-party download or commercial IP reference. These drawings carry no map facts or status claims."
+  },
+  "tool": "built-in imagegen",
+  "thirdPartyDownloads": [],
+  "contentIdentityAssets": "Preserved without changing object mapping",
+  "rasterAssets": [
+    {
+      "file": "atlas-observatory.webp",
+      "purpose": "Fantasy home hero and theme preview",
+      "source": "Generated original illustration from earlier Fresh Visual Direction work; retained after actual Electron composition review in this pass",
+      "author": "AI generated with imagegen",
+      "license": "Generated asset; no third-party license asserted",
+      "prompt": "Use case: stylized-concept. Asset type: original production UI hero illustration for a Chinese offline fantasy map research archive desktop app. Create a completely fresh, premium anime-background-painted panoramic adventure cartography observatory, NO people. A luminous large circular relief world map table on the RIGHT, miniature hills, green circular defensive paths and small ancient towers, open map folios, a brass armillary surveying instrument. Behind it a huge arch window looking onto floating wooded islands and mountains, an airy light fantasy library, ivy and archive shelves at the far right. World, exploration, map research and archive are primary. Beautiful mature hand-painted anime environment, restrained cel shading, fine architectural draftsmanship, less still-life and more expansive world, no famous IP, no logos, no readable writing, no watermark, no UI baked in. WIDE 1536x1024 landscape composition. LEFT 42 percent stays almost empty soft pale ivory plaster and subtle distant landscape haze for dark green headings and 2 buttons, very low contrast and no objects in that text area. Main intricate scene sits right 58 percent, highlights restrained, not overly gold. Palette ivory, sage green, deep forest teal, gentle apricot light and dusty sky blue. Visually coherent at crop to wide 2.6:1 horizontal hero; important map centerpiece in central vertical 65 percent. No dark mood, no garish magic particles, no dominant characters. Serve an actual readable information-dense UI."
+    },
+    {
+      "file": "precision-topology.webp",
+      "purpose": "Technology home hero and theme preview",
+      "source": "Generated original visualization from earlier Fresh Visual Direction work; retained after actual Electron composition review in this pass",
+      "author": "AI generated with imagegen",
+      "license": "Generated asset; no third-party license asserted",
+      "prompt": "Use case: stylized-concept. Asset type: production visual for premium precise desktop data terminal UI, no UI or text rendered. Wide 1536x1024 composition. The RIGHT HALF holds a restrained architectural data topology sculpture: thin pale platinum wireframe concentric orbit sections and precise rectangular modular slabs suspended in a clean dark navy instrument space, hint of an abstract circular map and structured data connections. Hard-edge graphite surfaces, matte aluminum, fine drafting lines, very sparse ice blue light along tiny nodes. Calm scientific computational instrument, editorial product rendering, expensive industrial design. LEFT HALF absolutely quiet nearly solid deep navy #101925 negative space, no objects or highlights, for clear white headings and buttons. Right detail must be readable in horizontal crop 3:1. No neon bloom, no pink/purple, no cyberpunk, no fake numbers or typography, no logos, no watermark, no interface panels or controls, no busy circuit collage. The asset is localized on a hero and never sits under dense body data. Lower contrast against dark background, fine geometry without luminous glow. Original design unrelated to any commercial IP."
+    }
+  ],
+  "vectorAssets": [
+    {
+      "file": "terminal-circuit.svg",
+      "author": "Project-authored in Final Visual Experience pass",
+      "source": "Original SVG line geometry",
+      "license": "Project-authored; no external license required",
+      "purpose": "Localized terminal connections in route identity, dossier headers and dropdown captions; purely decorative"
+    },
+    {
+      "file": "atlas-seal.svg",
+      "author": "Project-authored in Final Visual Experience pass",
+      "source": "Original compass and contour line geometry",
+      "license": "Project-authored; no external license required",
+      "purpose": "Archive seal in companion and dossier headers; purely decorative, no real object image replaced"
+    },
+    {
+      "file": "atlas-contours.svg",
+      "author": "Project-authored",
+      "purpose": "Subtle map contour motif behind content imagery, not map facts"
+    },
+    {
+      "file": "terminal-grid.svg",
+      "author": "Project-authored",
+      "purpose": "Precision motif behind content imagery, not data visualization"
+    },
+    {
+      "file": "src/shared/components/ThemeEmblem.tsx",
+      "author": "Project-authored",
+      "purpose": "Three decorative UI emblems, not object identities"
+    }
+  ]
+}

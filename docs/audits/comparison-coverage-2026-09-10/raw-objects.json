@@ -1,0 +1,49 @@
+[
+  {
+    "file": "Units__UnitAbilities.slk",
+    "added": [],
+    "removed": [
+      "h09I"
+    ],
+    "changed": [
+      {
+        "id": "h07X",
+        "fields": [
+          "abilList"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "Units__UnitBalance.slk",
+    "added": [],
+    "removed": [
+      "h09I"
+    ],
+    "changed": []
+  },
+  {
+    "file": "Units__UnitData.slk",
+    "added": [],
+    "removed": [
+      "h09I"
+    ],
+    "changed": []
+  },
+  {
+    "file": "Units__UnitUI.slk",
+    "added": [],
+    "removed": [
+      "h09I"
+    ],
+    "changed": []
+  },
+  {
+    "file": "Units__UnitWeapons.slk",
+    "added": [],
+    "removed": [
+      "h09I"
+    ],
+    "changed": []
+  }
+]

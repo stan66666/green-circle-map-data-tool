@@ -1,0 +1,176 @@
+[
+  {
+    "version": "V8.8.2",
+    "source": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\app_data\\maps\\017fa366-23ee-4d51-9cfd-d238667d3cf1\\source\\qcloud_20195651.w3x",
+    "sha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+    "directory": ".packaging\\work\\managed\\data-coverage-a1-20261002\\data\\known-normal",
+    "baselineSeconds": 103.38806250000198,
+    "a1Seconds": 144.14843839999958,
+    "incrementSeconds": 40.7603758999976,
+    "coverageBytes": 216175916,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "evidenceCount": 1748,
+      "processingRecordCount": 532,
+      "memberCount": 1680
+    },
+    "membersByKind": {
+      "map_root": 1,
+      "archive_member": 87,
+      "unclassified_region": 2,
+      "derived_artifact": 1590
+    },
+    "readsByStatus": {
+      "read_ok": 1644,
+      "read_failed": 36
+    },
+    "processingByStatus": {
+      "started": 195,
+      "success": 152,
+      "not_attempted": 77,
+      "parse_failed": 61,
+      "read_failed": 36,
+      "outcome_unobserved": 11
+    },
+    "factsEqual": false,
+    "factIdsEqual": true,
+    "cacheHit": true,
+    "cacheBusinessUnchanged": true,
+    "cacheSeconds": 3.343822899998486,
+    "sourceUnchanged": true,
+    "coverageAvailable": true,
+    "technicalHashDifferences": [
+      {
+        "factId": "fact:972bd638edd2c17e65e6fea4",
+        "fieldPath": "artifact.sha256",
+        "comparable": false
+      },
+      {
+        "factId": "fact:256f29e9417242654596ccd3",
+        "fieldPath": "artifact.sha256",
+        "comparable": false
+      }
+    ],
+    "domainFactsEqual": true,
+    "normalizedArtifactsEqual": true,
+    "totalCoverageBytes": 432357266,
+    "passed": true
+  },
+  {
+    "version": "V9.0.1",
+    "source": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\app_data\\maps\\34705375-2984-4b48-a679-6a3158532461\\source\\qcloud_20196412.w3x",
+    "sha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+    "directory": ".packaging\\work\\managed\\data-coverage-a1-20261002\\data\\v901",
+    "baselineSeconds": 123.31666050000058,
+    "a1Seconds": 172.44142940000165,
+    "incrementSeconds": 49.12476890000107,
+    "coverageBytes": 218910025,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "evidenceCount": 1803,
+      "processingRecordCount": 580,
+      "memberCount": 1719
+    },
+    "membersByKind": {
+      "map_root": 1,
+      "archive_member": 103,
+      "unclassified_region": 2,
+      "derived_artifact": 1613
+    },
+    "readsByStatus": {
+      "read_ok": 1683,
+      "read_failed": 36
+    },
+    "processingByStatus": {
+      "started": 211,
+      "success": 168,
+      "not_attempted": 93,
+      "parse_failed": 61,
+      "read_failed": 36,
+      "outcome_unobserved": 11
+    },
+    "factsEqual": false,
+    "factIdsEqual": true,
+    "cacheHit": true,
+    "cacheBusinessUnchanged": true,
+    "cacheSeconds": 3.2225524999994377,
+    "sourceUnchanged": true,
+    "coverageAvailable": true,
+    "technicalHashDifferences": [
+      {
+        "factId": "fact:972bd638edd2c17e65e6fea4",
+        "fieldPath": "artifact.sha256",
+        "comparable": false
+      },
+      {
+        "factId": "fact:256f29e9417242654596ccd3",
+        "fieldPath": "artifact.sha256",
+        "comparable": false
+      }
+    ],
+    "domainFactsEqual": true,
+    "normalizedArtifactsEqual": true,
+    "totalCoverageBytes": 437825468,
+    "passed": true
+  },
+  {
+    "version": "V9.0.2",
+    "source": "C:\\魔兽争霸3\\Warcraft III Frozen Throne\\YY\\maps\\download\\qcloud_20197228.w3x",
+    "sha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+    "directory": ".packaging\\work\\managed\\data-coverage-a1-20261002\\data\\v902",
+    "baselineSeconds": 132.71085849999872,
+    "a1Seconds": 173.81439150000006,
+    "incrementSeconds": 41.103533000001335,
+    "coverageBytes": 218521921,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "evidenceCount": 1803,
+      "processingRecordCount": 580,
+      "memberCount": 1719
+    },
+    "membersByKind": {
+      "map_root": 1,
+      "archive_member": 103,
+      "unclassified_region": 2,
+      "derived_artifact": 1613
+    },
+    "readsByStatus": {
+      "read_ok": 1683,
+      "read_failed": 36
+    },
+    "processingByStatus": {
+      "started": 211,
+      "success": 168,
+      "not_attempted": 93,
+      "parse_failed": 61,
+      "read_failed": 36,
+      "outcome_unobserved": 11
+    },
+    "factsEqual": false,
+    "factIdsEqual": true,
+    "cacheHit": true,
+    "cacheBusinessUnchanged": true,
+    "cacheSeconds": 3.2541237000004912,
+    "sourceUnchanged": true,
+    "coverageAvailable": true,
+    "technicalHashDifferences": [
+      {
+        "factId": "fact:256f29e9417242654596ccd3",
+        "fieldPath": "artifact.sha256",
+        "comparable": false
+      },
+      {
+        "factId": "fact:972bd638edd2c17e65e6fea4",
+        "fieldPath": "artifact.sha256",
+        "comparable": false
+      }
+    ],
+    "domainFactsEqual": true,
+    "normalizedArtifactsEqual": true,
+    "totalCoverageBytes": 437049260,
+    "passed": true
+  }
+]

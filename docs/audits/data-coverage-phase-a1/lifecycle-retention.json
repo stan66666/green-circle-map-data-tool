@@ -1,0 +1,18 @@
+{
+  "workspaceId": "data-coverage-a1-20261002",
+  "state": "succeeded",
+  "removed": true,
+  "milestone": {
+    "milestoneId": "data-coverage-a1-review-20261002",
+    "snapshotId": "data-coverage-a1-validation-20261002"
+  },
+  "snapshot": {
+    "snapshotId": "data-coverage-a1-validation-20261002",
+    "fileCount": 30120,
+    "directoryCount": 463,
+    "logicalBytes": 4349094489,
+    "compressedFiles": 28834,
+    "manifest": ".packaging/snapshots/data-coverage-a1-validation-20261002/manifest.json"
+  },
+  "longPathInvocation": true
+}

@@ -111,8 +111,8 @@ describe('应用首页和导航', () => {
     useInterfaceSettingsStore.setState({ theme: 'minimal' });
     render(<App />);
 
-    expect(await screen.findByRole('heading', { name: /绿色循环圈.*地图数据管理/u })).toBeInTheDocument();
-    expect(screen.getByText('无聊的小工具')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /绿色循环圈.*整理地图，读懂版本变化/u })).toBeInTheDocument();
+    expect(screen.getByText('地图与资料工作区')).toBeInTheDocument();
     const projectIntro = screen.getByRole('region', { name: '软件简介' });
     expect(projectIntro).toHaveTextContent(
       '闲着无聊做来玩的地图数据小工具',
@@ -311,6 +311,10 @@ describe('应用首页和导航', () => {
     expect(document.documentElement.dataset.motion).toBe('reduced');
     expect(document.querySelector('.app-shell')).toHaveAttribute('data-motion', 'reduced');
     expect(window.localStorage.getItem('green-circle.interface-motion')).toBe('reduced');
+    await user.click(screen.getByRole('button', { name: /关闭动效/u }));
+    expect(document.documentElement.dataset.motion).toBe('off');
+    expect(document.querySelector('.app-shell')).toHaveAttribute('data-motion', 'off');
+    expect(window.localStorage.getItem('green-circle.interface-motion')).toBe('off');
     await user.click(screen.getByRole('button', { name: /标准动效/u }));
     expect(document.documentElement.dataset.motion).toBe('standard');
     expect(document.querySelector('.app-shell')).toHaveAttribute('data-motion', 'standard');
@@ -330,6 +334,7 @@ describe('应用首页和导航', () => {
   it('进入地图管理后显示数据库中的地图记录', async () => {
     installApi();
     const user = userEvent.setup();
+    useInterfaceSettingsStore.setState({ theme: 'minimal' });
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: '地图管理' }));
@@ -400,7 +405,7 @@ describe('一键添加地图交互', () => {
         version: 'qcloud_20192932',
       }),
     );
-    expect(await screen.findByRole('cell', { name: 'qcloud_20192932最新地图' })).toBeInTheDocument();
+    expect(await screen.findByText('qcloud_20192932', { selector: '.map-record-name, .tech-asset-record h3, .fantasy-map-volume h3' })).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 

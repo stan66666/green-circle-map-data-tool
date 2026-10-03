@@ -8,7 +8,8 @@
     [ValidateSet("Rolling", "FullHistory")]
     [string]$AuditMode = "Rolling",
     [switch]$AllowDirtyWorktree,
-    [string]$StableFinalReceipt = ""
+    [string]$StableFinalReceipt = "",
+    [string]$FinalCloseoutReceipt = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -188,6 +189,12 @@ try {
         if ($script:gitState.dirty -and -not $AllowDirtyWorktree) {
             throw "Git 工作区存在 $($script:gitState.changedPathCount) 项未提交改动；请先建立 Git 基线，或明确使用 -AllowDirtyWorktree"
         }
+        if ($FinalCloseoutReceipt) {
+            Invoke-NativeGateStep -Name "最终收官 Gate 与源码/构建身份" -Executable "python" -Arguments @(
+                "tools/verify_final_closeout_receipt.py", $FinalCloseoutReceipt
+            )
+            break
+        }
         if ($StableFinalReceipt) {
             Invoke-NativeGateStep -Name "稳定版完整回归收据与源码身份" -Executable "python" -Arguments @(
                 "scripts/analysis/verify-stable-final-receipt.py", $StableFinalReceipt
@@ -247,22 +254,18 @@ try {
         break
     }
     "PackagedApp" {
-        if (-not $PackagedRoot -or -not $VerificationMap) {
-            throw "PackagedApp 阶段必须提供 PackagedRoot 和 VerificationMap"
-        }
+        if (-not $PackagedRoot) { throw "PackagedApp 阶段必须提供 PackagedRoot" }
         $env:GREEN_CIRCLE_PACKAGED_ROOT = [System.IO.Path]::GetFullPath($PackagedRoot)
-        $env:GREEN_CIRCLE_PACKAGE_VERIFY_MAP = [System.IO.Path]::GetFullPath($VerificationMap)
-        $env:TSX_TSCONFIG_PATH = "tsconfig.electron.json"
-        $arguments = @(
-            "tsx", "scripts/analysis/verify-packaged-add-and-compare.ts"
-        )
-        Invoke-NativeGateStep -Name "成品真实添加、解析和对比" -Executable "npx.cmd" -Arguments $arguments
         $arguments = @(
             "tools/verify_friend_release_package.py",
             "--root", ("\\?\" + $env:GREEN_CIRCLE_PACKAGED_ROOT),
             "--output", (Join-Path $reportRoot "packaged-layout-$timestamp.json")
         )
         Invoke-NativeGateStep -Name "成品目录、隐私与数据库核对" -Executable "python" -Arguments $arguments
+        Invoke-NativeGateStep -Name "无数据基座首次启动 / 真实 IPC / 三主题" -Executable "node" -Arguments @(
+            "scripts/validation/share-package-empty-smoke.mjs", $env:GREEN_CIRCLE_PACKAGED_ROOT,
+            (Join-Path $reportRoot "packaged-empty-$timestamp")
+        )
         break
     }
     "Archive" {

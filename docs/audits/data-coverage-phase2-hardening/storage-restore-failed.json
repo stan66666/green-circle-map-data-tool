@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "operation": "restore",
+  "error": "WinError 206",
+  "reason": "Windows maximum path length in UUID staging directory",
+  "originalDestination": ".packaging/work/restore-validation/data-coverage-phase2-hardening-validation-20261002",
+  "resolutionAttempt": "extended-length project root and shorter destination; no archive bytes changed"
+}

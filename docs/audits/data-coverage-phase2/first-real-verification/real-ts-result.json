@@ -1,0 +1,79 @@
+{
+  "gate": "PASS",
+  "issues": [],
+  "real": [
+    {
+      "name": "known-normal",
+      "availability": "available",
+      "counts": {
+        "evidence": 1748,
+        "facts": 5456,
+        "gaps": 5456
+      },
+      "readSeconds": 0.18995619999999996,
+      "issues": []
+    },
+    {
+      "name": "v901",
+      "availability": "available",
+      "counts": {
+        "evidence": 1803,
+        "facts": 6609,
+        "gaps": 6609
+      },
+      "readSeconds": 0.24766850000000024,
+      "issues": []
+    },
+    {
+      "name": "v902",
+      "availability": "available",
+      "counts": {
+        "evidence": 1803,
+        "facts": 6646,
+        "gaps": 6646
+      },
+      "readSeconds": 0.21969849999999996,
+      "issues": []
+    }
+  ],
+  "comparisonSeconds": 7.0669019,
+  "workerSeconds": 7.919911500000002,
+  "workerFullEquality": true,
+  "jsonRoundtripEquality": true,
+  "candidateGameplaySummary": {
+    "legacySemanticChanges": 88,
+    "gameplaySemanticChanges": 75,
+    "projectionChanges": 9,
+    "provenanceChanges": 2,
+    "knowledgeEvents": 5,
+    "comparableFacts": 273571,
+    "added": 4,
+    "removed": 2,
+    "modified": 487,
+    "uncertain": 10,
+    "rawChanges": 396,
+    "semanticChanges": 88,
+    "structureChanges": 0,
+    "changedArtifacts": 9,
+    "unresolvedArtifacts": 0
+  },
+  "auditSummary": {
+    "total": 8813,
+    "byType": {
+      "unknown_mechanic_added": 0,
+      "unknown_mechanic_change": 4036,
+      "coverage_regression": 4,
+      "knowledge_gain": 0,
+      "source_unavailable": 4508,
+      "provenance_change": 265,
+      "technical_change": 0
+    },
+    "gameplayChanges": 0
+  },
+  "auditGapCount": 4,
+  "defaultShown": 8548,
+  "retained": 8813,
+  "eventArchive": "v902\\artifacts\\coverage\\comparisons\\8e4cf83f06a1b8c1297a55e8fbe8db8645461f0dd3c350968164e1d28ac44263.json",
+  "eventArchiveBytes": 485973729,
+  "eventArchiveSha256": "088016bd2801193f1b79ead8e29ba67871f0bc3916e6eb77ce143f5a97120eef"
+}

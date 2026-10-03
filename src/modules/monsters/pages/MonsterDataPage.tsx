@@ -1,3 +1,6 @@
+import { ModuleHeader } from '@/shared/components/ThemePresentation.js';
+import { CreatureCard } from '@/shared/components/ThemePresentation.js';
+import { PolishSelect } from '@/shared/components/PolishSelect.js';
 import { useEffect, useMemo, useState } from 'react';
 import { PawPrint, RefreshCw, Search, Sparkles, Waves } from 'lucide-react';
 
@@ -267,14 +270,14 @@ export function MonsterDataPage() {
 
   return (
     <section className="page monster-data-page">
-      <header className="page-header monster-controls monster-page-header" aria-busy={state.loading}>
+      <ModuleHeader chapter="战斗波次 / 怪物图鉴" className="page-header monster-controls monster-page-header" aria-busy={state.loading}>
         <div className="monster-page-identity">
           <p className="page-kicker">地图怪物仓库</p>
           <h1>怪物数据</h1>
         </div>
         <label className="monster-map-picker">
           <span className="sr-only">地图版本</span>
-          <select value={state.selectedMapId} onChange={(event) => void state.selectMap(event.target.value)}>
+          <PolishSelect value={state.selectedMapId} onChange={(event) => void state.selectMap(event.target.value)}>
             <option value="">请选择地图</option>
             {state.maps.map((map) => (
               <option disabled={map.status !== 'ready'} key={map.mapId} value={map.mapId}>
@@ -282,7 +285,7 @@ export function MonsterDataPage() {
                 {map.status === 'ready' ? '' : '（怪物数据未完成）'}
               </option>
             ))}
-          </select>
+          </PolishSelect>
         </label>
         <div className="monster-tab-control" role="tablist" aria-label="怪物数据分类">
           {(Object.keys(tabLabels) as MonsterViewTab[]).map((tab) => {
@@ -303,7 +306,7 @@ export function MonsterDataPage() {
             );
           })}
         </div>
-      </header>
+      </ModuleHeader>
 
       {state.error && (
         <div className="page-error monster-error" role="alert">
@@ -345,23 +348,23 @@ export function MonsterDataPage() {
               <>
                 <label>
                   <span className="sr-only">怪物范围</span>
-                  <select
+                  <PolishSelect
                     aria-label="怪物范围"
                     value={state.waveScope}
                     onChange={(event) => state.setWaveScope(event.target.value === 'special' ? 'special' : 'all')}
                   >
                     <option value="all">全部怪物</option>
                     <option value="special">{`只看特殊怪（${specialMonsterCount}种）`}</option>
-                  </select>
+                  </PolishSelect>
                 </label>
                 <label>
                   <span className="sr-only">波次</span>
-                  <select value={state.waveFilter} onChange={(event) => state.setWaveFilter(event.target.value)}>
+                  <PolishSelect value={state.waveFilter} onChange={(event) => state.setWaveFilter(event.target.value)}>
                     <option value="">全部波次</option>
                     {Array.from({ length: state.data.summary.waveCount }, (_, index) => index + 1).map((wave) => (
                       <option key={wave} value={wave}>{`第${wave}波`}</option>
                     ))}
-                  </select>
+                  </PolishSelect>
                 </label>
               </>
             )}
@@ -390,7 +393,7 @@ export function MonsterDataPage() {
                     </header>
                     <div className="pet-wave-grid">
                       {monsters.map((monster) => (
-                        <article className="pet-monster-card wave-monster-card" key={monster.key}>
+                        <CreatureCard className="pet-monster-card wave-monster-card" key={monster.key}>
                           <header className="pet-monster-card-heading">
                             <div>
                               <strong>{monster.name}</strong>
@@ -410,7 +413,7 @@ export function MonsterDataPage() {
                           <p className={monster.capturable ? 'wave-monster-capture is-capturable' : 'wave-monster-capture'}>
                             {monster.captureText}
                           </p>
-                        </article>
+                        </CreatureCard>
                       ))}
                     </div>
                   </section>

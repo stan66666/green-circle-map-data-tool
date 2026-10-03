@@ -1,3 +1,7 @@
+import { ModuleHeader } from '@/shared/components/ThemePresentation.js';
+import { CatalogSurface } from '@/shared/components/ThemePresentation.js';
+import { PolishSelect } from '@/shared/components/PolishSelect.js';
+import { ReadingStatus } from '@/shared/components/ReadingStatus.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, Search, Shield, Swords } from 'lucide-react';
 import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
@@ -90,7 +94,7 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
 
   return (
     <section className={`page tower-page ${isHero ? 'tower-page-hero' : 'tower-page-growth'}`}>
-      <header className="page-header tower-page-header">
+      <ModuleHeader chapter="对象目录 / 数据范围" className="page-header tower-page-header">
         <div>
           <p className="page-kicker">{theme === 'anime' ? '冒险图鉴' : theme === 'technology' ? '数据档案' : '塔资料'}</p>
           <h1>{props.categoryLabel}</h1>
@@ -104,12 +108,13 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
             <small>{props.towers.length} 座{props.categoryLabel}</small>
           </div>
         )}
-      </header>
+      </ModuleHeader>
       <div className="tower-toolbar">
         <label className="search-control"><Search size={16} /><span>塔名检索</span><input aria-label={`搜索${props.categoryLabel}`} value={search} onChange={(event) => { const value = event.target.value; setSearch(value); void reload({ ...query, search: value || undefined }); }} placeholder={`输入${props.categoryLabel}名称`} /></label>
-        <label><span>地图版本</span><select value={mapId} onChange={(event) => { setMapId(event.target.value); void reload({ ...query, mapId: event.target.value || undefined }); }}><option value="">全部地图</option>{props.maps.map((map) => <option key={map.id} value={map.id}>{map.name} {map.version}</option>)}</select></label>
+        <label><span>地图版本</span><PolishSelect value={mapId} onChange={(event) => { setMapId(event.target.value); void reload({ ...query, mapId: event.target.value || undefined }); }}><option value="">全部地图</option>{props.maps.map((map) => <option key={map.id} value={map.id}>{map.name} {map.version}</option>)}</PolishSelect></label>
       </div>
-      {props.error && <div className="page-error" role="alert">{props.error}</div>}
+        {props.error && <div className="page-error" role="alert">{props.error}</div>}
+        {props.loading && <ReadingStatus />}
       <section className="table-section tower-catalog-section" aria-busy={props.loading}>
         <header className="tower-catalog-summary" data-catalog-state={props.loading ? 'loading' : 'ready'}>
           <div className="tower-catalog-heading">
@@ -125,6 +130,7 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
             ? <span className="tower-catalog-count"><small>收录</small><b>{props.towers.length}</b><span>座</span></span>
             : <span className="tower-catalog-count"><b>{props.towers.length}</b> 座</span>}
         </header>
+        <CatalogSurface entries={props.towers.map(t => ({ id: t.id, name: displayTowerName(t.name, props.categoryLabel) }))} category={props.categoryLabel}>
         <div className={`tower-catalog-grid${useModelCards ? ' tower-model-grid' : ''}`} role="list" aria-label={`${props.categoryLabel}目录`}>
           {props.towers.map((tower) => {
             const displayName = displayTowerName(tower.name, props.categoryLabel);
@@ -162,6 +168,7 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
             );
           })}
         </div>
+        </CatalogSurface>
         {!props.loading && !props.towers.length && <div className="empty-state"><strong>暂无{props.categoryLabel}</strong><span>当前筛选条件下没有记录。</span></div>}
       </section>
       {detailTower && <TowerPlayerProfileDialog categoryLabel={props.categoryLabel} category={props.categoryLabel === '英雄塔' ? 'hero' : 'growth'} tower={detailTower} loadProfile={props.loadPlayerProfile} onClose={closeDetail} />}

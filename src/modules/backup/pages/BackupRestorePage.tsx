@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { ModalLayer } from '@/shared/components/ModalLayer.js';
+import { ReadingStatus } from '@/shared/components/ReadingStatus.js';
 import { AlertTriangle, Archive, CheckCircle2, DatabaseBackup, HardDrive, RotateCcw, ShieldCheck, Trash2, X } from 'lucide-react';
 
 import type { BackupIssue, BackupRecord } from '../types/backup.js';
@@ -99,6 +101,7 @@ export function BackupRestorePage() {
       {error && <div className="page-error" role="alert">{error}</div>}
       {success && <div className="notice notice-neutral backup-success"><CheckCircle2 size={17} />{success}</div>}
 
+      {loading && <ReadingStatus />}
       <section className="table-section" aria-busy={loading}>
         <div className="section-heading"><div><h2>可恢复备份</h2><p>{backups.length} 份完整备份</p></div><Archive size={18} /></div>
         {backups.length ? <div className="backup-list">
@@ -127,17 +130,17 @@ export function BackupRestorePage() {
         </div>
       </section>}
 
-      {restoreTarget && <div className="dialog-backdrop" role="presentation"><section className="dialog-panel backup-restore-dialog" role="dialog" aria-modal="true" aria-label="确认恢复备份">
+      {restoreTarget && <ModalLayer><section className="dialog-panel backup-restore-dialog" role="dialog" aria-modal="true" aria-label="确认恢复备份">
         <header className="dialog-header"><div className="dialog-title-row"><RotateCcw size={18} /><h2>恢复这份备份</h2></div><button className="icon-button" type="button" aria-label="关闭" disabled={restoring} onClick={() => setRestoreTarget(null)}><X size={18} /></button></header>
         <div className="backup-restore-copy"><strong>{dateText(restoreTarget.createdAt)}</strong><p>当前数据库会先自动备份，再恢复所选数据。恢复完成后软件会重新启动。</p></div>
         <footer className="dialog-actions"><button className="button button-secondary" type="button" disabled={restoring} onClick={() => setRestoreTarget(null)}>取消</button><button className="button button-primary" type="button" disabled={restoring} onClick={() => void restore()}>{restoring ? '正在校验并恢复' : '确认恢复并重启'}</button></footer>
-      </section></div>}
+      </section></ModalLayer>}
 
-      {deleteTarget && <div className="dialog-backdrop" role="presentation"><section className="dialog-panel backup-restore-dialog" role="dialog" aria-modal="true" aria-label="确认删除备份">
+      {deleteTarget && <ModalLayer><section className="dialog-panel backup-restore-dialog" role="dialog" aria-modal="true" aria-label="确认删除备份">
         <header className="dialog-header"><div className="dialog-title-row"><Trash2 size={18} /><h2>删除这份备份</h2></div><button className="icon-button" type="button" aria-label="关闭" disabled={deleting} onClick={() => setDeleteTarget(null)}><X size={18} /></button></header>
         <div className="backup-restore-copy"><strong>{dateText(deleteTarget.createdAt)}</strong><p>这份备份中的数据库和地图解析资料将被永久删除，删除后无法恢复。</p></div>
         <footer className="dialog-actions"><button className="button button-secondary" type="button" disabled={deleting} onClick={() => setDeleteTarget(null)}>取消</button><button className="button button-danger" type="button" disabled={deleting} onClick={() => void deleteBackup()}>{deleting ? '正在删除' : '确认永久删除'}</button></footer>
-      </section></div>}
+      </section></ModalLayer>}
     </section>
   );
 }

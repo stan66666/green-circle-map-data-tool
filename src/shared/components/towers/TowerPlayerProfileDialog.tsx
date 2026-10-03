@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { DossierLayout } from '@/shared/components/ThemePresentation.js';
+import { PolishSelect } from '@/shared/components/PolishSelect.js';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertTriangle, RefreshCw, Shield, Swords, X } from 'lucide-react';
+import { AlertTriangle, BookOpen, List, RefreshCw, Shield, Swords, X } from 'lucide-react';
 import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
 
 import type {
@@ -42,6 +44,15 @@ function Fact({ label, value }: { label: string; value: string }) {
       <dt>{label}</dt><dd>{value}</dd>
     </div>
   );
+}
+
+function sourcePreview(value: string): string {
+  const text = compactSkillDescriptionText(value);
+  const sentence = text.split(/[。；;！!？?]/u)[0] ?? text;
+  if (sentence.length <= 100) return sentence;
+  const excerpt = sentence.slice(0, 100);
+  const stop = Math.max(excerpt.lastIndexOf('，'), excerpt.lastIndexOf(','));
+  return (stop > 30 ? excerpt.slice(0, stop) : excerpt) + '…';
 }
 
 function HighlightedSkillText({ value }: { value: string }) {
@@ -238,13 +249,13 @@ function FiveElementSkillSummary({
           {levelLabels.length > 0 && (
             <label className="five-element-level-select">
               <span>技能等级</span>
-              <select
+              <PolishSelect
                 aria-label={`${selectedElement}属性技能等级`}
                 value={selectedLevelLabel}
                 onChange={(event) => setSelectedLevelLabel(event.target.value)}
               >
                 {levelLabels.map((label) => <option value={label} key={label}>{label}</option>)}
-              </select>
+              </PolishSelect>
             </label>
           )}
         </div>
@@ -316,6 +327,8 @@ function PlayerSkillSection({
   const fiveElementSummary = category === 'growth'
     ? parseFiveElementSummary(sourceSummaryLines)
     : null;
+  const synopsis = sourcePreview(displayLines[0] ?? '');
+  const appendixLines = displayLines.filter((line, index) => index > 0 || line !== synopsis);
   const facts = selectedLevel ?? skill;
   const descriptionKeys = category === 'hero'
     ? profileDescriptionKeys
@@ -337,7 +350,7 @@ function PlayerSkillSection({
   const allLevelOverview = skill.mapData?.allLevelOverview ?? skill.mapDataRows ?? [];
 
   return (
-    <section className="player-skill-section" data-skill-record={String(index + 1).padStart(2, '0')} key={`${skill.name}-${index}`}>
+    <section id={`profile-skill-${index}`} className="player-skill-section" data-skill-record={String(index + 1).padStart(2, '0')} key={`${skill.name}-${index}`}>
       <div className="player-skill-heading">
         <div className="player-skill-identity">
           {structuredGrowth && <span className="player-skill-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
@@ -346,7 +359,7 @@ function PlayerSkillSection({
         {levelOptions.length > 8 && (
           <label className="skill-level-select">
             <span>技能等级</span>
-            <select
+            <PolishSelect
               aria-label={`${baseSkillName}技能等级`}
               value={selectedLevel?.key ?? ''}
               onChange={(event) => setSelectedLevelKey(event.target.value)}
@@ -354,7 +367,7 @@ function PlayerSkillSection({
               {levelOptions.map((level) => (
                 <option value={level.key} key={level.key}>{level.label}</option>
               ))}
-            </select>
+            </PolishSelect>
           </label>
         )}
         {levelOptions.length > 1 && levelOptions.length <= 8 && (
@@ -374,6 +387,8 @@ function PlayerSkillSection({
           </div>
         )}
       </div>
+      {fiveElementSummary ? <div className="skill-mechanism-preview"><small>形态与等级 · 游戏内说明参考</small><FiveElementSkillSummary summary={fiveElementSummary} branches={skill.fiveElementBranches ?? []} /></div> : displayLines.length > 0 && <div className="skill-mechanism-preview"><small>效果摘要 · 游戏内说明参考</small><p className="skill-synopsis"><HighlightedSkillText value={synopsis} /></p></div>}
+      {!hasMapData && factRows.length > 0 && <dl className="skill-fact-grid skill-fact-grid-compact">{factRows.map(([label, value]) => <Fact key={label} label={label} value={value} />)}</dl>}
       {skill.relatedNames.length > 0 && (
         <p className="skill-related"><strong>关联技能或状态：</strong>{skill.relatedNames.join('、')}</p>
       )}
@@ -399,41 +414,18 @@ function PlayerSkillSection({
               ))}
             </details>
           )}
+
+        </section>
+      )}
           {(skill.reviewNotes?.length ?? 0) > 0 && (
             <div className="needs-review" role="note">
               <strong>待核实</strong>
               {skill.reviewNotes?.map((note, noteIndex) => <p key={noteIndex}>{note}</p>)}
             </div>
           )}
-        </section>
-      )}
-      <details open={hasMapData ? undefined : true}>
-        <summary>游戏内原说明与等级说明（参考）</summary>
-        {allLevelOverview.filter((row) => row.label === '效果说明').map((row) => (
-          <p key={row.label}><HighlightedSkillText value={row.value} /></p>
-        ))}
-      <div className="skill-description">
-        <strong>游戏内说明</strong>
-        {fiveElementSummary
-          ? (
-              <FiveElementSkillSummary
-                summary={fiveElementSummary}
-                branches={skill.fiveElementBranches ?? []}
-              />
-            )
-          : displayLines.length > 0
-          ? (
-              <ul className="skill-summary-list">
-                {displayLines.map((description, descriptionIndex) => (
-                  <li key={descriptionIndex}><HighlightedSkillText value={description} /></li>
-                ))}
-              </ul>
-            )
-          : <p>未找到</p>}
-      </div>
       {(skill.detailRows?.length ?? 0) > 0 && (
         <dl className="skill-detail-grid" aria-label={`${skill.name}地图实际数据`}>
-          {skill.detailRows?.map((row) => (
+          {skill.detailRows?.slice(0, 4).map((row) => (
             <div key={row.label} data-fact-emphasis={/伤害|吸收|暴击/u.test(row.label) ? 'primary' : undefined}>
               <dt>{row.label}</dt>
               <dd><HighlightedSkillText value={row.value} /></dd>
@@ -441,7 +433,23 @@ function PlayerSkillSection({
           ))}
         </dl>
       )}
-      {!fiveElementSummary && factRows.length > 0 && (
+      {(skill.detailRows?.length ?? 0) > 4 && <details className="skill-mechanic-appendix">
+        <summary>详细机制与公式 · 另 {skill.detailRows!.length - 4} 项参数</summary>
+        <dl className="skill-detail-grid" aria-label={`${skill.name}补充机制与公式`}>
+          {skill.detailRows!.slice(4).map((row) => <div key={row.label}><dt>{row.label}</dt><dd><HighlightedSkillText value={row.value} /></dd></div>)}
+        </dl>
+      </details>}
+      <details className="skill-source-appendix">
+        <summary>游戏内原说明与等级说明（参考）</summary>
+        {allLevelOverview.filter((row) => row.label === '效果说明').map((row) => (
+          <p key={row.label}><HighlightedSkillText value={row.value} /></p>
+        ))}
+      <div className="skill-description">
+        <strong>游戏内说明</strong>
+        {appendixLines.length > 0 && !fiveElementSummary ? <ul className="skill-summary-list">{appendixLines.map((description, descriptionIndex) => <li key={descriptionIndex}><HighlightedSkillText value={description} /></li>)}</ul> : <p>效果摘要已列于上方；以下保留补充资料。</p>}
+      </div>
+
+      {hasMapData && !fiveElementSummary && factRows.length > 0 && (
         <dl className="skill-fact-grid skill-fact-grid-compact">
           {factRows.map(([label, value]) => <Fact key={label} label={label} value={value} />)}
         </dl>
@@ -459,11 +467,13 @@ export function TowerPlayerProfileDialog({
   onClose,
 }: TowerPlayerProfileDialogProps) {
   const theme = useInterfaceSettingsStore((state) => state.theme);
-  const structuredGrowth = category === 'growth' && theme !== 'minimal';
+  const structuredGrowth = true;
   const fantasyDossier = theme === 'anime';
   const [profile, setProfile] = useState<TowerPlayerProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const [activeSkill, setActiveSkill] = useState(0);
 
   const load = useCallback(async () => {
     const towerId = tower.internalId ?? tower.legacyId;
@@ -505,11 +515,30 @@ export function TowerPlayerProfileDialog({
   );
   const portraitUrl = getTowerPortraitUrl(tower.internalId);
   const ProfileIcon = category === 'hero' ? Swords : Shield;
+  useEffect(() => {
+    setActiveSkill(0);
+    if (!profile || !body.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(() => {
+      const readingLine = body.current!.getBoundingClientRect().top + 60;
+      const sections = [...body.current!.querySelectorAll<HTMLElement>('.player-skill-section')];
+      const current = sections.filter(section => section.getBoundingClientRect().top <= readingLine).at(-1) ?? sections[0];
+      if (current) setActiveSkill(Number(current.dataset.skillRecord) - 1);
+    }, { root: body.current, rootMargin: '-8% 0px -65% 0px', threshold: 0 });
+    body.current.querySelectorAll('.player-skill-section').forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, [profile]);
+  function goTo(target: string) {
+    const element = body.current?.querySelector<HTMLElement>(target);
+    if (!element) return;
+    if (element instanceof HTMLDetailsElement) element.open = true;
+    element.scrollIntoView({ block: 'start' });
+  }
 
   return createPortal(
     <div className="dialog-backdrop" role="presentation">
       <section
         className={`dialog-panel player-profile-dialog player-profile-dialog-${category}`}
+        data-dossier-theme={theme}
         data-dialog-structure={structuredGrowth || fantasyDossier ? 'entity-dossier' : undefined}
         role="dialog"
         aria-modal="true"
@@ -540,8 +569,14 @@ export function TowerPlayerProfileDialog({
           </button>
         </header>
 
-        <div className="player-profile-body" aria-busy={loading}>
-          {loading && <div className="profile-loading">正在读取中文塔资料...</div>}
+        {!loading && profile && <nav className="profile-reading-bar" aria-label="档案阅读导航">
+          <button type="button" onClick={() => goTo('.profile-overview')}><Shield size={14} aria-hidden="true" />基础属性</button>
+          <button type="button" onClick={() => goTo('.profile-skills')}><List size={14} aria-hidden="true" />技能档案 <small>{displaySkills.length}</small></button>
+          <button type="button" onClick={() => goTo('.profile-description')}><BookOpen size={14} aria-hidden="true" />来源说明</button>
+          <span>先看属性与参数，再查原始资料</span>
+        </nav>}
+        <div className="player-profile-body" aria-busy={loading} ref={body}>
+          {loading && <div className="profile-loading" role="status"><i aria-hidden="true" /><span>正在读取中文塔资料...</span></div>}
           {!loading && error && (
             <div className="profile-error" role="alert">
               <AlertTriangle size={18} />
@@ -561,7 +596,8 @@ export function TowerPlayerProfileDialog({
                 </div>
               )}
 
-              <div className="profile-command-layout">
+              <section className="profile-mechanism" aria-label="塔说明摘要"><small>阅读导览 · 地图说明参考</small><p>{sourcePreview(profile.stats.description.split(/伤害特点[：:]/u).at(-1) ?? profile.stats.description) || '当前档案没有可用的机制摘要，请查看技能与来源资料。'}</p><span>{displaySkills.length} 项技能 · 基础属性 / 当前等级参数 / 来源附录</span></section>
+              <DossierLayout>
                 <section className="profile-overview" aria-labelledby="tower-overview-title">
                   <div className="profile-panel-heading">
                     <small>{categoryLabel}</small>
@@ -598,10 +634,10 @@ export function TowerPlayerProfileDialog({
                           <Fact label="射程" value={profile.stats.range} />
                         </dl>
                       )}
-                  <div className="profile-description">
-                    <strong>游戏内说明</strong>
-                    <p>{compactSkillDescriptionText(profile.stats.description)}</p>
-                  </div>
+                  <details className="profile-description">
+                    <summary>地图原始说明（参考）</summary>
+                    <p>{profile.stats.description}</p>
+                  </details>
                   {(structuredGrowth || fantasyDossier) && (
                     <dl className="profile-source-status" aria-label="档案来源与状态">
                       <div><dt>地图来源</dt><dd>{tower.mapName} {tower.mapVersion}</dd></div>
@@ -609,6 +645,7 @@ export function TowerPlayerProfileDialog({
                       <div><dt>资料状态</dt><dd>真实地图档案已读取</dd></div>
                     </dl>
                   )}
+                  <nav className="profile-skill-outline" aria-label="技能目录"><small>技能目录</small>{displaySkills.map((skill, index) => <button type="button" key={index} aria-current={activeSkill === index ? 'location' : undefined} onClick={() => { setActiveSkill(index); goTo(`#profile-skill-${index}`); }}><span>{String(index + 1).padStart(2, '0')}</span>{skill.name}<span aria-hidden="true">↗</span></button>)}</nav>
                 </section>
 
                 <section className="profile-skills" aria-labelledby="tower-skills-title">
@@ -630,12 +667,13 @@ export function TowerPlayerProfileDialog({
                     />
                   ))}
                 </section>
-              </div>
+              </DossierLayout>
             </>
           )}
         </div>
 
         <footer className="dialog-actions">
+          <span className="profile-footer-hint"><kbd>Esc</kbd> 关闭档案 · 来源资料默认折叠</span>
           <button className="button button-primary" type="button" onClick={onClose}>关闭</button>
         </footer>
       </section>

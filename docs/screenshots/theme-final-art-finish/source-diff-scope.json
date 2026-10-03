@@ -1,0 +1,10 @@
+{
+  "changed": [
+    "src/app/styles.css",
+    "src/shared/components/ArchiveStage.tsx"
+  ],
+  "added": [
+    "src/app/styles/theme-final-art-finish.css"
+  ],
+  "allOtherSourceFilesUnchanged": true
+}

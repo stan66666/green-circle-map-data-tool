@@ -849,7 +849,7 @@ tbody tr:hover {
 .anime-play-art {
   position: absolute;
   inset: 0 0 0 34%;
-  background: url('../../assets/anime-creature-archive.png') 58% 46% / cover no-repeat;
+  background: transparent;
   opacity: 0.86;
   animation: anime-art-drift 8s ease-in-out infinite alternate;
 }
@@ -963,7 +963,7 @@ tbody tr:hover {
 }
 
 .home-theme-scene-technology {
-  background: url('../../assets/technology-hud-archive.png') center 44% / cover no-repeat;
+  background: #101925;
 }
 
 .home-theme-scene-technology::before {

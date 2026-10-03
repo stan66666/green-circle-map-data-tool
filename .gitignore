@@ -62,3 +62,7 @@ docs/screenshots/theme-premium-motion/
 /docs/audits/data-coverage-phase2-hardening/before-report.json
 /docs/audits/data-coverage-phase2-hardening/after-report.json
 /docs/audits/data-coverage-phase2-hardening/unknown-hardening-reconciliation.json
+
+# Historical raw process receipts and full identity payload remain local audit evidence.
+/docs/audits/**/*.exit
+/docs/audits/v901-identity-root-cause/before-report.json

@@ -1,257 +1,91 @@
+"""Fail-closed validation of data-baseline-free share packages."""
 from __future__ import annotations
-
-import argparse
-import json
-import sqlite3
-import shutil
-import sys
-import tempfile
-import uuid
-import zipfile
-from pathlib import Path, PurePosixPath
+import argparse,json,stat,tempfile,zipfile
+from pathlib import Path,PurePosixPath
 from typing import Any
-
-
-ZERO_ROW_TABLES = (
-    "battle_records",
-    "battle_record_growth_towers",
-    "battle_record_hero_towers",
-    "data_snapshots",
-    "comparison_results",
-    "migration_batches",
-    "app_settings",
-)
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def read_json(path: Path) -> dict[str, Any]:
-    value = json.loads(path.read_text(encoding="utf-8-sig"))
-    if not isinstance(value, dict):
-        raise ValueError(f"JSON 根节点必须是对象：{path}")
+ROOT_FILES=set('无聊的小工具.exe|版本信息.json|使用说明.txt|版本更新说明.txt|关键文件SHA256.txt|chrome_100_percent.pak|chrome_200_percent.pak|d3dcompiler_47.dll|dxcompiler.dll|dxil.dll|ffmpeg.dll|icudtl.dat|libEGL.dll|libGLESv2.dll|LICENSE|LICENSES.chromium.html|resources.pak|snapshot_blob.bin|v8_context_snapshot.bin|version|vk_swiftshader_icd.json|vk_swiftshader.dll|vulkan-1.dll'.split('|'))
+DENIED_PARTS=set('app_data|seed-app-data|.packaging|.git|node_modules|tools|scripts|tests|docs|maps|maps_inbox|database|backups|backup|evidence|gold|snapshots|snapshot|audits|audit|archives|archive|diagnostics|retained-history|milestones|gate-reports|objects|source|src'.split('|'))
+DENIED_SUFFIXES={'.db','.sqlite','.sqlite3','.w3x','.w3m','.mpq','.db-wal','.db-shm','.map'}
+ASSERTIONS=['FORMAL DATABASE INCLUDED','FORMAL MAP REPOSITORY INCLUDED','BACKUPS INCLUDED','PACKAGING CAS INCLUDED','GOLD / EVIDENCE STORE INCLUDED','SNAPSHOT STORE INCLUDED','AUDIT STORE INCLUDED','HISTORICAL DEV ARCHIVES INCLUDED','PRE-CLEANUP ARCHIVE INCLUDED','DATA BASELINE INCLUDED']
+def read_json(path:Path)->dict[str,Any]:
+    value=json.loads(path.read_text(encoding='utf-8-sig'))
+    if not isinstance(value,dict): raise ValueError('JSON root must be object')
     return value
 
+def allowed_runtime_path(path:PurePosixPath)->bool:
+    p=path.parts
+    if len(p)==1: return p[0] in ROOT_FILES
+    if p[0]=='locales': return len(p)==2 and path.suffix=='.pak'
+    if p[:2]==('resources','parser'):
+        return p[2:] in [('green-circle-parser.exe',),('build-info.json',)] or (len(p)>3 and p[2]=='_internal')
+    if p[:2]==('resources','app'):
+        if p[2:]==('package.json',): return True
+        if p[2:4]==('dist','electron'): return len(p)==5 and path.suffix in {'.js','.cjs'}
+        if p[2:4]==('dist','renderer'): return p[4:]==('index.html',) or (len(p)>5 and p[4]=='assets' and path.suffix.lower() in {'.js','.css','.png','.jpg','.jpeg','.webp','.svg','.woff','.woff2','.ttf','.ico'})
+    return False
 
-def count_rows(connection: sqlite3.Connection, table: str) -> int:
-    return int(connection.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0])
+def validate_directory(root:Path)->dict[str,Any]:
+    root=root.resolve(); failures=[]; matches=[]; inventory=[]
+    required=['无聊的小工具.exe','版本信息.json','使用说明.txt','resources/parser/green-circle-parser.exe','resources/parser/build-info.json','resources/app/package.json','resources/app/dist/electron/main.js','resources/app/dist/electron/preload.cjs','resources/app/dist/electron/comparison-worker.js','resources/app/dist/renderer/index.html']
+    for name in required:
+        if not (root/name).is_file(): failures.append('缺少分享包文件：'+name)
+    for file in sorted(root.rglob('*')):
+        relative=PurePosixPath(file.relative_to(root).as_posix()); info=file.lstat()
+        if file.is_symlink() or getattr(info,'st_file_attributes',0)&0x400:
+            failures.append('分享包不允许链接：'+str(relative)); continue
+        denied_parts={p.lower() for p in relative.parts}&DENIED_PARTS
+        # PyInstaller's dynamically loaded parser modules/config are runtime dependencies.
+        if relative.parts[:4]==('resources','parser','_internal','tools'): denied_parts.discard('tools')
+        if denied_parts or relative.suffix.lower() in DENIED_SUFFIXES:
+            matches.append(str(relative));failures.append('数据基座或开发资料禁入路径：'+str(relative))
+        if not file.is_file(): continue
+        if relative.suffix.lower() in {'.zip','.7z','.tar','.gz','.bak'} and relative.as_posix()!='resources/parser/_internal/base_library.zip':
+            matches.append(str(relative));failures.append('内部档案禁入：'+str(relative))
+        if not allowed_runtime_path(relative): failures.append('不在运行文件 allowlist：'+str(relative))
+        with file.open('rb') as stream: header=stream.read(16)
+        if header.startswith((b'SQLite format 3\0',b'HM3W',b'MPQ\x1a')):
+            failures.append('伪装扩展名的数据库/原始地图：'+str(relative));matches.append(str(relative))
+        if file.suffix.lower() in {'.json','.txt','.js','.cjs','.html','.css'}:
+            content=file.read_text(encoding='utf-8-sig',errors='replace').replace('\\\\','\\')
+            if 'C:\\Users\\' in content or 'C:/Users/' in content: failures.append('分享包泄露用户路径：'+str(relative))
+        inventory.append({'path':str(relative),'bytes':info.st_size})
+    if (root/'版本信息.json').is_file():
+        try:
+            metadata=read_json(root/'版本信息.json')
+            if metadata.get('dataBaselineIncluded') is not False or metadata.get('seedMapCount')!=0: failures.append('版本信息必须声明 dataBaselineIncluded=false, seedMapCount=0')
+            if metadata.get('gitDirty') is not False or len(str(metadata.get('gitCommit','')))!=40: failures.append('分享包必须来自干净的 Git commit')
+        except (ValueError,OSError) as error: failures.append('版本信息无效：'+str(error))
+    return {'passed':not failures,'root':str(root),'failures':failures,'forbiddenMatches':sorted(set(matches)),'fileCount':len(inventory),'unpackedBytes':sum(x['bytes'] for x in inventory),'largestFiles':sorted(inventory,key=lambda x:x['bytes'],reverse=True)[:20],'files':inventory,'negativeAssertions':{name:'NO' if not matches else 'UNVERIFIED' for name in ASSERTIONS}}
 
-
-def validate_directory(root: Path) -> dict[str, Any]:
-    root = root.resolve()
-    failures: list[str] = []
-    resources = root / "resources"
-    seed = resources / "seed-app-data"
-    database_path = seed / "database" / "green-circle.db"
-    manifest_path = seed / "bundled-maps.json"
-    required = (
-        root / "无聊的小工具.exe",
-        root / "版本信息.json",
-        root / "使用说明.txt",
-        resources / "parser" / "green-circle-parser.exe",
-        resources / "app" / "dist" / "electron" / "main.js",
-        database_path,
-        manifest_path,
-    )
-    for path in required:
-        if not path.is_file():
-            failures.append(f"缺少分享包文件：{path.relative_to(root)}")
-
-    if failures:
-        return {"passed": False, "root": str(root), "failures": failures}
-
-    manifest = read_json(manifest_path)
-    baseline_id = str(manifest.get("baselineMapId") or "")
-    baseline_hash = str(manifest.get("baselineHash") or "")
-    if manifest.get("schemaVersion") != 1 or not baseline_id:
-        failures.append("内置数据基座清单无效")
-    if len(baseline_hash) != 64:
-        failures.append("内置数据基座 SHA-256 无效")
-
-    maps_root = seed / "maps"
-    map_directories = sorted(path.name for path in maps_root.iterdir() if path.is_dir())
-    if map_directories != [baseline_id]:
-        failures.append(f"分享包必须且只能包含一个地图数据基座：{map_directories}")
-    forbidden_maps = sorted(str(path.relative_to(root)) for path in seed.rglob("*.w3x"))
-    forbidden_sources = sorted(
-        str(path.relative_to(root)) for path in seed.rglob("source") if path.is_dir()
-    )
-    if forbidden_maps:
-        failures.append(f"分享包含原始地图文件：{forbidden_maps}")
-    if forbidden_sources:
-        failures.append(f"分享包含原始地图目录：{forbidden_sources}")
-
-    artifact_manifest_path = maps_root / baseline_id / "artifacts" / "manifest.json"
-    if not artifact_manifest_path.is_file():
-        failures.append("数据基座缺少解析清单")
-        artifact_manifest: dict[str, Any] = {}
-    else:
-        artifact_manifest = read_json(artifact_manifest_path)
-        if artifact_manifest.get("mapId") != baseline_id:
-            failures.append("数据基座解析清单 mapId 不一致")
-        if str(artifact_manifest.get("mapSha256") or "") != baseline_hash:
-            failures.append("数据基座解析清单哈希不一致")
-        if artifact_manifest.get("status") != "ready":
-            failures.append(f"数据基座不是 ready：{artifact_manifest.get('status')}")
-
-    database_uri_path = str(database_path)
-    if database_uri_path.startswith("\\\\?\\UNC\\"):
-        database_uri_path = "\\\\" + database_uri_path[8:]
-    elif database_uri_path.startswith("\\\\?\\"):
-        database_uri_path = database_uri_path[4:]
-    connection = sqlite3.connect(Path(database_uri_path).as_uri() + "?mode=ro", uri=True)
-    connection.row_factory = sqlite3.Row
-    try:
-        integrity = str(connection.execute("PRAGMA integrity_check").fetchone()[0])
-        foreign_key_issues = len(connection.execute("PRAGMA foreign_key_check").fetchall())
-        if integrity != "ok":
-            failures.append(f"分享包数据库完整性失败：{integrity}")
-        if foreign_key_issues:
-            failures.append(f"分享包数据库存在 {foreign_key_issues} 条外键异常")
-        migration_version = int(
-            connection.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0]
-        )
-        if migration_version != 8:
-            failures.append(f"分享包数据库 migration 应为 8，实际为 {migration_version}")
-
-        map_rows = connection.execute(
-            """
-            SELECT id, name, file_path, repository_file_path, data_directory,
-                   data_role, deleted_at
-            FROM maps
-            """
-        ).fetchall()
-        if len(map_rows) != 1:
-            failures.append(f"分享包数据库地图应为 1 条，实际为 {len(map_rows)}")
-        elif dict(map_rows[0]) != {
-            "id": baseline_id,
-            "name": "内置数据基座",
-            "file_path": "内置数据基座",
-            "repository_file_path": None,
-            "data_directory": f"maps/{baseline_id}",
-            "data_role": "baseline",
-            "deleted_at": None,
-        }:
-            failures.append(f"分享包数据基座身份或隐私字段错误：{dict(map_rows[0])}")
-
-        counts = {
-            "maps": count_rows(connection, "maps"),
-            "growth_towers": count_rows(connection, "growth_towers"),
-            "hero_towers": count_rows(connection, "hero_towers"),
-        }
-        declared_counts = artifact_manifest.get("counts") or {}
-        declared_growth = declared_counts.get("growthTowers")
-        declared_hero = declared_counts.get("heroTowers")
-        if not isinstance(declared_growth, int) or counts["growth_towers"] != declared_growth:
-            failures.append("数据库成长塔数量与基座解析清单不一致")
-        if not isinstance(declared_hero, int) or counts["hero_towers"] != declared_hero:
-            failures.append("数据库英雄塔数量与基座解析清单不一致")
-        for table in ZERO_ROW_TABLES:
-            row_count = count_rows(connection, table)
-            counts[table] = row_count
-            if row_count != 0:
-                failures.append(f"分享包不应包含 {table} 数据，实际 {row_count} 条")
-    finally:
-        connection.close()
-
-    private_path_hits: list[str] = []
-    for path in seed.rglob("*"):
-        if not path.is_file() or path.suffix.lower() not in {".json", ".txt", ".md", ".csv"}:
-            continue
-        text = path.read_text(encoding="utf-8-sig", errors="ignore")
-        normalized_text = text.replace("\\\\", "\\")
-        if "C:\\Users\\" in normalized_text or "C:/Users/" in normalized_text:
-            private_path_hits.append(str(path.relative_to(root)))
-    if private_path_hits:
-        failures.append(f"分享包数据基座泄露本机用户路径：{private_path_hits}")
-
-    return {
-        "passed": not failures,
-        "root": str(root),
-        "baselineMapId": baseline_id,
-        "baselineHash": baseline_hash,
-        "mapDirectoryCount": len(map_directories),
-        "databaseCounts": counts,
-        "integrityCheck": integrity,
-        "foreignKeyIssueCount": foreign_key_issues,
-        "migrationVersion": migration_version,
-        "failures": failures,
-    }
-
-
-def safe_archive_members(archive: zipfile.ZipFile) -> tuple[str | None, list[str]]:
-    failures: list[str] = []
-    top_levels: set[str] = set()
+def safe_archive_members(archive:zipfile.ZipFile)->tuple[str|None,list[str]]:
+    failures=[];top_levels=set();seen=set()
     for info in archive.infolist():
-        path = PurePosixPath(info.filename.replace("\\", "/"))
-        if path.is_absolute() or ".." in path.parts:
-            failures.append(f"压缩包存在不安全路径：{info.filename}")
-            continue
-        if path.parts:
-            top_levels.add(path.parts[0])
-    if len(top_levels) != 1:
-        failures.append(f"压缩包顶层目录数量不是 1：{sorted(top_levels)}")
-        return None, failures
-    return next(iter(top_levels)), failures
+        path=PurePosixPath(info.filename.replace('\\','/'));canonical=str(path).casefold()
+        if path.is_absolute() or '..' in path.parts or any(':' in p for p in path.parts): failures.append('压缩包存在不安全路径：'+info.filename)
+        if canonical in seen: failures.append('压缩包存在重复路径：'+info.filename)
+        seen.add(canonical)
+        if stat.S_ISLNK(info.external_attr>>16): failures.append('压缩包不允许链接：'+info.filename)
+        if path.parts: top_levels.add(path.parts[0])
+    if len(top_levels)!=1:
+        failures.append('压缩包顶层目录数量不是 1：'+str(sorted(top_levels)));return None,failures
+    return next(iter(top_levels)),failures
 
-
-def validate_archive(path: Path, workspace_path: Path | None = None) -> dict[str, Any]:
-    path = path.resolve()
+def validate_archive(path:Path,workspace_path:Path|None=None)->dict[str,Any]:
+    path=path.resolve()
     with zipfile.ZipFile(path) as archive:
-        archive_entry_count = len(archive.infolist())
-        first_bad_file = archive.testzip()
-        top_level, failures = safe_archive_members(archive)
-        if first_bad_file:
-            failures.append(f"压缩包 CRC 校验失败：{first_bad_file}")
-        if failures or not top_level:
-            return {"passed": False, "archive": str(path), "failures": failures}
-        if workspace_path is None:
-            with tempfile.TemporaryDirectory(prefix="green-circle-release-gate-") as temp_dir:
-                archive.extractall(temp_dir)
-                result = validate_directory(Path(temp_dir) / top_level)
-        else:
-            extraction_root = workspace_path / "av"
-            extraction_root.mkdir(parents=True, exist_ok=False)
-            archive.extractall(extraction_root)
-            result = validate_directory(extraction_root / top_level)
-            if result["passed"]:
-                shutil.rmtree(extraction_root)
-    result["archive"] = str(path)
-    result["archiveEntryCount"] = archive_entry_count
+        top_level,failures=safe_archive_members(archive);bad=archive.testzip()
+        if bad:failures.append('压缩包 CRC 校验失败：'+bad)
+        if failures or not top_level:return {'passed':False,'archive':str(path),'failures':failures}
+        with tempfile.TemporaryDirectory(prefix='green-circle-release-gate-',dir=workspace_path) as directory:
+            archive.extractall(directory);result=validate_directory(Path(directory)/top_level)
+        result.update(archive=str(path),archiveEntryCount=len(archive.infolist()),archiveBytes=path.stat().st_size,crc='PASS')
     return result
 
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="验收朋友版目录或最终 ZIP")
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--root", type=Path)
-    source.add_argument("--archive", type=Path)
-    parser.add_argument("--output", type=Path)
-    return parser.parse_args()
-
-
-def main() -> int:
-    args = parse_args()
-    if args.root:
-        result = validate_directory(args.root)
-    else:
-        sys.path.insert(0, str(ROOT / "tools"))
-        from storage_lifecycle import TaskWorkspace
-
-        workspace_id = "zip-" + uuid.uuid4().hex[:8]
-        with TaskWorkspace(
-            ROOT,
-            "verify friends release archive",
-            workspace_id=workspace_id,
-        ) as workspace:
-            result = validate_archive(args.archive, workspace.path)
-            workspace.finish(succeeded=bool(result["passed"]))
+def main()->int:
+    parser=argparse.ArgumentParser(description='验收无数据基座分享包');source=parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--root',type=Path);source.add_argument('--archive',type=Path);parser.add_argument('--output',type=Path);args=parser.parse_args()
+    result=validate_directory(args.root) if args.root else validate_archive(args.archive)
     if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(
-            json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0 if result["passed"] else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+        args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({k:v for k,v in result.items() if k!='files'},ensure_ascii=False,indent=2));return 0 if result['passed'] else 1
+if __name__=='__main__':raise SystemExit(main())

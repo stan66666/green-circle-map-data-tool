@@ -1,0 +1,72 @@
+{
+  "name": "v901",
+  "version": "V9.0.1",
+  "sourceSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+  "fullPipelineSeconds": 182.16662929999438,
+  "a2RebuildSeconds": 7.211314500003937,
+  "a2CacheSeconds": 1.1888793999969494,
+  "businessCacheSeconds": 3.843174599998747,
+  "businessFactsEqualExceptNonComparableHash": true,
+  "factIdsEqual": true,
+  "relationsEqual": true,
+  "entitiesEqual": true,
+  "nonComparableDeltas": [
+    {
+      "id": "fact:972bd638edd2c17e65e6fea4",
+      "fieldPath": "artifact.sha256",
+      "comparable": false
+    },
+    {
+      "id": "fact:256f29e9417242654596ccd3",
+      "fieldPath": "artifact.sha256",
+      "comparable": false
+    }
+  ],
+  "cacheHit": true,
+  "cacheKnownBytesUnchanged": true,
+  "cacheUnknownManifestUnchanged": true,
+  "sourceUnchanged": true,
+  "a1Validation": {
+    "valid": true,
+    "issues": [],
+    "evidenceCount": 1803,
+    "processingRecordCount": 580,
+    "memberCount": 1719
+  },
+  "unknownFacts": 6609,
+  "gaps": 6609,
+  "evidenceIds": 1803,
+  "factTypes": {
+    "unknown_script_region": 3754,
+    "unknown_binding": 2515,
+    "unknown_object_behavior": 165,
+    "opaque_source_member": 103,
+    "unsupported_structure": 72
+  },
+  "gapCategories": {
+    "unbound": 2515,
+    "unexplained": 4022,
+    "unread": 72
+  },
+  "candidateIdentities": 1,
+  "parserIdentity": {
+    "sourceSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+    "identitySchemaVersion": 1,
+    "parserVersion": "52",
+    "parserBuildSha256": "47ae303ec09e5309c231962a47a33cd693cc7384cd23f91e730b6627d73c8d6e",
+    "parserConfigVersion": "4",
+    "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+    "factSchemaVersion": "1",
+    "factSchemaSha256": "fbf6f40cd0066ca35fa42da3e291a0a2f2692ffbc5f6e5358f958ee91ec19672",
+    "domainAdapterVersion": "phase1-1",
+    "adapterSha256": "e0157d593a93756f644eada163ebc493d2e37d8799c5fa8b8d82b62810fbfcaa",
+    "manualDecisionVersion": "source-scoped-1",
+    "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+    "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+  },
+  "storage": {
+    "latestGraphBytes": 17172929,
+    "retainedUnknownBytes": 85428819
+  },
+  "pass": true
+}

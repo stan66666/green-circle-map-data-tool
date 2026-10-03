@@ -1,0 +1,14 @@
+{
+  "a1Validation": {
+    "valid": true,
+    "issues": [],
+    "evidenceCount": 158,
+    "processingRecordCount": 290,
+    "memberCount": 90
+  },
+  "facts": 5421,
+  "gaps": 5421,
+  "snapshotIdentityCurrent": true,
+  "canonicalAvailability": "available",
+  "canonicalIssues": []
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "version": "V8.7.1",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.7.2",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.7.3",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.5.8",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.7.0",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.2.9",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.2.4",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.7.4",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.7.5",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.5.4",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.6.5",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.7.6",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.7.7",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.7.8",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.7.9",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.8.1",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  },
+  {
+    "version": "V8.8.2",
+    "parser": "46",
+    "excludedAbilitiesRemaining": 0
+  }
+]

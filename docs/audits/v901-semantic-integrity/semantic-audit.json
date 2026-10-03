@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "pair": {
+    "baseline": "V8.8.2",
+    "current": "V9.0.1",
+    "baselineMapId": "017fa366-23ee-4d51-9cfd-d238667d3cf1",
+    "currentMapId": "34705375-2984-4b48-a679-6a3158532461"
+  },
+  "before159Classification": {
+    "total": 159,
+    "categories": [
+      {
+        "id": "confirmed_real_gameplay_change",
+        "label": "已确认真实玩法变化",
+        "count": 5,
+        "basis": [
+          "冰封塔 2 条效果变化",
+          "不死族巫师/剑士/小熊猫 3 条额外技能概率变化"
+        ]
+      },
+      {
+        "id": "duplicate_fact",
+        "label": "重复事实",
+        "count": 4,
+        "basis": [
+          "巫妖塔顶层与能力投影重复 1 条",
+          "狂狼塔范围投影重复 1 条",
+          "怪物随机池/技能列表重复 2 条"
+        ]
+      },
+      {
+        "id": "level_aggregation_error",
+        "label": "等级聚合错误",
+        "count": 41,
+        "basis": [
+          "冰封塔 13 级摘要、伤害、射程与技能汇总被逐级展开"
+        ]
+      },
+      {
+        "id": "representation_only_change",
+        "label": "仅表达形式变化",
+        "count": 9,
+        "basis": [
+          "猛犸 4 条编译变量/公式表达",
+          "五行塔 1 条公式表达",
+          "狂狼塔 4 条等级/括号表达"
+        ]
+      },
+      {
+        "id": "normalization_issue",
+        "label": "语义规范化问题",
+        "count": 2,
+        "basis": [
+          "剑圣塔攻击类型与伤害类型混合 1 条",
+          "天神塔顶层与能力伤害类型重复 1 条"
+        ]
+      },
+      {
+        "id": "source_provenance_difference",
+        "label": "来源或编译表示差异",
+        "count": 98,
+        "basis": [
+          "炎魔塔对象来源迁移 87 条",
+          "塔机制来源指纹 10 条",
+          "怪物脚本局部变量改名 1 条"
+        ]
+      },
+      {
+        "id": "unresolved",
+        "label": "未解决",
+        "count": 0,
+        "basis": []
+      }
+    ],
+    "realAtThatStage": 5,
+    "falseOrTechnicalAtThatStage": 154
+  },
+  "after": {
+    "displayedBusinessRows": 9,
+    "businessEvents": 9,
+    "playerTowers": {
+      "total": 53,
+      "added": 1,
+      "removed": 0,
+      "modified": 0,
+      "uncertain": 0,
+      "unchanged": 52
+    },
+    "classifiedTowers": {
+      "total": 51,
+      "added": 0,
+      "removed": 0,
+      "modified": 1,
+      "uncertain": 0,
+      "unchanged": 50,
+      "coverageOnly": 0
+    },
+    "monsters": {
+      "ruleModified": 2,
+      "baselineTotal": 207,
+      "currentTotal": 207,
+      "comparable": 207,
+      "added": 0,
+      "removed": 0,
+      "modified": 3,
+      "unchanged": 204
+    },
+    "commonFacts": {
+      "comparableFacts": 263504,
+      "added": 3785,
+      "removed": 2,
+      "modified": 401,
+      "uncertain": 136,
+      "rawChanges": 3437,
+      "semanticChanges": 726,
+      "structureChanges": 110,
+      "changedArtifacts": 25,
+      "unresolvedArtifacts": 0
+    },
+    "domainCoverage": {
+      "translated": 5,
+      "alreadyDisplayed": 4,
+      "supplemental": 1,
+      "uncertain": 0,
+      "unassigned": 0,
+      "rawChanges": 3437,
+      "byDomain": {
+        "hero_tower": 1,
+        "growth_tower": 0,
+        "classified_tower": 0,
+        "monster": 0,
+        "pet": 0,
+        "unassigned": 0
+      }
+    },
+    "unresolvedBusinessChanges": 0
+  },
+  "businessChanges": [
+    {
+      "count": 1,
+      "entity": "冰龙塔",
+      "change": "新增成长塔"
+    },
+    {
+      "count": 2,
+      "entity": "冰封塔",
+      "change": "1级与满级效果：伤害系数 650→700，触发间隔 0.2秒→0.3秒"
+    },
+    {
+      "count": 2,
+      "entity": "兽王/伏魔随机技能池",
+      "change": "新增 2%（1/50）第二次独立随机技能判定"
+    },
+    {
+      "count": 1,
+      "entity": "英雄旗帜固定英雄",
+      "change": "固定英雄名单新增凤凰塔"
+    },
+    {
+      "count": 3,
+      "entity": "不死族巫师/剑士/小熊猫",
+      "change": "指定额外技能判定 1/3→1/4"
+    }
+  ],
+  "announcementMapping": [
+    {
+      "index": 1,
+      "text": "新增冰龙塔",
+      "recognized": true,
+      "evidence": "成长塔数量 17→18；冰龙塔状态=新增"
+    },
+    {
+      "index": 2,
+      "text": "兽王/伏魔 2% 双技能",
+      "recognized": true,
+      "evidence": "两个随机技能池各新增 1/50 独立判定"
+    },
+    {
+      "index": 3,
+      "text": "英雄旗帜固定英雄新增凤凰",
+      "recognized": true,
+      "evidence": "rule_has_member 关系新增 A9P0 凤凰塔"
+    },
+    {
+      "index": 4,
+      "text": "冰封塔 等级×700、0.3秒",
+      "recognized": true,
+      "evidence": "1级 700/0.3秒，满级 9100/0.3秒；完整13级序列保留在事实层"
+    },
+    {
+      "index": 5,
+      "text": "优化无尽卡顿",
+      "recognized": false,
+      "evidence": "当前数据模型不表示运行时性能/触发优化；未制造业务变化"
+    }
+  ],
+  "sampleCauses": {
+    "猛犸": "新版编译后的局部变量和中间表达式被当成人类公式；现先绑定能力分支并做局部标量替换，地图核实公式保持不变。",
+    "剑圣塔": "ATTACK_TYPE_NORMAL 与 DAMAGE_TYPE_NORMAL 被拼到同一伤害类型列表；现拆分攻击类型与伤害类型。",
+    "巫妖塔": "同一能力的顶层语义事实、等级投影和嵌套 ability 投影重复进入适配器；现保留 provenance，但业务层只选 canonical 事实。",
+    "狂狼塔": "技能等级、多个来源投影和括号形式被错误聚合；现按 level.key 建立身份并规范 I2R/R2I/冗余括号。",
+    "五行塔": "旧版直接表达式与新版局部变量表达式未先替换，导致无法证明等价；现解析能力分支内稳定局部绑定后再规范公式。"
+  },
+  "factKeyFinding": {
+    "missingStableLevelDimension": true,
+    "before": "entity + skill + label + occurrence fallback",
+    "after": "entity + skill + stable level.key；无 key 时才使用 label + occurrence，并保留 variant/qualifier"
+  },
+  "duplicateOrigins": [
+    "逐等级 summary_lines 与顶层技能汇总重复",
+    "同一能力的顶层 actual_data 与嵌套 ability 投影重复",
+    "多个相同 source/inheritance 事实重复投射",
+    "常规随机池与新增第二次抽取被拼成一个随机池"
+  ],
+  "symmetry": {
+    "forwardBusinessRows": 9,
+    "reverseBusinessRows": 9,
+    "passed": true
+  },
+  "historyRegression": {
+    "mapVersions": 18,
+    "unorderedPairs": 153,
+    "directedPairs": 306,
+    "adjacentPairs": 17,
+    "failures": 0,
+    "warnings": 0
+  },
+  "artifacts": {
+    "before": "../v901-identity-root-cause/final-forward-report.json",
+    "after": "after-report.json",
+    "reverse": "after-reverse-report.json",
+    "history": "../version-data-integrity.json"
+  },
+  "commonFactReleaseAudit": {
+    "rollingVersions": 5,
+    "rollingPairs": 4,
+    "fullHistoryVersions": 18,
+    "fullHistoryPairs": 17,
+    "unexplainedArtifacts": 0,
+    "unassignedChanges": 0,
+    "failures": 0,
+    "v882ToV901SourceUncertainties": 166,
+    "v882ToV901BusinessUncertainties": 0
+  },
+  "validation": {
+    "typescript": "passed",
+    "vitestFiles": 89,
+    "vitestTests": 430,
+    "pythonDataTests": 156,
+    "productionBuild": "passed"
+  }
+}

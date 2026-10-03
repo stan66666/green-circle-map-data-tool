@@ -1,0 +1,58 @@
+{
+  "version": "V9.0.1",
+  "source": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\app_data\\maps\\34705375-2984-4b48-a679-6a3158532461\\source\\qcloud_20196412.w3x",
+  "sha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+  "directory": ".packaging\\work\\managed\\data-coverage-a1-20261002\\data\\v901",
+  "baselineSeconds": 123.31666050000058,
+  "a1Seconds": 172.44142940000165,
+  "incrementSeconds": 49.12476890000107,
+  "coverageBytes": 218910025,
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "evidenceCount": 1803,
+    "processingRecordCount": 580,
+    "memberCount": 1719
+  },
+  "membersByKind": {
+    "map_root": 1,
+    "archive_member": 103,
+    "unclassified_region": 2,
+    "derived_artifact": 1613
+  },
+  "readsByStatus": {
+    "read_ok": 1683,
+    "read_failed": 36
+  },
+  "processingByStatus": {
+    "started": 211,
+    "success": 168,
+    "not_attempted": 93,
+    "parse_failed": 61,
+    "read_failed": 36,
+    "outcome_unobserved": 11
+  },
+  "factsEqual": false,
+  "factIdsEqual": true,
+  "cacheHit": true,
+  "cacheBusinessUnchanged": true,
+  "cacheSeconds": 3.2225524999994377,
+  "sourceUnchanged": true,
+  "coverageAvailable": true,
+  "technicalHashDifferences": [
+    {
+      "factId": "fact:972bd638edd2c17e65e6fea4",
+      "fieldPath": "artifact.sha256",
+      "comparable": false
+    },
+    {
+      "factId": "fact:256f29e9417242654596ccd3",
+      "fieldPath": "artifact.sha256",
+      "comparable": false
+    }
+  ],
+  "domainFactsEqual": true,
+  "normalizedArtifactsEqual": true,
+  "totalCoverageBytes": 437825468,
+  "passed": true
+}

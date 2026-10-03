@@ -63,6 +63,8 @@ npm.cmd start
 
 ## 安全清理
 
+2026-10-04 全项目清理记录见 [最终清理报告](docs/final-project-cleanup-report.md)。当前界面验收见 [最终界面报告](docs/theme-final-art-finish-report.md) 和 [图册](docs/theme-final-art-finish-gallery.html)；旧阶段资料的恢复位置见 [历史与恢复索引](docs/project-history-archive.md)。
+
 默认命令只生成预览和日志，不删除文件：
 
 ```powershell
@@ -110,3 +112,7 @@ npm.cmd run release:gate:full
 地图内部解析继续复用已验证的 Python 数据工具，但由桌面程序自动调用仓库副本。解析结果只保留软件运行和重新核验所需的数据，不再复制整套生成中间仓库。对局记录开发已经暂停，当前工作重心是塔、怪物和地图版本对比。
 
 架构说明见 `docs/architecture/`，实施计划见 `docs/superpowers/plans/`。
+
+## 普通分享包规则
+
+普通分享包永久不携带开发数据基座，首次运行初始化用户自己的空数据库。发布必须来自干净且已推送的源码，通过最终收官回执、成品目录与 ZIP 门禁。入口、参数、allowlist / denylist 和验收边界见[永久发布规则](docs/share-package-policy.md)。

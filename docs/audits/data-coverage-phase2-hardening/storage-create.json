@@ -1,0 +1,8 @@
+{
+  "snapshotId": "data-coverage-phase2-hardening-validation-20261002",
+  "fileCount": 22725,
+  "directoryCount": 192,
+  "logicalBytes": 3553023798,
+  "compressedFiles": 22010,
+  "manifest": ".packaging/snapshots/data-coverage-phase2-hardening-validation-20261002/manifest.json"
+}

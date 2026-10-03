@@ -1,0 +1,3 @@
+﻿version,map_id,severity,kind,category,entity_id,entity_name,skill_or_ability_id,skill_or_ability_name,field,description
+V8.2.4,b47f4674-19ce-44df-9579-f77b41bcd284,REVIEW,version_needs_review,,,,,,,
+V8.2.9,a8b28dcf-8d49-4986-bc8d-5fb002209a40,REVIEW,version_needs_review,,,,,,,

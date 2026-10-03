@@ -1,3 +1,6 @@
+import { ModuleHeader } from '@/shared/components/ThemePresentation.js';
+import { MapCollection } from '../components/MapCollection.js';
+import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
 import { useState } from 'react';
 import { ArchiveX, ChevronDown, ChevronUp, History, RotateCcw } from 'lucide-react';
 
@@ -6,12 +9,14 @@ import { ArchiveMapDialog } from '../components/ArchiveMapDialog.js';
 import { useMapsStore } from '../store/maps-store.js';
 import type { MapRecord } from '../types/map.js';
 import { formatMapModifiedAt } from '../utils/map-display.js';
+import { CopyableValue } from '@/shared/components/CopyableValue.js';
 
 function formatFileSize(bytes: number): string {
   return `${(bytes / 1_024 / 1_024).toFixed(2)} MB`;
 }
 
 export function MapsPage() {
+  const theme = useInterfaceSettingsStore(s => s.theme);
   const [mapToArchive, setMapToArchive] = useState<MapRecord | null>(null);
   const [showArchived, setShowArchived] = useState(false);
   const maps = useMapsStore((state) => state.maps);
@@ -41,13 +46,13 @@ export function MapsPage() {
 
   return (
     <section className="page maps-page">
-      <header className="page-header">
+      <ModuleHeader chapter="地图资产 / 馆藏版本" className="page-header">
         <div>
           <p className="page-kicker">版本与文件</p>
           <h1>地图管理</h1>
         </div>
         <AddMapButton onAdded={handleAdded} />
-      </header>
+      </ModuleHeader>
 
       {error && <div className="page-error" role="alert">{error}</div>}
 
@@ -68,7 +73,7 @@ export function MapsPage() {
             {showArchived ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
           </button>
         </div>
-        {maps.length ? (
+        {maps.length && theme !== 'minimal' ? <MapCollection maps={maps} changingMapId={changingMapId} onArchive={setMapToArchive} /> : maps.length ? (
           <div className="table-scroll">
             <table className="maps-table maps-library-table">
               <thead>
@@ -87,7 +92,7 @@ export function MapsPage() {
                 {maps.map((mapRecord, index) => (
                   <tr key={mapRecord.id}>
                     <td className="primary-cell">
-                      {mapRecord.name}
+                      <span className="map-record-name" title={mapRecord.name}>{mapRecord.name}</span>
                       {index === 0 && mapRecord.fileModifiedAt && <small>最新地图</small>}
                     </td>
                     <td className="map-row-actions">
@@ -104,12 +109,12 @@ export function MapsPage() {
                       </button>
                     </td>
                     <td className="version-cell" title={mapRecord.version}>{mapRecord.version || '未填写'}</td>
-                    <td className="path-cell" title={mapRecord.filePath}>{mapRecord.filePath}</td>
-                    <td className="hash-cell" title={mapRecord.fileHash}>{mapRecord.fileHash}</td>
+                    <td className="path-cell"><CopyableValue label="文件路径" value={mapRecord.filePath} /></td>
+                    <td className="hash-cell"><CopyableValue label="SHA-256" value={mapRecord.fileHash} /></td>
                     <td>{formatFileSize(mapRecord.fileSize)}</td>
                     <td>{formatMapModifiedAt(mapRecord.fileModifiedAt)}</td>
                     <td>
-                      <span className="completeness-badge">
+                      <span className="completeness-badge" data-copy-availability={mapRecord.repositoryFilePath ? 'saved' : 'missing'}>
                         {mapRecord.repositoryFilePath ? '地图副本已保存' : '缺少地图副本'}
                       </span>
                     </td>
@@ -134,7 +139,7 @@ export function MapsPage() {
               <p>仅从地图库隐藏，解析数据和历史对比仍然保留</p>
             </div>
           </div>
-          {archivedMaps.length ? (
+          {archivedMaps.length && theme !== 'minimal' ? <MapCollection maps={archivedMaps} changingMapId={changingMapId} onRestore={map => void restoreMap(map.id)} /> : archivedMaps.length ? (
             <div className="table-scroll">
               <table className="maps-table archived-maps-table">
                 <thead>

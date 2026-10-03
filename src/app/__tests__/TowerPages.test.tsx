@@ -165,6 +165,32 @@ function installTowerApi(
 }
 
 describe('成长塔与英雄塔页面', () => {
+  it('档案导航展开来源、定位技能并折叠较长机制，保留全部参数与核实提示', async () => {
+    const detailRows = Array.from({ length: 7 }, (_, index) => ({ label: `机制参数${index + 1}`, value: `公式值 ${index + 10}` }));
+    const profile: TowerPlayerProfile = { ...heroProfile, skills: [{ ...heroProfile.skills[0], detailRows, reviewNotes: ['这个公式仍需人工核实'] }] };
+    const original = JSON.stringify(profile);
+    installTowerApi(growthProfile, profile);
+    const scroll = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scroll });
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '英雄塔管理' }));
+    await user.click(await screen.findByRole('button', { name: '查看中文技能 地狱火' }));
+    const details = await screen.findByRole('dialog', { name: '英雄塔详情' });
+    await within(details).findByRole('heading', { name: '回收' });
+    expect(details.querySelector('.profile-description')).not.toHaveAttribute('open');
+    await user.click(within(details).getByRole('button', { name: '来源说明' }));
+    expect(details.querySelector('.profile-description')).toHaveAttribute('open');
+    expect(scroll).toHaveBeenCalled();
+    const appendix = within(details).getByText('详细机制与公式 · 另 3 项参数').closest('details');
+    expect(appendix).not.toHaveAttribute('open');
+    expect(within(details).getByText('这个公式仍需人工核实')).toBeVisible();
+    expect(within(details).getByText('机制参数4')).toBeVisible();
+    await user.click(within(details).getByText('详细机制与公式 · 另 3 项参数'));
+    expect(appendix).toHaveAttribute('open');
+    expect(within(details).getByText('机制参数7')).toBeVisible();
+    expect(JSON.stringify(profile)).toBe(original);
+  });
   it('成长塔支持只读精简列表和详情', async () => {
     const { api } = installTowerApi();
     const user = userEvent.setup();
@@ -403,7 +429,10 @@ describe('成长塔与英雄塔页面', () => {
     const details = await screen.findByRole('dialog', { name: '成长塔详情' });
 
     expect(details).toHaveTextContent('增加10%→30%攻击力');
-    expect(details.textContent?.match(/增加\d+%攻击力/g) ?? []).toHaveLength(0);
+    expect(details.querySelector('.profile-mechanism')).toHaveTextContent('增加10%→30%攻击力');
+    const appendix = details.querySelector('.profile-description');
+    expect(appendix).not.toHaveAttribute('open');
+    expect(appendix).toHaveTextContent(repeatedBody.stats.description);
     expect(repeatedBody.stats.description).toBe('增加10%攻击力；增加20%攻击力；增加30%攻击力');
   });
 

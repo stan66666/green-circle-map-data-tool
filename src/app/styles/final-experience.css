@@ -1,0 +1,198 @@
+/* Final experience: route identities, designed interiors and semantic feedback.
+   All motifs are decoration; no counters or evidence levels are fabricated. */
+:root {
+  --experience-added: #24684e; --experience-modified: #335f8c;
+  --experience-supplement: #675394; --experience-unknown: #69657b;
+  --experience-metal: #87704b;
+}
+html[data-theme='minimal'] { --polish-muted: #5d6b64; }
+html[data-theme='technology'] {
+  --experience-added: #8cddb3; --experience-modified: #add1f4;
+  --experience-supplement: #c4b2ea; --experience-unknown: #bdb2cf;
+  --experience-metal: #91acc7;
+}
+html[data-theme='anime'] {
+  --experience-added: #39724b; --experience-modified: #3f6590;
+  --experience-supplement: #705588; --experience-unknown: #756378;
+  --experience-metal: #795827; --polish-muted: #56645a; --polish-warning: #82541a;
+}
+.experience-context { max-width: 1700px; margin: 0 auto 18px; }
+.experience-context .page-trail { padding: 0; border: 0; margin-bottom: 12px; }
+.experience-chapter { display: flex; align-items: center; gap: 14px; min-height: 46px; }
+.experience-marker { display: grid; place-items: center; flex: 0 0 40px; height: 40px; font: 500 18px/1 var(--polish-mono); color: var(--polish-accent); border: 1px solid var(--polish-line); }
+.experience-caption { display: flex; align-items: baseline; gap: 18px; min-width: 0; }
+.experience-caption strong { font: 600 15px/1.4 var(--polish-display); letter-spacing: .08em; color: var(--polish-text); }
+.experience-caption > span { font-size: 12px; color: var(--polish-secondary); }
+.experience-chapter-label { margin-left: auto; color: var(--polish-muted); font-size: 11px; white-space: nowrap; }
+.experience-emblem { width: 36px; height: 36px; color: var(--experience-metal); }
+.experience-emblem svg { width: 100%; height: 100%; }
+html[data-theme='minimal'] .experience-marker { border: 0; border-right: 1px solid var(--polish-line); font-size: 16px; height: 24px; }
+html[data-theme='minimal'] .experience-caption strong { font-size: 13px; letter-spacing: 0; }
+html[data-theme='minimal'] .experience-emblem { display: none; }
+
+/* A working terminal: command rail, connections, inset data cells, object edge. */
+html[data-theme='technology'] .experience-chapter { padding: 8px 14px; border-block: 1px solid var(--polish-line); background: url('../../assets/theme/fresh/terminal-circuit.svg') right center / 230px auto no-repeat; }
+html[data-theme='technology'] .experience-caption strong { font: 500 13px var(--polish-mono); letter-spacing: .15em; }
+html[data-theme='technology'] .experience-marker { border: 1px solid #6684a1; background: var(--polish-cell); box-shadow: inset 3px 0 var(--polish-accent); }
+html[data-theme='technology'] .experience-chapter-label { padding: 3px 6px; background: var(--polish-bg); }
+html[data-theme='technology'] .experience-emblem { display: none; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .page-header { border-left: 0 !important; border-top: 2px solid #6684a1 !important; background: linear-gradient(110deg, #1d2d40, #141f2d 65%) !important; box-shadow: inset 0 -5px #0b111b !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .page-header::after { display: block !important; content: ''; position: absolute; right: -1px; top: -2px; width: 10px; height: 10px; background: var(--polish-bg); border-bottom: 1px solid #6684a1; border-left: 1px solid #6684a1; pointer-events: none; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.tower-toolbar, .classified-tower-controls, .monster-filters, .pet-map-controls, .comparison-controls) { border-left: 3px solid #6684a1 !important; background: #101925 !important; box-shadow: inset 0 1px #24364c !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.table-section, .tower-catalog-section, .pet-profile, .classified-tower-card, .wave-monster-card, .tower-comparison-module, .inspection-summary article, .backup-list) { position: relative; background: linear-gradient(145deg, #192738, #111c29) !important; border: 1px solid #425a73 !important; box-shadow: inset 0 3px #2a3e54, 0 6px 16px #0002 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.table-heading, .tower-catalog-heading, .pet-profile-heading, .pet-wave-heading, .tower-comparison-module > header) { background: #101925 !important; border-bottom: 1px solid #425a73 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.pet-skill-summary, .pet-association-list article, .classified-tower-skill) { border-left: 2px solid #6684a1 !important; background: #101925 !important; padding: 18px !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.pet-body-facts, .monster-summary, .classified-level-facts) { background: #0d1723 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.pet-body-facts > div, .classified-tower-level, .wave-monster-card .pet-monster-facts > span) { background: linear-gradient(140deg, #22344a, #192738) !important; border-top: 1px solid #425a73 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-card { box-shadow: inset 0 2px #425a73, 0 7px 16px #0002 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-header { letter-spacing: .06em; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-action { display: flex !important; align-items: center; gap: 8px; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-action::before { content: ''; width: 5px; height: 5px; background: var(--polish-accent); }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button { position: relative; transition: background-color 160ms, color 160ms !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button::after { display: block !important; content: ''; position: absolute; right: 3px; top: 4px; width: 5px; height: 5px; border-top: 1px solid transparent; border-right: 1px solid transparent; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button:is(:hover, .is-active)::after { border-color: var(--polish-accent); }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button.is-active > i { display: block !important; position: absolute; right: 3px; bottom: 4px; width: 3px; height: 12px; background: var(--polish-accent); }
+
+/* An atlas library: volume labels, brass bookmarks, cartographic corners. */
+html[data-theme='anime'] .experience-chapter { border-top: 1px solid #c4b493; padding-top: 12px; }
+html[data-theme='anime'] .experience-marker { color: var(--experience-metal); background: #f7eedb; border: 1px solid #c4b493; border-radius: 0 0 14px 2px; position: relative; }
+html[data-theme='anime'] .experience-marker::before { content: ''; position: absolute; top: -14px; height: 14px; width: 1px; background: #c4b493; }
+html[data-theme='anime'] .experience-chapter-label { color: var(--experience-metal); font-family: var(--polish-display); }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .page-header { position: relative; border: 1px solid #c9c9b2 !important; border-bottom: 3px solid #bfa87c !important; background: linear-gradient(105deg, #fffcf3, #f1f3e8) !important; border-radius: 4px 20px 4px 4px !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .page-header::before { display: block !important; content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: linear-gradient(90deg, #bfa87c40, transparent); pointer-events: none; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .page-kicker { color: var(--experience-metal) !important; letter-spacing: .12em; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell :is(.table-section, .tower-catalog-section, .pet-profile, .classified-tower-card, .tower-comparison-module, .backup-list) { border: 1px solid #c8cbb8 !important; border-radius: 4px 18px 4px 4px !important; background: #fffcf3 !important; box-shadow: 4px 4px 0 #d9dfd1, 5px 5px 0 #becbb8 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell :is(.table-heading, .tower-catalog-heading, .pet-profile-heading, .pet-wave-heading, .tower-comparison-module > header) { background: #f6f1e3 !important; border-bottom: 1px solid #c4b493 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .pet-profile-heading { background: #f6f1e3 url('../../assets/theme/fresh/atlas-seal.svg') right center / auto 105px no-repeat !important; padding: 16px !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell :is(.pet-skill-summary, .classified-tower-skill, .pet-association-list article) { border: 1px solid #c8cbb8 !important; border-left: 3px solid #ad9463 !important; background: #f8f4e8 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .wave-monster-card { border-radius: 3px 16px 3px 3px !important; background: #fffcf3 !important; border: 1px solid #c8cbb8 !important; border-top: 3px solid #ad9463 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .pet-wave-heading { font-family: var(--polish-display); padding: 12px 16px !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-model-card { border-radius: 3px 20px 3px 3px !important; box-shadow: 2px 3px 0 #d5dfcf !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-model-header { color: var(--experience-metal) !important; border-bottom: 1px solid #dfd8c6; background: #f9f4e7 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-model-index { color: var(--experience-metal) !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-model-footer { background: #f8f4e8 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .nav-button { position: relative; border-radius: 4px 15px 4px 4px !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .nav-button.is-active { box-shadow: inset 3px 0 #9b7c46, 2px 2px 0 #bccbb5 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .nav-button::after { display: block !important; content: ''; position: absolute; top: 0; right: 12px; width: 5px; height: 12px; background: var(--experience-metal); opacity: 0; transform: translateY(-5px); transition: opacity 220ms, transform 220ms; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .nav-button:is(:hover, .is-active)::after { opacity: 1; transform: translateY(0); }
+
+/* Professional workbench: quieter separators and stronger type, no large art. */
+html[data-theme='minimal'] .app-shell.app-shell.app-shell .page-header h1 { letter-spacing: -.03em; }
+html[data-theme='minimal'] .app-shell.app-shell.app-shell :is(.table-section, .pet-profile, .classified-tower-card, .tower-comparison-module) { border: 1px solid var(--polish-line) !important; box-shadow: 0 2px 7px #20312b05 !important; }
+html[data-theme='minimal'] .app-shell.app-shell.app-shell :is(.pet-profile-heading, .table-heading, .tower-comparison-module > header) { background: white !important; padding-block: 20px !important; }
+html[data-theme='minimal'] .app-shell.app-shell.app-shell .tower-model-card:hover { transform: translateY(-1px) !important; }
+html[data-theme='minimal'] .app-shell.app-shell.app-shell .pet-body-facts > div { background: white !important; }
+html[data-theme] .app-shell.app-shell.app-shell :is(.pet-body-facts dd, .pet-monster-facts b, .classified-level-facts b) { font-variant-numeric: tabular-nums; }
+html[data-theme] .app-shell.app-shell.app-shell .pet-body-facts dd { font-size: 16px !important; line-height: 1.6; }
+
+/* Command feedback is inside the control, and survives motion being disabled. */
+html[data-theme] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button:not(:disabled):hover { border-color: var(--polish-accent) !important; background: var(--polish-selected) !important; color: var(--polish-text) !important; }
+html[data-theme] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button-primary:not(:disabled):hover { background: color-mix(in srgb, var(--polish-accent) 90%, var(--polish-on-accent)) !important; color: var(--polish-on-accent) !important; }
+html[data-theme] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button-danger:not(:disabled):hover { color: var(--polish-danger) !important; border-color: var(--polish-danger) !important; background: color-mix(in srgb, var(--polish-danger) 15%, var(--polish-surface)) !important; }
+html[data-theme] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) :is(button, select):disabled { opacity: 1 !important; color: var(--polish-muted) !important; background: var(--polish-cell) !important; border-color: var(--polish-line) !important; filter: none !important; }
+html[data-theme] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) button:disabled svg { color: inherit !important; }
+html[data-theme='technology'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button { position: relative; border-radius: 0 8px 0 0 !important; font-family: var(--polish-mono) !important; border-bottom-width: 2px !important; }
+html[data-theme='technology'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button::before { display: block !important; content: ''; position: static; flex: 0 0 4px; height: 4px; background: currentColor; opacity: .65; transform: none; border: 0; }
+html[data-theme='technology'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button:active:not(:disabled) { transform: translateY(2px) !important; border-bottom-color: var(--polish-accent) !important; }
+html[data-theme='anime'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button { border-radius: 4px 12px 4px 4px !important; }
+html[data-theme='anime'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button:not(:disabled):hover { transform: translateY(-2px); }
+html[data-theme='anime'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button:active:not(:disabled) { transform: translateY(1px) !important; }
+html[data-theme] body .polish-select select[aria-expanded='true'] { border-color: var(--polish-accent) !important; background: var(--polish-selected) !important; }
+html[data-theme] body .polish-select-surface [role='option'][aria-disabled='true'] { opacity: 1; color: var(--polish-muted); cursor: not-allowed; background: var(--polish-cell); }
+html[data-theme='technology'] body .polish-select-caption { padding-right: 55px; background: url('../../assets/theme/fresh/terminal-circuit.svg') right center / 110px auto no-repeat; font-family: var(--polish-mono); }
+html[data-theme='technology'] body .polish-select-surface [role='option'][data-active='true'] { box-shadow: inset -3px 0 var(--polish-accent); }
+html[data-theme='anime'] body .polish-select-caption { color: var(--experience-metal); font-family: var(--polish-display); border-bottom-color: #c4b493; }
+html[data-theme='anime'] body .polish-select-surface { border: 1px solid #bba884; box-shadow: 3px 4px 0 #d4d9c9, var(--polish-shadow); }
+html[data-theme='anime'] body .polish-select-surface [role='option'][aria-selected='true'] { box-shadow: inset 3px 0 #9b7c46; }
+
+/* Dossiers: fixed reading tools, current skill bookmark, progressive mechanics. */
+.profile-reading-bar { flex: none; display: flex; align-items: center; gap: 6px; padding: 9px 24px; border-bottom: 1px solid var(--polish-line); background: var(--polish-surface); }
+.profile-reading-bar button { display: flex; align-items: center; gap: 7px; border: 1px solid transparent; background: transparent; color: var(--polish-secondary); padding: 6px 10px; font: 12px/1.5 var(--polish-ui); border-radius: 4px; }
+.profile-reading-bar button:hover { background: var(--polish-selected); color: var(--polish-text); border-color: var(--polish-line); }
+.profile-reading-bar small { font: 11px var(--polish-mono); color: var(--polish-accent); }
+.profile-reading-bar > span { font-size: 11px; color: var(--polish-muted); margin-left: auto; }
+.profile-footer-hint { margin-right: auto; color: var(--polish-muted); font: 11px/1.6 var(--polish-ui); }
+.profile-footer-hint kbd { font: 10px var(--polish-mono); border: 1px solid var(--polish-line); background: var(--polish-surface); padding: 3px 5px; border-radius: 3px; margin-right: 5px; }
+.skill-mechanic-appendix { border: 1px solid var(--polish-line); background: var(--polish-cell); padding: 10px 14px; margin: 12px 0; border-radius: 4px; }
+.skill-mechanic-appendix summary { color: var(--polish-secondary); font-size: 12px; cursor: pointer; }
+.skill-mechanic-appendix[open] > summary { color: var(--polish-accent); padding-bottom: 8px; }
+.player-skill-section, .profile-overview, .profile-skills, .profile-description { scroll-margin-top: 18px; }
+html[data-theme] body .player-profile-dialog.player-profile-dialog.player-profile-dialog :is(.skill-description, .skill-related) strong { color: var(--polish-secondary) !important; }
+html[data-theme] body .player-profile-dialog.player-profile-dialog.player-profile-dialog :is(.skill-description, .skill-source-appendix, .skill-all-level-overview) :is(p, li, span, mark) { color: var(--polish-text) !important; }
+html[data-theme] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .profile-loading { display: flex; align-items: center; justify-content: center; min-height: 130px; gap: 12px; color: var(--polish-secondary) !important; background: var(--polish-cell) !important; border: 1px solid var(--polish-line); border-radius: var(--polish-radius); }
+html[data-theme] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .profile-loading i { width: 18px; height: 18px; border: 2px solid var(--polish-line); border-top-color: var(--polish-accent); border-radius: 50%; animation: polish-reading 1s linear infinite; }
+.profile-skill-outline button[aria-current='location'] { background: var(--polish-selected); color: var(--polish-text); border-left: 3px solid var(--polish-accent); }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .dialog-header.player-profile-header { background: #101925 url('../../assets/theme/fresh/terminal-circuit.svg') right 70px center / 230px auto no-repeat !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .profile-mechanism { background: linear-gradient(110deg, #203249, #141f2d) !important; border: 1px solid #425a73; border-left: 3px solid var(--polish-accent); }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-skill-section { background: linear-gradient(130deg, #18283b, #111c29) !important; border: 1px solid #425a73 !important; border-top: 3px solid #526e8a !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog :is(.skill-fact-grid, .skill-detail-grid) > div { background: #101925 !important; border-color: #425a73 !important; }
+html[data-theme='technology'] .profile-reading-bar { background: #101925; border-bottom: 2px solid #425a73; }
+html[data-theme='technology'] .profile-reading-bar button { border-radius: 0; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .dialog-header.player-profile-header { background: #f6f1e3 url('../../assets/theme/fresh/atlas-seal.svg') right 60px center / auto 170px no-repeat !important; border-bottom-color: #c4b493 !important; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-skill-section { border-radius: 3px 18px 3px 3px !important; border-top: 2px solid #bfa87c !important; background: #fffcf3 !important; box-shadow: 3px 3px 0 #d9dfd1 !important; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-skill-index { color: var(--experience-metal) !important; border-color: #c4b493 !important; background: #f6f1e3 !important; border-radius: 0 0 9px 1px; }
+html[data-theme='anime'] .profile-reading-bar { background: #fffcf3; }
+html[data-theme='anime'] .profile-reading-bar button { font-family: var(--polish-display); }
+html[data-theme='anime'] .profile-skill-outline button[aria-current='location'] { border-left-color: var(--experience-metal); }
+html[data-theme='anime'] body .dialog-panel.dialog-panel.dialog-panel .dialog-header { background: #f6f1e3 !important; border-bottom: 1px solid #c4b493 !important; }
+html[data-theme='technology'] body .dialog-panel.dialog-panel.dialog-panel .dialog-header { background: #101925 !important; border-bottom: 1px solid #526e8a !important; }
+html[data-theme='technology'] body .dialog-panel.dialog-panel.dialog-panel .dialog-title-row > svg { color: var(--polish-accent) !important; }
+
+/* Information colors. Added, modified, supplement, review and unchanged differ. */
+html[data-theme] .app-shell.app-shell.app-shell [data-change-tone='added'] { --change-color: var(--experience-added); }
+html[data-theme] .app-shell.app-shell.app-shell [data-change-tone='supplement'] { --change-color: var(--experience-supplement); }
+html[data-theme] .app-shell.app-shell.app-shell [data-change-tone='neutral'] { --change-color: var(--experience-modified); }
+html[data-theme] .app-shell.app-shell.app-shell [data-change-tone='unknown'] { --change-color: var(--experience-unknown); }
+html[data-theme] .app-shell.app-shell.app-shell .tower-status-unchanged [data-change-tone='neutral'] { --change-color: var(--polish-muted); }
+html[data-theme] .app-shell.app-shell.app-shell :is(.comparison-change-badge, .tower-change-status) { border-left: 3px solid var(--change-color, var(--polish-line)) !important; background: color-mix(in srgb, var(--change-color, var(--polish-accent)) 7%, var(--polish-surface)) !important; }
+html[data-theme] .app-shell.app-shell.app-shell :is(.confirmed-change-row, .uncertain-change-row) > td:first-child { box-shadow: inset 3px 0 var(--change-color, var(--polish-line)); }
+html[data-theme] .app-shell.app-shell.app-shell .comparison-new-value { background: color-mix(in srgb, var(--change-color, var(--polish-accent)) 7%, var(--polish-surface)); padding: 6px 8px; border-radius: 3px; }
+html[data-theme] .app-shell.app-shell.app-shell .common-fact-supplement-row { border-left: 3px solid var(--change-color, var(--polish-line)) !important; }
+html[data-theme] .app-shell.app-shell.app-shell .common-fact-supplement-row em { color: var(--change-color, var(--polish-warning)) !important; font-style: normal; font-size: 11px; padding: 3px 6px; border: 1px solid currentColor; }
+html[data-theme] .app-shell.app-shell.app-shell .comparison-change-scope-list [data-filter-tone='buff'] { --filter-color: var(--polish-success); }
+html[data-theme] .app-shell.app-shell.app-shell .comparison-change-scope-list [data-filter-tone='nerf'] { --filter-color: var(--polish-danger); }
+html[data-theme] .app-shell.app-shell.app-shell .comparison-change-scope-list [data-filter-tone='review'] { --filter-color: var(--polish-warning); }
+html[data-theme] .app-shell.app-shell.app-shell .comparison-change-scope-list [data-filter-tone='supplement'] { --filter-color: var(--experience-supplement); }
+html[data-theme] .app-shell.app-shell.app-shell .comparison-change-scope-list button:not(:disabled) strong { color: var(--filter-color, var(--polish-text)) !important; }
+html[data-theme] .app-shell.app-shell.app-shell .comparison-change-scope-list button:disabled strong { color: var(--polish-muted) !important; }
+html[data-theme] .app-shell.app-shell.app-shell .comparison-change-scope-list button.is-active { border-color: var(--filter-color, var(--polish-accent)) !important; box-shadow: inset 0 -3px var(--filter-color, var(--polish-accent)) !important; }
+html[data-theme] .app-shell.app-shell.app-shell .system-online[data-status='error'] { color: var(--polish-danger) !important; }
+html[data-theme] .app-shell.app-shell.app-shell .system-online[data-status='loading'] { color: var(--polish-warning) !important; }
+html[data-theme] .app-shell.app-shell.app-shell .system-online[data-status='error'] i { background: var(--polish-danger); }
+html[data-theme] .app-shell.app-shell.app-shell .system-online[data-status='loading'] i { background: var(--polish-warning); }
+html[data-theme] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) :is(.page-error, .profile-error, .needs-review, .backup-success) { border-left-width: 4px !important; }
+html[data-theme] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) :is(.empty-state, .archive-empty) strong { color: var(--polish-text) !important; }
+html[data-theme] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) :is(.empty-state, .archive-empty) > span { color: var(--polish-secondary) !important; }
+html[data-theme] body .dialog-panel.dialog-panel.dialog-panel .archive-map-summary { color: var(--polish-text) !important; background: var(--polish-cell) !important; border-bottom: 1px solid var(--polish-line) !important; }
+html[data-theme] body .dialog-panel.dialog-panel.dialog-panel .archive-map-summary strong { color: var(--polish-text) !important; }
+html[data-theme] body .dialog-panel.dialog-panel.dialog-panel .archive-map-summary span { color: var(--polish-secondary) !important; }
+html[data-theme] .app-shell.app-shell.app-shell .inspection-deltas span { color: var(--polish-secondary) !important; }
+html[data-theme] .app-shell.app-shell.app-shell .inspection-delta-up { color: var(--experience-added) !important; }
+html[data-theme] .app-shell.app-shell.app-shell .inspection-delta-down { color: var(--polish-danger) !important; }
+html[data-theme] .app-shell.app-shell.app-shell .tower-comparison-identity > div > span { color: var(--polish-secondary) !important; font-size: 11px; }
+
+.copyable-value { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.map-record-name { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+html[data-theme] .app-shell.app-shell.app-shell .maps-library-table .primary-cell small { display: block; margin: 4px 0 0; font-size: 10px; color: var(--polish-muted); }
+html[data-theme] .app-shell.app-shell.app-shell [data-copy-availability='saved'] { color: var(--polish-success) !important; background: color-mix(in srgb, var(--polish-success) 7%, var(--polish-surface)) !important; border-color: color-mix(in srgb, var(--polish-success) 40%, var(--polish-line)) !important; }
+html[data-theme] .app-shell.app-shell.app-shell [data-copy-availability='missing'] { color: var(--polish-warning) !important; }
+.common-fact-values { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 8px; line-height: 1.55; overflow-wrap: anywhere; }
+.common-fact-values > svg { margin-top: 2px; color: var(--polish-accent); }
+.copyable-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.copy-value-button { flex: 0 0 28px; width: 28px; height: 28px; display: inline-grid; place-items: center; color: var(--polish-secondary); border: 1px solid var(--polish-line); background: var(--polish-surface); border-radius: 4px; }
+.copy-value-button:hover { color: var(--polish-accent); background: var(--polish-selected); }
+.copyable-value[data-copy-state='success'] .copy-value-button { color: var(--polish-success); border-color: var(--polish-success); }
+.copyable-value[data-copy-state='error'] .copy-value-button { color: var(--polish-danger); border-color: var(--polish-danger); }
+html[data-theme='technology'] .copy-value-button { border-radius: 0; }
+html[data-theme='anime'] .copy-value-button { border-radius: 3px 8px 3px 3px; }
+@media (max-width: 1100px) {
+  .experience-caption > span, .profile-reading-bar > span { display: none; }
+  .experience-caption strong { font-size: 12px; }
+  .experience-chapter-label { font-size: 10px; }
+  .experience-context { margin-bottom: 12px; }
+  .experience-chapter { min-height: 36px; }
+  .experience-marker { flex-basis: 30px; height: 30px; font-size: 14px; }
+  .profile-reading-bar { padding: 7px 12px; }
+  .profile-footer-hint { display: none; }
+}
+@media (max-width: 900px) { .common-fact-values { grid-column: 1 / -1; } }

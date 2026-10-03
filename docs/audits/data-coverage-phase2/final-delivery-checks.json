@@ -1,0 +1,12 @@
+{
+  "gate": "PASS",
+  "a2": "PASS",
+  "a3": "PASS",
+  "phase1": "PASS",
+  "officialFilesUnchanged": 44,
+  "archiveValid": true,
+  "reportHashes": {
+    "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\docs\\data-coverage-phase2-report.md": "45eb6f52af632a91b88fdf3be0f78e3717e286ed3af617681f5738d59cfc6795",
+    "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\docs\\data-coverage-phase2-report.json": "6be47bc6a5d37cf9f39904a8fde524150db56412f028363c8a621ab9cb25bccf"
+  }
+}

@@ -1,0 +1,2864 @@
+{
+  "baseline": "accepted theme-art-direction working tree",
+  "capturedThemes": [
+    "minimal",
+    "technology",
+    "anime"
+  ],
+  "visualDirection": "Final Art Finish / precision terminal and bound atlas",
+  "screenshots": [
+    {
+      "filename": "technology-classified-optional-cost-fixture-1440.png",
+      "bytes": 515041,
+      "pageOverflow": false,
+      "workspaceOverflow": false,
+      "width": 1440,
+      "height": 960,
+      "missingImages": [],
+      "dialogOverflow": false
+    },
+    {
+      "filename": "technology-classified-optional-cost-fixture-960.png",
+      "bytes": 292946,
+      "pageOverflow": false,
+      "workspaceOverflow": false,
+      "width": 960,
+      "height": 640,
+      "missingImages": [],
+      "dialogOverflow": false
+    }
+  ],
+  "checks": [
+    "renderer-only optional-cost fixture: range occupies the full final row; no store, IPC or database edit"
+  ],
+  "errors": [],
+  "formalDatabaseBefore": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+  "palette": {
+    "technology": {
+      "text": 14.48836193576974,
+      "secondary": 8.51156027470902,
+      "muted": 6.367495007428126,
+      "primaryButton": 10.101872234392648
+    }
+  },
+  "classificationPanels": [
+    {
+      "label": "renderer-only absent-cost fixture/1440",
+      "panels": [
+        {
+          "level": "1级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 534.921875,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 609.0625,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 671.203125,
+              "width": 359.796875,
+              "cells": 1
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击130 至 130",
+              "top": 534.921875,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型普通",
+              "top": 609.0625,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1.2",
+              "top": 609.0625,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 671.203125,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 797.4375,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 871.578125,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 933.71875,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击3000 至 3000",
+              "top": 797.4375,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型普通",
+              "top": 871.578125,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.5",
+              "top": 871.578125,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 933.71875,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用7000",
+              "top": 933.71875,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 1160,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 1234.140625,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 1296.28125,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击60 至 60",
+              "top": 1160,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型穿刺",
+              "top": 1234.140625,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.2",
+              "top": 1234.140625,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 1296.28125,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用500 金币",
+              "top": 1296.28125,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 1422.515625,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 1496.65625,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 1558.796875,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击4000 至 4000",
+              "top": 1422.515625,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型穿刺",
+              "top": 1496.65625,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.2",
+              "top": 1496.65625,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 1558.796875,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用7000",
+              "top": 1558.796875,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 1785.078125,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 1859.21875,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 1921.359375,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击100 至 100",
+              "top": 1785.078125,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型混乱",
+              "top": 1859.21875,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.48",
+              "top": 1859.21875,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 1921.359375,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用350 金币",
+              "top": 1921.359375,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 2047.59375,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 2121.734375,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 2183.875,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击6400 至 6400",
+              "top": 2047.59375,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型混乱",
+              "top": 2121.734375,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.4",
+              "top": 2121.734375,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 2183.875,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用8300",
+              "top": 2183.875,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 2410.15625,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 2484.296875,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 2546.4375,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击680 至 680",
+              "top": 2410.15625,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型混乱",
+              "top": 2484.296875,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.5",
+              "top": 2484.296875,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 2546.4375,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用1000 金币",
+              "top": 2546.4375,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 2672.671875,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 2746.8125,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 2808.953125,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击8000 至 8000",
+              "top": 2672.671875,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型魔法",
+              "top": 2746.8125,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1",
+              "top": 2746.8125,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围1200",
+              "top": 2808.953125,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用8100",
+              "top": 2808.953125,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 3139.8125,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 3213.953125,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 3276.09375,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击160 至 160",
+              "top": 3139.8125,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型穿刺",
+              "top": 3213.953125,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1",
+              "top": 3213.953125,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围800",
+              "top": 3276.09375,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用800 金币",
+              "top": 3276.09375,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 3402.328125,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 3476.46875,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 3538.609375,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击8200 至 8200",
+              "top": 3402.328125,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型穿刺",
+              "top": 3476.46875,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.6",
+              "top": 3476.46875,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围800",
+              "top": 3538.609375,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用8300",
+              "top": 3538.609375,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 3764.890625,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 3839.03125,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 3901.171875,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击120 至 120",
+              "top": 3764.890625,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型魔法",
+              "top": 3839.03125,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.5",
+              "top": 3839.03125,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 3901.171875,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用600 金币",
+              "top": 3901.171875,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 4027.40625,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 4101.546875,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 4163.6875,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击3000 至 3000",
+              "top": 4027.40625,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型魔法",
+              "top": 4101.546875,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.2",
+              "top": 4101.546875,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 4163.6875,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用9500",
+              "top": 4163.6875,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 4389.96875,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 4464.109375,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 4526.25,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击60 至 60",
+              "top": 4389.96875,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型普通",
+              "top": 4464.109375,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1.1",
+              "top": 4464.109375,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围700",
+              "top": 4526.25,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用400 金币",
+              "top": 4526.25,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 4652.484375,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 4726.625,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 4788.765625,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击5000 至 5000",
+              "top": 4652.484375,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型普通",
+              "top": 4726.625,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.6",
+              "top": 4726.625,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围700",
+              "top": 4788.765625,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用7000",
+              "top": 4788.765625,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 5015.046875,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 5089.1875,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 5151.328125,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击200 至 200",
+              "top": 5015.046875,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型混乱",
+              "top": 5089.1875,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1.95",
+              "top": 5089.1875,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围500",
+              "top": 5151.328125,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用1000 金币",
+              "top": 5151.328125,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 359.796875,
+          "headerAbove": true,
+          "columns": "179.391px 179.406px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 5277.5625,
+              "width": 359.796875,
+              "cells": 1
+            },
+            {
+              "top": 5351.703125,
+              "width": 358.796875,
+              "cells": 2
+            },
+            {
+              "top": 5413.84375,
+              "width": 358.796875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击9500 至 9500",
+              "top": 5277.5625,
+              "left": 272,
+              "right": 631.796875,
+              "width": 359.796875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型混乱",
+              "top": 5351.703125,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1.5",
+              "top": 5351.703125,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围500",
+              "top": 5413.84375,
+              "left": 272,
+              "right": 451.390625,
+              "width": 179.390625
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用8000",
+              "top": 5413.84375,
+              "left": 452.390625,
+              "right": 631.796875,
+              "width": 179.40625
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "renderer-only absent-cost fixture/960",
+      "panels": [
+        {
+          "level": "1级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 526.921875,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 601.0625,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 663.203125,
+              "width": 214.1875,
+              "cells": 1
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击130 至 130",
+              "top": 526.921875,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型普通",
+              "top": 601.0625,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1.2",
+              "top": 601.0625,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 663.203125,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 789.4375,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 863.578125,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 925.71875,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击3000 至 3000",
+              "top": 789.4375,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型普通",
+              "top": 863.578125,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.5",
+              "top": 863.578125,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 925.71875,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用7000",
+              "top": 925.71875,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 1181.984375,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 1256.125,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 1318.265625,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击60 至 60",
+              "top": 1181.984375,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型穿刺",
+              "top": 1256.125,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.2",
+              "top": 1256.125,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 1318.265625,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用500 金币",
+              "top": 1318.265625,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 1444.5,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 1518.640625,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 1580.78125,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击4000 至 4000",
+              "top": 1444.5,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型穿刺",
+              "top": 1518.640625,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.2",
+              "top": 1518.640625,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 1580.78125,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用7000",
+              "top": 1580.78125,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 1807.0625,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 1881.203125,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 1943.34375,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击100 至 100",
+              "top": 1807.0625,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型混乱",
+              "top": 1881.203125,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.48",
+              "top": 1881.203125,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 1943.34375,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用350 金币",
+              "top": 1943.34375,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 2069.578125,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 2143.71875,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 2205.859375,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击6400 至 6400",
+              "top": 2069.578125,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型混乱",
+              "top": 2143.71875,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.4",
+              "top": 2143.71875,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 2205.859375,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用8300",
+              "top": 2205.859375,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 2432.140625,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 2506.28125,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 2568.421875,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击680 至 680",
+              "top": 2432.140625,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型混乱",
+              "top": 2506.28125,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.5",
+              "top": 2506.28125,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 2568.421875,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用1000 金币",
+              "top": 2568.421875,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 2694.65625,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 2768.796875,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 2830.9375,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击8000 至 8000",
+              "top": 2694.65625,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型魔法",
+              "top": 2768.796875,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1",
+              "top": 2768.796875,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围1200",
+              "top": 2830.9375,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用8100",
+              "top": 2830.9375,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 3265.09375,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 3339.234375,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 3401.375,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击160 至 160",
+              "top": 3265.09375,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型穿刺",
+              "top": 3339.234375,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1",
+              "top": 3339.234375,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围800",
+              "top": 3401.375,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用800 金币",
+              "top": 3401.375,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 3527.609375,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 3601.75,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 3663.890625,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击8200 至 8200",
+              "top": 3527.609375,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型穿刺",
+              "top": 3601.75,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.6",
+              "top": 3601.75,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围800",
+              "top": 3663.890625,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用8300",
+              "top": 3663.890625,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 3890.171875,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 3964.3125,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 4026.453125,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击120 至 120",
+              "top": 3890.171875,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型魔法",
+              "top": 3964.3125,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.5",
+              "top": 3964.3125,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 4026.453125,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用600 金币",
+              "top": 4026.453125,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 4152.6875,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 4226.828125,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 4288.96875,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击3000 至 3000",
+              "top": 4152.6875,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型魔法",
+              "top": 4226.828125,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.2",
+              "top": 4226.828125,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围900",
+              "top": 4288.96875,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用9500",
+              "top": 4288.96875,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 4515.25,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 4589.390625,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 4651.53125,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击60 至 60",
+              "top": 4515.25,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型普通",
+              "top": 4589.390625,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1.1",
+              "top": 4589.390625,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围700",
+              "top": 4651.53125,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用400 金币",
+              "top": 4651.53125,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 4777.765625,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 4851.90625,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 4914.046875,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击5000 至 5000",
+              "top": 4777.765625,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型普通",
+              "top": 4851.90625,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔0.6",
+              "top": 4851.90625,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围700",
+              "top": 4914.046875,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用7000",
+              "top": 4914.046875,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "1级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 5140.328125,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 5214.46875,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 5276.609375,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击200 至 200",
+              "top": 5140.328125,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型混乱",
+              "top": 5214.46875,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1.95",
+              "top": 5214.46875,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围500",
+              "top": 5276.609375,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用1000 金币",
+              "top": 5276.609375,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        },
+        {
+          "level": "满级",
+          "gridWidth": 214.1875,
+          "headerAbove": true,
+          "columns": "106.594px 106.594px",
+          "gap": 1,
+          "rows": [
+            {
+              "top": 5402.84375,
+              "width": 214.1875,
+              "cells": 1
+            },
+            {
+              "top": 5476.984375,
+              "width": 213.1875,
+              "cells": 2
+            },
+            {
+              "top": 5539.125,
+              "width": 213.1875,
+              "cells": 2
+            }
+          ],
+          "fields": [
+            {
+              "fact": "attack",
+              "text": "攻击9500 至 9500",
+              "top": 5402.84375,
+              "left": 222,
+              "right": 436.1875,
+              "width": 214.1875
+            },
+            {
+              "fact": "attack-type",
+              "text": "攻击类型混乱",
+              "top": 5476.984375,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "interval",
+              "text": "攻击间隔1.5",
+              "top": 5476.984375,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            },
+            {
+              "fact": "range",
+              "text": "攻击范围500",
+              "top": 5539.125,
+              "left": 222,
+              "right": 328.59375,
+              "width": 106.59375
+            },
+            {
+              "fact": "cost",
+              "text": "建造费用8000",
+              "top": 5539.125,
+              "left": 329.59375,
+              "right": 436.1875,
+              "width": 106.59375
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "filename": "technology-classified-optional-cost-fixture-1440.png",
+      "checked": 33,
+      "minimumRatio": 6.37,
+      "failures": [],
+      "imageBackgrounds": [
+        "绿色循环圈",
+        "本地地图数据终端",
+        "数据系统",
+        "首页",
+        "地图管理",
+        "成长塔管理",
+        "英雄塔管理",
+        "分类塔数据",
+        "怪物数据",
+        "宠物数据",
+        "数据对比",
+        "系统工具",
+        "解析检查",
+        "备份恢复",
+        "界面设置",
+        "本地数据库",
+        "LOCAL",
+        "系统工作台",
+        "分类塔数据",
+        "版本仓库",
+        "5 个版本",
+        "当前最新",
+        "V9.0.1",
+        "2026-09-17 15:50",
+        "数据就绪",
+        "主终端",
+        "分类塔数据",
+        "CLASS",
+        "分类条目 / 等级参数 / 关联机制",
+        "分类目录 / 塔系卷",
+        "分类塔数据",
+        "地图版本",
+        "塔类别",
+        "当前地图",
+        "V9.0.1",
+        "当前分类",
+        "原始塔",
+        "塔条目",
+        "8",
+        "联动规则",
+        "0",
+        "群攻塔",
+        "1级",
+        "等级档案",
+        "攻击",
+        "130 至 130",
+        "满级",
+        "等级档案",
+        "攻击",
+        "3000 至 3000"
+      ],
+      "samples": [
+        {
+          "text": "V9.0.1（最新地图） · 2026-09-17 15:50 · qcloud_20196412",
+          "tag": "SELECT",
+          "class": "",
+          "ratio": 14.49,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            18,
+            34,
+            56,
+            1
+          ]
+        },
+        {
+          "text": "原始塔（8）",
+          "tag": "SELECT",
+          "class": "",
+          "ratio": 14.49,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            18,
+            34,
+            56,
+            1
+          ]
+        },
+        {
+          "text": "攻击类型",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 8.28,
+          "minimum": 4.5,
+          "foreground": "rgb(184, 208, 226)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "普通",
+          "tag": "B",
+          "class": "",
+          "ratio": 12.26,
+          "minimum": 4.5,
+          "foreground": "rgb(237, 248, 255)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "攻击间隔",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 8.28,
+          "minimum": 4.5,
+          "foreground": "rgb(184, 208, 226)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "1.2",
+          "tag": "B",
+          "class": "",
+          "ratio": 12.26,
+          "minimum": 4.5,
+          "foreground": "rgb(237, 248, 255)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "攻击范围",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 8.28,
+          "minimum": 4.5,
+          "foreground": "rgb(184, 208, 226)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "900",
+          "tag": "B",
+          "class": "",
+          "ratio": 12.26,
+          "minimum": 4.5,
+          "foreground": "rgb(237, 248, 255)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "攻击类型",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 8.28,
+          "minimum": 4.5,
+          "foreground": "rgb(184, 208, 226)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "普通",
+          "tag": "B",
+          "class": "",
+          "ratio": 12.26,
+          "minimum": 4.5,
+          "foreground": "rgb(237, 248, 255)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "攻击间隔",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 8.28,
+          "minimum": 4.5,
+          "foreground": "rgb(184, 208, 226)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "0.5",
+          "tag": "B",
+          "class": "",
+          "ratio": 12.26,
+          "minimum": 4.5,
+          "foreground": "rgb(237, 248, 255)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "攻击范围",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 8.28,
+          "minimum": 4.5,
+          "foreground": "rgb(184, 208, 226)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "建造费用",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 8.28,
+          "minimum": 4.5,
+          "foreground": "rgb(184, 208, 226)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "范围重击",
+          "tag": "STRONG",
+          "class": "",
+          "ratio": 14.68,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            17,
+            33,
+            54,
+            1
+          ]
+        },
+        {
+          "text": "给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.",
+          "tag": "P",
+          "class": "classified-tower-effect",
+          "ratio": 14.68,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            17,
+            33,
+            54,
+            1
+          ]
+        },
+        {
+          "text": "来源对照与等级规则",
+          "tag": "SUMMARY",
+          "class": "",
+          "ratio": 8.51,
+          "minimum": 4.5,
+          "foreground": "rgb(180, 202, 221)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "伤害来源对照1：地图对象：额外25点；伤害来源对照2：游戏内说明：额外攻击力20%（来源冲突，需人工核对）；伤害来源对照3：攻击力",
+          "tag": "P",
+          "class": "classified-tower-effect",
+          "ratio": 13.01,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "额外伤害25点",
+          "tag": "SPAN",
+          "class": "",
+          "ratio": 13.01,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "伤害",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 6.37,
+          "minimum": 4.5,
+          "foreground": "rgb(152, 175, 200)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "普通伤害、无视护甲",
+          "tag": "SPAN",
+          "class": "",
+          "ratio": 13.01,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "伤害类型",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 6.37,
+          "minimum": 4.5,
+          "foreground": "rgb(152, 175, 200)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "一级 300；二级 300",
+          "tag": "SPAN",
+          "class": "",
+          "ratio": 13.01,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "范围",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 6.37,
+          "minimum": 4.5,
+          "foreground": "rgb(152, 175, 200)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "100%",
+          "tag": "SPAN",
+          "class": "",
+          "ratio": 13.01,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "概率",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 6.37,
+          "minimum": 4.5,
+          "foreground": "rgb(152, 175, 200)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "攻击时",
+          "tag": "SPAN",
+          "class": "",
+          "ratio": 13.01,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "触发",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 6.37,
+          "minimum": 4.5,
+          "foreground": "rgb(152, 175, 200)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "原始战力",
+          "tag": "STRONG",
+          "class": "",
+          "ratio": 14.68,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            17,
+            33,
+            54,
+            1
+          ]
+        },
+        {
+          "text": "1级",
+          "tag": "B",
+          "class": "",
+          "ratio": 11.05,
+          "minimum": 4.5,
+          "foreground": "rgb(103, 234, 213)",
+          "background": [
+            17,
+            33,
+            54,
+            1
+          ]
+        },
+        {
+          "text": "增加自身60%攻击力，能与攻击光环叠加。（每增加一个原始塔类的上限塔，将会增加该技能等级，下一级增加80%攻击力。回收任何上限原始",
+          "tag": "SPAN",
+          "class": "",
+          "ratio": 14.68,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            17,
+            33,
+            54,
+            1
+          ]
+        },
+        {
+          "text": "满级",
+          "tag": "B",
+          "class": "",
+          "ratio": 11.05,
+          "minimum": 4.5,
+          "foreground": "rgb(103, 234, 213)",
+          "background": [
+            17,
+            33,
+            54,
+            1
+          ]
+        },
+        {
+          "text": "增加自身200%攻击力，能与攻击光环叠加。（最高等级）；当前不增加攻击力，每增加一个原始塔类的上限塔，将会增加该技能等级，下一级增",
+          "tag": "SPAN",
+          "class": "",
+          "ratio": 14.68,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            17,
+            33,
+            54,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "technology-classified-optional-cost-fixture-960.png",
+      "checked": 10,
+      "minimumRatio": 8.28,
+      "failures": [],
+      "imageBackgrounds": [
+        "绿色循环圈",
+        "本地地图数据终端",
+        "数据系统",
+        "首页",
+        "地图管理",
+        "成长塔管理",
+        "英雄塔管理",
+        "分类塔数据",
+        "怪物数据",
+        "宠物数据",
+        "数据对比",
+        "系统工具",
+        "系统工作台",
+        "分类塔数据",
+        "数据就绪",
+        "主终端",
+        "分类塔数据",
+        "CLASS",
+        "分类目录 / 塔系卷",
+        "分类塔数据",
+        "地图版本",
+        "塔类别",
+        "当前地图",
+        "V9.0.1",
+        "当前分类",
+        "原始塔",
+        "塔条目",
+        "8",
+        "联动规则",
+        "0",
+        "群攻塔",
+        "1级",
+        "等级档案",
+        "攻击",
+        "130 至 130"
+      ],
+      "samples": [
+        {
+          "text": "V9.0.1（最新地图） · 2026-09-17 15:50 · qcloud_20196412",
+          "tag": "SELECT",
+          "class": "",
+          "ratio": 14.49,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            18,
+            34,
+            56,
+            1
+          ]
+        },
+        {
+          "text": "原始塔（8）",
+          "tag": "SELECT",
+          "class": "",
+          "ratio": 14.49,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            18,
+            34,
+            56,
+            1
+          ]
+        },
+        {
+          "text": "攻击类型",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 8.28,
+          "minimum": 4.5,
+          "foreground": "rgb(184, 208, 226)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "普通",
+          "tag": "B",
+          "class": "",
+          "ratio": 12.26,
+          "minimum": 4.5,
+          "foreground": "rgb(237, 248, 255)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "攻击间隔",
+          "tag": "SMALL",
+          "class": "",
+          "ratio": 8.28,
+          "minimum": 4.5,
+          "foreground": "rgb(184, 208, 226)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "1.2",
+          "tag": "B",
+          "class": "",
+          "ratio": 12.26,
+          "minimum": 4.5,
+          "foreground": "rgb(237, 248, 255)",
+          "background": [
+            24,
+            50,
+            72,
+            1
+          ]
+        },
+        {
+          "text": "范围重击",
+          "tag": "STRONG",
+          "class": "",
+          "ratio": 14.68,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            17,
+            33,
+            54,
+            1
+          ]
+        },
+        {
+          "text": "给予100%的概率使得常规攻击在0.1秒内使得对手处于眩晕状态；给予100%的概率额外附带攻击力20%的无视护甲普通伤害，并在0.",
+          "tag": "P",
+          "class": "classified-tower-effect",
+          "ratio": 14.68,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            17,
+            33,
+            54,
+            1
+          ]
+        },
+        {
+          "text": "来源对照与等级规则",
+          "tag": "SUMMARY",
+          "class": "",
+          "ratio": 8.51,
+          "minimum": 4.5,
+          "foreground": "rgb(180, 202, 221)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        },
+        {
+          "text": "伤害来源对照1：地图对象：额外25点；伤害来源对照2：游戏内说明：额外攻击力20%（来源冲突，需人工核对）；伤害来源对照3：攻击力",
+          "tag": "P",
+          "class": "classified-tower-effect",
+          "ratio": 13.01,
+          "minimum": 4.5,
+          "foreground": "rgb(234, 245, 255)",
+          "background": [
+            22,
+            43,
+            67,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "formalDatabaseAfter": "4805e77a7aff86e462dfbafff96bffcbbcea8ece626b6530f16218fd0443d08a",
+  "databaseUnchanged": true,
+  "completedAt": "2026-10-03T20:04:39.303Z"
+}

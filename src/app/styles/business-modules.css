@@ -151,7 +151,7 @@
 .theme-option-minimal .theme-preview-sidebar { background: #0f1211; }
 .theme-option-minimal .theme-preview-header,
 .theme-option-minimal .theme-preview-panel { background: #232825; border: 1px solid #3a423e; }
-.theme-option-anime .theme-preview { background: #15101e url('../../assets/anime-creature-archive.png') 62% 50% / cover; }
+.theme-option-anime .theme-preview { background: #edf3ec; }
 .theme-option-anime .theme-preview-sidebar { background: rgb(16 11 24 / 92%); }
 .theme-option-anime .theme-preview-header,
 .theme-option-anime .theme-preview-panel { background: rgb(31 23 39 / 82%); border: 1px solid #69445f; }
@@ -214,7 +214,7 @@ html[data-theme='anime'] #root { background: #0d0a12; }
 .theme-anime .nav-button.is-active svg { color: #8ce4df; }
 .theme-anime .system-bar { background: rgb(18 13 24 / 96%); border-color: #49334a; }
 .theme-anime .main-content { position: relative; background: #0d0a12; background-image: none; overflow: hidden; }
-.theme-anime .main-content::after { position: fixed; inset: 0 0 0 258px; z-index: 0; content: ''; background: url('../../assets/anime-creature-archive.png') 52% center / cover no-repeat; opacity: 0.34; pointer-events: none; }
+.theme-anime .main-content::after { display: none; }
 .theme-anime .page { position: relative; z-index: 1; }
 .theme-anime .page-header { background: rgb(28 20 33 / 88%); border-color: #60415a; border-left-color: #ef88aa; box-shadow: inset 3px 0 #ef88aa, inset 0 1px rgb(126 221 216 / 25%); backdrop-filter: blur(10px); }
 .theme-anime .page-header::after { background: #80d8d4; }

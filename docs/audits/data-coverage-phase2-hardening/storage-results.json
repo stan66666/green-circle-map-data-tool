@@ -1,0 +1,43 @@
+{
+  "valid": true,
+  "snapshotId": "data-coverage-phase2-hardening-validation-20261002",
+  "fileCount": 22725,
+  "logicalBytes": 3553023798,
+  "uniquePhysicalBytes": 284886711,
+  "uniqueObjects": 21585,
+  "baselineLogicalBytes": 3621675049,
+  "baselineUniquePhysicalBytes": 458348780,
+  "baselineUniqueObjects": 20080,
+  "newReferencedUniqueBytesRelativeToPriorMilestone": 242361348,
+  "sharedObjectReferences": 3675,
+  "comparison": {
+    "snapshotId": "data-coverage-phase2-hardening-validation-20261002",
+    "originalFiles": 22725,
+    "restoredFiles": 22725,
+    "manifestFiles": 22725,
+    "pathDifferences": 0,
+    "originalHashDifferences": 0,
+    "restoredHashDifferences": 0,
+    "valid": true
+  },
+  "restoreFailureRetained": "storage-restore-failed.json",
+  "noHistoricalFailedRunsDeleted": true,
+  "measurement": "physical referenced CAS object file lengths, deduplicated by blob path; excludes small manifest/milestone metadata and does not measure NTFS allocation",
+  "milestone": {
+    "milestoneId": "data-coverage-phase2-hardening-review-20261002",
+    "snapshotId": "data-coverage-phase2-hardening-validation-20261002"
+  },
+  "workspaceRetirement": {
+    "workspaceId": "coverage-hardening",
+    "state": "succeeded",
+    "removed": true,
+    "milestone": null,
+    "snapshot": null
+  },
+  "restoreRetirement": {
+    "path": "C:\\Users\\wuhu~\\Documents\\\u7eff\u8272\u5faa\u73af\u5708\u5c0f\u5de5\u5177\\.packaging\\work\\restore-validation\\hardening",
+    "guardedByVerifiedCAS": true,
+    "removed": true
+  },
+  "durableMilestoneProtected": true
+}

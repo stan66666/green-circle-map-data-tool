@@ -1,0 +1,32 @@
+[
+  {
+    "name": "standalone-source-final",
+    "returnCode": 0,
+    "seconds": 2.6399880000026315,
+    "runStatus": "completed",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "evidenceCount": 190,
+      "processingRecordCount": 338,
+      "memberCount": 106
+    },
+    "sourceHashPreserved": true,
+    "passed": true
+  },
+  {
+    "name": "standalone-damaged-final",
+    "returnCode": 1,
+    "seconds": 0.6406190999987302,
+    "runStatus": "failed",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "evidenceCount": 1,
+      "processingRecordCount": 14,
+      "memberCount": 1
+    },
+    "sourceHashPreserved": true,
+    "passed": true
+  }
+]

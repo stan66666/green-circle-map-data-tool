@@ -1,0 +1,28 @@
+{
+  "scope": "Theme-specific selectors and unchanged baseline source; pixel comparisons are representative only. Detail capture differs and is not claimed pixel-identical.",
+  "checks": [
+    {
+      "file": "minimal-home-final.png",
+      "sameDimensions": true,
+      "pixelEqual": true,
+      "differenceBounds": null
+    },
+    {
+      "file": "minimal-growth-towers.png",
+      "sameDimensions": true,
+      "pixelEqual": true,
+      "differenceBounds": null
+    },
+    {
+      "file": "minimal-hero-towers-detail.png",
+      "sameDimensions": true,
+      "pixelEqual": false,
+      "differenceBounds": [
+        163,
+        73,
+        1282,
+        173
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "field": "damage",
+    "changedInputOccurrences": 1504,
+    "detectedMonsters": 203,
+    "scope": "Monster comparison only; does not prove absence from common-fact supplement"
+  },
+  {
+    "field": "interval",
+    "changedInputOccurrences": 1498,
+    "detectedMonsters": 203,
+    "scope": "Monster comparison only; does not prove absence from common-fact supplement"
+  },
+  {
+    "field": "attackType",
+    "changedInputOccurrences": 1551,
+    "detectedMonsters": 203,
+    "scope": "Monster comparison only; does not prove absence from common-fact supplement"
+  },
+  {
+    "field": "range",
+    "changedInputOccurrences": 1501,
+    "detectedMonsters": 203,
+    "scope": "Monster comparison only; does not prove absence from common-fact supplement"
+  },
+  {
+    "field": "moveSpeed",
+    "changedInputOccurrences": 576,
+    "detectedMonsters": 207,
+    "scope": "Monster comparison only; does not prove absence from common-fact supplement"
+  },
+  {
+    "field": "cooldownText",
+    "changedInputOccurrences": 194,
+    "detectedMonsters": 36,
+    "scope": "Monster comparison only; does not prove absence from common-fact supplement"
+  },
+  {
+    "field": "scriptDamageEffects",
+    "changedInputOccurrences": 25,
+    "detectedMonsters": 2,
+    "scope": "Monster comparison only; does not prove absence from common-fact supplement"
+  }
+]

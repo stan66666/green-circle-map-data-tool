@@ -1,0 +1,13 @@
+{
+  "returnCode": 1,
+  "status": "failed",
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "evidenceCount": 1,
+    "processingRecordCount": 9,
+    "memberCount": 1
+  },
+  "sourceRootRetained": true,
+  "stderrTail": "al\\tools\\import_map_version.py\", line 2414, in import_map\r\n    archive = analyzer.MpqArchive(map_path)\r\n  File \"C:\\Users\\wuhu~\\Documents\\��ɫѭ��ȦС����\\.packaging\\work\\managed\\data-coverage-a1-20261002\\data\\parser-build\\dist\\green-circle-parser\\_internal\\tools\\analyze_w3x.py\", line 135, in __init__\r\n    raise ValueError(\"û���ҵ� MPQ ͷ�����ܲ��Ǳ�׼ħ�޵�ͼ�ļ���\")\r\nValueError: û���ҵ� MPQ ͷ�����ܲ��Ǳ�׼ħ�޵�ͼ�ļ���\r\n[PYI-12024:ERROR] Failed to execute script 'parse_registered_map' due to unhandled exception!\r\n"
+}

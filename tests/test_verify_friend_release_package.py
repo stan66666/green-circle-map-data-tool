@@ -24,59 +24,23 @@ SPEC.loader.exec_module(VERIFY)
 class FriendReleasePackageVerifierTests(unittest.TestCase):
     def build_package(self, root: Path) -> Path:
         package = root / "无聊的小工具-v1-Windows-x64"
-        seed = package / "resources" / "seed-app-data"
-        artifacts = seed / "maps" / "baseline" / "artifacts"
-        (package / "resources" / "app" / "dist" / "electron").mkdir(parents=True)
-        (package / "resources" / "parser").mkdir(parents=True)
-        (seed / "database").mkdir(parents=True)
-        artifacts.mkdir(parents=True)
-        for file_path in (
-            package / "无聊的小工具.exe",
-            package / "resources" / "parser" / "green-circle-parser.exe",
-            package / "resources" / "app" / "dist" / "electron" / "main.js",
+        for name in (
+            "无聊的小工具.exe", "resources/parser/green-circle-parser.exe",
+            "resources/parser/build-info.json", "resources/app/package.json",
+            "resources/app/dist/electron/main.js", "resources/app/dist/electron/preload.cjs",
+            "resources/app/dist/electron/comparison-worker.js", "resources/app/dist/renderer/index.html",
         ):
+            file_path = package / name
+            file_path.parent.mkdir(parents=True, exist_ok=True)
             file_path.write_bytes(b"test")
-        (package / "版本信息.json").write_text("{}", encoding="utf-8")
+        (package / "版本信息.json").write_text(json.dumps({
+            "dataBaselineIncluded": False, "seedMapCount": 0,
+            "gitDirty": False, "gitCommit": "a" * 40,
+        }), encoding="utf-8")
         (package / "使用说明.txt").write_text("test", encoding="utf-8")
-        (seed / "bundled-maps.json").write_text(json.dumps({
-            "schemaVersion": 1,
-            "baselineMapId": "baseline",
-            "baselineHash": "a" * 64,
-            "bundledMapIds": ["baseline"],
-        }), encoding="utf-8")
-        (artifacts / "manifest.json").write_text(json.dumps({
-            "mapId": "baseline",
-            "mapSha256": "a" * 64,
-            "status": "ready",
-            "counts": {"growthTowers": 0, "heroTowers": 0},
-        }), encoding="utf-8")
-        database = sqlite3.connect(seed / "database" / "green-circle.db")
-        database.executescript("""
-            CREATE TABLE schema_migrations (version INTEGER);
-            INSERT INTO schema_migrations VALUES (8);
-            CREATE TABLE maps (
-              id TEXT, name TEXT, file_path TEXT, repository_file_path TEXT,
-              data_directory TEXT, data_role TEXT, deleted_at TEXT
-            );
-            INSERT INTO maps VALUES (
-              'baseline', '内置数据基座', '内置数据基座', NULL,
-              'maps/baseline', 'baseline', NULL
-            );
-            CREATE TABLE growth_towers (id TEXT);
-            CREATE TABLE hero_towers (id TEXT);
-            CREATE TABLE battle_records (id TEXT);
-            CREATE TABLE battle_record_growth_towers (id TEXT);
-            CREATE TABLE battle_record_hero_towers (id TEXT);
-            CREATE TABLE data_snapshots (id TEXT);
-            CREATE TABLE comparison_results (id TEXT);
-            CREATE TABLE migration_batches (id TEXT);
-            CREATE TABLE app_settings (id TEXT);
-        """)
-        database.commit()
-        database.close()
         return package
 
-    def test_clean_single_baseline_package_passes(self):
+    def test_clean_baseline_free_package_passes(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             package = self.build_package(Path(temp_dir) / "含 空格 # 验收")
             result = VERIFY.validate_directory(package)
@@ -88,17 +52,31 @@ class FriendReleasePackageVerifierTests(unittest.TestCase):
     def test_original_map_file_is_blocked(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             package = self.build_package(Path(temp_dir))
-            source = package / "resources" / "seed-app-data" / "maps" / "baseline" / "source"
-            source.mkdir()
-            (source / "private.w3x").write_bytes(b"map")
-            result = VERIFY.validate_directory(package)
-            self.assertFalse(result["passed"])
-            self.assertTrue(any("原始地图" in item for item in result["failures"]))
+            for forbidden in (
+                "resources/seed-app-data/database/private.db", "resources/app/dist/renderer/assets/private.sqlite",
+                "resources/app/dist/renderer/assets/private.sqlite3", "resources/app/dist/renderer/assets/private.w3x",
+                "resources/app/dist/renderer/assets/private.w3m", ".packaging/objects/private.bin",
+                "backups/private.bin", "evidence/private.json", "snapshots/private.json",
+                "audits/private.json", "archives/pre-cleanup-project.zip", "app_data/maps/private.bin",
+            ):
+                with self.subTest(forbidden=forbidden):
+                    file = package / forbidden
+                    file.parent.mkdir(parents=True, exist_ok=True)
+                    file.write_bytes(b"map")
+                    result = VERIFY.validate_directory(package)
+                    self.assertFalse(result["passed"])
+                    self.assertTrue(result["forbiddenMatches"])
+                    file.unlink()
+            disguised = package / "resources/app/dist/renderer/assets/disguised.bin"
+            disguised.parent.mkdir(parents=True, exist_ok=True)
+            disguised.write_bytes(b"SQLite format 3\0" + b"fixture")
+            self.assertFalse(VERIFY.validate_directory(package)["passed"])
 
     def test_private_user_path_is_blocked(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             package = self.build_package(Path(temp_dir))
-            leak = package / "resources" / "seed-app-data" / "private.json"
+            leak = package / "resources" / "app" / "dist" / "renderer" / "assets" / "private.json"
+            leak.parent.mkdir(parents=True, exist_ok=True)
             leak.write_text('{"path":"C:\\\\Users\\\\FixtureUser\\\\map.w3x"}', encoding="utf-8")
             result = VERIFY.validate_directory(package)
             self.assertFalse(result["passed"])

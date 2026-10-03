@@ -1,0 +1,12 @@
+{
+  "returnCode": 0,
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "evidenceCount": 190,
+    "processingRecordCount": 334,
+    "memberCount": 106
+  },
+  "stdout": "{\"coverage_only\": true, \"rebuilt\": true}\n",
+  "executableSha256": "5d3cc9d63c3df5ba085535ac728376376a1809873dbe696fd782e4b4fd0c323d"
+}

@@ -1,5 +1,5 @@
 export type InterfaceTheme = 'minimal' | 'anime' | 'technology';
-export type InterfaceMotionPreference = 'standard' | 'reduced';
+export type InterfaceMotionPreference = 'standard' | 'reduced' | 'off';
 
 export interface InterfaceThemeOption {
   id: InterfaceTheme;
@@ -11,17 +11,17 @@ export const interfaceThemeOptions: InterfaceThemeOption[] = [
   {
     id: 'minimal',
     name: '简约',
-    description: '炭灰中性色、清晰网格和紧凑的数据排版。',
+    description: '明亮资料编辑台、索引式布局与安静留白。',
   },
   {
     id: 'anime',
     name: '二次元',
-    description: '暖色纸张、翡翠与旧金点缀的冒险图鉴。',
+    description: '世界地图、远方浮岛与轻幻想图鉴馆。',
   },
   {
     id: 'technology',
     name: '科技风',
-    description: '石墨材质、低饱和冷青点缀的精密数据档案。',
+    description: '精密结构、命令阵列与克制的冰蓝数据终端。',
   },
 ];
 
@@ -42,4 +42,5 @@ export const interfaceMotionOptions: InterfaceMotionOption[] = [
     name: '减弱动效',
     description: '只保留必要的状态变化，关闭位移和持续动画。',
   },
+  { id: 'off', name: '关闭动效', description: '所有页面与弹出层关闭动画，只保留即时交互反馈。' },
 ];

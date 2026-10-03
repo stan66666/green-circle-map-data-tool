@@ -1,0 +1,31 @@
+{
+  "returnCode": 0,
+  "seconds": 165.82421630000317,
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "evidenceCount": 1803,
+    "processingRecordCount": 580,
+    "memberCount": 1719
+  },
+  "factsEqual": false,
+  "factIdsEqual": true,
+  "domainFactsEqual": true,
+  "normalizedArtifactsEqual": true,
+  "parserIdentitiesEqual": true,
+  "executableSha256": "5534df9b14414f62639f3c506e48c7c51335bdba0ba828759820767839a5b885",
+  "technicalHashDifferences": [
+    {
+      "factId": "fact:972bd638edd2c17e65e6fea4",
+      "fieldPath": "artifact.sha256",
+      "comparable": false
+    },
+    {
+      "factId": "fact:256f29e9417242654596ccd3",
+      "fieldPath": "artifact.sha256",
+      "comparable": false
+    }
+  ],
+  "sourceUnchanged": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+  "passed": true
+}

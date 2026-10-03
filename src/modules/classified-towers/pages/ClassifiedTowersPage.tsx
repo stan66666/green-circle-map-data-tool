@@ -1,3 +1,6 @@
+import { ClassificationCard } from '@/shared/components/ThemePresentation.js';
+import { ModuleHeader } from '@/shared/components/ThemePresentation.js';
+import { PolishSelect } from '@/shared/components/PolishSelect.js';
 import { useEffect, useMemo } from 'react';
 import { RefreshCw } from 'lucide-react';
 
@@ -51,7 +54,7 @@ function SkillDetails({ value }: { value: ClassifiedTowerSkill }) {
       {value.maximum && <p><b>满级</b><span>{value.maximum}</span></p>}
       {value.talents && <p><b>天赋</b><span>{value.talents}</span></p>}
       {!value.levelOne && !value.maximum && <p className="classified-tower-effect">{value.effect}</p>}
-      {value.sourceDetails && <p className="classified-tower-effect" aria-label="来源对照与等级规则">{value.sourceDetails}</p>}
+      {value.sourceDetails && <details className="classified-source-appendix"><summary>来源对照与等级规则</summary><p className="classified-tower-effect" aria-label="来源对照与等级规则">{value.sourceDetails}</p></details>}
       {facts.length > 0 && (
         <div className="classified-skill-facts">
           {facts.map(([key, label]) => (
@@ -65,7 +68,7 @@ function SkillDetails({ value }: { value: ClassifiedTowerSkill }) {
 
 function TowerCard({ tower }: { tower: ClassifiedTower }) {
   return (
-    <article className="classified-tower-card">
+    <ClassificationCard>
       <header>
         <h3>{tower.name}</h3>
         {tower.subgroup !== '主分类' && <span>{tower.subgroup}</span>}
@@ -78,7 +81,7 @@ function TowerCard({ tower }: { tower: ClassifiedTower }) {
       ) : tower.bodyLevels.length === 0 ? (
         <p className="classified-tower-empty">该地图版本未找到可确认的数据</p>
       ) : null}
-    </article>
+    </ClassificationCard>
   );
 }
 
@@ -106,17 +109,17 @@ export function ClassifiedTowersPage() {
 
   return (
     <section className="page classified-towers-page">
-      <header className="page-header">
+      <ModuleHeader chapter="分类目录 / 塔系卷" className="page-header">
         <div>
           <p className="page-kicker">地图塔分类仓库</p>
           <h1>分类塔数据</h1>
         </div>
-      </header>
+      </ModuleHeader>
 
       <section className="classified-tower-controls" aria-busy={state.loading}>
         <label>
           <span>地图版本</span>
-          <select
+          <PolishSelect
             aria-label="地图版本"
             onChange={(event) => void state.selectMap(event.target.value)}
             value={state.selectedMapId}
@@ -133,11 +136,11 @@ export function ClassifiedTowersPage() {
                 {map.status === 'ready' ? '' : '（分类数据未完成）'}
               </option>
             ))}
-          </select>
+          </PolishSelect>
         </label>
         <label>
           <span>塔类别</span>
-          <select
+          <PolishSelect
             aria-label="塔类别"
             onChange={(event) => state.selectCategory(event.target.value as ClassifiedTowerCategoryId)}
             value={state.selectedCategoryId}
@@ -145,7 +148,7 @@ export function ClassifiedTowersPage() {
             {(state.data?.categories ?? []).map((item) => (
               <option key={item.id} value={item.id}>{`${item.label}（${item.towerCount}）`}</option>
             ))}
-          </select>
+          </PolishSelect>
         </label>
       </section>
 

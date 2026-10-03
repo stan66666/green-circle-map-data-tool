@@ -40,7 +40,7 @@ it('retains disabled behavior while map data is unavailable', async () => {
   expect(open).not.toHaveBeenCalled();
 });
 
-it.each(['technology', 'anime'] as const)('keeps %s tower directories focused on image and name', (presentation) => {
+it.each(['technology', 'anime'] as const)('shows consistent identity, attributes and archive action in %s directories', (presentation) => {
   for (const [category, towerId, name] of [
     ['growth', 'hID1', '冰龙塔'],
     ['hero', 'h08O', '地狱火'],
@@ -51,8 +51,10 @@ it.each(['technology', 'anime'] as const)('keeps %s tower directories focused on
     const button = screen.getByRole('button', { name: `查看中文技能 ${name}` });
     expect(within(button).getByRole('img', { name: `${name}模型展示图` })).toBeInTheDocument();
     expect(within(button).getByText(name)).toBeInTheDocument();
-    expect(button).not.toHaveTextContent(/等级|攻击|档案|卷目|已就绪|打开/u);
-    expect(container.querySelector('.tower-model-index, .tower-hero-stage-index, .tower-model-stats, .tower-model-action')).toBeNull();
+    expect(button).toHaveTextContent('700');
+    expect(button).toHaveTextContent(presentation === 'technology' ? '等级 5' : '5级');
+    expect(button).toHaveTextContent(presentation === 'technology' ? '读取技能档案' : '翻阅技能卷');
+    expect(container.querySelector(presentation === 'technology' ? '.tech-object-rack' : '.fantasy-entry-bookmark')).not.toBeNull();
     unmount();
   }
 });

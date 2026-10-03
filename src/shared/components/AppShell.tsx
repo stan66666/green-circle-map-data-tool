@@ -1,5 +1,8 @@
-import type { ReactNode } from 'react';
-import { Activity, BookOpen, Clock3, Cpu, Database, HardDrive, Maximize2, Minus, X } from 'lucide-react';
+import { InterfaceLayer } from './InterfaceLayer.js';
+import { ThemeEmblem } from './ThemeEmblem.js';
+import { ExperienceContext } from './ExperienceContext.js';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { Activity, Clock3, HardDrive, Maximize2, Minus, X } from 'lucide-react';
 
 import { appRoutes, type RouteId } from '@/app/routes.js';
 import { useMapsStore } from '@/modules/maps/store/maps-store.js';
@@ -13,10 +16,13 @@ interface AppShellProps {
 }
 
 export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
+  const content = useRef<HTMLElement>(null);
+  useEffect(() => { content.current?.scrollTo?.({ top: 0, behavior: 'instant' }); }, [activeRoute]);
   const theme = useInterfaceSettingsStore((state) => state.theme);
   const motionPreference = useInterfaceSettingsStore((state) => state.motionPreference);
   const summary = useMapsStore((state) => state.summary);
   const loading = useMapsStore((state) => state.loading);
+  const error = useMapsStore((state) => state.error);
   const latestMap = summary?.recentMaps[0];
   const activeLabel = appRoutes.find((route) => route.id === activeRoute)?.label ?? '数据仓库';
   const dataRoutes = appRoutes.slice(0, 8);
@@ -40,6 +46,7 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
           <span className="theme-nav-effect" aria-hidden="true" />
           <Icon size={18} aria-hidden="true" />
           <span>{route.label}</span>
+          {theme === 'technology' && <span className="terminal-nav-lock" aria-hidden="true"><b /><b /><b /></span>}
           {activeRoute === route.id && <i aria-hidden="true" />}
         </button>
       );
@@ -54,23 +61,26 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
       <aside className="sidebar">
         <div className="brand">
           <span className="brand-mark" aria-hidden="true">
-            {theme === 'anime' ? <BookOpen size={21} /> : theme === 'technology' ? <Cpu size={21} /> : <Database size={21} strokeWidth={2} />}
+            <ThemeEmblem theme={theme} />
           </span>
           <span>
             <strong>绿色循环圈</strong>
-            <small>{theme === 'anime' ? '冒险资料簿' : '无聊的小工具'}</small>
+            <small>{theme === 'anime' ? '冒险档案馆 · 藏书与图鉴' : theme === 'technology' ? '本地地图数据终端' : '地图与资料工作区'}</small>
           </span>
         </div>
 
         <nav id="app-primary-nav" className="primary-nav" aria-label="主导航">
-          {renderRoutes(dataRoutes)}
+          {theme === 'minimal' ? <>
+          <span className="nav-section-label">数据资料</span>{renderRoutes(dataRoutes)}
           <span className="nav-section-label nav-section-secondary">系统工具</span>
           {renderRoutes(utilityRoutes)}
+          </> : theme === 'technology' ? <><section className="tech-nav-module"><header><Activity size={13} />数据系统<span className="terminal-section-circuit" aria-hidden="true"><i /><i /><i /></span></header>{renderRoutes(dataRoutes)}</section><section className="tech-nav-module tech-nav-utilities"><header><HardDrive size={13} />系统工具<span className="terminal-section-circuit" aria-hidden="true"><i /><i /><i /></span></header>{renderRoutes(utilityRoutes)}</section></> : <><section className="fantasy-nav-volume"><header>馆藏卷册</header><div className="fantasy-chapter-tabs">{renderRoutes(dataRoutes)}</div></section><section className="fantasy-nav-volume"><header>附录与管理</header><div className="fantasy-chapter-tabs">{renderRoutes(utilityRoutes)}</div></section></>}
+
         </nav>
 
         <div className="sidebar-status">
           <span className="status-dot" aria-hidden="true" />
-          <span><strong>LOCAL</strong> 本地数据库</span>
+          <span><strong>{theme === 'anime' ? '馆藏' : 'LOCAL'}</strong> 本地数据库</span>
         </div>
       </aside>
 
@@ -78,7 +88,7 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
         <header className="system-bar">
           <div className="system-context">
             <Activity size={16} aria-hidden="true" />
-            <span>数据控制台</span>
+            <span>{theme === 'anime' ? '冒险档案馆' : theme === 'technology' ? '系统工作台' : '数据控制台'}</span>
             <i aria-hidden="true" />
             <strong>{activeLabel}</strong>
           </div>
@@ -94,7 +104,7 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
               <strong>{latestMap?.version || '暂无地图'}</strong>
               <em>{latestMap ? formatMapModifiedAt(latestMap.fileModifiedAt) : '未登记'}</em>
             </span>
-            <span className="system-online"><i aria-hidden="true" />数据就绪</span>
+            <span className="system-online" data-status={error ? 'error' : loading ? 'loading' : 'ready'}><i aria-hidden="true" />{loading ? '读取中' : error ? '需检查' : summary ? '数据就绪' : '待载入'}</span>
             <span className="window-controls" aria-label="窗口控制">
               <button
                 aria-label="最小化窗口"
@@ -124,10 +134,12 @@ export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
             </span>
           </div>
         </header>
-        <main className="main-content">
+        <main className="main-content" ref={content}>
+          {activeRoute !== 'home' && <ExperienceContext route={activeRoute} label={activeLabel} number={String(appRoutes.findIndex((route) => route.id === activeRoute) + 1).padStart(2, '0')} theme={theme} onHome={() => onNavigate('home')} />}
           {children}
         </main>
       </div>
+      <InterfaceLayer />
     </div>
   );
 }

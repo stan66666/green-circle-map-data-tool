@@ -17,6 +17,7 @@ const themeIcons = {
 const motionIcons = {
   standard: Activity,
   reduced: Pause,
+  off: Pause,
 } satisfies Record<InterfaceMotionPreference, typeof Activity>;
 
 export function InterfaceSettingsPage() {
@@ -46,6 +47,7 @@ export function InterfaceSettingsPage() {
               aria-pressed={selected}
               onClick={() => setTheme(option.id)}
             >
+              <span className="fresh-theme-preview" aria-hidden="true"><i /><i /><i /><i /></span>
               <span className="theme-option-copy">
                 <span className="theme-option-title"><Icon size={19} /><strong>{option.name}</strong></span>
                 <span>{option.description}</span>

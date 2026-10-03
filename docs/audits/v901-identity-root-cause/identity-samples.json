@@ -1,0 +1,782 @@
+{
+  "schemaVersion": 1,
+  "note": "新增/删除 50 是含结构字段变化的导航对象数，不是 50 座塔；原异常产物没有新增塔，只有删除式缺失和错误关联字段。",
+  "samples": [
+    {
+      "classification": "新增字段误报",
+      "rawcode": "h072",
+      "old": {
+        "entityId": "unit:h072",
+        "canonicalId": "unit:h072",
+        "rawcode": "h072",
+        "normalizedName": "虫",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h072.json",
+          "tower_database/hero_towers/h072.json"
+        ],
+        "sourceIdentity": [
+          "source:56b6be9e1af2d1116ebec334"
+        ],
+        "factKey": {
+          "id": "fact:7c4f0d018ce2bc605f1c1b5c",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:5ce50de9a7e753c8b867e33a",
+          "towerHasSkill": [
+            "relation:15603535de3fe7a5fb6cfd85",
+            "relation:18a187ea0876c85058a954f1",
+            "relation:34f63aa7c8db495d1becbb77",
+            "relation:b0fdfd20f97867169a00eff0",
+            "relation:da8ff6cb95229adb2c193d36"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h072",
+        "skillCount": 5,
+        "relatedUnitIds": [
+          "h078",
+          "h079",
+          "ucs3"
+        ]
+      },
+      "new": {
+        "entityId": "unit:h072",
+        "canonicalId": "unit:h072",
+        "rawcode": "h072",
+        "normalizedName": "虫",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h072.json",
+          "tower_database/hero_towers/h072.json"
+        ],
+        "sourceIdentity": [
+          "source:56b6be9e1af2d1116ebec334"
+        ],
+        "factKey": {
+          "id": "fact:7c4f0d018ce2bc605f1c1b5c",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:5ce50de9a7e753c8b867e33a",
+          "towerHasSkill": [
+            "relation:15603535de3fe7a5fb6cfd85",
+            "relation:18a187ea0876c85058a954f1",
+            "relation:34f63aa7c8db495d1becbb77",
+            "relation:b0fdfd20f97867169a00eff0",
+            "relation:da8ff6cb95229adb2c193d36"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h072",
+        "skillCount": 5,
+        "relatedUnitIds": [
+          "h04F",
+          "ucs3"
+        ]
+      },
+      "sameBusinessObject": true,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "解析器把技能 rawcode 当成召唤单位，生成了并不存在的关联单位字段；这是唯一含新增事实的塔对象，不是新增塔"
+    },
+    {
+      "classification": "关联单位删除误报",
+      "rawcode": "h035",
+      "old": {
+        "entityId": "unit:h035",
+        "canonicalId": "unit:h035",
+        "rawcode": "h035",
+        "normalizedName": "邪冰",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h035.json",
+          "tower_database/hero_towers/h035.json"
+        ],
+        "sourceIdentity": [
+          "source:9a7bc5aeb91339cf8b3ebe66"
+        ],
+        "factKey": {
+          "id": "fact:99b0f7ad14508da4c762f37a",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:f90167fabb883d4bebe02610",
+          "towerHasSkill": [
+            "relation:146acb682689e431218879a5",
+            "relation:23a0c0c02125ef2a44efbce9",
+            "relation:76042898689e27492049a2f9",
+            "relation:804967bf7096a3e83f163cc2",
+            "relation:d7d839d9fe85bb2788f6cfec"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h035",
+        "skillCount": 5,
+        "relatedUnitIds": [
+          "h036",
+          "h038",
+          "n04Z",
+          "n050"
+        ]
+      },
+      "new": {
+        "entityId": "unit:h035",
+        "canonicalId": "unit:h035",
+        "rawcode": "h035",
+        "normalizedName": "邪冰",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h035.json",
+          "tower_database/hero_towers/h035.json"
+        ],
+        "sourceIdentity": [
+          "source:9a7bc5aeb91339cf8b3ebe66"
+        ],
+        "factKey": {
+          "id": "fact:99b0f7ad14508da4c762f37a",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:f90167fabb883d4bebe02610",
+          "towerHasSkill": [
+            "relation:146acb682689e431218879a5",
+            "relation:23a0c0c02125ef2a44efbce9",
+            "relation:76042898689e27492049a2f9",
+            "relation:804967bf7096a3e83f163cc2",
+            "relation:d7d839d9fe85bb2788f6cfec"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h035",
+        "skillCount": 5,
+        "relatedUnitIds": [
+          "h036",
+          "h038",
+          "n04Z"
+        ]
+      },
+      "sameBusinessObject": true,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "单位创建包装函数未展开，真实召唤单位丢失并触发错误回退"
+    },
+    {
+      "classification": "关联单位删除误报",
+      "rawcode": "h07E",
+      "old": {
+        "entityId": "unit:h07E",
+        "canonicalId": "unit:h07E",
+        "rawcode": "h07E",
+        "normalizedName": "坦克",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h07E.json",
+          "tower_database/hero_towers/h07E.json"
+        ],
+        "sourceIdentity": [
+          "source:c26c2cb8c26d7dda289c3520"
+        ],
+        "factKey": {
+          "id": "fact:03a09a8589cb009032b74daf",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:61b5e2c791bbe482644720e7",
+          "towerHasSkill": [
+            "relation:1e2803445d1f99a61acbb09b",
+            "relation:40bf5482d8f7a4e7990d2af5",
+            "relation:42f2d9f5e1755eb74ce5c45e",
+            "relation:baed31c2e1becf3f4596e366",
+            "relation:fce71321b5c1a47a00548d96"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h07E",
+        "skillCount": 5,
+        "relatedUnitIds": [
+          "h07G",
+          "h090"
+        ]
+      },
+      "new": {
+        "entityId": "unit:h07E",
+        "canonicalId": "unit:h07E",
+        "rawcode": "h07E",
+        "normalizedName": "坦克",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h07E.json",
+          "tower_database/hero_towers/h07E.json"
+        ],
+        "sourceIdentity": [
+          "source:c26c2cb8c26d7dda289c3520"
+        ],
+        "factKey": {
+          "id": "fact:03a09a8589cb009032b74daf",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:61b5e2c791bbe482644720e7",
+          "towerHasSkill": [
+            "relation:1e2803445d1f99a61acbb09b",
+            "relation:40bf5482d8f7a4e7990d2af5",
+            "relation:42f2d9f5e1755eb74ce5c45e",
+            "relation:baed31c2e1becf3f4596e366",
+            "relation:fce71321b5c1a47a00548d96"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h07E",
+        "skillCount": 5,
+        "relatedUnitIds": []
+      },
+      "sameBusinessObject": true,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "包装函数参数未还原，关联单位数据被错误替换"
+    },
+    {
+      "classification": "删除式误报",
+      "rawcode": "h00Z",
+      "old": {
+        "entityId": "unit:h00Z",
+        "canonicalId": "unit:h00Z",
+        "rawcode": "h00Z",
+        "normalizedName": "神圣塔",
+        "parentCategory": "成长塔",
+        "sourceFile": [
+          "tower_database\\growth_towers\\h00Z.json",
+          "tower_database/growth_towers/h00Z.json"
+        ],
+        "sourceIdentity": [
+          "source:d27ae80c3eeff33c532cf546"
+        ],
+        "factKey": {
+          "id": "fact:027ceabec49e759ed6e2b16b",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:c44b8598f8a3092eea51327f",
+          "towerHasSkill": [
+            "relation:16c0e7a79b76c101f98f193c",
+            "relation:3561519350f570ba9c614023",
+            "relation:9663b9ca10ead71cb7040a53",
+            "relation:acdc80d9221857b58b2c8745",
+            "relation:b63ee3c38787c70283147f89",
+            "relation:be59a13386162ce8d7332e57",
+            "relation:bfc1b5a934cc2b062f767473"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h00Z",
+        "skillCount": 7,
+        "relatedUnitIds": []
+      },
+      "new": null,
+      "sameBusinessObject": false,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "成长塔绑定经过状态变量转发，旧解析器未识别，整塔技能被漏掉"
+    },
+    {
+      "classification": "删除式误报",
+      "rawcode": "h01Y",
+      "old": {
+        "entityId": "unit:h01Y",
+        "canonicalId": "unit:h01Y",
+        "rawcode": "h01Y",
+        "normalizedName": "弹跳塔",
+        "parentCategory": "成长塔",
+        "sourceFile": [
+          "tower_database\\growth_towers\\h01Y.json",
+          "tower_database/growth_towers/h01Y.json"
+        ],
+        "sourceIdentity": [
+          "source:9e3c2f02f7a73ece70ff4dd8"
+        ],
+        "factKey": {
+          "id": "fact:67eaa39a88909eba5da02371",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:cebe95ae173075b930b21e1c",
+          "towerHasSkill": [
+            "relation:4cea70b30e014d4c60dc290e",
+            "relation:5f64178d24cb9889e6e4251d",
+            "relation:8c50047a3397a159bb3fd6f6",
+            "relation:d92252cde41aa85eb1aadf12",
+            "relation:df335c75b31db0b4b96d18f6"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h01Y",
+        "skillCount": 5,
+        "relatedUnitIds": [
+          "h021",
+          "h06J"
+        ]
+      },
+      "new": null,
+      "sameBusinessObject": false,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "成长塔绑定经过状态变量转发，旧解析器未识别，整塔技能被漏掉"
+    },
+    {
+      "classification": "删除式误报",
+      "rawcode": "h02S",
+      "old": {
+        "entityId": "unit:h02S",
+        "canonicalId": "unit:h02S",
+        "rawcode": "h02S",
+        "normalizedName": "剑圣塔",
+        "parentCategory": "成长塔",
+        "sourceFile": [
+          "tower_database\\growth_towers\\h02S.json",
+          "tower_database/growth_towers/h02S.json"
+        ],
+        "sourceIdentity": [
+          "source:39d9e5388ec20d86712f2d46"
+        ],
+        "factKey": {
+          "id": "fact:cac1973e50157b14e01aa3ac",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:315bd3a508b9c4ee37a36204",
+          "towerHasSkill": [
+            "relation:57b1a2e5fb7631fb84ed47e5",
+            "relation:5d937468bdeb21483cc5d6ea",
+            "relation:5f4c012742c4e72701a1a570",
+            "relation:7434c1bad6ade1feaf679918",
+            "relation:8331f40d52ffc6e65c351546",
+            "relation:8bb790daf1177d645ed31a79",
+            "relation:d1657474d993be533387f9ef"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h02S",
+        "skillCount": 7,
+        "relatedUnitIds": [
+          "h015",
+          "h047",
+          "h04D"
+        ]
+      },
+      "new": null,
+      "sameBusinessObject": false,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "成长塔绑定经过状态变量转发，旧解析器未识别，整塔技能被漏掉"
+    },
+    {
+      "classification": "内容爆炸样本",
+      "rawcode": "h093",
+      "old": {
+        "entityId": "unit:h093",
+        "canonicalId": "unit:h093",
+        "rawcode": "h093",
+        "normalizedName": "龙鹰",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h093.json",
+          "tower_database/hero_towers/h093.json"
+        ],
+        "sourceIdentity": [
+          "source:bf0d90c7270a900c8275ba48"
+        ],
+        "factKey": {
+          "id": "fact:210a4e7c10ef49d789bbcb0e",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:7e658748af2fbd58004fd893",
+          "towerHasSkill": [
+            "relation:34008b373f83d00863663d7a",
+            "relation:399a9fff3db0e926c81971da",
+            "relation:5059fe978ce5e72d9642baf0",
+            "relation:6abd7e54994c0ae7ad9b5312",
+            "relation:93bda13f282d4f10cb2098e8",
+            "relation:9df35e7e210797543b8a1a54"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h093",
+        "skillCount": 6,
+        "relatedUnitIds": [
+          "h094",
+          "hdhw"
+        ]
+      },
+      "new": {
+        "entityId": "unit:h093",
+        "canonicalId": "unit:h093",
+        "rawcode": "h093",
+        "normalizedName": "龙鹰",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h093.json",
+          "tower_database/hero_towers/h093.json"
+        ],
+        "sourceIdentity": [
+          "source:bf0d90c7270a900c8275ba48"
+        ],
+        "factKey": {
+          "id": "fact:210a4e7c10ef49d789bbcb0e",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:7e658748af2fbd58004fd893",
+          "towerHasSkill": []
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h093",
+        "skillCount": 0,
+        "relatedUnitIds": []
+      },
+      "sameBusinessObject": true,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "关联单位包装调用未展开，技能子对象发生大面积单边字段"
+    },
+    {
+      "classification": "内容爆炸样本",
+      "rawcode": "h05M",
+      "old": {
+        "entityId": "unit:h05M",
+        "canonicalId": "unit:h05M",
+        "rawcode": "h05M",
+        "normalizedName": "枪神",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h05M.json",
+          "tower_database/hero_towers/h05M.json"
+        ],
+        "sourceIdentity": [
+          "source:c3dd3ff83fb87e8e5896917e"
+        ],
+        "factKey": {
+          "id": "fact:2e42d88e8b8cb2676b7fb3e5",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:3a19258a05ebd813170443b2",
+          "towerHasSkill": [
+            "relation:4ff25bcbf875c9b070f6324e",
+            "relation:ab1fd4c71ab5627d582da840",
+            "relation:c4ed7f7a9edd6aecc52c62a1",
+            "relation:e3a3bba60eee34d2b3c4dfd8"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h05M",
+        "skillCount": 4,
+        "relatedUnitIds": [
+          "n06A"
+        ]
+      },
+      "new": {
+        "entityId": "unit:h05M",
+        "canonicalId": "unit:h05M",
+        "rawcode": "h05M",
+        "normalizedName": "枪神",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h05M.json",
+          "tower_database/hero_towers/h05M.json"
+        ],
+        "sourceIdentity": [
+          "source:c3dd3ff83fb87e8e5896917e"
+        ],
+        "factKey": {
+          "id": "fact:2e42d88e8b8cb2676b7fb3e5",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:3a19258a05ebd813170443b2",
+          "towerHasSkill": []
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h05M",
+        "skillCount": 0,
+        "relatedUnitIds": []
+      },
+      "sameBusinessObject": true,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "英雄战斗形态未从包装调用恢复，形态字段和攻击数据发生单边变化"
+    },
+    {
+      "classification": "内容爆炸样本",
+      "rawcode": "h08B",
+      "old": {
+        "entityId": "unit:h08B",
+        "canonicalId": "unit:h08B",
+        "rawcode": "h08B",
+        "normalizedName": "巨魔召唤师",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h08B.json",
+          "tower_database/hero_towers/h08B.json"
+        ],
+        "sourceIdentity": [
+          "source:2ee52d5c2587ff834a06e34a"
+        ],
+        "factKey": {
+          "id": "fact:4e8d14ebe710b0f6764444f7",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:4a3cc7d924c80b27023c181f",
+          "towerHasSkill": [
+            "relation:6a7d2e6d7cfa85819bf6a6d9",
+            "relation:93432bbf955168f1b0f99952",
+            "relation:ffc8947443e821a6535e6585"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h08B",
+        "skillCount": 3,
+        "relatedUnitIds": [
+          "h08C",
+          "h08D",
+          "h08E",
+          "h08F",
+          "h08G",
+          "h08H",
+          "h08I",
+          "h08J",
+          "h08L",
+          "hdhw"
+        ]
+      },
+      "new": {
+        "entityId": "unit:h08B",
+        "canonicalId": "unit:h08B",
+        "rawcode": "h08B",
+        "normalizedName": "巨魔召唤师",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h08B.json",
+          "tower_database/hero_towers/h08B.json"
+        ],
+        "sourceIdentity": [
+          "source:2ee52d5c2587ff834a06e34a"
+        ],
+        "factKey": {
+          "id": "fact:4e8d14ebe710b0f6764444f7",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:4a3cc7d924c80b27023c181f",
+          "towerHasSkill": []
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h08B",
+        "skillCount": 0,
+        "relatedUnitIds": []
+      },
+      "sameBusinessObject": true,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "关联单位包装调用未展开，技能子对象发生大面积单边字段"
+    },
+    {
+      "classification": "正常对照",
+      "rawcode": "h006",
+      "old": {
+        "entityId": "unit:h006",
+        "canonicalId": "unit:h006",
+        "rawcode": "h006",
+        "normalizedName": "箭灵",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h006.json",
+          "tower_database/hero_towers/h006.json"
+        ],
+        "sourceIdentity": [
+          "source:ff803a7f5f63b3e332ce41e1"
+        ],
+        "factKey": {
+          "id": "fact:8d20ba985a45eb02d03b4d72",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:89e700eafbacb1879e434bfe",
+          "towerHasSkill": [
+            "relation:09b05ef1318fd9141a516c3d",
+            "relation:55cbf105b8562aa1279e5c80",
+            "relation:8a506d9f24bc76bfe2e2bcf2",
+            "relation:dabf10dcb21043b4eef8c4f5",
+            "relation:de3a0156a621c7fae18247ea"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h006",
+        "skillCount": 5,
+        "relatedUnitIds": [
+          "n043",
+          "n046",
+          "n04C",
+          "n04D",
+          "n04E",
+          "n04F",
+          "n04G",
+          "n04H",
+          "n051",
+          "n07G"
+        ]
+      },
+      "new": {
+        "entityId": "unit:h006",
+        "canonicalId": "unit:h006",
+        "rawcode": "h006",
+        "normalizedName": "箭灵",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h006.json",
+          "tower_database/hero_towers/h006.json"
+        ],
+        "sourceIdentity": [
+          "source:ff803a7f5f63b3e332ce41e1"
+        ],
+        "factKey": {
+          "id": "fact:8d20ba985a45eb02d03b4d72",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:89e700eafbacb1879e434bfe",
+          "towerHasSkill": [
+            "relation:09b05ef1318fd9141a516c3d",
+            "relation:55cbf105b8562aa1279e5c80",
+            "relation:8a506d9f24bc76bfe2e2bcf2",
+            "relation:dabf10dcb21043b4eef8c4f5",
+            "relation:de3a0156a621c7fae18247ea"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h006",
+        "skillCount": 5,
+        "relatedUnitIds": [
+          "n043",
+          "n046",
+          "n04C",
+          "n04D",
+          "n04E",
+          "n04F",
+          "n04G",
+          "n04H",
+          "n051",
+          "n07G"
+        ]
+      },
+      "sameBusinessObject": true,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "rawcode、技能关系和字段均稳定"
+    },
+    {
+      "classification": "正常对照",
+      "rawcode": "h098",
+      "old": {
+        "entityId": "unit:h098",
+        "canonicalId": "unit:h098",
+        "rawcode": "h098",
+        "normalizedName": "巨人",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h098.json",
+          "tower_database/hero_towers/h098.json"
+        ],
+        "sourceIdentity": [
+          "source:c25abca4cc3f03cf46b610b6"
+        ],
+        "factKey": {
+          "id": "fact:6467fcc26f877af1e9dc2b54",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:853b0e9d76eb26eeb8812c29",
+          "towerHasSkill": [
+            "relation:539b12703a28b7c21f43ac6e",
+            "relation:5831aee23591c8600168cc25",
+            "relation:5dfd61a745bcf9138f9f3285",
+            "relation:8492f8dfb3644701a9b6a725"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h098",
+        "skillCount": 4,
+        "relatedUnitIds": [
+          "n09D"
+        ]
+      },
+      "new": {
+        "entityId": "unit:h098",
+        "canonicalId": "unit:h098",
+        "rawcode": "h098",
+        "normalizedName": "巨人",
+        "parentCategory": "英雄塔",
+        "sourceFile": [
+          "tower_database\\hero_towers\\h098.json",
+          "tower_database/hero_towers/h098.json"
+        ],
+        "sourceIdentity": [
+          "source:c25abca4cc3f03cf46b610b6"
+        ],
+        "factKey": {
+          "id": "fact:6467fcc26f877af1e9dc2b54",
+          "fieldPath": "tower.actual.tower.name"
+        },
+        "relationKey": {
+          "category": "relation:853b0e9d76eb26eeb8812c29",
+          "towerHasSkill": [
+            "relation:539b12703a28b7c21f43ac6e",
+            "relation:5831aee23591c8600168cc25",
+            "relation:5dfd61a745bcf9138f9f3285",
+            "relation:8492f8dfb3644701a9b6a725"
+          ]
+        },
+        "slot": null,
+        "index": null,
+        "generatedId": null,
+        "comparisonKey": "h098",
+        "skillCount": 4,
+        "relatedUnitIds": [
+          "n09D"
+        ]
+      },
+      "sameBusinessObject": true,
+      "finalMatchBasis": "tower_key = Warcraft unit rawcode；名称只用于显示，不参与主匹配",
+      "whyOriginalComparisonFailed": "rawcode、技能关系和字段均稳定"
+    }
+  ]
+}

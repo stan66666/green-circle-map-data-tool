@@ -1,3 +1,6 @@
+import { ModuleHeader } from '@/shared/components/ThemePresentation.js';
+import { CompanionLayout } from '@/shared/components/ThemePresentation.js';
+import { PolishSelect } from '@/shared/components/PolishSelect.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Candy, Link2, RefreshCw, Search, Sparkles } from 'lucide-react';
 
@@ -79,7 +82,7 @@ export function PetDataPage() {
 
   return (
     <section className="page pet-data-page">
-      <header className="page-header pet-page-header">
+      <ModuleHeader chapter="伙伴关系 / 天赋档案" className="page-header pet-page-header">
         <div>
           <p className="page-kicker">地图宠物仓库</p>
           <h1>宠物数据</h1>
@@ -92,12 +95,12 @@ export function PetDataPage() {
             <div><dt>随机</dt><dd>{state.data.summary.randomPetCount}</dd></div>
           </dl>
         )}
-      </header>
+      </ModuleHeader>
 
       <section className="pet-map-controls" aria-busy={state.loading}>
         <label>
           <span>地图版本</span>
-          <select aria-label="地图版本" value={state.selectedMapId} onChange={(event) => void state.selectMap(event.target.value)}>
+          <PolishSelect aria-label="地图版本" value={state.selectedMapId} onChange={(event) => void state.selectMap(event.target.value)}>
             <option value="">请选择地图</option>
             {state.maps.map((map) => (
               <option disabled={map.status !== 'ready'} key={map.mapId} value={map.mapId}>
@@ -105,7 +108,7 @@ export function PetDataPage() {
                 {map.status === 'ready' ? '' : '（宠物数据未完成）'}
               </option>
             ))}
-          </select>
+          </PolishSelect>
         </label>
         <label className="pet-search">
           <Search size={16} aria-hidden="true" />
@@ -175,7 +178,7 @@ export function PetDataPage() {
             </nav>
 
             {selectedPet && (
-              <article className="pet-profile">
+              <CompanionLayout>
                 <header className="pet-profile-heading">
                   {portraits[selectedPet.portraitKey] ? <img alt="" src={portraits[selectedPet.portraitKey]} /> : <Sparkles size={48} aria-hidden="true" />}
                   <div><span>{selectedPet.sourceType}</span><h2>{selectedPet.name}</h2></div>
@@ -196,9 +199,9 @@ export function PetDataPage() {
                 <section className="pet-skill-summary">
                   {(selectedPet.skillBranches?.length ?? 0) > 1 && (
                     <label>随机技能分支
-                      <select aria-label="随机技能分支" value={'abilityId' in (selectedSkill ?? {}) ? (selectedSkill as { abilityId: string }).abilityId : ''} onChange={(event) => setBranchSelection({ pet: branchPetKey, ability: event.target.value })}>
+                      <PolishSelect aria-label="随机技能分支" value={'abilityId' in (selectedSkill ?? {}) ? (selectedSkill as { abilityId: string }).abilityId : ''} onChange={(event) => setBranchSelection({ pet: branchPetKey, ability: event.target.value })}>
                         {selectedPet.skillBranches?.map((branch) => <option key={branch.abilityId} value={branch.abilityId}>{branch.skillName}</option>)}
-                      </select>
+                      </PolishSelect>
                     </label>
                   )}
                   <span><Sparkles size={16} aria-hidden="true" />{selectedPet.effectStageLabel}</span>
@@ -248,7 +251,7 @@ export function PetDataPage() {
                     ))}
                   </div>
                 </section>
-              </article>
+              </CompanionLayout>
             )}
           </div>
         </>

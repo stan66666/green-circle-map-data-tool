@@ -1,3 +1,4 @@
+import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -276,6 +277,7 @@ function installApi() {
 }
 
 beforeEach(() => {
+  useInterfaceSettingsStore.setState({ theme: 'minimal' });
   comparisonStore.getState().reset();
 });
 
@@ -295,6 +297,23 @@ describe('完整统计与真实筛选', () => {
     await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
     await screen.findByRole('region', { name: '总对比结果' });
   }
+
+  it.each(['minimal', 'technology', 'anime'] as const)('%s结构保留旧新值、待核对语义及真实加强筛选', async (theme) => {
+    useInterfaceSettingsStore.setState({ theme });
+    await openReport();
+    const module = screen.getByRole('heading', { name: '水魔' }).closest('article')!;
+    const record = within(module).getByText('实际伤害').closest(theme === 'minimal' ? 'tr' : 'article')!;
+    expect(record).toHaveTextContent('100');
+    expect(record).toHaveTextContent('120');
+    expect(module).toHaveTextContent('旧值 · 1.0');
+    expect(module).toHaveTextContent('新值 · 2.0');
+    const review = screen.getByRole('heading', { name: '图腾' }).closest('article')!;
+    expect(review).toHaveTextContent('需要确认');
+    expect(review).toHaveTextContent('当前数据不足，不能确认是否修改');
+    await userEvent.click(screen.getByRole('button', { name: '只看加强，共3项' }));
+    expect(within(module).queryByText('冷却')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '图腾' })).not.toBeInTheDocument();
+  });
 
   it('加强筛选隐藏同塔削弱行，并筛选其他模块；可搜索技能和清空恢复', async () => {
     await openReport();
@@ -327,6 +346,20 @@ describe('完整统计与真实筛选', () => {
     expect(tower).not.toHaveTextContent('提升');
     expect(tower).not.toHaveTextContent('%');
     expect(screen.queryByRole('heading', {name:'水魔'})).not.toBeInTheDocument();
+  });
+
+  it('补充与待核对的颜色依据返回的确认程度，不能仅按新增删除上色', async () => {
+    await openReport(report => {
+      Object.assign(report.commonFactDomainCoverage.groups[0].changes[0], { assessment: 'data_supplement', kind: 'added' });
+      Object.assign(report.commonFactDomainCoverage.groups[1].changes[0], { assessment: 'needs_review', certainty: 'confirmed', kind: 'removed' });
+    });
+    const panel = screen.getByRole('region', { name: '全量补漏核对' });
+    const supplement = within(panel).getByText('触发概率').closest('.common-fact-supplement-row');
+    const review = within(panel).getByText('联动效果').closest('.common-fact-supplement-row');
+    expect(supplement).toHaveAttribute('data-change-tone', 'supplement');
+    expect(supplement).toHaveTextContent('资料补充');
+    expect(review).toHaveAttribute('data-change-tone', 'uncertain');
+    expect(review).toHaveTextContent('待核对');
   });
 
   it('宠物及待核对入口展示实际匹配内容，待核对不冒充加强', async () => {

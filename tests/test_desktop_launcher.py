@@ -17,12 +17,14 @@ class DesktopLauncherTests(unittest.TestCase):
             ["cscript.exe", "//nologo", str(LAUNCHER), "/smoke-test"],
             cwd=desktop,
             capture_output=True,
-            text=True,
             timeout=15,
             check=False,
         )
 
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        # CScript reports host startup errors in the Windows ANSI code page,
+        # even when Python runs with UTF-8 mode enabled.
+        diagnostics = (result.stdout + result.stderr).decode("mbcs", errors="replace")
+        self.assertEqual(result.returncode, 0, diagnostics)
 
     def test_launcher_is_self_locating_and_has_no_fixed_project_path(self) -> None:
         self.assertTrue(LAUNCHER.is_file(), "桌面静默启动器尚未创建")

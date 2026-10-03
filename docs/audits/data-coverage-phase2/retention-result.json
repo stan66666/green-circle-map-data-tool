@@ -1,0 +1,37 @@
+{
+  "snapshotId": "data-coverage-phase2-validation-20261002",
+  "milestoneId": "data-coverage-phase2-review-20261002",
+  "status": "archived_verified",
+  "auditDirectory": "C:\\Users\\wuhu~\\Documents\\绿色循环圈小工具\\docs\\audits\\data-coverage-phase2",
+  "result": {
+    "workspaceId": "coverage-phase2",
+    "state": "succeeded",
+    "removed": true,
+    "milestone": {
+      "milestoneId": "data-coverage-phase2-review-20261002",
+      "snapshotId": "data-coverage-phase2-validation-20261002"
+    },
+    "snapshot": {
+      "snapshotId": "data-coverage-phase2-validation-20261002",
+      "fileCount": 21421,
+      "directoryCount": 220,
+      "logicalBytes": 3621675049,
+      "compressedFiles": 20561,
+      "manifest": ".packaging/snapshots/data-coverage-phase2-validation-20261002/manifest.json"
+    }
+  },
+  "verification": {
+    "snapshotId": "data-coverage-phase2-validation-20261002",
+    "filesVerified": 21421,
+    "objectsVerified": 20080,
+    "cacheHits": 1341,
+    "directoriesVerified": 220,
+    "logicalBytes": 3621675049,
+    "bytesRead": 3337079407,
+    "logicalBytesVerified": 3621675049,
+    "valid": true
+  },
+  "longPathInvocationAdapter": true,
+  "referencedStoredBytes": 458348780,
+  "referencedUniqueObjects": 20080
+}

@@ -1,0 +1,335 @@
+﻿category,tower_id,tower_name,skill_name,ability_ids,status,present_fields,missing_fields,notes
+英雄塔,h05Z,伏魔,家族召唤,A0NG,PASS,description、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05Z,伏魔,感化魔兽(T)[需要消耗8木材],A0NF,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05Z,伏魔,放逐随从,A0MP,PASS,description、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05Z,伏魔,选择技能[当前1]、选择技能[当前2]、选择技能[当前3],A0MO,PASS,description、cooldown、trigger、duration、resource_cost,,中文说明与当前可识别字段已对齐
+英雄塔,h06T,先知,吸收（当前吸收个数：0）、吸收（当前吸收个数：1）、吸收（当前吸收个数：2）、吸收（当前吸收个数：3）、吸收（当前吸收个数：4）、吸收（当前吸收个数：5）、吸收（当前吸收个数：6）、吸收（当前吸收个数：7）、吸收（当前吸收个数：8）、吸收（当前吸收个数：9）、吸收（当前吸收个数：10）、吸收（当前吸收个数：11）、吸收（当前吸收个数：12）、吸收（当前吸收个数：13）、吸收（当前吸收个数：14）、吸收（当前吸收个数：15、吸收（当前吸收个数：16）、吸收（当前吸收个数：17）、吸收（当前吸收个数：18）、吸收（当前吸收个数：19）、吸收（当前吸收个数：20）[Max],A0PS,PASS,description、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06T,先知,命运、命运、命运、命运、命运、命运、命运、命运、命运、命运（Max）,A0PP,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06T,先知,强化最大攻击力[等级 1]、强化最大攻击力[等级 2]、强化最大攻击力[等级 3]、强化最大攻击力[等级 4]、强化最大攻击力[等级 5]、强化最大攻击力[等级 6]、强化最大攻击力[等级 7]、强化最大攻击力[等级 8]、强化最大攻击力[等级 9]、强化最大攻击力[等级 10]、强化最大攻击力[等级 11]、强化最大攻击力[等级 12]、强化最大攻击力[等级 13]、强化最大攻击力[等级 14]、强化最大攻击力[等级 15]、强化最大攻击力[等级 16]、强化最大攻击力[等级 17]、强化最大攻击力[等级 18]、强化最大攻击力[等级 19]、强化最大攻击力[等级 20]、强化最大攻击力[等级 21]、强化最大攻击力[等级 22]、强化最大攻击力[等级 23]、强化最大攻击力[等级 24]、强化最大攻击力[等级 25]、强化最大攻击力[等级 26]、强化最大攻击力[等级 27]、强化最大攻击力[等级 28]、强化最大攻击力[等级 29]、强化最大攻击力[Max],A0PR,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06T,先知,强化最小攻击、强化最小攻击、强化最小攻击、强化最小攻击、强化最小攻击、强化最小攻击、强化最小攻击、强化最小攻击、强化最小攻击、强化最小攻击(Max),A0PQ,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06T,先知,释魂术(E),A0PT,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h073,凤凰,切换效果加速、切换效果晕眩、切换效果加强、切换效果减甲,A0X0,REVIEW,description、cooldown、trigger、duration、resource_cost、targets、effect,damage,中文说明明确涉及这些内容，但尚未形成独立可比较字段：实际伤害
+英雄塔,h073,凤凰,强化(1级)---升级消耗8木材、强化(2级)---升级消耗16木材、强化(3级)---升级消耗24木材、强化(4级)---升级消耗32木材、强化Max,A0WY,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h073,凤凰,殇（1级）--- 升级需要2000金币,A0WX,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h073,凤凰,舞（1级）--- 升级需要2000金币,A0WW,PASS,description、damage、damage_type、cooldown、range、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h073,凤凰,重置技能[殇]伤害---消耗15魔法和150金币,A0WS,PASS,description、damage、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h073,凤凰,重置技能[殇]无视倍数---消耗20魔法,A0WU,PASS,description、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h073,凤凰,重置技能[舞]伤害---消耗15魔法和150金币,A0WT,PASS,description、damage、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h073,凤凰,重置技能[舞]无视倍数---消耗20魔法,A0WV,PASS,description、damage_type、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03R,剑神,剑刃风暴,A0HW、A0HY,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03R,剑神,急速命刃,A0I2、A0I5,PASS,description、damage、cooldown、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03R,剑神,致命剑刃,A0HV、A0I0,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03R,剑神,风暴镜像,A0HU、A0I4,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06P,古树,清风,A0P6、A0PF,PASS,description、damage、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06P,古树,生灵,A0UE、A0UH,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06P,古树,粘液,A0P7、A0PD,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06P,古树,精灵,A0P8、A0PE,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06P,古树,链带,A0PJ、A0PK,PASS,description、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06L,图腾,普通伤害,A0AB,PASS,description、damage、damage_type、cooldown、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06L,图腾,混乱伤害,A0AH,PASS,description、damage、damage_type、cooldown、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06L,图腾,穿刺伤害,A0AA,PASS,description、damage、damage_type、cooldown、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06L,图腾,范围攻击,A0AM,PASS,description、damage、damage_type、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06L,图腾,随机升级技能,A0AK,PASS,description、damage、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06L,图腾,随机学习技能,A0AJ,PASS,description、damage、damage_type、cooldown、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06L,图腾,魔法伤害,A0AI,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08O,地狱火,地狱契约,A0U5,PASS,description、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08O,地狱火,地狱恩赐,A0TJ,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08O,地狱火,强力黄,A0TL,PASS,description、damage、damage_type、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08O,地狱火,恶魔红,A0TN,PASS,description、damage、damage_type、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08O,地狱火,绿、黄、橙、红,A0TW,PASS,description、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08O,地狱火,蜂群绿,A0TK,PASS,description、damage、damage_type、range、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08O,地狱火,陨石橙,A0TM,PASS,description、damage、damage_type、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07E,坦克,多重火箭弹,A0QH、A0QJ,PASS,description、damage、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07E,坦克,小型冲锋枪,A0QK、A0QQ,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07E,坦克,巨型火炮弹,A0QL,PASS,description、damage、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07E,坦克,巨型火炮弹（开启的）、巨型火炮弹（关闭的）,A0QW,PASS,description、damage、damage_type、cooldown、range、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07E,坦克,战争科技,A0UK、A0UL,PASS,description、damage、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07E,坦克,混乱轰炸弹,A0QI,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07E,坦克,混乱轰炸弹（开启的）、混乱轰炸弹(关闭的),A0QO,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05I,大巫师,增加80%攻击速度,A059,MISSING_TEXT,,,当前对比证据没有可确认的中文技能说明
+英雄塔,h05I,大巫师,巫缓,A0KP,REVIEW,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,resource_cost,中文说明明确涉及这些内容，但尚未形成独立可比较字段：技能消耗
+英雄塔,h05I,大巫师,巫驱,A0KO,REVIEW,description、damage、damage_type、cooldown、range、probability、trigger、duration、targets、effect,resource_cost,中文说明明确涉及这些内容，但尚未形成独立可比较字段：技能消耗
+英雄塔,h05I,大巫师,巫伤,A0KD、A0KK,PASS,description、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05I,大巫师,巫智,A0KF、A0KI,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05I,大巫师,巫祭,A0KJ,PASS,description、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05I,大巫师,巫腐,A0KE、A0KH,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07P,大法师,冰雪之印,A0R9、A0RH,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07P,大法师,恩赐印记,A0SF、A0SK,PASS,description、damage、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07P,大法师,暗黑之印,A0RB、A0RK,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07P,大法师,火焰之印,A0RA、A0RI,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h07P,大法师,雷电之印,A0RC、A0RJ,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05N,妖灵,冰冻冷箭,A0SE,REVIEW,description、damage、cooldown、range、trigger、effect,duration,中文说明明确涉及这些内容，但尚未形成独立可比较字段：持续时间
+英雄塔,h05N,妖灵,冰冻冷箭(C),A0SH,PASS,description、damage、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05N,妖灵,飞鸟[普通],A0LP、A0LV,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05N,妖灵,飞鸟[混乱],A0LR、A0LT,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05N,妖灵,飞鸟[通用],A0KG、A0LW,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05N,妖灵,飞鸟[魔法],A0LQ、A0LU,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h098,巨人,巨人践踏,A0WF,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h098,巨人,巨人践踏、巨人践踏Max,A0WQ,PASS,description、damage、damage_type、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h098,巨人,腐蚀之雨,A0WH,PASS,description、damage、cooldown、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h098,巨人,腐蚀之雨、腐蚀之雨Max,A0SI,PASS,description、damage、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h098,巨人,近战出击,A0WG,PASS,description、cooldown、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h098,巨人,近战出击、近战出击、近战出击、近战出击Max,A0WM,PASS,description、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h098,巨人,链接巨人,A0WE,PASS,description、damage、damage_type、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h098,巨人,链接巨人、链接巨人Max,A0WJ,PASS,description、damage、damage_type、trigger、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08B,巨魔召唤师,力量近战巨魔,A0SW、A0T1,PASS,description、damage、damage_type、range、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08B,巨魔召唤师,召唤巨魔(W),A0SP,PASS,description、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08B,巨魔召唤师,强化绿巨魔,A0SU、A0T0,PASS,description、damage、damage_type、range、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08B,巨魔召唤师,敏捷远程巨魔,A0SX、A0T2,PASS,description、damage、damage_type、range、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08B,巨魔召唤师,智力蓝巨魔,A0SZ、A0T3,PASS,description、damage、damage_type、range、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08B,巨魔召唤师,祈祷技能,A0ST,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08B,巨魔召唤师,自爆巨魔（力量）、自爆巨魔（敏捷）,A0T7,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h08B,巨魔召唤师,魔法紫巨魔,A0SS、A0SY,PASS,description、damage、damage_type、range、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03F,幻影,力量暴击,A0GW、A0H1,PASS,description、damage、cooldown、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03F,幻影,召唤影子,A0H3、A0H5,PASS,description、damage_type、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03F,幻影,幻影之刺,A0UC、A0UD,PASS,description、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03F,幻影,敏捷重击,A0GX、A0H4,PASS,description、damage、cooldown、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03F,幻影,智力魔击,A0GY、A0H2,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06A,恶魔之子,能提高攻击速度的物品,A0O9,MISSING_TEXT,,,当前对比证据没有可确认的中文技能说明
+英雄塔,h06A,恶魔之子,傲慢,A0O2,PASS,description、damage、damage_type、cooldown、probability、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06A,恶魔之子,傲慢、傲慢II,A0NZ,PASS,description、damage、damage_type、cooldown、probability、trigger、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06A,恶魔之子,变身,A0O3,PASS,description、damage_type、cooldown、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06A,恶魔之子,地狱刺,A0O1,PASS,description、damage、damage_type、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06A,恶魔之子,地狱刺、地狱刺II,A0O6,PASS,description、damage、damage_type、trigger、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06A,恶魔之子,地狱火,A0O0,PASS,description、damage、damage_type、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06A,恶魔之子,地狱火、地狱火II,A0NV,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06A,恶魔之子,混沌变身、究极变身,A0NX,PASS,description、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h06A,恶魔之子,狂躁,A0UA、A0UB,PASS,description、damage、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h01F,战神,分身术,A0FJ、A0FK,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h01F,战神,圣战士,A0D6、A0DA,PASS,description、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h01F,战神,狂战士,A0D3、A0D5,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h01F,战神,狙击枪,A0DC、A0DD,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h01F,战神,猛力击,A0D7、A0D8,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h097,月之女神,天赋[3],A0VP,MISSING_TEXT,damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,当前对比证据没有可确认的中文技能说明
+英雄塔,h097,月之女神,精灵守卫,A0W0,REVIEW,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,probability,中文说明明确涉及这些内容，但尚未形成独立可比较字段：概率
+英雄塔,h097,月之女神,大地灵力,A0VZ,PASS,description、damage、damage_type、range、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h097,月之女神,天赋[1],A0VC,PASS,damage_type、cooldown、range、probability、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h097,月之女神,天赋[2],A0VD,PASS,damage_type、cooldown、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h097,月之女神,天赋进阶,A0V8,PASS,description、cooldown、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h097,月之女神,怒吼之箭,A0VW,PASS,description、damage、damage_type、cooldown、range、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h097,月之女神,火焰之箭,A0VX,PASS,description、damage、damage_type、cooldown、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h097,月之女神,精灵一击,A0VV,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h097,月之女神,群体流星,A0VR,PASS,description、damage、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h097,月之女神,重置天赋,A0VQ,PASS,description、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05M,枪神,增加80%攻击速度,A059,MISSING_TEXT,,,当前对比证据没有可确认的中文技能说明
+英雄塔,h05M,枪神,一击致命,A0LD、A0LI,PASS,description、damage、damage_type、cooldown、range、probability、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05M,枪神,混乱致命,A0LE、A0LH,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05M,枪神,穿刺致命,A0LC、A0LF,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05M,枪神,魔法致命,A0LB、A0LG,PASS,description、damage、damage_type、cooldown、range、probability、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h04N,水魔,冰原力,A0CY、A0CZ,PASS,description、damage、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h04N,水魔,噬水魂,A0FR、A0FT,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h04N,水魔,暴风雪,A0CU、A0CV,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h04N,水魔,水元素,A0CW、A0CX,PASS,description、damage、damage_type、cooldown、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h04N,水魔,水魔环,A0D1、A0D2,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03L,渔人,丁、丁+,A0HE,REVIEW,description、damage、damage_type、probability、trigger、duration、targets、effect,resource_cost,中文说明明确涉及这些内容，但尚未形成独立可比较字段：技能消耗
+英雄塔,h03L,渔人,丙、丙+,A0HD,REVIEW,description、damage、damage_type、probability、trigger、duration、targets、effect,resource_cost,中文说明明确涉及这些内容，但尚未形成独立可比较字段：技能消耗
+英雄塔,h03L,渔人,乙、乙+,A0HC,REVIEW,description、damage、damage_type、probability、trigger、duration、targets、effect,resource_cost,中文说明明确涉及这些内容，但尚未形成独立可比较字段：技能消耗
+英雄塔,h03L,渔人,甲、甲+,A0HB,REVIEW,description、damage、damage_type、probability、trigger、duration、targets、effect,resource_cost,中文说明明确涉及这些内容，但尚未形成独立可比较字段：技能消耗
+英雄塔,h03L,渔人,丁,A0HI,PASS,description、damage、damage_type、cooldown、probability、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03L,渔人,丙,A0HH,PASS,description、damage、damage_type、cooldown、probability、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03L,渔人,乙,A0HG,PASS,description、damage、damage_type、cooldown、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03L,渔人,甲,A0HF,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h03L,渔人,进化药水,A0HS、A0R2,PASS,description、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h050,火魂,召唤火凤,A0FV、A0FW,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h050,火魂,召唤炎魔,A0EI、A0EJ,PASS,description、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h050,火魂,焚化之炎,A0EG、A0EH,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h050,火魂,爆裂之焰,A0EA、A0ED,PASS,description、damage、damage_type、cooldown、range、trigger、duration,,中文说明与当前可识别字段已对齐
+英雄塔,h050,火魂,陨石之火,A0EB、A0EE,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05X,炼金,功勋[等级 1]、功勋[等级 2]、功勋[等级 3]、功勋[等级 4]、功勋[等级 5]、功勋[等级 6]、功勋[等级 7]、功勋[等级 8]、功勋[等级 9]、功勋[等级 MAX],A0NB,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05X,炼金,属性选择：力量、属性选择：敏捷、属性选择：智力,A0V9,PASS,description、damage、damage_type、cooldown、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05X,炼金,火箭轰炸[关闭]不消耗魔法、火箭轰炸[开启]--消耗3点魔法、火箭轰炸[2倍]--消耗6点魔法、火箭轰炸[3倍]--消耗9点魔法,A0N9,PASS,description、damage、damage_type、cooldown、range、probability、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05X,炼金,点金[关闭]不消耗魔法、点金[开启]--消耗魔法6点魔法、点金[加强]--消耗魔法9点魔法、点金[超强]--消耗魔法12点魔法,A0NC,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05X,炼金,自爆地精[关闭]不消耗魔法、自爆地精[开启]--消耗2点魔法、自爆地精[2倍]--消耗3点魔法、自爆地精[3倍]--消耗4点魔法,A0N8,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05X,炼金,超度之光[关闭]不消耗魔法、超度之光[开启]--消耗1点魔法、超度之光[加强]--消耗2点魔法、超度之光[超强]--消耗3点魔法,A0NA,PASS,description、damage、damage_type、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05F,狂牛,斧击,A0JT、A0K3,PASS,description、damage、damage_type、cooldown、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05F,狂牛,祭坛光环,A0JS、A0JZ,PASS,description、damage、damage_type、cooldown、range、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05F,狂牛,重生,A0K2,PASS,description、damage、damage_type、cooldown、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05F,狂牛,重生（T）、重生（T）、重生--[失效中],A0JY,PASS,description、damage、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05F,狂牛,震荡波,A0JR、A0K0,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h086,狗头人觉醒者,属性掌控,A0RR,PASS,description、damage、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h086,狗头人觉醒者,属性掌控[3秒]、属性掌控[9秒],A0RX,PASS,description、damage、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h086,狗头人觉醒者,狗头分身,A0SL、A0WN,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h086,狗头人觉醒者,禁止通行,A0RU、A0RZ,PASS,description、damage、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h086,狗头人觉醒者,移动掌控,A0RS,PASS,description、damage、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h086,狗头人觉醒者,移动掌控[伤害类型1]、移动掌控[伤害类型2],A0RY,PASS,description、damage、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h086,狗头人觉醒者,诱导作战,A0RT、A0S1,PASS,description、damage、cooldown、range、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05R,猛犸,元神,A0PL,PASS,description、damage、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05R,猛犸,元神【自动】、元神【手动】（F）,A0PM,PASS,description、damage、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05R,猛犸,力量,A0MB、A0MH,PASS,description、cooldown、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05R,猛犸,狂妄,A0M9、A0MG,PASS,description、damage、cooldown、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05R,猛犸,践踏,A0MA、A0ME,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05R,猛犸,雷霆,A0M8、A0MD,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h04O,电法,--8-闪电攻击,A0BT,MISSING_TEXT,targets,,当前对比证据没有可确认的中文技能说明
+英雄塔,h04O,电法,云电,A0BS、A0BU,PASS,description、damage、damage_type、cooldown、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h04O,电法,刺电,A0BM、A0BN,PASS,description、damage、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h04O,电法,爆电,A0BO、A0BP,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h04O,电法,神电,A0FM、A0FN,PASS,description、cooldown、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h04O,电法,链电,A0BJ、A0BK,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05D,神幻,增加70%攻击速度,A083,REVIEW,,damage、damage_type、range、probability、duration、effect,中文说明明确涉及这些内容，但尚未形成独立可比较字段：实际伤害、伤害类型、范围、概率、持续时间、实际效果
+英雄塔,h05D,神幻,嗜魔,A0P3、A0P4,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05D,神幻,怒霆,A0JE,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05D,神幻,怒霆、怒霆max,A0JK,PASS,description、damage、damage_type、range、probability、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05D,神幻,战霆,A0JB,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05D,神幻,战霆、战霆max,A0JJ,PASS,description、damage、damage_type、range、probability、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05D,神幻,流星,A0JD,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05D,神幻,流星、流星max,A0JG,PASS,description、damage、damage_type、range、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05D,神幻,雷霆,A0JC,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h05D,神幻,雷霆、雷霆max,A0JI,PASS,description、damage、damage_type、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h059,神牛,神力升华,A0IL,PASS,description、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h059,神牛,神力升华.1、神力升华.2、神力升华.3、神力升华.4、神力升华.5、神力升华.6、神力升华.7、神力升华.8、神力升华.9、神力升华.Max,A0IH,PASS,description、trigger、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h059,神牛,神灵升华,A0IN,PASS,description、damage、damage_type、cooldown、range、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h059,神牛,神灵升华.1、神灵升华.2、神灵升华.3、神灵升华.4、神灵升华.5、神灵升华.6、神灵升华.7、神灵升华.8、神灵升华.9、神灵升华.Max,A0IG,PASS,description、damage、damage_type、range、trigger、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h059,神牛,神盾光辉,A0IY,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h059,神牛,神盾光辉.1、神盾光辉.2、神盾光辉.3、神盾光辉.4、神盾光辉.5、神盾光辉.6、神盾光辉.7、神盾光辉.8、神盾光辉.9、神盾光辉.Max,A0J0,PASS,description、damage、damage_type、range、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h059,神牛,神速升华,A0IM,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h059,神牛,神速升华.1、神速升华.2、神速升华.3、神速升华.4、神速升华.5、神速升华.6、神速升华.7、神速升华.8、神速升华.9、神速升华.Max,A0II,PASS,description、trigger、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h059,神牛,群体超度,A0IK,PASS,description、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h059,神牛,群体超度.1、群体超度.2、群体超度.3、群体超度.4、群体超度.5、群体超度.6、群体超度.7、群体超度.8、群体超度.9、群体超度.Max,A0IF,PASS,description、damage、range、trigger、duration、resource_cost、targets,,中文说明与当前可识别字段已对齐
+英雄塔,h006,箭灵,寒冰之箭,A0F5、A0F7,PASS,description、damage、damage_type、cooldown、probability、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h006,箭灵,燃烧之箭,A0F4、A0FD,PASS,description、damage、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h006,箭灵,神之箭魂,A0GF、A0GG,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h006,箭灵,进化弓箭,A0F6、A0FG,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h006,箭灵,邪恶之箭,A0F3、A0FE,PASS,description、damage、cooldown、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+英雄塔,h072,虫,尸毒,A0Q7、A0QC,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h072,虫,甲虫,A0UO、A0V1,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h072,虫,虫巢（T）,A0Q5、A0Q9,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h072,虫,路刺,A0Q6、A0QA,PASS,description、damage、damage_type、cooldown、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+英雄塔,h072,虫,飞虫,A0Q8、A0QE,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h035,邪冰,巨型冰雹术,A0G3、A0G4,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h035,邪冰,疯狂爆冰术,A0FZ、A0G0,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h035,邪冰,究极闪冰术,A0GD、A0GE,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h035,邪冰,致命冰球术,A0G6、A0G7,PASS,description、damage、cooldown、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h035,邪冰,邪恶冰冻术,A0G9、A0GA,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h00C,风神,刀风之锁,A063、A064,PASS,description、damage、damage_type、cooldown、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h00C,风神,嗜血狂风,A05V、A061,PASS,description、damage、damage_type、cooldown、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h00C,风神,混乱飓风,A0F9、A0FI,PASS,description、damage、damage_type、cooldown、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+英雄塔,h00C,风神,狂风肆虐,A062、A068,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+英雄塔,h00C,风神,风暴之锤,A0B4、A0B5,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+英雄塔,h061,驯龙,拷贝神技[消耗X*90点智力],A0NP,PASS,description、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h061,驯龙,混乱[消耗14点敏捷],A0NR,PASS,description、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h061,驯龙,龙族[消耗8点力量],A0NQ,PASS,description、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h075,鬼,药水E号,A0Q2,PASS,description、damage_type、cooldown、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+英雄塔,h075,鬼,药水Q号,A0Q1,PASS,description、damage_type、cooldown、range、trigger、targets,,中文说明与当前可识别字段已对齐
+英雄塔,h075,鬼,药水R号,A0Q0,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h075,鬼,药水W号,A0PZ,PASS,description、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h075,鬼,魂、魂、魂、魂、魂、魂、魂、魂、魂、魂（Max）,A0Q3,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,天雷,A0US,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,天雷[等级 1]、天雷[等级 2]、天雷[等级 3]、天雷[等级 4]、天雷[等级 5]、天雷[等级 6]、天雷[等级 7]、天雷[等级 8]、天雷[等级 9]、天雷[等级 10],A0UY,PASS,description、damage、damage_type、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,幻雷,A0UV,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,幻雷[等级 1]、幻雷[等级 2]、幻雷[等级 3]、幻雷[等级 4]、幻雷[等级 5]、幻雷[等级 6]、幻雷[等级 7]、幻雷[等级 8]、幻雷[等级 9]、幻雷[等级 10],A0UP,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,引雷,A0UR,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,引雷[等级 1]、引雷[等级 2]、引雷[等级 3]、引雷[等级 4]、引雷[等级 5]、引雷[等级 6]、引雷[等级 7]、引雷[等级 8]、引雷[等级 9]、引雷[等级 10],A0UX,PASS,description、damage、damage_type、range、probability、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,激电,A0UT,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,激电[等级 1]、激电[等级 2]、激电[等级 3]、激电[等级 4]、激电[等级 5]、激电[等级 6]、激电[等级 7]、激电[等级 8]、激电[等级 9]、激电[等级 10],A0UZ,PASS,description、damage、damage_type、cooldown、range、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,轰雷,A0UU,PASS,description、damage、damage_type、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,轰雷[等级 1]、轰雷[等级 2]、轰雷[等级 3]、轰雷[等级 4]、轰雷[等级 5]、轰雷[等级 6]、轰雷[等级 7]、轰雷[等级 8]、轰雷[等级 9]、轰雷[等级 10],A0UW,PASS,description、damage、damage_type、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+英雄塔,h093,龙鹰,随机天赋,A0V3,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n03I,五行塔1级,五行激活,A0E0,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n03I,五行塔1级,切换五行(金)、切换五行(木)、切换五行(水)、切换五行(火)、切换五行(土),A0E1,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n02F,人马塔,惊恐,A0X3,PASS,description、effect,,中文说明与当前可识别字段已对齐
+成长塔,n02F,人马塔,毁灭,A0UI,PASS,description、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n02F,人马塔,爆雷、爆雷、爆雷、爆雷、爆雷、爆雷、爆雷、爆雷、爆雷、爆雷（Max）,A0BA,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,n02F,人马塔,狂雷,A0B9,PASS,description、cooldown、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n02F,人马塔,雷嗜、雷嗜、雷嗜、雷嗜、雷嗜、雷嗜、雷嗜、雷嗜、雷嗜、雷嗜、雷嗜（Max）,A0BC,PASS,description、damage、damage_type、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,n02F,人马塔,雷怒、雷怒、雷怒、雷怒、雷怒、雷怒、雷怒、雷怒、雷怒、雷怒、雷怒（MAX）,A0BB,PASS,description、damage、damage_type、cooldown、range、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n02F,人马塔,雷踏、雷踏、雷踏、雷踏、雷踏、雷踏、雷踏、雷踏、雷踏、雷踏、雷踏（ Max ）,A0QZ,PASS,description、damage、damage_type、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,n02F,人马塔,雷霆、雷霆、雷霆、雷霆、雷霆、雷霆、雷霆、雷霆、雷霆、雷霆、雷霆（max）、雷霆（狂暴）,A0B8,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+成长塔,n06N,兽王塔,升级随从,A0MQ,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n06N,兽王塔,放逐随从,A0MP,PASS,description、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n06N,兽王塔,精训,A0OG,PASS,description、damage、cooldown、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n06N,兽王塔,训练野兽,A0MS,PASS,description、cooldown、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,n06N,兽王塔,选择技能[当前1]、选择技能[当前2]、选择技能[当前3],A0MO,PASS,description、cooldown、trigger、duration、resource_cost,,中文说明与当前可识别字段已对齐
+成长塔,n06N,兽王塔,驯化野兽(T),A0MN,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h02S,剑圣塔1级,切换技能(C),A04K,PASS,description、cooldown、trigger、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,h02S,剑圣塔1级,剑刃之魂,A01R,PASS,description、damage、damage_type、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+成长塔,h02S,剑圣塔1级,功勋(等级 1)[提升需要8木材]、功勋(等级 2)[提升需要8木材]、功勋(等级 3)[提升需要8木材]、功勋(等级 4)[提升需要8木材]、功勋(等级 5)[提升需要8木材]、功勋(MAX),A03R,PASS,description、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,h02S,剑圣塔1级,强攻、强攻、强攻、强攻[Max],A01V,PASS,description、damage、damage_type、range、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h02S,剑圣塔1级,致命一击,A03O,PASS,description、damage、damage_type、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h02S,剑圣塔1级,致速、致速[Max],A03D,PASS,description、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h02S,剑圣塔1级,风暴之魂,A01H,PASS,description、damage、damage_type、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n078,原始指挥官,宁静(类型 A)、宁静(类型 B)、宁静(类型 C),A0OS,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n078,原始指挥官,混乱塔（等级 1）--需要8木材+180魔法、混乱塔（等级 2）--需要8木材+180魔法、混乱塔（等级 3）--需要8木材+180魔法、混乱塔Max,A0AW,PASS,description、damage、damage_type、cooldown、range、probability、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n078,原始指挥官,牛头塔（等级 1）--需要8木材+200魔法、牛头塔（等级 2）--需要8木材+200魔法、牛头塔（等级 3）--需要8木材+200魔法、牛头塔Max,A0B0,PASS,description、damage、damage_type、cooldown、range、probability、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n078,原始指挥官,破坏塔（等级 1）--需要8木材+100魔法、破坏塔（等级 2）--需要8木材+100魔法、破坏塔（等级 3）--需要8木材+100魔法、破坏塔Max,A0AX,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n078,原始指挥官,箭塔（等级 1）--需要8木材+160魔法、箭塔（等级 2）--需要8木材+160魔法、箭塔（等级 3）--需要8木材+160魔法、箭塔Max,A0AZ,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n078,原始指挥官,通灵塔（等级 1）--需要8木材+140魔法、通灵塔（等级 2）--需要8木材+140魔法、通灵塔（等级 3）--需要8木材+140魔法、通灵塔Max,A0AN,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,n078,原始指挥官,闪电塔（等级 1）--需要8木材+120魔法、闪电塔（等级 2）--需要8木材+120魔法、闪电塔（等级 3）--需要8木材+120魔法、闪电塔Max,A0AV,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,n05Q,天将塔,[神力强化]——需要2000金币20点魔法,A0J1,PASS,description、cooldown、range、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n05Q,天将塔,天兵——等级 1[升级魔法：200]、天兵——等级 2[升级魔法：280]、天兵——等级 3[升级魔法：360]、天兵——等级 4[升级魔法：440]、天兵——MAX、天兵——关闭状态,A0IZ,PASS,description、damage、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+成长塔,n05Q,天将塔,巨炮——等级 1[升级魔法：180]、巨炮——等级 2[升级魔法：270]、巨炮——等级 3[升级魔法：360]、巨炮——等级 4[升级魔法：450]、巨炮——MAX、巨炮——关闭状态,A0J2,PASS,description、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n05Q,天将塔,战舰——等级 1[升级魔法：220]、战舰——等级 2[升级魔法：270]、战舰——等级 3[升级魔法：320]、战舰——等级 4[升级魔法：370]、战舰——Max、战舰——关闭状态,A0J3,PASS,description、damage、damage_type、cooldown、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n05Q,天将塔,疯象——等级 1[升级魔法：260]、疯象——等级 2[升级魔法：290]、疯象——等级 3[升级魔法：320]、疯象——等级 4[升级魔法：350]、疯象——Max、小象——关闭状态,A0J5,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n05Q,天将塔,目前技能——天兵、目前技能——巨炮、目前技能——战舰、目前技能——刃车、目前技能——狂象,A0J6,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n05Q,天将塔,雷车——等级 1[升级魔法：210]、雷车——等级 2[升级魔法：270]、雷车——等级 3[升级魔法：330]、雷车——等级 4[升级魔法：390]、雷车——MAX、雷车——关闭状态,A0J4,PASS,description、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n00W,天神塔1级,[开启最高伤害]-(F)、[关闭最高伤害]-(F),A03L,PASS,description、damage、damage_type、cooldown、range、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n00W,天神塔1级,切换伤害类型--穿刺、魔法、切换伤害类型--穿刺、混乱、切换伤害类型--穿刺、普通、切换伤害类型--混乱、魔法、切换伤害类型--混乱、普通、切换伤害类型--魔法、普通,A06V,PASS,description、damage、damage_type、cooldown、range、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n00W,天神塔1级,增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限、增加攻击上限(等级 MAX),A06X,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n00W,天神塔1级,天之神力[等级 0]、天之神力[等级 1]、天之神力[等级 2]、天之神力[等级 3]、天之神力[等级 4]、天之神力[等级 5]、天之神力[等级 6]、天之神力[等级 7]、天之神力[等级 8]、天之神力[等级 9]、天之神力[Max],A0KQ,PASS,description、damage、damage_type、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,n00W,天神塔1级,雷霆一击(C),A06W,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h046,寒冰塔1级,关联技能,Awrg,REVIEW,description、damage_type、cooldown、range、trigger、duration、targets,damage,中文说明明确涉及这些内容，但尚未形成独立可比较字段：实际伤害
+成长塔,h046,寒冰塔1级,冰雹术—、冰雹术—、冰雹术—、冰雹术—、冰雹术—、冰雹术—、冰雹术—、冰雹术—、冰雹术—、冰雹术—、冰雹术—Max,A032,PASS,description、damage_type、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h046,寒冰塔1级,冰霜光环—,A037,PASS,description、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h046,寒冰塔1级,功勋——需要木材5、功勋(等级 1)——需要木材8、功勋(等级 2)——需要木材11、功勋(等级 3)——需要木材14、功勋(等级 4)——需要木材17、功勋——最高等级,A035,PASS,description、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h046,寒冰塔1级,当前激活技能——冰雹术、当前激活技能——闪冰术、当前激活技能——爆冰术,A033,PASS,description、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,h046,寒冰塔1级,爆冰术—、爆冰术—、爆冰术—、爆冰术—、爆冰术—、爆冰术—、爆冰术—、爆冰术—、爆冰术—、爆冰术—、爆冰术—Max,A038,PASS,description、damage、damage_type、range、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h046,寒冰塔1级,闪冰术—、闪冰术—、闪冰术—、闪冰术—、闪冰术—、闪冰术—、闪冰术—、闪冰术—、闪冰术—、闪冰术—、闪冰术—Max,A031,PASS,description、damage、damage_type、range、trigger、duration、resource_cost,,中文说明与当前可识别字段已对齐
+成长塔,h046,寒冰塔1级,霜冻新星(N),A039,PASS,description、damage、damage_type、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+成长塔,n01T,将军塔1级,卒——等级 1[升级魔法：200]、卒——等级 2[升级魔法：280]、卒——等级 3[升级魔法：360]、卒——等级 4[升级 魔法：440 / 木材：20]、卒——MAX、卒——关闭状态,A08G,PASS,description、damage、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+成长塔,n01T,将军塔1级,士——等级 1[升级魔法：290]、士——等级 2[升级魔法：330]、士——等级 3[升级魔法：370]、士——等级 4[升级魔法：410 / 木材：20]、士——MAX、士——关闭状态,A08J,PASS,description、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+成长塔,n01T,将军塔1级,炮——等级 1[升级魔法：180]、炮——等级 2[升级魔法：270]、炮——等级 3[升级魔法：360]、炮——等级 4[升级魔法：450 / 木材：20]、炮——MAX、炮——关闭状态,A08L,PASS,description、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n01T,将军塔1级,目前技能——卒、目前技能——炮、目前技能——马、目前技能——車、目前技能——象、目前技能——士,A08N,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n01T,将军塔1级,象——等级 1[升级魔法：260]、象——等级 2[升级魔法：290]、象——等级 3[升级魔法：320]、象--等级 4[升级魔法：350 / 木材：20]、象——MAX、象——关闭状态,A08I,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n01T,将军塔1级,車——等级 1[升级魔法：210]、車——等级 2[升级魔法：270]、車——等级 3[升级魔法：330]、車——等级 4[升级魔法：390 / 木材：20]、車——MAX、車——关闭状态,A08K,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n01T,将军塔1级,马——等级 1[升级魔法：220]、马——等级 2[升级魔法：270]、马——等级 3[升级魔法：320]、马——等级 4[升级魔法：370 / 木材：20]、马——MAX、马——关闭状态,A08M,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h03C,小熊猫塔（土）,大地强化,A0GP,PASS,description、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,h03C,小熊猫塔（土）,家族大师[等级 1]、家族大师[等级 2]、家族大师[等级 3]、家族大师[等级 4]、家族大师[等级 5]、家族大师[等级 6]、家族大师[等级 7]、家族大师[等级 8]、家族大师[等级 9]、家族大师[等级 Max],A0GO,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h03C,小熊猫塔（土）,火焰呼吸(F),A0DQ,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+成长塔,h03C,小熊猫塔（土）,火焰强化[等级 1]、火焰强化[等级 2]、火焰强化[等级 3]、火焰强化[等级 4]、火焰强化[等级 5]、火焰强化[等级 6]、火焰强化[等级 7]、火焰强化[等级 Max],A0GQ,PASS,description、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+成长塔,h03C,小熊猫塔（土）,熊猫家族的守护,A0GS,PASS,description、damage、damage_type、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h03C,小熊猫塔（土）,熊猫践踏[等级 1]、熊猫践踏[等级 2]、熊猫践踏[等级 3]、熊猫践踏[等级 4]、熊猫践踏[等级 5]、熊猫践踏[等级 Max],A0GL,PASS,description、damage、cooldown、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+成长塔,h03C,小熊猫塔（土）,粉碎,A0AR,PASS,description、damage、probability、trigger、targets,,中文说明与当前可识别字段已对齐
+成长塔,h043,巫妖塔,会心一击——、会心一击——、会心一击——、会心一击——、会心一击——、会心一击——、会心一击——、会心一击——、会心一击——、会心一击——、会心一击——、会心一击——、会心一击——、会心一击[MAX]、会心一击[<真>MAX],A0CB,PASS,description、damage、damage_type、range、probability、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h043,巫妖塔,功勋、功勋[等级 1]、功勋[等级 2]、功勋[等级 3]、功勋[等级 4]、功勋[等级 5]、功勋[等级 6]、功勋[等级 7]、功勋[等级 8]、功勋[等级 9]、功勋[等级 MAX],A0C9,PASS,description、range、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h043,巫妖塔,巫术、巫术[等级 1]、巫术[等级 2]、巫术[等级 3]、巫术[等级 4]、巫术[等级 5]、巫术[等级 6]、巫术[等级 Max],A0CA,PASS,description、damage、damage_type、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h043,巫妖塔,灵魂献祭(E),A0C5,PASS,description、cooldown、range、probability、trigger、duration、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h01Y,弹跳塔,合成弹跳塔MAX,A0CI,PASS,description、cooldown、trigger、duration、resource_cost、targets,,中文说明与当前可识别字段已对齐
+成长塔,h01Y,弹跳塔,弹跳、弹跳(附:魔法)、弹跳(附:混乱)、弹跳(附:普通),A00U,PASS,description、probability、trigger,,中文说明与当前可识别字段已对齐
+成长塔,h01Y,弹跳塔,提升基础[攻击],A0CE,PASS,description、cooldown、trigger、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,h01Y,弹跳塔,提升基础[攻速],A0CF,PASS,description、cooldown、trigger、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,h01Y,弹跳塔,转移魔法(B),A0CJ,PASS,description、cooldown、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+成长塔,h03U,扫射塔1级,升级炮击(C),A08F,PASS,description、cooldown、trigger、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,h03U,扫射塔1级,升级飞镖等级(E),A07D,PASS,description、cooldown、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+成长塔,h03U,扫射塔1级,强化(提升需要200魔法),A07J,PASS,description、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h03U,扫射塔1级,改变技能方向（A）⊙、改变技能方向（B）⊙、改变技能方向（C）↗、改变技能方向（D）↗、改变技能方向（E）↑、改变技能方向（F）↖、改变技能方向（G）↖、改变技能方向（H）←、改变技能方向（I）↙、改变技能方向（J）↙、改变技能方向（K）↓、改变技能方向（L）↘、改变技能方向（M）↘、改变技能方向（O）→,A00K,PASS,description、range、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h03U,扫射塔1级,炮击、炮击—、炮击—、炮击—、炮击—、炮击—、炮击—、炮击—MAX、炮轰,A08E,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h03U,扫射塔1级,穿透之箭,A010、A02H,PASS,description、damage、cooldown、range、targets,,中文说明与当前可识别字段已对齐
+成长塔,h03U,扫射塔1级,飞镖、飞镖、飞镖、飞镖、飞镖、飞镖、飞镖、飞镖(等级 MAX)、镖神,A07H,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n069,狂狼塔,兽性、兽性、兽性、兽性、兽性、兽性、兽性、兽性、兽性（等级 Max）、兽性,A0L1,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n069,狂狼塔,功勋(等级 1)——需要木材5、功勋(等级 2)——需要木材5、功勋(等级 3)——需要木材5、功勋(等级 4)——需要木材5、功勋(等级 5)——需要木材5、功勋Max,A0L5,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n069,狂狼塔,噬性、噬性、噬性、噬性、噬性、噬性（等级Max）,A0L3,PASS,description、damage、damage_type、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n069,狂狼塔,狼族力量（提升需要：4000金币）,A0L6,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n069,狂狼塔,致命、致命、致命、致命、致命、致命、致命、致命、致命、致命、致命、致命、致命、致命、致命、致命、致命、致命、致命、致命（等级Max）,A0KY,PASS,description、damage、damage_type、range、probability、trigger、targets,,中文说明与当前可识别字段已对齐
+成长塔,n069,狂狼塔,选择升级技能（当前“致命”）、选择升级技能（当前“野性”）、选择升级技能（当前“兽性”）、选择升级技能（当前“噬性”）,A0L4,PASS,description、cooldown、trigger、duration、resource_cost,,中文说明与当前可识别字段已对齐
+成长塔,n069,狂狼塔,野性、野性、野性、野性（Max）、野性,A0KZ,PASS,description、damage、damage_type、cooldown、range、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+成长塔,h00Z,神圣塔1级,将神圣塔的群攻伤害切换为普通类型(CD90秒)、将神圣塔的群攻伤害切换为普通类型(CD85秒)、将神圣塔的群攻伤害切换为普通类型(CD80秒)、将神圣塔的群攻伤害切换为普通类型(CD75秒)、将神圣塔的群攻伤害切换为普通类型(CD70秒)、将神圣塔的群攻伤害切换为普通类型(CD0秒),A04G,PASS,cooldown、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h00Z,神圣塔1级,将神圣塔的群攻伤害切换为混乱类型(CD90秒)、将神圣塔的群攻伤害切换为混乱类型(CD85秒)、将神圣塔的群攻伤害切换为混乱类型(CD80秒)、将神圣塔的群攻伤害切换为混乱类型(CD75秒)、将神圣塔的群攻伤害切换为混乱类型(CD70秒)、将神圣塔的群攻伤害切换为混乱类型(CD0秒),A04H,PASS,cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h00Z,神圣塔1级,将神圣塔的群攻伤害切换为穿刺类型(CD90秒)、将神圣塔的群攻伤害切换为穿刺类型(CD85秒)、将神圣塔的群攻伤害切换为穿刺类型(CD80秒)、将神圣塔的群攻伤害切换为穿刺类型(CD75秒)、将神圣塔的群攻伤害切换为穿刺类型(CD70秒)、将神圣塔的群攻伤害切换为穿刺类型(CD0秒),A03H,PASS,cooldown、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h00Z,神圣塔1级,将神圣塔的群攻伤害切换为魔法类型(CD90秒)、将神圣塔的群攻伤害切换为魔法类型(CD85秒)、将神圣塔的群攻伤害切换为魔法类型(CD80秒)、将神圣塔的群攻伤害切换为魔法类型(CD75秒)、将神圣塔的群攻伤害切换为魔法类型(CD70秒)、将神圣塔的群攻伤害切换为魔法类型(CD0秒),A04E,PASS,cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,h00Z,神圣塔1级,目前攻击类型——普通、目前攻击类型——穿刺、目前攻击类型——魔法、目前攻击类型——混乱,A05B,PASS,,,中文说明与当前可识别字段已对齐
+成长塔,h00Z,神圣塔1级,神圣攻击,A056,PASS,description、damage、damage_type、range、trigger、targets,,中文说明与当前可识别字段已对齐
+成长塔,h00Z,神圣塔1级,神圣攻击等级 MAX,A058,PASS,description、damage、damage_type、range、trigger、targets,,中文说明与当前可识别字段已对齐
+成长塔,h00Z,神圣塔1级,魔法容器(等级 1)[提升需要3000金币]、魔法容器(等级 2)[提升需要3000金币]、魔法容器(等级 3)[提升需要3000金币]、魔法容器(等级 4)[提升需要3000金币]、魔法容器(等级 5)[提升需要3000金币]、魔法容器(等级 6)[提升需要3000金币]、魔法容器(等级 7)[提升需要3000金币]、魔法容器(等级 8)[提升需要3000金币]、魔法容器(等级 9)[提升需要3000金币]、魔法容器(等级 10)[提升需要3000金币]、魔法容器(等级 11)[提升需要3000金币]、魔法容器(等级 12)[提升需要3000金币]、魔法容器(等级 13)[提升需要3000金币]、魔法容器(等级 14)[提升需要3000金币]、魔法容器(等级 15)[提升需要3000金币]、魔法容器(等级 16)[提升需要3000金币]、魔法容器(等级 17)[提升需要3000金币]、魔法容器(等级 18)[提升需要3000金币]、魔法容器(等级 19)[提升需要3000金币]、魔法容器(MAX),A08R,PASS,description、cooldown、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,n041,风行塔1级,切换升级技能[当前：暴力箭]、切换升级技能[当前：疯狂箭]、切换升级技能[当前：削甲箭],A0EZ,PASS,description、cooldown、range、trigger、duration、resource_cost、effect,,中文说明与当前可识别字段已对齐
+成长塔,n041,风行塔1级,削甲箭[等级 1]、削甲箭[等级 2]、削甲箭[等级 3]、削甲箭[等级 4]、削甲箭[等级 5]、削甲箭[等级 6]、削甲箭[等级 7]、削甲箭[等级 8]、削甲箭[等级 9]、削甲箭[Max]、削甲箭[未激活],A0ET,PASS,description、damage、damage_type、cooldown、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+成长塔,n041,风行塔1级,功勋(等级 1)——需要木材2、功勋(等级 2)——需要木材3、功勋(等级 3)——需要木材4、功勋(等级 4)——需要木材5、功勋(等级 5)——需要木材6、功勋(等级 6)——需要木材7、功勋(等级 7)——需要木材8、功勋(等级 8)——需要木材9、功勋(等级 9)——需要木材10、功勋(等级 10)——最高等级,A05G,PASS,description、cooldown、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n041,风行塔1级,多重箭[攻击个数5]、多重箭[攻击个数6]、多重箭[攻击个数7]、多重箭[攻击个数8]、多重箭[攻击个数10]、多重箭[攻击个数13]、多重箭[攻击个数15]、多重箭[攻击个数无限]、多重箭[攻击个数3],A0ER,PASS,description、damage、range、trigger、duration、targets,,中文说明与当前可识别字段已对齐
+成长塔,n041,风行塔1级,抉择[多]、抉择[少],A0F0,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n041,风行塔1级,暴力箭[等级 1]、暴力箭[等级 2]、暴力箭[等级 3]、暴力箭[等级 4]、暴力箭[等级 5]、暴力箭[等级 6]、暴力箭[等级 7]、暴力箭[等级 8]、暴力箭[等级 9]、暴力箭[Max]、暴力箭[未激活],A0EU,PASS,description、cooldown、trigger、duration、effect,,中文说明与当前可识别字段已对齐
+成长塔,n041,风行塔1级,疯狂箭[等级 1]、疯狂箭[等级 2]、疯狂箭[等级 3]、疯狂箭[等级 4]、疯狂箭[等级 5]、疯狂箭[等级 6]、疯狂箭[等级 7]、疯狂箭[等级 8]、疯狂箭[等级 9]、疯狂箭[Max]、疯狂箭[未激活],A0EV,PASS,description、damage、damage_type、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n009,魔幻塔1级,切换技能,A051,PASS,description、cooldown、trigger、resource_cost、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n009,魔幻塔1级,功勋(等级 1)——需要木材2、功勋(等级 2)——需要木材3、功勋(等级 3)——需要木材4、功勋(等级 4)——需要木材5、功勋(等级 5)——需要木材6、功勋(等级 6)——需要木材7、功勋(等级 7)——需要木材8、功勋(等级 8)——需要木材9、功勋(等级 9)——需要木材10、功勋(等级 10)——最高等级,A05G,PASS,description、cooldown、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n009,魔幻塔1级,强攻[等级 1]、强攻[等级 2]、强攻[等级 3]、强攻[等级 4]、强攻[等级 5]、强攻[等级 6]、强攻[等级 7]、强攻[等级 8]、强攻[等级 9]、强攻[等级 10]、强攻[等级 MAX],A03G,PASS,description、range、trigger、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n009,魔幻塔1级,急速[等级 1]、急速[等级 2]、急速[等级 3]、急速[等级 4]、急速[等级 5]、急速[等级 6]、急速[等级 7]、急速[等级 8]、急速[等级 9]、急速[等级 10]、急速流星,A04I,PASS,description、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n009,魔幻塔1级,混乱流星[等级 1]——成长需要魔法180、混乱流星[等级 2]——成长需要魔法180、混乱流星[等级 3]——成长需要魔法180、混乱流星[等级 4]——成长需要魔法180、混乱流星[等级 5]——成长需要魔法180、混乱流星[等级 6]——成长需要魔法180、混乱流星[等级 7]——成长需要魔法180、混乱流星[等级 8]——成长需要魔法180、混乱流星[等级 9]——成长需要魔法180、混乱流星[等级 10]——最高等级、混乱流星[关闭状态],A05E,PASS,description、damage、damage_type、range、probability、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n009,魔幻塔1级,穿刺之镖[等级 1]——成长需要魔法160、穿刺之镖[等级 2]——成长需要魔法170、穿刺之镖[等级 3]——成长需要魔法180、穿刺之镖[等级 4]——成长需要魔法190、穿刺之镖[等级 5]——成长需要魔法200、穿刺之镖[等级 6]——成长需要魔法210、穿刺之镖[等级 7]——成长需要魔法220、穿刺之镖[等级 8]——成长需要魔法230、穿刺之镖[等级 9]——成长需要魔法240、穿刺之镖[等级 10]——最高等级、穿刺之镖[关闭状态],A050,PASS,description、damage、range、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐
+成长塔,n009,魔幻塔1级,雷霆闪电[等级 1]——成长需要魔法120、雷霆闪电[等级 2]——成长需要魔法140、雷霆闪电[等级 3]——成长需要魔法160、雷霆闪电[等级 4]——成长需要魔法180、雷霆闪电[等级 5]——成长需要魔法200、雷霆闪电[等级 6]——成长需要魔法220、雷霆闪电[等级 7]——成长需要魔法240、雷霆闪电[等级 8]——成长需要魔法260、雷霆闪电[等级 9]——成长需要魔法280、雷霆闪电[等级 10]、雷霆闪电[关闭状态],A05F,PASS,description、damage、damage_type、cooldown、trigger、duration、targets、effect,,中文说明与当前可识别字段已对齐

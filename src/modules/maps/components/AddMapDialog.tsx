@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ModalLayer } from '@/shared/components/ModalLayer.js';
 import {
   AlertCircle,
   ArchiveRestore,
@@ -71,7 +72,7 @@ export function AddMapDialog({ preparation, onClose, onAdded }: AddMapDialogProp
   }
 
   return (
-    <div className="dialog-backdrop" role="presentation">
+    <ModalLayer>
       <section
         className="dialog-panel"
         role="dialog"
@@ -210,6 +211,6 @@ export function AddMapDialog({ preparation, onClose, onAdded }: AddMapDialogProp
           )}
         </footer>
       </section>
-    </div>
+    </ModalLayer>
   );
 }

@@ -1,0 +1,833 @@
+{
+  "inspectionProjectionOnly": true,
+  "fullArchiveRetained": true,
+  "name": "v902",
+  "manifest": {
+    "schemaVersion": 1,
+    "builderVersion": "a2-1",
+    "builderIdentity": {
+      "version": "a2-1",
+      "buildSha256": "45461598212991a7e4b52ea21b42f4dd706af70245c24c4b74b448c6daae77fa",
+      "policy": "static_observation_and_explicit_resolution_v1"
+    },
+    "coverageRunId": "95e46417e4f4419e9aabeb67320793fc",
+    "sourceSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+    "graphFile": "runs/95e46417e4f4419e9aabeb67320793fc-7b2859775a398363.json",
+    "sha256": "3de0a9c4eb5c7d91bd4800b4f52da80aabd4b5b8b70c98449a814cde4a0e94a5",
+    "unknownFactCount": 6646,
+    "gapCount": 6646
+  },
+  "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+  "parserIdentity": {
+    "sourceSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+    "identitySchemaVersion": 1,
+    "parserVersion": "52",
+    "parserBuildSha256": "47ae303ec09e5309c231962a47a33cd693cc7384cd23f91e730b6627d73c8d6e",
+    "parserConfigVersion": "4",
+    "configSha256": "0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3",
+    "factSchemaVersion": "1",
+    "factSchemaSha256": "fbf6f40cd0066ca35fa42da3e291a0a2f2692ffbc5f6e5358f958ee91ec19672",
+    "domainAdapterVersion": "phase1-1",
+    "adapterSha256": "e0157d593a93756f644eada163ebc493d2e37d8799c5fa8b8d82b62810fbfcaa",
+    "manualDecisionVersion": "source-scoped-1",
+    "decisionSetSha256": "ca904e5048cb9ea3b84af9216bef8797bb69ea4a912d83ef5a0dc1d686cbbb9b",
+    "defaultsSha256": "2a7bff54f36945de7c52893dfb53ad8776b04bf0d917186187f1ac521c99bccd"
+  },
+  "unknownFacts": [
+    {
+      "unknownFactId": "unknown:0015d3dc8c7973d98ad658812453735a",
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "identity": {
+        "sourceKey": "mpq:3382118375:2511869006:0:65280",
+        "functionId": "BJ6"
+      },
+      "identityStatus": "stable",
+      "factType": "unknown_script_region",
+      "canonicalClass": "unknown_observation",
+      "knowledgeState": "unknown",
+      "valueState": "observed_bytes",
+      "sourcePresence": "present",
+      "sourceEvidenceIds": [
+        "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+      ],
+      "location": {
+        "characterStart": 776466,
+        "characterEnd": 777014,
+        "functionId": "BJ6",
+        "startLine": 24592,
+        "endLine": 24605
+      },
+      "reason": "No certified gameplay interpretation",
+      "coverageStatus": "unknown",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "relatedGapIds": [
+        "gap:3c301a2466e3ddac6be27c084b42cdd0"
+      ],
+      "candidateRelation": {
+        "status": "unresolved",
+        "candidates": []
+      },
+      "contentHash": "f4bab72fa6b429ec158ceb058682507ade3e03f914a28f0a7a9735c143589129",
+      "semanticHash": "af74e4cd5b0754f11340b2a3cfcf09fa5c46051d862b75c7199ffb3de1b9028d",
+      "structureHash": "800ef4b3021be82fecb6a55c2506485108ce02de05abe65d4eca9460f91950bd",
+      "alphaEquivalentHash": "af74e4cd5b0754f11340b2a3cfcf09fa5c46051d862b75c7199ffb3de1b9028d",
+      "alphaProof": true,
+      "assertions": {
+        "sourceExists": "confirmed",
+        "gameplayEffect": "unknown"
+      },
+      "observedValue": null
+    },
+    {
+      "unknownFactId": "unknown:0019879b4bf9102e954e6cf634e74477",
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "identity": {
+        "sourceKey": "mpq:3382118375:2511869006:0:65280",
+        "functionId": "BhZ"
+      },
+      "identityStatus": "stable",
+      "factType": "unknown_script_region",
+      "canonicalClass": "unknown_observation",
+      "knowledgeState": "unknown",
+      "valueState": "observed_bytes",
+      "sourcePresence": "present",
+      "sourceEvidenceIds": [
+        "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+      ],
+      "location": {
+        "characterStart": 2066990,
+        "characterEnd": 2067227,
+        "functionId": "BhZ",
+        "startLine": 51124,
+        "endLine": 51129
+      },
+      "reason": "No certified gameplay interpretation",
+      "coverageStatus": "unknown",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "relatedGapIds": [
+        "gap:621ef63bf3c28216a6336462656a4780"
+      ],
+      "candidateRelation": {
+        "status": "unresolved",
+        "candidates": []
+      },
+      "contentHash": "efba5506f8cfccad64631ff43adc445387160d18e64e8322e8fc51f8d705edf4",
+      "semanticHash": "3444b299c4627fe2fc33a4f06a2205d4cc690fdc9884181611a5c58a243d8a77",
+      "structureHash": "b1113aeec67d9b71106d62c4db9cd67f468ccc707e15640bcc047ddb7dbacdf3",
+      "alphaEquivalentHash": "3444b299c4627fe2fc33a4f06a2205d4cc690fdc9884181611a5c58a243d8a77",
+      "alphaProof": true,
+      "assertions": {
+        "sourceExists": "confirmed",
+        "gameplayEffect": "unknown"
+      },
+      "observedValue": null
+    },
+    {
+      "unknownFactId": "unknown:0029065669db2793f9b91f2f59ceffe8",
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "identity": {
+        "sourceKey": "mpq:3382118375:2511869006:0:65280",
+        "functionId": "BUo",
+        "nativeCall": "TriggerRegisterAnyUnitEventBJ",
+        "targets": [
+          "gt"
+        ]
+      },
+      "identityStatus": "stable",
+      "factType": "unknown_binding",
+      "canonicalClass": "unknown_observation",
+      "knowledgeState": "unknown",
+      "valueState": "observed_bytes",
+      "sourcePresence": "present",
+      "sourceEvidenceIds": [
+        "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+      ],
+      "location": {
+        "characterStart": 1423963,
+        "characterEnd": 1424203,
+        "functionId": "BUo",
+        "startLine": 37833,
+        "endLine": 37838
+      },
+      "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+      "coverageStatus": "unknown",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "relatedGapIds": [
+        "gap:8fb7d0c082b6f6349c6f950d6eb5ef41"
+      ],
+      "candidateRelation": {
+        "status": "unresolved",
+        "candidates": []
+      },
+      "contentHash": "1df2c70fa6555c350f859790af0613beecd9bb291364b0ea5818f540f146c69c",
+      "semanticHash": "1df2c70fa6555c350f859790af0613beecd9bb291364b0ea5818f540f146c69c",
+      "structureHash": "695ec0f180b3a63530d81eb9b5a89eff3349b277b673630aff27ece68c71c5ed",
+      "alphaEquivalentHash": "fd44a38e27f5650aea294b7845d43c2be03c893b40319383c58003ed08dc250d",
+      "alphaProof": true,
+      "assertions": {
+        "sourceExists": "confirmed",
+        "gameplayEffect": "unknown"
+      },
+      "observedValue": {
+        "expressions": [
+          [
+            "TriggerRegisterAnyUnitEventBJ",
+            "(",
+            "gt",
+            ",",
+            "EVENT_PLAYER_UNIT_ATTACKED",
+            ")"
+          ]
+        ]
+      }
+    },
+    {
+      "unknownFactId": "unknown:002f434d8e518b1d67f665029c0c8316",
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "identity": {
+        "sourceKey": "mpq:3382118375:2511869006:0:65280",
+        "functionId": "B2B",
+        "nativeCall": "TriggerRegisterUnitEvent",
+        "targets": [
+          "n5"
+        ]
+      },
+      "identityStatus": "stable",
+      "factType": "unknown_binding",
+      "canonicalClass": "unknown_observation",
+      "knowledgeState": "unknown",
+      "valueState": "observed_bytes",
+      "sourcePresence": "present",
+      "sourceEvidenceIds": [
+        "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+      ],
+      "location": {
+        "characterStart": 4149838,
+        "characterEnd": 4150397,
+        "functionId": "B2B",
+        "startLine": 99960,
+        "endLine": 99971
+      },
+      "reason": "Static call discovered; runtime trigger/target/effect is not certified",
+      "coverageStatus": "unknown",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "relatedGapIds": [
+        "gap:8aa12124e83bb60fa3d563b467121948"
+      ],
+      "candidateRelation": {
+        "status": "unresolved",
+        "candidates": []
+      },
+      "contentHash": "bc95008664ec41f828ee4fe97d7058041d08a6fe4e10752d8b65b35330bf65cb",
+      "semanticHash": "bc95008664ec41f828ee4fe97d7058041d08a6fe4e10752d8b65b35330bf65cb",
+      "structureHash": "7dff79a304e25fda75cf84902b8f04c5f972ea814d471918464b267651094320",
+      "alphaEquivalentHash": "fb3337778d09fc20a182d28e9dbd3b9abf751e42043e2cb8e58b3ee162259a6a",
+      "alphaProof": true,
+      "assertions": {
+        "sourceExists": "confirmed",
+        "gameplayEffect": "unknown"
+      },
+      "observedValue": {
+        "expressions": [
+          [
+            "TriggerRegisterUnitEvent",
+            "(",
+            "n5",
+            ",",
+            "BN",
+            ",",
+            "EVENT_UNIT_DEATH",
+            ")"
+          ],
+          [
+            "TriggerRegisterUnitEvent",
+            "(",
+            "n5",
+            ",",
+            "BG",
+            ",",
+            "EVENT_UNIT_DEATH",
+            ")"
+          ],
+          [
+            "TriggerRegisterUnitEvent",
+            "(",
+            "n5",
+            ",",
+            "BL",
+            ",",
+            "EVENT_UNIT_DEATH",
+            ")"
+          ],
+          [
+            "TriggerRegisterUnitEvent",
+            "(",
+            "n5",
+            ",",
+            "BJ",
+            ",",
+            "EVENT_UNIT_DEATH",
+            ")"
+          ],
+          [
+            "TriggerRegisterUnitEvent",
+            "(",
+            "n5",
+            ",",
+            "BH",
+            ",",
+            "EVENT_UNIT_DEATH",
+            ")"
+          ],
+          [
+            "TriggerRegisterUnitEvent",
+            "(",
+            "n5",
+            ",",
+            "BM",
+            ",",
+            "EVENT_UNIT_DEATH",
+            ")"
+          ],
+          [
+            "TriggerRegisterUnitEvent",
+            "(",
+            "n5",
+            ",",
+            "BK",
+            ",",
+            "EVENT_UNIT_DEATH",
+            ")"
+          ],
+          [
+            "TriggerRegisterUnitEvent",
+            "(",
+            "n5",
+            ",",
+            "BI",
+            ",",
+            "EVENT_UNIT_DEATH",
+            ")"
+          ]
+        ]
+      }
+    },
+    {
+      "unknownFactId": "unknown:005b921f691d55661bbbf70cf8468ffc",
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "identity": {
+        "sourceKey": "mpq:3164994953:3180933751:0:65280",
+        "objectId": "A0JA"
+      },
+      "identityStatus": "stable",
+      "factType": "unknown_object_behavior",
+      "canonicalClass": "unknown_observation",
+      "knowledgeState": "unknown",
+      "valueState": "observed_bytes",
+      "sourcePresence": "present",
+      "sourceEvidenceIds": [
+        "evidence:07e9df07f210be3a473e792c5400517ad63772faa42b97ba3c334f71d9cf21c5"
+      ],
+      "location": {
+        "memberId": "member:9804c26e02490251a45f3f02356a6fb9e7c6b02f898b003dd0f753b1b1fbc967",
+        "archiveLocator": {
+          "hashIndex": 57,
+          "nameHashA": 3164994953,
+          "nameHashB": 3180933751,
+          "blockIndex": 90,
+          "locale": 0,
+          "platform": 65280
+        },
+        "objectId": "A0JA"
+      },
+      "reason": "Object fields observed; no certified runtime behavior binding",
+      "coverageStatus": "unknown",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "relatedGapIds": [
+        "gap:f0fc2259306e032d60f5959374ea317e"
+      ],
+      "candidateRelation": {
+        "status": "unresolved",
+        "candidates": []
+      },
+      "contentHash": "5674272acd1d0c5555a7ec5550f66d39d7bf3919429fbd0486fb5d4721e7bffe",
+      "semanticHash": "5674272acd1d0c5555a7ec5550f66d39d7bf3919429fbd0486fb5d4721e7bffe",
+      "structureHash": "2fdad09ff318dc730e76905058dbba1698d6662cb67bea0f88b5f1fa9ff32a6c",
+      "alphaEquivalentHash": null,
+      "alphaProof": false,
+      "assertions": {
+        "sourceExists": "confirmed",
+        "gameplayEffect": "unknown"
+      },
+      "observedValue": {
+        "baseId": "A0JA",
+        "objectId": "A0JA",
+        "modifications": [
+          {
+            "field": "Nst3",
+            "value_type": 2,
+            "level": 5,
+            "data_pointer": 3,
+            "value": 35000.0
+          },
+          {
+            "field": "Nst3",
+            "value_type": 2,
+            "level": 6,
+            "data_pointer": 3,
+            "value": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "unknownFactId": "unknown:0155fb3285dd95ac93912333bf41c4e1",
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "identity": {
+        "sourceKey": "mpq:3164994953:3180933751:0:65280",
+        "objectId": "A0GN"
+      },
+      "identityStatus": "stable",
+      "factType": "unknown_object_behavior",
+      "canonicalClass": "unknown_observation",
+      "knowledgeState": "unknown",
+      "valueState": "observed_bytes",
+      "sourcePresence": "present",
+      "sourceEvidenceIds": [
+        "evidence:07e9df07f210be3a473e792c5400517ad63772faa42b97ba3c334f71d9cf21c5"
+      ],
+      "location": {
+        "memberId": "member:9804c26e02490251a45f3f02356a6fb9e7c6b02f898b003dd0f753b1b1fbc967",
+        "archiveLocator": {
+          "hashIndex": 57,
+          "nameHashA": 3164994953,
+          "nameHashB": 3180933751,
+          "blockIndex": 90,
+          "locale": 0,
+          "platform": 65280
+        },
+        "objectId": "A0GN"
+      },
+      "reason": "Object fields observed; no certified runtime behavior binding",
+      "coverageStatus": "unknown",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "relatedGapIds": [
+        "gap:0adbd7eea996a202488580322f6c71e4"
+      ],
+      "candidateRelation": {
+        "status": "unresolved",
+        "candidates": []
+      },
+      "contentHash": "081ed304fa7c0389edc7c434a4a7d9db4e4fd6a6390795fe701e4181da545dbf",
+      "semanticHash": "081ed304fa7c0389edc7c434a4a7d9db4e4fd6a6390795fe701e4181da545dbf",
+      "structureHash": "2fdad09ff318dc730e76905058dbba1698d6662cb67bea0f88b5f1fa9ff32a6c",
+      "alphaEquivalentHash": null,
+      "alphaProof": false,
+      "assertions": {
+        "sourceExists": "confirmed",
+        "gameplayEffect": "unknown"
+      },
+      "observedValue": {
+        "baseId": "A0GN",
+        "objectId": "A0GN",
+        "modifications": [
+          {
+            "field": "acdn",
+            "value_type": 2,
+            "level": 5,
+            "data_pointer": 0,
+            "value": 7.0
+          },
+          {
+            "field": "acdn",
+            "value_type": 2,
+            "level": 6,
+            "data_pointer": 0,
+            "value": 6.5
+          },
+          {
+            "field": "acdn",
+            "value_type": 2,
+            "level": 7,
+            "data_pointer": 0,
+            "value": 6.0
+          },
+          {
+            "field": "acdn",
+            "value_type": 2,
+            "level": 8,
+            "data_pointer": 0,
+            "value": 5.5
+          },
+          {
+            "field": "Roa1",
+            "value_type": 2,
+            "level": 5,
+            "data_pointer": 1,
+            "value": 1.399999976158142
+          },
+          {
+            "field": "Roa1",
+            "value_type": 2,
+            "level": 6,
+            "data_pointer": 1,
+            "value": 1.5
+          },
+          {
+            "field": "Roa1",
+            "value_type": 2,
+            "level": 7,
+            "data_pointer": 1,
+            "value": 1.600000023841858
+          },
+          {
+            "field": "Roa1",
+            "value_type": 2,
+            "level": 8,
+            "data_pointer": 1,
+            "value": 1.7000000476837158
+          }
+        ]
+      }
+    },
+    {
+      "unknownFactId": "unknown:01b2cd0d6293fdb30d4d540dc64fac9a",
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "identity": {
+        "sourceKey": "mpq:3704006206:1657245028:0:65280"
+      },
+      "identityStatus": "stable",
+      "factType": "opaque_source_member",
+      "canonicalClass": "unknown_observation",
+      "knowledgeState": "unknown",
+      "valueState": "observed_bytes",
+      "sourcePresence": "present",
+      "sourceEvidenceIds": [
+        "evidence:617ba229a3ff8c36de1d7217fb0da8f9e3d31e897d07ef3e22754d7ae72eaed6",
+        "evidence:ec6b21ba5a78b35781dab77ac3dcf841656593b87916d8cb8667b25954af258f",
+        "evidence:fe5bb7f8ca7563692e98bf81673472a64b0abfb68b3101ce31b2efa0871e26ac"
+      ],
+      "location": {
+        "memberId": "member:830d74bd8b431c2916262510d74f3601ffbc5149f2225e741cceff5d6685629d",
+        "archiveLocator": {
+          "hashIndex": 8,
+          "nameHashA": 3704006206,
+          "nameHashB": 1657245028,
+          "blockIndex": 28,
+          "locale": 0,
+          "platform": 65280
+        }
+      },
+      "reason": "Member retained without a certified interpretation",
+      "coverageStatus": "unknown",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "relatedGapIds": [
+        "gap:3e66ef55123a3e4faed89d4af8cc76da"
+      ],
+      "candidateRelation": {
+        "status": "unresolved",
+        "candidates": []
+      },
+      "contentHash": "f3bfc8fd74ea55a274cc2aed193d926ec6ca0e12653288950b7798a9ed28b3a1",
+      "semanticHash": "9d6c01fb6f4a4249c2e789d7fa1d778edf61d126bbf4611c0d953cd2dbb58d89",
+      "structureHash": "1785f7b1b305888ac9a801abc33b7e39f1ae54cae951c28bc232d3252d8eb1ba",
+      "alphaEquivalentHash": null,
+      "alphaProof": false,
+      "assertions": {
+        "sourceExists": "confirmed",
+        "gameplayEffect": "unknown"
+      },
+      "observedValue": {
+        "stored": "f9cdb2dcffa9ee8d4f20a98742c43ab4d4a74f514851622ebc9e5cddf393c188",
+        "decoded": "cecca42543a94ad3acde6dfac1832726ad0e77ad6667f51fbb148865dc2bc132"
+      }
+    },
+    {
+      "unknownFactId": "unknown:041243215cca1968dff362aa7cad17d2",
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "identity": {
+        "sourceKey": "mpq:546863257:3469830512:0:65280"
+      },
+      "identityStatus": "stable",
+      "factType": "opaque_source_member",
+      "canonicalClass": "unknown_observation",
+      "knowledgeState": "unknown",
+      "valueState": "observed_bytes",
+      "sourcePresence": "present",
+      "sourceEvidenceIds": [
+        "evidence:6a159572ae57fd6bd83631dec3cfe079b0de5b77441842773f1fbdc39e62d42b"
+      ],
+      "location": {
+        "memberId": "member:8d459df5415faf126d89e411a4de6d383ac29a3550b69e4c2ff9c49e8d406e9a",
+        "archiveLocator": {
+          "hashIndex": 113,
+          "nameHashA": 546863257,
+          "nameHashB": 3469830512,
+          "blockIndex": 35,
+          "locale": 0,
+          "platform": 65280
+        }
+      },
+      "reason": "read_failed",
+      "coverageStatus": "unknown",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "relatedGapIds": [
+        "gap:996d8ec6e40992be09bcd852b5c82a85"
+      ],
+      "candidateRelation": {
+        "status": "unresolved",
+        "candidates": []
+      },
+      "contentHash": "6696312618fa1ad4ff8418a5d010ca0ed62652141791f3247d7b0c1b0f168d9a",
+      "semanticHash": "6696312618fa1ad4ff8418a5d010ca0ed62652141791f3247d7b0c1b0f168d9a",
+      "structureHash": "a42e2ba0f9b8e505ae7e096f8d6ee9097da00e2b6b6888defc8ce2995afde25b",
+      "alphaEquivalentHash": null,
+      "alphaProof": false,
+      "assertions": {
+        "sourceExists": "confirmed",
+        "gameplayEffect": "unknown"
+      },
+      "observedValue": {
+        "stored": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "unknownFactId": "unknown:10578df3b95d150d84adb95b67478225",
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "identity": {
+        "sourceKey": "processing",
+        "processorId": "mpq_member",
+        "inputScopes": [
+          "mpq:3562309265:2271763482:0:65280"
+        ]
+      },
+      "identityStatus": "stable",
+      "factType": "unsupported_structure",
+      "canonicalClass": "unknown_observation",
+      "knowledgeState": "unknown",
+      "valueState": "observed_bytes",
+      "sourcePresence": "present",
+      "sourceEvidenceIds": [
+        "evidence:270aaddbade6cc21fd6386ec4e8bc483869a26234122716d78c40b0217104b86"
+      ],
+      "location": {
+        "processorId": "mpq_member"
+      },
+      "reason": "Observed processing outcome; does not certify internal parser coverage",
+      "coverageStatus": "unknown",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "relatedGapIds": [
+        "gap:d28c6af949245c7d4c7bab103879422b"
+      ],
+      "candidateRelation": {
+        "status": "unresolved",
+        "candidates": []
+      },
+      "contentHash": "5d263dd6e25c1fc94df427092926293c1bc0a8d82333fc760aaa1d085624ea13",
+      "semanticHash": "5d263dd6e25c1fc94df427092926293c1bc0a8d82333fc760aaa1d085624ea13",
+      "structureHash": "7e156a4ab9a5de0a5a3cb948b27755ed5d79692c3dec8dbfaa23edeaaabba21a",
+      "alphaEquivalentHash": null,
+      "alphaProof": false,
+      "assertions": {
+        "sourceExists": "confirmed",
+        "gameplayEffect": "unknown"
+      },
+      "observedValue": {
+        "statuses": [
+          "parse_failed",
+          "read_failed"
+        ],
+        "reasonCodes": [
+          "parse_failed",
+          "read_failed"
+        ]
+      }
+    },
+    {
+      "unknownFactId": "unknown:110046dc08c446c4879279cc253a9e09",
+      "snapshotId": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "identity": {
+        "sourceKey": "processing",
+        "processorId": "mpq_member",
+        "inputScopes": [
+          "mpq:4223723541:1976133195:0:65280"
+        ]
+      },
+      "identityStatus": "stable",
+      "factType": "unsupported_structure",
+      "canonicalClass": "unknown_observation",
+      "knowledgeState": "unknown",
+      "valueState": "observed_bytes",
+      "sourcePresence": "present",
+      "sourceEvidenceIds": [
+        "evidence:dc38e582dd143c523f4aecdbdf525ed4b9eef34e4d2155e0c070e8f095c0b931"
+      ],
+      "location": {
+        "processorId": "mpq_member"
+      },
+      "reason": "Observed processing outcome; does not certify internal parser coverage",
+      "coverageStatus": "unknown",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "relatedGapIds": [
+        "gap:d3976acdae5c6c501128c5fe894bd861"
+      ],
+      "candidateRelation": {
+        "status": "unresolved",
+        "candidates": []
+      },
+      "contentHash": "5d263dd6e25c1fc94df427092926293c1bc0a8d82333fc760aaa1d085624ea13",
+      "semanticHash": "5d263dd6e25c1fc94df427092926293c1bc0a8d82333fc760aaa1d085624ea13",
+      "structureHash": "7e156a4ab9a5de0a5a3cb948b27755ed5d79692c3dec8dbfaa23edeaaabba21a",
+      "alphaEquivalentHash": null,
+      "alphaProof": false,
+      "assertions": {
+        "sourceExists": "confirmed",
+        "gameplayEffect": "unknown"
+      },
+      "observedValue": {
+        "statuses": [
+          "parse_failed",
+          "read_failed"
+        ],
+        "reasonCodes": [
+          "parse_failed",
+          "read_failed"
+        ]
+      }
+    }
+  ],
+  "coverageGaps": [
+    {
+      "gapId": "gap:0adbd7eea996a202488580322f6c71e4",
+      "category": "unexplained",
+      "description": "Object fields observed; no certified runtime behavior binding",
+      "evidenceIds": [
+        "evidence:07e9df07f210be3a473e792c5400517ad63772faa42b97ba3c334f71d9cf21c5"
+      ],
+      "affectedScope": "unknown:0155fb3285dd95ac93912333bf41c4e1",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "baselineSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "status": "open",
+      "resolutionHistory": []
+    },
+    {
+      "gapId": "gap:3c301a2466e3ddac6be27c084b42cdd0",
+      "category": "unexplained",
+      "description": "No certified gameplay interpretation",
+      "evidenceIds": [
+        "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+      ],
+      "affectedScope": "unknown:0015d3dc8c7973d98ad658812453735a",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "baselineSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "status": "open",
+      "resolutionHistory": []
+    },
+    {
+      "gapId": "gap:3e66ef55123a3e4faed89d4af8cc76da",
+      "category": "unexplained",
+      "description": "Member retained without a certified interpretation",
+      "evidenceIds": [
+        "evidence:617ba229a3ff8c36de1d7217fb0da8f9e3d31e897d07ef3e22754d7ae72eaed6",
+        "evidence:ec6b21ba5a78b35781dab77ac3dcf841656593b87916d8cb8667b25954af258f",
+        "evidence:fe5bb7f8ca7563692e98bf81673472a64b0abfb68b3101ce31b2efa0871e26ac"
+      ],
+      "affectedScope": "unknown:01b2cd0d6293fdb30d4d540dc64fac9a",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "baselineSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "status": "open",
+      "resolutionHistory": []
+    },
+    {
+      "gapId": "gap:621ef63bf3c28216a6336462656a4780",
+      "category": "unexplained",
+      "description": "No certified gameplay interpretation",
+      "evidenceIds": [
+        "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+      ],
+      "affectedScope": "unknown:0019879b4bf9102e954e6cf634e74477",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "baselineSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "status": "open",
+      "resolutionHistory": []
+    },
+    {
+      "gapId": "gap:8aa12124e83bb60fa3d563b467121948",
+      "category": "unbound",
+      "description": "Static call discovered; runtime trigger/target/effect is not certified",
+      "evidenceIds": [
+        "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+      ],
+      "affectedScope": "unknown:002f434d8e518b1d67f665029c0c8316",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "baselineSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "status": "open",
+      "resolutionHistory": []
+    },
+    {
+      "gapId": "gap:8fb7d0c082b6f6349c6f950d6eb5ef41",
+      "category": "unbound",
+      "description": "Static call discovered; runtime trigger/target/effect is not certified",
+      "evidenceIds": [
+        "evidence:9f9baffa19f1238bf430e00f9c32d27ec2ea49f155b29ad11e3a6f619d24da3d"
+      ],
+      "affectedScope": "unknown:0029065669db2793f9b91f2f59ceffe8",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "baselineSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "status": "open",
+      "resolutionHistory": []
+    },
+    {
+      "gapId": "gap:996d8ec6e40992be09bcd852b5c82a85",
+      "category": "unread",
+      "description": "read_failed",
+      "evidenceIds": [
+        "evidence:6a159572ae57fd6bd83631dec3cfe079b0de5b77441842773f1fbdc39e62d42b"
+      ],
+      "affectedScope": "unknown:041243215cca1968dff362aa7cad17d2",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "baselineSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "status": "open",
+      "resolutionHistory": []
+    },
+    {
+      "gapId": "gap:d28c6af949245c7d4c7bab103879422b",
+      "category": "unread",
+      "description": "Observed processing outcome; does not certify internal parser coverage",
+      "evidenceIds": [
+        "evidence:270aaddbade6cc21fd6386ec4e8bc483869a26234122716d78c40b0217104b86"
+      ],
+      "affectedScope": "unknown:10578df3b95d150d84adb95b67478225",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "baselineSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "status": "open",
+      "resolutionHistory": []
+    },
+    {
+      "gapId": "gap:d3976acdae5c6c501128c5fe894bd861",
+      "category": "unread",
+      "description": "Observed processing outcome; does not certify internal parser coverage",
+      "evidenceIds": [
+        "evidence:dc38e582dd143c523f4aecdbdf525ed4b9eef34e4d2155e0c070e8f095c0b931"
+      ],
+      "affectedScope": "unknown:110046dc08c446c4879279cc253a9e09",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "baselineSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "status": "open",
+      "resolutionHistory": []
+    },
+    {
+      "gapId": "gap:f0fc2259306e032d60f5959374ea317e",
+      "category": "unexplained",
+      "description": "Object fields observed; no certified runtime behavior binding",
+      "evidenceIds": [
+        "evidence:07e9df07f210be3a473e792c5400517ad63772faa42b97ba3c334f71d9cf21c5"
+      ],
+      "affectedScope": "unknown:005b921f691d55661bbbf70cf8468ffc",
+      "firstSeenSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "baselineSnapshot": "map:5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "status": "open",
+      "resolutionHistory": []
+    }
+  ]
+}

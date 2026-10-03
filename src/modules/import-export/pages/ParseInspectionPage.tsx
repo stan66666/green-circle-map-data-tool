@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ReadingStatus } from '@/shared/components/ReadingStatus.js';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -128,6 +129,7 @@ export function ParseInspectionPage() {
       </div>
 
       {error && <div className="page-error" role="alert">{error}</div>}
+      {loading && <ReadingStatus />}
       <section className="table-section inspection-table-section" aria-busy={loading}>
         {items.length ? (
           <div className="table-scroll">

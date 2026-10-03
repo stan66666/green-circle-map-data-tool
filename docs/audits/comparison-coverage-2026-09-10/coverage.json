@@ -1,0 +1,46 @@
+{
+  "scope": "V8.8.1 -> V8.8.2; candidate gaps require source confirmation",
+  "monsterCount": [
+    208,
+    207
+  ],
+  "ignoredMonsterFieldChanges": [],
+  "oneSidedTowerFields": [],
+  "actualTowerFieldChanges": [],
+  "changedRawFunctions": [
+    "BIX",
+    "BIq",
+    "BdR",
+    "config",
+    "xI"
+  ],
+  "addedRawFunctions": [],
+  "reportSummary": {
+    "summary": {
+      "total": 52,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "uncertain": 0,
+      "unchanged": 52
+    },
+    "monsterSummary": {
+      "baselineTotal": 207,
+      "currentTotal": 207,
+      "comparable": 207,
+      "added": 0,
+      "removed": 0,
+      "modified": 4,
+      "unchanged": 203
+    },
+    "classifiedTowerSummary": {
+      "total": 51,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "uncertain": 0,
+      "unchanged": 51,
+      "coverageOnly": 0
+    }
+  }
+}

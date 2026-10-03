@@ -1,4 +1,5 @@
 import { ArchiveX, LoaderCircle, X } from 'lucide-react';
+import { ModalLayer } from '@/shared/components/ModalLayer.js';
 
 import type { MapRecord } from '../types/map.js';
 
@@ -16,7 +17,7 @@ export function ArchiveMapDialog({
   onConfirm,
 }: ArchiveMapDialogProps) {
   return (
-    <div className="dialog-backdrop" role="presentation">
+    <ModalLayer>
       <section
         className="dialog-panel archive-map-dialog"
         role="dialog"
@@ -73,6 +74,6 @@ export function ArchiveMapDialog({
           </button>
         </footer>
       </section>
-    </div>
+    </ModalLayer>
   );
 }

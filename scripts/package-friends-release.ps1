@@ -2,10 +2,12 @@
     [string]$Version = "",
     [string]$OutputRoot = ".packaging\release",
     [switch]$AllowDirtyWorktree,
-    [string]$StableFinalReceipt = ""
+    [string]$StableFinalReceipt = "",
+    [string]$FinalCloseoutReceipt = ""
 )
 
 $ErrorActionPreference = "Stop"
+if (-not $FinalCloseoutReceipt) { throw "普通分享包必须提供 -FinalCloseoutReceipt；先完成最终发布 Gate" }
 
 function Write-FriendReleaseArchive {
     param(
@@ -91,6 +93,9 @@ if ($LASTEXITCODE -ne 0 -or -not $gitCommit) {
 $gitBranch = (& git -C $projectRoot branch --show-current).Trim()
 $gitChanges = @(& git -C $projectRoot status --porcelain=v1 --untracked-files=all)
 $gitDirty = $gitChanges.Count -gt 0
+if ($gitDirty) { throw "普通分享包只允许干净的已提交源码；AllowDirtyWorktree 不能绕过此规则" }
+$remoteCommit = (& git -C $projectRoot ls-remote origin ("refs/heads/" + $gitBranch))
+if ($LASTEXITCODE -ne 0 -or -not $remoteCommit -or ($remoteCommit -split "\s+")[0] -ne $gitCommit) { throw "分享包来源必须已 push，且 origin 当前分支与 HEAD 一致" }
 $outputBase = [System.IO.Path]::GetFullPath((Join-Path $projectRoot $OutputRoot))
 $packagingRoot = [System.IO.Path]::GetFullPath((Join-Path $projectRoot ".packaging"))
 $productName = "无聊的小工具"
@@ -117,7 +122,8 @@ if (-not (Test-Path -LiteralPath $releaseNotesSource -PathType Leaf)) {
 & (Join-Path $PSScriptRoot "release-gate.ps1") `
     -Phase PrePackage `
     -AllowDirtyWorktree:$AllowDirtyWorktree `
-    -StableFinalReceipt $StableFinalReceipt | Out-Host
+    -StableFinalReceipt $StableFinalReceipt `
+    -FinalCloseoutReceipt $FinalCloseoutReceipt | Out-Host
 if ($LASTEXITCODE -ne 0) {
     throw "分享包发布预检未通过，已停止打包"
 }
@@ -159,9 +165,7 @@ $requiredPaths = @(
     (Join-Path $projectRoot "dist\electron\preload.cjs"),
     (Join-Path $projectRoot "dist\renderer\index.html"),
     (Join-Path $projectRoot "node_modules\electron\dist\electron.exe"),
-    (Join-Path $parserRoot "green-circle-parser.exe"),
-    (Join-Path $projectRoot "app_data\database\green-circle.db"),
-    (Join-Path $projectRoot "app_data\maps")
+    (Join-Path $parserRoot "green-circle-parser.exe")
 )
 foreach ($requiredPath in $requiredPaths) {
     if (-not (Test-Path -LiteralPath $requiredPath)) {
@@ -171,13 +175,22 @@ foreach ($requiredPath in $requiredPaths) {
 
 New-Item -ItemType Directory -Path $outputBase -Force | Out-Null
 New-Item -ItemType Directory -Path $portableRoot -Force | Out-Null
-Copy-Item -Path (Join-Path $projectRoot "node_modules\electron\dist\*") -Destination $portableRoot -Recurse -Force
+# Assemble only upstream Electron runtime files and locales; never copy project data.
+$electronRuntime = Join-Path $projectRoot "node_modules\electron\dist"
+Get-ChildItem -LiteralPath $electronRuntime -File | ForEach-Object {
+    Copy-Item -LiteralPath $_.FullName -Destination $portableRoot
+}
+Copy-Item -LiteralPath (Join-Path $electronRuntime "locales") -Destination $portableRoot -Recurse
 Move-Item -LiteralPath (Join-Path $portableRoot "electron.exe") -Destination (Join-Path $portableRoot "$productName.exe")
 
 $resourcesRoot = Join-Path $portableRoot "resources"
 $appRoot = Join-Path $resourcesRoot "app"
 New-Item -ItemType Directory -Path $appRoot -Force | Out-Null
-Copy-Item -LiteralPath (Join-Path $projectRoot "dist") -Destination (Join-Path $appRoot "dist") -Recurse -Force
+New-Item -ItemType Directory -Path (Join-Path $appRoot "dist\electron") -Force | Out-Null
+Copy-Item -LiteralPath (Join-Path $projectRoot "dist\renderer") -Destination (Join-Path $appRoot "dist\renderer") -Recurse
+Get-ChildItem -LiteralPath (Join-Path $projectRoot "dist\electron") -File |
+    Where-Object { $_.Extension -in @(".js", ".cjs") } |
+    ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $appRoot "dist\electron") }
 $electronBuildRoot = Join-Path $appRoot "dist\electron"
 $comparisonWorkerPath = Join-Path $electronBuildRoot "comparison-worker.js"
 $comparisonWorkerSource = Get-Content -LiteralPath $comparisonWorkerPath -Raw -Encoding UTF8
@@ -212,73 +225,8 @@ Get-ChildItem -LiteralPath $electronBuildRoot -Filter "comparison-service-*.js" 
 
 Copy-Item -LiteralPath $parserRoot -Destination (Join-Path $resourcesRoot "parser") -Recurse -Force
 
-$seedRoot = Join-Path $resourcesRoot "seed-app-data"
-New-Item -ItemType Directory -Path (Join-Path $seedRoot "database") -Force | Out-Null
-$sourceMaps = Join-Path $projectRoot "app_data\maps"
-$seedMaps = Join-Path $seedRoot "maps"
-$env:GREEN_CIRCLE_PACKAGE_SOURCE_MAPS = $sourceMaps
-$env:GREEN_CIRCLE_PACKAGE_SEED_MAPS = $seedMaps
-$copyCode = @"
-import os
-import shutil
-
-source_maps = os.path.abspath(os.environ["GREEN_CIRCLE_PACKAGE_SOURCE_MAPS"])
-seed_maps = os.path.abspath(os.environ["GREEN_CIRCLE_PACKAGE_SEED_MAPS"])
-if os.name == "nt":
-    seed_maps = "\\\\?\\" + seed_maps
-
-shutil.copytree(
-    source_maps,
-    seed_maps,
-    dirs_exist_ok=True,
-    ignore=shutil.ignore_patterns(".parse-*"),
-)
-"@
-$copyCode | python -
-if ($LASTEXITCODE -ne 0) {
-    throw "复制地图仓库失败"
-}
-
-$sourceDatabase = Join-Path $projectRoot "app_data\database\green-circle.db"
-$seedDatabase = Join-Path $seedRoot "database\green-circle.db"
-$env:GREEN_CIRCLE_PACKAGE_SOURCE_DB = $sourceDatabase
-$env:GREEN_CIRCLE_PACKAGE_SEED_DB = $seedDatabase
-$snapshotCode = @"
-import os
-import sqlite3
-from pathlib import Path
-
-source = sqlite3.connect(Path(os.environ["GREEN_CIRCLE_PACKAGE_SOURCE_DB"]).resolve().as_uri() + "?mode=ro", uri=True)
-target = sqlite3.connect(os.environ["GREEN_CIRCLE_PACKAGE_SEED_DB"])
-with target:
-    source.backup(target)
-target.close()
-source.close()
-"@
-$snapshotCode | python -
-if ($LASTEXITCODE -ne 0) {
-    throw "创建数据库快照失败"
-}
-
-$env:TSX_TSCONFIG_PATH = "tsconfig.electron.json"
-$seedReportJson = cmd /c npx tsx scripts/maps/prepare-friend-release-seed.ts "$seedRoot"
-if ($LASTEXITCODE -ne 0) {
-    throw "朋友版内置数据基座整理失败"
-}
-$seedReport = $seedReportJson | ConvertFrom-Json
-if ([int]$seedReport.retainedMapCount -ne 1) {
-    throw "朋友版必须且只能保留一个内置数据基座"
-}
-if (-not $seedReport.verificationMapSourcePath) {
-    throw "没有找到可用于朋友版真实添加验收的外部地图"
-}
-$env:GREEN_CIRCLE_PACKAGE_VERIFY_MAP = [string]$seedReport.verificationMapSourcePath
-if ($StableFinalReceipt) {
-    & python (Join-Path $PSScriptRoot "analysis\refresh-stable-package-seed.py") $seedRoot (Join-Path $resourcesRoot "parser\green-circle-parser.exe")
-    if ($LASTEXITCODE -ne 0) { throw "稳定分享包基座身份刷新失败" }
-}
-
-$mapCount = (Get-ChildItem -LiteralPath $seedMaps -Directory).Count
+# No seed-app-data, DB, maps, backups, evidence or development archives.
+$mapCount = 0
 $builtAt = (Get-Date).ToUniversalTime().ToString("o")
 @{
     productName = $productName
@@ -287,8 +235,8 @@ $builtAt = (Get-Date).ToUniversalTime().ToString("o")
     parserVersion = $parserVersion
     profileSchemaVersion = $profileSchemaVersion
     seedMapCount = $mapCount
-    baselineVersion = [string]$seedReport.baselineVersion
-    baselineHash = [string]$seedReport.baselineHash
+    dataBaselineIncluded = $false
+    initialDatabase = "user-created schema via existing migrations"
     gitCommit = $gitCommit
     gitBranch = $gitBranch
     gitDirty = $gitDirty
@@ -313,14 +261,13 @@ $productName
 9. Windows 若提示未知发布者，可确认文件来源和 SHA-256 后选择继续运行。
 
 说明：
-- 软件内置 1 个不进入地图库的 $($seedReport.baselineVersion) 数据基座，不包含作者电脑上的历史地图列表和文件路径。
+- 本分享包不包含作者的数据库、地图、备份、快照或审计资料。
+- 首次启动通过已有 schema / migration 创建你自己的空数据库；请自行添加地图。
 - 你自己添加的地图才会出现在地图管理、解析检查和版本选择中。
 - 当前解析器版本为 $parserVersion。
-- 已核实的16项复杂伤害公式详见“数据核对说明.txt”。
 - 建议定期使用软件内的“备份恢复”功能保存自己的数据。
 - 本工具以交流和个人研究为主。
 "@ | Set-Content -LiteralPath (Join-Path $portableRoot "使用说明.txt") -Encoding UTF8
-Copy-Item -LiteralPath (Join-Path $projectRoot "docs\分享包数据待核对说明.txt") -Destination (Join-Path $portableRoot "数据核对说明.txt")
 Copy-Item -LiteralPath $releaseNotesSource -Destination (Join-Path $portableRoot "版本更新说明.txt")
 
 $comparisonBundle = @(Get-ChildItem -LiteralPath (Join-Path $appRoot "dist\electron") -Filter "comparison-service-*.js" -File)
@@ -340,9 +287,7 @@ $hashTargets = @(
     $comparisonBundle.FullName,
     (Join-Path $appRoot "dist\renderer\index.html"),
     $rendererScript.FullName,
-    $rendererStyle.FullName,
-    $seedDatabase,
-    (Join-Path $seedRoot "bundled-maps.json")
+    $rendererStyle.FullName
 )
 $hashTargets | ForEach-Object {
     $hash = Get-FileHash -Algorithm SHA256 -LiteralPath $_
@@ -352,8 +297,7 @@ $hashTargets | ForEach-Object {
 
 & (Join-Path $PSScriptRoot "release-gate.ps1") `
     -Phase PackagedApp `
-    -PackagedRoot $portableRoot `
-    -VerificationMap ([string]$seedReport.verificationMapSourcePath) | Out-Host
+    -PackagedRoot $portableRoot | Out-Host
 if ($LASTEXITCODE -ne 0) {
     throw "朋友版成品验收未通过，已停止生成压缩包"
 }
@@ -374,6 +318,8 @@ $archiveHash = Get-FileHash -Algorithm SHA256 -LiteralPath $archivePath
     version = $Version
     architecture = "Windows x64"
     archive = (Split-Path -Leaf $archivePath)
+    dataBaselineIncluded = $false
+    packagingRuleVersion = 1
     archiveBytes = (Get-Item -LiteralPath $archivePath).Length
     archiveSha256 = $archiveHash.Hash.ToLowerInvariant()
     parserVersion = $parserVersion
@@ -400,7 +346,7 @@ $workspaceSucceeded = $true
     archiveSha256 = $archiveHash.Hash.ToLowerInvariant()
     releaseMetadataPath = $releaseMetadataPath
     seedMapCount = $mapCount
-    baselineVersion = [string]$seedReport.baselineVersion
+    dataBaselineIncluded = $false
     parserVersion = $parserVersion
 }
 } finally {

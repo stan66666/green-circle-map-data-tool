@@ -1,0 +1,180 @@
+/* Final art pass: theme-scoped ornament and light, never layout or data behavior.
+   Keep type quiet; energy belongs to the navigation, controls and object stages. */
+html[data-theme='technology'] {
+  --terminal-mint: #7cffe0; --terminal-ice: #8dcaff; --terminal-violet: #c0a4ff;
+  --polish-warning: #ffd18b; --polish-danger: #ff98a5;
+}
+/* Auxiliary text remains readable on the pale green selected surface. */
+html[data-theme='anime'] { --polish-muted: #5f625c; }
+
+/* Navigation is an instrument rail. Every ornament is outside the label hit area. */
+html[data-theme='technology'] .app-shell.app-shell.app-shell .sidebar { position: relative; isolation: isolate; background: radial-gradient(ellipse at 8% 16%, #2c736c39, transparent 36%), radial-gradient(ellipse at 100% 78%, #6751a328, transparent 42%), linear-gradient(155deg, #142b43, #081322 53%, #17223c) !important; box-shadow: inset -1px 0 #91dbef35, 8px 0 28px #0002 !important; }
+html[data-theme='technology'] .sidebar::before { content: ''; position: absolute; inset: 100px 5px 65px auto; width: 3px; background: repeating-linear-gradient(0deg, #8dccff00 0 9px, #8dccff55 9px 10px); pointer-events: none; opacity: .6; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .brand-mark { border-radius: 0 9px 0 9px !important; border: 1px solid #8ee4dc !important; background: radial-gradient(circle, #4affd528, #162941) !important; box-shadow: 0 0 24px #3affcf37, inset 0 0 15px #86e9ff25 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .brand { position: relative; border-bottom-color: #597793 !important; }
+html[data-theme='technology'] .brand::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 48%; height: 1px; background: linear-gradient(90deg, #7cffe0, transparent); box-shadow: 0 0 8px #7cffe0; pointer-events: none; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tech-nav-module { position: relative; padding-left: 9px; border-left: 1px solid #547491; }
+html[data-theme='technology'] .tech-nav-module::before { content: ''; position: absolute; left: -2px; top: 45px; width: 3px; height: 85px; background: linear-gradient(#7cffe0, #74bfff, transparent); box-shadow: 0 0 12px #7cffe054; pointer-events: none; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tech-nav-module > header { position: relative; min-height: 36px; margin-bottom: 12px; padding: 8px 9px; color: #b6defb; border-top: 1px solid #6992b1; border-bottom: 1px solid #355c72; background: linear-gradient(100deg, #315f6a75, #1c304b35); letter-spacing: .1em; font-size: 10px; }
+.terminal-section-circuit { display: inline-flex; gap: 3px; margin-left: auto; align-items: center; pointer-events: none; }
+.terminal-section-circuit i { display: block; height: 3px; width: 8px; background: #80d8ff; box-shadow: 0 0 5px #8bd7ff70; }
+.terminal-section-circuit i:nth-child(2) { width: 5px; opacity: .6; }
+.terminal-section-circuit i:nth-child(3) { width: 3px; opacity: .35; }
+html[data-theme='technology'] .tech-nav-utilities > header { color: #d0beff !important; border-top-color: #9b83bc !important; background: linear-gradient(100deg, #5e497e60, #1c304b35) !important; }
+html[data-theme='technology'] .tech-nav-utilities .terminal-section-circuit i { background: #c0a4ff; box-shadow: 0 0 6px #ae7eff55; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button { overflow: visible; isolation: isolate; border-radius: 0 9px 0 9px !important; padding-right: 21px !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button > span:not(.theme-nav-effect):not(.terminal-nav-lock) { white-space: nowrap; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button .theme-nav-effect { display: block !important; position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 3px, #8dcaff06 3px 4px); opacity: 0; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button:is(:hover, .is-active) .theme-nav-effect { opacity: 1; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button:hover:not(.is-active) { background: linear-gradient(90deg, #244451d9, #293450a3) !important; border-top-color: #6cacc3 !important; border-right-color: #65799f !important; box-shadow: 0 0 17px #87cbff19 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button.is-active { background: linear-gradient(105deg, #236258, #244254 55%, #30375b) !important; border-color: #7cbbbe !important; border-left-color: #9cffe9 !important; box-shadow: inset 3px 0 #a0ffdf, inset 0 1px #b5ffe926, 0 0 23px #5affd533, 0 4px 12px #0004 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button.is-active::before { display: block !important; content: ''; position: absolute; inset: 6px auto 6px -5px; width: 3px; background: #b3fff0; border: 0; transform: none; box-shadow: 0 0 10px #89ffdd; pointer-events: none; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button.is-active::after { display: block !important; content: ''; position: absolute; top: -1px; right: -1px; width: 16px; height: 10px; border-top: 2px solid #bca4ff; border-right: 2px solid #bca4ff; background: transparent; box-shadow: 2px -2px 8px #bba3ff38; pointer-events: none; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button.is-active > i { width: 22px; height: 2px; right: 0; bottom: -1px; background: #86caff !important; box-shadow: 0 0 7px #86caff; pointer-events: none; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button.is-active .theme-nav-effect::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(110deg, transparent 38%, #b0ffed20, transparent 62%); animation: terminal-lock-sweep 5.5s ease-in-out infinite; }
+@keyframes terminal-lock-sweep { 0%, 30% { transform: translateX(-100%); } 75%, 100% { transform: translateX(100%); } }
+.terminal-nav-lock { position: absolute; right: 7px; top: 16px; display: flex; flex-direction: column; gap: 3px; opacity: .35; pointer-events: none; }
+.terminal-nav-lock b { width: 5px; height: 2px; background: #8dcaff; }
+html[data-theme='technology'] .nav-button.is-active .terminal-nav-lock { opacity: 1; }
+html[data-theme='technology'] .nav-button.is-active .terminal-nav-lock b { background: #a5ffe9; box-shadow: 0 0 5px #70ffd685; }
+html[data-theme='technology'] .nav-button.is-active .terminal-nav-lock b:nth-child(2) { width: 8px; background: #bca4ff; box-shadow: 0 0 5px #bca4ff80; }
+
+/* Observatory: instrument rings, energy reflections and projections stay right
+   of the reading area. No decorative number is presented as a live reading. */
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory { background: radial-gradient(ellipse at 73% 47%, #2a9c9b30, transparent 38%), radial-gradient(ellipse at 90% 23%, #6553b747, transparent 43%), linear-gradient(125deg, #172f46, #0c172b 48%, #1c2b48) !important; border-color: #588eac !important; box-shadow: inset 0 1px #abe5ff4d, 0 0 36px #4baec21a, 0 16px 40px #0003 !important; }
+html[data-theme='technology'] .command-observatory::after { display: block !important; content: ''; position: absolute; inset: auto 0 0; height: 3px; background: linear-gradient(90deg, #68ffcf, #75cfff 55%, #bd8aff); opacity: .85; pointer-events: none; }
+html[data-theme='technology'] .observatory-field { background-image: linear-gradient(#8dceff07 1px, transparent 1px), linear-gradient(90deg, #8dceff07 1px, transparent 1px); background-size: 35px 35px; mask-image: linear-gradient(90deg, transparent, #000 20%); }
+html[data-theme='technology'] .archive-geometry { filter: drop-shadow(0 0 8px #55f0d62b); }
+.geometry-energy-spin { transform-origin: 300px 300px; animation: instrument-counter-orbit 64s linear infinite; }
+@keyframes instrument-counter-orbit { to { transform: rotate(-360deg); } }
+.geometry-scan { animation: instrument-scan 12s ease-in-out infinite; }
+@keyframes instrument-scan { 0%, 100% { transform: translateY(0); opacity: .2; } 50% { transform: translateY(236px); opacity: .85; } }
+.geometry-reactor-light { animation: reactor-light 8s ease-in-out infinite; }
+@keyframes reactor-light { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.observatory-projection { position: absolute; min-width: 116px; padding: 9px 12px; border: 1px solid #6c9dc375; background: linear-gradient(120deg, #142e43ee, #24304bdd); box-shadow: inset 2px 0 #84d5ef, 0 8px 24px #0003; font: 8px/1.5 var(--polish-mono); letter-spacing: .12em; color: #c0e0f6; }
+.observatory-projection > span { display: block; margin-top: 4px; font: 11px var(--polish-ui); letter-spacing: .08em; }
+.observatory-projection > i { position: absolute; width: 28px; height: 1px; background: #96dce3; right: 100%; top: 50%; box-shadow: 0 0 6px #96dce355; }
+.projection-archive { right: 10%; top: 21%; }
+.projection-records { left: 13%; bottom: 27%; border-color: #9e80c888; box-shadow: inset 2px 0 #c0a4ff, 0 8px 24px #0003; }
+.projection-records > i { right: auto; left: 100%; background: #b9a0f2; }
+html[data-theme='technology'] .observatory-status-dock { border-top-color: #72aac28c; background: linear-gradient(90deg, #163b42d9, #152540eb 64%, #2b294bdf); box-shadow: inset 0 1px #9bddff22; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory .archive-cover-meta strong { font-size: 15px; color: #aaffeb !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory .archive-cover-meta > span { border-left: 2px solid #80bfff; padding-left: 12px; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory .archive-cover-meta > span:last-child { border-left-color: #8af3d1; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-module { border-color: #4b6e90 !important; background: radial-gradient(ellipse at 8% 4%, #62b9db26, transparent 73%), linear-gradient(130deg, #1b3852, #18233b) !important; box-shadow: inset 0 1px #b9dfff24, 0 5px 15px #0002 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-module::after { display: block !important; content: ''; position: absolute; right: 0; bottom: 0; width: 50px; height: 3px; background: linear-gradient(90deg, transparent, #90caff); pointer-events: none; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-module:is([data-module='hero-towers'], [data-module='pets']) { border-top-color: #ab88cf !important; background: radial-gradient(ellipse at 8% 4%, #ae72ea29, transparent 73%), linear-gradient(130deg, #2b3452, #18233b) !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-module:is([data-module='hero-towers'], [data-module='pets'])::after { background: linear-gradient(90deg, transparent, #c0a4ff); }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-module:hover { box-shadow: inset 0 1px #8affe590, 0 0 26px #75e8e632, 0 9px 22px #0003 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-latest { background: radial-gradient(ellipse at 100% 0, #7970c040, transparent 55%), linear-gradient(155deg, #1b3f50, #112137) !important; box-shadow: inset 0 1px #9fe6df55, 0 0 20px #8ddce418 !important; }
+
+/* Objects rest on light platforms. The image layer stays entirely unmodified. */
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-card { background: linear-gradient(120deg, #223b58, #101d35) !important; border-color: #547592 !important; box-shadow: inset 0 1px #b6dfff38, 0 9px 24px #0003 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-card-hero { border-top-color: #9c83c3 !important; }
+html[data-theme='technology'] .tech-object-rack { background: linear-gradient(90deg, #163b46, #1a2943); border-bottom-color: #52768a; }
+html[data-theme='technology'] .tower-model-card-hero .tech-object-rack { background: linear-gradient(90deg, #2b385b, #1a2943); }
+html[data-theme='technology'] .tech-entity-viewport { isolation: isolate; background: radial-gradient(ellipse at 50% 82%, #52edce55, transparent 57%), repeating-linear-gradient(0deg, transparent 0 30px, #88cfff0a 30px 31px), linear-gradient(135deg, #213d59, #0b172b 70%); border-color: #4a8394; }
+html[data-theme='technology'] .tech-entity-viewport::before { content: ''; position: absolute; z-index: -1; inset: 11px; border: 1px solid #8dcaff24; border-top-color: #84d4df88; clip-path: polygon(0 0, 24% 0, 24% 1px, 76% 1px, 76% 0, 100% 0, 100% 100%, 0 100%); pointer-events: none; }
+html[data-theme='technology'] .tech-entity-viewport::after { bottom: 16px; left: 11%; right: 11%; height: 25px; border-color: #a6ffeaae; background: radial-gradient(ellipse, #80ffda28, transparent 68%); box-shadow: 0 0 12px #6fffe27d, 0 0 33px #52ffce36, inset 0 0 12px #b9ffee52; }
+html[data-theme='technology'] .tech-entity-hero .tech-entity-viewport { background: radial-gradient(ellipse at 50% 85%, #9c78ff4d, transparent 57%), radial-gradient(ellipse at 8% 20%, #3bbdce2a, transparent 65%), linear-gradient(135deg, #283b5c, #0b172b 70%); }
+html[data-theme='technology'] .tech-entity-hero .tech-entity-viewport::after { border-color: #cfc0ffb3; box-shadow: 0 0 12px #b29cff8f, 0 0 30px #8671ff44, inset 0 0 12px #bba1ff54; }
+html[data-theme='technology'] .tech-entity-console { background: linear-gradient(135deg, #203c5559, #152641); }
+html[data-theme='technology'] .tech-object-data span { border-top-color: #557d9b; }
+html[data-theme='technology'] .tech-object-data b { color: #b7ddff; }
+html[data-theme='technology'] .tech-open-command { color: #93ffe3; border-top-color: #6aadbb; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-card:hover:not(:disabled),
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-card[data-selected] { border-color: #a0ffe8 !important; box-shadow: inset 0 1px #adffe9, 0 0 24px #69ffe54a, 0 13px 30px #0004 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-card-hero:hover:not(:disabled),
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-card-hero[data-selected] { border-color: #d1bbff !important; box-shadow: inset 0 1px #decdff, 0 0 24px #ab86ff4a, 0 13px 30px #0004 !important; }
+
+/* Three material depths: carrier backplane, instrument face, quiet value cells. */
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.table-section:not(.tower-catalog-section), .classified-tower-card, .pet-profile, .wave-monster-card, .tower-comparison-module, .backup-list) { background: linear-gradient(145deg, #193249d9, #0e1b30f2) !important; border-color: #52728d !important; box-shadow: inset 0 1px #b9e4ff2a, 0 10px 28px #0003 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.table-heading, .pet-profile-heading, .pet-wave-heading, .tower-comparison-module > header) { background: linear-gradient(95deg, #205269b3, #2634568c) !important; border-bottom-color: #5f8da2 !important; }
+html[data-theme='technology'] .tech-asset-record { background: linear-gradient(100deg, #1d3a4e, #0f1d32); border-color: #4c7185; border-left-color: #8fffd8; box-shadow: inset 0 1px #a0ffdd1f; }
+html[data-theme='technology'] .creature-node-identity { background: linear-gradient(130deg, #1d4e6559, transparent), repeating-linear-gradient(90deg, transparent 0 28px, #7cd4ff08 28px 29px); }
+html[data-theme='technology'] .tech-review-stream [data-review-role='old'] { background: #0b1628; }
+html[data-theme='technology'] .tech-review-stream [data-review-role='new'] { background: linear-gradient(120deg, #2c625e45, #203c5040); }
+html[data-theme='technology'] .tech-review-stream [data-review-role='result'] { background: linear-gradient(135deg, #3f41674d, #1b2b43); }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .page-error { border-color: #ff98a59e !important; background: #462837 !important; color: #ffd5da !important; }
+
+/* Dossiers: more pronounced instruments, without a luminous paragraph. */
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog { border-color: #73aec3 !important; box-shadow: 0 0 0 1px #6ba5bf4d, 0 0 42px #62f8da35, 0 28px 100px #0009 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .dialog-header.player-profile-header { overflow: hidden; background: radial-gradient(ellipse at 0% 100%, #36cab55a, transparent 47%), radial-gradient(ellipse at 85% 5%, #9470d951, transparent 47%), repeating-linear-gradient(90deg, transparent 0 36px, #8acbff09 36px 37px), linear-gradient(100deg, #193949, #15273f) !important; border-bottom-color: #7ab8c1 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .dialog-header.player-profile-header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #6effcf, #81bfff, #c397ff); opacity: .8; pointer-events: none; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-profile-portrait { box-shadow: 0 0 20px #7cebd442; border-color: #95d2df !important; }
+html[data-theme='technology'] .dossier-slot-label { border-left: 3px solid #91cdff; padding-left: 10px; color: #b7e0ff; background: linear-gradient(90deg, #35597438, transparent); }
+html[data-theme='technology'] .tech-skill-station .dossier-slot-label { border-left-color: #b89aff; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .profile-overview { background: linear-gradient(145deg, #1f3e52, #152338) !important; border-color: #5f91a4 !important; box-shadow: inset 0 2px #8dfff0, 0 0 16px #8dfff010 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .profile-primary-stats > div { position: relative; background: linear-gradient(115deg, #255a6270, #1b3048) !important; border-color: #61969b !important; border-left: 3px solid #83f6d4 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .profile-primary-stats dd { color: #a5ffe5 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .profile-stat-grid > div { background: #132a40 !important; border-top-color: #577c9c !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-skill-section { border-top: 3px solid #a4a2e5 !important; border-color: #577892 !important; background: linear-gradient(135deg, #233451, #132339 55%) !important; box-shadow: inset 0 1px #c9cdff22, 0 8px 20px #0002 !important; }
+html[data-theme='technology'] .player-skill-index { color: #e0d3ff !important; background: #554376 !important; border: 1px solid #b89bdd; box-shadow: 0 0 10px #b397ff22; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog :is(.skill-fact-grid, .skill-detail-grid) > div { background: #0c1c2d !important; border-color: #3d5b77 !important; border-top-color: #6794aa !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .five-element-panel { background: linear-gradient(135deg, #173d49, #112438 65%) !important; border: 1px solid #70aaa9 !important; box-shadow: inset 3px 0 #85e4d4, 0 0 18px #71e8d215 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .five-element-panel-heading { padding-bottom: 12px; border-bottom: 1px solid #548799; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog :is(.skill-level-switch, .five-element-switch) button.is-active { background: linear-gradient(110deg, #8fffe1, #8dcff5) !important; color: #112f39 !important; border-color: #befff0 !important; box-shadow: 0 0 15px #66ffe540, inset 0 1px #dcfff7 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog :is(.skill-level-select, .five-element-level-select) select { background: #1c3e51 !important; color: #cafff3 !important; border-color: #72aeae !important; box-shadow: inset 0 -2px #6cdbc5, 0 0 14px #6cdbc51f !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .profile-skill-outline button[aria-current] { background: linear-gradient(100deg, #275f62, #24354f) !important; border-color: #80e4db !important; box-shadow: inset 3px 0 #a1ffe9, 0 0 14px #77eadb29 !important; color: #e5fff9 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog :is(.skill-synopsis, .skill-summary-list, .skill-description, .skill-detail-grid, .skill-fact-grid) { text-shadow: none !important; }
+html[data-theme='technology'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button-primary:not(:disabled) { box-shadow: inset 0 1px #d3fff5a3, 0 0 18px #67ead54d, 0 4px 12px #0003 !important; }
+html[data-theme='technology'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button-primary:hover:not(:disabled) { box-shadow: inset 0 1px #fff, 0 0 28px #67ead57a, 0 5px 14px #0003 !important; }
+html[data-theme='technology'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button-danger { box-shadow: inset 0 1px #ff98a51f !important; }
+html[data-theme='technology'] body .select-surface-technology { border-color: #83ccd4 !important; box-shadow: 0 0 24px #64e8d533, 0 18px 50px #0008 !important; }
+html[data-theme='technology'] body .select-surface-technology [role='option'][aria-selected='true'] { background: linear-gradient(90deg, #255a57, #23354d) !important; box-shadow: inset 3px 0 #a0ffe7, inset 0 -1px #73aeaa !important; }
+html[data-theme='technology'] body .modal-frame-technology .modal-frame-label { background: radial-gradient(ellipse at left, #3a8d7b4f, transparent 65%), linear-gradient(100deg, #254959, #3a3359); border-top: 2px solid #b2a1f0; box-shadow: 0 -4px 24px #8c9ffd23; }
+
+/* Fantasy uses bookmaking marks: gold rules, amethyst chapter tabs and page stacks. */
+html[data-theme='anime'] .fantasy-nav-volume > header { position: relative; color: #efdcae !important; border-bottom: 3px double #a39364; letter-spacing: .18em; padding-left: 20px; }
+html[data-theme='anime'] .fantasy-nav-volume > header::before { content: '◆'; position: absolute; left: 2px; top: 12px; color: #dac08a; font-size: 7px; pointer-events: none; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .sidebar .nav-button.is-active { border: 1px solid #cfb680 !important; border-left: 4px solid #d3ad67 !important; box-shadow: inset 0 1px #fff9dc, 3px 4px 0 #112e364d, 0 5px 20px #0002 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .nav-button.is-active::after { background: #786394 !important; box-shadow: 0 2px 4px #193c4050; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-gateway { box-shadow: 0 2px 0 #fff9e8, 0 5px 0 #c6b28a, 0 7px 0 #f8edce, 0 17px 30px #74654525 !important; border-color: #aa8c58 !important; }
+html[data-theme='anime'] .atlas-title-page::before { content: ''; position: absolute; inset: 15px; border: 1px solid #b898584a; border-top-color: #a682465f; pointer-events: none; }
+html[data-theme='anime'] .atlas-title-page .cover-chapter { width: fit-content; border-left: 3px solid #8b72a3; padding-left: 10px; }
+html[data-theme='anime'] .atlas-title-ornament { color: #86669e; text-shadow: 0 1px #fff; }
+html[data-theme='anime'] .atlas-landscape::after { border: 12px solid #fff8e821; box-shadow: inset 0 0 0 1px #aa8a5759, inset 0 0 50px #5c603529; }
+html[data-theme='anime'] .fantasy-volume-cover { position: relative; border-bottom: 3px double #b49d6b; margin-bottom: 6px; }
+html[data-theme='anime'] .fantasy-volume-cover::after { content: '◇'; position: absolute; left: 48%; bottom: -10px; color: #9a7a43; background: var(--polish-bg); padding: 0 8px; font-size: 13px; pointer-events: none; }
+html[data-theme='anime'] .fantasy-volume-cover h2 { color: #5d4e78; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-model-card { box-shadow: 3px 4px 0 #e1d1ab, 4px 5px 0 #b6a57e, 0 12px 26px #6b64461a !important; }
+html[data-theme='anime'] .fantasy-entry-bookmark { background: linear-gradient(120deg, #365e69, #554878); border: 1px solid #bca16b; box-shadow: 0 3px 0 #b6a57b40; padding-right: 13px; clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%); }
+html[data-theme='anime'] .fantasy-entry-illustration { isolation: isolate; background: radial-gradient(ellipse at 50% 70%, #ffefc94a, transparent 66%), linear-gradient(140deg, #d7e6e2, #e9dec3); }
+html[data-theme='anime'] .fantasy-entry-illustration::before { content: ''; position: absolute; z-index: -1; inset: 19px 14%; border: 3px double #b49a627a; border-radius: 45% 45% 2px 2px; background: url('../../assets/theme/fresh/atlas-contours.svg') center / cover; opacity: .55; pointer-events: none; }
+html[data-theme='anime'] .fantasy-entry-illustration::after { border-color: #aa8c5866; box-shadow: inset 0 0 12px #c0a57219; }
+html[data-theme='anime'] .fantasy-entry-inscription .fantasy-entry-invitation { position: relative; border-top: 3px double #b9a170; color: #7d6441; }
+html[data-theme='anime'] .fantasy-entry-inscription .fantasy-entry-invitation::after { content: '◇'; position: absolute; right: 0; top: -11px; color: #8b709d; background: #f4eddc; padding-left: 5px; pointer-events: none; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module { box-shadow: 2px 3px 0 #ddd0b4, 3px 4px 0 #b7a887 !important; border-top: 2px solid #bfa471 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module:is([data-module='hero-towers'], [data-module='pets']) { border-top-color: #a086b5 !important; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .dialog-header.player-profile-header { position: relative; background: radial-gradient(ellipse at 88% 10%, #c6b4d53b, transparent 45%), linear-gradient(100deg, #d9e5dd, #f1e2bf) !important; border-bottom: 3px double #b29761 !important; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .dialog-header.player-profile-header::after { content: ''; position: absolute; right: 75px; top: 18px; bottom: 18px; width: 62px; background: url('../../assets/theme/fresh/atlas-seal.svg') center / contain no-repeat; opacity: .55; pointer-events: none; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-profile-identity { position: relative; z-index: 1; }
+html[data-theme='anime'] .dossier-slot-label { border-bottom: 3px double #b79c66; color: #716082; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-skill-section { box-shadow: 2px 3px 0 #ddcfad40 !important; border-top: 3px solid #a993be !important; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-skill-index { color: #624f7b; background: #e9deef; border-color: #b49ac5; }
+html[data-theme='anime'] .revision-leaf-caption { background: linear-gradient(100deg, #315f61, #535376); border-bottom: 2px solid #bca16b; }
+html[data-theme='anime'] .fantasy-map-volume { box-shadow: 3px 4px 0 #e2d3af, 4px 5px 0 #af9d78; }
+html[data-theme='anime'] .map-volume-spine { background: linear-gradient(180deg, #315f61, #4f4f71); border-right: 2px solid #bca16b; }
+html[data-theme='anime'] .bestiary-leaf-tab { background: #4d5576; color: #fff1d0; border-color: #b29761; }
+html[data-theme='anime'] .fantasy-selector-binding { background: linear-gradient(180deg, #315f61, #62547b); border-right: 2px solid #bca16b; }
+html[data-theme='anime'] .modal-frame-anime .modal-frame-label { background: linear-gradient(100deg, #315f61, #535376); border-top: 3px double #b29761; }
+
+@media (max-width: 1100px) {
+  html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button { padding-left: 9px !important; padding-right: 16px !important; gap: 8px !important; font-size: 12px !important; }
+  .observatory-projection { min-width: 92px; padding: 6px 8px; font-size: 7px; }
+  .observatory-projection > span { font-size: 10px; }
+  .projection-archive { right: 9%; top: 15%; }
+  .projection-records { left: 20%; bottom: 20%; }
+}
+@media (max-width: 760px) {
+  .observatory-projection { display: none; }
+}
+
+/* Existing global motion policy remains the authority, including pseudo-elements.
+   Explicit rules cover these new effects when a theme is rendered outside shell. */
+html:is([data-motion='reduced'], [data-motion='off']) :is(.geometry-energy-spin, .geometry-scan, .geometry-reactor-light),
+html:is([data-motion='reduced'], [data-motion='off']) .nav-button.is-active .theme-nav-effect::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .geometry-energy-spin, .geometry-scan, .geometry-reactor-light,
+  html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button.is-active .theme-nav-effect::after { animation: none !important; }
+}

@@ -22,7 +22,7 @@ function initialTheme(): InterfaceTheme {
 }
 
 function isMotionPreference(value: unknown): value is InterfaceMotionPreference {
-  return value === 'standard' || value === 'reduced';
+  return value === 'standard' || value === 'reduced' || value === 'off';
 }
 
 function initialMotionPreference(): InterfaceMotionPreference {

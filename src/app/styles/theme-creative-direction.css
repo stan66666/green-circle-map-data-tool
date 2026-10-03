@@ -1,0 +1,259 @@
+/* Creative closeout. Composition, light and materials only; all values and actions
+   are supplied by existing shared behavior. Minimal keeps its quiet workbench. */
+html[data-theme='technology'] {
+  --polish-bg: #080f1c; --polish-surface: #122238; --polish-cell: #162b43;
+  --polish-text: #eaf5ff; --polish-secondary: #b4cadd; --polish-muted: #98afc8;
+  --polish-line: #304a65; --polish-accent: #67ead5; --polish-selected: #193e49;
+  --polish-on-accent: #092c31; --polish-success: #83e6b6; --polish-radius: 10px;
+  --creative-violet: #b49aff; --creative-blue: #77b9ff;
+}
+html[data-theme='anime'] {
+  --polish-bg: #ede8df; --polish-surface: #fffaf0; --polish-cell: #f0eadc;
+  --polish-text: #233c3e; --polish-secondary: #526267; --polish-muted: #676a64;
+  --polish-line: #c9c1aa; --polish-accent: #24676a; --polish-selected: #dce9e5;
+  --polish-on-accent: #fff9e9; --polish-success: #34704d;
+  --creative-gold: #926d32; --creative-violet: #72678e;
+}
+
+/* A compact orientation line gives space back to the actual content. */
+.experience-context { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 22px; }
+.experience-context .page-trail { margin: 0; }
+.experience-orientation { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.experience-orientation > span { font: 10px var(--polish-mono); letter-spacing: .14em; color: var(--polish-accent); }
+.experience-orientation small { color: var(--polish-muted); font-size: 11px; }
+html[data-theme='minimal'] .experience-orientation { display: none; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell { background: radial-gradient(ellipse at 83% 0, #253a612e, transparent 53%), var(--polish-bg) !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell { background: radial-gradient(ellipse at 96% 5%, #d0ddd9 0, transparent 50%), radial-gradient(ellipse at 30% 100%, #ead7bb, transparent 65%), var(--polish-bg) !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .sidebar { background: linear-gradient(170deg, #13283d, #0a1423 48%, #101b32) !important; border-right: 1px solid #345574 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .brand-mark { background: linear-gradient(140deg, #295e63, #162b47) !important; color: #8bfff0 !important; border-color: #437178; box-shadow: 0 0 24px #43ddcb16 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tech-nav-module { border-left-color: #2b455e; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button { border-radius: 0 9px 9px 0 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .nav-button.is-active { background: linear-gradient(90deg, #245753, #1a2a48) !important; border-color: #4a7478 !important; box-shadow: inset 3px 0 #67ead5, 0 3px 22px #55e7cc0b !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .system-bar { background: #0d1928e8 !important; border-bottom-color: #294058 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .sidebar { background: linear-gradient(170deg, #193c40, #264c4c 62%, #1a373e) !important; border-right: 1px solid #a48e61 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .sidebar :is(.brand strong, .nav-button, .sidebar-status) { color: #f5ead4 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .sidebar :is(.brand small, .fantasy-nav-volume > header) { color: #c8d3c8 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .brand-mark { color: #ecd4a1 !important; background: transparent !important; border: 0; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .brand { border-color: #658078 !important; }
+html[data-theme='anime'] .fantasy-nav-volume > header { border-bottom-color: #647b70; letter-spacing: .16em; }
+html[data-theme='anime'] .fantasy-chapter-tabs { border-left-color: #998760; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .nav-button.is-active { background: linear-gradient(95deg, #fff7e6, #e0e8df) !important; color: #214d4d !important; border-color: #d8c799 !important; box-shadow: 3px 4px 12px #091d2330 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .sidebar .nav-button.is-active,
+html[data-theme='anime'] .app-shell.app-shell.app-shell .sidebar .nav-button.is-active > span { color: #214d4d !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .nav-button:hover:not(.is-active) { background: #ffffff0c !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .nav-button:not(.is-active) svg { color: #c9d8cd !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .sidebar-status { border-top-color: #647b70 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .system-bar { background: #fcf9efdc !important; }
+
+/* Titles stand directly in the environment, without nested banner rectangles. */
+html[data-theme='technology'] .app-shell.app-shell.app-shell .page-header,
+html[data-theme='anime'] .app-shell.app-shell.app-shell .page-header { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 4px 0 18px !important; min-height: 0 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .page-header::after,
+html[data-theme='anime'] .app-shell.app-shell.app-shell .page-header::before { display: none !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell [data-header-presentation] h1 { font-size: 34px !important; letter-spacing: -.025em; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell [data-header-presentation] h1 { font-size: 36px !important; letter-spacing: .04em; }
+.terminal-module-label { background: transparent; border: 0; padding: 0; margin-bottom: 8px; color: var(--polish-accent); letter-spacing: .12em; }
+.chapter-title-tab { background: transparent; color: var(--creative-gold); border: 0; margin: 0 0 9px; padding: 0; letter-spacing: .16em; }
+.chapter-reading-context { border: 0; }
+html[data-theme] .app-shell.app-shell.app-shell .tower-page-context { border: 0 !important; border-left: 1px solid var(--polish-line) !important; background: transparent !important; border-radius: 0; padding: 4px 0 4px 22px; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.tower-toolbar, .classified-tower-controls, .monster-filters, .pet-map-controls, .comparison-controls) { background: linear-gradient(105deg, #192c43dc, #111d30) !important; border: 1px solid #3a526c !important; border-radius: 10px !important; box-shadow: inset 0 1px #799acf15 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell :is(.tower-toolbar, .classified-tower-controls, .monster-filters, .pet-map-controls, .comparison-controls) { background: #fffaf0ba !important; border-color: #c9bea2 !important; border-radius: 3px 14px 3px 3px !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-catalog-section,
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-catalog-section { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-catalog-summary,
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-catalog-summary { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--polish-line) !important; margin: 0 !important; min-height: 44px !important; padding: 0 0 12px !important; }
+html[data-theme] .app-shell.app-shell.app-shell .tower-catalog-summary .tower-catalog-heading { display: flex; align-items: center; gap: 12px; }
+html[data-theme] .app-shell.app-shell.app-shell .tower-catalog-summary .tower-catalog-heading > div { display: flex; align-items: baseline; gap: 16px; }
+html[data-theme] .app-shell.app-shell.app-shell .tower-catalog-summary .tower-catalog-heading small { display: none; }
+html[data-theme] .app-shell.app-shell.app-shell .tower-catalog-summary .tower-catalog-count { background: transparent !important; border: 0 !important; }
+
+/* Home: a luminous observatory; an illustrated gateway beside a title page. */
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory { display: grid !important; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; min-height: 385px !important; padding: 36px 38px 0 !important; gap: 0 !important; background: radial-gradient(ellipse at 82% 33%, #283e6966, transparent 55%), linear-gradient(135deg, #172a40, #0b1629 58%, #18243b) !important; border: 1px solid #3f607f !important; border-radius: 16px 3px 16px 3px !important; box-shadow: inset 0 1px #9fe8f324, 0 20px 60px #0002 !important; }
+.observatory-introduction { grid-column: 1; grid-row: 1; position: relative; z-index: 1; align-self: center; padding-bottom: 30px; }
+.observatory-field { position: absolute; inset: -36px -28px 0 45%; pointer-events: none; }
+.archive-geometry { width: 100%; height: 100%; }
+.observatory-axis { position: absolute; bottom: 90px; right: 55px; color: #a6c9de; font: 10px var(--polish-mono); letter-spacing: .17em; }
+.geometry-orbit { transform-origin: 300px 300px; animation: archive-orbit 48s linear infinite; }
+@keyframes archive-orbit { to { transform: rotate(360deg); } }
+.observatory-status-dock { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 1; margin: 0 -38px; border-top: 1px solid #48647b80; background: #0e1d30c9; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory .archive-cover-meta { display: flex !important; justify-content: flex-start; gap: 36px !important; padding: 15px 38px !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory .archive-cover-meta > span { align-items: center; gap: 12px; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory .archive-cover-meta strong { color: #89efe0 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory .archive-cover h1 { font-size: 48px !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory h1 { font-size: clamp(34px, 3.4vw, 52px) !important; letter-spacing: -.04em; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory .cover-chapter { color: #86dbc9 !important; position: static; font-size: 10px; letter-spacing: .15em; margin-bottom: 20px; display: block; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory .cover-actions { position: relative; margin-top: 30px; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-gateway { display: grid !important; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr) !important; grid-template-rows: 1fr; min-height: 390px !important; padding: 0 !important; gap: 0 !important; border: 1px solid #b8a57f !important; border-radius: 22px 3px 3px 3px !important; background: #fff9eb !important; box-shadow: 0 14px 35px #5f553a13 !important; }
+.atlas-landscape { position: relative; min-height: 390px; overflow: hidden; border-right: 3px double #bba778; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-landscape .fresh-hero-art { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; opacity: 1 !important; mask-image: none !important; object-fit: cover; object-position: 64% center; filter: saturate(1.16) contrast(1.03); }
+.atlas-landscape::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 65px #745e3820; border: 12px solid #fff9eb14; pointer-events: none; }
+.atlas-landscape-caption { position: absolute; z-index: 1; bottom: 20px; left: 22px; background: #193c40e6; border: 1px solid #beaa7c; padding: 9px 14px; color: #f7e5bc; font: 10px Georgia, serif; letter-spacing: .14em; }
+.atlas-title-page { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 32px; background: radial-gradient(ellipse at 90% 10%, #dde8e366, transparent 75%), repeating-linear-gradient(0deg, transparent, transparent 3px, #786c4110 4px); }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-title-page .cover-chapter { position: static; color: #856932 !important; margin-bottom: 26px; display: block; letter-spacing: .2em; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-title-page h1 { font-size: clamp(28px, 3.2vw, 44px) !important; letter-spacing: .035em; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-title-page .archive-cover-subtitle { font-size: 12px !important; line-height: 1.9 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-title-page .cover-actions { margin-top: 24px; position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-title-page .archive-cover-meta { display: flex !important; justify-content: space-between; min-width: 0; gap: 10px !important; padding: 20px 0 0 !important; margin-top: 24px; background: none !important; border: 0 !important; border-top: 1px solid #c8b98f !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-title-page .archive-cover-meta > span { flex-direction: column; align-items: flex-start; gap: 4px; }
+.atlas-title-ornament { position: absolute; right: 24px; top: 23px; color: #9d7a40; font-size: 24px; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-gateway::after { display: none !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-gateway::before,
+html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory::before { display: none !important; }
+
+/* Module tiles get their own emphasis, with distinct restrained accent families. */
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-module { border: 1px solid #3b5472 !important; background: linear-gradient(125deg, #1c334b, #132239) !important; border-radius: 12px 3px 12px 3px !important; min-height: 124px !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-module-icon { display: grid !important; border-radius: 9px !important; background: #27534f !important; color: #8cf1df !important; box-shadow: 0 0 25px #75eace12; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-module[data-module='hero-towers'] .archive-module-icon,
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-module[data-module='pets'] .archive-module-icon { background: #3b325a !important; color: #d0bbff !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-module[data-module='comparison'] { background: linear-gradient(130deg, #183d46, #152f40) !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-latest { background: linear-gradient(160deg, #1e2e4b, #102333) !important; border-color: #557285 !important; border-radius: 3px 14px 3px 14px !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .archive-current-version > strong { color: #89efe0 !important; font-size: 30px !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-workspace { grid-template-columns: minmax(0, 1fr) 280px !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module { min-height: 148px !important; grid-template-columns: 1fr 20px !important; grid-template-rows: 36px auto auto !important; border-radius: 3px 16px 3px 3px !important; border-color: #c7b99a !important; background: linear-gradient(140deg, #fffdf6, #f0e8d6) !important; box-shadow: 2px 3px 0 #b7af9024 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module-icon { grid-column: 1; grid-row: 1; color: #24676a !important; background: #dbe7e1 !important; border-radius: 50% !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module-copy { grid-column: 1 / -1; grid-row: 2; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module-caption { grid-column: 1 / -1; grid-row: 3; border-top-color: #cbbd9a; color: #77603d; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module-arrow { grid-column: 2; grid-row: 1; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module[data-module='hero-towers'],
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module[data-module='pets'] { background: linear-gradient(140deg, #faf8ff, #ece6ee) !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module[data-module='comparison'] { background: linear-gradient(140deg, #fff8eb, #f0dfbd) !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-latest { background: linear-gradient(155deg, #e0ebe3, #e9dfc7) !important; border-color: #aba785 !important; border-radius: 3px 3px 22px 3px !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-current-version > strong { font-size: 30px !important; color: #245d60 !important; }
+
+/* Objects are the focal point: luminous display bays versus illustrated leaves. */
+.tech-catalog-console { grid-template-columns: 145px minmax(0, 1fr); padding: 18px 0; gap: 22px; }
+.tech-object-index { border-right-color: #35536d; }
+.tech-object-index header { color: #8aedde; font-family: var(--polish-mono); }
+.tech-object-index nav { scrollbar-width: thin; }
+.tech-object-index button { padding: 11px 9px; font-size: 12px; border-left-color: #27455c; }
+.tech-object-array > header { padding: 2px 0 12px; color: #a7bfd6; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-card { clip-path: none; border-radius: 12px 3px 12px 3px !important; border-color: #3c5a79 !important; background: linear-gradient(135deg, #1c334c, #132039) !important; box-shadow: inset 0 1px #b8ddff16, 0 12px 26px #0002 !important; transition: transform 220ms, border-color 220ms, box-shadow 220ms !important; }
+.tech-object-rack { background: #14263a; border-bottom-color: #365571; padding: 9px 14px; }
+.tech-entity-body { grid-template-columns: minmax(120px, .9fr) minmax(0, 1fr); }
+.tech-entity-viewport { position: relative; height: 205px; border-right: 1px solid #426981; background: radial-gradient(ellipse at 50% 73%, #286e7777, transparent 62%), linear-gradient(150deg, #182d46, #0c182b); }
+.tech-entity-viewport::after { content: ''; position: absolute; bottom: 17px; left: 15%; right: 15%; height: 18px; border-radius: 50%; border: 1px solid #6df0d354; box-shadow: 0 0 18px #67ead524, inset 0 0 10px #67ead51a; pointer-events: none; }
+.tech-entity-console { padding: 20px 16px; gap: 22px; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tech-entity-console .tower-model-name { font-size: 19px !important; }
+.tech-object-data b { font-size: 17px; color: #e5f5ff; }
+.tech-open-command { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #365571; padding-top: 12px; }
+.tech-entity-hero .tech-entity-viewport { height: 230px; }
+.tech-entity-hero .tech-entity-console { padding: 17px; min-height: 150px; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-card:hover:not(:disabled) { transform: translateY(-4px) !important; border-color: #75e3d5 !important; box-shadow: 0 10px 30px #49cdb61a, inset 0 1px #92f0df40 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-card[data-selected] { border-color: #78e8d7 !important; box-shadow: inset 0 -3px #67ead5 !important; }
+.fantasy-catalog-book { display: block; padding: 18px 0; }
+.fantasy-volume-cover { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; border: 0; padding: 0 0 15px; }
+.fantasy-volume-cover > span { color: #766244; }
+.fantasy-volume-cover h2 { max-width: none; margin: 0; font: 600 21px var(--polish-display); }
+.fantasy-volume-cover p { margin: 0; }
+.fantasy-volume-cover > strong { margin: 0 0 0 auto; padding: 0; border: 0; font-size: 11px; color: #77603d; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-model-grid { gap: 24px !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-model-card { position: relative; background: linear-gradient(120deg, #fffdf6, #f4eddc) !important; border: 1px solid #bba982 !important; border-radius: 3px 22px 3px 3px !important; box-shadow: 3px 4px 0 #c8baa035, 0 12px 24px #4e513008 !important; transition: transform 300ms, box-shadow 300ms !important; }
+.fantasy-entry-bookmark { position: absolute; top: 10px; left: 12px; z-index: 1; padding: 5px 9px; border: 1px solid #a69062; color: #f7ecd3; background: #275d61; font-size: 9px; letter-spacing: .1em; }
+.fantasy-entry-body { grid-template-columns: minmax(155px, 1fr) minmax(0, 1fr); }
+.fantasy-entry-illustration { height: 245px; position: relative; background: radial-gradient(ellipse at 50% 60%, #e3dbc0, transparent 72%), linear-gradient(150deg, #dee9e5, #e9ddc1); border-right: 1px solid #c2b18a; }
+.fantasy-entry-illustration::after { content: ''; position: absolute; inset: 10px; border: 1px solid #af997348; pointer-events: none; }
+.fantasy-entry-inscription { justify-content: center; padding: 30px 20px; gap: 14px; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .fantasy-entry-inscription .tower-model-name { font-size: 24px !important; color: #284f50 !important; }
+.fantasy-entry-inscription .fantasy-entry-invitation { margin-top: 8px; color: #7c6133; }
+.fantasy-entry-hero .fantasy-entry-illustration { height: 265px; margin: 0; border: 0; border-bottom: 1px solid #bba982; }
+.fantasy-entry-hero .fantasy-entry-inscription { padding: 20px; min-height: 157px; }
+html[data-theme] .app-shell.app-shell.app-shell .tower-page .tower-catalog-section { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html[data-theme] .app-shell.app-shell.app-shell .tower-page .tower-catalog-summary { background: transparent !important; box-shadow: none !important; }
+html[data-theme] .app-shell.app-shell.app-shell .tower-page .tower-model-card .tower-model-art { background: transparent !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-model-card:hover:not(:disabled) { transform: translateY(-5px) rotate(-.35deg) !important; box-shadow: 4px 7px 0 #c8baa035, 0 14px 28px #5a634218 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-model-card[data-selected] { outline: 2px solid #418184; outline-offset: 3px; }
+
+/* Interiors share the world: light belongs to edges, dense text stays quiet. */
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.table-section:not(.tower-catalog-section), .classified-tower-card, .pet-profile, .wave-monster-card, .tower-comparison-module, .backup-list) { background: linear-gradient(145deg, #182b43, #101d31) !important; border-color: #3d5673 !important; border-radius: 12px 3px 12px 3px !important; box-shadow: inset 0 1px #a8d6ff16, 0 8px 24px #0001 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.table-heading, .pet-profile-heading, .pet-wave-heading, .tower-comparison-module > header) { background: linear-gradient(95deg, #1b374b, #15263d) !important; border-bottom-color: #42627b !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell :is(.table-section:not(.tower-catalog-section), .classified-tower-card, .pet-profile, .wave-monster-card, .tower-comparison-module, .backup-list) { background: #fffaf0 !important; border-color: #c3b493 !important; box-shadow: 3px 4px 0 #c0b29326 !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell :is(.table-heading, .pet-profile-heading, .pet-wave-heading, .tower-comparison-module > header) { background: linear-gradient(95deg, #ece5d2, #f5f0e3) !important; border-bottom-color: #bba982 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.pet-skill-summary, .pet-association-list article, .classified-tower-skill) { background: #112136 !important; border-color: #345470 !important; border-left-color: #5d9baf !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell :is(.pet-body-facts > div, .classified-tower-level, .pet-monster-facts > span) { background: #1c344a !important; }
+html[data-theme='anime'] .app-shell.app-shell.app-shell :is(.pet-skill-summary, .classified-tower-skill, .pet-association-list article) { background: #f7f0df !important; border-color: #cfbf9f !important; border-left-color: #a48952 !important; }
+html[data-theme='technology'] .app-shell.app-shell.app-shell .creature-node-identity { background: radial-gradient(ellipse at 10% 10%, #23657844, transparent 75%); }
+.bestiary-leaf-tab { background: #275d61; color: #f4e9d3; border-bottom: 2px solid #b89b63; }
+.tech-asset-record { background: linear-gradient(100deg, #1a3549, #122239); border-radius: 8px; border-left-color: #67ead5; }
+.fantasy-map-volume { background: linear-gradient(115deg, #fffaf0, #f7efdb); border-color: #bda981; box-shadow: 3px 4px 0 #aa997b24; }
+.map-volume-spine { background: #275d61; color: #f4e9d3; border-right-color: #ab9160; }
+.tech-review-stream > article { background: linear-gradient(110deg, #19344a, #14263d); border-color: #42617a; border-radius: 9px; overflow: hidden; }
+.review-record-caption { background: #0f2034; padding: 10px 16px; }
+.tech-review-stream [data-review-role='new'] { background: #264d5736; }
+.tech-review-stream [data-review-role='result'] { background: #27345a55; }
+.tech-review-stream [data-review-role='old'] { background: #101c2f; }
+.fantasy-revision-leaves > article { background: linear-gradient(100deg, #fffaf0, #f7efd9); border-color: #baa77c; box-shadow: 3px 4px 0 #ad9f8426; }
+.revision-leaf-caption { color: #f7edd4; background: #315f61; border-color: #bba982; padding: 10px 18px; letter-spacing: .1em; }
+
+/* Dossiers are quiet to read, with a stronger object identity and chapter frame. */
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog { border-color: #547b94 !important; border-radius: 14px 3px 14px 3px !important; box-shadow: 0 24px 90px #0009, 0 0 42px #4bbbbe10 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .dialog-header.player-profile-header { background: radial-gradient(ellipse at 85% 10%, #35385b, transparent 60%), linear-gradient(100deg, #1c414e, #14263e) !important; border-bottom: 1px solid #547b94 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .profile-mechanism { background: #163442 !important; border-color: #3d6173 !important; border-left-color: #67ead5 !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-skill-section { background: #14263b !important; border-color: #3d5673 !important; border-top-color: #659ea9 !important; border-radius: 8px !important; }
+html[data-theme='technology'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog :is(.skill-fact-grid, .skill-detail-grid) > div { background: #0d1c2e !important; border-color: #3c536d !important; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog { border-left-color: #315f61 !important; border-color: #bba982 !important; border-left-width: 9px !important; background: #fffaf0 !important; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .dialog-header.player-profile-header { background: linear-gradient(100deg, #e1eae1, #f4e7c9) !important; border-bottom-color: #bba982 !important; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-profile-body { background: linear-gradient(90deg, #f3eddc, #fffaf0 33%) !important; }
+html[data-theme='anime'] body .player-profile-dialog.player-profile-dialog.player-profile-dialog .player-skill-section { background: #fffaf0 !important; border-color: #c5b691 !important; border-top-color: #aa8e54 !important; }
+.dossier-slot-label { letter-spacing: .08em; padding-inline: 4px; }
+html[data-theme='technology'] .dossier-slot-label { color: #83dfd2; border-color: #42627b; }
+html[data-theme='anime'] .dossier-slot-label { color: #7c6133; border-color: #bba982; font-family: var(--polish-display); }
+html[data-theme='technology'] body .profile-reading-bar { background: #101f33; }
+html[data-theme='anime'] body .profile-reading-bar { background: #f3ead5; }
+
+/* Feedback remains visible when movement is turned off. */
+html[data-theme='technology'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button-primary { background: linear-gradient(115deg, #8ef4dc, #67d9de) !important; border-color: #94f4de !important; box-shadow: 0 4px 18px #67ead519 !important; }
+html[data-theme='technology'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button-primary:hover:not(:disabled) { background: #9bf4e3 !important; }
+html[data-theme='anime'] body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) .button-primary { background: linear-gradient(120deg, #307c78, #225760) !important; border-color: #397877 !important; box-shadow: inset 0 1px #e8d4a12b !important; }
+html[data-theme='technology'] body .select-surface-technology { background: linear-gradient(145deg, #1c334b, #101e32) !important; border-color: #4e758c !important; box-shadow: 0 18px 55px #0007, 0 0 25px #63d9c910 !important; border-radius: 3px 12px 3px 12px !important; }
+.tech-parameter-heading { background: #122a3b; }
+html[data-theme='anime'] body .select-surface-anime { background: #fff9eb !important; border-color: #af986c !important; }
+.fantasy-selector-binding { background: #2c6263; color: #f6e9ca; border-right-color: #bba982; }
+.modal-frame-technology .modal-frame-label { background: linear-gradient(100deg, #1b454f, #252c49); color: #a6ecdf; }
+.modal-frame-anime .modal-frame-label { background: #2d6163; color: #f6e9ca; }
+
+@media (max-width: 1200px) {
+  .experience-orientation small { display: none; }
+  .tech-entity-body { grid-template-columns: 110px minmax(0, 1fr); }
+  .fantasy-entry-body { grid-template-columns: 125px minmax(0, 1fr); }
+  .fantasy-entry-inscription { padding: 22px 14px; }
+  html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-workspace { grid-template-columns: minmax(0, 1fr) 235px !important; }
+  .atlas-title-page { padding: 26px; }
+}
+@media (max-width: 1100px) {
+  html[data-theme='technology'] .app-shell.app-shell.app-shell [data-header-presentation],
+  html[data-theme='anime'] .app-shell.app-shell.app-shell [data-header-presentation] { grid-template-columns: 1fr auto !important; }
+  html[data-theme] .app-shell.app-shell.app-shell .tower-page-context { min-width: 150px; max-width: 250px; font-size: 11px; }
+  html[data-theme] .app-shell.app-shell.app-shell .tower-catalog-summary .tower-catalog-description { display: none; }
+  html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-gateway { grid-template-columns: minmax(0, 1fr) minmax(290px, 1fr) !important; }
+  html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory { padding: 28px 26px 0 !important; min-height: 330px !important; }
+  .observatory-status-dock { margin-inline: -26px; }
+  .observatory-field { inset: -5px -55px 15px 42%; }
+  .observatory-axis { display: none; }
+  .atlas-title-page { padding: 24px; }
+  html[data-theme='anime'] .app-shell.app-shell.app-shell .archive-workspace { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 950px) {
+  .tech-catalog-console { grid-template-columns: 1fr; }
+  .tech-object-array > header { padding-top: 0; }
+  .fantasy-volume-cover { padding-bottom: 14px; border: 0; }
+  .fantasy-volume-cover p { display: none; }
+  html[data-theme='technology'] .app-shell.app-shell.app-shell .tower-model-grid { gap: 14px !important; }
+  html[data-theme='anime'] .app-shell.app-shell.app-shell .tower-model-grid { gap: 18px !important; }
+  .tech-entity-body, .fantasy-entry-body { display: flex; flex-direction: column; }
+  .tech-entity-viewport { height: 170px; border-right: 0; border-bottom: 1px solid #426981; }
+  .tech-entity-console { padding: 16px; gap: 16px; }
+  .fantasy-entry-illustration { height: 215px; border-right: 0; border-bottom: 1px solid #bba982; }
+  .fantasy-entry-inscription { min-height: 150px; padding: 20px; }
+}
+@media (max-width: 760px) {
+  .experience-orientation { display: none; }
+  html[data-theme='anime'] .app-shell.app-shell.app-shell .atlas-gateway { grid-template-columns: 1fr !important; }
+  .atlas-landscape { min-height: 230px; border-right: 0; border-bottom: 3px double #bba982; }
+  html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory { grid-template-columns: 1fr; }
+  .observatory-field { inset: 0 -120px 60px 45%; opacity: .55; }
+  html[data-theme='technology'] .app-shell.app-shell.app-shell .command-observatory .archive-cover-meta { flex-wrap: wrap; gap: 18px !important; padding-inline: 26px !important; }
+  html[data-theme='technology'] .app-shell.app-shell.app-shell [data-header-presentation],
+  html[data-theme='anime'] .app-shell.app-shell.app-shell [data-header-presentation] { grid-template-columns: 1fr !important; }
+}

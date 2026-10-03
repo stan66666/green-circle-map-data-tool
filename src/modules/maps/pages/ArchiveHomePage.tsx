@@ -1,3 +1,5 @@
+import { ArchiveStage } from '@/shared/components/ArchiveStage.js';
+import { CommandMenu } from '@/shared/components/CommandMenu.js';
 import { useState } from 'react';
 import {
   ArrowRight, ArrowUpRight, ArrowLeftRight, BookOpen, Boxes, Bug, Clock3,
@@ -35,27 +37,27 @@ export function ArchiveHomePage({ theme }: { theme: 'minimal' | 'anime' | 'techn
 
   return (
     <section className={`page archive-home archive-home-${theme}`} aria-busy={loading}>
-      <header className="archive-cover">
-        {anime && <span className="theme-effect theme-effect-paper" aria-hidden="true" />}
-        <span className="theme-effect theme-effect-hero" aria-hidden="true" />
-        <div className="archive-cover-copy">
+      <ArchiveStage theme={theme} identity={
+<div className="archive-cover-copy">
           <p className="archive-eyebrow"><BookOpen size={15} aria-hidden="true" />{anime ? '冒险资料簿' : technology ? '地图数据档案库' : '本地版本工作区'}</p>
-          <h1><span>绿色循环圈</span><span className="archive-cover-subtitle">{anime ? '冒险图鉴 · 地图档案' : '地图数据管理'}</span></h1>
+          <h1><span>绿色循环圈</span><span className="archive-cover-subtitle">{anime ? '从地图出发，探索每一份档案' : technology ? '地图、对象与版本证据' : '整理地图，读懂版本变化'}</span></h1>
           <span className="archive-cover-edition">{latestMap?.version || (loading ? '正在读取地图库' : '本地地图库')}</span>
         </div>
-        <div className="archive-cover-meta" aria-label="当前档案状态">
+      } actions={
+<div className="cover-actions"><button type="button" className="button button-primary" onClick={() => navigate('maps')}><Map size={16} />{anime ? '打开地图卷宗' : '管理地图库'}<ArrowRight size={15} /></button><button type="button" className="button button-secondary" onClick={() => navigate('growth-towers')}>浏览成长塔</button></div>
+      } status={
+<div className="archive-cover-meta" aria-label="当前档案状态">
           <span>版本<strong>{latestMap?.version || '--'}</strong></span>
           <span>地图<strong>{value(summary?.mapCount)}</strong></span>
           <span>状态<strong>{loading ? '读取中' : error ? '需检查' : '已就绪'}</strong></span>
         </div>
-        <span className="archive-cover-seal" aria-hidden="true">{anime ? '冒险图鉴' : technology ? '本地档案终端' : '本地资料'}</span>
-      </header>
+      } />
 
       {error && <div className="page-error archive-error" role="alert"><span>{error}</span><button className="button" type="button" onClick={() => void refresh()}>重试</button></div>}
 
       <div className="archive-workspace">
         <section className="archive-library" aria-labelledby="archive-library-title">
-          <header className="archive-section-heading"><h2 id="archive-library-title">{anime ? '章节目录' : '数据模块'}</h2><span>{anime ? '塔 / 怪物 / 宠物' : '6 个模块'}</span></header>
+          <header className="archive-section-heading"><h2 id="archive-library-title">{anime ? '探索图鉴' : technology ? '对象模块' : '资料索引'}</h2><span>{anime ? '塔 / 怪物 / 宠物' : '6 个模块'}</span></header>
           <div className="archive-module-grid">
             {orderedLibrary.map(({ route, name, detail, icon: Icon }, index) => (
               <button
@@ -69,8 +71,8 @@ export function ArchiveHomePage({ theme }: { theme: 'minimal' | 'anime' | 'techn
               >
                 {anime && <span className="theme-effect theme-effect-paper" aria-hidden="true" />}
                 <span className="theme-effect theme-effect-module" aria-hidden="true" />
-                {!technology && <span className="archive-module-icon"><Icon size={25} strokeWidth={1.6} aria-hidden="true" /></span>}
-                <span className="archive-module-copy"><strong>{name}</strong><small>{detail}</small></span>
+                <span className="archive-module-icon"><Icon size={25} strokeWidth={1.6} aria-hidden="true" /></span>
+                <span className="archive-module-copy"><strong>{name}</strong><small>{detail}</small></span><span className="archive-module-caption">{anime ? '图鉴条目' : technology ? '对象资料 / 打开模块' : '浏览资料'}</span>
                 <ArrowUpRight className="archive-module-arrow" size={17} aria-hidden="true" />
               </button>
             ))}
@@ -91,10 +93,10 @@ export function ArchiveHomePage({ theme }: { theme: 'minimal' | 'anime' | 'techn
             <div><dt>成长塔</dt><dd>{value(summary?.growthTowerCount)}</dd></div>
             <div><dt>英雄塔</dt><dd>{value(summary?.heroTowerCount)}</dd></div>
           </dl>
-          <button className="button button-primary archive-primary-action" type="button" onClick={() => navigate(latestMap ? 'comparison' : 'maps')}>
+          <div className="archive-primary-command"><button className="button button-primary archive-primary-action" type="button" onClick={() => navigate(latestMap ? 'comparison' : 'maps')}>
             {latestMap ? <ArrowLeftRight size={17} aria-hidden="true" /> : <Map size={17} aria-hidden="true" />}
             {latestMap ? '进入数据对比' : '添加地图'}<ArrowRight size={17} aria-hidden="true" />
-          </button>
+          </button><CommandMenu label="更多地图操作" items={[{ label: '地图管理', action: () => navigate('maps') }, { label: '解析检查', action: () => navigate('import-export') }, { label: '备份恢复', action: () => navigate('backup') }]} /></div>
         </section>
       </div>
 

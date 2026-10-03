@@ -1,6 +1,7 @@
 // Exercise real Electron IPC against a copied DB; formal DB remains read-only.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -8,7 +9,22 @@ import assert from 'node:assert/strict';
 const root = process.cwd();
 const { _electron, chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const mapRoot = path.resolve(process.argv[2] ?? 'app_data/maps');
-const output = path.join(root, '.packaging', 'work', `latest-five-ui-${Date.now()}`);
+const lifecycleCli = path.join(root, 'tools/storage_lifecycle.py');
+const invokeLifecycle = (args) => {
+  const result = spawnSync('python', [lifecycleCli, '--project-root', root, ...args], { encoding: 'utf8' });
+  if (result.status !== 0) throw new Error(result.stderr || `storage lifecycle exited ${result.status}`);
+  return result.stdout ? JSON.parse(result.stdout) : null;
+};
+const workspace = invokeLifecycle(['begin', '--purpose', 'latest-five UI validation runtime and screenshot capture']);
+const workspacePath = path.join(root, '.packaging', 'work', 'managed', workspace.workspaceId, 'data');
+const output = path.join(workspacePath, 'review-output');
+let lifecycleFinished = false;
+process.on('exit', () => {
+  if (lifecycleFinished) return;
+  const result = spawnSync('python', [lifecycleCli, '--project-root', root, 'finish',
+    '--id', workspace.workspaceId, '--state', 'failure'], { encoding: 'utf8' });
+  if (result.status !== 0) process.stderr.write(result.stderr || 'Failed to retain temporary UI review workspace.\n');
+});
 const runtime = path.join(output, 'runtime');
 const source = path.join(root, 'app_data/database/green-circle.db');
 const target = path.join(runtime, 'app_data/database/green-circle.db');
@@ -103,7 +119,10 @@ try {
   await writeFile(path.join(output, 'checks.json'), JSON.stringify(report, null, 2));
 }
 assert(report.databaseUnchanged);
-if (process.env.GREEN_CIRCLE_RETAIN_REVIEW !== '1') {
-  await rm(output, { recursive: true, force: true });
-}
-console.log(JSON.stringify({ output, petBranches: report.pets.length, classified: report.classified.length, views: report.views.length, databaseUnchanged: report.databaseUnchanged }));
+const auditRoot = path.join(root, '.packaging/audits/ui-review');
+await mkdir(auditRoot, { recursive: true });
+const auditPath = path.join(auditRoot, `latest-five-ui-${new Date().toISOString().replaceAll(':', '').replaceAll('.', '-')}.json`);
+await writeFile(auditPath, JSON.stringify({ ...report, screenshotPaths: undefined }, null, 2));
+invokeLifecycle(['finish', '--id', workspace.workspaceId, '--state', 'success']);
+lifecycleFinished = true;
+console.log(JSON.stringify({ auditPath, petBranches: report.pets.length, classified: report.classified.length, views: report.views.length, databaseUnchanged: report.databaseUnchanged }));

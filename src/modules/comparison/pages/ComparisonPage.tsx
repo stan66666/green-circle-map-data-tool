@@ -1,3 +1,6 @@
+import { ModuleHeader } from '@/shared/components/ThemePresentation.js';
+import { ReviewTable, SupplementReview } from '@/shared/components/ThemePresentation.js';
+import { PolishSelect } from '@/shared/components/PolishSelect.js';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { formatGameDataText } from '../../../shared/utils/game-data-text.js';
 import {
@@ -534,13 +537,13 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
                 </header>
                 <div>
                   {group.changes.map((change) => (
-                    <div className="common-fact-supplement-row" data-change-tone={change.certainty === 'uncertain' ? 'uncertain' : change.kind === 'modified' ? 'neutral' : change.kind} key={change.id}>
+                    <SupplementReview className="common-fact-supplement-row" data-change-tone={change.assessment === 'data_supplement' ? 'supplement' : change.assessment === 'needs_review' || change.certainty === 'uncertain' ? 'uncertain' : change.kind === 'modified' ? 'neutral' : change.kind} key={change.id}>
                       <span>{change.subjectName}</span>
                       <strong>
                         {change.field}
-                        {change.assessment === 'data_supplement' ? <em>资料补充</em> : change.certainty === 'uncertain' && <em>待核对</em>}
+                        {change.assessment === 'data_supplement' ? <em>资料补充</em> : (change.assessment === 'needs_review' || change.certainty === 'uncertain') && <em>待核对</em>}
                       </strong>
-                      <p>
+                      <div className="common-fact-values">
                         <div className="comparison-old-value"><ReadableComparisonValue value={change.oldValue} /></div>
                         <ArrowLeftRight size={14} aria-hidden="true" />
                         <NewComparisonValue change={{
@@ -548,8 +551,7 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
                           kind: change.certainty === 'uncertain' ? 'uncertain' : change.kind,
                           direction: 'neutral',
                         }} />
-                      </p>
-                    </div>
+                      </div></SupplementReview>
                   ))}
                 </div>
               </article>
@@ -790,12 +792,12 @@ export function ComparisonPage() {
 
   return (
     <section className="page comparison-page">
-      <header className="page-header">
+      <ModuleHeader chapter="变化审阅 / 修订卷宗" className="page-header">
         <div>
           <p className="page-kicker">地图版本变化</p>
           <h1>地图数据对比</h1>
         </div>
-      </header>
+      </ModuleHeader>
 
       {state.error && (
         <div className="page-error" role="alert">
@@ -822,7 +824,7 @@ export function ComparisonPage() {
       <section className="comparison-controls" aria-busy={state.loading}>
         <div className="comparison-map-field">
           <label htmlFor="baseline-map">旧地图</label>
-          <select
+          <PolishSelect
             id="baseline-map"
             title={baseline ? buildMapDisplayLabel(baseline) : undefined}
             aria-describedby={baseline ? 'baseline-map-meta' : undefined}
@@ -836,7 +838,7 @@ export function ComparisonPage() {
                 {compactMapLabel(map)}
               </option>
             ))}
-          </select>
+          </PolishSelect>
           <span className={`parse-status parse-status-${baseline?.status ?? 'empty'}`}>
             {statusText(baseline)}{baseline?.isArchived ? ' · 历史保留' : ''}
           </span>
@@ -858,7 +860,7 @@ export function ComparisonPage() {
 
         <div className="comparison-map-field">
           <label htmlFor="current-map">新地图</label>
-          <select
+          <PolishSelect
             id="current-map"
             title={current ? buildMapDisplayLabel(current) : undefined}
             aria-describedby={current ? 'current-map-meta' : undefined}
@@ -872,7 +874,7 @@ export function ComparisonPage() {
                 {compactMapLabel(map)}
               </option>
             ))}
-          </select>
+          </PolishSelect>
           <span className={`parse-status parse-status-${current?.status ?? 'empty'}`}>
             {statusText(current)}{current?.isArchived ? ' · 历史保留' : ''}
           </span>
@@ -996,6 +998,7 @@ export function ComparisonPage() {
                     type="button"
                     key={scope}
                     className={navigationScope === scope ? 'is-active' : ''}
+                    data-filter-tone={scope}
                     aria-pressed={navigationScope === scope}
                     aria-label={`${accessibleLabel}，共${count}项`}
                     disabled={count === 0 && scope !== 'all'}
@@ -1136,7 +1139,7 @@ export function ComparisonPage() {
                   <p className="tower-unchanged">本版本未发现变化</p>
                 ) : (
                   <div className="comparison-table-wrap">
-                    <table className="comparison-table">
+                    <ReviewTable className="comparison-table">
                       <thead>
                         <tr>
                           <th>技能</th>
@@ -1170,7 +1173,7 @@ export function ComparisonPage() {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </ReviewTable>
                   </div>
                 )}
               </article>
@@ -1274,7 +1277,7 @@ export function ComparisonPage() {
                       <p className="tower-unchanged">本版本未发现变化</p>
                     ) : (
                       <div className="comparison-table-wrap">
-                        <table className="comparison-table classified-comparison-table">
+                        <ReviewTable className="comparison-table classified-comparison-table">
                           <thead>
                             <tr>
                               <th>项目</th>
@@ -1295,7 +1298,7 @@ export function ComparisonPage() {
                               </tr>
                             ))}
                           </tbody>
-                        </table>
+                        </ReviewTable>
                       </div>
                     )}
                   </article>
@@ -1371,7 +1374,7 @@ export function ComparisonPage() {
                       <p className="tower-unchanged">生命、护甲和攻击力均未发现变化</p>
                     ) : (
                       <div className="comparison-table-wrap">
-                        <table className="comparison-table monster-comparison-table">
+                        <ReviewTable className="comparison-table monster-comparison-table">
                           <thead>
                             <tr>
                               <th>变化内容</th>
@@ -1390,7 +1393,7 @@ export function ComparisonPage() {
                               </tr>
                             ))}
                           </tbody>
-                        </table>
+                        </ReviewTable>
                       </div>
                     )}
                   </article>

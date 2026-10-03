@@ -15,7 +15,24 @@
 .app-shell:is([data-motion='reduced'], [data-motion='off']) *::before,
 .app-shell:is([data-motion='reduced'], [data-motion='off']) *::after,
 html:has(.app-shell:is([data-motion='reduced'], [data-motion='off'])) .dialog-panel,
-html:has(.app-shell:is([data-motion='reduced'], [data-motion='off'])) .dialog-panel * {
+html:has(.app-shell:is([data-motion='reduced'], [data-motion='off'])) .dialog-panel *,
+html[data-motion='reduced'] body *,
+html[data-motion='reduced'] body *::before,
+html[data-motion='reduced'] body *::after,
+html[data-motion='off'] body *,
+html[data-motion='off'] body *::before,
+html[data-motion='off'] body *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Match the consolidated theme's explicit states, including important rules.
+   Low-specificity universal overrides alone cannot stop theme keyframes. */
+html[data-theme]:is([data-motion='reduced'], [data-motion='off']) body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel),
+html[data-theme]:is([data-motion='reduced'], [data-motion='off']) body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) *,
+html[data-theme]:is([data-motion='reduced'], [data-motion='off']) body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) *::before,
+html[data-theme]:is([data-motion='reduced'], [data-motion='off']) body :is(.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel) *::after {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
@@ -23,6 +40,14 @@ html:has(.app-shell:is([data-motion='reduced'], [data-motion='off'])) .dialog-pa
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  html[data-theme] body :is(.app-shell.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel.dialog-panel),
+  html[data-theme] body :is(.app-shell.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel.dialog-panel) *,
+  html[data-theme] body :is(.app-shell.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel.dialog-panel) *::before,
+  html[data-theme] body :is(.app-shell.app-shell.app-shell.app-shell, .dialog-panel.dialog-panel.dialog-panel.dialog-panel) *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
