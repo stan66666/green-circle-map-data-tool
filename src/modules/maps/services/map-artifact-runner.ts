@@ -31,6 +31,10 @@ interface PythonMapArtifactRunnerDependencies {
 
 const execFileAsync = promisify(execFile);
 
+function parserPath(value: string, scriptPath?: string): string {
+  return !scriptPath && process.platform === 'win32' ? path.toNamespacedPath(value) : value;
+}
+
 async function defaultRunProcess(
   command: string,
   args: string[],
@@ -85,7 +89,8 @@ export class PythonMapArtifactRunner implements MapArtifactRunner {
     await ensureRootReceipt(input.outputDirectory, input.mapPath, input.expectedSha256);
     const context = await beginProcess(input.outputDirectory);
     const args = [...(this.dependencies.scriptPath ? [this.dependencies.scriptPath] : []),
-      '--map-path', input.mapPath, '--output-directory', input.outputDirectory,
+      '--map-path', parserPath(input.mapPath, this.dependencies.scriptPath),
+      '--output-directory', parserPath(input.outputDirectory, this.dependencies.scriptPath),
       '--expected-sha256', input.expectedSha256, '--map-id', input.mapId, '--coverage-only'];
     try {
       const output = await this.runProcess(this.dependencies.pythonExecutable, args, {
@@ -103,9 +108,9 @@ export class PythonMapArtifactRunner implements MapArtifactRunner {
     const args = [
       ...(this.dependencies.scriptPath ? [this.dependencies.scriptPath] : []),
       '--map-path',
-      input.mapPath,
+      parserPath(input.mapPath, this.dependencies.scriptPath),
       '--output-directory',
-      input.outputDirectory,
+      parserPath(input.outputDirectory, this.dependencies.scriptPath),
       '--expected-sha256',
       input.expectedSha256,
       '--map-id',

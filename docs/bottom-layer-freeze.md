@@ -61,10 +61,12 @@ Python 531/531 PASS，0 FAIL / ERROR / SKIP；TypeScript 549/549 PASS，0 FAIL /
 
 分享基座的人类可读 pipeline 摘要脱敏本机路径；原始事实与不可变证据账本不改写。
 
-发布门禁与本冻结范围一致：Known-Good 726 必须通过；已提取工件 coverage 必须完整、coverage regression/unresolved artifacts/unassigned domains 必须为 0。原地图覆盖仍为 false，Unknown 与 review issues 保留，禁止为发布把它们改为完整覆盖。
+发布门禁与本冻结范围一致：Known-Good 726 必须通过；已提取工件 coverage 必须完整，unresolved artifacts/unassigned domains 和真实 source/member failure 必须为 0，36 个合法空成员必须保留。不同地图之间的知识状态退化保留为 unknown；同一源图/快照的 Parser 或采集退化仍拒绝。原地图覆盖仍为 false，Unknown 与 review issues 保留，禁止为发布把它们改为完整覆盖。
 
 ## 本次最小功能解冻与重新冻结
 
 成品实测发现：有当前 Snapshot Identity 的内置基座按隐私要求剥离原图后，比较入口读取“内置数据基座”原图占位字段而发生 ENOENT，正式功能不可用。按本文件允许的可复现 Bug 条款，只修正 Comparison 原图核对入口：仅 dataRole=baseline、repositoryFilePath=null、filePath=内置数据基座 且快照来源/规则身份匹配的基座允许使用已核验工件；记录原图不可用说明，仍不宣称原地图覆盖。普通用户地图原图缺失/篡改继续拒绝，正反向测试通过。
 
 该最小修复会改变 adapter 身份，因此重新提取三个隔离样本、重新核验完整 Gold/Worker/cache/reverse/backup；没有给旧快照改身份标签。新增一项回归，正式 TypeScript 数量从 548 增至 549。原底层恢复点和旧身份验收轨迹继续保留。功能修复验收通过后按相同边界重新冻结，UI 阶段仍禁止顺手修改底层。
+
+冻结解析器实际解析在深层 Windows 工件目录发生长路径失败。仅修正 MapArtifactRunner 的冻结进程参数：Windows 使用扩展路径，源码 Python 模式保留原调用。普通解析和 coverage-only 均覆盖；真实冻结解析、比较、备份恢复与正式全量回归再次通过。解析算法/规则、Snapshot 身份及已通过的当前 Gold 保持不变。

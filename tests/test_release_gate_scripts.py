@@ -139,6 +139,9 @@ try {
             "summary.unresolvedArtifacts !== 0",
             "summary.legacySemanticChanges !== 726",
             "originalMapCoverageComplete: commonFacts.coverageComplete",
+            "sourceFailures !== 0 || legalEmptyMembers !== 36",
+            "event.gameplayDirection !== 'unknown'",
+            "parsedSourceReceipts",
         ):
             self.assertIn(required, script)
         self.assertNotIn("|| !commonFacts.coverageComplete", script)

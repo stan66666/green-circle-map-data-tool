@@ -1,6 +1,7 @@
 vi.mock('../coverage-ledger-service.js', () => ({ensureRootReceipt: vi.fn(), beginProcess: vi.fn(async () => ({})), finishProcess: vi.fn()}));
 import type { MapArtifactManifest } from '@/modules/comparison/types/map-artifact.js';
 import { PythonMapArtifactRunner } from '../map-artifact-runner.js';
+import path from 'node:path';
 
 const manifest: MapArtifactManifest = {
   schemaVersion: 1,
@@ -17,7 +18,7 @@ const manifest: MapArtifactManifest = {
 
 describe('固定 Python 地图解析入口', () => {
   it('使用固定脚本和参数数组执行且不启用 shell', async () => {
-    const runProcess = vi.fn(async () => ({
+    const runProcess = vi.fn(async (_command: string, _args: string[], _options: unknown) => ({
       stdout: JSON.stringify({ cache_hit: false, manifest }),
       stderr: '',
     }));
@@ -61,6 +62,17 @@ describe('固定 Python 地图解析入口', () => {
       ],
       expect.objectContaining({ shell: false, windowsHide: true }),
     );
+    const frozenRunner = new PythonMapArtifactRunner({ pythonExecutable: 'C:\\app\\parser.exe', runProcess });
+    const deepOutput = 'C:\\data' + '\\nested'.repeat(50);
+    const frozenInput = { mapId: 'map-1', mapVersion: 'V8.8.2', mapPath: 'C:\\maps\\new map.w3x',
+      outputDirectory: deepOutput, expectedSha256: 'a'.repeat(64), parserVersion: 'parser-1', profileSchemaVersion: 2, force: true };
+    await frozenRunner.run(frozenInput);
+    expect(runProcess.mock.lastCall?.[1]).toEqual(expect.arrayContaining([
+      '--map-path', path.toNamespacedPath(frozenInput.mapPath), '--output-directory', path.toNamespacedPath(deepOutput),
+    ]));
+    const coverageProcess = vi.fn(async (_command: string, _args: string[], _options: unknown) => ({ stdout: JSON.stringify({ coverage_only: true }), stderr: '' }));
+    await new PythonMapArtifactRunner({ pythonExecutable: 'C:\\app\\parser.exe', runProcess: coverageProcess }).ensureCoverage(frozenInput);
+    expect(coverageProcess.mock.lastCall?.[1]).toEqual(expect.arrayContaining(['--output-directory', path.toNamespacedPath(deepOutput)]));
   });
 
   it('拒绝没有合法清单的进程输出', async () => {

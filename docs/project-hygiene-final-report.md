@@ -32,7 +32,7 @@
 
 | 项目 | 前 | 后 |
 |---|---:|---:|
-| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34081923 |
+| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34084905 |
 | scripts 文件 | 75 | 77 |
 | UI 资源/CSS | 221 | 221 |
 | production / development dependencies | 5 / 19 | 5 / 19 |
@@ -53,6 +53,10 @@ Known-Good 726、54/9/2/26、Fresh confirmed gameplay 0、21 reviews、36 read_o
 
 成品基座重解析会由 Parser 自动保存原图副本。发布收尾在身份验证后剥离该专用临时 source 目录，ZIP 门禁继续要求没有 W3X/W3M；失败收据保留。
 
-成品门禁的旧“全地图完整覆盖”要求与已冻结的 Unknown 边界不相容。核对 Known-Good 726 后，发布验证改为严格要求已提取工件覆盖完整、覆盖回退 0、未解释工件 0、领域未归属 0；原地图 coverageComplete=false 和所有 review issues 原样记录。没有放宽底层或宣称全地图覆盖。
+成品门禁的旧“全地图完整覆盖”要求与已冻结的 Unknown 边界不相容。核对 Known-Good 726 后，发布验证改为严格要求已提取工件覆盖完整、真实来源失败 0、36 合法空成员、未解释工件 0、领域未归属 0；原地图 coverageComplete=false 和所有 review issues 原样记录。没有放宽底层或宣称全地图覆盖。
 
 稳定成品添加/比较验收暴露内置无原图基座的可复现 ENOENT。按冻结文档的功能 Bug 条款做最小 Comparison 修复，原图 SHA 核对仅对合法内置基座使用快照证明，普通用户地图仍严格核对实际原图。当前 adapter 身份更新，三个隔离样本重新提取并按当前身份完整回归，旧快照和失败收据保留。新增 1 项正反向/缺失/篡改功能回归，TypeScript 549 项；测试没有删除或 skip。
+
+不同版本之间的已知到缺失等知识状态退化属于 unknown 比较输出，发布脚本原样记录并检查其 gameplayDirection=unknown；不把它们当成来源读取失败，也不为了通过门禁删除。实际 source_inventory 逐侧确认 member failure=0、read_ok_empty=36；同源缓存和完整比较证据继续约束真正 Parser/采集退化。
+
+冻结 Parser 进程遇到深层 Windows 路径限制，仅修正调用参数的扩展路径处理，正式源码模式和系统设置保持原状。已有调用测试扩展覆盖普通/coverage-only 冻结模式，测试总数仍为 549；真实成品解析、比较、备份恢复再次通过，失败日志保留。当前规则身份不变，因此复用已匹配的完整 Gold/Worker/cache/reverse/Snapshot 证据。

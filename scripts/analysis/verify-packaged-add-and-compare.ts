@@ -19,6 +19,21 @@ import { MapService } from '../../src/modules/maps/services/map-service.js';
 import { MapTowerCatalogSyncService } from '../../src/modules/maps/services/map-tower-catalog-sync-service.js';
 import { synchronizePackagedBaseline } from '../../src/modules/maps/services/packaged-map-role-service.js';
 
+async function verifySourceInventory(map: { dataDirectory: string }): Promise<Record<string, number>> {
+  const coverage = path.join(map.dataDirectory, 'artifacts', 'coverage');
+  const pointer = JSON.parse(await readFile(path.join(coverage, 'manifest.json'), 'utf8')) as { coverageRunId: string };
+  if (!/^[a-zA-Z0-9_.-]+$/u.test(pointer.coverageRunId) || ['.', '..'].includes(pointer.coverageRunId)) {
+    throw new Error('解析来源收据路径无效');
+  }
+  const inventory = JSON.parse(await readFile(path.join(coverage, 'runs', pointer.coverageRunId, 'source_inventory.json'), 'utf8')) as { members: Array<{ readStatus: string }> };
+  const members = inventory.members;
+  if (!Array.isArray(members) || members.length === 0) throw new Error('解析来源清单缺失');
+  const sourceFailures = members.filter(m => m.readStatus === 'read_failed').length;
+  const legalEmptyMembers = members.filter(m => m.readStatus === 'read_ok_empty').length;
+  if (sourceFailures !== 0 || legalEmptyMembers !== 36) throw new Error('真实来源失败或合法空成员收据不符合验收');
+  return { members: members.length, sourceFailures, legalEmptyMembers };
+}
+
 async function verifyKnownGoodComparison(
   projectRoot: string,
   parserVersion: string,
@@ -260,6 +275,7 @@ async function main(): Promise<void> {
       });
       const commonFacts = report.commonFactComparison;
       const commonDomains = report.commonFactDomainCoverage;
+      const parsedSourceReceipts = await Promise.all([baseline, added].map(verifySourceInventory));
       const unexplainedArtifacts = commonFacts?.artifacts.filter(
         (artifact) => artifact.kind !== 'unchanged' && artifact.semanticChangeCount === 0,
       ) ?? [];
@@ -267,7 +283,7 @@ async function main(): Promise<void> {
         !commonFacts
         || commonFacts.availability !== 'complete'
         || !commonFacts.knownCoverage?.runtimeArtifactCoverageComplete
-        || commonFacts.knownCoverage.coverageRegressions !== 0
+        || commonFacts.knowledgeEvents?.some(event => event.gameplayDirection !== 'unknown')
         || commonFacts.summary.unresolvedArtifacts !== 0
         || !commonDomains
         || commonDomains.availability !== 'complete'
@@ -364,6 +380,7 @@ async function main(): Promise<void> {
         knownCoverage: commonFacts.knownCoverage,
         originalMapCoverageComplete: commonFacts.coverageComplete,
         reviewIssues: commonFacts.issues,
+        parsedSourceReceipts,
         commonFactDomainSummary: commonDomains.summary,
         freshParsedMapUnexplainedArtifactCount: unexplainedArtifacts.length,
         knownGoodComparison,
