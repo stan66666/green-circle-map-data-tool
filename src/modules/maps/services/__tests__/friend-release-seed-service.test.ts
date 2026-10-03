@@ -52,6 +52,7 @@ describe('friend release seed', () => {
       await writeFile(externalOldMap, 'old-map', 'utf8');
       const database = new DatabaseSync(databasePath);
       database.exec('PRAGMA foreign_keys = ON;');
+      database.exec('PRAGMA secure_delete = OFF;');
       runMigrations(database);
       const repository = new MapRepository(database);
       repository.createNewSeries({
@@ -115,6 +116,9 @@ describe('friend release seed', () => {
       expect(verify.prepare('SELECT COUNT(*) AS count FROM app_settings').get())
         .toEqual({ count: 0 });
       verify.close();
+      const databaseBytes = await readFile(databasePath);
+      expect(databaseBytes.includes(Buffer.from('C:\\private\\'))).toBe(false);
+      expect(databaseBytes.includes(Buffer.from(externalOldMap))).toBe(false);
       const manifest = JSON.parse(
         await readFile(path.join(seedRoot, 'bundled-maps.json'), 'utf8'),
       ) as { baselineMapId: string; bundledMapIds: string[] };

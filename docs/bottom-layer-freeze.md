@@ -22,7 +22,7 @@
 |---|---|
 | identitySchemaVersion | `1` |
 | parserVersion | `52` |
-| parserBuildSha256 | `c91350275ab64a69e9e646655a192a2b4a3927a52d2fc9069b6cdb823e7f26d3` |
+| parserBuildSha256 | `6061ddb6a276ce9cbffb19ca972968d6e9167906af8ed369e2dc030151c1582f` |
 | parserConfigVersion | `4` |
 | configSha256 | `0d98ac9901244743fa033693bbb870e45aef717eda5630afbd4f43cf972495d3` |
 | factSchemaVersion | `1` |
@@ -72,3 +72,7 @@ Python 531/531 PASS，0 FAIL / ERROR / SKIP；TypeScript 549/549 PASS，0 FAIL /
 冻结解析器实际解析在深层 Windows 工件目录发生长路径失败。仅修正 MapArtifactRunner 的冻结进程参数：Windows 使用扩展路径，源码 Python 模式保留原调用。普通解析和 coverage-only 均覆盖；真实冻结解析、比较、备份恢复与正式全量回归再次通过。解析算法/规则、Snapshot 身份及已通过的当前 Gold 保持不变。
 
 最终成品验收的基座来源清单检查使用重定位后的隔离目录，修正验收脚本的旧路径引用。底层实现与规则身份保持不变，完整 Python 531/531、TypeScript 549/549 与构建再次通过。
+
+分享数据库副本虽然已匿名化并删除个人历史，SQLite 未使用页面仍保留旧路径。修复仅对发布副本执行 VACUUM 后再截断 WAL；已有回归关闭 secure_delete 并检查整个 DB 文件字节，修复前 FAIL、修复后 PASS。正式 DB 与正式地图不改写，底层规则身份不受该发布副本处理影响。
+
+最终发布工具按标准文件 URI 编码只读数据库路径，兼容 Windows 扩展路径。工具目录计入 Parser 内容摘要，按新摘要重新生成三个隔离样本并重验 Gold/Worker/cache/reverse/backup，旧快照与收据保留。Parser 运行源码和比较逻辑未改，完整 Python 531/531、TypeScript 549/549 与构建再次通过；按同样的最小功能解冻边界重新冻结。

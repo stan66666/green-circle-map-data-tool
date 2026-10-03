@@ -92,7 +92,12 @@ def validate_directory(root: Path) -> dict[str, Any]:
         if artifact_manifest.get("status") != "ready":
             failures.append(f"数据基座不是 ready：{artifact_manifest.get('status')}")
 
-    connection = sqlite3.connect(f"file:{database_path.as_posix()}?mode=ro", uri=True)
+    database_uri_path = str(database_path)
+    if database_uri_path.startswith("\\\\?\\UNC\\"):
+        database_uri_path = "\\\\" + database_uri_path[8:]
+    elif database_uri_path.startswith("\\\\?\\"):
+        database_uri_path = database_uri_path[4:]
+    connection = sqlite3.connect(Path(database_uri_path).as_uri() + "?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
     try:
         integrity = str(connection.execute("PRAGMA integrity_check").fetchone()[0])

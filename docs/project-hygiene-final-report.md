@@ -32,7 +32,7 @@
 
 | 项目 | 前 | 后 |
 |---|---:|---:|
-| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34084948 |
+| 源码/测试/配置/资源逻辑字节（不含 docs） | 34074796 | 34085718 |
 | scripts 文件 | 75 | 77 |
 | UI 资源/CSS | 221 | 221 |
 | production / development dependencies | 5 / 19 | 5 / 19 |
@@ -53,7 +53,7 @@ Known-Good 726、54/9/2/26、Fresh confirmed gameplay 0、21 reviews、36 read_o
 
 成品基座重解析会由 Parser 自动保存原图副本。发布收尾在身份验证后剥离该专用临时 source 目录，ZIP 门禁继续要求没有 W3X/W3M；失败收据保留。
 
-成品门禁的旧“全地图完整覆盖”要求与已冻结的 Unknown 边界不相容。核对 Known-Good 726 后，发布验证改为严格要求已提取工件覆盖完整、真实来源失败 0、36 合法空成员、未解释工件 0、领域未归属 0；原地图 coverageComplete=false 和所有 review issues 原样记录。没有放宽底层或宣称全地图覆盖。
+成品门禁的旧“全地图完整覆盖”要求与已冻结的 Unknown 边界不相容。核对 Known-Good 726 后，发布验证改为严格要求已提取工件覆盖完整、真实来源失败 0、36 合法空成员、unresolvedArtifacts=0（语义未确认工件仍保留 Unknown）、领域未归属 0；原地图 coverageComplete=false 和所有 review issues 原样记录。没有放宽底层或宣称全地图覆盖。
 
 稳定成品添加/比较验收暴露内置无原图基座的可复现 ENOENT。按冻结文档的功能 Bug 条款做最小 Comparison 修复，原图 SHA 核对仅对合法内置基座使用快照证明，普通用户地图仍严格核对实际原图。当前 adapter 身份更新，三个隔离样本重新提取并按当前身份完整回归，旧快照和失败收据保留。新增 1 项正反向/缺失/篡改功能回归，TypeScript 549 项；测试没有删除或 skip。
 
@@ -62,3 +62,7 @@ Known-Good 726、54/9/2/26、Fresh confirmed gameplay 0、21 reviews、36 read_o
 冻结 Parser 进程遇到深层 Windows 路径限制，仅修正调用参数的扩展路径处理，正式源码模式和系统设置保持原状。已有调用测试扩展覆盖普通/coverage-only 冻结模式，测试总数仍为 549；真实成品解析、比较、备份恢复再次通过，失败日志保留。当前规则身份不变，因此复用已匹配的完整 Gold/Worker/cache/reverse/Snapshot 证据。
 
 成品验收脚本在基座目录重定位后仍使用旧仓库对象读取来源清单，造成 ENOENT；仅修正验收脚本，使用已重定位的隔离目录。实际冻结解析成功，原失败日志保留；完整 Python 531/531、TypeScript 549/549 与构建再次通过，底层规则身份未变。
+
+分享数据库副本虽然已匿名化并删除个人历史，SQLite 未使用页面仍保留旧路径。修复仅对发布副本执行 VACUUM 后再截断 WAL；已有回归关闭 secure_delete 并检查整个 DB 文件字节，修复前 FAIL、修复后 PASS。正式 DB 与正式地图不改写，底层规则身份不受该发布副本处理影响。
+
+成品功能门禁已通过后，目录检查的 SQLite URI 拼接与 Windows 扩展路径冲突；仅修正发布验收工具的只读 URI 编码，并扩展已有测试覆盖空格、中文、井号和扩展路径。工具目录计入 Parser 内容摘要，因此按新身份重新提取三个隔离样本并重验完整 Gold/Worker/cache/reverse/backup；没有重写旧快照身份，28 份 Parser 运行源码及比较逻辑不变，原收据保留，完整回归再次通过。

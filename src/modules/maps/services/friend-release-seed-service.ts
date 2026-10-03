@@ -203,6 +203,7 @@ export async function prepareFriendReleaseSeed(
     if (integrity.integrity_check !== 'ok') {
       throw new Error('朋友版基座数据库完整性检查失败');
     }
+    database.exec('VACUUM;');
     database.exec('PRAGMA wal_checkpoint(TRUNCATE);');
     database.close();
 

@@ -78,9 +78,12 @@ class FriendReleasePackageVerifierTests(unittest.TestCase):
 
     def test_clean_single_baseline_package_passes(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-            package = self.build_package(Path(temp_dir))
+            package = self.build_package(Path(temp_dir) / "含 空格 # 验收")
             result = VERIFY.validate_directory(package)
             self.assertTrue(result["passed"], result["failures"])
+            if sys.platform == "win32":
+                result = VERIFY.validate_directory(Path("\\\\?\\" + str(package)))
+                self.assertTrue(result["passed"], result["failures"])
 
     def test_original_map_file_is_blocked(self):
         with tempfile.TemporaryDirectory() as temp_dir:
