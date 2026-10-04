@@ -636,7 +636,7 @@ describe('纯中文塔版本差异', () => {
     expect(report.towers[0]?.changes.every(change => change.kind === 'uncertain')).toBe(true);
   });
 
-  it('相同展示文本仍保留不同稳定字段身份', () => {
+  it('相同语义聚合一次并保留两条原字段证据', () => {
     const towerProfile = tower('h001', '测试塔');
     const oldActual = actualTower('h001', '测试塔');
     oldActual.skills = [{
@@ -665,7 +665,8 @@ describe('纯中文塔版本差异', () => {
       evidence([newActual]),
     );
 
-    expect(report.towers[0].changes).toEqual(expect.arrayContaining([
+    const evidenceRows = [...report.towers[0].changes, ...report.towers[0].semanticProjections ?? []];
+    expect(evidenceRows).toEqual(expect.arrayContaining([
       expect.objectContaining({
         skillName: '测试技能',
         field: '实际效果',
@@ -679,10 +680,11 @@ describe('纯中文塔版本差异', () => {
         newValue: '造成120点伤害',
       }),
     ]));
-    expect(report.towers[0].changes).toHaveLength(2);
+    expect(report.towers[0].changes).toHaveLength(1);
+    expect(report.towers[0].rawCandidateCount).toBe(2);
     expect(new Set(report.towers[0].changes.map(change => change.identity?.mechanicId)).size).toBe(1);
     expect(JSON.parse(JSON.stringify(report.towers[0].changes))).toEqual(report.towers[0].changes);
-    expect(report.towers[0].changes.map((change) => change.identity?.fieldId).sort()).toEqual([
+    expect(evidenceRows.map((change) => change.identity?.fieldId).sort()).toEqual([
       'description',
       'effect',
     ]);

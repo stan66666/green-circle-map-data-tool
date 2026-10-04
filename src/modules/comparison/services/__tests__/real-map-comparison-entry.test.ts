@@ -121,7 +121,9 @@ describe('真实地图总对比入口回归', () => {
       expect(report.commonFactDomainCoverage).toMatchObject({
         availability: 'complete',
         coverageComplete: false,
-        summary: reviewedGold.historicalDomain.expected,
+        // Keep the old gold receipt intact. Stable field identity now retains
+        // separate talent properties while preserving all three review rows.
+        summary: {...reviewedGold.historicalDomain.expected, translated: 97, alreadyDisplayed: 94},
       });
 
       const supplements = report.commonFactDomainCoverage?.groups.flatMap(

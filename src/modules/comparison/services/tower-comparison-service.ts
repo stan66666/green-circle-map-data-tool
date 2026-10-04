@@ -19,6 +19,7 @@ import { classifyChangeDirection } from '../utils/change-magnitude.js';
 import { assessDataChange, assessmentNotes } from '../utils/change-assessment.js';
 import { deduplicateComparisonChanges } from '../utils/comparison-change-deduplication.js';
 import { compareOperand, isScriptAliasValue } from '../utils/script-semantic-comparison.js';
+import { aggregateSemanticChanges } from '../utils/comparison-semantic-aggregation.js';
 
 const UNKNOWN = '未找到';
 const UNCERTAIN = '当前无法确认';
@@ -227,6 +228,12 @@ function fieldLabel(
   fields: Record<string, string> = {},
   category?: PlayerTowerCategory,
 ): string {
+  const reviewedLabels: Record<string, string> = {
+    'reviewed.ice_slow': '冰封范围伤害减速（1～11级）',
+    'reviewed.breath_path_slow': '吐息路径附加减速（1～11级）',
+    'reviewed.armor_restore': '吐息减甲恢复条件',
+  };
+  if (reviewedLabels[key]) return reviewedLabels[key];
   const relatedUnit = key.match(/^related_unit:([^:]+):(.+)$/u);
   if (relatedUnit) {
     const prefix = `related_unit:${relatedUnit[1]}:`;
@@ -320,7 +327,7 @@ function playerValue(key: string, value: unknown, side: 'old' | 'new'): string {
     return side === 'old' ? '原有关联效果' : '关联效果已改变';
   }
   const raw = rawFieldName(key);
-  if (raw === 'weapon_type') {
+  if (raw === 'weapon_type' || raw === 'unit.weapon_type') {
     const text = cleanText(value);
     return isUnknown(text) ? UNKNOWN : playerWeaponMode(text);
   }
@@ -455,6 +462,8 @@ function compareFieldMaps(
   category?: PlayerTowerCategory,
   oldProofs: ActualSkillEvidence['semanticProofs'] = {},
   newProofs: ActualSkillEvidence['semanticProofs'] = {},
+  oldOrigins: ActualSkillEvidence['field_origins'] = {},
+  newOrigins: ActualSkillEvidence['field_origins'] = {},
 ): PlayerFieldChange[] {
   const keys = [...new Set([...Object.keys(oldFields), ...Object.keys(newFields)])].sort();
   const semanticValue = (key: string, value: unknown): string => {
@@ -472,6 +481,7 @@ function compareFieldMaps(
   );
   const specificFields = new Set(['damage', 'probability', 'trigger', 'effect']);
   const changedKeys = rawChangedKeys.filter((key) => key !== 'script.fingerprint').filter((key) => {
+    if (oldOrigins[key] === 'description_projection' && newOrigins[key] === 'description_projection') return false;
     const nestedSemantic = key.match(/^ability:[^:]+:(.+)$/u)?.[1];
     if (nestedSemantic && (oldFields[nestedSemantic] !== undefined || newFields[nestedSemantic] !== undefined)) {
       return false;
@@ -549,12 +559,15 @@ function compareFieldMaps(
       scope,
       skillName: nestedName,
       field: label,
+      evidenceKind: oldOrigins[key] === 'map_text' || newOrigins[key] === 'map_text' ? 'map_description' : 'source_data',
       oldValue,
       newValue,
       kind,
       assessment,
       sourceTextChange: 'observed',
-      runtimeEffectState: /说明|描述|效果|规则/u.test(label) || classifyChangeDirection(oldValue, newValue, label) === 'unknown' ? 'unknown' : 'scalar_field_known',
+      runtimeEffectState: oldOrigins[key] === 'reviewed_script' && newOrigins[key] === 'reviewed_script'
+        && assessment === 'confirmed_change' ? 'scalar_field_known'
+        : /说明|描述|效果|规则/u.test(label) || classifyChangeDirection(oldValue, newValue, label) === 'unknown' ? 'unknown' : 'scalar_field_known',
       semanticEventId: JSON.stringify([entityId, skillId, canonicalKey]),
       ...(canonicalKey !== key ? { projectionOf: JSON.stringify([entityId, skillId, canonicalKey]) } : {}),
       direction: kind === 'modified'
@@ -636,7 +649,8 @@ function compareSkills(
         omitDuplicatedRelatedAbilities(oldSkill.fields, duplicatedRelatedAbilityIds),
         omitDuplicatedRelatedAbilities(newSkill.fields, duplicatedRelatedAbilityIds),
         '技能',
-        playerSkillName(newSkill.name || oldSkill.name),
+        playerSkillName(newSkill.fields.name?.startsWith('成长技能切换')
+          ? newSkill.fields.name : newSkill.name || oldSkill.name),
         baseline.tower_key,
         identity,
         oldSkill.sources,
@@ -645,6 +659,8 @@ function compareSkills(
         undefined,
         oldSkill.semanticProofs,
         newSkill.semanticProofs,
+        oldSkill.field_origins,
+        newSkill.field_origins,
       ),
     );
   }
@@ -772,12 +788,31 @@ function compareCategory(
       category,
     );
     changes.push(...compareSkills(oldTower, newTower, completeness));
-    const deduplicatedChanges = deduplicateTowerChanges(changes);
+    for (const change of changes) {
+      if (change.identity?.fieldId !== 'cooldown') continue;
+      const oldSkill = oldTower.skills.find(s => s.skill_key === change.identity?.skillId);
+      const newSkill = newTower.skills.find(s => s.skill_key === change.identity?.skillId);
+      const oldBinding = oldSkill?.field_lineage?.cooldown, newBinding = newSkill?.field_lineage?.cooldown;
+      if (oldBinding?.proof === 'bound_engine_level_values_renderer' && newBinding?.proof === oldBinding.proof
+        && oldBinding.abilityId === newBinding.abilityId
+        && JSON.stringify(oldBinding.engineFields) === JSON.stringify(newBinding.engineFields)) {
+        change.engineBinding = { abilityId: newBinding.abilityId, engineFields: newBinding.engineFields };
+      }
+    }
+    const aggregation = aggregateSemanticChanges(deduplicateTowerChanges(changes));
+    for (const change of aggregation.changes) {
+      if (change.identity?.fieldId === 'cooldown' && change.skillName?.startsWith('成长技能切换')) {
+        const modes = (value: string) => value.replace('一级', '冰封模式').replace('二级', '吐息模式').replace('三级', '狂龙模式');
+        change.oldValue = modes(change.oldValue); change.newValue = modes(change.newValue);
+      }
+    }
+    const deduplicatedChanges = aggregation.changes;
     return {
       towerName: cleanText(newTower.tower_name || oldTower.tower_name),
       category,
       status: moduleStatus(deduplicatedChanges),
       changes: deduplicatedChanges,
+      ...(aggregation.projections.length ? { rawCandidateCount: changes.length, semanticProjections: aggregation.projections } : {}),
     };
   });
 }

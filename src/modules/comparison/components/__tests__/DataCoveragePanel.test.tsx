@@ -11,7 +11,7 @@ describe('unknown audit presentation is independent of facts and gameplay totals
       summary:{total:3,gameplayChanges:0,byType:{unknown_mechanic_change:1,unknown_mechanic_added:0,unknown_observation_removed:0,coverage_regression:0,
         knowledge_gain:0,source_unavailable:0,identity_ambiguous:0,technical_change:1,provenance_change:1}},comparisonGaps:[],issues:[]} as DataCoverageComparisonReport;
     const before=JSON.stringify(report);render(<DataCoveragePanel report={report}/>);
-    expect(screen.getByText('未知内容变化')).toBeInTheDocument();expect(screen.queryByText('局部变量更名')).not.toBeInTheDocument();
+    expect(screen.queryByText('未知内容变化')).not.toBeInTheDocument();expect(screen.queryByText('局部变量更名')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button',{name:'查看来源与技术记录'}));expect(screen.getByText('局部变量更名')).toBeInTheDocument();
     expect(screen.getByText('来源位置变化')).toBeInTheDocument();expect(JSON.stringify(report)).toBe(before);
   });

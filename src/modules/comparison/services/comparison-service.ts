@@ -626,6 +626,8 @@ export class ComparisonService {
             skill_key: skill.skill_id,
             name: skill.name,
             fields: skill.comparison_fields,
+            field_origins: skill.field_origins,
+            field_lineage: skill.field_lineage,
             sources: skill.sources,
           })),
         });

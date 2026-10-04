@@ -27,6 +27,7 @@ from import_map_version import parse_w3a_ability_mods
 from skill_mechanisms import build_contract, extract_mechanisms
 from skill_source_decisions import apply_source_decisions
 from mammoth_damage_text import resolve_mammoth_damage
+from reviewed_combat_rules import reviewed_combat_rules
 from verified_tower_damage_text import resolve_verified_tower_damage
 
 EXCLUDED_HERO_TOWER_IDS = {"h02S"}
@@ -3055,6 +3056,9 @@ def extract_script_rule_fields(script_text: str) -> dict[str, dict[str, Any]]:
     for ability_id, resolved in mammoth_resolved.items():
         result.setdefault(ability_id, {})['_resolved_damage'] = resolved['text']
         result[ability_id].setdefault('_source_lines', []).extend(resolved['source_lines'])
+    for ability_id, reviewed in reviewed_combat_rules(script_text).items():
+        result.setdefault(ability_id, {}).update({'_reviewed_fields': reviewed['_reviewed_fields'], '_reviewed_source_lines': reviewed['_source_lines']})
+        result[ability_id].setdefault('_source_lines', []).extend(reviewed['_source_lines'])
     for ability_id, value in resolve_verified_tower_damage(script_text).items():
         bucket = result.setdefault(ability_id, {})
         bucket['_resolved_damage'] = value
@@ -3596,6 +3600,10 @@ def _actual_skill_source_refs(
                 "script_calculation",
                 "",
             )
+        reviewed = (script_rule_fields or {}).get(ability_id, {}).get('_reviewed_fields', {})
+        for field_key in reviewed:
+            for source_line in (script_rule_fields or {}).get(ability_id, {}).get('_reviewed_source_lines', []):
+                add(ability_id, 'war3map.j', source_line, 'reviewed_script_calculation', field_key)
         for related_unit_id in (script_rule_fields or {}).get(ability_id, {}).get(
             "_related_unit_ids", []
         ):
@@ -4412,6 +4420,13 @@ def _actual_tower_evidence(
             for field_key in list(fields):
                 if field_key.startswith('ability:') and field_key.endswith(':damage'):
                     fields[field_key] = resolved_damage
+        # Override only explicitly reviewed fields on this exact script. Keep
+        # descriptions and their raw facts for source review.
+        for key, value in script_rule_fields.get(skill_key, {}).get('_reviewed_fields', {}).items():
+            fields[key] = value
+            for field_key in list(fields):
+                if field_key.startswith('ability:') and field_key.endswith(':' + key):
+                    fields[field_key] = value
         for detail_key, detail in (skill.get("comparison_detail_fields") or {}).items():
             detail_key = str(detail_key).strip()
             detail_value = _actual_value(detail)
@@ -4423,6 +4438,15 @@ def _actual_tower_evidence(
                 "skill_key": skill_key,
                 "name": skill.get("name") or UNKNOWN,
                 "fields": fields,
+                "field_origins": {
+                    key: ('reviewed_script' if key in script_rule_fields.get(skill_key, {}).get('_reviewed_fields', {})
+                          or key == 'damage' and resolved_damage else
+                          'map_text' if key == 'description' or key.endswith(':description') else
+                          'description_projection' if (key == 'effect' or key.endswith(':effect')) and not any(script_rule_fields.get(aid, {}).get('effect') for aid in source_ids) else
+                          'engine_field' if key.startswith('value.') or ':value.' in key else
+                          'unclassified')
+                    for key in fields
+                },
                 "formula_coverage": script_rule_fields.get(skill_key, {}).get('_formula_coverage'),
                 "mechanism_contract": build_contract(source_ids, unit_catalog.get("skill_mechanisms") or {}),
                 "sources": _actual_skill_source_refs(
@@ -4651,7 +4675,7 @@ def _tower_database_module(
         review_notes.extend(_missing_field_review_note(field) for field in missing_fields)
         record = {
             "skill_id": skill_key,
-            "name": profile_skill.get("name") or actual.get("name") or UNKNOWN,
+            "name": fields.get('name') if actual.get('field_origins', {}).get('name') == 'reviewed_script' else profile_skill.get("name") or actual.get("name") or UNKNOWN,
             "related_names": profile_skill.get("related_names") or [],
             "summary_lines": profile_skill.get("summary_lines") or [],
             "descriptions": profile_skill.get("descriptions") or [],
@@ -4665,17 +4689,23 @@ def _tower_database_module(
             "related_units": _related_unit_records(fields),
             "sources": actual.get("sources") or [],
             "comparison_fields": dict(sorted(fields.items())),
+            "field_origins": actual.get('field_origins') or {},
             "mechanism_contract": actual.get("mechanism_contract") or {"schemaVersion": 1, "roles": ["unclassified"], "mechanisms": [], "coverage": "unresolved"},
         }
         for ability in record["abilities"]:
             raw = ability.get("raw_values") or {}
             rendered = _level_values(raw, ("Cool",), "秒")
-            if rendered and rendered == record["actual_data"].get("cooldown"):
+            raw_cool = {k: v for k, v in raw.items() if re.fullmatch(r'Cool\d+', k)}
+            uniform_cool = (bool(raw_cool) and all(re.fullmatch(r'[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][-+]?\d+)?', str(v)) for v in raw_cool.values())
+                            and len({float(v) for v in raw_cool.values()}) == 1
+                            and clean_player_text(record['actual_data'].get('cooldown')) == format(float(next(iter(raw_cool.values()))), 'g') + '秒')
+            if rendered and (rendered == record["actual_data"].get("cooldown") or uniform_cool):
                 record.setdefault("field_lineage", {})["cooldown"] = {
                     "role": "aggregate", "proof": "bound_engine_level_values_renderer",
                     "abilityId": ability["ability_id"],
                     "engineFields": sorted(k for k in raw if re.fullmatch(r"Cool\d+", k)),
                 }
+                record['field_origins']['cooldown'] = 'engine_field'
         if profile_skill.get("detail_rows"):
             record["detail_rows"] = profile_skill["detail_rows"]
         if profile_skill.get("five_element_branches"):

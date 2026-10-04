@@ -293,6 +293,7 @@ class GraphBuilder:
         self.issues: list[str] = []
         self._lineage_links: dict[tuple, tuple] = {}
         self._aggregate_links: dict[tuple, list[tuple]] = {}
+        self._reviewed_fields: dict[tuple, list[str]] = {}
 
     def add_source(
         self,
@@ -641,6 +642,9 @@ class GraphBuilder:
                 fact["reviewReasons"] = sorted(
                     {*fact["reviewReasons"], "同一稳定字段观察到多个不同值"}
                 )
+            reviewed_sources = self._reviewed_fields.get((subject_kind, subject_id, field_path))
+            if reviewed_sources:
+                fact['reviewedExecution'] = {'mapSha256': self.map_sha256, 'sourceIds': reviewed_sources}
             facts.append(fact)
 
         status_counts = Counter(item["status"] for item in facts)
@@ -651,8 +655,11 @@ class GraphBuilder:
             if child and parent:
                 # The source binding proves which engine field produced this
                 # projection; it does not merge different level/form subjects.
-                child["lineage"] = {"semanticEventId": parent["id"], "role": "projection", "derivedFrom": [parent["id"]], "proof": "bound_ability_level_engine_field"}
-                parent["lineage"] = {"semanticEventId": parent["id"], "role": "canonical", "derivedFrom": [], "proof": "bound_ability_level_engine_field"}
+                proof = ('derived_map_description_effect' if child['fieldPath'].endswith('.effect')
+                         and parent['fieldPath'].endswith('.description') else 'bound_map_description_projection'
+                         if parent['fieldPath'].endswith('.description') else 'bound_ability_level_engine_field')
+                child["lineage"] = {"semanticEventId": parent["id"], "role": "projection", "derivedFrom": [parent["id"]], "proof": proof}
+                parent["lineage"] = {"semanticEventId": parent["id"], "role": "canonical", "derivedFrom": [], "proof": proof}
         for child_key, parent_keys in sorted(self._aggregate_links.items()):
             child = by_key.get(child_key)
             parents = [by_key.get(key) for key in parent_keys]
@@ -722,6 +729,8 @@ def attach_minimal_lineage(facts, entities, relations):
         path = fact["fieldPath"]
         value = fact.get("values", fact.get("value"))
         state = "unknown" if fact["status"] != "confirmed" or value is None else "not_applicable" if isinstance(value, str) and "不适用" in value else "empty" if value in ("", [], {}) else "known"
+        if isinstance(value, str) and re.search(r'无法确认|未提取到|未核实|未解析|需核对|需要核对|证据不足|玩家系数|未知|unsupported|unresolved', value, re.I):
+            state = 'unknown'
         fact["knowledgeState"] = state
         role = "raw" if path.startswith("artifact.") else "canonical"
         parent = None
@@ -740,6 +749,23 @@ def attach_minimal_lineage(facts, entities, relations):
         if parent:
             parent["lineage"] = {"semanticEventId": parent["id"], "role": "canonical", "derivedFrom": [], "proof": "same_subject_same_field_exact_value"}
     entity_by_id = {entity["id"]: entity for entity in entities}
+    for fact in facts:
+        if fact['fieldPath'] != 'tower.display.attackInterval':
+            continue
+        parent = by_key.get((fact['subjectKind'], fact['subjectId'], 'tower.actual.unit.attack_interval'))
+        if parent and compact(fact.get('value')) == compact(parent.get('value')) + ' 秒':
+            fact['lineage'] = {'semanticEventId': parent['id'], 'role': 'projection', 'derivedFrom': [parent['id']], 'proof': 'bound_unit_interval_seconds_renderer'}
+            parent['lineage'] = {'semanticEventId': parent['id'], 'role': 'canonical', 'derivedFrom': [], 'proof': 'bound_unit_interval_seconds_renderer'}
+    # The root form interval is weapon slot 1, by the extractor's schema. Slot
+    # 2 and other forms never inherit this alias by coincidentally equal values.
+    for fact in facts:
+        slot = re.fullmatch(r'tower.actual.(unit.form:[^:]+):weapon:1:(.+)', fact['fieldPath'])
+        if not slot:
+            continue
+        parent = by_key.get((fact['subjectKind'], fact['subjectId'], f'tower.actual.{slot[1]}:{slot[2]}'))
+        if parent and parent['status'] == fact['status'] and canonical_json(parent.get('value')) == canonical_json(fact.get('value')):
+            fact['lineage'] = {'semanticEventId': parent['id'], 'role': 'projection', 'derivedFrom': [parent['id']], 'proof': 'bound_main_weapon_slot_1'}
+            parent['lineage'] = {'semanticEventId': parent['id'], 'role': 'canonical', 'derivedFrom': [], 'proof': 'bound_main_weapon_slot_1'}
     for fact in facts:
         tower_leaf = re.fullmatch(r"artifact\.raw/tower/actual_fields/(.+)", fact["fieldPath"])
         artifact = entity_by_id.get(fact["subjectId"], {})
@@ -888,6 +914,15 @@ def add_tower_module(
             status=skill_status,
         )
         comparison_fields = dict(skill.get("comparison_fields") or {})
+        field_origins = skill.get('field_origins') or {}
+        for key, origin in field_origins.items():
+            if origin != 'reviewed_script':
+                continue
+            witnesses = [sid for sid in source_ids if builder._sources[sid]['sourceType'] == 'reviewed_script_calculation'
+                         and builder._sources[sid]['rawField'] == key and builder._sources[sid]['sourceLine']]
+            if witnesses:
+                for prefix in ('actual', 'comparison'):
+                    builder._reviewed_fields[('entity', skill_entity_id, f'skill.{prefix}.{key}')] = witnesses
         script_fingerprint = comparison_fields.pop("script.fingerprint", "")
         # Per-ability projections support provenance and detail display, while
         # the top-level semantic field is the canonical business value.  When
@@ -904,6 +939,12 @@ def add_tower_module(
             value=comparison_fields,
             source_ids=[artifact_source_id],
         )
+        # Tooltip-derived sentences are source-text projections, never an
+        # independent executed effect. Keep the evidence and explicit lineage.
+        if field_origins.get('effect') == 'description_projection' and 'description' in comparison_fields:
+            for prefix in ('actual', 'comparison'):
+                builder._lineage_links[('entity', skill_entity_id, f'skill.{prefix}.effect')] = (
+                    'entity', skill_entity_id, 'skill.comparison.description')
         builder.add_fact(
             subject_kind="entity",
             subject_id=skill_entity_id,
@@ -1014,6 +1055,11 @@ def add_tower_module(
                 value=level,
                 source_ids=[artifact_source_id],
             )
+            texts = level.get('descriptions') or []
+            description = comparison_fields.get('description', '')
+            if texts and all(compact(text) and compact(text) in compact(description) for text in texts):
+                builder._lineage_links[('entity', level_entity_id, 'level.descriptions')] = (
+                    'entity', skill_entity_id, 'skill.comparison.description')
             # The rendered summary and identity helpers are projections of
             # level facts, not independent gameplay facts.  Keep them for
             # provenance while excluding them from business comparison.
@@ -1053,6 +1099,14 @@ def add_tower_module(
                 source_ids=source_ids,
                 status=skill_status,
             )
+            if compact(ability.get('description')) and compact(ability.get('description')) == compact(comparison_fields.get('description')):
+                builder._lineage_links[('relation', ability_relation_id, 'ability.description')] = (
+                    'entity', skill_entity_id, 'skill.comparison.description')
+            for key, value in comparison_fields.items():
+                match = re.fullmatch(r'(?:ability:([^:]+):)?value\.(Cool\d+)', key)
+                if match and (match[1] or skill_id) == ability_id and compact(value) == compact((ability.get('raw_values') or {}).get(match[2])):
+                    builder._lineage_links[('entity', skill_entity_id, f'skill.comparison.{key}')] = (
+                        'relation', ability_relation_id, f'ability.raw.{match[2]}')
             for field, lineage in (skill.get("field_lineage") or {}).items():
                 if lineage.get("abilityId") == ability_id and lineage.get("proof") == "bound_engine_level_values_renderer":
                     parents = [("relation", ability_relation_id, f"ability.raw.{engine_field}") for engine_field in lineage.get("engineFields", [])]

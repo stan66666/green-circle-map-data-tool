@@ -307,6 +307,8 @@ describe('完整统计与真实筛选', () => {
     expect(record).toHaveTextContent('120');
     expect(module).toHaveTextContent('旧值 · 1.0');
     expect(module).toHaveTextContent('新值 · 2.0');
+    expect(screen.queryByRole('heading', { name: '图腾' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '只看待核对，共2项' }));
     const review = screen.getByRole('heading', { name: '图腾' }).closest('article')!;
     expect(review).toHaveTextContent('需要确认');
     expect(review).toHaveTextContent('当前数据不足，不能确认是否修改');
@@ -325,12 +327,16 @@ describe('完整统计与真实筛选', () => {
     await userEvent.click(screen.getByRole('button', { name: '怪物数据' }));
     expect(screen.getByRole('heading', { name: '弓箭手' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: '强盗领主' })).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: '查看全部变化，共7项' }));
+    await userEvent.click(screen.getByRole('button', { name: '查看全部变化，共5项' }));
     const search = screen.getByRole('searchbox', { name: '搜索名称或技能' });
     await userEvent.type(search, '图腾之力');
     expect(screen.queryByRole('heading', { name: '水魔' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '图腾' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '只看待核对，共2项' }));
+    await userEvent.type(search, '图腾之力');
     expect(screen.getByRole('heading', { name: '图腾' })).toBeInTheDocument();
     await userEvent.clear(search);
+    await userEvent.click(screen.getByRole('button', { name: /查看全部变化/ }));
     expect(screen.getByRole('heading', { name: '水魔' })).toBeInTheDocument();
   });
 
@@ -354,10 +360,12 @@ describe('完整统计与真实筛选', () => {
       Object.assign(report.commonFactDomainCoverage.groups[1].changes[0], { assessment: 'needs_review', certainty: 'confirmed', kind: 'removed' });
     });
     const panel = screen.getByRole('region', { name: '全量补漏核对' });
+    await userEvent.click(screen.getByRole('button', { name: /只看资料补充/ }));
     const supplement = within(panel).getByText('触发概率').closest('.common-fact-supplement-row');
-    const review = within(panel).getByText('联动效果').closest('.common-fact-supplement-row');
     expect(supplement).toHaveAttribute('data-change-tone', 'supplement');
     expect(supplement).toHaveTextContent('资料补充');
+    await userEvent.click(screen.getByRole('button', { name: /只看待核对/ }));
+    const review = within(panel).getByText('联动效果').closest('.common-fact-supplement-row');
     expect(review).toHaveAttribute('data-change-tone', 'uncertain');
     expect(review).toHaveTextContent('待核对');
   });
@@ -436,7 +444,7 @@ describe('纯中文地图对比页面', () => {
     await userEvent.click(await screen.findByRole('button', { name: '解析新地图' }));
     await waitFor(() => expect(screen.getByRole('button', { name: '开始对比' })).toBeEnabled());
     await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
-    const toggle = await screen.findByText('查看 7 条主对比未展示的变化');
+    const toggle = await screen.findByText('查看当前筛选的其它数据（7 项）');
     expect(view.container.querySelectorAll('.common-fact-supplement-row')).toHaveLength(0);
     await userEvent.click(toggle);
     await waitFor(() => expect(view.container.querySelectorAll('.common-fact-supplement-row')).toHaveLength(7));
@@ -521,7 +529,7 @@ describe('纯中文地图对比页面', () => {
     expect(await screen.findByRole('heading', { name: '水魔' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: '水魔头像' })).toBeInTheDocument();
     expect(screen.getAllByText('水流冲击')).toHaveLength(3);
-    expect(screen.getAllByText('实际伤害')).toHaveLength(2);
+    expect(screen.getAllByText('实际伤害')).toHaveLength(1);
     expect(screen.getByText('本次对比确认 1 座塔有变化，共 3 项具体改动')).toBeInTheDocument();
     expect(screen.getByText('另有 1 座塔需要确认')).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: '只看有变化' })).toBeChecked();
@@ -545,10 +553,12 @@ describe('纯中文地图对比页面', () => {
     expect(screen.getByText('3 项变化')).toBeInTheDocument();
 
     const modifiedTower = screen.getByRole('heading', { name: '水魔' }).closest('article');
-    const uncertainTower = screen.getByRole('heading', { name: '图腾' }).closest('article');
     expect(modifiedTower).toHaveClass('is-confirmed-change');
+    await userEvent.click(screen.getByRole('button', { name: /只看待核对/ }));
+    const uncertainTower = screen.getByRole('heading', { name: '图腾' }).closest('article');
     expect(uncertainTower).not.toHaveClass('is-confirmed-change');
 
+    await userEvent.click(screen.getByRole('button', { name: /查看全部变化/ }));
     await userEvent.click(screen.getByRole('checkbox', { name: '只看有变化' }));
     expect(screen.getByRole('heading', { name: '剑圣' })).toBeInTheDocument();
     expect(screen.getByText('本版本未发现变化')).toBeInTheDocument();
@@ -665,14 +675,18 @@ describe('纯中文地图对比页面', () => {
     await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
 
     const panel = await screen.findByRole('region', { name: '全量补漏核对' });
-    expect(panel).toHaveTextContent('底层检查 18 条原始变化');
+    expect(panel).not.toHaveTextContent('底层检查 18 条原始变化');
+    await userEvent.click(within(panel).getByText(/查看当前筛选的其它数据/));
+    expect(panel).not.toHaveTextContent('底层检查 18 条原始变化');
     expect(panel).toHaveTextContent('已在主对比展示 3');
     expect(panel).toHaveTextContent('底层补充 2');
     expect(panel).toHaveTextContent('需要核对 1');
-    expect(panel).toHaveTextContent('联动效果待核对');
     expect(panel).toHaveTextContent('船长');
-    expect(panel).toHaveTextContent('小狼');
     expect(panel).toHaveTextContent('出现概率 18.75%（3/16）');
+    await userEvent.click(screen.getByRole('button', { name: /只看待核对/ }));
+    expect(panel).toHaveTextContent('联动效果待核对');
+    await userEvent.click(screen.getByRole('button', { name: /只看宠物变化/ }));
+    expect(panel).toHaveTextContent('小狼');
     expect(view.container.textContent).not.toContain('appearance.chance.displayText');
   });
 
@@ -736,7 +750,7 @@ describe('纯中文地图对比页面', () => {
     await userEvent.click(screen.getByRole('button', { name: '开始对比' }));
 
     const navigator = await screen.findByRole('region', { name: '变化快速导航' });
-    expect(navigator).toHaveTextContent('全部 7');
+    expect(navigator).toHaveTextContent('全部 5');
     await userEvent.click(screen.getByRole('button', { name: '只看怪物变化，共3项' }));
     expect(screen.getByRole('button', { name: '怪物数据' })).toHaveAttribute('aria-pressed', 'true');
     expect(await screen.findByRole('heading', { name: '弓箭手' })).toBeInTheDocument();

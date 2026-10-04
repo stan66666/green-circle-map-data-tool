@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { launchPackagedApp } from './packaged-app-driver.mjs';
+import { reviewedPairHashes, verifyRepairedComparison } from './comparison-semantic-repair-gate.mjs';
 
 const [rootArg, outArg, baselineArg, currentArg] = process.argv.slice(2);
 assert(rootArg && outArg && baselineArg && currentArg, 'requires packaged root, evidence directory and two real maps');
@@ -48,12 +49,22 @@ try {
   assert(options.ok,JSON.stringify(options));
   assert.equal(options.data.length,2);
   assert(options.data.every(m=>['ready','needs_review'].includes(m.status)));
+  // Direct IPC imports precede store subscriptions; reload the actual persisted map list.
+  await page.reload();
+  await page.waitForFunction(()=>Boolean(window.desktopApi));
   // Exercise the visible Start Comparison button and the shipped worker.
   await page.locator('[data-route="comparison"]').click();
   await page.getByRole('button',{name:'开始对比',exact:true}).click();
   await page.locator('.comparison-overview').first().waitFor({timeout:240000});
   assert(!(await page.locator('body').innerText()).includes('解析数据不完整'));
   await page.screenshot({path:path.join(out,'real-comparison.png')});
+  if (JSON.stringify(sourceHashes) === JSON.stringify(reviewedPairHashes)) {
+    for (const [name,file] of [['冰龙塔','real-ice-dragon.png'],['巨人','real-giant.png']]) {
+      const module=page.locator('.tower-comparison-module').filter({has:page.getByRole('heading',{name,exact:true})});
+      await module.scrollIntoViewIfNeeded();
+      await module.screenshot({path:path.join(out,file)});
+    }
+  }
   result.checks.push('visible Start Comparison button rendered a real comparison report');
   for(const [baseline,current] of [[maps[0],maps[1]],[maps[1],maps[0]]]) {
     const response=await page.evaluate(input=>window.desktopApi.comparison.compare(input),{baselineMapId:baseline.id,currentMapId:current.id});
@@ -66,6 +77,13 @@ try {
     result.comparisons.push({baseline:baseline.version,current:current.version,summary:report.summary,identity:report.commonFactComparison.knownCoverage});
   }
   result.checks.push('forward and reverse comparisons passed current snapshot identity; full-map coverage remains unclaimed');
+  if (JSON.stringify(sourceHashes) === JSON.stringify(reviewedPairHashes)) {
+    const forward=JSON.parse(await readFile(path.join(out,'comparison-0.json'),'utf8'));
+    const reverse=JSON.parse(await readFile(path.join(out,'comparison-1.json'),'utf8'));
+    const semanticGate=verifyRepairedComparison(forward,reverse);
+    await writeFile(path.join(out,'comparison-semantic-gate.json'),JSON.stringify(semanticGate,null,2));
+    result.checks.push('source-bounded Comparison semantic repair gate passed independently of UI filtering');
+  }
   const manifestFile=path.join(maps[1].dataDirectory,'artifacts/manifest.json');
   const originalManifest=await readFile(manifestFile,'utf8');
   try {

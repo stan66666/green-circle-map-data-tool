@@ -30,6 +30,8 @@ export interface PlayerFieldIdentity {
 }
 
 export interface PlayerFieldChange {
+  engineBinding?: { abilityId: string; engineFields: string[] };
+  evidenceKind?: 'map_description' | 'source_data';
   sourceTextChange?: 'observed';
   runtimeEffectState?: 'unknown' | 'scalar_field_known';
   semanticEventId?: string;
@@ -47,6 +49,8 @@ export interface PlayerFieldChange {
 }
 
 export interface PlayerTowerComparison {
+  semanticProjections?: PlayerFieldChange[];
+  rawCandidateCount?: number;
   towerName: string;
   category: PlayerTowerCategory;
   status: TowerComparisonStatus;
@@ -187,7 +191,7 @@ export interface CommonFactValueChange {
   lineageRole?: 'canonical' | 'projection' | 'aggregate' | 'raw';
   derivedFrom?: string[];
   assessment?: ChangeAssessment;
-  evidenceAxis?: 'source_change' | 'knowledge_change' | 'provenance_change' | 'unknown';
+  evidenceAxis?: 'source_change' | 'description_change' | 'knowledge_change' | 'provenance_change' | 'unknown';
   factId: string;
   subjectKind: 'entity' | 'relation';
   subjectId: string;
@@ -230,6 +234,10 @@ export interface CommonFactArtifactChange {
 }
 
 export interface CommonFactComparisonSummary {
+  rawCandidates?: number;
+  needsReview?: number;
+  explanationDowngrades?: number;
+  descriptionChanges?: number;
   /** Compatibility metric; not a count of unique gameplay mechanisms. */
   legacySemanticChanges?: number;
   gameplaySemanticChanges?: number;
@@ -249,6 +257,7 @@ export interface CommonFactComparisonSummary {
 }
 
 export interface CommonFactComparisonReport {
+  descriptionChanges?: CommonFactValueChange[];
   legacySummary?: CommonFactComparisonSummary;
   legacyChanges?: CommonFactValueChange[];
   projections?: CommonFactValueChange[];
@@ -296,6 +305,7 @@ export type CommonFactDomainId =
   | 'unassigned';
 
 export interface CommonFactDomainChange {
+  stableBinding?: string;
   assessment?: ChangeAssessment;
   id: string;
   domain: CommonFactDomainId;

@@ -282,13 +282,13 @@ function monsterTargetKey(key: string): string {
 
 function changeScopes(
   status: TowerComparisonStatus,
-  changes: Array<{ direction?: PlayerChangeDirection; kind?: string }>,
+  changes: Array<{ direction?: PlayerChangeDirection; kind?: string; assessment?: ChangeAssessment; evidenceKind?: PlayerFieldChange['evidenceKind'] }>,
 ): ChangeNavigationScope[] {
-  const scopes = new Set<ChangeNavigationScope>(['all']);
-  for (const scope of ['buff', 'nerf', 'structural', 'content', 'review', 'supplement'] as const) {
+  const scopes = new Set<ChangeNavigationScope>();
+  for (const scope of ['all', 'buff', 'nerf', 'structural', 'content', 'review', 'supplement'] as const) {
     if (changes.some(change => matchesChange({ field: '', ...change }, scope))) scopes.add(scope);
   }
-  if (status === 'added' || status === 'removed') scopes.add('structural');
+  if (status === 'added' || status === 'removed') { scopes.add('structural'); scopes.add('all'); }
   if (status === 'uncertain' && changes.length === 0) scopes.add('review');
 
   return [...scopes];
@@ -461,8 +461,8 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
   targetKey: string | null;
   registerTarget(key: string, element: HTMLElement | null): void;
 }) {
-  const [expanded, setExpanded] = useState(report.summary.supplemental <= 6);
-  useEffect(() => setExpanded(report.summary.supplemental <= 6), [report]);
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => setExpanded(false), [report]);
   useEffect(() => {
     if (targetKey?.startsWith('supplement:') || query.trim() || scope === 'pets' || scope === 'review') setExpanded(true);
   }, [targetKey, query, scope]);
@@ -499,22 +499,22 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
         <div>
           <Database size={19} aria-hidden="true" />
           <div>
-            <h2>已知工件补漏核对</h2>
+            <h2>其它数据与核对依据</h2>
             <p>
-              {`底层检查 ${summary.rawChanges} 条原始变化，整理为 ${summary.translated} 条对比记录。`}
+              主对比展示具体数据差异。资料补充和未确认的来源记录可按筛选查看。
             </p>
           </div>
         </div>
         <strong>{report.coverageComplete ? '检测差异已分类' : '需要核对'}</strong>
       </header>
 
-      <div className="common-fact-coverage-summary">
+      {expanded && <div className="common-fact-coverage-summary">
         <span>已在主对比展示 <strong>{summary.alreadyDisplayed}</strong></span>
         <span>底层补充 <strong>{summary.supplemental}</strong></span>
         <span>资料补充 <strong>{report.groups.flatMap(group => group.changes).filter(change => change.assessment === 'data_supplement').length}</strong></span>
         <span>需要核对 <strong>{report.groups.flatMap(group => group.changes).filter(change => change.assessment === 'needs_review' || (!change.assessment && change.certainty === 'uncertain')).length}</strong></span>
         <span>待归属 <strong>{summary.unassigned}</strong></span>
-      </div>
+      </div>}
 
       {summary.supplemental === 0 ? (
         <p className="common-fact-coverage-empty">所有业务变化都已被主对比覆盖，没有另外的补充项。</p>
@@ -524,7 +524,7 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
           open={expanded}
           onToggle={(event) => setExpanded(event.currentTarget.open)}
         >
-          <summary>{`查看 ${summary.supplemental} 条主对比未展示的变化`}</summary>
+          <summary>{`查看当前筛选的其它数据（${groups.reduce((sum, group) => sum + group.changes.length, 0)} 项）`}</summary>
           {expanded && <div className="common-fact-supplement-groups">
             {groups.length === 0 && <p>当前筛选下没有补充变化</p>}
             {groups.map((group) => (
@@ -688,7 +688,7 @@ export function ComparisonPage() {
     const target = navigationTargets.find(
       (candidate) => candidate.kind === kind && candidate.name === name,
     );
-    if (target) { setNavigationScope('all'); setSearchQuery(''); navigateToTarget(target); }
+    if (target) { setNavigationScope(target.scopes.includes('all') ? 'all' : target.scopes.includes('review') ? 'review' : 'supplement'); setSearchQuery(''); navigateToTarget(target); }
   }
 
   const registerComparisonTarget = useCallback((key: string, element: HTMLElement | null) => {
@@ -737,11 +737,11 @@ export function ComparisonPage() {
   const monsters = navigationScope === 'pets' ? [] : filteredEntries(state.visibleMonsters(), t => t.monsterName);
   const classifiedTowers = navigationScope === 'pets' || navigationScope === 'monsters' ? [] : filteredEntries(state.visibleClassifiedTowers(), t => t.towerName);
   const confirmedTowerCount = state.report?.towers.filter((tower) =>
-    tower.changes.some(isConfirmedChange),
+    tower.changes.some(change => isConfirmedChange(change) && change.evidenceKind !== 'map_description'),
   ).length ?? 0;
   const confirmedChangeCount = state.report?.towers.reduce(
     (total, tower) =>
-      total + tower.changes.filter(isConfirmedChange).length,
+      total + tower.changes.filter(change => isConfirmedChange(change) && change.evidenceKind !== 'map_description').length,
     0,
   ) ?? 0;
   const reviewTowerCount = state.report?.towers.filter((tower) =>
@@ -1055,13 +1055,26 @@ export function ComparisonPage() {
           )}
           {state.report.dataCoverageComparison && <DataCoveragePanel report={state.report.dataCoverageComparison} />}
           {state.report.commonFactComparison?.knownCoverage && (
-            <section className="common-fact-coverage has-issues" aria-label="已知覆盖范围">
+            <details className="common-fact-coverage has-issues" aria-label="已知覆盖范围">
+              <summary>查看数据核对范围与限制</summary>
               <h2>已知覆盖范围</h2>
               <p>当前核对已提取的塔、技能、怪物和宠物工件；尚不代表完整地图覆盖。</p>
               <p>已知事实 {state.report.commonFactComparison.knownCoverage.knownFacts}；待核实事实 {state.report.commonFactComparison.knownCoverage.uncertainFacts}；解释覆盖退化 {state.report.commonFactComparison.knownCoverage.coverageRegressions}。</p>
               <p>基线快照：{state.report.commonFactComparison.knownCoverage.baselineSnapshotIdentity === 'verified' ? '身份已核验' : '旧工件，完整身份未核验'}；当前快照：{state.report.commonFactComparison.knownCoverage.currentSnapshotIdentity === 'verified' ? '身份已核验' : '旧工件，完整身份未核验'}。</p>
               <p>未闭环范围：{state.report.commonFactComparison.knownCoverage.unknownRegions.join('；')}。</p>
-            </section>
+            </details>
+          )}
+          {!!state.report.commonFactComparison?.descriptionChanges?.length && (
+            <details className="comparison-known-coverage">
+              <summary>查看游戏内说明文字的变化（与实际效果分开记录）</summary>
+              {state.report.commonFactComparison.descriptionChanges.map(change => (
+                <article key={change.factId}>
+                  <strong>{change.subjectName}</strong>
+                  <div className="comparison-old-value"><ReadableComparisonValue value={typeof change.oldValue === 'string' ? change.oldValue : JSON.stringify(change.oldValue)} /></div>
+                  <div><ReadableComparisonValue value={typeof change.newValue === 'string' ? change.newValue : JSON.stringify(change.newValue)} /></div>
+                </article>
+              ))}
+            </details>
           )}
           {state.viewMode === 'towers' ? (
             <>

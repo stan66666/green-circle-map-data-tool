@@ -351,14 +351,22 @@ export function buildCommonFactComparisonReport(
       ? fact : { ...fact, semanticProof: undefined };
     const bindingChanged = oldFact && newFact && semanticBindingsChanged(trustedBinding(oldFact, baseline.mapSha256), trustedBinding(newFact, current.mapSha256));
     if (!comparableFactChanged(oldFact, newFact) && !bindingChanged) continue;
-    factChanges.push(buildFactChange(
+    const change = buildFactChange(
       oldFact,
       newFact,
       entities,
       relations,
       artifacts,
       sourceToArtifacts,
-    ));
+    );
+    const reviewed = (f: CommonFactRecord | undefined, doc: CommonFactLayerDocument) =>
+      f?.reviewedExecution?.mapSha256 === doc.mapSha256 && f.reviewedExecution.sourceIds.length > 0
+      && f.reviewedExecution.sourceIds.every(id => doc.sources.some(s => s.id === id
+        && s.sourceType === 'reviewed_script_calculation' && s.sourceFile === 'war3map.j'
+        && s.sourceLine && s.rawField === f.fieldPath.replace(/^skill\.(?:actual|comparison)\./u, '')));
+    if (reviewed(oldFact, baseline) && reviewed(newFact, current)
+      && change.assessment === 'confirmed_change') change.runtimeEffectState = 'scalar_field_known';
+    factChanges.push(change);
   }
   const semanticFactChanges = removeExactTargetProjectionDuplicates(factChanges);
   const rawChanges = semanticFactChanges.filter((change) => {
@@ -372,16 +380,55 @@ export function buildCommonFactComparisonReport(
   const provenanceChanges: CommonFactValueChange[] = [];
   const projections: CommonFactValueChange[] = [];
   const changes: CommonFactValueChange[] = [];
+  const descriptionChanges: CommonFactValueChange[] = [];
+  // Prefer the proven bound-level aggregate over its engine/level projections.
+  // Complete values for every state are retained in the aggregate; no matching
+  // by numeric coincidence across abilities, forms or conditions is permitted.
+  const aggregates = new Map<string, CommonFactValueChange>();
+  const aggregateParents = new Set<string>();
+  for (const change of legacyChanges) {
+    const old = oldFacts.get(change.factId)?.lineage, now = newFacts.get(change.factId)?.lineage;
+    if (old?.role !== 'aggregate' || now?.role !== 'aggregate'
+      || old.proof !== 'bound_engine_level_values_renderer' || old.proof !== now.proof
+      || !sameValue(old.derivedFrom, now.derivedFrom) || !now.derivedFrom.length
+      || !now.derivedFrom.every(id => oldFacts.has(id) && newFacts.has(id))
+      || !now.derivedFrom.some(id => comparableFactChanged(oldFacts.get(id), newFacts.get(id)))) continue;
+    const key = JSON.stringify(now.derivedFrom);
+    if (!aggregates.has(key) || change.fieldPath.startsWith('skill.actual.')) aggregates.set(key, change);
+    now.derivedFrom.forEach(id => aggregateParents.add(id));
+  }
   const byEvent = new Map<string, CommonFactValueChange>();
   for (const change of legacyChanges) {
     const oldFact = oldFacts.get(change.factId), newFact = newFacts.get(change.factId);
     const trusted = (fact: CommonFactRecord, sourceSha: string) => fact.semanticProof?.sourceSha256 === sourceSha
       ? fact : { ...fact, semanticProof: undefined };
     const semantic = oldFact && newFact ? compareScriptSemantics(trusted(oldFact, baseline.mapSha256), trusted(newFact, current.mapSha256)) : 'changed';
+    const provenOperands = (fact: CommonFactRecord | undefined, sha: string) =>
+      fact?.semanticProof?.sourceSha256 === sha && Object.values(fact.semanticProof.operands).length > 0
+      && Object.values(fact.semanticProof.operands).every(p => p.state === 'proven');
+    if (semantic === 'changed' && !hasNestedFormula(change.oldValue) && !hasNestedFormula(change.newValue)
+      && provenOperands(oldFact, baseline.mapSha256) && provenOperands(newFact, current.mapSha256)
+      && change.assessment === 'confirmed_change') change.runtimeEffectState = 'scalar_field_known';
     if (change.comparisonClass === 'technical'
       || change.kind === 'modified' && semantic === 'equal') {
       provenanceChanges.push({ ...change, evidenceAxis: 'provenance_change' });
       continue;
+    }
+    const lineage = newFacts.get(change.factId)?.lineage;
+    const oldLineageForAggregate = oldFacts.get(change.factId)?.lineage;
+    const aggregateKey = lineage?.proof === 'bound_engine_level_values_renderer' ? JSON.stringify(lineage.derivedFrom) : null;
+    const canonicalAggregate = aggregateKey ? aggregates.get(aggregateKey) : undefined;
+    if (aggregateKey && oldLineageForAggregate && oldLineageForAggregate.proof === lineage?.proof
+      && sameValue(oldLineageForAggregate.derivedFrom, lineage?.derivedFrom)
+      && lineage!.derivedFrom.length > 0
+      && lineage!.derivedFrom.every(id => oldFacts.has(id) && newFacts.has(id)
+        && !comparableFactChanged(oldFacts.get(id), newFacts.get(id)))) {
+      provenanceChanges.push({ ...change, evidenceAxis: 'provenance_change', runtimeEffectState: 'unknown' }); continue;
+    }
+    if (aggregateParents.has(change.factId) || canonicalAggregate && canonicalAggregate !== change
+      || lineage?.proof === 'bound_ability_level_engine_field' && oldLineageForAggregate?.proof === lineage.proof
+        && lineage.derivedFrom.some(id => aggregateParents.has(id))) {
+      projections.push(change); continue;
     }
     if (semantic === 'unknown') {
       change.assessment = 'needs_review';
@@ -405,12 +452,16 @@ export function buildCommonFactComparisonReport(
     const parentsChanged = (change.derivedFrom?.length ?? 0) > 0
       && change.derivedFrom!.some(id => legacyChanges.some(parent => parent.factId === id))
       && change.derivedFrom!.every(id => oldFacts.has(id) && newFacts.has(id));
-    if (proven && parentsChanged && ['projection', 'aggregate', 'raw'].includes(change.lineageRole!)
+    if (proven && parentsChanged && ['projection', 'raw'].includes(change.lineageRole!)
       || primary && sameValue(primary.oldValue, change.oldValue) && sameValue(primary.newValue, change.newValue)) {
       projections.push(change);
       continue;
     }
     if (proven) byEvent.set(change.semanticEventId!, change);
+    if (/(?:^|[.:])(?:description|descriptions|tip|ubertip)$/iu.test(change.fieldPath)) {
+      descriptionChanges.push({ ...change, evidenceAxis: 'description_change', runtimeEffectState: 'unknown' });
+      continue;
+    }
     changes.push(change);
   }
   const structureChanges = compareStructures(
@@ -501,7 +552,11 @@ export function buildCommonFactComparisonReport(
     },
     summary: {
       legacySemanticChanges: legacyChanges.length,
-      gameplaySemanticChanges: changes.filter(c => c.assessment === 'confirmed_change').length,
+      rawCandidates: factChanges.length + structureChanges.length,
+      needsReview: changes.filter(c => c.assessment === 'needs_review').length,
+      explanationDowngrades: knowledgeEvents.filter(e => e.type === 'PARSER_COVERAGE_REGRESSION').length,
+      descriptionChanges: descriptionChanges.length,
+      gameplaySemanticChanges: changes.filter(c => c.assessment === 'confirmed_change' && c.runtimeEffectState === 'scalar_field_known').length,
       projectionChanges: projections.length, provenanceChanges: provenanceChanges.length,
       knowledgeEvents: knowledgeEvents.length,
       comparableFacts: new Set([
@@ -513,12 +568,13 @@ export function buildCommonFactComparisonReport(
       modified: factChanges.filter((change) => change.kind === 'modified').length,
       uncertain: factChanges.filter((change) => change.certainty === 'uncertain').length,
       rawChanges: rawChanges.length,
-      semanticChanges: legacyChanges.length,
+      semanticChanges: changes.length + descriptionChanges.length,
       structureChanges: structureChanges.length,
       changedArtifacts: changedArtifacts.length,
       unresolvedArtifacts: unresolvedArtifacts.length,
     },
     changes,
+    descriptionChanges,
     legacyChanges,
     projections,
     provenanceChanges,

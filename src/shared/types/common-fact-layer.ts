@@ -55,6 +55,7 @@ export interface ScriptOperandProof {
   rule?: string;
 }
 export interface CommonFactRecord {
+  reviewedExecution?: { mapSha256: string; sourceIds: string[] };
   semanticProof?: { ruleVersion: string; sourceSha256: string; evidenceId: string | null; scriptHash: string | null; operands: Record<string, ScriptOperandProof> };
   knowledgeState?: 'known' | 'empty' | 'unknown' | 'not_applicable';
   sourcePresence?: { state: 'present' | 'absent' | 'unknown'; evidenceId: string };

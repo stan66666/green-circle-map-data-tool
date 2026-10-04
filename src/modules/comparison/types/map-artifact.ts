@@ -109,6 +109,8 @@ export interface InternalPlayerProfileDocument {
 }
 
 export interface ActualSkillEvidence {
+  field_lineage?: Record<string, { abilityId: string; engineFields: string[]; proof: string }>;
+  field_origins?: Record<string, string>;
   semanticProofs?: Record<string, import('@/shared/types/common-fact-layer.js').ScriptOperandProof>;
   skill_key: string;
   name: string;
@@ -151,6 +153,8 @@ export interface TowerDatabaseIndexDocument {
 }
 
 export interface TowerDatabaseSkillDocument {
+  field_lineage?: ActualSkillEvidence['field_lineage'];
+  field_origins?: Record<string, string>;
   skill_id: string;
   name: string;
   comparison_fields: Record<string, string>;

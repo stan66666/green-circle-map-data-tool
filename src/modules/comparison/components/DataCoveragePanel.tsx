@@ -12,9 +12,10 @@ export function DataCoveragePanel({report}:{report:DataCoverageComparisonReport}
   const events=visibleCoverageEvents(report,expanded);
   if (!report.events.length) return null;
   return <section className="common-fact-coverage has-issues" aria-label="未知变化与解释覆盖">
-    <h2>未知变化与解释覆盖</h2>
-    <p>发现 {report.summary.byType.unknown_mechanic_added+report.summary.byType.unknown_mechanic_change+(report.summary.byType.unknown_observation_removed??0)} 项尚未解释的来源变化；身份待核实 {report.summary.byType.identity_ambiguous??0} 项；解释下降 {report.summary.byType.coverage_regression} 项。运行效果需要核实。</p>
+    <h2>来源核对记录</h2>
+    <p>部分地图脚本尚不能对应到具体玩法，未计入已确认的数据改动。原始记录保留在核对依据中。</p>
     <button type="button" onClick={()=>{setExpanded(!expanded);setLimit(20);}}>{expanded?'收起来源与技术记录':'查看来源与技术记录'}</button>
+    {expanded && <><p>以下数量是底层来源记录数，并非玩法改动数。相同机制可能对应多条记录。</p>
     <ul>{events.slice(0,limit).map(event=><li key={event.eventId}>
       <strong>{event.title}</strong>：{event.reason}
       <details onToggle={e=>{if(e.currentTarget.open)setOpened(previous=>new Set([...previous,event.eventId]));}}><summary>查看来源依据</summary><p>记录：{event.factId}</p><p>证据：{event.sourceEvidenceIds.join('；')||'来源暂不可用'}</p>
@@ -24,6 +25,6 @@ export function DataCoveragePanel({report}:{report:DataCoverageComparisonReport}
           {coverageCandidateIds(report,event).length>0&&<p>待核实候选（含完整延迟假设）：{coverageCandidateIds(report,event).join('；')}</p>}
         </>}</details>
     </li>)}</ul>
-    {events.length>limit&&<button type="button" onClick={()=>setLimit(limit+20)}>查看更多（剩余 {events.length-limit} 项）</button>}
+    {events.length>limit&&<button type="button" onClick={()=>setLimit(limit+20)}>继续查看来源记录</button>}</>}
   </section>;
 }

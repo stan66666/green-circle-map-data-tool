@@ -23,6 +23,8 @@ interface DomainOwner {
 }
 
 interface DisplayedChange {
+  stableBindings?: string[];
+  assessment?: CommonFactDomainChange['assessment'];
   domain: CommonFactDomainId;
   ownerId: string;
   ownerName: string;
@@ -174,6 +176,9 @@ function fieldConcept(value: string): string {
 }
 
 function fieldLabel(value: string): string {
+  if (value.endsWith('.reviewed.ice_slow')) return '冰封范围伤害减速（1～11级）';
+  if (value.endsWith('.reviewed.breath_path_slow')) return '吐息路径附加减速（1～11级）';
+  if (value.endsWith('.reviewed.armor_restore')) return '吐息减甲恢复条件';
   if (/^(skill|tower)\.mechanisms\./.test(value)) {
     const mechanismLabels: Record<string, string> = {
       combat: '战斗分支与伤害公式', resource_cost: '资源扣除公式与条件',
@@ -294,6 +299,8 @@ function normalizeValue(value: string): string {
 }
 
 function valueMatches(candidate: string, displayed: string): boolean {
+  const missing = /^(?:未找到|未提取到|旧值缺失|新值缺失)$/u;
+  if (missing.test(candidate) && missing.test(displayed)) return true;
   const left = normalizeValue(candidate);
   const right = normalizeValue(displayed);
   if (left === right) return true;
@@ -390,7 +397,7 @@ function mergeCandidates(changes: CommonFactDomainChange[]): CommonFactDomainCha
       change.domain,
       normalizeValue(change.ownerName),
       normalizeValue(change.subjectName),
-      fieldConcept(change.field),
+      change.stableBinding ?? fieldConcept(change.field),
     ].join('|');
     const existing = merged.get(key);
     if (!existing
@@ -428,8 +435,10 @@ function collectDisplayed(input: BuildDomainCoverageInput): DisplayedChange[] {
   const result: DisplayedChange[] = [];
   for (const tower of input.towerReport.towers) {
     const domain = tower.category === '英雄塔' ? 'hero_tower' : 'growth_tower';
-    for (const change of tower.changes) {
+    for (const change of [...tower.changes, ...tower.semanticProjections ?? []]) {
       result.push({
+        stableBindings: change.identity ? [...new Set([change.identity.skillId, ...change.identity.skillIds ?? []])].map(skillId => JSON.stringify([change.identity!.entityId, skillId, change.identity!.fieldId])) : undefined,
+        assessment: change.assessment ?? assessDataChange(change.oldValue, change.newValue, change.kind === 'uncertain'),
         domain,
         ownerId: '',
         ownerName: tower.towerName,
@@ -481,6 +490,10 @@ function isAlreadyDisplayed(
     const sameOwner = change.ownerId === candidate.ownerId
       || change.ownerName === candidate.ownerName;
     if (!sameOwner) return false;
+    if (candidate.stableBinding && change.stableBindings) return change.stableBindings.includes(candidate.stableBinding)
+      && candidate.assessment === change.assessment
+      && (candidate.assessment === 'confirmed_change'
+        || valueMatches(candidate.oldValue, change.oldValue) && valueMatches(candidate.newValue, change.newValue));
     const candidateConcept = fieldConcept(candidate.field);
     const displayedConcept = fieldConcept(change.field);
     if (candidate.domain === 'monster' && candidateConcept === displayedConcept) return true;
@@ -633,6 +646,11 @@ export function buildCommonFactDomainCoverage(
         kind: change.kind,
         certainty: change.certainty,
       };
+      const skillSubject = change.subjectId.match(/^skill:([^:]+):([^:]+)$/u);
+      const skillField = change.fieldPath.match(/^skill\.(?:actual|comparison)\.(.+)$/u);
+      const towerField = change.fieldPath.match(/^tower\.actual\.(.+)$/u);
+      if (skillSubject && skillField) candidate.stableBinding = JSON.stringify([skillSubject[1], skillSubject[2], skillField[1]]);
+      else if (towerField && change.subjectId.startsWith('unit:')) candidate.stableBinding = JSON.stringify([change.subjectId.slice(5), null, towerField[1]]);
       candidate.assessment = change.assessment ?? assessDataChange(candidate.oldValue, candidate.newValue, change.certainty === 'uncertain');
       if (change.baselineStatus === 'unresolved' && change.currentStatus === 'confirmed') {
         candidate.assessment = 'data_supplement';
@@ -645,7 +663,7 @@ export function buildCommonFactDomainCoverage(
         candidate.domain,
         candidate.ownerId,
         candidate.subjectName,
-        fieldConcept(candidate.field),
+        candidate.stableBinding ?? fieldConcept(candidate.field),
         normalizeValue(candidate.oldValue),
         normalizeValue(candidate.newValue),
         candidate.kind,

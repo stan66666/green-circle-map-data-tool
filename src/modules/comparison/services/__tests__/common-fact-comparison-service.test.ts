@@ -395,6 +395,54 @@ describe('公共事实压缩工件读取', () => {
 });
 
 describe('Phase 1 knowledge and lineage contracts', () => {
+  it('separates description changes and its proved effect projection from gameplay', () => {
+    const before = document('1'.repeat(64), 100, 100), after = structuredClone(before);
+    for (const [doc, text] of [[before, '原说明'], [after, '新说明']] as const) {
+      const desc = fact('fact:desc', 'unit:h001', 'skill.comparison.description', text);
+      desc.lineage = {semanticEventId: desc.id, role: 'canonical', derivedFrom: [], proof: 'derived_map_description_effect'};
+      const effect = fact('fact:effect', 'unit:h001', 'skill.actual.effect', text);
+      effect.lineage = {...desc.lineage, role: 'projection', derivedFrom: [desc.id]};
+      doc.facts.push(desc, effect);
+    }
+    const r = buildCommonFactComparisonReport(before, after);
+    expect(r.changes).toHaveLength(0);
+    expect(r.descriptionChanges).toHaveLength(1);
+    expect(r.projections).toHaveLength(1);
+    expect(r.summary).toMatchObject({rawCandidates: 2, semanticChanges: 1, gameplaySemanticChanges: 0});
+  });
+
+  it('aggregates only complete, identical level bindings, and excludes renderer-only changes', () => {
+    const before = document('1'.repeat(64), 100, 100), after = structuredClone(before);
+    const attach = (doc: CommonFactLayerDocument, n: number) => {
+      const parent = fact('fact:cool', 'unit:h001', 'level.values.Cool1', n);
+      const aggregate = fact('fact:aggregate', 'unit:h001', 'skill.actual.cooldown', `${n}秒`);
+      aggregate.lineage = {semanticEventId: aggregate.id, role: 'aggregate', derivedFrom: [parent.id], proof: 'bound_engine_level_values_renderer'};
+      doc.facts.push(parent, aggregate);
+    };
+    attach(before, 1); attach(after, 5);
+    const r = buildCommonFactComparisonReport(before, after);
+    expect(r.changes.map(c => c.factId)).toEqual(['fact:aggregate']);
+    expect(r.projections?.map(c => c.factId)).toEqual(['fact:cool']);
+    after.facts.find(f => f.id === 'fact:cool')!.value = 1;
+    const rendererOnly = buildCommonFactComparisonReport(before, after);
+    expect(rendererOnly.changes).toHaveLength(0);
+    expect(rendererOnly.provenanceChanges).toHaveLength(1);
+    after.facts.find(f => f.id === 'fact:cool')!.value = 5;
+    after.facts.find(f => f.id === 'fact:aggregate')!.lineage!.derivedFrom = ['missing'];
+    expect(buildCommonFactComparisonReport(before, after).changes).toHaveLength(2);
+  });
+
+  it('counts a reviewed executed formula only with both map-bound source witnesses', () => {
+    const before = document('1'.repeat(64), 100, 100), after = structuredClone(before);
+    for (const [doc, value] of [[before, '基础敏捷 × 基础敏捷 ÷ 2'], [after, '基础敏捷 × 基础敏捷 ÷ 3']] as const) {
+      const f = fact('fact:damage', 'unit:h001', 'skill.actual.damage', value);
+      doc.sources.push({id:'source:reviewed', sourceType:'reviewed_script_calculation', sourceFile:'war3map.j', sourceLine:'100', rawField:'damage', evidenceId:''});
+      f.reviewedExecution = {mapSha256: doc.mapSha256, sourceIds:['source:reviewed']}; doc.facts.push(f);
+    }
+    expect(buildCommonFactComparisonReport(before, after).summary.gameplaySemanticChanges).toBe(1);
+    after.facts.find(f => f.id === 'fact:damage')!.reviewedExecution!.mapSha256 = 'wrong';
+    expect(buildCommonFactComparisonReport(before, after).summary.gameplaySemanticChanges).toBe(0);
+  });
   it('detects status-only loss without asserting a gameplay removal', () => {
     const before = document('1'.repeat(64), 20, 20);
     const after = structuredClone(before);
