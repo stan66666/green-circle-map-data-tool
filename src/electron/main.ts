@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -21,8 +21,6 @@ import { HeroTowerService } from '../modules/hero-towers/services/hero-tower-ser
 import { TowerPlayerProfileReader } from '../modules/tower-player-profiles/services/tower-player-profile-reader.js';
 import { MapArtifactService } from '../modules/maps/services/map-artifact-service.js';
 import { PythonMapArtifactRunner } from '../modules/maps/services/map-artifact-runner.js';
-import { refreshPackagedMapArtifacts } from '../modules/maps/services/packaged-artifact-refresh-service.js';
-import { synchronizePackagedBaseline } from '../modules/maps/services/packaged-map-role-service.js';
 import { BackgroundComparisonService } from '../modules/comparison/services/background-comparison-service.js';
 import { MonsterDataService } from '../modules/monsters/services/monster-data-service.js';
 import { PetDataService } from '../modules/pets/services/pet-data-service.js';
@@ -43,6 +41,7 @@ import { createMapDialog } from './map-dialog.js';
 import { createWindowOptions } from './window-options.js';
 import { createRuntimeJsonlLogger } from './runtime-jsonl-logger.js';
 import { prepareScreenshotRuntime } from './screenshot-runtime.js';
+import { packagedUserProfile } from './runtime-profile.js';
 import {
   captureAppScreenshot,
   parseScreenshotRequest,
@@ -65,6 +64,13 @@ if (screenshotMode) {
   app.commandLine.appendSwitch('in-process-gpu');
 }
 
+if (app.isPackaged && !screenshotProfile) {
+  const profile = packagedUserProfile(app.getPath('appData'));
+  mkdirSync(profile, { recursive: true });
+  app.setPath('userData', profile);
+  app.setPath('sessionData', profile);
+}
+
 if (screenshotProfile) {
   mkdirSync(screenshotProfile, { recursive: true });
   const screenshotSession = path.join(screenshotProfile, 'session');
@@ -78,17 +84,6 @@ function getRuntimeRoot(): string {
   return app.isPackaged
     ? path.join(app.getPath('userData'), 'app_data')
     : path.join(process.cwd(), 'app_data');
-}
-
-function initializePackagedData(runtimeRoot: string): void {
-  if (!app.isPackaged) return;
-  const databasePath = path.join(runtimeRoot, 'database', 'green-circle.db');
-  if (existsSync(databasePath)) return;
-
-  const seedRoot = path.join(process.resourcesPath, 'seed-app-data');
-  if (!existsSync(seedRoot)) return;
-  mkdirSync(runtimeRoot, { recursive: true });
-  cpSync(seedRoot, runtimeRoot, { recursive: true, errorOnExist: false });
 }
 
 function rebasePackagedMapPaths(repository: MapRepository, runtimeRoot: string): void {
@@ -162,36 +157,10 @@ app.whenReady().then(async () => {
     const runtimeRoot = getRuntimeRoot();
     if (screenshotProfile) {
       prepareScreenshotRuntime(path.join(process.cwd(), 'app_data'), runtimeRoot);
-    } else {
-      initializePackagedData(runtimeRoot);
     }
     database = openDatabase(path.join(runtimeRoot, 'database', 'green-circle.db'));
     const databasePath = path.join(runtimeRoot, 'database', 'green-circle.db');
     const repository = new MapRepository(database);
-    if (app.isPackaged) {
-      const seedRoot = path.join(
-        process.resourcesPath,
-        'seed-app-data',
-      );
-      if (existsSync(path.join(seedRoot, 'bundled-maps.json'))) {
-        await synchronizePackagedBaseline({
-          database,
-          repository,
-          runtimeRoot,
-          seedRoot,
-        });
-        const packagedArtifactRefresh = await refreshPackagedMapArtifacts({
-          runtimeRoot,
-          seedRoot,
-          parserVersion: parserConfig.parserVersion,
-          profileSchemaVersion: parserConfig.profileSchemaVersion,
-          log: (entry) => console.info('[packaged-artifact-refresh]', entry),
-        });
-        if (packagedArtifactRefresh.failed.length > 0) {
-          console.warn('[packaged-artifact-refresh]', packagedArtifactRefresh);
-        }
-      }
-    }
     rebasePackagedMapPaths(repository, runtimeRoot);
     const fileService = new MapFileService(path.join(runtimeRoot, 'maps'));
     const fileTimeBackfill = await new MapFileTimeBackfillService({

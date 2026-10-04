@@ -542,6 +542,23 @@ describe('地图对比应用服务', () => {
     } finally { await rm(root, { recursive: true, force: true }); }
   });
 
+  it('过期身份不会显示解析完成，正式就绪检查同样拒绝', async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), 'comparison-stale-rules-'));
+    try {
+      const m = map('new', path.join(root, 'new'), 'b'.repeat(64));
+      await writeArtifact(m, '新英雄');
+      const file = path.join(m.dataDirectory, 'artifacts', 'manifest.json');
+      const manifest = JSON.parse(await readFile(file, 'utf8'));
+      manifest.snapshotIdentity = { ...currentSnapshotRules(), sourceSha256: m.fileHash, parserBuildSha256: 'a'.repeat(64) };
+      await writeFile(file, JSON.stringify(manifest));
+      const service = new ComparisonService({ repository: {
+        listMaps: () => [m], getByIds: () => new Map([[m.id, m]]),
+      } });
+      expect((await service.listComparableMaps())[0].status).toBe('not_parsed');
+      await expect(service.assertMapReadyForComparison(m)).rejects.toThrow('解析规则已更新');
+    } finally { await rm(root, { recursive: true, force: true }); }
+  });
+
   it('旧解析器工件不会进入可对比状态', async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), 'comparison-service-'));
     try {

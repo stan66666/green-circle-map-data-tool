@@ -3,11 +3,14 @@
     [string]$OutputRoot = ".packaging\release",
     [switch]$AllowDirtyWorktree,
     [string]$StableFinalReceipt = "",
-    [string]$FinalCloseoutReceipt = ""
+    [string]$FinalCloseoutReceipt = "",
+    [string]$VerificationMap = "",
+    [string]$BaselineVerificationMap = ""
 )
 
 $ErrorActionPreference = "Stop"
 if (-not $FinalCloseoutReceipt) { throw "普通分享包必须提供 -FinalCloseoutReceipt；先完成最终发布 Gate" }
+if (-not $VerificationMap -or -not $BaselineVerificationMap) { throw "必须指定两张真实验收地图；地图仅供隔离验收，不进入分享包" }
 
 function Write-FriendReleaseArchive {
     param(
@@ -263,6 +266,8 @@ $productName
 说明：
 - 本分享包不包含作者的数据库、地图、备份、快照或审计资料。
 - 首次启动通过已有 schema / migration 创建你自己的空数据库；请自行添加地图。
+- 新版使用独立用户数据目录，不自动读取旧版自带的地图；旧目录保留原样。
+- 自己导入的地图会在退出、重启和以后升级后保留。
 - 你自己添加的地图才会出现在地图管理、解析检查和版本选择中。
 - 当前解析器版本为 $parserVersion。
 - 建议定期使用软件内的“备份恢复”功能保存自己的数据。
@@ -297,7 +302,9 @@ $hashTargets | ForEach-Object {
 
 & (Join-Path $PSScriptRoot "release-gate.ps1") `
     -Phase PackagedApp `
-    -PackagedRoot $portableRoot | Out-Host
+    -PackagedRoot $portableRoot `
+    -VerificationMap $VerificationMap `
+    -BaselineVerificationMap $BaselineVerificationMap | Out-Host
 if ($LASTEXITCODE -ne 0) {
     throw "朋友版成品验收未通过，已停止生成压缩包"
 }

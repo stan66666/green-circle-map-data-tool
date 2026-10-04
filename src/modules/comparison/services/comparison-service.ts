@@ -279,6 +279,7 @@ export class ComparisonService {
       || (this.dependencies.expectedProfileSchemaVersion !== undefined
         && manifest.profileSchemaVersion !== this.dependencies.expectedProfileSchemaVersion)
       || manifest.completeness.towerInventory !== true
+      || (manifest.snapshotIdentity && !snapshotIdentityMatches(manifest.snapshotIdentity, map.fileHash, currentSnapshotRules()))
     ) return false;
 
     const databaseRoot = artifactPath(map, 'tower_database');
@@ -512,6 +513,9 @@ export class ComparisonService {
         map.version || map.name,
         '解析工件与登记地图不一致',
       );
+    }
+    if (manifest.snapshotIdentity && !snapshotIdentityMatches(manifest.snapshotIdentity, map.fileHash, currentSnapshotRules())) {
+      throw new ComparisonDataError(map.id, map.version || map.name, '解析规则已更新，请重新解析地图');
     }
     if (manifest.status !== 'ready' && manifest.status !== 'needs_review') {
       throw new ComparisonDataError(

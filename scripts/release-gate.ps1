@@ -4,6 +4,7 @@
     [string]$Phase,
     [string]$PackagedRoot,
     [string]$VerificationMap,
+    [string]$BaselineVerificationMap,
     [string]$ArchivePath,
     [ValidateSet("Rolling", "FullHistory")]
     [string]$AuditMode = "Rolling",
@@ -191,7 +192,7 @@ try {
         }
         if ($FinalCloseoutReceipt) {
             Invoke-NativeGateStep -Name "最终收官 Gate 与源码/构建身份" -Executable "python" -Arguments @(
-                "tools/verify_final_closeout_receipt.py", $FinalCloseoutReceipt
+                "-X", "utf8", "tools/verify_final_closeout_receipt.py", $FinalCloseoutReceipt
             )
             break
         }
@@ -255,6 +256,7 @@ try {
     }
     "PackagedApp" {
         if (-not $PackagedRoot) { throw "PackagedApp 阶段必须提供 PackagedRoot" }
+        if (-not $VerificationMap -or -not $BaselineVerificationMap) { throw "成品必须提供两张真实地图以验收导入、解析和对比" }
         $env:GREEN_CIRCLE_PACKAGED_ROOT = [System.IO.Path]::GetFullPath($PackagedRoot)
         $arguments = @(
             "tools/verify_friend_release_package.py",
@@ -265,6 +267,10 @@ try {
         Invoke-NativeGateStep -Name "无数据基座首次启动 / 真实 IPC / 三主题" -Executable "node" -Arguments @(
             "scripts/validation/share-package-empty-smoke.mjs", $env:GREEN_CIRCLE_PACKAGED_ROOT,
             (Join-Path $reportRoot "packaged-empty-$timestamp")
+        )
+        Invoke-NativeGateStep -Name "成品真实导入 / 自动解析 / 界面对比 / 正反向 / 旧标识拒绝 / 重启保留" -Executable "node" -Arguments @(
+            "scripts/validation/share-package-import-compare.mjs", $env:GREEN_CIRCLE_PACKAGED_ROOT,
+            (Join-Path $reportRoot "packaged-import-$timestamp"), $BaselineVerificationMap, $VerificationMap
         )
         break
     }

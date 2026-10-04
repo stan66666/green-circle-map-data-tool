@@ -1,55 +1,26 @@
 // Runs the shipped executable, real packaged main/preload/IPC, fresh user profile.
-// The inspector only isolates userData; application IPC stays real.
+// The inspector isolates appData; the shipped main chooses its own user profile.
 // Native picker cancellation is explicitly simulated after that IPC is exercised.
 import path from 'node:path';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { spawn } from 'node:child_process';
-import { createRequire } from 'node:module';
+import { launchPackagedApp } from './packaged-app-driver.mjs';
 import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import assert from 'node:assert/strict';
 const root = path.resolve(process.argv[2]);
 const out = path.resolve(process.argv[3]);
-const require = createRequire(path.join(process.env.GC_AUTOMATION_MODULES ?? 'C:/Users/wuhu~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules', 'bundle.cjs'));
-const { chromium } = require('playwright');
 await mkdir(out, { recursive: true });
-const profile = path.join(out, `fresh-profile-${Date.now()}`);
-const cwd = path.join(out, 'independent-cwd');
-await mkdir(profile, { recursive: true }); await mkdir(cwd, { recursive: true });
-
-const env = { ...process.env, GC_SHARE_TEST_PROFILE: profile }; delete env.ELECTRON_RUN_AS_NODE; delete env.VITE_DEV_SERVER_URL;
+const appData = path.join(out, `isolated-appdata-${Date.now()}`);
+const profile = path.join(appData, 'green-circle-map-manager-user-v1');
+const legacyFile = path.join(appData, '无聊的小工具/app_data/database/green-circle.db');
+await mkdir(path.dirname(legacyFile), { recursive: true });
+const legacy = new DatabaseSync(legacyFile);
+legacy.exec("CREATE TABLE maps(id TEXT); INSERT INTO maps VALUES ('old-bundled-map')"); legacy.close();
 const result = { packagedRoot: root, profile, checks: [], captures: [], errors: [], failedRequests: [], themes: ['minimal','technology','anime'] };
 let app;
 try {
-  // Pause the unchanged shipped main before it runs; only redirect userData.
-  // Packaged Electron ignores -r preloads, so isolation uses its Node inspector.
-  const child = spawn(path.join(root,'无聊的小工具.exe'), ['--inspect-brk=0','--remote-debugging-port=0','--disable-gpu'], {cwd,env,windowsHide:true});
-  app={close:async()=>{child.kill();}};
-  let logs=''; const waitFor = async predicate => { const end=Date.now()+60000; while(Date.now()<end) { const v=predicate(); if(v) return v; await new Promise(r=>setTimeout(r,40)); } throw new Error('startup timeout: '+logs); };
-  child.stdout.on('data',b=>logs+=b.toString()); child.stderr.on('data',b=>logs+=b.toString());
-  const nodeUrl=await waitFor(()=>logs.match(/Debugger listening on (ws:\/\/[^\s]+)/)?.[1]);
-  const socket=new WebSocket(nodeUrl); await new Promise((resolve,reject)=>{socket.onopen=resolve;socket.onerror=reject;});
-  let next=0;const pending=new Map();const paused=[];
-  socket.onmessage=event=>{const m=JSON.parse(event.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);if(m.error)p?.reject(new Error(JSON.stringify(m.error)));else p?.resolve(m.result);}if(m.method==='Debugger.paused')paused.push(m.params);};
-  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++next;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}));});
-  await send('Runtime.enable');await send('Debugger.enable');
-  const breakpoint=await send('Debugger.setBreakpointByUrl',{urlRegex:'resources[/\\\\]app[/\\\\]dist[/\\\\]electron[/\\\\]main\\.js$',lineNumber:0});
-  await send('Runtime.runIfWaitingForDebugger');
-  let mainPause;
-  for(let attempts=0;attempts<8;attempts++) {
-    const pause=await waitFor(()=>paused.shift());
-    if(pause.hitBreakpoints?.includes(breakpoint.breakpointId)) {mainPause=pause;break;}
-    await send('Debugger.resume');
-  }
-  assert(mainPause,'paused at the shipped main entry');
-  const electronExpression=`process.getBuiltinModule('module').createRequire(${JSON.stringify(path.join(root,'resources/app/package.json'))})('electron')`;
-  const isolated=await send('Debugger.evaluateOnCallFrame',{callFrameId:mainPause.callFrames[0].callFrameId,expression:`${electronExpression}.app.setPath('userData',${JSON.stringify(profile)}); ${electronExpression}.app.disableHardwareAcceleration();`,returnByValue:true});
-  assert(!isolated.exceptionDetails,JSON.stringify(isolated));
-  await send('Debugger.removeBreakpoint',{breakpointId:breakpoint.breakpointId}); await send('Debugger.resume');
-  const chromeUrl=await waitFor(()=>logs.match(/DevTools listening on (ws:\/\/[^\s]+)/)?.[1]);
-  const browser=await chromium.connectOverCDP(chromeUrl);
-  app={evaluate:async fn=>{const v=await send('Runtime.evaluate',{expression:`(${fn.toString()})(${electronExpression})`,awaitPromise:true,returnByValue:true});if(v.exceptionDetails)throw new Error(JSON.stringify(v.exceptionDetails));return v.result.value;},close:async()=>{await writeFile(path.join(out,'process.log'),logs);await send('Runtime.evaluate',{expression:`${electronExpression}.app.quit()`}).catch(()=>{});socket.close();await browser.close().catch(()=>{});child.kill();}};
-  const page=await waitFor(()=>browser.contexts()[0]?.pages()[0]);
+  app = await launchPackagedApp(root, out, appData);
+  const page = app.page;
   page.on('pageerror', e => result.errors.push(e.message));
   page.on('requestfailed', r => result.failedRequests.push({url:r.url(),error:r.failure()?.errorText}));
   page.on('console', m => { if(m.type()==='error') result.errors.push(m.text()); });
@@ -60,7 +31,9 @@ try {
   assert(result.runtime.isPackaged && path.resolve(result.runtime.appPath) === path.join(root,'resources','app'));
   assert.equal(path.resolve(result.runtime.userData),profile);
   assert.equal((await page.evaluate(() => window.desktopApi.maps.list())).length,0);
-  result.checks.push('fresh startup, real IPC, zero maps, shipped main and resources');
+  const oldDb = new DatabaseSync(legacyFile,{readOnly:true});
+  assert.equal(oldDb.prepare('SELECT COUNT(*) AS n FROM maps').get().n,1); oldDb.close();
+  result.checks.push('legacy profile retained and ignored; shipped main selected stable user profile; real IPC returned zero maps');
   const route = async id => { await page.locator(`[data-route="${id}"]`).click(); await page.waitForTimeout(250); };
   const capture = async name => {
     await page.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(()=>{}))));

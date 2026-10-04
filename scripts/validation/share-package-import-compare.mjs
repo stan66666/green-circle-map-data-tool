@@ -1,0 +1,92 @@
+import path from 'node:path';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { launchPackagedApp } from './packaged-app-driver.mjs';
+
+const [rootArg, outArg, baselineArg, currentArg] = process.argv.slice(2);
+assert(rootArg && outArg && baselineArg && currentArg, 'requires packaged root, evidence directory and two real maps');
+const root=path.resolve(rootArg), out=path.resolve(outArg);
+const sources=[path.resolve(baselineArg),path.resolve(currentArg)];
+const hash=async p=>createHash('sha256').update(await readFile(p)).digest('hex');
+const sourceHashes=await Promise.all(sources.map(hash));
+assert.notEqual(sourceHashes[0],sourceHashes[1],'two distinct maps');
+await mkdir(out,{recursive:true});
+const appData=path.join(out,`appdata-${Date.now()}`);
+const result={status:'FAIL',checks:[],errors:[],sourceHashes,parserStatuses:[],comparisons:[]};
+let app;
+try {
+  app=await launchPackagedApp(root,out,appData);
+  const page=app.page;
+  page.on('pageerror',e=>result.errors.push(e.message));
+  await page.waitForFunction(()=>Boolean(window.desktopApi));
+  assert.equal((await page.evaluate(()=>window.desktopApi.maps.list())).length,0);
+  const maps=[];
+  for(const source of sources) {
+    await app.evaluate(({dialog},file)=>{globalThis.__pickerOriginal=dialog.showOpenDialog;dialog.showOpenDialog=async()=>({canceled:false,filePaths:[file]});},source);
+    const prepared=await page.evaluate(()=>window.desktopApi.maps.chooseAndPrepare());
+    await app.evaluate(({dialog})=>{dialog.showOpenDialog=globalThis.__pickerOriginal;});
+    assert(prepared && ['new-map','needs-choice'].includes(prepared.status),JSON.stringify(prepared));
+    const map=await page.evaluate(input=>window.desktopApi.maps.confirm(input),{pendingId:prepared.pendingId,mode:prepared.status==='needs-choice'?'new-version':'new-map',version:path.basename(source,'.w3x')});
+    maps.push(map);
+    const end=Date.now()+20*60*1000;
+    let parsed;
+    while(Date.now()<end) {
+      const statuses=await page.evaluate(()=>window.desktopApi.mapArtifacts.listStatuses());
+      assert(statuses.ok,JSON.stringify(statuses));
+      parsed=statuses.data.find(s=>s.mapId===map.id);
+      assert(parsed?.status!=='failed',JSON.stringify(parsed));
+      if(['ready','needs_review'].includes(parsed?.status)) break;
+      await new Promise(r=>setTimeout(r,1000));
+    }
+    assert(['ready','needs_review'].includes(parsed?.status),'parse timed out');
+    result.parserStatuses.push(parsed);
+    console.log(JSON.stringify({event:'real-map-parsed',version:map.version,status:parsed.status,counts:parsed.counts}));
+  }
+  result.checks.push('two distinct real maps imported and automatically parsed by shipped standalone parser through real IPC');
+  const options=await page.evaluate(()=>window.desktopApi.comparison.listMaps());
+  assert(options.ok,JSON.stringify(options));
+  assert.equal(options.data.length,2);
+  assert(options.data.every(m=>['ready','needs_review'].includes(m.status)));
+  // Exercise the visible Start Comparison button and the shipped worker.
+  await page.locator('[data-route="comparison"]').click();
+  await page.getByRole('button',{name:'开始对比',exact:true}).click();
+  await page.locator('.comparison-overview').first().waitFor({timeout:240000});
+  assert(!(await page.locator('body').innerText()).includes('解析数据不完整'));
+  await page.screenshot({path:path.join(out,'real-comparison.png')});
+  result.checks.push('visible Start Comparison button rendered a real comparison report');
+  for(const [baseline,current] of [[maps[0],maps[1]],[maps[1],maps[0]]]) {
+    const response=await page.evaluate(input=>window.desktopApi.comparison.compare(input),{baselineMapId:baseline.id,currentMapId:current.id});
+    assert(response.ok,JSON.stringify(response));
+    const report=response.data;
+    assert.equal(report.commonFactComparison.knownCoverage.baselineSnapshotIdentity,'verified');
+    assert.equal(report.commonFactComparison.knownCoverage.currentSnapshotIdentity,'verified');
+    assert.equal(report.commonFactComparison.knownCoverage.originalMapCoverageComplete,false);
+    await writeFile(path.join(out,`comparison-${result.comparisons.length}.json`),JSON.stringify(report));
+    result.comparisons.push({baseline:baseline.version,current:current.version,summary:report.summary,identity:report.commonFactComparison.knownCoverage});
+  }
+  result.checks.push('forward and reverse comparisons passed current snapshot identity; full-map coverage remains unclaimed');
+  const manifestFile=path.join(maps[1].dataDirectory,'artifacts/manifest.json');
+  const originalManifest=await readFile(manifestFile,'utf8');
+  try {
+    const stale=JSON.parse(originalManifest); stale.snapshotIdentity.parserBuildSha256='0'.repeat(64);
+    await writeFile(manifestFile,JSON.stringify(stale));
+    const staleOptions=await page.evaluate(()=>window.desktopApi.comparison.listMaps());
+    assert.equal(staleOptions.data.find(m=>m.mapId===maps[1].id).status,'not_parsed');
+    const refused=await page.evaluate(input=>window.desktopApi.comparison.compare(input),{baselineMapId:maps[0].id,currentMapId:maps[1].id});
+    assert.equal(refused.ok,false); assert.equal(refused.error.code,'COMPARISON_DATA_NOT_READY');
+  } finally { await writeFile(manifestFile,originalManifest); }
+  result.checks.push('stale identity hidden from ready selection and rejected by real worker');
+  await app.close(); app=null;
+  app=await launchPackagedApp(root,path.join(out,'restart'),appData);
+  await app.page.waitForFunction(()=>Boolean(window.desktopApi));
+  assert.deepEqual((await app.page.evaluate(()=>window.desktopApi.maps.list())).map(m=>m.id).sort(),maps.map(m=>m.id).sort());
+  result.checks.push('restart preserves exactly the two user imports');
+  assert.equal(result.errors.length,0);
+  result.status='PASS';
+} catch(error) {result.errors.push(error.stack??String(error));}
+finally {if(app)await app.close().catch(()=>{});}
+assert.deepEqual(await Promise.all(sources.map(hash)),sourceHashes,'source maps unchanged');
+await writeFile(path.join(out,'import-compare.json'),JSON.stringify(result,null,2));
+console.log(JSON.stringify(result));
+if(result.status!=='PASS')process.exitCode=1;
