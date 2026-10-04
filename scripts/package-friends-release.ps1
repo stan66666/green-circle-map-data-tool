@@ -300,20 +300,33 @@ $hashTargets | ForEach-Object {
     "{0}  {1}" -f $hash.Hash.ToLowerInvariant(), $relativePath
 } | Set-Content -LiteralPath (Join-Path $portableRoot "关键文件SHA256.txt") -Encoding UTF8
 
-& (Join-Path $PSScriptRoot "release-gate.ps1") `
-    -Phase PackagedApp `
-    -PackagedRoot $portableRoot `
-    -VerificationMap $VerificationMap `
-    -BaselineVerificationMap $BaselineVerificationMap | Out-Host
-if ($LASTEXITCODE -ne 0) {
-    throw "朋友版成品验收未通过，已停止生成压缩包"
-}
-
 Write-FriendReleaseArchive -SourceDirectory $portableRoot -DestinationPath $archivePath -ArchiveRootName $portableName
 & (Join-Path $PSScriptRoot "release-gate.ps1") -Phase Archive -ArchivePath $archivePath | Out-Host
 if ($LASTEXITCODE -ne 0) {
     Remove-Item -LiteralPath $archivePath -Force -ErrorAction SilentlyContinue
     throw "朋友版最终 ZIP 验收未通过，已删除无效压缩包"
+}
+# Exercise the actual extracted ZIP, rather than only its assembly directory.
+$unpackedRoot = Join-Path $workspace.path "release-unpacked"
+$env:GREEN_CIRCLE_VERIFY_ZIP = [System.IO.Path]::GetFullPath($archivePath)
+$env:GREEN_CIRCLE_VERIFY_TARGET = [System.IO.Path]::GetFullPath($unpackedRoot)
+$extractCode = @'
+import os, zipfile
+with zipfile.ZipFile(os.environ["GREEN_CIRCLE_VERIFY_ZIP"]) as archive:
+    archive.extractall("\\\\?\\" + os.environ["GREEN_CIRCLE_VERIFY_TARGET"])
+'@
+try {
+    $extractCode | python -
+    if ($LASTEXITCODE -ne 0) { throw "最终 ZIP 解压失败" }
+    & (Join-Path $PSScriptRoot "release-gate.ps1") `
+        -Phase PackagedApp `
+        -PackagedRoot (Join-Path $unpackedRoot $portableName) `
+        -VerificationMap $VerificationMap `
+        -BaselineVerificationMap $BaselineVerificationMap | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "最终 ZIP 解压后的真实运行验收失败" }
+} catch {
+    Remove-Item -LiteralPath $archivePath -Force -ErrorAction SilentlyContinue
+    throw
 }
 $archiveHash = Get-FileHash -Algorithm SHA256 -LiteralPath $archivePath
 "{0}  {1}" -f $archiveHash.Hash.ToLowerInvariant(), (Split-Path -Leaf $archivePath) |
