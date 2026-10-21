@@ -59,6 +59,28 @@ function harness(overrides: Partial<ComparisonClient> = {}) {
 }
 
 describe('地图对比 Store', () => {
+  it('keeps a completed result for unchanged selections and page return without recomparing',async()=>{
+    const saved={...report,resultIdentity:'completed-old-new'},getCached=vi.fn(async()=>null as MapComparisonReport|null),{store,client}=harness({getCached,compare:vi.fn(async()=>saved)});
+    await store.getState().initialize();await store.getState().compare();getCached.mockResolvedValue(saved);
+    const first=store.getState().report;store.getState().selectBaseline('old');store.getState().selectCurrent('new');expect(store.getState().report).toBe(first);
+    await store.getState().initialize();expect(store.getState().report).toBe(first);expect(client.compare).toHaveBeenCalledTimes(1);expect(store.getState().checkingSavedResult).toBe(false);
+  });
+
+  it('restores directed combinations separately and removes a saved result after backend invalidation',async()=>{
+    const results=new Map<string,MapComparisonReport>(),key=(a:string,b:string)=>JSON.stringify([a,b]),getCached=vi.fn(async(input)=>results.get(key(input.baselineMapId,input.currentMapId))??null),compare=vi.fn(async(input)=>{const result={...report,resultIdentity:key(input.baselineMapId,input.currentMapId)};results.set(result.resultIdentity,result);return result;}),{store}=harness({getCached,compare});
+    await store.getState().initialize();await store.getState().compare();const forward=store.getState().report;
+    store.getState().selectBaseline('new');store.getState().selectCurrent('old');await store.getState().initialize();expect(store.getState().report).toBeNull();await store.getState().compare();expect(store.getState().report?.resultIdentity).toBe(key('new','old'));
+    store.getState().selectBaseline('old');store.getState().selectCurrent('new');await store.getState().initialize();expect(store.getState().report).toBe(forward);expect(compare).toHaveBeenCalledTimes(2);
+    results.delete(key('old','new'));await store.getState().initialize();expect(store.getState().report).toBeNull();expect(compare).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not let an old lookup or failed comparison clear a newer selected successful result',async()=>{
+    const lookups:Array<(r:MapComparisonReport|null)=>void>=[],getCached=vi.fn(()=>new Promise<MapComparisonReport|null>(resolve=>lookups.push(resolve))),{store}=harness({getCached});
+    const initial=store.getState().initialize();await vi.waitFor(()=>expect(lookups).toHaveLength(1));lookups[0](null);await initial;
+    await store.getState().compare();const first=store.getState().report;
+    store.getState().selectBaseline('new');store.getState().selectCurrent('old');await vi.waitFor(()=>expect(lookups).toHaveLength(2));
+    store.getState().selectBaseline('old');store.getState().selectCurrent('new');await vi.waitFor(()=>expect(lookups).toHaveLength(3));lookups[2](first);await vi.waitFor(()=>expect(store.getState().checkingSavedResult).toBe(false));lookups[1](null);await Promise.resolve();expect(store.getState().report).toBe(first);
+  });
   it('discards a completed report if the selected maps changed during background work', async () => {
     let finish!: (value: MapComparisonReport) => void;
     const { store } = harness({ compare: () => new Promise(resolve => { finish = resolve; }) });

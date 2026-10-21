@@ -1,6 +1,9 @@
+import {readActiveReconstruction} from './reconstruction-snapshot-store.js';
+import {validateReconstructionMechanics} from './reconstruction-mechanic-validation.js';
 import {createHash} from 'node:crypto';
-import {readFile,realpath,stat} from 'node:fs/promises';
+import {readFile,realpath,stat} from './coverage-storage.js';
 import path from 'node:path';
+import {performanceSpan} from './performance-trace.js';
 import type {CanonicalFactSnapshot} from '@/shared/types/data-coverage.js';
 import type {MechanicFactDocument,MechanicSnapshot,MechanicComparisonSnapshot} from '@/shared/types/mechanic-fact.js';
 import {projectMechanicRelations} from '@/modules/comparison/services/mechanic-comparison-service.js';
@@ -12,6 +15,7 @@ const operations=['damage','heal','armor_change','attack_speed_change','movement
 const stable=(v:unknown)=>JSON.stringify(v,(_k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a.localeCompare(b))):x);
 
 export function validateMechanicDocument(doc:MechanicFactDocument,canonical:CanonicalFactSnapshot,unknownSha:string):void {
+  if(doc.reconstructionInput){validateReconstructionMechanics(doc,canonical);return;}
   const unknown=canonical.unknownLayer;
   if(canonical.unknownAvailability!=='available'||!unknown||doc.schemaVersion!==1||doc.snapshotId!==unknown.snapshotId||doc.sourceSha256!==unknown.sourceSha256
     ||doc.unknownGraphSha256!==unknownSha||doc.coverageRunId!==unknown.coverageRunId||stable(doc.sourceParserIdentity)!==stable(unknown.parserIdentity)
@@ -75,9 +79,10 @@ export function validateMechanicDocument(doc:MechanicFactDocument,canonical:Cano
 }
 
 /** Optional, integrity checked sidecar. Missing legacy artifacts never imply emptiness. */
-export async function readMechanicSnapshot(directory:string,canonical:CanonicalFactSnapshot):Promise<MechanicSnapshot> {
+export async function readMechanicSnapshot(directory:string,canonical:CanonicalFactSnapshot,mode:'effective'|'native'='effective'):Promise<MechanicSnapshot> {
   const unavailable=(availability:MechanicSnapshot['availability'],message:string):MechanicSnapshot=>({availability,document:null,issues:[message]});
   try {
+    if(mode==='effective'&&canonical.knownLayer?.reconstructionSnapshot){const active=await readActiveReconstruction(directory,canonical.knownLayer.mapSha256,'comparison');if(!active)throw new Error('active_reconstruction_missing');validateMechanicDocument(active.mechanics,canonical,'');return {availability:'available',document:active.mechanics,issues:[]};}
     const root=path.join(directory,'artifacts/coverage/mechanics');let manifest;
     try {
       const processing=JSON.parse(await readFile(path.join(root,'processing.json'),'utf8'));
@@ -91,19 +96,26 @@ export async function readMechanicSnapshot(directory:string,canonical:CanonicalF
     // The verified historical sample contains more static unknown sites than
     // the candidates. Keep a finite bound while supporting that complete graph.
     if(!file.startsWith(base+path.sep)||(await stat(file)).size>512*1024*1024)throw new Error('mechanic_archive_bounds');
-    const bytes=await readFile(file);if(sha(bytes)!==manifest.sha256)throw new Error('mechanic_archive_integrity_failed');
-    const doc=JSON.parse(bytes.toString('utf8')) as MechanicFactDocument;
+    const endGraph=performanceSpan('mechanic.graph_load',{sourceSha:manifest.sourceSha256});
+    const fine=(stage:string,details:Record<string,unknown>={})=>manifest.sourceSha256===process.env.GC_MECHANIC_PROFILE_SOURCE_SHA?performanceSpan('mechanic.'+stage,{sourceSha:manifest.sourceSha256,...details}):()=>undefined;
+    const bytes=await readFile(file);const endHash=fine('manifest_byte_hash',{bytes:bytes.length});if(sha(bytes)!==manifest.sha256)throw new Error('mechanic_archive_integrity_failed');endHash();
+    const doc=(()=>{const endText=fine('utf8_decode');const text=bytes.toString('utf8');endText();
+      const endParse=fine('json_parse',{characters:text.length});const parsed=JSON.parse(text) as MechanicFactDocument;endParse();return parsed;})();
+    endGraph();
     const unknownManifest=JSON.parse(await readFile(path.join(directory,'artifacts/coverage/facts/manifest.json'),'utf8'));
     if(stable(doc.ruleIdentity)!==stable(manifest.ruleIdentity)||doc.sourceSha256!==manifest.sourceSha256||doc.snapshotId!==manifest.snapshotId
       ||manifest.unknownGraphSha256!==unknownManifest.sha256)throw new Error('mechanic_manifest_identity_mismatch');
-    validateMechanicDocument(doc,canonical,unknownManifest.sha256);
+    const endValidation=performanceSpan('mechanic.validation',{sourceSha:doc.sourceSha256,mechanics:doc.mechanics?.length});
+    validateMechanicDocument(doc,canonical,unknownManifest.sha256);endValidation();
     return {availability:'available',document:doc,issues:[]};
   } catch(e){return unavailable('source_unavailable',e instanceof Error?e.message:String(e));}
 }
 
 /** Full validation precedes projection; the persisted graph/catalogue stay intact. */
-export async function readMechanicComparisonSnapshot(directory:string,canonical:CanonicalFactSnapshot):Promise<MechanicComparisonSnapshot> {
-  const snapshot=await readMechanicSnapshot(directory,canonical),doc=snapshot.document;
-  return {availability:snapshot.availability,issues:snapshot.issues,projection:'comparison_facts_only',
+export async function readMechanicComparisonSnapshot(directory:string,canonical:CanonicalFactSnapshot,mode:'effective'|'native'='effective'):Promise<MechanicComparisonSnapshot> {
+  const snapshot=await readMechanicSnapshot(directory,canonical,mode),doc=snapshot.document;
+  const endProjection=performanceSpan('mechanic.projection',{sourceSha:doc?.sourceSha256});
+  const result:MechanicComparisonSnapshot={availability:snapshot.availability,issues:snapshot.issues,projection:'comparison_facts_only',
     document:doc?{schemaVersion:doc.schemaVersion,snapshotId:doc.snapshotId,sourceSha256:doc.sourceSha256,ruleIdentity:doc.ruleIdentity,mechanics:projectMechanicRelations(doc)}:null};
+  endProjection();return result;
 }

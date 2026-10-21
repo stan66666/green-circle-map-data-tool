@@ -1,0 +1,68 @@
+/* Data-first technology presentation. Shared readers retain all values/evidence. */
+@layer neural-technology {
+html[data-theme='technology'] .neural-home-workspace { grid-template-columns: minmax(0,1fr) 340px !important; gap: 24px !important; min-height: 0 !important; }
+html[data-theme='technology'] .neural-home-canvas { display: flex !important; flex-direction: column; padding: 22px !important; min-height: 420px !important; height: auto !important; border: 1px solid #35424b; border-radius: 10px; background: #11171e; }
+html[data-theme='technology'] .neural-home-origin { position: static !important; display: flex !important; align-items: center; gap: 14px; width: auto !important; height: auto !important; margin: 0 0 22px !important; transform: none !important; text-align: left; }
+html[data-theme='technology'] .neural-home-origin .neural-orb { position: static !important; width: 54px !important; height: 54px !important; transform: none !important; margin: 0 !important; }
+html[data-theme='technology'] .neural-home-origin > small { display: none; }
+html[data-theme='technology'] .neural-origin-count { margin-left: auto !important; }
+html[data-theme='technology'] .neural-home-nodes { position: static !important; display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); width: auto !important; gap: 12px !important; }
+html[data-theme='technology'] .neural-module-node { position: relative !important; inset: auto !important; width: 100% !important; min-height: 90px !important; padding: 14px !important; transform: none !important; border: 1px solid #35424b !important; background: #182029 !important; box-shadow: none !important; }
+html[data-theme='technology'] .neural-module-node[aria-pressed='true'] { border-color: #7b6a94 !important; background: #282132 !important; box-shadow: none !important; }
+html[data-theme='technology'] .neural-home-links { top: auto !important; bottom: 0 !important; height: 26px !important; opacity: .5; }
+html[data-theme='technology'] .neural-canvas-signature { display: none !important; }
+html[data-theme='technology'] .neural-canvas-hint { position: static !important; margin-top: 18px; }
+html[data-theme='technology'] .app-shell :is(.neural-home-inspector,.classified-tower-card,.wave-monster-card,.pet-monster-card,.pet-profile,.comparison-controls,.inspection-explanation,.backup-safety-band,.motion-settings-panel,.monster-rule-band) { box-shadow: none !important; }
+html[data-theme='technology'] .technology-inline-profile .profile-mechanism { min-height: 0 !important; padding: 9px 12px !important; margin-bottom: 12px !important; }
+html[data-theme='technology'] .technology-inline-profile .profile-reading-bar { padding-block: 6px !important; min-height: 36px !important; }
+html[data-theme='technology'] .technology-inline-profile .dialog-header.player-profile-header { padding: 10px 16px !important; min-height: 66px !important; }
+html[data-theme='technology'] .technology-inline-profile .player-profile-portrait { width: 42px !important; height: 42px !important; }
+html[data-theme='technology'] .technology-inline-profile .player-profile-dialog {
+  position: static !important; width: 100% !important; min-width: 0 !important; max-width: none !important;
+  height: auto !important; max-height: none !important; margin: 0 !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #11171e !important;
+}
+html[data-theme='technology'] .technology-inline-profile .tech-dossier-workspace {
+  grid-template-columns: 180px minmax(0,1fr) 120px !important; gap: 14px !important;
+}
+html[data-theme='technology'] .technology-inline-profile .tech-dossier-workspace > * { min-width: 0 !important; overflow-wrap: anywhere; }
+html[data-theme='technology'] .technology-inline-profile .player-profile-body {
+  width: 100%; box-sizing: border-box; min-width: 0; max-height: calc(100vh - 370px) !important;
+  min-height: 300px; overflow: auto; padding: 16px !important;
+}
+html[data-theme='technology'] :is(.page-header:not(.tower-page-header),.table-section:not(.tower-catalog-section),.motion-settings-panel,.theme-option) { box-shadow: none !important; }
+html[data-theme='technology'] .technology-inline-profile .dialog-header.player-profile-header { background: #151d25 !important; }
+:root[data-theme="technology"] .main-content { --tech-panel-glow: none; }
+:root[data-theme="technology"] :is(.page-header:not(.tower-page-header),.table-section:not(.tower-catalog-section),.motion-settings-panel,.theme-option) {
+  box-shadow: none; border-color: #39474e; background-color: #11171e;
+}
+:root[data-theme="technology"] :is(h1,h2,h3,strong) { text-shadow: none; }
+:root[data-theme="technology"] .technology-data-workspace { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 0; min-height: 530px; }
+:root[data-theme="technology"] .technology-data-index { min-width: 0; border-right: 1px solid #35424b; background: #10151c; }
+:root[data-theme="technology"] .technology-data-index > header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #35424b; }
+:root[data-theme="technology"] .technology-data-index > header > span { margin-left: auto; color: #a6b6bf; }
+:root[data-theme="technology"] .technology-index-orb { width: 36px; height: 36px; position: relative; overflow: hidden; }
+:root[data-theme="technology"] .technology-index-orb .neural-orb { width: 36px; height: 36px; position: static; transform: none; }
+:root[data-theme="technology"] .technology-data-nodes { display: flex; flex-direction: column; max-height: calc(100vh - 370px); min-height: 320px; overflow-y: auto; padding: 8px; }
+:root[data-theme="technology"] .technology-data-nodes button { display: flex; flex-shrink: 0; justify-content: space-between; align-items: center; min-height: 40px; gap: 8px; padding: 9px 10px; text-align: left; color: #dce5eb; background: transparent; border: 1px solid transparent; border-radius: 6px; box-shadow: none; }
+:root[data-theme="technology"] .technology-data-nodes button small { color: #8fabb5; font-size: 11px; }
+:root[data-theme="technology"] .technology-data-nodes button[aria-pressed="true"] { color: #bef2dd; border-color: #466b62; background: #1b302b; }
+:root[data-theme="technology"] .technology-data-nodes button:focus-visible { outline: 2px solid #87d6c2; outline-offset: -2px; }
+:root[data-theme="technology"] .technology-data-reading { min-width: 0; background: #11171e; }
+:root[data-theme="technology"] .technology-data-reading > header { display: flex; justify-content: space-between; align-items: center; min-height: 55px; padding: 8px 16px; border-bottom: 1px solid #35424b; }
+:root[data-theme="technology"] .technology-inline-profile .dialog-panel { position: static; width: 100%; max-width: none; height: auto; max-height: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: #11171e; }
+:root[data-theme="technology"] .technology-inline-profile .player-profile-header { padding: 14px 18px; min-height: 70px; }
+:root[data-theme="technology"] .technology-inline-profile .player-profile-body { max-height: calc(100vh - 420px); min-height: 300px; overflow: auto; padding: 16px; }
+:root[data-theme="technology"] .technology-inline-profile .profile-theme-art { display: none; }
+:root[data-theme="technology"] .technology-inline-profile :is(.profile-command-layout,.tech-dossier-layout) { display: block; }
+:root[data-theme="technology"] .technology-inline-profile :is(.profile-overview,.profile-skills,.player-skill-section) { box-shadow: none; }
+@media(max-width:1000px) {
+  html[data-theme='technology'] .neural-home-workspace { grid-template-columns: minmax(0,1fr) !important; }
+  html[data-theme='technology'] .technology-inline-profile .tech-dossier-workspace { grid-template-columns: minmax(0,1fr) !important; }
+  :root[data-theme="technology"] .technology-data-workspace { grid-template-columns: 180px minmax(0,1fr); }
+}
+@media(max-width:760px) {
+  :root[data-theme="technology"] .technology-data-workspace { grid-template-columns: 1fr; }
+  :root[data-theme="technology"] .technology-data-nodes { max-height: 180px; min-height: 0; }
+}
+}

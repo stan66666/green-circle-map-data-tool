@@ -28,6 +28,27 @@ beforeEach(() => {
 });
 
 describe('宠物数据页面', () => {
+  it('显示分支缺证和旧说明冲突，技术字段留在折叠来源详情', async () => {
+    const response = await window.desktopApi.pets.getMapData('map-1');
+    if (!response.ok) throw new Error('fixture unavailable');
+    response.data.pets[2].skillBranches = [{
+      abilityId: 'A0RN', skillName: '嗜血术', ordinaryTalentEffect: '攻速待核实',
+      candyLevels: [], conditionalEffect: '', needsManualReview: true,
+      configurationStatus: 'partial', missingParameters: ['DataA6'], tooltipConflict: true,
+      reviewReasons: ['默认或继承后的有效值尚未确认。'],
+    }];
+    vi.mocked(window.desktopApi.pets.getMapData).mockResolvedValue(response);
+    render(<PetDataPage />);
+    await userEvent.click(await screen.findByRole('button', { name: /青蛙头像.*青蛙/u }));
+    expect(screen.getByText('部分等级参数待核实')).toBeVisible();
+    expect(screen.getByText('旧说明与配置不一致')).toBeVisible();
+    expect(screen.getByLabelText('待核实原因')).toHaveTextContent('默认或继承后的有效值尚未确认。');
+    const source = screen.getByText('缺少显式值的字段：DataA6');
+    expect(source.closest('details')).not.toHaveAttribute('open');
+    expect(source).not.toBeVisible();
+    expect(screen.queryByText('配置已核实')).not.toBeInTheDocument();
+  });
+
   it('切换随机分支时同步更换普通天赋和糖果效果，切回旧宠物保持兼容', async () => {
     const response = await window.desktopApi.pets.getMapData('map-1');
     if (!response.ok) throw new Error('fixture unavailable');

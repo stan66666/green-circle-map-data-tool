@@ -1,8 +1,14 @@
+import type {} from '../shared/private-build.js';
 import type { DesktopApi, IpcInvoke } from '../shared/types/desktop-api.js';
 import { ipcChannels } from './ipc/channels.js';
+import {readMapTaskResponse,type WorkbenchDesktopApi} from '../shared/workbench-api.js';
 
-export function createDesktopApi(invoke: IpcInvoke): DesktopApi {
+export function createDesktopApi(invoke: IpcInvoke): WorkbenchDesktopApi {
   return {
+    ...(__GREEN_CIRCLE_PRIVATE_BUILD__ ? { beastmasterSkillLock: {
+      getState: () => invoke(ipcChannels.beastmasterLockGetState) as ReturnType<DesktopApi['beastmasterSkillLock']['getState']>,
+      configure: (configuration) => invoke(ipcChannels.beastmasterLockConfigure, configuration) as ReturnType<DesktopApi['beastmasterSkillLock']['configure']>,
+    } } : {}) as Pick<DesktopApi, 'beastmasterSkillLock'>,
     windowControls: {
       minimize: () =>
         invoke(ipcChannels.windowMinimize) as ReturnType<
@@ -39,6 +45,8 @@ export function createDesktopApi(invoke: IpcInvoke): DesktopApi {
         invoke(ipcChannels.mapsArchive, { mapId, confirmed }) as ReturnType<
           DesktopApi['maps']['archive']
         >,
+      delete: (mapId, confirmed) =>
+        invoke(ipcChannels.mapsDelete, { mapId, confirmed }) as ReturnType<DesktopApi['maps']['delete']>,
       restore: (mapId) =>
         invoke(ipcChannels.mapsRestore, mapId) as ReturnType<
           DesktopApi['maps']['restore']
@@ -57,6 +65,9 @@ export function createDesktopApi(invoke: IpcInvoke): DesktopApi {
         >,
     },
     mapArtifacts: {
+      listTasks:async()=>readMapTaskResponse(await invoke(ipcChannels.mapArtifactsListTasks)),
+      cancel:(mapId)=>invoke(ipcChannels.mapArtifactsCancel,mapId) as Promise<import('../shared/types/safe-ipc.js').SafeIpcResult<boolean>>,
+      getTaskStatus:(mapId)=>invoke(ipcChannels.mapArtifactsTaskStatus,mapId) as Promise<import('../shared/types/safe-ipc.js').SafeIpcResult<import('../shared/types/task-status.js').ComparisonTaskStatus>>,
       listStatuses: () =>
         invoke(ipcChannels.mapArtifactsListStatuses) as ReturnType<
           DesktopApi['mapArtifacts']['listStatuses']
@@ -67,6 +78,9 @@ export function createDesktopApi(invoke: IpcInvoke): DesktopApi {
         >,
     },
     comparison: {
+      ...{getCached:(input:import('../modules/comparison/types/comparison.js').ComparisonRequest)=>invoke(ipcChannels.comparisonCached,input) as Promise<import('../shared/types/safe-ipc.js').SafeIpcResult<import('../modules/comparison/types/comparison.js').MapComparisonReport|null>>},
+      getTaskStatus:()=>invoke(ipcChannels.comparisonStatus) as Promise<import('../shared/types/safe-ipc.js').SafeIpcResult<import('../shared/types/task-status.js').ComparisonTaskStatus>>,
+      cancel:()=>invoke(ipcChannels.comparisonCancel) as Promise<import('../shared/types/safe-ipc.js').SafeIpcResult<boolean>>,
       listMaps: () =>
         invoke(ipcChannels.comparisonListMaps) as ReturnType<
           DesktopApi['comparison']['listMaps']
@@ -93,6 +107,7 @@ export function createDesktopApi(invoke: IpcInvoke): DesktopApi {
         invoke(ipcChannels.petsGetMapData, mapId) as ReturnType<DesktopApi['pets']['getMapData']>,
     },
     classifiedTowers: {
+      getReconstruction: (mapId,towerId) => invoke(ipcChannels.classifiedTowersGetReconstruction,mapId,towerId) as ReturnType<DesktopApi['classifiedTowers']['getReconstruction']>,
       listMaps: () =>
         invoke(ipcChannels.classifiedTowersListMaps) as ReturnType<
           DesktopApi['classifiedTowers']['listMaps']

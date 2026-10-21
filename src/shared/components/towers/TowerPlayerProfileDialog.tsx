@@ -1,3 +1,4 @@
+import {ReconstructionStructureView,ReconstructionLegacyArchive} from './ReconstructionStructureView.js';
 import { DossierLayout } from '@/shared/components/ThemePresentation.js';
 import { PolishSelect } from '@/shared/components/PolishSelect.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -29,6 +30,7 @@ interface TowerIdentityForProfile {
 }
 
 interface TowerPlayerProfileDialogProps {
+  embedded?: boolean;
   categoryLabel: '成长塔' | '英雄塔';
   category: TowerPlayerCategory;
   tower: TowerIdentityForProfile;
@@ -327,7 +329,9 @@ function PlayerSkillSection({
   const fiveElementSummary = category === 'growth'
     ? parseFiveElementSummary(sourceSummaryLines)
     : null;
-  const synopsis = sourcePreview(displayLines[0] ?? '');
+  // A selected rank already bounds the text. Keep every clause at that rank,
+  // including conditional bonuses that follow its headline effect.
+  const synopsis = selectedLevel ? displayLines.join('；') : sourcePreview(displayLines[0] ?? '');
   const appendixLines = displayLines.filter((line, index) => index > 0 || line !== synopsis);
   const facts = selectedLevel ?? skill;
   const descriptionKeys = category === 'hero'
@@ -391,6 +395,15 @@ function PlayerSkillSection({
       {!hasMapData && factRows.length > 0 && <dl className="skill-fact-grid skill-fact-grid-compact">{factRows.map(([label, value]) => <Fact key={label} label={label} value={value} />)}</dl>}
       {skill.relatedNames.length > 0 && (
         <p className="skill-related"><strong>关联技能或状态：</strong>{skill.relatedNames.join('、')}</p>
+      )}
+      {(skill.reviewedCalculationRows?.length ?? 0) > 0 && (
+        <section aria-label={`${skill.name}局部脚本计算`}>
+          <strong>已核实的局部脚本计算</strong>
+          <dl className="skill-fact-grid skill-fact-grid-compact">
+            {skill.reviewedCalculationRows?.map(({ label, value }) => <Fact key={label} label={label} value={value} />)}
+          </dl>
+          <p>仅覆盖列出的局部计算，完整上游状态和原生结算仍需核实。</p>
+        </section>
       )}
       {hasMapData && (
         <section aria-label={`${skill.name}地图技能数据`}>
@@ -460,6 +473,7 @@ function PlayerSkillSection({
 }
 
 export function TowerPlayerProfileDialog({
+  embedded = false,
   categoryLabel,
   category,
   tower,
@@ -534,14 +548,14 @@ export function TowerPlayerProfileDialog({
     element.scrollIntoView({ block: 'start' });
   }
 
-  return createPortal(
-    <div className="dialog-backdrop" role="presentation">
+  const content = (
+    <div className={embedded ? 'technology-inline-profile' : 'dialog-backdrop'} role="presentation">
       <section
         className={`dialog-panel player-profile-dialog player-profile-dialog-${category}`}
         data-dossier-theme={theme}
         data-dialog-structure={structuredGrowth || fantasyDossier ? 'entity-dossier' : undefined}
-        role="dialog"
-        aria-modal="true"
+        role={embedded ? 'region' : 'dialog'}
+        aria-modal={embedded ? undefined : true}
         aria-label={`${categoryLabel}详情`}
       >
         <header className="dialog-header player-profile-header">
@@ -564,12 +578,12 @@ export function TowerPlayerProfileDialog({
             </div>
           </div>
           {(structuredGrowth || fantasyDossier) && <span className="profile-theme-art" aria-hidden="true" />}
-          <button className="icon-button" type="button" aria-label="关闭详情" title="关闭详情" onClick={onClose}>
+          {!embedded && <button className="icon-button" type="button" aria-label="关闭详情" title="关闭详情" onClick={onClose}>
             <X size={18} />
-          </button>
+          </button>}
         </header>
 
-        {!loading && profile && <nav className="profile-reading-bar" aria-label="档案阅读导航">
+        {!loading && profile && !profile.reconstruction && <nav className="profile-reading-bar" aria-label="档案阅读导航">
           <button type="button" onClick={() => goTo('.profile-overview')}><Shield size={14} aria-hidden="true" />基础属性</button>
           <button type="button" onClick={() => goTo('.profile-skills')}><List size={14} aria-hidden="true" />技能档案 <small>{displaySkills.length}</small></button>
           <button type="button" onClick={() => goTo('.profile-description')}><BookOpen size={14} aria-hidden="true" />来源说明</button>
@@ -589,6 +603,8 @@ export function TowerPlayerProfileDialog({
 
           {!loading && profile && (
             <>
+              {profile.reconstruction && <ReconstructionStructureView value={profile.reconstruction}/>}
+              <ReconstructionLegacyArchive active={!!profile.reconstruction}>
               {profile.directOnly && (
                 <div className="profile-evidence-note">
                   <AlertTriangle size={18} />
@@ -596,7 +612,8 @@ export function TowerPlayerProfileDialog({
                 </div>
               )}
 
-              <section className="profile-mechanism" aria-label="塔说明摘要"><small>阅读导览 · 地图说明参考</small><p>{sourcePreview(profile.stats.description.split(/伤害特点[：:]/u).at(-1) ?? profile.stats.description) || '当前档案没有可用的机制摘要，请查看技能与来源资料。'}</p><span>{displaySkills.length} 项技能 · 基础属性 / 当前等级参数 / 来源附录</span></section>
+              {embedded ? <details className="profile-mechanism"><summary>地图说明参考 · {displaySkills.length} 项技能</summary><p>{sourcePreview(profile.stats.description.split(/伤害特点[：:]/u).at(-1) ?? profile.stats.description) || '当前档案没有可用的机制摘要，请查看技能与来源资料。'}</p></details>
+                : <section className="profile-mechanism" aria-label="塔说明摘要"><small>阅读导览 · 地图说明参考</small><p>{sourcePreview(profile.stats.description.split(/伤害特点[：:]/u).at(-1) ?? profile.stats.description) || '当前档案没有可用的机制摘要，请查看技能与来源资料。'}</p><span>{displaySkills.length} 项技能 · 基础属性 / 当前等级参数 / 来源附录</span></section>}
               <DossierLayout>
                 <section className="profile-overview" aria-labelledby="tower-overview-title">
                   <div className="profile-panel-heading">
@@ -668,16 +685,17 @@ export function TowerPlayerProfileDialog({
                   ))}
                 </section>
               </DossierLayout>
+              </ReconstructionLegacyArchive>
             </>
           )}
         </div>
 
-        <footer className="dialog-actions">
+        {!embedded && <footer className="dialog-actions">
           <span className="profile-footer-hint"><kbd>Esc</kbd> 关闭档案 · 来源资料默认折叠</span>
           <button className="button button-primary" type="button" onClick={onClose}>关闭</button>
-        </footer>
+        </footer>}
       </section>
-    </div>,
-    document.body,
+    </div>
   );
+  return embedded ? content : createPortal(content, document.body);
 }

@@ -3,6 +3,8 @@ import sys
 import unittest
 from pathlib import Path
 
+from exact_map_test_inputs import exact_raw
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,7 +65,7 @@ endfunction
             self.assertFalse(self.pets._constructed_tower_talent_link(script, "n041", "n03A", "A059"))
 
     def test_actual_latest_map_wolf_wind_binding(self):
-        path = ROOT / "app_data/maps/7961faf2-4336-4922-8a3f-540e8a8e1e68/artifacts/raw/war3map.j"
+        path = exact_raw("V8.8.1", ("war3map.j",)) / "war3map.j"
         self.assertTrue(self.pets._constructed_tower_talent_link(path.read_text(encoding="utf-8-sig"), "n041", "n03A", "A059"))
 
     def test_target_levels_are_preserved_and_blank_is_not_none(self):
@@ -121,7 +123,7 @@ endfunction
         self.assertEqual(rules["A002"]["resource_cost"], "地图内部扣除100金币")
 
     def test_phoenix_dynamic_types_follow_tooltip_variable_and_damage_sink(self):
-        path = ROOT / "app_data/maps/7961faf2-4336-4922-8a3f-540e8a8e1e68/artifacts/raw/war3map.j"
+        path = exact_raw("V8.8.1", ("war3map.j",)) / "war3map.j"
         text = path.read_text(encoding="utf-8-sig")
         for source in (text, text.replace("h0", "RenamedAttackType").replace("Pd", "RenamedTypeLabel").replace("UC", "RenamedHero")):
             rules = self.towers._dynamic_attack_type_rules(source)

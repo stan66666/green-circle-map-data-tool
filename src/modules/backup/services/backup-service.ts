@@ -3,7 +3,6 @@ import {
   createReadStream,
   existsSync,
   mkdirSync,
-  renameSync,
   rmSync,
 } from 'node:fs';
 import {
@@ -52,6 +51,8 @@ interface BackupServiceOptions {
   mapsDirectory: string;
   backupsDirectory: string;
   now?: () => Date;
+  restoreRename?: typeof rename;
+  restoreRemove?: typeof rm;
 }
 
 async function sha256(filePath: string): Promise<string> {
@@ -293,35 +294,58 @@ export class BackupService {
     const mapsOld = `${this.options.mapsDirectory}.before-restore`;
     const stagedDatabase = path.join(staged.stageDirectory, 'green-circle.db');
     const stagedMaps = path.join(staged.stageDirectory, 'maps');
-    rmSync(databaseOld, { force: true });
-    rmSync(mapsOld, { recursive: true, force: true });
-
+    if (existsSync(databaseOld) || existsSync(mapsOld)) {
+      throw new Error('存在此前恢复保留资料，请先核对后再恢复；未改动当前数据');
+    }
+    if (await sha256(stagedDatabase) !== staged.backup.databaseSha256) throw new Error('暂存恢复数据库校验失败');
+    const move = async (from: string, to: string) => {
+      for (let attempt = 0; ; attempt++) {
+        try { await (this.options.restoreRename ?? rename)(path.toNamespacedPath(from), path.toNamespacedPath(to)); return; }
+        catch (error) {
+          if (attempt >= 7 || !['EPERM', 'EBUSY', 'EACCES'].includes((error as NodeJS.ErrnoException).code ?? '')) throw error;
+          await new Promise(resolve => setTimeout(resolve, 75 * (attempt + 1)));
+        }
+      }
+    };
+    const remove = this.options.restoreRemove ?? rm;
+    let databaseMoved = false, mapsMoved = false, databaseInstalled = false, mapsInstalled = false;
     try {
       rmSync(`${this.options.databasePath}-wal`, { force: true });
       rmSync(`${this.options.databasePath}-shm`, { force: true });
-      if (existsSync(this.options.databasePath)) renameSync(this.options.databasePath, databaseOld);
-      if (existsSync(this.options.mapsDirectory)) renameSync(this.options.mapsDirectory, mapsOld);
+      if (existsSync(this.options.databasePath)) { await move(this.options.databasePath, databaseOld); databaseMoved = true; }
+      if (existsSync(this.options.mapsDirectory)) { await move(this.options.mapsDirectory, mapsOld); mapsMoved = true; }
       mkdirSync(path.dirname(this.options.databasePath), { recursive: true });
-      renameSync(stagedDatabase, this.options.databasePath);
-      renameSync(stagedMaps, this.options.mapsDirectory);
+      await move(stagedDatabase, this.options.databasePath); databaseInstalled = true;
+      await move(stagedMaps, this.options.mapsDirectory); mapsInstalled = true;
       if (await sha256(this.options.databasePath) !== staged.backup.databaseSha256) {
         throw new Error('恢复后的数据库校验失败');
       }
-      rmSync(databaseOld, { force: true });
-      rmSync(mapsOld, { recursive: true, force: true });
-      rmSync(staged.stageDirectory, { recursive: true, force: true });
-      return {
-        restoredBackupId: staged.backup.id,
-        rescueBackupId: staged.rescueBackup.id,
-        restartRequired: true,
-      };
     } catch (error) {
-      rmSync(this.options.databasePath, { force: true });
-      rmSync(this.options.mapsDirectory, { recursive: true, force: true });
-      if (existsSync(databaseOld)) renameSync(databaseOld, this.options.databasePath);
-      if (existsSync(mapsOld)) renameSync(mapsOld, this.options.mapsDirectory);
+      // A failed rename never authorizes deleting its still-live source tree.
+      // Restore the database independently even if map rollback is blocked.
+      const rollbackErrors: unknown[] = [];
+      try {
+        if (databaseInstalled) await remove(this.options.databasePath, { force: true });
+        if (databaseMoved) await move(databaseOld, this.options.databasePath);
+      } catch (rollbackError) { rollbackErrors.push(rollbackError); }
+      try {
+        if (mapsInstalled) await remove(this.options.mapsDirectory, { recursive: true, force: true, maxRetries: 7, retryDelay: 75 });
+        if (mapsMoved) await move(mapsOld, this.options.mapsDirectory);
+      } catch (rollbackError) { rollbackErrors.push(rollbackError); }
+      if (rollbackErrors.length) throw new AggregateError([error, ...rollbackErrors], '恢复回退受阻，旧资料与救援备份保留，需人工核对');
       throw error;
     }
+    // Cleanup is outside the transaction: inability to remove retained files
+    // must never undo an already verified restore or delete its live data.
+    const cleanupErrors: string[] = [];
+    for (const target of [databaseOld, mapsOld, staged.stageDirectory]) {
+      try { await remove(target, { recursive: true, force: true, maxRetries: 7, retryDelay: 75 }); }
+      catch (error) { cleanupErrors.push(`${target}: ${String(error)}`); }
+    }
+    if (cleanupErrors.length) {
+      await writeFile(path.join(this.options.backupsDirectory, `restore-cleanup-${Date.now()}.json`), JSON.stringify({ restoredBackupId: staged.backup.id, rescueBackupId: staged.rescueBackup.id, cleanupErrors }, null, 2)).catch(() => {});
+    }
+    return { restoredBackupId: staged.backup.id, rescueBackupId: staged.rescueBackup.id, restartRequired: true };
   }
 
   private requireBackupDirectory(id: string): string {

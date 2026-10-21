@@ -9,7 +9,9 @@ describe('Phase 1 immutable identity', () => {
     const root = mkdtempSync(path.join(tmpdir(), 'comparison-rules-'));
     try {
       for (const directory of ['config', 'tools/data/nested', 'src/shared/types', 'src/modules/comparison/services', 'src/modules/comparison/utils']) mkdirSync(path.join(root, directory), {recursive: true});
-      for (const name of ['tools/snapshot_identity.py', 'tools/skill_source_decisions.py', 'tools/build_monster_repository.py']) writeFileSync(path.join(root, name), 'fixture');
+      // Include the fixed rule/decision dependencies as well as the scanned directories.
+      for (const name of ['tools/snapshot_identity.py', 'tools/skill_source_decisions.py', 'tools/build_monster_repository.py',
+        'tools/random_integer_expression.py', 'src/shared/source-field-context.ts', 'src/shared/capture-rule-coverage.ts']) writeFileSync(path.join(root, name), 'fixture');
       writeFileSync(path.join(root, 'config/map-parser.json'), JSON.stringify({parserVersion: 52, profileSchemaVersion: 4}));
       const before = currentSnapshotRules(root);
       writeFileSync(path.join(root, 'tools/data/nested/engine.defaults'), 'changed');

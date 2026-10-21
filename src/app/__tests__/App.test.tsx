@@ -25,6 +25,10 @@ const mapRecord: MapRecord = {
 
 function installApi(overrides?: Partial<DesktopApi['maps']>) {
   const api: DesktopApi = {
+    beastmasterSkillLock: {
+      getState: vi.fn(async () => ({ ok: false as const, error: { code: 'UNAVAILABLE', message: '测试环境未连接游戏', retryable: false, safeContext: {} } })),
+      configure: vi.fn(async () => ({ ok: false as const, error: { code: 'UNAVAILABLE', message: '测试环境未连接游戏', retryable: false, safeContext: {} } })),
+    },
     windowControls: {
       minimize: vi.fn(async () => undefined),
       toggleMaximize: vi.fn(async () => false),
@@ -49,6 +53,7 @@ function installApi(overrides?: Partial<DesktopApi['maps']>) {
         deletedAt: '2026-07-19T00:00:00.000Z',
       })),
       restore: vi.fn(async () => mapRecord),
+      delete: vi.fn(async () => ({ mapId: mapRecord.id, cleanupPending: false, message: 'deleted' })),
       ...overrides,
     },
     growthTowers: {
@@ -77,6 +82,7 @@ function installApi(overrides?: Partial<DesktopApi['maps']>) {
       getMapData: vi.fn(),
     },
     classifiedTowers: {
+      getReconstruction: vi.fn(),
       listMaps: vi.fn(async () => ({ ok: true as const, data: [] })),
       getMapData: vi.fn(),
     },
@@ -112,7 +118,7 @@ describe('应用首页和导航', () => {
     render(<App />);
 
     expect(await screen.findByRole('heading', { name: /绿色循环圈.*整理地图，读懂版本变化/u })).toBeInTheDocument();
-    expect(screen.getByText('地图与资料工作区')).toBeInTheDocument();
+    expect(screen.getByText('本地工作区')).toBeInTheDocument();
     const projectIntro = screen.getByRole('region', { name: '软件简介' });
     expect(projectIntro).toHaveTextContent(
       '闲着无聊做来玩的地图数据小工具',
@@ -194,7 +200,7 @@ describe('应用首页和导航', () => {
     expect(screen.queryByRole('button', { name: /收起导航|展开导航/u })).not.toBeInTheDocument();
     expect(screen.queryByText('快捷导航')).not.toBeInTheDocument();
     expect(screen.queryByText('数据仓库', { selector: '.nav-section-label' })).not.toBeInTheDocument();
-    expect(nav.getByText('系统工具')).toBeInTheDocument();
+    expect(nav.getByText('工具')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '地图管理' }));
     expect(await screen.findByRole('heading', { name: '地图管理' })).toBeInTheDocument();
   });
@@ -519,59 +525,40 @@ describe('一键添加地图交互', () => {
     expect(confirm).not.toHaveBeenCalled();
     expect(screen.queryByRole('dialog', { name: '地图数据已保留' })).not.toBeInTheDocument();
     expect(
-      await screen.findByRole('button', { name: '移出地图库：绿色循环圈外传' }),
+      await screen.findByRole('button', { name: '删除地图：绿色循环圈外传' }),
     ).toBeInTheDocument();
   });
 });
 
-describe('地图显示管理', () => {
-  it('移出只隐藏地图库记录，并可从已移除地图恢复', async () => {
+describe('地图删除管理', () => {
+  it.each(['minimal','technology','anime'] as const)('%s确认后真正删除，不转入旧版隐藏列表，并明确保护原图与备份', async theme => {
+    useInterfaceSettingsStore.setState({ theme });
     let activeMaps = [mapRecord];
-    let archivedMaps: typeof mapRecord[] = [];
-    const archive = vi.fn(async () => {
-      const archived = {
-        ...mapRecord,
-        deletedAt: '2026-07-19T00:00:00.000Z',
-      };
-      activeMaps = [];
-      archivedMaps = [archived];
-      return archived;
-    });
-    const restore = vi.fn(async () => {
-      activeMaps = [mapRecord];
-      archivedMaps = [];
-      return mapRecord;
-    });
-    installApi({
-      list: vi.fn(async () => activeMaps),
-      listArchived: vi.fn(async () => archivedMaps),
-      archive,
-      restore,
-    });
-    const user = userEvent.setup();
-    render(<App />);
+    const remove = vi.fn(async () => { activeMaps = []; return { mapId: mapRecord.id, cleanupPending: false, message: 'deleted' }; });
+    installApi({ list: vi.fn(async () => activeMaps), delete: remove });
+    const user = userEvent.setup(); render(<App />);
     await user.click(screen.getByRole('button', { name: '地图管理' }));
-
-    await user.click(
-      await screen.findByRole('button', { name: '移出地图库：绿色循环圈外传' }),
-    );
-    expect(
-      await screen.findByRole('dialog', { name: '从地图库移除地图' }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/塔、技能、怪物和对比数据都会继续保留/u)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '确认移出' }));
-
-    await waitFor(() => expect(archive).toHaveBeenCalledWith('map-1', true));
+    await user.click(await screen.findByRole('button', { name: '删除地图：绿色循环圈外传' }));
+    expect(await screen.findByRole('dialog', { name: '删除地图及其数据' })).toBeInTheDocument();
+    expect(screen.getByText(/电脑上的原始地图、其他地图和你已创建的备份会保留/u)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '确认删除' }));
+    await waitFor(() => expect(remove).toHaveBeenCalledWith('map-1', true));
     expect(await screen.findByText('数据库当前没有显示中的地图。')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '已移除地图（1）' }));
-    expect(screen.getByText('解析数据已保留')).toBeInTheDocument();
-    await user.click(
-      screen.getByRole('button', { name: '恢复到地图库：绿色循环圈外传' }),
-    );
+    expect(screen.getByRole('button', { name: '旧版隐藏地图（0）' })).toBeInTheDocument();
+  });
 
-    await waitFor(() => expect(restore).toHaveBeenCalledWith('map-1'));
-    expect(
-      await screen.findByRole('button', { name: '移出地图库：绿色循环圈外传' }),
-    ).toBeInTheDocument();
+  it.each(['minimal','technology','anime'] as const)('%s旧版隐藏地图既能恢复，也能通过确认真正删除', async theme => {
+    useInterfaceSettingsStore.setState({ theme });
+    let hidden = [{ ...mapRecord, deletedAt: '2026-07-19T00:00:00.000Z' }];
+    const remove = vi.fn(async () => { hidden = []; return { mapId: mapRecord.id, cleanupPending: false, message: 'deleted' }; });
+    installApi({ list: vi.fn(async () => []), listArchived: vi.fn(async () => hidden), delete: remove });
+    const user = userEvent.setup(); render(<App />);
+    await user.click(screen.getByRole('button', { name: '地图管理' }));
+    await user.click(await screen.findByRole('button', { name: '旧版隐藏地图（1）' }));
+    expect(screen.getByRole('button', { name: '恢复到地图库：绿色循环圈外传' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '删除地图：绿色循环圈外传' }));
+    await user.click(screen.getByRole('button', { name: '确认删除' }));
+    await waitFor(() => expect(remove).toHaveBeenCalledWith('map-1', true));
+    expect(await screen.findByText('没有旧版隐藏的地图。')).toBeInTheDocument();
   });
 });

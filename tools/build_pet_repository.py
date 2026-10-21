@@ -702,13 +702,15 @@ def build_tower_associations(
 
 
 def _number(value: Any) -> str:
-    text = str(value or "").strip()
+    text = str("" if value is None else value).strip()
     if not text:
         return "未找到"
     try:
         number = Decimal(text)
     except InvalidOperation:
         return text
+    if not number.is_finite():
+        return "未找到"
     if number == number.to_integral():
         return str(int(number))
     return format(number.normalize(), "f")
@@ -825,6 +827,31 @@ RANDOM_BRANCH_SPECS = {
 }
 
 
+RANDOM_EFFECT_PARAMETERS = {
+    "frog": ("DataB", "Dur"),
+    "nova": ("DataA", "DataB", "Dur", "Cool"),
+    "multishot": ("Area",),
+    "bloodlust": ("DataA", "Dur", "Cool"),
+    "rocket": ("DataA", "Cool", "Area"),
+    "bash": ("DataA", "DataC", "Dur"),
+}
+
+
+def _missing_random_parameters(spec: PetSpec, row: dict[str, str]) -> list[str]:
+    levels = sorted({spec.ordinary_level, *spec.candy_levels})
+    missing = []
+    for level in levels:
+        for prefix in RANDOM_EFFECT_PARAMETERS[spec.formatter]:
+            field = f"{prefix}{level}"
+            try:
+                valid = Decimal(row.get(field, "")).is_finite()
+            except InvalidOperation:
+                valid = False
+            if not valid:
+                missing.append(field)
+    return missing
+
+
 def _random_branches(unit_id, ability_rows, script_text):
     result = []
     candy_block = _script_pet_branch(script_text, unit_id)
@@ -837,7 +864,8 @@ def _random_branches(unit_id, ability_rows, script_text):
         talent_block = tail[:end.start()] if end else '\n'.join(tail.splitlines()[:20])
     for spec in RANDOM_BRANCH_SPECS[unit_id]:
         row = ability_rows.get(spec.ability_id, {})
-        effect = build_ability_pet(spec, row)
+        effect = build_ability_pet(spec, row, exact_levels=True)
+        missing_parameters = _missing_random_parameters(spec, row)
         ability_hex = f"${int.from_bytes(spec.ability_id.encode('ascii'), 'big'):08X}"
         evidence = [
             {"sourceFile": "raw/war3map.j", "sourceLine": index, "text": line}
@@ -880,6 +908,17 @@ def _random_branches(unit_id, ability_rows, script_text):
         if talent_block:
             first = script_text.count('\n', 0, script_text.find(talent_block)) + 1
             evidence += [{"sourceFile": "raw/war3map.j", "sourceLine": first + i, "text": line} for i, line in enumerate(talent_block.splitlines()) if line.strip()]
+        tooltip_conflict = spec.formatter in {"nova", "bloodlust", "rocket", "bash"}
+        review_reasons = []
+        if missing_parameters:
+            review_reasons.append("逐级显式参数尚不完整；未沿用低等级数值，默认或继承值仍待核实。")
+            note += "部分等级参数未找到；默认或继承值尚未确认，不沿用低等级数值。"
+        if not verified:
+            review_reasons.append("未找到完整的能力或升级脚本证据。")
+        if tooltip_conflict:
+            review_reasons.append("原始按钮说明与对象数值不一致；配置值与说明分别保留，实际效果仍待核实。")
+        if spec.formatter == "bash":
+            review_reasons.append("普通天赋向触发单位递增另一技能（急速炮弹），未证明晕眩炮弹的等级变化。")
         effect.update({
             "abilityId": spec.ability_id,
             "conditionalEffect": note,
@@ -887,7 +926,11 @@ def _random_branches(unit_id, ability_rows, script_text):
             "objectData": row,
             "ordinaryAbilityLevel": spec.ordinary_level,
             "candyAbilityLevels": list(spec.candy_levels),
-            "needsManualReview": not verified or spec.formatter in {"nova", "bloodlust", "rocket", "bash"},
+            "configurationStatus": "partial" if missing_parameters else "read",
+            "missingParameters": missing_parameters,
+            "tooltipConflict": tooltip_conflict,
+            "reviewReasons": review_reasons,
+            "needsManualReview": bool(review_reasons),
         })
         if not verified:
             effect["ordinaryTalentEffect"] = "未找到完整的能力或升级脚本证据，需人工核对"
@@ -896,10 +939,29 @@ def _random_branches(unit_id, ability_rows, script_text):
     return result
 
 
-def build_ability_pet(spec: PetSpec, row: dict[str, str]) -> dict[str, Any]:
+def build_ability_pet(
+    spec: PetSpec, row: dict[str, str], *, exact_levels: bool = False,
+) -> dict[str, Any]:
     if spec.ordinary_level is None or spec.candy_levels is None:
         raise ValueError(f"{spec.name}缺少能力等级映射")
-    formatter = FORMATTERS[spec.formatter]
+    format_effect = FORMATTERS[spec.formatter]
+
+    def formatter(values, level):
+        if not exact_levels:
+            return format_effect(values, level)
+        # The random branches use only the exact SLK/W3A level. Remapping the
+        # selected level to 1 prevents the legacy formatter's lower-level scan.
+        exact = {}
+        for key, value in values.items():
+            match = re.fullmatch(r"(.+?)(\d+)", key)
+            if match and int(match.group(2)) == level:
+                try:
+                    valid = Decimal(value).is_finite()
+                except InvalidOperation:
+                    valid = False
+                if valid:
+                    exact[f"{match.group(1)}1"] = value
+        return format_effect(exact, 1)
     conditional_effect = ""
     if spec.formatter == "imp" and _level_value(row, "DataA", 7):
         ordinary = _percent(_level_value(row, "DataA", 3), absolute=True)
@@ -1139,6 +1201,8 @@ def build_pet_records(
     item_sections: dict[str, dict[str, str]],
     auxiliary_text: str,
     upgrade_rows: dict[str, dict[str, str]],
+    *,
+    random_ability_rows: dict[str, dict[str, str]] | None = None,
 ) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     for order, spec in enumerate(PET_SPECS, start=1):
@@ -1150,7 +1214,11 @@ def build_pet_records(
             effect = build_script_pet(spec, script_text)
             ability_present = "未找到" not in effect["ordinaryTalentEffect"]
         body = _body_stats(spec, balance_rows, weapon_rows)
-        branches = _random_branches(spec.unit_id, ability_rows, script_text) if spec.unit_id in RANDOM_BRANCH_SPECS else []
+        branches = _random_branches(
+            spec.unit_id,
+            random_ability_rows if random_ability_rows is not None else ability_rows,
+            script_text,
+        ) if spec.unit_id in RANDOM_BRANCH_SPECS else []
         if branches:
             effect = {key: branches[0][key] for key in ("skillName", "ordinaryTalentEffect", "candyLevels", "conditionalEffect")}
         tower_associations = build_tower_associations(
@@ -1220,10 +1288,19 @@ def build_pet_repository(
     weapon_rows = monster_builder.merge_unit_weapon_defaults(
         monster_builder.analyzer.parse_slk(raw_dir / "Units__UnitWeapons.slk")
     )
+    source_ability_rows = monster_builder.analyzer.parse_slk(raw_dir / "Units__AbilityData.slk")
+    ability_mods = monster_builder.parse_w3a_ability_mods(monster_builder.analyzer, raw_dir)
     ability_rows = monster_builder._merge_ability_rows(
-        monster_builder.analyzer.parse_slk(raw_dir / "Units__AbilityData.slk"),
+        source_ability_rows,
         monster_builder.BASE_ABILITY_DEFAULTS,
-        monster_builder.parse_w3a_ability_mods(monster_builder.analyzer, raw_dir),
+        ability_mods,
+    )
+    random_ids = {spec.ability_id for specs in RANDOM_BRANCH_SPECS.values() for spec in specs}
+    random_ability_rows = monster_builder._merge_ability_rows(
+        {key: row for key, row in source_ability_rows.items() if key in random_ids},
+        monster_builder.BASE_ABILITY_DEFAULTS,
+        ability_mods,
+        inherit_level_five=False,
     )
     upgrade_rows = monster_builder.analyzer.parse_slk(raw_dir / "Units__UpgradeData.slk")
     pets = build_pet_records(
@@ -1234,6 +1311,7 @@ def build_pet_repository(
         item_sections,
         auxiliary_text,
         upgrade_rows,
+        random_ability_rows={**ability_rows, **random_ability_rows},
     )
     for pet in pets:
         pet["sourceEvidence"] = [

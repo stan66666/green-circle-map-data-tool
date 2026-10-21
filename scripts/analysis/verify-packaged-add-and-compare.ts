@@ -12,6 +12,7 @@ import { GrowthTowerRepository } from '../../src/modules/growth-towers/repositor
 import { HeroTowerRepository } from '../../src/modules/hero-towers/repository/hero-tower-repository.js';
 import { MapRepository } from '../../src/modules/maps/repository/map-repository.js';
 import { MapArtifactService } from '../../src/modules/maps/services/map-artifact-service.js';
+import {readFile as readCoverageFile} from '../../src/modules/maps/services/coverage-storage.js';
 import { PythonMapArtifactRunner } from '../../src/modules/maps/services/map-artifact-runner.js';
 import { refreshPackagedMapArtifacts } from '../../src/modules/maps/services/packaged-artifact-refresh-service.js';
 import { MapFileService } from '../../src/modules/maps/services/map-file-service.js';
@@ -21,11 +22,11 @@ import { synchronizePackagedBaseline } from '../../src/modules/maps/services/pac
 
 async function verifySourceInventory(map: { dataDirectory: string }): Promise<Record<string, number>> {
   const coverage = path.join(map.dataDirectory, 'artifacts', 'coverage');
-  const pointer = JSON.parse(await readFile(path.join(coverage, 'manifest.json'), 'utf8')) as { coverageRunId: string };
+  const pointer = JSON.parse(await readCoverageFile(path.join(coverage, 'manifest.json'), 'utf8')) as { coverageRunId: string };
   if (!/^[a-zA-Z0-9_.-]+$/u.test(pointer.coverageRunId) || ['.', '..'].includes(pointer.coverageRunId)) {
     throw new Error('解析来源收据路径无效');
   }
-  const inventory = JSON.parse(await readFile(path.join(coverage, 'runs', pointer.coverageRunId, 'source_inventory.json'), 'utf8')) as { members: Array<{ readStatus: string }> };
+  const inventory = JSON.parse(await readCoverageFile(path.join(coverage, 'runs', pointer.coverageRunId, 'source_inventory.json'), 'utf8')) as { members: Array<{ readStatus: string }> };
   const members = inventory.members;
   if (!Array.isArray(members) || members.length === 0) throw new Error('解析来源清单缺失');
   const sourceFailures = members.filter(m => m.readStatus === 'read_failed').length;

@@ -1,8 +1,12 @@
 import type { CommonFactRecord, CommonFactLayerDocument, ScriptOperandProof } from '@/shared/types/common-fact-layer.js';
 import { compareScriptSemantics, hasNestedFormula } from '../script-semantic-comparison.js';
-import { buildCommonFactComparisonReport } from '../../services/common-fact-comparison-service.js';
+import { buildCommonFactComparisonReport as compareFacts } from '../../services/common-fact-comparison-service.js';
 
 const sha = 'a'.repeat(64);
+// These source-change scenarios use two synthetic original-map identities.
+// A witness already mismatched to its original fixture stays mismatched.
+function buildCommonFactComparisonReport(old:CommonFactLayerDocument,now:CommonFactLayerDocument){const currentSha='c'.repeat(64);return compareFacts(old,{...now,mapSha256:currentSha,facts:now.facts.map(f=>({...f,semanticProof:f.semanticProof?.sourceSha256===now.mapSha256?{...f.semanticProof,sourceSha256:currentSha}:f.semanticProof}))});}
+
 const known = (canonical: unknown): ScriptOperandProof => ({ state: 'proven', canonical });
 function fact(value: unknown, operands: Record<string, ScriptOperandProof> = {}): CommonFactRecord {
   return { id: 'fact:test', subjectId: 'unit:test', subjectKind: 'entity', fieldPath: 'rules.effect', value,
@@ -40,7 +44,7 @@ describe('source-proven operand comparison', () => {
     const [a, b] = raw('first', 'second', { state: 'unknown', reason: 'multiple_writes' }, known(2));
     const report = buildCommonFactComparisonReport(graph(a), graph(b));
     expect(report.changes[0]).toMatchObject({ assessment: 'needs_review', certainty: 'uncertain', runtimeEffectState: 'unknown' });
-    expect(report.summary.gameplaySemanticChanges).toBe(0); expect(report.knowledgeEvents).toHaveLength(1);
+    expect(report.summary.gameplaySemanticChanges).toBe(0); expect(report.knowledgeEvents?.filter(event=>event.factId==='fact:test')).toHaveLength(1);expect(report.knowledgeEvents).toEqual(expect.arrayContaining([expect.objectContaining({type:'UNINTERPRETED_SOURCE_CHANGE'})]));
   });
   it('missing source proof cannot borrow a Chinese interpretation', () => {
     const a = fact({ rawFormula: 'old*2', formula: '攻击 × 2', rawCenter: 'first', centerText: '目标' });

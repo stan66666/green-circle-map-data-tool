@@ -86,7 +86,7 @@ describe('地图数据对比 IPC', () => {
       currentMapId: 'map-new',
     });
 
-    expect(value.removeHandler).toHaveBeenCalledTimes(4);
+    expect(value.removeHandler).toHaveBeenCalledTimes(10);
     expect(result).toMatchObject({
       ok: false,
       error: { code: 'COMPARISON_FAILED', message: '地图数据对比失败，请重试' },

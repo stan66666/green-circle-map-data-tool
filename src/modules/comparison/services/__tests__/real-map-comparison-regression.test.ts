@@ -13,6 +13,7 @@ import {
   buildMonsterComparisonReport,
 } from '../monster-comparison-service.js';
 import { buildAnnouncementAudit } from '../announcement-audit-service.js';
+import {historicalMapsDirectory,historicalParser53MapsDirectory} from '../../../../test/historical-inputs.js';
 
 const MAPS = {
   oldest: '5c1106ee-7347-4d6e-9039-4995922bea10',
@@ -54,8 +55,8 @@ async function readJson<T>(filePath: string): Promise<T> {
   return JSON.parse(await readFile(filePath, 'utf8')) as T;
 }
 
-async function artifact(mapId: string): Promise<Artifact> {
-  const root = path.join(process.cwd(), 'app_data', 'maps', mapId, 'artifacts');
+async function artifact(mapId: string, epoch: '52' | '53' = '52'): Promise<Artifact> {
+  const root = path.join(epoch === '53' ? historicalParser53MapsDirectory() : historicalMapsDirectory(), mapId, 'artifacts');
   return {
     manifest: await readJson<MapArtifactManifest>(path.join(root, 'manifest.json')),
     profiles: await readJson<InternalPlayerProfileDocument>(
@@ -73,9 +74,7 @@ async function artifact(mapId: string): Promise<Artifact> {
 async function monsterRepository(mapId: string): Promise<unknown> {
   return readJson<unknown>(
     path.join(
-      process.cwd(),
-      'app_data',
-      'maps',
+      historicalMapsDirectory(),
       mapId,
       'artifacts',
       'monsters',
@@ -171,77 +170,40 @@ test('shows every real hero attack interval change in the newest map', async () 
   ]);
 });
 
-test('newest tower comparison and announcement preserve full skill-effect values', async () => {
-  const baseline = await artifact('fa24c4f3-aa5a-4225-bf0b-c194995732cf');
-  const current = await artifact('f7e1a768-b1c3-4223-aee6-56e1a5bf92b8');
+test('preserves full Mammoth tooltip projections without presenting them as actual effects', async () => {
+  const baseline = await artifact('fa24c4f3-aa5a-4225-bf0b-c194995732cf', '53');
+  const current = await artifact('f7e1a768-b1c3-4223-aee6-56e1a5bf92b8', '53');
   const report = compare(baseline, current);
-  const mammoth = report.towers.find((tower) => tower.towerName === '猛犸');
-  const thunderChanges = mammoth?.changes.filter((change) => change.skillName === '雷霆') ?? [];
-  const thunderEffectChanges = thunderChanges.filter((change) => change.field === '实际效果');
-
-  expect(thunderEffectChanges).toHaveLength(1);
-  expect(thunderEffectChanges[0]).toMatchObject({
-    field: '实际效果',
-    oldValue: '让附近敌人降低30%-60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低30%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒',
-    newValue: '让附近敌人降低30%-60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；[原始或另类塔个数不能超过10个否则计算为10个] 【释放技能降低敌人4点护甲】；让附近敌人降低30%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒',
-    identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0M8', fieldId: 'effect' }),
-  });
-  expect(thunderChanges).toEqual(expect.arrayContaining([
-    expect.objectContaining({ field: '实际伤害' }),
-  ]));
-  expect(mammoth?.changes).toEqual(expect.arrayContaining([
-    expect.objectContaining({
-      skillName: '雷霆', field: '实际效果', identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0M8', fieldId: 'effect' }),
-      oldValue: '让附近敌人降低30%-60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低30%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒',
-      newValue: '让附近敌人降低30%-60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；[原始或另类塔个数不能超过10个否则计算为10个] 【释放技能降低敌人4点护甲】；让附近敌人降低30%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒；让附近敌人降低60%移动速度，且受到最大[40乘敏捷乘上限原始个数+100]（最小50%）点的无视护甲通用伤害，冷却4秒',
-    }),
-    expect.objectContaining({
-      skillName: '狂妄', field: '实际效果', identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0M9', fieldId: 'effect' }),
-      oldValue: '每次释放技能有45%几率自动刷新技能，雷霆技能降低移动速度增加30%，践踏晕眩时间增加1秒，有20%几率晕眩敌人2秒且造成攻击的20倍伤害',
-      newValue: '每次释放技能有45%几率自动刷新技能，雷霆技能降低移动速度增加30%，践踏晕眩时间增加1秒，有20%几率晕眩敌人2秒且造成攻击的20倍伤害；[元神只继承刷新技能效果] 【释放技能降低敌人10点护甲】',
-    }),
-    expect.objectContaining({
-      skillName: '践踏', field: '实际效果', identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0MA', fieldId: 'effect' }),
-      oldValue: '让附近敌人晕眩1秒，且受到最大[210乘智力乘上限另类塔+200]（最小0%）点的通用伤害，冷却2.5秒',
-      newValue: '让附近敌人晕眩1秒，且受到最大[210乘智力乘上限另类塔+200]（最小0%）点的通用伤害，冷却2.5秒；[原始或另类塔个数不能超过10个否则计算为10个] 【释放技能降低敌人6点护甲】',
-    }),
-    expect.objectContaining({
-      skillName: '力量', field: '实际效果', kind: 'uncertain',
-      identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0MB', fieldId: 'effect' }),
-      oldValue: '未提取到',
-      newValue: '雷霆：40乘（力量+敏捷）乘上限原始个数+100 践踏：210乘（力量+智力）乘上限另类个数+200 [元神可继承该技能] 【释放技能降低敌人14点护甲】',
-    }),
-    expect.objectContaining({
-      skillName: '元神', field: '实际效果', identity: expect.objectContaining({ entityId: 'h05R', skillId: 'A0PL', fieldId: 'effect' }),
-      oldValue: '猛犸可在地图任意地点召唤元神，在猛犸1000范围内释放造成与猛犸同等伤害，在猛犸1000范围外释放造成猛犸33%的伤害，持续3秒，冷却12秒；猛犸可在地图任意地点召唤元神，在猛犸1000范围内释放造成与猛犸同等伤害，在猛犸1000范围外释放造成猛犸33%的伤害，持续3秒，冷却12秒（技能冷却可被刷新）；[当前为自动释放技能，点击学习该技能可切换为手动释放]；[当前为手动释放技能，点击学习该技能可切换为自动释放]',
-      newValue: '猛犸可在地图任意地点召唤元神，在猛犸1000范围内释放造成与猛犸同等伤害，在猛犸1000范围外释放造成猛犸40%的伤害，持续3秒，冷却12秒；[可刷新技能冷却] 【释放技能降低敌人8点护甲】；猛犸可在地图任意地点召唤元神，在猛犸1000范围内释放造成与猛犸同等伤害，在猛犸1000范围外释放造成猛犸40%的伤害，持续3秒，冷却12秒（技能冷却可被刷新）；[当前为自动释放技能，点击学习该技能可切换为手动释放] 【释放技能降低敌人8点护甲】；[当前为手动释放技能，点击学习该技能可切换为自动释放] 【释放技能降低敌人8点护甲】',
-    }),
-  ]));
-  expect(JSON.stringify(mammoth)).not.toContain('未找到');
-  expect(JSON.stringify(mammoth)).not.toContain('元神【自动】');
-
-  const audit = buildAnnouncementAudit({
-    announcement: current.announcement,
-    baselineAnnouncement: baseline.announcement,
-    towerReport: report,
-    monsterReport: {
-      summary: { baselineTotal: 0, currentTotal: 0, comparable: 0, added: 0, removed: 0, modified: 0, unchanged: 0 },
-      monsters: [],
-    },
-    isLikelyAdjacentVersion: true,
-  });
-  const mammothNotice = audit.checks.find((check) => check.mentionedEntities.includes('猛犸'));
-  expect(mammothNotice?.actualChanges.length).toBeGreaterThanOrEqual(5);
-  expect(
-    mammothNotice?.actualChanges.filter(
-      (change) => change.skillName === '雷霆' && change.field === '实际效果',
-    ),
-  ).toEqual([
-    expect.objectContaining({
-      oldValue: thunderEffectChanges[0]!.oldValue,
-      newValue: thunderEffectChanges[0]!.newValue,
-    }),
+  const expected = await readJson<Array<{skillId:string;oldValue:string;newValue:string}>>(
+    path.resolve('config/mammoth-description-projection-regression.json'));
+  for (const row of expected) {
+    for (const [data, value] of [[baseline, row.oldValue], [current, row.newValue]] as const) {
+      const tower = data.evidence.hero_towers.find(tower => tower.tower_key === 'h05R')!;
+      const skill = tower.skills.find(skill => skill.skill_key === row.skillId)!;
+      const field = `ability:${row.skillId}:effect`;
+      if (value === '未提取到') expect(skill.fields[field]).toBeUndefined();
+      else {
+        expect(skill.fields[field]).toBe(value);
+        expect(skill.field_origins?.[field]).toBe('description_projection');
+      }
+    }
+  }
+  const mammoth = report.towers.find(tower => tower.towerName === '猛犸')!;
+  expect(mammoth.changes.filter(change => change.field === '实际效果')).toEqual([
+    expect.objectContaining({skillName:'力量',kind:'uncertain',assessment:'data_supplement',runtimeEffectState:'unknown',oldValue:'未提取到'}),
   ]);
+  const thunder = mammoth.changes.find(change => change.skillName === '雷霆' && change.field === '实际伤害')!;
+  expect(thunder.oldValue).toContain('基础伤害 × 4，否则造成随机伤害 ÷ 3');
+  expect(thunder.newValue).toContain('基础伤害 × 4.8，否则造成随机伤害 ÷ 2.5');
+  expect(thunder.assessment).toBe('confirmed_change');
+  expect(mammoth.changes.find(change => change.skillName === '雷霆' && change.field === '游戏内中文说明'))
+    .toMatchObject({ newValue: expect.stringContaining('【释放技能降低敌人4点护甲】'), runtimeEffectState: 'unknown' });
+  const audit = buildAnnouncementAudit({ announcement: current.announcement,
+    baselineAnnouncement: baseline.announcement, towerReport: report,
+    monsterReport: {summary:{baselineTotal:0,currentTotal:0,comparable:0,added:0,removed:0,modified:0,unchanged:0},monsters:[]},
+    isLikelyAdjacentVersion:true });
+  expect(audit.checks.flatMap(check => check.actualChanges).filter(change =>
+    change.skillName === '雷霆' && change.field === '实际效果')).toEqual([]);
 });
 
 describe('真实地图对比回归', () => {
@@ -310,8 +272,8 @@ describe('真实地图对比回归', () => {
     }
   });
 
-  it('最老版完整保留成长塔并显示剑圣在内的全部已确认变化', async () => {
-    const report = compare(await artifact(MAPS.oldest), await artifact(MAPS.baseline));
+  it('最老版完整保留成长塔变化并区分天神待核实来源', async () => {
+    const report = compare(await artifact(MAPS.oldest, '53'), await artifact(MAPS.baseline, '53'));
     const changed = report.towers.filter((tower) => tower.status !== 'unchanged');
 
     expect(report.summary.total).toBe(52);
@@ -326,8 +288,13 @@ describe('真实地图对比回归', () => {
         '剑圣塔1级',
         '魔幻塔1级',
         '人马塔',
+        '天神塔1级',
       ]),
     );
+    expect(changed.find(tower => tower.towerName === '天神塔1级')).toMatchObject({
+      status: 'uncertain', changes: [expect.objectContaining({ field: '攻击类型',
+        oldValue: 'W8；(混乱伤害)', newValue: 'XC；(混乱伤害)', assessment: 'needs_review' })],
+    });
     const sword = changed.find((tower) => tower.towerName === '剑圣塔1级');
     const magic = changed.find((tower) => tower.towerName === '魔幻塔1级');
     const moon = changed.find((tower) => tower.towerName === '月之女神');
@@ -336,7 +303,7 @@ describe('真实地图对比回归', () => {
     expect(sword?.changes).toContainEqual(
       expect.objectContaining({
         skillName: '风暴之魂',
-        field: '实际效果',
+        field: '触发条件',
         oldValue: expect.stringContaining('每攻击8次'),
         newValue: expect.stringContaining('每攻击6次'),
       }),
@@ -385,12 +352,16 @@ describe('真实地图对比回归', () => {
     );
     expect(moonDamage?.oldValue).toContain('智力乘60+攻击力');
     expect(moonDamage?.newValue).toContain('智力乘智力+攻击力乘4');
-    const moonEffect = moon?.changes.find(
-      (change) => change.field === '实际效果'
-        && change.newValue.includes('大精灵是小精灵2倍攻速'),
-    );
-    expect(moonEffect?.oldValue).not.toContain('大精灵是小精灵2倍攻速');
-    expect(moonEffect?.newValue).toContain('大精灵是小精灵2倍攻速');
+    const projectedEffect = async (id: string) => {
+      const data=await artifact(id, '53');
+      const skill=data.evidence.hero_towers.find(tower=>tower.tower_key==='h097')!
+        .skills.find(skill=>skill.skill_key==='A0VP')!;
+      expect(skill.field_origins?.['ability:A0VP:effect']).toBe('description_projection');
+      return skill.fields['ability:A0VP:effect'];
+    };
+    expect(await projectedEffect(MAPS.oldest)).not.toContain('大精灵是小精灵2倍攻速');
+    expect(await projectedEffect(MAPS.baseline)).toContain('大精灵是小精灵2倍攻速');
+    expect(moon?.changes.some(change=>change.field==='实际效果')).toBe(false);
     expect(totem?.changes).toContainEqual(
       expect.objectContaining({
         field: '概率',
@@ -500,7 +471,23 @@ describe('真实地图对比回归', () => {
       await monsterRepository(MAPS.oldest),
       await monsterRepository(MAPS.baseline),
     );
-    const changed = report.monsters.filter((monster) => monster.status === 'modified');
+    // Rule rows retain independent extraction gaps. They do not belong to the
+    // creature population counted by monsterSummary.modified.
+    const rules = report.monsters.filter((monster) => monster.key.startsWith('monster-rule-'));
+    const changed = report.monsters.filter((monster) => monster.status === 'modified'
+      && !monster.key.startsWith('monster-rule-'));
+    expect(new Set(rules.map((rule) => rule.key)).size).toBe(rules.length);
+    expect(rules.every((rule) => ['monster-rule-beastmaster', 'monster-rule-fumo'].includes(rule.key))).toBe(true);
+    for (const rule of rules) {
+      expect(rule.changes.length).toBeGreaterThan(0);
+      expect(rule.changes.every((change) => change.assessment === 'needs_review')).toBe(true);
+      for (const gap of rule.changes.filter((change) => change.field.endsWith('读取状态'))) {
+        expect(gap.oldValue).toContain('未知');
+        expect(gap.newValue).toContain('未知');
+      }
+    }
+    expect(report.summary.ruleModified).toBe(rules.filter((rule) => rule.status === 'modified').length);
+    expect(report.summary.modified).toBe(changed.length);
 
     expect(new Set(changed.map((monster) => monster.monsterName))).toEqual(new Set([
       '地狱火', '弓箭手', '女妖', '骑士', '强盗领主', '森林蜘蛛',

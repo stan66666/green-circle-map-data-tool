@@ -157,6 +157,12 @@ export class MapService {
     return restored;
   }
 
+  forgetDeletedMap(mapId: string): void {
+    for (const [pendingId, pending] of this.pendingMaps) {
+      if (pending.existingMap?.id === mapId) this.pendingMaps.delete(pendingId);
+    }
+  }
+
   getDashboardSummary(): DashboardSummary {
     return this.dependencies.repository.getDashboardSummary();
   }

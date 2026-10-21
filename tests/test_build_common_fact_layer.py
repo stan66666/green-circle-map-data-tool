@@ -273,6 +273,19 @@ class BuildCommonFactLayerTests(unittest.TestCase):
         self.assertEqual(len(effects), 3)
         self.assertTrue(all(f['status']=='confirmed' for f in effects))
         self.assertEqual(len({f['subjectId'] for f in effects}), 3)
+
+    def test_capture_empty_missing_and_unread_have_different_fact_states(self):
+        module = load_module()
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            for value,coverage,status in [([],"read","confirmed"),([],"partial","unresolved"),(None,"unread","unresolved")]:
+                graph=module.GraphBuilder('a'*64)
+                rule={'extractionCoverage':{'additionalRandomSkillRolls':{'status':coverage}},'additionalRandomSkillRolls':value}
+                write_json(root/'monsters/monster_repository.json',{'mapSha256':'a'*64,'captureRules':{'beastmaster':rule}})
+                module.load_monsters(graph,root,'a'*64)
+                fact=next(f for f in graph.document()['facts'] if f['fieldPath']=='captureRules.beastmaster.additionalRandomSkillRolls')
+                self.assertEqual(fact['status'],status)
+                self.assertEqual(fact['value'],value)
     def test_random_pet_branches_have_stable_ability_bindings_and_source_lines_are_provenance(self):
         module = load_module()
         with TemporaryDirectory() as directory:

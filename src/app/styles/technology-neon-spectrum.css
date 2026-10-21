@@ -1,0 +1,37 @@
+/* Rainbow is secondary to each route's primary hue. Never colors business states. */
+@layer neural-technology {
+  html[data-theme='technology'] {
+    --tech-spectrum: linear-gradient(100deg,var(--tech-route-color) 0 38%,#ff7caa 49%,#ffd27d 59%,#83f1ae 69%,#73deff 79%,#a39aff 89%,#f39cff 100%);
+    --tech-rainbow: linear-gradient(100deg,#ff7caa,#ffd27d,#83f1ae,#73deff,#a39aff,#f39cff);
+  }
+  html[data-theme='technology'] .neon-spectrum-traces { opacity:.52; stroke-width:1.2; filter:drop-shadow(0 0 3px #a9aaff55); }
+  html[data-theme='technology'] .sidebar::after {
+    content:''; display:block !important; position:absolute; left:0; bottom:-1px; width:100%; height:1px;
+    background:var(--tech-spectrum) !important; opacity:.8; pointer-events:none; box-shadow:0 0 7px var(--tech-neon-glow);
+  }
+  html[data-theme='technology'] :is(.page-header,.neural-page-intro)::after {
+    content:''; display:block !important; position:absolute !important;
+    top:auto !important; left:auto !important; right:22px !important; bottom:-1px !important;
+    width:40% !important; max-width:440px !important; height:3px !important; border:0 !important;
+    transform:none !important; clip-path:none !important; background:var(--tech-spectrum) !important;
+    box-shadow:0 0 9px var(--tech-neon-bright),0 0 3px #c6baff !important;
+  }
+  html[data-theme='technology'] .app-shell :is(.neural-home-inspector,.neural-catalog-preview,.tech-asset-record,.classified-tower-card,.wave-monster-card,.pet-monster-card,.pet-profile,.comparison-controls,.comparison-total-overview,.common-fact-coverage,.inspection-explanation,.backup-safety-band,.motion-settings-panel,.monster-rule-band) { position:relative; }
+  html[data-theme='technology'] .app-shell :is(.neural-home-inspector,.neural-catalog-preview,.tech-asset-record,.classified-tower-card,.wave-monster-card,.pet-monster-card,.pet-profile,.comparison-controls,.comparison-total-overview,.common-fact-coverage,.inspection-explanation,.backup-safety-band,.motion-settings-panel,.monster-rule-band)::after {
+    content:''; display:block !important; position:absolute; right:18px; bottom:-1px; top:auto; left:auto;
+    width:24%; max-width:180px; height:3px; border:0; border-radius:2px; opacity:.85;
+    background:var(--tech-rainbow) !important; box-shadow:0 0 6px #b6aaff66; pointer-events:none;
+    transform:none; clip-path:none;
+  }
+  html[data-theme='technology'] .neural-orb { filter:drop-shadow(-3px 0 7px #6ee6ff25) drop-shadow(3px 0 7px #ff99ce25) drop-shadow(0 0 16px var(--tech-neon-glow)); }
+  html[data-theme='technology'] :is(.neural-node-light,.neural-catalog-nodes > button > i) { outline:1px solid #d5e1ff6b; outline-offset:2px; }
+  html[data-theme='technology'] .neural-catalog-nodes > button[aria-pressed='true'],
+  html[data-theme='technology'] .neural-module-node[aria-pressed='true'] { box-shadow:inset 0 0 14px var(--tech-neon-glow),-3px 0 12px #79daff20,3px 0 12px #ff8dd520,0 0 18px var(--tech-neon-glow) !important; }
+  /* Breathing spectral detail keeps all text, main borders and semantic badges steady. */
+  @keyframes neon-spectrum-shimmer { from { filter:brightness(.85); } to { filter:brightness(1.2); } }
+  html[data-theme='technology'][data-motion='standard'] :is(.page-header,.neural-page-intro)::after {
+    background-size:100% 100% !important; animation:neon-spectrum-shimmer 8s ease-in-out infinite alternate !important;
+  }
+  html[data-theme='technology']:is([data-motion='off'],[data-motion='reduced']) :is(.page-header,.neural-page-intro)::after { animation:none !important; }
+  @media(prefers-reduced-motion:reduce) { html[data-theme='technology'][data-motion] :is(.page-header,.neural-page-intro)::after { animation:none !important; } }
+}

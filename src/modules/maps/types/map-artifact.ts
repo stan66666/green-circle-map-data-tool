@@ -44,6 +44,8 @@ export interface MapArtifactRunInput {
 }
 
 export interface MapArtifactRunner {
+  cancel?(mapId:string):boolean;
+  getTaskStatus?(mapId:string):import('../../../shared/types/task-status.js').ComparisonTaskStatus;
   ensureCoverage?(input: MapArtifactRunInput): Promise<void>;
   run(input: MapArtifactRunInput): Promise<MapArtifactManifest>;
 }

@@ -44,7 +44,14 @@ export interface PetTowerAssociationDetailView {
   effect: string;
 }
 
-export interface PetView {
+export interface PetSkillReviewView {
+  configurationStatus?: 'read' | 'partial';
+  missingParameters?: string[];
+  tooltipConflict?: boolean;
+  reviewReasons?: string[];
+}
+
+export interface PetView extends PetSkillReviewView {
   skillBranches?: PetSkillBranchView[];
   key: string;
   portraitKey: string;
@@ -61,7 +68,7 @@ export interface PetView {
   needsManualReview: boolean;
 }
 
-export interface PetSkillBranchView {
+export interface PetSkillBranchView extends PetSkillReviewView {
   abilityId: string;
   skillName: string;
   ordinaryTalentEffect: string;

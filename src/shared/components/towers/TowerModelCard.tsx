@@ -55,7 +55,7 @@ export function TowerModelCard({ category, presentation = 'default', towerId, na
         onClick={(event) => onOpen(event.currentTarget)}
       >
         {presentation === 'technology' ? <>
-          <span className="tech-object-rack"><span className="tech-object-address"><CategoryIcon size={14} />{towerId || 'ID 未记录'}</span><span className="tech-object-signal">{disabled ? '待载入' : '可读取'}</span></span>
+          <span className="tech-object-rack"><span className="tech-object-address"><CategoryIcon size={14} />{categoryLabel}</span><span className="tech-object-signal">{disabled ? '待载入' : '可读取'}</span></span>
           <span className={`tech-entity-body tech-entity-${category}`}><span className="tech-entity-viewport">{artwork}</span><span className="tech-entity-console"><strong className="tower-model-name tower-catalog-name">{name}</strong><span className="tech-object-data"><span>等级 <b>{level ?? '未记录'}</b></span><span>攻击 <b>{attackText ?? '未记录'}</b></span></span><span className="tech-open-command">读取技能档案 ↗</span></span></span>
         </> : presentation === 'anime' ? <>
           <span className="fantasy-entry-bookmark">{category === 'hero' ? '角色档案' : '实体图鉴'}</span>

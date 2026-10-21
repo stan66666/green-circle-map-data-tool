@@ -176,9 +176,6 @@ Push-Location $projectRoot
 try {
     switch ($Phase) {
     "PrePackage" {
-        if (-not (Test-Path -LiteralPath $databasePath -PathType Leaf)) {
-            throw "正式数据库不存在：$databasePath"
-        }
         $script:gitState = Get-GitReleaseState
         Add-GateStep -Step @{
             name = "Git 发布基线"
@@ -201,6 +198,9 @@ try {
                 "scripts/analysis/verify-stable-final-receipt.py", $StableFinalReceipt
             )
             break
+        }
+        if (-not (Test-Path -LiteralPath $databasePath -PathType Leaf)) {
+            throw "正式数据库不存在：$databasePath"
         }
         $databaseHashBefore = & (Join-Path $PSScriptRoot "get-shared-file-hash.ps1") -LiteralPath $databasePath
         $arguments = @("diff", "--check")
@@ -259,7 +259,7 @@ try {
         if (-not $VerificationMap -or -not $BaselineVerificationMap) { throw "成品必须提供两张真实地图以验收导入、解析和对比" }
         $env:GREEN_CIRCLE_PACKAGED_ROOT = [System.IO.Path]::GetFullPath($PackagedRoot)
         $arguments = @(
-            "tools/verify_friend_release_package.py",
+            "scripts/validation/verify-public-release.py",
             "--root", ("\\?\" + $env:GREEN_CIRCLE_PACKAGED_ROOT),
             "--output", (Join-Path $reportRoot "packaged-layout-$timestamp.json")
         )
@@ -279,7 +279,7 @@ try {
             throw "Archive 阶段必须提供 ArchivePath"
         }
         $arguments = @(
-            ("\\?\" + (Join-Path $projectRoot "tools\verify_friend_release_package.py")),
+            ("\\?\" + (Join-Path $projectRoot "scripts\validation\verify-public-release.py")),
             "--archive", ([System.IO.Path]::GetFullPath($ArchivePath)),
             "--output", (Join-Path $reportRoot "archive-layout-$timestamp.json")
         )

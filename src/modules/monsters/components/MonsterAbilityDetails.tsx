@@ -29,6 +29,16 @@ export function MonsterAbilityDetails({ abilities, emptyText = '没有保留的�
             </p>
           )}
           {!ability.actualEffectText && <p>实际效果尚未核实，请参考原说明。</p>}
+          {ability.configurationKind === 'native_upgrade_link' && <p>原生升级关联配置，实际转换待核实。</p>}
+          {Boolean(ability.reviewReasons?.length) && (
+            <aside aria-label="待核实原因"><ul>{ability.reviewReasons?.map((reason) => <li key={reason}>{reason}</li>)}</ul></aside>
+          )}
+          {(Boolean(Object.keys(ability.sourceParameters ?? {}).length) || ability.sourceRequirements) && (
+            <details><summary>配置来源详情</summary>
+              {ability.sourceRequirements && <p>原始研究条件：{ability.sourceRequirements}</p>}
+              <dl>{Object.entries(ability.sourceParameters ?? {}).map(([field, value]) => <div key={field}><dt>{field}</dt><dd>{value}</dd></div>)}</dl>
+            </details>
+          )}
           <details className="monster-ability-game-tooltip">
             <summary>游戏内原说明（参考）</summary>
             <p>{ability.description}</p>

@@ -14,6 +14,7 @@ from build_common_fact_layer import GraphBuilder, load_tower_modules, load_monst
 from skill_source_decisions import apply_source_decisions, THUNDER_CLAP_SCRIPT_FINGERPRINT
 from import_map_version import read_map_info
 from analyze_w3x import read_c_string
+from historical_artifact_inputs import historical_artifacts, historical_connection
 
 
 class Phase1Contracts(unittest.TestCase):
@@ -86,13 +87,15 @@ class Phase1Contracts(unittest.TestCase):
 
     def test_actual_canonical_graph_is_independent_of_domain_loader_order(self):
         root = Path(__file__).resolve().parents[1]
-        with closing(sqlite3.connect(f"file:{(root / 'app_data/database/green-circle.db').as_posix()}?mode=ro", uri=True)) as db:
-            row = db.execute('SELECT file_hash, data_directory FROM maps WHERE version = ?', ('V9.0.1',)).fetchone()
+        with closing(historical_connection()) as db:
+            row = db.execute('SELECT file_hash, id FROM maps WHERE version = ?', ('V9.0.1',)).fetchone()
+        self.assertIsNotNone(row, 'The exact V9.0.1 historical registration is required')
+        artifact_root = historical_artifacts(row[1])
         digests = []
         for loaders in [(load_tower_modules, load_monsters, load_pets), (load_pets, load_monsters, load_tower_modules)]:
             builder = GraphBuilder(row[0])
             for loader in loaders:
-                loader(builder, Path(row[1]) / 'artifacts', row[0])
+                loader(builder, artifact_root, row[0])
             serialized = json.dumps(builder.document(), sort_keys=True, ensure_ascii=False).encode()
             digests.append(hashlib.sha256(serialized).hexdigest())
         self.assertEqual(*digests)

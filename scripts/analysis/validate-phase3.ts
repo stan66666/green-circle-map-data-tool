@@ -10,6 +10,7 @@ import {BackgroundComparisonService} from '../../src/modules/comparison/services
 import {readCanonicalFactSnapshot} from '../../src/modules/maps/services/canonical-coverage-service.js';
 import {readMechanicSnapshot,readMechanicComparisonSnapshot} from '../../src/modules/maps/services/mechanic-fact-service.js';
 import {compareMechanics} from '../../src/modules/comparison/services/mechanic-comparison-service.js';
+import {readFile as readCoverageFile} from '../../src/modules/maps/services/coverage-storage.js';
 import {stable,fingerprint} from '../../src/modules/comparison/services/unknown-identity-matcher.js';
 import type {MapRecord} from '../../src/modules/maps/types/map.js';
 
@@ -36,8 +37,10 @@ try {
   check(gold.commonFactComparison!.summary.legacySemanticChanges===726,'Formal Known-Good 726 changed');
   save('gold-result.json',{legacySemanticChanges:gold.commonFactComparison!.summary.legacySemanticChanges,seconds:(performance.now()-goldStarted)/1000});
   const samples=[];
+  const retainedUnknownIds=new Set<string>();
   for(let i=0;i<maps.length;i++){
     const canonical=await readCanonicalFactSnapshot(maps[i].dataDirectory,maps[i].fileHash);
+    if(names[i]==='v901'||names[i]==='v902')for(const fact of canonical.unknownLayer?.unknownFacts??[])retainedUnknownIds.add(fact.unknownFactId);
     const started=performance.now(),mechanics=await readMechanicSnapshot(maps[i].dataDirectory,canonical),readSeconds=(performance.now()-started)/1000;
     check(mechanics.availability==='available',`${names[i]} mechanic source unavailable: ${mechanics.issues.join(',')}`);
     if(mechanics.document){
@@ -47,10 +50,10 @@ try {
       const towers=[...profiles.hero_towers,...profiles.growth_towers,...profiles.classified_towers??[],
         ...pets.map((p:any)=>({...p,tower_id:p.monsterId,tower_name:p.name}))];
       const coverage=json(names[i]+'/artifacts/coverage/manifest.json');
-      const evidence=readFileSync(path.join(maps[i].dataDirectory,'artifacts/coverage/runs',coverage.coverageRunId,'evidence.jsonl'),'utf8').trim().split('\n').map(s=>JSON.parse(s));
+      const evidence=(await readCoverageFile(path.join(maps[i].dataDirectory,'artifacts/coverage/runs',coverage.coverageRunId,'evidence.jsonl'),'utf8')).trim().split('\n').map(s=>JSON.parse(s));
       const scriptTexts=new Map<string,string>();
       for(const e of evidence.filter(e=>e.evidenceKind==='decoded_bytes'&&String(e.source.sourceName).toLowerCase().endsWith('.j'))){
-        const bytes=readFileSync(path.join(maps[i].dataDirectory,e.rawBytesRef.path)).subarray(e.rawBytesRef.start,e.rawBytesRef.end);
+        const bytes=(await readCoverageFile(path.join(maps[i].dataDirectory,e.rawBytesRef.path))).subarray(e.rawBytesRef.start,e.rawBytesRef.end);
         check(createHash('sha256').update(bytes).digest('hex')===e.rawHash,'Focused script evidence integrity');
         let text:string;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{text=bytes.toString('latin1');}
         scriptTexts.set(e.evidenceId,text);
@@ -103,10 +106,6 @@ try {
   check(stable(transported)===stable(report),'Full real Worker transport differs');
   save('worker-report.json',transported);
   const oldEvents=oldUnknown.events as Array<{eventId:string;baselineFactId:string|null;currentFactId:string|null}>;
-  const retainedUnknownIds=new Set<string>();for(const name of ['v901','v902']){
-    const manifest=json(name+'/artifacts/coverage/facts/manifest.json');const doc=json(name+'/artifacts/coverage/facts/'+manifest.graphFile);
-    for(const u of doc.unknownFacts)retainedUnknownIds.add(u.unknownFactId);
-  }
   const eventReconciliation=oldEvents.map(e=>({oldEventId:e.eventId,oldFactIds:[e.baselineFactId,e.currentFactId].filter(Boolean),
     retained:[e.baselineFactId,e.currentFactId].filter(Boolean).every(id=>retainedUnknownIds.has(id!))}));
   check(eventReconciliation.every(e=>e.retained),'Hardening Unknown event fact vanished');

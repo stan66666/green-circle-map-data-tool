@@ -7,6 +7,7 @@ import type {
 import { ComparisonDataError } from '../../modules/comparison/services/comparison-service.js';
 import { ComparisonTaskError } from '../../modules/comparison/services/background-comparison-service.js';
 import { ipcChannels } from './channels.js';
+import {performanceSpan} from '../../modules/maps/services/performance-trace.js';
 
 interface IpcRegistrar {
   handle(channel: string, listener: (event: unknown, ...args: unknown[]) => unknown): void;
@@ -14,6 +15,9 @@ interface IpcRegistrar {
 }
 
 interface ComparisonServiceAdapter {
+  getCached?(input:ComparisonRequest):Promise<MapComparisonReport|null>;
+  getTaskStatus?():import('../../shared/types/task-status.js').ComparisonTaskStatus;
+  cancel?():boolean;
   listComparableMaps(): Promise<ComparableMapOption[]>;
   compare(input: ComparisonRequest): Promise<MapComparisonReport>;
 }
@@ -111,13 +115,19 @@ export function registerComparisonIpc({ ipc, service, log }: Dependencies): void
     ipc.handle(channel, listener);
   };
 
+  register(ipcChannels.comparisonStatus,()=>safely('comparison.status',async()=>{if(!service.getTaskStatus)throw new Error('Task status unavailable');return service.getTaskStatus();},log));
+  register(ipcChannels.comparisonCancel,()=>safely('comparison.cancel',async()=>service.cancel?.()??false,log));
   register(ipcChannels.comparisonListMaps, () =>
     safely('comparison.listMaps', () => service.listComparableMaps(), log),
   );
+  register(ipcChannels.comparisonCached,(_event,value)=>safely('comparison.cached',()=>{const input=comparisonInput(value);return service.getCached?.(input)??Promise.resolve(null);},log));
   register(ipcChannels.comparisonCompare, (_event, value) =>
     safely(
       'comparison.compare',
-      () => service.compare(comparisonInput(value)),
+      async () => {
+        const end=performanceSpan('ipc.compare');
+        try {return await service.compare(comparisonInput(value));} finally {end();}
+      },
       log,
     ),
   );

@@ -12,14 +12,14 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_PATH = ROOT / "tools" / "build_player_tower_modules.py"
-PUBLISHED_MODULES = (
-    ROOT
-    / "app_data"
-    / "maps"
-    / "44034ea2-1d28-4bf0-9da3-549072827188"
-    / "artifacts"
-    / "player_profiles"
+from historical_artifact_inputs import (
+    historical_artifacts, historical_connection, historical_maps_directory,
+    historical_original, registered_maps,
 )
+
+
+def published_modules():
+    return historical_artifacts('44034ea2-1d28-4bf0-9da3-549072827188') / 'player_profiles'
 
 
 def load_builder():
@@ -41,20 +41,16 @@ class BuildPlayerTowerModulesTests(unittest.TestCase):
         cls.builder = load_builder()
 
     def published_player_roots(self):
-        map_roots = sorted(
-            (ROOT / "app_data" / "maps").glob("*/artifacts/player_profiles")
-        )
-        with closing(
-            sqlite3.connect(ROOT / "app_data" / "database" / "green-circle.db")
-        ) as database:
-            registered_map_ids = {row[0] for row in database.execute("SELECT id FROM maps")}
+        rows = registered_maps()
+        map_roots = sorted(historical_artifacts(row['id']) / 'player_profiles' for row in rows)
+        registered_map_ids = {row['id'] for row in rows}
         artifact_map_ids = {player_root.parents[1].name for player_root in map_roots}
         self.assertEqual(artifact_map_ids, registered_map_ids)
         return map_roots
 
     def test_inventory_excludes_sword_master_from_heroes(self):
         inventory = json.loads(
-            (PUBLISHED_MODULES / "player_profiles.json").read_text(encoding="utf-8")
+            (published_modules() / "player_profiles.json").read_text(encoding="utf-8")
         )
 
         self.assertEqual(len(inventory["hero_towers"]), 35)
@@ -190,9 +186,9 @@ class BuildPlayerTowerModulesTests(unittest.TestCase):
 
     def test_published_map_resolves_combat_units_and_intervals_for_all_heroes(self):
         inventory = json.loads(
-            (PUBLISHED_MODULES / "player_profiles.json").read_text(encoding="utf-8")
+            (published_modules() / "player_profiles.json").read_text(encoding="utf-8")
         )
-        catalog = self.builder.load_unit_catalog(PUBLISHED_MODULES.parent)
+        catalog = self.builder.load_unit_catalog(published_modules().parent)
 
         missing_units = []
         missing_intervals = []
@@ -970,7 +966,9 @@ endfunction
         self.assertEqual(name, "\u836f\u6c34\uff08\u666e\u901a\u4f24\u5bb3\uff09")
 
     def test_current_map_contains_campaign_ability_strings(self):
-        data = self.builder.read_campaign_ability_strings(ROOT / "maps_inbox" / "qcloud_20191880.w3x")
+        data = self.builder.read_campaign_ability_strings(
+            historical_original('44034ea2-1d28-4bf0-9da3-549072827188')
+        )
         texts = self.builder.parse_ability_texts(data)
 
         self.assertIn("刀风之锁", texts["A063"]["tip"])
@@ -984,7 +982,7 @@ endfunction
 
     def test_published_modules_are_complete_without_player_visible_codes(self):
         with self.subTest(source="published-artifacts"):
-            output_root = PUBLISHED_MODULES
+            output_root = published_modules()
 
             hero_files = sorted((output_root / "hero_towers").glob("*.md"))
             growth_files = sorted((output_root / "growth_towers").glob("*.md"))
@@ -998,11 +996,16 @@ endfunction
             self.assertTrue((output_root / "growth_towers" / "剑圣塔1级.md").exists())
 
             forbidden = re.compile(
-                r"[A-Za-z]|来源文件|来源行号|技能编号|塔编号|可信度|人工核对|脚本代码|代码|需进一步翻译|设置 等级|地图内部|底层|隐藏技能候选|尚未确认|未找到游戏内中文技能说明"
+                r"(?<![A-Za-z0-9])(?:[A-Z][A-Za-z0-9]{3}|[Hhnou][A-Za-z0-9]{3})(?![A-Za-z0-9])|来源文件|来源行号|技能编号|塔编号|可信度|人工核对|脚本代码|代码|需进一步翻译|设置 等级|地图内部|底层|隐藏技能候选|尚未确认|未找到游戏内中文技能说明"
             )
             for path in hero_files + growth_files:
                 content = path.read_text(encoding="utf-8")
                 self.assertIsNone(forbidden.search(content), path.name)
+                # Parser 53 keeps unrecognized source atoms and map hotkeys.
+                # Removing these can make distinct unknown formulas compare equal.
+                # They are not translated into invented gameplay semantics.
+                allowed_source_atoms = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ") | {"s", "WEQ", "CZ"}
+                self.assertTrue(set(re.findall(r"[A-Za-z]+", content)) <= allowed_source_atoms, path.name)
                 self.assertNotIn('"', content, path.name)
                 self.assertIsNone(re.search(r"(?m)^- 范围：=", content), path.name)
                 self.assertIsNone(re.search(r"\[\d+\]\s*=", content), path.name)
@@ -1081,7 +1084,7 @@ endfunction
             self.assertEqual(
                 profiles["map_sha256"],
                 hashlib.sha256(
-                    (ROOT / "maps_inbox" / "qcloud_20191880.w3x").read_bytes()
+                    historical_original('44034ea2-1d28-4bf0-9da3-549072827188').read_bytes()
                 ).hexdigest(),
             )
             self.assertEqual(len(profiles["hero_towers"]), 35)
@@ -2123,25 +2126,15 @@ endfunction
         )
 
     def test_all_registered_maps_publish_compact_growth_skill_levels(self):
-        maps_root = ROOT / "app_data" / "maps"
-        with closing(
-            sqlite3.connect(ROOT / "app_data" / "database" / "green-circle.db")
-        ) as database:
-            registered_map_ids = {
-                row[0]
-                for row in database.execute(
-                    "SELECT id FROM maps WHERE deleted_at IS NULL"
-                )
-            }
+        maps_root = historical_maps_directory()
+        registered_map_ids = {row['id'] for row in registered_maps() if row['deleted_at'] is None}
+        self.assertTrue(registered_map_ids, 'Active historical registrations must be nonempty')
         checked = 0
         for map_directory in sorted(path for path in maps_root.iterdir() if path.is_dir()):
             if map_directory.name not in registered_map_ids:
                 continue
-            profile_path = (
-                map_directory / "artifacts" / "player_profiles" / "player_profiles.json"
-            )
-            if not profile_path.exists():
-                continue
+            profile_path = historical_artifacts(map_directory.name) / 'player_profiles/player_profiles.json'
+            self.assertTrue(profile_path.is_file(), 'Every registered historical profile is required')
             document = json.loads(profile_path.read_text(encoding="utf-8"))
             manifest = json.loads(
                 (map_directory / "artifacts" / "manifest.json").read_text(encoding="utf-8")

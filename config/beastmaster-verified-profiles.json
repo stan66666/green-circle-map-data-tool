@@ -1,0 +1,1220 @@
+{
+  "schemaVersion": 2,
+  "compatibilityMode": "VERIFIED_LOCAL_PROFILES",
+  "mapIdentityMethod": "PREFLIGHT_MAP_SHA256_AND_RUNTIME_JASS_SHA256_FUNCTION_AND_PAYLOAD",
+  "runtime": [
+    {
+      "name": "KNOWN_REFERENCE",
+      "gameDirectory": "C:\\魔兽争霸3\\Warcraft III Frozen Throne",
+      "gameDllPath": "C:/魔兽争霸3/Warcraft III Frozen Throne/Game.dll",
+      "rules": "config/beastmaster-runtime-structures.json",
+      "schemaVersion": 2,
+      "runtimeCompatibility": "PASS",
+      "jassLoader": "PASS",
+      "reasons": [],
+      "warcraftVersion": "1.27.0.52240",
+      "warcraftExeSha256": "487622dfee2dcdb994fa71ea590e60bd165b6183164dede8dacc2f8c7ee5e0f2",
+      "gameDllSha256": "e04d1716603c075eb0c8e1e21cf1093a664adc5249efab396bfa08d7b09d0c3a",
+      "stormDllSha256": "f8f519cfaa6275a5172a014f0abed2212284390a33f1194677155a7d408e63eb",
+      "architecture": "x86",
+      "warcraftExeVersion": "1.27.0.52240",
+      "boolReturnType": 0,
+      "imageBase": 1862270976,
+      "imageSize": 13467648,
+      "stormImageBase": 352321536,
+      "stormImageSize": 397312,
+      "loadFileIatRva": 9758404,
+      "fileReaderReturnRva": 298271,
+      "jassLoaderReturnRvas": [
+        2033985,
+        2034071
+      ],
+      "mapLoaderReturnRvas": [
+        2030162,
+        2030502
+      ],
+      "contextMode": "EBP",
+      "stackReturnOffsets": [],
+      "functions": {
+        "jassLoader": 2033936,
+        "registerNative": 8271632,
+        "getTls": 323504,
+        "findNative": 8279904,
+        "GetSpellAbilityId": 1986000,
+        "GetTriggerUnit": 1990160,
+        "GetUnitTypeId": 1992304,
+        "GetSpellTargetUnit": 1987248,
+        "GetUnitAbilityLevel": 1990384
+      },
+      "signatures": [
+        {
+          "module": 0,
+          "name": "jassLoader",
+          "rva": 2033936,
+          "bytes": "558bec81ec08010000a174a7b66f33c58945fc56578bfac785f8feffff000000006a01578d95f8feffff8bf1e8cf82e5ff85c074168b85f8feffff5f5e8b4dfc33cde8ce0758008be55dc36800010000684470966f8d85fcfeffff50e8c3fcf2ff6800010000568d85fcfeffff50e8b7fcf2ff6a01578d95f8feffff8d8dfcfeffffe87982e5ff8b4dfcf7d85f1bc033cd2385f8feffff5ee8780758008be55dc3",
+          "relocations": [
+            10,
+            81
+          ]
+        },
+        {
+          "module": 0,
+          "name": "registerNative",
+          "rva": 8271632,
+          "bytes": "558bec81ec0c010000a174a7b66f33c58945fc568b7508578bfac785f4feffff0000000056518d95f4feffff8bcfe8ddf5ffff8b95f4feffff8d4601c74220000000008a0880f929742f8d9b0000000084c9744380f9567403ff42208a0880f948750d80f93b74088a48014084c975f38a48014080f92975d70fbe400183c0be83f8140f87d70000000fb680a4387e6fff248584387e6f5768bc39a66f8d85f8feffff680401000050e816ce93ff83c4105f5e8b4dfc33cde858d9f8ff8be55dc204005fc74238000000005e8b4dfc33cde83fd9f8ff8be55dc204005fc74238060000005e8b4dfc33cde826d9f8ff8be55dc204005fc74238040000005e8b4dfc33cde80dd9f8ff8be55dc204005fc74238070000005e8b4dfc33cde8f4d8f8ff8be55dc204005fc74238050000005e8b4dfc33cde8dbd8f8ff8be55dc204005fc74238080000005e8b4dfc33cde8c2d8f8ff8be55dc20400c74238030000008b4dfc5f33cd5ee8a9d8f8ff8be55dc204008bff50387e6f69387e6f1e387e6f05387e6f37387e6fec377e6fd3377e6f70387e6f000107070707020307070707070707070405070706",
+          "relocations": [
+            10,
+            140,
+            147,
+            153,
+            372,
+            376,
+            380,
+            384,
+            388,
+            392,
+            396,
+            400
+          ]
+        },
+        {
+          "module": 0,
+          "name": "getTls",
+          "rva": 323504,
+          "bytes": "568bf18b0d2886bb6fe8729a100085c074058b04b05ec333c05ec3",
+          "relocations": [
+            5
+          ]
+        },
+        {
+          "module": 0,
+          "name": "findNative",
+          "rva": 8279904,
+          "bytes": "558bec538bd9837b24ff750733c05b5dc204005657ff7508e817af93ff8bf88bcf234b248d14498b4b1c8b74910885f67e2f397e04751468ffffff7fff7508ff7618e865af93ff85c0741f8bc72343248d0c408b431c8b04888b74300485f67fd15f5e33c05b5dc204005f8bc65e5b5dc20400",
+          "relocations": []
+        },
+        {
+          "module": 0,
+          "name": "GetSpellAbilityId",
+          "rva": 1986000,
+          "bytes": "e8bb0f000005f0feffff83f81577300fb680204e1e6fff2485144e1e6fe81ef5ffff85c074198bc8e8b3380600eb05e82c01000085c074078bc8e9011c480033c0c38bffed4d1e6fff4d1e6f0f4e1e6f00000000000202020202020202020202020101010101",
+          "relocations": [
+            18,
+            25,
+            68,
+            72,
+            76
+          ]
+        },
+        {
+          "module": 0,
+          "name": "GetTriggerUnit",
+          "rva": 1990160,
+          "bytes": "8b0d3842be6fe8e5d3fdff6a008bc8e84c580800c3",
+          "relocations": [
+            2
+          ]
+        },
+        {
+          "module": 0,
+          "name": "GetUnitTypeId",
+          "rva": 1992304,
+          "bytes": "558bec8b4d08e8d5aefeff85c075025dc38b40305dc3",
+          "relocations": []
+        },
+        {
+          "module": 0,
+          "name": "GetSpellTargetUnit",
+          "rva": 1987248,
+          "bytes": "558bec6aff68680a8c6f64a1000000005083ec08535657a174a7b66f33c5508d45f464a300000000e883faffff33f68bd88975ec8975fc85db7423e8103021008b138bcb8bf8ff521c8bd78bc8e8eea8e4ff85c07408ff43048bf38975ecc745fc0100000085f60f84880000008b56108b4e0ce82820e5ff85c0747933c981780c6c67612b0f94c133d285c90f45d085d27462837a2000755c8b068bceff90c8030000508d4df0e83443fdff8b7df0c645fc0285ff74278bcfe8a224e5ff85c0741c8b0d3842be6fe883defdff6a00578bc8e849fe07008b7df08bd8eb0233dbc645fc0185ff740fff4f04750a8b078bcfff10eb0233dbc745fcffffffff85f6740bff4e0475068b068bceff108bc38b4df464890d00000000595f5e5b8be55dc3",
+          "relocations": [
+            6,
+            24,
+            196
+          ]
+        },
+        {
+          "module": 0,
+          "name": "GetUnitAbilityLevel",
+          "rva": 1990384,
+          "bytes": "558bec8b4d0856e854b6feff8bf085f674428b56108b4e0ce84314e5ff85c0743333c981780c6c67612b0f44c885c9742383792000751d6a016a016a016a00ff750c8bcee80795280085c074078b4050405e5dc333c05e5dc3",
+          "relocations": []
+        },
+        {
+          "module": 0,
+          "name": "fileReader",
+          "rva": 298000,
+          "bytes": "558bec5153568bf28bd9578b7d088975fcc7060000000085ff7406c70700000000b93484bb6fe8a5eb100053b97484bb6fc7450800000000e88335000085c00f85be00000039053084bb6f0f84b20000008bcbe8081b00008bf085f60f84b0000000803de884bb6f008b450c742a85c0742a53b99c84bb6fe84334000085c0750d505053b99c84bb6fe872300000c74018010000008b450c85c075308b461c6a00688402000068002d956f4050e866790d008b5dfc8bc8890b8b461c4050ff761851e88f8d720083c40ceb038b5dfc85ff74058b461c89078bcee8311c0000837d0c0074158b461833d289038bcec7461800000000e8961a0000c7450801000000eb0f6a006a01575653e87b790d00894508b93484bb6fe814f710008b45085f5e5b8be55dc20800",
+          "relocations": [
+            34,
+            45,
+            71,
+            100,
+            116,
+            133,
+            167,
+            275
+          ]
+        },
+        {
+          "module": 0,
+          "name": "mapLoaderA",
+          "rva": 2029968,
+          "bytes": "558bec83ec08837d1400538b5d0c568b7508578bfa894dfcc7450800000000c70700000000c70600000000c7030000000075178b4d1c8d450c508d55f8e80e0effff85c00f84980000008d5508b99064966fe8290f0000837d14008907741085c0747fff75088b4d1050e841bbe3ff8d5508c7450800000000b99c64966fe8fd0e0000837d18008906741085c07453ff75088b4d1050e815bbe3ff8b4d108d450c6a0450c7450c9e37f103e800bbe3ff8b4dfc8d5508c7450800000000e8be0e0000890385c0741aff75088b4d1050e8dcbae3ff5f5eb8010000005b8be55dc218008b0f85c9740aba01000000e87e9de5ffc707000000008b0e85c9740aba01000000e8689de5ffc706000000008b0b85c9740aba01000000e8529de5ff5f5ec7030000000033c05b8be55dc21800",
+          "relocations": [
+            78,
+            122
+          ]
+        },
+        {
+          "module": 0,
+          "name": "mapLoaderB",
+          "rva": 2030272,
+          "bytes": "558bec83ec108bc2894df08945f45356c7000000000033db8b450833f6578b7d10c7451000000000c700000000008b450c895dfc8975f8c70000000000c70700000000395d14751d8b4d1c8d45f8508d55fce8c90cffff85c00f84af0000008b5dfc8b75f88d5510b99064966fe8de0d0000837d14008b4df48901741685c00f84890000008b55108bc8e8f10afdff8bd8eb02891f8d5510c7451000000000b99c64966fe8a70d0000837d18008b4d088901741085c074568b55108bc8e8be0afdff8bf08b4df08d551033f3c7451000000000c1c60381f69e37f103c1c6038937e86a0d00008b5d0c890385c074228b55108bc8e8870afdff3307c1c0038907b8010000005f5e5b8be55dc218008b5d0c8b75f48b0e85c9740aba01000000e81c9ce5ffc706000000008b75088b0e85c9740aba01000000e8039ce5ffc706000000008b0b85c9740aba01000000e8ed9be5ffc7030000000033c0c707000000005f5e5b8be55dc21800",
+          "relocations": [
+            105,
+            160
+          ]
+        },
+        {
+          "module": 0,
+          "name": "nativeTlsBridge",
+          "rva": 8269088,
+          "bytes": "558bec56578bf98bf2b905000000e87dc286ffff750c8bc8ff75085657e89ebeffff5f5e5dc20800",
+          "relocations": []
+        },
+        {
+          "module": 0,
+          "name": "nativeRecordWriter",
+          "rva": 8252384,
+          "bytes": "558bec51538b5d088d411857538bc88945fce8696b00008b7d0c890785c075515653e88d1a94ff8b4dfc8bf06a006a0056e8da3e00008bd88973048b43188b75083bc6742985c074126a0068d70a000068fc18956f50e8931994ff68d80a000068fc18956f56e83d1a94ff894318891f5e8b0f8b451089411c8b0f8b45145f5b8941248be55dc21000",
+          "relocations": [
+            81,
+            97
+          ]
+        },
+        {
+          "module": 0,
+          "name": "RegistrationGetSpellAbilityId",
+          "rva": 2010509,
+          "bytes": "68d47a966fbae88d966fb9d04d1e6fe86f895f00",
+          "relocations": [
+            1,
+            6,
+            11
+          ]
+        },
+        {
+          "module": 0,
+          "name": "RegistrationGetTriggerUnit",
+          "rva": 2011589,
+          "bytes": "682c8b966fba6494966fb9105e1e6fe837855f00",
+          "relocations": [
+            1,
+            6,
+            11
+          ]
+        },
+        {
+          "module": 0,
+          "name": "RegistrationGetUnitTypeId",
+          "rva": 2013529,
+          "bytes": "68209f966fba74a0966fb970661e6fe8a37d5f00",
+          "relocations": [
+            1,
+            6,
+            11
+          ]
+        },
+        {
+          "module": 0,
+          "name": "RegistrationGetSpellTargetUnit",
+          "rva": 2010649,
+          "bytes": "682c8b966fba7c8e966fb9b0521e6fe8e3885f00",
+          "relocations": [
+            1,
+            6,
+            11
+          ]
+        },
+        {
+          "module": 0,
+          "name": "RegistrationGetUnitAbilityLevel",
+          "rva": 2014749,
+          "bytes": "6800a6966fba0ca6966fb9f05e1e6fe8df785f00",
+          "relocations": [
+            1,
+            6,
+            11
+          ]
+        }
+      ],
+      "rulesSha256": "9d5f7edf7833f99008be1ee341e090790a82f702f12a0c1c4bd0f16f33dc334e",
+      "internalJassBoundary": null,
+      "interceptMode": "UNVERIFIED_INTERNAL_BOUNDARY",
+      "requiredRuntimeSymbols": [
+        "jassLoader",
+        "registerNative",
+        "getTls",
+        "findNative",
+        "GetSpellAbilityId",
+        "GetTriggerUnit",
+        "GetUnitTypeId",
+        "GetSpellTargetUnit",
+        "GetUnitAbilityLevel",
+        "fileReader",
+        "mapLoaderA",
+        "mapLoaderB",
+        "nativeTlsBridge",
+        "nativeRecordWriter",
+        "RegistrationGetSpellAbilityId",
+        "RegistrationGetTriggerUnit",
+        "RegistrationGetUnitTypeId",
+        "RegistrationGetSpellTargetUnit",
+        "RegistrationGetUnitAbilityLevel"
+      ]
+    },
+    {
+      "name": "CURRENT_LOCAL_TEST",
+      "gameDirectory": "C:\\魔兽争霸3\\Warcraft III Frozen Throne\\YY",
+      "gameDllPath": "C:/11对战平台/5211game/W3L/Patch/War3/g124e_lo6/Game.dll",
+      "rules": "config/beastmaster-current-runtime-structures.json",
+      "schemaVersion": 2,
+      "runtimeCompatibility": "PASS",
+      "jassLoader": "PASS",
+      "reasons": [],
+      "warcraftVersion": "1.24.4.6387",
+      "warcraftExeSha256": "28173101fcbeb4cdcac0f83e0e724aa444209b479a2ac1c1784e0d4310889909",
+      "gameDllSha256": "086a0507848e9ef71a26969b248a2c149fa8c281415cc3697c65c11b6c8c3bb4",
+      "stormDllSha256": "eecc42b05a91413dee10588a654c6cca05836e7513af6c7c568a56124bf97d0a",
+      "architecture": "x86",
+      "warcraftExeVersion": "1.26.0.6401",
+      "boolReturnType": 8,
+      "imageBase": 1862270976,
+      "imageSize": 12402688,
+      "stormImageBase": 352321536,
+      "stormImageSize": 397312,
+      "loadFileIatRva": 8910396,
+      "fileReaderReturnRva": 4989277,
+      "jassLoaderReturnRvas": [
+        3876058,
+        3876138
+      ],
+      "mapLoaderReturnRvas": [
+        3876428,
+        3877149
+      ],
+      "contextMode": "ESP",
+      "stackReturnOffsets": [
+        40,
+        316
+      ],
+      "functions": {
+        "jassLoader": 3876016,
+        "registerNative": 4545568,
+        "getTls": 4997072,
+        "findNative": 4511920,
+        "GetSpellAbilityId": 3948000,
+        "GetTriggerUnit": 3915136,
+        "GetUnitTypeId": 3957840,
+        "GetSpellTargetUnit": 3950016,
+        "GetUnitAbilityLevel": 3964368
+      },
+      "signatures": [
+        {
+          "module": 0,
+          "name": "jassLoader",
+          "rva": 3876016,
+          "bytes": "81ec08010000a16041ac6f33c4898424040100006a01578d5424088bcec744240800000000e876fb100085c074188b04248b8c240401000033cce80af3420081c408010000c3680001000068a44a956f8d44240c50e85a9833006800010000568d4c240c51e8449833006a01578d5424088d4c240ce826fb10008b8c2404010000f7d81bc023042433cce8baf2420081c408010000c3",
+          "relocations": [
+            7,
+            76
+          ]
+        },
+        {
+          "module": 0,
+          "name": "fileReader",
+          "rva": 4989008,
+          "bytes": "5355568b74241085f68bea578bf9c74500000000007406c70600000000b97ce8ac6fe8c96a210057b9bce8ac6f33dbe84cdbffff85c00f85c5000000391d78e8ac6f0f84b90000008bcfe861feffff8bf085f60f84b6000000381d68e7ac6f8b5c2418742785db742757b9e4e8ac6fe89cdbffff85c0750d505057b9e4e8ac6fe83bffffffc740180100000085db752f8b461c6a006884020000689065966f83c00150e85a9c22008945008b4e1c8b561883c101515250e8b0fc310083c40c8b44241485c074058b4e1c89088bcee83db0ffff85db74128b5618895500c7461800000000e8a7d3ffffb97ce8ac6fbb01000000e8086a21005f5e5d8bc35bc208006a006a01565557e84f9c22008bd8b97ce8ac6fe8e76921005f5e5d8bc35bc20800",
+          "relocations": [
+            30,
+            41,
+            62,
+            91,
+            107,
+            124,
+            155,
+            234,
+            272
+          ]
+        },
+        {
+          "module": 0,
+          "name": "mapLoaderA",
+          "rva": 3876192,
+          "bytes": "83ec0c8b44241c8b4c2420535533db568b742420578b7c2428891e891f33ed395c243489188919895c2410896c2414895c241875228b4c243c8d542418528d542418e8f9fcffff85c00f84d60000008b6c24148b5c24188d7c2410be7852946fe8ebfeffff837c2434008b4c24248901741785c00f84a30000008b5424108bc8e81bcbfeff8be8eb068b542430892a8d7c2410be2047956fc744241000000000e8abfeffff837c2438008b4c24288901741185c074678b5424108bc8e8dfcafeff8bd88b5424308b74242033ddc1c30381f39e37f103c1c3038d7c2410891ac744241000000000e864feffff85c08b4c242c890174278b5424108bc8e89fcafeff8bd08b44243033105f5ec1c2035d8910b8010000005b83c40cc220008b7c24288b7424248b0e85c9740aba01000000e81bab1000c706000000008b0f85c9740aba01000000e805ab10008b74242cc707000000008b0e85c9740aba01000000e8ebaa10008b4424305fc706000000005e5dc7000000000033c05b83c40cc22000",
+          "relocations": [
+            92,
+            148
+          ]
+        },
+        {
+          "module": 0,
+          "name": "mapLoaderB",
+          "rva": 3876928,
+          "bytes": "83ec0853558b6c2418568b742420578b7c24288bd885dbc7450000000000c70600000000c70700000000c74424200000000075168d442410508d542418e81efaffff85c00f84c10000008d7c2420be7852946fe818fcffff85db894500741b85c00f849c0000008b4c24208b5c242c51508bcbe8d89cc5ffeb048b5c242c8d7c2420be2047956fc744242000000000e8dcfbffff837c2430008b5424248902741185c0745e8b4c242051508bcbe89e9cc5ff6a048d542414528bcbc74424189e37f103e8889cc5ff8b74241c8d7c2420c744242000000000e893fbffff85c08b4c24288901741c8b54242052508bcbe85c9cc5ff5f5e5db8010000005b83c408c218008b7c24288b7424248b4d0085c9740aba01000000e854a81000c74500000000008b0e85c9740aba01000000e83da81000c706000000008b0f85c9740aba01000000e827a81000c707000000005f5e5d33c05b83c408c21800",
+          "relocations": [
+            79,
+            131
+          ]
+        },
+        {
+          "module": 0,
+          "name": "registerNative",
+          "rva": 4545568,
+          "bytes": "81ec0c010000a16041ac6f33c489842408010000568bb42414010000578bfa56518d5424108bcfc744241000000000e87cffffff8b5424088d4601c74220000000008a0880f9297432be010000008bff84c9744180f95674030172208a0880f948750e80f93b74098a0c3003c684c975f28a0c3003c680f92975d50fbe400183c0be83f81477650fb688485d456fff248d285d456f57685430966f8d442414680401000050e87c60290083c410eb3dc7423800000000eb34c7423806000000eb2bc7423804000000eb22c7423807000000eb19c7423805000000eb10c7423808000000eb07c74238030000008b8c24100100005f5e33cce8ddba380081c40c010000c204008d4900fc5c456f055d456fea5c456fe15c456ff35c456fd85c456fcf5c456f0c5d456f00010707070702030707070707070707",
+          "relocations": [
+            7,
+            138,
+            145,
+            151,
+            264,
+            268,
+            272,
+            276,
+            280,
+            284,
+            288,
+            292
+          ]
+        },
+        {
+          "module": 0,
+          "name": "nativeTlsBridge",
+          "rva": 4545488,
+          "bytes": "56578bf9b9050000008bf2e8f0e306008b4c24108b54240c515256578bc8e84dfdffff5f5ec20800",
+          "relocations": []
+        },
+        {
+          "module": 0,
+          "name": "nativeRecordWriter",
+          "rva": 4544832,
+          "bytes": "538b5c240855568d7118538bcee85e7fffff85c08b6c2414894500754e5753e86c6429006a008bf86a00578bcee88ef4ffff8bf0897e048b46183bc35f742985c074126a0068380a000068787d886f50e86363290068390a000068787d886f53e8d76329008946188975008b45008b4c241889481c8b55008b44241c5e5d8942245bc21000",
+          "relocations": [
+            75,
+            91
+          ]
+        },
+        {
+          "module": 0,
+          "name": "getTls",
+          "rva": 4997072,
+          "bytes": "568bf18b0d4ceaac6fe8a260210085c074058b04b05ec333c05ec3",
+          "relocations": [
+            5
+          ]
+        },
+        {
+          "module": 0,
+          "name": "findNative",
+          "rva": 4511920,
+          "bytes": "578bf9837f24ff750633c05fc2040053558b6c24105655e804e529008b4f1c8bd823472433d28d04408d4481048b400485c00f9ec283ea0123d08bf27e338bff395e0475138b461868ffffff7f5550e826e5290085c074228b571c8bc32347248d0c408d048a8b0003c68b700485f67fcf5e5d5b33c05fc204008bc65e5d5b5fc20400",
+          "relocations": []
+        },
+        {
+          "module": 0,
+          "name": "GetSpellAbilityId",
+          "rva": 3948000,
+          "bytes": "e81b80ffff050002080005f0fcf7ff83f81577170fb680343e3c6fff2485283e3c6fe879f9ffff85c0750333c0c38bc8e86b830400eb05e834f9ffff85c074eb8bc8e97980ebff90023e3c6f173e3c6f0b3e3c6f00000000000202020202020202020202020101010101",
+          "relocations": [
+            23,
+            30,
+            72,
+            76,
+            80
+          ]
+        },
+        {
+          "module": 0,
+          "name": "GetTriggerUnit",
+          "rva": 3915136,
+          "bytes": "8b0d4cd4ac6fe815cefeff6a008bc8e85cce0600c3",
+          "relocations": [
+            2
+          ]
+        },
+        {
+          "module": 0,
+          "name": "GetUnitTypeId",
+          "rva": 3957840,
+          "bytes": "8b4c2404e89783ffff85c07501c38b4030c3",
+          "relocations": []
+        },
+        {
+          "module": 0,
+          "name": "GetSpellTargetUnit",
+          "rva": 3950016,
+          "bytes": "6aff683083836f64a1000000005083ec0856a16041ac6f33c4508d44241064a300000000e867f8ffff508d4c240ce8ad8ad2ff8b74240885f6c7442418000000000f840b0100008b56108b4e0ce85ec1c7ff85c00f84f80000008b480c33d281f96c67612b0f94c28bcaf7d91bc923c80f84dc000000837920000f85d20000008b068b90c80300008bceffd2508d4c2410e83a4bc7ff8b74240c85f6c644241801747a8bcee876dfc7ff85c0746f8b0d4cd4ac6fe82745feff6a00568bc8e83dd106008bf08b44240c85c0c6442418007414834004ff8bc883c00483380075068b018b10ffd28b44240885c0c7442418ffffffff7414834004ff8bc883c00483380075068b018b10ffd28bc68b4c241064890d00000000595e83c414c385f6c6442418007415834604ff837e04008d46048bce75068b018b10ffd28b44240885c0c7442418ffffffff74268bc883c004eb1185f6c7442418ffffffff74138bce8d46048300ff83380075068b018b10ffd233c08b4c241064890d00000000595e83c414c3",
+          "relocations": [
+            3,
+            19,
+            176
+          ]
+        },
+        {
+          "module": 0,
+          "name": "GetUnitAbilityLevel",
+          "rva": 3964368,
+          "bytes": "8b4c240456e8166affff8bf085f6744a8b56108b4e0ce88589c7ff85c0743b33c981780c6c67612b0f95c183e90123c88bc174268378200075208b54240c6a016a016a016a00528bcee8e215cbff85c074088b405083c0015ec333c05ec3",
+          "relocations": []
+        },
+        {
+          "module": 0,
+          "name": "RegistrationGetSpellAbilityId",
+          "rva": 4021917,
+          "bytes": "68f85b946fbaa4bc956fb9e03d3c6fe86ffd0700",
+          "relocations": [
+            1,
+            6,
+            11
+          ]
+        },
+        {
+          "module": 0,
+          "name": "RegistrationGetTriggerUnit",
+          "rva": 4022997,
+          "bytes": "68385a946fba38b6956fb980bd3b6fe837f90700",
+          "relocations": [
+            1,
+            6,
+            11
+          ]
+        },
+        {
+          "module": 0,
+          "name": "RegistrationGetUnitTypeId",
+          "rva": 4024937,
+          "bytes": "6880ab956fba30aa956fb950643c6fe8a3f10700",
+          "relocations": [
+            1,
+            6,
+            11
+          ]
+        },
+        {
+          "module": 0,
+          "name": "RegistrationGetSpellTargetUnit",
+          "rva": 4022057,
+          "bytes": "68385a946fba10bc956fb9c0453c6fe8e3fc0700",
+          "relocations": [
+            1,
+            6,
+            11
+          ]
+        },
+        {
+          "module": 0,
+          "name": "RegistrationGetUnitAbilityLevel",
+          "rva": 4026157,
+          "bytes": "68cca4956fbab8a4956fb9d07d3c6fe8dfec0700",
+          "relocations": [
+            1,
+            6,
+            11
+          ]
+        },
+        {
+          "name": "MapCompilationCaller",
+          "rva": 3876720,
+          "bytes": "83ec3053565768ab1700006a016a018bf18d442418508d4c2428518bda8d542428528d4424285033ff56897c242ce8bdfdffff85c00f84830000008b7c2410558b6c241833c0897424308b74241c5350bae0233b6f8d4c2428c74424287852946f897c242cc74424302047956f896c24348974243c8944244089442444e81e6c0a0085ff8bd8740cba010000008bcfe8aca9100085ed740cba010000008bcde89ca9100085f65d740cba010000008bcee88ba910005f5e8bc35b83c430c38bc75f5e5b83c430c3",
+          "relocations": [
+            81,
+            93,
+            105
+          ],
+          "module": 0
+        },
+        {
+          "name": "CompilationEntry",
+          "rva": 4559888,
+          "bytes": "6aff68920e846f64a1000000005081ecec00000056a16041ac6f33c4508d8424f400000064a3000000008bb424080100008b842404010000565052518d4c2428e82bffffff8d4c2408518d542410528d4c2420c784240401000000000000e8adfbffff83bc24e800000000746e6a00688f000000686031966f6a10e8c2282900894424108944241485c0c68424fc00000001741c8b4c24088b54240c56518b8c24f000000052518bc8e8e2b9ffffeb0233c08bc8c68424fc00000000e82fc7ffff8d4c24188bf0c78424fc000000ffffffffe8597b00008bc6eb168d4c2418c78424fc000000ffffffffe8417b000033c08b8c24f400000064890d00000000595e81c4f8000000c20800",
+          "relocations": [
+            3,
+            22,
+            117
+          ],
+          "module": 0
+        },
+        {
+          "name": "CompilationInput",
+          "rva": 4559744,
+          "bytes": "6aff68480e846f64a100000000505153555657a16041ac6f33c4508d44241864a3000000008bf1897424148d4e2cc7069c31966fe827feffff8b7c24348b5c24308b6c242c8b4424286834080000575355508bcec744243400000000e89f7c000089aec8000000899ecc00000089bed80000008bc68b4c241864890d00000000595f5e5d5b83c410c21000cccccccccc",
+          "relocations": [
+            3,
+            20,
+            48
+          ],
+          "module": 0
+        },
+        {
+          "name": "ParserDispatch",
+          "rva": 4558880,
+          "bytes": "6aff68c60d846f64a1000000005081ec74010000a16041ac6f33c48984247001000053555657a16041ac6f33c4508d84248801000064a3000000008bac24980100008b9c249c0100008bf168580200008d4c2418e8278200008b86d8000000568d4c2418c78424940100000000000089442454e8d8be00008bf8f7df1bff4774678b4e28518d4c2460e812efffff8b4c24488b118b52088d44245c50c684249401000001ffd268000000018d4c2460e8fcdbffff6a008d4c2460e8f1dbffff558d4c2460e8f7daffff8986d00000008b4424608d4c245c8903c684249001000000e83aefffffeb278b6e2833db3beb899ed000000074188bcde842b9ffff536aff681470886f55e8cc2b2900895e288b4c244885c9741b8b118b026a00ffd08b4c24486a006a0051b900e1ac6fe8fe940600576881000000686031966fb900e1ac6fe8f99306008d4c2414c7842490010000ffffffffe8858100008b8c248801000064890d00000000595f5e5d5b8b8c247001000033cce85d86380081c480010000c20800cccccccccccccccccccccc538b5c24085657538bf9e8112c29008b4c24148bf08b4424185051568bcfe87dfdffff5f89305e8958145bc20c00cccc",
+          "relocations": [
+            3,
+            21,
+            39,
+            258,
+            297,
+            313,
+            318
+          ],
+          "module": 0
+        },
+        {
+          "name": "LexerSourceConstructor",
+          "rva": 4591744,
+          "bytes": "8b4424108b54240c5356578bf18b4c241433db538986800000008b44242468940100008d780168d431966f57898e8400000089968800000089460ce892ac280053689501000068d431966f57898698000000e87bac280053689601000068d431966f6a38894608e866ac28003bc374098bc8e8e938ffffeb0233c053686453946f8bc8894628e83543ffff8b442410895e10895e14c746180a0000008b08898ea00000008b500483c0088986a4000000b8010000005f899ec4000000899e8c000000899e9400000089969c0000008986b80000008986bc0000008986c0000000898690000000c786b4000000ac73886fc74604020000005e5bc21400",
+          "relocations": [
+            39,
+            71,
+            94,
+            125,
+            236
+          ],
+          "module": 0
+        }
+      ],
+      "rulesSha256": "601495a5d22c97aadd353b976e14ee7914b414624eae10db129ae00fac4bdf2e",
+      "internalJassBoundary": {
+        "imageBase": 1862270976,
+        "spans": [
+          {
+            "name": "MapCompilationCaller",
+            "rva": 3876720,
+            "bytes": "83ec3053565768ab1700006a016a018bf18d442418508d4c2428518bda8d542428528d4424285033ff56897c242ce8bdfdffff85c00f84830000008b7c2410558b6c241833c0897424308b74241c5350bae0233b6f8d4c2428c74424287852946f897c242cc74424302047956f896c24348974243c8944244089442444e81e6c0a0085ff8bd8740cba010000008bcfe8aca9100085ed740cba010000008bcde89ca9100085f65d740cba010000008bcee88ba910005f5e8bc35b83c430c38bc75f5e5b83c430c3",
+            "relocations": [
+              81,
+              93,
+              105
+            ]
+          },
+          {
+            "name": "CompilationEntry",
+            "rva": 4559888,
+            "bytes": "6aff68920e846f64a1000000005081ecec00000056a16041ac6f33c4508d8424f400000064a3000000008bb424080100008b842404010000565052518d4c2428e82bffffff8d4c2408518d542410528d4c2420c784240401000000000000e8adfbffff83bc24e800000000746e6a00688f000000686031966f6a10e8c2282900894424108944241485c0c68424fc00000001741c8b4c24088b54240c56518b8c24f000000052518bc8e8e2b9ffffeb0233c08bc8c68424fc00000000e82fc7ffff8d4c24188bf0c78424fc000000ffffffffe8597b00008bc6eb168d4c2418c78424fc000000ffffffffe8417b000033c08b8c24f400000064890d00000000595e81c4f8000000c20800",
+            "relocations": [
+              3,
+              22,
+              117
+            ]
+          },
+          {
+            "name": "CompilationInput",
+            "rva": 4559744,
+            "bytes": "6aff68480e846f64a100000000505153555657a16041ac6f33c4508d44241864a3000000008bf1897424148d4e2cc7069c31966fe827feffff8b7c24348b5c24308b6c242c8b4424286834080000575355508bcec744243400000000e89f7c000089aec8000000899ecc00000089bed80000008bc68b4c241864890d00000000595f5e5d5b83c410c21000cccccccccc",
+            "relocations": [
+              3,
+              20,
+              48
+            ]
+          },
+          {
+            "name": "ParserDispatch",
+            "rva": 4558880,
+            "bytes": "6aff68c60d846f64a1000000005081ec74010000a16041ac6f33c48984247001000053555657a16041ac6f33c4508d84248801000064a3000000008bac24980100008b9c249c0100008bf168580200008d4c2418e8278200008b86d8000000568d4c2418c78424940100000000000089442454e8d8be00008bf8f7df1bff4774678b4e28518d4c2460e812efffff8b4c24488b118b52088d44245c50c684249401000001ffd268000000018d4c2460e8fcdbffff6a008d4c2460e8f1dbffff558d4c2460e8f7daffff8986d00000008b4424608d4c245c8903c684249001000000e83aefffffeb278b6e2833db3beb899ed000000074188bcde842b9ffff536aff681470886f55e8cc2b2900895e288b4c244885c9741b8b118b026a00ffd08b4c24486a006a0051b900e1ac6fe8fe940600576881000000686031966fb900e1ac6fe8f99306008d4c2414c7842490010000ffffffffe8858100008b8c248801000064890d00000000595f5e5d5b8b8c247001000033cce85d86380081c480010000c20800cccccccccccccccccccccc538b5c24085657538bf9e8112c29008b4c24148bf08b4424185051568bcfe87dfdffff5f89305e8958145bc20c00cccc",
+            "relocations": [
+              3,
+              21,
+              39,
+              258,
+              297,
+              313,
+              318
+            ]
+          },
+          {
+            "name": "LexerSourceConstructor",
+            "rva": 4591744,
+            "bytes": "8b4424108b54240c5356578bf18b4c241433db538986800000008b44242468940100008d780168d431966f57898e8400000089968800000089460ce892ac280053689501000068d431966f57898698000000e87bac280053689601000068d431966f6a38894608e866ac28003bc374098bc8e8e938ffffeb0233c053686453946f8bc8894628e83543ffff8b442410895e10895e14c746180a0000008b08898ea00000008b500483c0088986a4000000b8010000005f899ec4000000899e8c000000899e9400000089969c0000008986b80000008986bc0000008986c0000000898690000000c786b4000000ac73886fc74604020000005e5bc21400",
+            "relocations": [
+              39,
+              71,
+              94,
+              125,
+              236
+            ]
+          }
+        ],
+        "gameHash": "086a0507848e9ef71a26969b248a2c149fa8c281415cc3697c65c11b6c8c3bb4",
+        "callRva": 3876845,
+        "compilerRva": 4559888,
+        "inputWords": 9,
+        "mapNameIndex": 4,
+        "mapBufferIndex": 5,
+        "callingConvention": "fastcall ECX=input-pairs EDX=error-callback stack=flags,userdata ret8"
+      },
+      "interceptMode": "GAME_INTERNAL_PRECOMPILE",
+      "requiredRuntimeSymbols": [
+        "jassLoader",
+        "fileReader",
+        "mapLoaderA",
+        "mapLoaderB",
+        "registerNative",
+        "nativeTlsBridge",
+        "nativeRecordWriter",
+        "getTls",
+        "findNative",
+        "GetSpellAbilityId",
+        "GetTriggerUnit",
+        "GetUnitTypeId",
+        "GetSpellTargetUnit",
+        "GetUnitAbilityLevel",
+        "RegistrationGetSpellAbilityId",
+        "RegistrationGetTriggerUnit",
+        "RegistrationGetUnitTypeId",
+        "RegistrationGetSpellTargetUnit",
+        "RegistrationGetUnitAbilityLevel",
+        "MapCompilationCaller",
+        "CompilationEntry",
+        "CompilationInput",
+        "ParserDispatch",
+        "LexerSourceConstructor"
+      ]
+    }
+  ],
+  "maps": [
+    {
+      "name": "KNOWN_REFERENCE",
+      "mapVersion": "V9.0.1",
+      "mapPath": "app_data\\maps\\34705375-2984-4b48-a679-6a3158532461\\source\\qcloud_20196412.w3x",
+      "payloadFile": "payload.bin",
+      "runtimeProfile": "KNOWN_REFERENCE",
+      "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "scriptSha256": "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb",
+      "mapName": "绿色循环圈|cff20c000外传|rV9.0.1",
+      "beastmasterIds": [
+        "n06N",
+        "n06T"
+      ],
+      "captureAbilityId": "A0MN",
+      "alchemySkillId": "A0SO",
+      "auxiliaryAbilityIds": [
+        "A0MY",
+        "A0MZ"
+      ],
+      "auxiliaryAbilityNames": {
+        "A0MX": "增加攻击力的物品",
+        "A0MY": "增加攻击力的物品",
+        "A0MZ": "能提高攻击速度的物品",
+        "A0N0": "能提高攻击速度的物品",
+        "A0N4": "能提高攻击速度的物品",
+        "A0N7": "增加攻击力的物品",
+        "A0O9": "能提高攻击速度的物品"
+      },
+      "evidence": {
+        "n06N": "Units\\CampaignUnitStrings.txt",
+        "n06T": "Units\\CampaignUnitStrings.txt",
+        "A0MN": "Units\\CampaignAbilityStrings.txt",
+        "A0SO": "Units\\CampaignAbilityStrings.txt",
+        "A0MX": "Units\\CampaignAbilityStrings.txt",
+        "A0MY": "Units\\CampaignAbilityStrings.txt",
+        "A0MZ": "Units\\CampaignAbilityStrings.txt",
+        "A0N0": "Units\\CampaignAbilityStrings.txt",
+        "A0N4": "Units\\CampaignAbilityStrings.txt",
+        "A0N7": "Units\\CampaignAbilityStrings.txt",
+        "A0O9": "Units\\CampaignAbilityStrings.txt"
+      },
+      "originalFunctionHash": "af5ef92608bb95b56d98c62ccc781297ef9a4926da448fb6d57abeed3c93a1ff",
+      "replacementFunctionHash": "8230fadcab06627777054cf4596c24f7dacfa5d4cab58ca1865d36dec505d402",
+      "functionName": "BOn",
+      "conditionName": "BOm",
+      "registrationName": "BOo",
+      "resultVariable": "IP",
+      "poolSize": 18,
+      "resultIndex": 16,
+      "auxiliaryIndex": 7,
+      "sites": [
+        {
+          "site": 1,
+          "sourceLine": 28538
+        },
+        {
+          "site": 2,
+          "sourceLine": 28641
+        }
+      ],
+      "pool": [
+        {
+          "index": 1,
+          "abilityIds": [
+            "A0MR"
+          ]
+        },
+        {
+          "index": 2,
+          "abilityIds": [
+            "A0ML"
+          ]
+        },
+        {
+          "index": 3,
+          "abilityIds": [
+            "A0JN"
+          ]
+        },
+        {
+          "index": 4,
+          "abilityIds": [
+            "A0MK"
+          ]
+        },
+        {
+          "index": 5,
+          "abilityIds": [
+            "A0PG"
+          ]
+        },
+        {
+          "index": 6,
+          "abilityIds": [
+            "A0MU"
+          ]
+        },
+        {
+          "index": 7,
+          "abilityIds": [
+            "A0MY",
+            "A0MZ"
+          ]
+        },
+        {
+          "index": 8,
+          "abilityIds": [
+            "A0MM"
+          ]
+        },
+        {
+          "index": 9,
+          "abilityIds": [
+            "A0MV"
+          ]
+        },
+        {
+          "index": 10,
+          "abilityIds": [
+            "A0MW"
+          ]
+        },
+        {
+          "index": 11,
+          "abilityIds": [
+            "A01K"
+          ]
+        },
+        {
+          "index": 12,
+          "abilityIds": [
+            "A0N1"
+          ]
+        },
+        {
+          "index": 13,
+          "abilityIds": [
+            "A0K9"
+          ]
+        },
+        {
+          "index": 14,
+          "abilityIds": [
+            "A05Q"
+          ]
+        },
+        {
+          "index": 15,
+          "abilityIds": [
+            "A0R7"
+          ]
+        },
+        {
+          "index": 16,
+          "abilityIds": [
+            "A0SO"
+          ]
+        },
+        {
+          "index": 17,
+          "abilityIds": [
+            "A0U7"
+          ]
+        },
+        {
+          "index": 18,
+          "abilityIds": [
+            "A0MT"
+          ]
+        }
+      ],
+      "scriptLength": 4622716,
+      "originalFunctionLength": 12305,
+      "mapCompatibility": "PASS",
+      "beastmasterFlow": "PASS",
+      "patchGenerated": "PASS"
+    },
+    {
+      "name": "CURRENT_LOCAL_TEST",
+      "mapVersion": "V9.0.5",
+      "mapPath": "C:\\魔兽争霸3\\Warcraft III Frozen Throne\\YY\\maps\\download\\qcloud_20197320.w3x",
+      "payloadFile": "payload-current.bin",
+      "runtimeProfile": "CURRENT_LOCAL_TEST",
+      "mapSha256": "470992382fbd92a73edc923bd8bbc5998e8cb6191da7356efcb516c172c169ae",
+      "scriptSha256": "93b401dcf7a59edb3e8656aa86fb77b711619dcfdbffbcfacafe7fb7ac3ff579",
+      "mapName": "绿色循环圈|cff20c000外传|rV9.0.5",
+      "beastmasterIds": [
+        "n06N",
+        "n06T"
+      ],
+      "captureAbilityId": "A0MN",
+      "alchemySkillId": "A0SO",
+      "auxiliaryAbilityIds": [
+        "A0MY",
+        "A0MZ"
+      ],
+      "auxiliaryAbilityNames": {
+        "A0MX": "增加攻击力的物品",
+        "A0MY": "增加攻击力的物品",
+        "A0MZ": "能提高攻击速度的物品",
+        "A0N0": "能提高攻击速度的物品",
+        "A0N4": "能提高攻击速度的物品",
+        "A0N7": "增加攻击力的物品",
+        "A0O9": "能提高攻击速度的物品"
+      },
+      "evidence": {
+        "n06N": "Units\\CampaignUnitStrings.txt",
+        "n06T": "Units\\CampaignUnitStrings.txt",
+        "A0MN": "Units\\CampaignAbilityStrings.txt",
+        "A0SO": "Units\\CampaignAbilityStrings.txt",
+        "A0MX": "Units\\CampaignAbilityStrings.txt",
+        "A0MY": "Units\\CampaignAbilityStrings.txt",
+        "A0MZ": "Units\\CampaignAbilityStrings.txt",
+        "A0N0": "Units\\CampaignAbilityStrings.txt",
+        "A0N4": "Units\\CampaignAbilityStrings.txt",
+        "A0N7": "Units\\CampaignAbilityStrings.txt",
+        "A0O9": "Units\\CampaignAbilityStrings.txt"
+      },
+      "originalFunctionHash": "8fc2d43d324a4ea350337ce0436cec0f25df1d2dd2934a8893c1ce9b6fe6ed87",
+      "replacementFunctionHash": "73ee1a0d0a290740942640374e3b87a918a767a34590a199ad6d1abe12aec4c8",
+      "functionName": "BQF",
+      "conditionName": "BQE",
+      "registrationName": "BQG",
+      "resultVariable": "IP",
+      "poolSize": 18,
+      "resultIndex": 16,
+      "auxiliaryIndex": 7,
+      "sites": [
+        {
+          "site": 1,
+          "sourceLine": 29687
+        },
+        {
+          "site": 2,
+          "sourceLine": 29790
+        }
+      ],
+      "pool": [
+        {
+          "index": 1,
+          "abilityIds": [
+            "A0MR"
+          ]
+        },
+        {
+          "index": 2,
+          "abilityIds": [
+            "A0ML"
+          ]
+        },
+        {
+          "index": 3,
+          "abilityIds": [
+            "A0JN"
+          ]
+        },
+        {
+          "index": 4,
+          "abilityIds": [
+            "A0MK"
+          ]
+        },
+        {
+          "index": 5,
+          "abilityIds": [
+            "A0PG"
+          ]
+        },
+        {
+          "index": 6,
+          "abilityIds": [
+            "A0MU"
+          ]
+        },
+        {
+          "index": 7,
+          "abilityIds": [
+            "A0MY",
+            "A0MZ"
+          ]
+        },
+        {
+          "index": 8,
+          "abilityIds": [
+            "A0MM"
+          ]
+        },
+        {
+          "index": 9,
+          "abilityIds": [
+            "A0MV"
+          ]
+        },
+        {
+          "index": 10,
+          "abilityIds": [
+            "A0MW"
+          ]
+        },
+        {
+          "index": 11,
+          "abilityIds": [
+            "A01K"
+          ]
+        },
+        {
+          "index": 12,
+          "abilityIds": [
+            "A0N1"
+          ]
+        },
+        {
+          "index": 13,
+          "abilityIds": [
+            "A0K9"
+          ]
+        },
+        {
+          "index": 14,
+          "abilityIds": [
+            "A05Q"
+          ]
+        },
+        {
+          "index": 15,
+          "abilityIds": [
+            "A0R7"
+          ]
+        },
+        {
+          "index": 16,
+          "abilityIds": [
+            "A0SO"
+          ]
+        },
+        {
+          "index": 17,
+          "abilityIds": [
+            "A0U7"
+          ]
+        },
+        {
+          "index": 18,
+          "abilityIds": [
+            "A0MT"
+          ]
+        }
+      ],
+      "scriptLength": 4629490,
+      "originalFunctionLength": 12305,
+      "mapCompatibility": "PASS",
+      "beastmasterFlow": "PASS",
+      "patchGenerated": "PASS"
+    },
+    {
+      "name": "CURRENT_PLATFORM_TEST",
+      "mapVersion": "V9.0.8",
+      "mapPath": "C:\\魔兽争霸3\\Warcraft III Frozen Throne\\YY\\maps\\download\\qcloud_20197437.w3x",
+      "payloadFile": "payload-platform.bin",
+      "runtimeProfile": "CURRENT_LOCAL_TEST",
+      "mapSha256": "ee576ed80da20844d4b66a3a60e71e9ff2155765745e70ac5b777b92291c581b",
+      "scriptSha256": "825cc4ea04c40215c5fdccf67dd8837d34d783129a1227d6cf89d5043eb9a04b",
+      "mapName": "绿色循环圈|cff20c000外传|rV9.0.8",
+      "beastmasterIds": [
+        "n06N",
+        "n06T"
+      ],
+      "captureAbilityId": "A0MN",
+      "alchemySkillId": "A0SO",
+      "auxiliaryAbilityIds": [
+        "A0MY",
+        "A0MZ"
+      ],
+      "auxiliaryAbilityNames": {
+        "A0MX": "增加攻击力的物品",
+        "A0MY": "增加攻击力的物品",
+        "A0MZ": "能提高攻击速度的物品",
+        "A0N0": "能提高攻击速度的物品",
+        "A0N4": "能提高攻击速度的物品",
+        "A0N7": "增加攻击力的物品",
+        "A0O9": "能提高攻击速度的物品"
+      },
+      "evidence": {
+        "n06N": "Units\\CampaignUnitStrings.txt",
+        "n06T": "Units\\CampaignUnitStrings.txt",
+        "A0MN": "Units\\CampaignAbilityStrings.txt",
+        "A0SO": "Units\\CampaignAbilityStrings.txt",
+        "A0MX": "Units\\CampaignAbilityStrings.txt",
+        "A0MY": "Units\\CampaignAbilityStrings.txt",
+        "A0MZ": "Units\\CampaignAbilityStrings.txt",
+        "A0N0": "Units\\CampaignAbilityStrings.txt",
+        "A0N4": "Units\\CampaignAbilityStrings.txt",
+        "A0N7": "Units\\CampaignAbilityStrings.txt",
+        "A0O9": "Units\\CampaignAbilityStrings.txt"
+      },
+      "originalFunctionHash": "79c048d910e1940f108a61277e535784bc5fada77699e7563b169346d54ba0e7",
+      "replacementFunctionHash": "f38750895796781d6a820ae89306d71970a20550163f9af75c26f7ec13779d69",
+      "functionName": "BQY",
+      "conditionName": "BQX",
+      "registrationName": "BQZ",
+      "resultVariable": "IP",
+      "poolSize": 18,
+      "resultIndex": 16,
+      "auxiliaryIndex": 7,
+      "sites": [
+        {
+          "site": 1,
+          "sourceLine": 30023
+        },
+        {
+          "site": 2,
+          "sourceLine": 30126
+        }
+      ],
+      "pool": [
+        {
+          "index": 1,
+          "abilityIds": [
+            "A0MR"
+          ]
+        },
+        {
+          "index": 2,
+          "abilityIds": [
+            "A0ML"
+          ]
+        },
+        {
+          "index": 3,
+          "abilityIds": [
+            "A0JN"
+          ]
+        },
+        {
+          "index": 4,
+          "abilityIds": [
+            "A0MK"
+          ]
+        },
+        {
+          "index": 5,
+          "abilityIds": [
+            "A0PG"
+          ]
+        },
+        {
+          "index": 6,
+          "abilityIds": [
+            "A0MU"
+          ]
+        },
+        {
+          "index": 7,
+          "abilityIds": [
+            "A0MY",
+            "A0MZ"
+          ]
+        },
+        {
+          "index": 8,
+          "abilityIds": [
+            "A0MM"
+          ]
+        },
+        {
+          "index": 9,
+          "abilityIds": [
+            "A0MV"
+          ]
+        },
+        {
+          "index": 10,
+          "abilityIds": [
+            "A0MW"
+          ]
+        },
+        {
+          "index": 11,
+          "abilityIds": [
+            "A01K"
+          ]
+        },
+        {
+          "index": 12,
+          "abilityIds": [
+            "A0N1"
+          ]
+        },
+        {
+          "index": 13,
+          "abilityIds": [
+            "A0K9"
+          ]
+        },
+        {
+          "index": 14,
+          "abilityIds": [
+            "A05Q"
+          ]
+        },
+        {
+          "index": 15,
+          "abilityIds": [
+            "A0R7"
+          ]
+        },
+        {
+          "index": 16,
+          "abilityIds": [
+            "A0SO"
+          ]
+        },
+        {
+          "index": 17,
+          "abilityIds": [
+            "A0U7"
+          ]
+        },
+        {
+          "index": 18,
+          "abilityIds": [
+            "A0MT"
+          ]
+        }
+      ],
+      "scriptLength": 4648053,
+      "originalFunctionLength": 13070,
+      "mapCompatibility": "PASS",
+      "beastmasterFlow": "PASS",
+      "patchGenerated": "PASS"
+    }
+  ],
+  "liveVerification": "READY_FOR_LIVE_TEST"
+}

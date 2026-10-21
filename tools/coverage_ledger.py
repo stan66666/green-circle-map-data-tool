@@ -6,11 +6,13 @@ import contextvars
 import hashlib
 import json
 import os
+import re
 import shutil
 import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+import coverage_storage as storage
 
 SCHEMA_VERSION = 1
 BUILDER_VERSION = "a1-1"
@@ -33,7 +35,7 @@ def sha(data):
 
 def file_hash(path):
     digest = hashlib.sha256()
-    with Path(path).open("rb") as stream:
+    with storage.open_binary(path) as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
@@ -79,7 +81,7 @@ def safe_path(root, relative):
 
 def read_jsonl(path):
     rows, errors = [], []
-    for number, line in enumerate(Path(path).read_bytes().splitlines(), 1):
+    for number, line in enumerate(storage.read_bytes(path).splitlines(), 1):
         try:
             row = json.loads(line)
             if not isinstance(row, dict):
@@ -88,6 +90,27 @@ def read_jsonl(path):
         except (ValueError, UnicodeError) as exc:
             errors.append({"line": number, "reason": "jsonl_corrupt", "diagnostic": str(exc)})
     return rows, errors
+
+
+def evidence_path(directory, reference, snapshot_id):
+    """Match the desktop's SHA-only fallback for repository source filenames."""
+    path = safe_path(directory, reference)
+    source_sha = str(snapshot_id).removeprefix('map:')
+    if not re.fullmatch(r'[a-f0-9]{64}', source_sha):
+        return path
+    if path.exists():
+        if re.fullmatch(r'source[/\\].+\.w3[xm]', reference, re.I) and file_hash(path) != source_sha:
+            raise ValueError('original_map_hash_mismatch')
+        return path
+    if not re.fullmatch(r'source/' + source_sha + r'\.w3[xm]', reference):
+        return path
+    source = safe_path(directory, 'source')
+    for candidate in sorted(source.iterdir()):
+        if candidate.is_file() and candidate.suffix.lower() in {'.w3x', '.w3m'}:
+            candidate = safe_path(directory, 'source/' + candidate.name)
+            if file_hash(candidate) == source_sha:
+                return candidate
+    return path
 
 
 class CoverageLedger:
@@ -286,7 +309,7 @@ class CoverageLedger:
                                    if p.is_file() and p.name != "manifest.json"]
         self.save()
         pointer = self.root / "manifest.json"
-        old = json.loads(pointer.read_text(encoding="utf-8")) if pointer.is_file() else {}
+        old = json.loads(storage.read_text(pointer)) if storage.is_file(pointer) else {}
         old.update(schemaVersion=1, builderVersion=BUILDER_VERSION, latestRunId=self.run_id)
         if status == "completed" and self.manifest["mode"] in {"parse", "source_only"} and validation["valid"]:
             old["coverageRunId"] = self.run_id
@@ -306,8 +329,8 @@ def validate_run(map_directory, run):
     issues.extend(errors)
     results, errors = read_jsonl(run / "processing_results.jsonl")
     issues.extend(errors)
-    if (run / "recovery.json").is_file():
-        results.extend(json.loads((run / "recovery.json").read_text(encoding="utf-8"))["results"])
+    if storage.is_file(run / "recovery.json"):
+        results.extend(json.loads(storage.read_text(run / "recovery.json"))["results"])
     diagnostics, errors = read_jsonl(run / "diagnostics.jsonl")
     issues.extend(errors)
     ids = {row["evidenceId"] for row in evidence}
@@ -315,10 +338,11 @@ def validate_run(map_directory, run):
     for row in evidence:
         try:
             ref = row["rawBytesRef"]
-            path = safe_path(map_directory, ref["path"])
-            if not 0 <= ref["start"] <= ref["end"] <= path.stat().st_size:
-                raise ValueError("byte_reference_out_of_bounds")
-            with path.open("rb") as stream:
+            path = evidence_path(map_directory, ref["path"], row.get("snapshotId"))
+            with storage.open_binary(path) as stream:
+                size = stream.seek(0, 2)
+                if not 0 <= ref["start"] <= ref["end"] <= size:
+                    raise ValueError("byte_reference_out_of_bounds")
                 stream.seek(ref["start"])
                 if sha(stream.read(ref["end"] - ref["start"])) != row["rawHash"]:
                     raise ValueError("evidence_hash_mismatch")
@@ -334,7 +358,7 @@ def validate_run(map_directory, run):
             issues.append("dangling_input_evidence")
         if not set(row["diagnosticIds"]).issubset(diagnostic_ids):
             issues.append("dangling_diagnostic")
-    inventory = json.loads((run / "source_inventory.json").read_text(encoding="utf-8"))
+    inventory = json.loads(storage.read_text((run / "source_inventory.json")))
     if not any(m["sourceKind"] == "map_root" for m in inventory["members"]):
         issues.append("root_source_missing")
     for member in inventory["members"]:
@@ -373,9 +397,9 @@ def recover_interrupted(map_directory):
     root = Path(map_directory) / "artifacts" / "coverage" / "runs"
     for run in root.glob("*"):
         manifest_path = run / "manifest.json"
-        if not manifest_path.is_file():
+        if not storage.is_file(manifest_path):
             continue
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = json.loads(storage.read_text(manifest_path))
         if manifest.get("status") != "running":
             continue
         if manifest.get("mode") == "process" and pid_alive(manifest.get("ownerPid")):
@@ -418,9 +442,9 @@ def pid_alive(pid):
 def coverage_available(map_directory, source_sha):
     root = Path(map_directory) / "artifacts" / "coverage"
     try:
-        pointer = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        pointer = json.loads(storage.read_text((root / "manifest.json")))
         run = safe_path(root / "runs", pointer["coverageRunId"])
-        manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
+        manifest = json.loads(storage.read_text((run / "manifest.json")))
         if manifest["sourceSha256"] != source_sha or manifest["status"] != "completed" or manifest["builderVersion"] != BUILDER_VERSION:
             return False
         for entry in manifest["files"]:

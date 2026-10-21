@@ -1,11 +1,13 @@
 import importlib.util
 import json
-import sqlite3
 import sys
 import unittest
-from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from historical_artifact_inputs import (
+    historical_artifacts, historical_maps_directory, registered_maps,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -211,13 +213,12 @@ class NewContentExtremeParserTests(unittest.TestCase):
         self.assertEqual(abilities["AMN1"]["attachedUnitIds"], ["MALT"])
 
     def test_published_versions_do_not_report_known_content_as_fallback(self):
-        artifact_roots = sorted((ROOT / "app_data" / "maps").glob("*/artifacts"))
-        with closing(
-            sqlite3.connect(ROOT / "app_data" / "database" / "green-circle.db")
-        ) as database:
-            registered_map_ids = {row[0] for row in database.execute("SELECT id FROM maps")}
+        maps = registered_maps()
+        artifact_roots = sorted(historical_maps_directory().glob("*/artifacts"))
+        registered_map_ids = {row["id"] for row in maps}
         artifact_map_ids = {artifact_root.parent.name for artifact_root in artifact_roots}
         self.assertEqual(artifact_map_ids, registered_map_ids)
+        artifact_roots = [historical_artifacts(map_id) for map_id in sorted(artifact_map_ids)]
 
         false_towers = []
         false_monsters = []

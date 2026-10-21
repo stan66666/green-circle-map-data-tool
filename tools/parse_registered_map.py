@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import gzip
+from runtime_contract_recipe import materialize_runtime_recipe
 import argparse
 import hashlib
 import importlib.util
@@ -27,7 +29,7 @@ if str(TOOL_ROOT) not in sys.path:
     sys.path.insert(0, str(TOOL_ROOT))
 
 
-PARSER_VERSION = "53"
+PARSER_VERSION = "55"
 PROFILE_SCHEMA_VERSION = 4
 TOWER_DATABASE_SCHEMA_VERSION = 2
 COMMON_FACT_BUILDER_VERSION = "9"
@@ -1219,6 +1221,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--coverage-only", action="store_true")
+    parser.add_argument("--runtime-recipe")
+    parser.add_argument("--runtime-recipe-sha256")
     return parser.parse_args(argv)
 
 
@@ -1238,6 +1242,16 @@ def main(argv: list[str] | None = None) -> int:
         map_version=args.map_version,
         force=args.force,
     )
+    if args.runtime_recipe:
+        archive=Path(args.runtime_recipe).read_bytes()
+        if not args.runtime_recipe_sha256 or hashlib.sha256(archive).hexdigest()!=args.runtime_recipe_sha256:raise ValueError('runtime_recipe_archive_integrity')
+        raw=gzip.decompress(archive)
+        if len(raw)>256*1024*1024:raise ValueError('runtime_recipe_decoded_bounds')
+        recipe=json.loads(raw)
+        materialized=materialize_runtime_recipe(recipe,Path(args.output_directory)/'artifacts'/'raw',args.expected_sha256)
+        target=Path(args.output_directory)/'artifacts'/'runtime_contract_input.json'
+        write_json(target,materialized)
+        result['runtimeContractMaterialization']=materialized['materialization']
     print(json.dumps(result, ensure_ascii=False))
     return 0
 

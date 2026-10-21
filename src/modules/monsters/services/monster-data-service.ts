@@ -1,3 +1,4 @@
+import {captureFieldRead} from '@/shared/capture-rule-coverage.js';
 import { formatGameDataText } from '../../../shared/utils/game-data-text.js';
 import { isMonsterGameplayAbility } from './monster-ability-visibility.js';
 import { readFile } from 'node:fs/promises';
@@ -68,6 +69,10 @@ interface InternalAbility {
   targetText?: unknown;
   scriptDamageEffects?: unknown;
   needsManualReview?: unknown;
+  configurationKind?: unknown;
+  sourceRequirements?: unknown;
+  rawParameters?: unknown;
+  reviewReasons?: unknown;
 }
 
 interface InternalAttackVariant {
@@ -167,6 +172,7 @@ interface InternalCaptureRule {
   attackChoiceText?: unknown;
   baseAttackNote?: unknown;
   needsManualReview?: unknown;
+  extractionCoverage?: unknown;
 }
 
 interface InternalRepository {
@@ -270,6 +276,13 @@ function ability(value: unknown, key: string): MonsterAbilityView {
   const item = value && typeof value === 'object' ? value as InternalAbility : {};
   const description = text(item.description) || '游戏内中文说明未找到';
   const actualEffectText = text(item.actualEffectText);
+  const reviewReasons = Array.isArray(item.reviewReasons)
+    ? [...new Set(item.reviewReasons.filter((entry): entry is string => typeof entry === 'string')
+      .map((entry) => text(entry.trim())).filter(Boolean))] : [];
+  const configurationKind = item.configurationKind === 'native_upgrade_link' || item.configurationKind === 'ability_object_parameters'
+    ? item.configurationKind : undefined;
+  const sourceParameters = item.rawParameters && typeof item.rawParameters === 'object' && !Array.isArray(item.rawParameters)
+    ? Object.fromEntries(Object.entries(item.rawParameters).filter((entry): entry is [string, string] => typeof entry[1] === 'string')) : {};
   return {
     key,
     name: text(item.name) || '中文名称未找到',
@@ -291,7 +304,11 @@ function ability(value: unknown, key: string): MonsterAbilityView {
     durationText: text(item.durationText),
     targetText: text(item.targetText),
     scriptDamageEffects: scriptDamageEffects(item.scriptDamageEffects),
-    needsManualReview: item.needsManualReview === true,
+    configurationKind,
+    sourceRequirements: text(item.sourceRequirements),
+    sourceParameters,
+    reviewReasons,
+    needsManualReview: item.needsManualReview === true || reviewReasons.length > 0 || configurationKind === 'native_upgrade_link',
   };
 }
 
@@ -454,6 +471,8 @@ function petMonster(
   const castTiming = item.skillCastTiming && typeof item.skillCastTiming === 'object'
     ? item.skillCastTiming as { castPoint?: unknown; castBackswing?: unknown }
     : {};
+  const retainedAbilities = abilityList(item.retainedAbilities, `${key}-retained`);
+  const skills = petSkills(item, key, conditionalBonusSkills);
   return {
     ...playerStats(item, key),
     petBasicAttack: petBasicAttack(item.basicAttackAudit),
@@ -462,8 +481,10 @@ function petMonster(
       castPoint: text(castTiming.castPoint),
       castBackswing: text(castTiming.castBackswing),
     },
-    retainedAbilities: abilityList(item.retainedAbilities, `${key}-retained`),
-    skills: petSkills(item, key, conditionalBonusSkills),
+    retainedAbilities,
+    skills,
+    needsManualReview: item.needsManualReview === true || retainedAbilities.some((entry) => entry.needsManualReview)
+      || skills.some((entry) => entry.needsManualReview),
     petAttackVariants: attackVariants(item.petAttackVariants, key),
   };
 }
@@ -539,19 +560,21 @@ function captureRule(
     name: text(rule.name),
     tooltip: text(rule.tooltip),
     boundTowerNames: stringList(rule.boundTowerNames),
-    maximumTargetLevel: integer(rule.maximumTargetLevel),
-    maximumPets: integer(rule.maximumPets),
+    maximumTargetLevel: typeof rule.maximumTargetLevel==='number'&&Number.isInteger(rule.maximumTargetLevel)?rule.maximumTargetLevel:null,
+    maximumPets: typeof rule.maximumPets==='number'&&Number.isInteger(rule.maximumPets)?rule.maximumPets:null,
+    randomPoolRead: captureFieldRead(rule as Record<string,unknown>,'randomSkillPool'),
     randomSkills: Array.isArray(rule.randomSkillPool)
       ? rule.randomSkillPool.map((item, index) => {
           const skill = item && typeof item === 'object' ? item as InternalRandomSkill : {};
           const key = `random-skill-${index + 1}`;
+          const abilities = abilityList(skill.abilities, key);
           return {
             key,
             name: text(skill.name) || '技能名称未找到',
             chanceText: text(skill.chanceText),
             description: text(skill.description) || '游戏内中文说明未找到',
-            abilities: abilityList(skill.abilities, key),
-            needsManualReview: skill.needsManualReview === true,
+            abilities,
+            needsManualReview: skill.needsManualReview === true || abilities.some((entry) => entry.needsManualReview),
           };
         })
       : [],
@@ -566,6 +589,7 @@ function captureRule(
           const key = `conditional-bonus-skill-${index + 1}`;
           const targetName = text(skill.targetName) || '怪物名称未找到';
           const targetUnitId = text(skill.targetUnitId);
+          const parsedAbility = ability(skill.ability, `${key}-ability`);
           return {
             key,
             targetName,
@@ -574,8 +598,8 @@ function captureRule(
             chanceText: text(chance.displayText) || '额外技能概率需要核对',
             effectText: text(skill.effectText),
             distinctSkillChanceText: text(skill.distinctSkillChanceText),
-            ability: ability(skill.ability, `${key}-ability`),
-            needsManualReview: skill.needsManualReview === true,
+            ability: parsedAbility,
+            needsManualReview: skill.needsManualReview === true || parsedAbility.needsManualReview,
           };
         })
       : [],

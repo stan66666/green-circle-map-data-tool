@@ -9,6 +9,7 @@ import type { MapRecord } from '../../src/modules/maps/types/map.js';
 import type { MapComparisonReport } from '../../src/modules/comparison/types/comparison.js';
 import { eventsOf, symmetryDifferences, duplicateAudit, goldSourceEvolution } from './comparison-final-accuracy-gate.js';
 import { buildChangeMagnitude } from '../../src/modules/comparison/utils/change-magnitude.js';
+import {historicalDatabasePath} from '../../src/test/historical-inputs.js';
 
 const root = process.cwd();
 const workspace = path.resolve(process.argv[2] ?? '.packaging/work/managed/comparison-phase1-repair-20261001/data');
@@ -20,7 +21,9 @@ const stable = (value: any): any => Array.isArray(value) ? value.map(stable) : v
 const serialize = (value: unknown) => JSON.stringify(stable(value));
 const issues: string[] = [];
 function check(condition: unknown, message: string) { if (!condition) issues.push(message); }
-const databasePath = path.join(root, 'app_data/database/green-circle.db');
+const explicitDatabase = process.env.GREEN_CIRCLE_TEST_DATABASE;
+if (!explicitDatabase) throw new Error('历史 Phase 1 门禁需要显式恢复原有输入并设置 GREEN_CIRCLE_TEST_DATABASE；新五图和空运行库不能替代原 17+2 历史范围。');
+const databasePath = historicalDatabasePath();
 const databaseBefore = hash(databasePath);
 const database = new DatabaseSync(databasePath, {readOnly: true});
 database.exec('PRAGMA query_only = ON');

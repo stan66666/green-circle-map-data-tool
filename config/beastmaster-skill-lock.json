@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "warcraftVersion": "1.27.0.52240",
+  "gameDllSha256": "e04d1716603c075eb0c8e1e21cf1093a664adc5249efab396bfa08d7b09d0c3a",
+  "warcraftExeSha256": "487622dfee2dcdb994fa71ea590e60bd165b6183164dede8dacc2f8c7ee5e0f2",
+  "stormDllSha256": "f8f519cfaa6275a5172a014f0abed2212284390a33f1194677155a7d408e63eb",
+  "mapVersion": "V9.0.1",
+  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+  "scriptSha256": "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb",
+  "imageBase": 1862270976,
+  "imageSize": 13467648,
+  "loadFileIatRva": 9758404,
+  "fileReaderReturnRva": 298271,
+  "jassLoaderReturnRvas": [
+    2033985,
+    2034071
+  ],
+  "mapLoaderReturnRvas": [
+    2030162,
+    2030502
+  ],
+  "functions": {
+    "jassLoader": 2033936,
+    "registerNative": 8271632,
+    "getTls": 323504,
+    "findNative": 8279904,
+    "GetSpellAbilityId": 1986000,
+    "GetTriggerUnit": 1990160,
+    "GetUnitTypeId": 1992304,
+    "GetSpellTargetUnit": 1987248,
+    "GetUnitAbilityLevel": 1990384
+  },
+  "registrations": {
+    "GetSpellAbilityId": {
+      "registrationRva": 2010509,
+      "functionRva": 1986000,
+      "signature": "()I"
+    },
+    "GetTriggerUnit": {
+      "registrationRva": 2011589,
+      "functionRva": 1990160,
+      "signature": "()Hunit;"
+    },
+    "GetUnitTypeId": {
+      "registrationRva": 2013529,
+      "functionRva": 1992304,
+      "signature": "(Hunit;)I"
+    },
+    "GetSpellTargetUnit": {
+      "registrationRva": 2010649,
+      "functionRva": 1987248,
+      "signature": "()Hunit;"
+    },
+    "GetUnitAbilityLevel": {
+      "registrationRva": 2014749,
+      "functionRva": 1990384,
+      "signature": "(Hunit;I)I"
+    }
+  },
+  "signatures": [
+    {
+      "name": "jassLoader",
+      "rva": 2033936,
+      "bytes": "558bec81ec08010000a174a7b66f33c58945fc56578bfac785f8feffff000000",
+      "relocations": [
+        10
+      ]
+    },
+    {
+      "name": "registerNative",
+      "rva": 8271632,
+      "bytes": "558bec81ec0c010000a174a7b66f33c58945fc568b7508578bfac785f4feffff",
+      "relocations": [
+        10
+      ]
+    },
+    {
+      "name": "getTls",
+      "rva": 323504,
+      "bytes": "568bf18b0d2886bb6fe8729a100085c074058b04b05ec333c05ec3cccccccccc",
+      "relocations": [
+        5
+      ]
+    },
+    {
+      "name": "findNative",
+      "rva": 8279904,
+      "bytes": "558bec538bd9837b24ff750733c05b5dc204005657ff7508e817af93ff8bf88b",
+      "relocations": []
+    },
+    {
+      "name": "GetSpellAbilityId",
+      "rva": 1986000,
+      "bytes": "e8bb0f000005f0feffff83f81577300fb680204e1e6fff2485144e1e6fe81ef5",
+      "relocations": [
+        18,
+        25
+      ]
+    },
+    {
+      "name": "GetTriggerUnit",
+      "rva": 1990160,
+      "bytes": "8b0d3842be6fe8e5d3fdff6a008bc8e84c580800c3cccccccccccccccccccccc",
+      "relocations": [
+        2
+      ]
+    },
+    {
+      "name": "GetUnitTypeId",
+      "rva": 1992304,
+      "bytes": "558bec8b4d08e8d5aefeff85c075025dc38b40305dc3cccccccccccccccccccc",
+      "relocations": []
+    },
+    {
+      "name": "GetSpellTargetUnit",
+      "rva": 1987248,
+      "bytes": "558bec6aff68680a8c6f64a1000000005083ec08535657a174a7b66f33c5508d",
+      "relocations": [
+        6,
+        24
+      ]
+    },
+    {
+      "name": "GetUnitAbilityLevel",
+      "rva": 1990384,
+      "bytes": "558bec8b4d0856e854b6feff8bf085f674428b56108b4e0ce84314e5ff85c074",
+      "relocations": []
+    }
+  ],
+  "scriptSites": [
+    {
+      "site": 1,
+      "function": "BOn",
+      "sourceLine": 28538
+    },
+    {
+      "site": 2,
+      "function": "BOn",
+      "sourceLine": 28641
+    }
+  ],
+  "skills": [
+    {
+      "name": "点金术",
+      "id": "A0SO",
+      "resultIndex": 16
+    }
+  ],
+  "liveVerification": "READY_FOR_LIVE_TEST"
+}

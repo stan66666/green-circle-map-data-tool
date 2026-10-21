@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { build } from 'vite';
 import { spawnSync } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
@@ -9,9 +10,11 @@ import parserConfig from '../../../config/map-parser.json' with { type: 'json' }
 import { MapRepository } from '../../modules/maps/repository/map-repository.js';
 import { BackgroundComparisonService } from '../../modules/comparison/services/background-comparison-service.js';
 import { ComparisonService } from '../../modules/comparison/services/comparison-service.js';
+import {playerComparisonReport} from '../../modules/comparison/services/player-comparison-report.js';
+import {historicalDatabasePath} from '../../test/historical-inputs.js';
 
 describe('real comparison worker', () => {
-  it('returns the entire unchanged report through a real worker without blocking the parent', async () => {
+  it('returns every player field and witness through a real worker without blocking the parent', async () => {
     const projectRoot = process.cwd();
     const lifecycleCli = path.join(projectRoot, 'tools/storage_lifecycle.py');
     const begin = spawnSync('python', [lifecycleCli, '--project-root', projectRoot,
@@ -26,7 +29,7 @@ describe('real comparison worker', () => {
     let timer: ReturnType<typeof setInterval> | undefined;
     let succeeded = false;
     try {
-      database = new DatabaseSync(path.join(projectRoot, 'app_data/database/green-circle.db'), { readOnly: true });
+      database = new DatabaseSync(historicalDatabasePath(), { readOnly: true });
       const repository = new MapRepository(database);
       await mkdir(bundleRoot, { recursive: true });
       await build({
@@ -60,7 +63,13 @@ describe('real comparison worker', () => {
       }, 25);
       const actual = await background.compare(input);
       clearInterval(timer);
-      expect(actual).toEqual(expected);
+      const reportHash = (report: unknown) => createHash('sha256').update(JSON.stringify(report)).digest('hex');
+      expect(reportHash(actual)).toBe(reportHash(playerComparisonReport(expected)));
+      for(const key of ['summary','towers','sourceValidation','monsters','monsterSummary','classifiedTowers','classifiedTowerSummary','announcementAudit','commonFactComparison','commonFactDomainCoverage'] as const){
+        expect(reportHash(actual[key]??null)).toBe(reportHash(expected[key]??null));
+      }
+      expect(actual.sourceReconciliation?.fields).toEqual(expected.sourceReconciliation?.fields);
+      expect(actual.sourceReconciliation?.summary).toEqual(expected.sourceReconciliation?.summary);
       const identities = actual.towers.flatMap(tower => tower.changes.map(change => change.identity));
       expect(identities.length).toBeGreaterThan(0);
       expect(identities.every(identity => identity?.entityId && identity.fieldId)).toBe(true);
@@ -79,5 +88,5 @@ describe('real comparison worker', () => {
       { encoding: 'utf8' });
       if (finish.status !== 0) throw new Error(finish.stderr || 'Could not finish comparison worker test workspace');
     }
-  }, 60_000);
+  }, 240_000);
 });

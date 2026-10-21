@@ -29,7 +29,23 @@ export interface PlayerFieldIdentity {
   }>;
 }
 
+export interface SourceChangeProof {
+ configuredUnitPresence?:{objectId:string;baseline:import('@/modules/maps/services/source-field-witness.js').UnitPresenceWitness;current:import('@/modules/maps/services/source-field-witness.js').UnitPresenceWitness;scope:'unit_object_configuration_only';runtimeCertified:false};
+ captureDeclaration?:{targetUnitId:string;captureAbilityId:string;abilityId:string;scope:'declared_trigger_and_literal_branch_not_runtime';exclusiveSpellGateCertified:false;runtimeCertified:false};
+ configuredMembership?:{added:string[];removed:string[];baselineNames:import('@/modules/maps/services/source-field-witness.js').FieldWitness[];currentNames:import('@/modules/maps/services/source-field-witness.js').FieldWitness[];scope:'explicit_unit_abilList_membership';runtimeCertified:false};
+ configuredAbility?:{abilityId:string;baselineMembership:import('@/modules/maps/services/source-field-witness.js').FieldWitness;currentMembership:import('@/modules/maps/services/source-field-witness.js').FieldWitness;baselineLevelCount:import('@/modules/maps/services/source-field-witness.js').FieldWitness;currentLevelCount:import('@/modules/maps/services/source-field-witness.js').FieldWitness;baselineNames:import('@/modules/maps/services/source-field-witness.js').FieldWitness[];currentNames:import('@/modules/maps/services/source-field-witness.js').FieldWitness[];scope:'explicit_unit_abilList';runtimeCertified:false};
+ calculation?:{kind:'configured_dice_bounds';expression:'minimum=base+dice; maximum=base+dice*sides';runtimeCertified:false};
+ scope:'raw_attribute'|'map_text'|'mechanic_formula'|'script_declaration';
+ baseline:import('@/modules/maps/services/source-field-witness.js').FieldWitness[];
+ current:import('@/modules/maps/services/source-field-witness.js').FieldWitness[];
+ runtimeEffect:'unknown';
+}
+export interface SourceValidationSummary {
+ confirmed:number;pending:number;parserCorrections:number;blockedCandidates:number;
+ corrections:Array<{identity?:PlayerFieldIdentity;towerName:string;field:string;reason:string;oldValue:string;newValue:string;baseline:import('@/modules/maps/services/source-field-witness.js').FieldWitness[];current:import('@/modules/maps/services/source-field-witness.js').FieldWitness[]}>;
+}
 export interface PlayerFieldChange {
+ sourceProof?:SourceChangeProof;
   engineBinding?: { abilityId: string; engineFields: string[] };
   evidenceKind?: 'map_description' | 'source_data';
   sourceTextChange?: 'observed';
@@ -77,6 +93,10 @@ export type MonsterComparisonStatus = 'added' | 'removed' | 'modified' | 'unchan
 export type MonsterDataScope = '波次怪物' | '兽王宝宝' | '伏魔宝宝';
 
 export interface MonsterFieldChange {
+  identity?: {entityId:string;fieldId:string};
+  sourceProof?: PlayerFieldChange['sourceProof'];
+  runtimeEffectState?: 'unknown';
+  note?: string;
   assessment?: ChangeAssessment;
   field: string;
   oldValue: string;
@@ -118,6 +138,8 @@ export type ClassifiedTowerComparisonCategoryId =
   | 'unclassified';
 
 export interface ClassifiedTowerFieldChange {
+ sourceProof?:SourceChangeProof;
+ note?:string|null;
   assessment?: ChangeAssessment;
   identity?: { entityId: string; fieldId: string };
   subjectName: string;
@@ -305,6 +327,7 @@ export type CommonFactDomainId =
   | 'unassigned';
 
 export interface CommonFactDomainChange {
+  sourceValidation?:{classification:'parser_correction'|'needs_review'|'confirmed_change';reason:string;originalAssessment?:ChangeAssessment;originalCertainty:CommonFactChangeCertainty};
   stableBinding?: string;
   assessment?: ChangeAssessment;
   id: string;
@@ -346,7 +369,13 @@ export interface CommonFactDomainCoverageReport {
 }
 
 export interface MapComparisonReport extends TowerComparisonReport {
-  mechanicComparison?: import('@/shared/types/mechanic-fact.js').MechanicComparisonReport;
+  /** Identity of a completed application result, not an evidence attestation. */
+  resultIdentity?:string;
+  hasUnresolvedMechanicDifferences?:boolean;
+  sourceComparisonMode?:{reader:'original-source-1';baselineParser:string;currentParser:string;derivedFactsDisabled:true;historyPreserved:true};
+  sourceReconciliation?:import('../services/source-change-reconciliation.js').SourceChangeReconciliation;
+ sourceValidation?:SourceValidationSummary;
+  mechanicComparison?: import('@/shared/types/mechanic-fact.js').MechanicComparisonReport & {nativeSourceComparison?:import('@/shared/types/mechanic-fact.js').MechanicComparisonReport;interpretationScope?:'independent_tower_reconstruction';nativeInputCounts?:{baseline:number|null;current:number|null}};
   dataCoverageComparison?: import('@/shared/types/data-coverage.js').DataCoverageComparisonReport;
   monsterSummary: MonsterComparisonSummary;
   monsters: PlayerMonsterComparison[];

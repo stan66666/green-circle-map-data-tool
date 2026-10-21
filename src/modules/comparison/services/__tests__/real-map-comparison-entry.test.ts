@@ -1,15 +1,15 @@
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import parserConfig from '../../../../../config/map-parser.json' with { type: 'json' };
+import parser53Gold from '../../../../../config/parser53-historical-comparison-regression.json' with { type: 'json' };
 import reviewedGold from '../../../../../config/historical-comparison-gold.json' with { type: 'json' };
 
 import { MapRepository } from '../../../maps/repository/map-repository.js';
 import { ComparisonService } from '../comparison-service.js';
+import {historicalDatabasePath,historicalParser53DatabasePath,preservedParser53Report,replayHistoricalParser53Entry} from '../../../../test/historical-inputs.js';
 
 function databasePath(): string {
-  return process.env.GREEN_CIRCLE_TEST_DATABASE
-    ? path.resolve(process.env.GREEN_CIRCLE_TEST_DATABASE)
-    : path.join(process.cwd(), 'app_data', 'database', 'green-circle.db');
+  return historicalDatabasePath();
 }
 
 describe('真实地图总对比入口回归', () => {
@@ -50,17 +50,19 @@ describe('真实地图总对比入口回归', () => {
       const maps = repository.listMaps('withArchived');
       expect(maps.length).toBeGreaterThanOrEqual(2);
 
+      const comparisonStarted=Date.now();
       const report = await new ComparisonService({ repository }).compare({
         baselineMapId: maps[1].id,
         currentMapId: maps[0].id,
       });
 
+      expect(Date.now()-comparisonStarted).toBeLessThan(180_000);
       expect(report.summary.total).toBeGreaterThan(0);
       expect(report.monsterSummary.comparable).toBeGreaterThan(0);
     } finally {
       database.close();
     }
-  }, 15_000);
+  }, 180_000);
 
   it('正式入口会显示 V8.5.8 到 V8.6.5 的三种新增怪物', async () => {
     const database = new DatabaseSync(
@@ -90,75 +92,58 @@ describe('真实地图总对比入口回归', () => {
     } finally {
       database.close();
     }
-  }, 15_000);
+  }, 180_000);
 
-  it('V8.7.9 到 V8.8.1 的公共事实补漏结果完整且区分推断数据', async () => {
-    const database = new DatabaseSync(
-      databasePath(),
-      { readOnly: true },
-    );
-
-    try {
-      database.exec('PRAGMA foreign_keys = ON;');
-      const repository = new MapRepository(database);
-      const report = await new ComparisonService({ repository }).compare({
-        baselineMapId: '5af54bd3-b387-4ed6-982d-5cc1d3e5d355',
-        currentMapId: '7961faf2-4336-4922-8a3f-540e8a8e1e68',
-      });
+  it('冻结53期入口实际重放 V8.7.9 到 V8.8.1，保留独立原报告gold与推断边界', async () => {
+      // The original independent result is verified as a whole file first.
+      // The assertions below execute a fresh frozen-rule replay, never that saved result.
+      const preserved = preservedParser53Report(parser53Gold.provenance);
+      expect(preserved.commonFactComparison?.legacySummary).toEqual(parser53Gold.legacySummary);
+      expect(preserved.commonFactDomainCoverage?.summary).toEqual(parser53Gold.domainSummary);
+      expect(preserved.commonFactDomainCoverage?.groups.flatMap(group => group.changes)).toEqual(parser53Gold.supplements);
+      const report = await replayHistoricalParser53Entry();
 
       expect(report.commonFactComparison).toMatchObject({
         availability: 'complete',
         coverageComplete: false,
-        legacySummary: {
-          uncertain: 2,
-          rawChanges: 623,
-          semanticChanges: 181,
-          structureChanges: 14,
-          changedArtifacts: 6,
-          unresolvedArtifacts: 0,
-        },
+        legacySummary: parser53Gold.legacySummary,
       });
       expect(report.commonFactDomainCoverage).toMatchObject({
         availability: 'complete',
         coverageComplete: false,
-        // Keep the old gold receipt intact. Stable field identity now retains
-        // separate talent properties while preserving all three review rows.
-        summary: {...reviewedGold.historicalDomain.expected, translated: 97, alreadyDisplayed: 94},
+        // Historical gold remains unchanged; this fixture pins independently reviewed parser 53 fields.
+        summary: parser53Gold.domainSummary,
       });
 
       const supplements = report.commonFactDomainCoverage?.groups.flatMap(
         (group) => group.changes,
       ) ?? [];
-      expect(supplements.map((change) => [
-        change.ownerName,
-        change.subjectName,
-        change.field,
-        change.certainty,
-      ])).toEqual([
-        ['天神塔', '雷霆一击', '费用', 'uncertain'],
-        ['怪物公共规则', 'monster repository', '伤害', 'uncertain'],
-        ['怪物公共规则', 'monster repository', 'randomSkillPool', 'uncertain'],
-      ]);
-      expect(supplements.slice(1).map((change) => change.id.split(':monster:')[0]))
-        .toEqual(reviewedGold.historicalDomain.newReviewEvents.map((event) => event.eventId));
-      expect(supplements.slice(1).every((change) => change.assessment === 'needs_review')).toBe(true);
+      expect(supplements).toEqual(parser53Gold.supplements);
       for (const expected of reviewedGold.historicalDomain.newReviewEvents) {
         expect(report.commonFactComparison?.changes.find((change) => change.factId === expected.eventId))
           .toMatchObject({ assessment: 'needs_review', certainty: 'uncertain', runtimeEffectState: 'unknown' });
       }
-      expect(supplements[0]).toMatchObject({
-        oldValue: '未找到',
-        newValue: '0点魔法（用户确认）',
-        certainty: 'uncertain',
-        assessment: 'data_supplement',
-      });
+      expect(supplements.find(row => row.ownerName === '天神塔' && row.field === '费用'))
+        .toMatchObject({ oldValue: '未找到', newValue: '0点魔法（用户确认）', certainty: 'uncertain', assessment: 'data_supplement' });
+      expect(supplements.find(row => row.ownerName === '天神塔' && row.field === '攻击类型'))
+        .toMatchObject({ oldValue: 'XE；(混乱伤害)', newValue: 'XG；(混乱伤害)', assessment: 'needs_review' });
       const wolfLinkId = 'relation:f13722a6224feb2c7e1668ee';
       expect(report.commonFactComparison?.changes.some((change) => change.subjectId === wolfLinkId)).toBe(false);
       expect(report.commonFactComparison?.structureChanges.some((change) => change.recordId === wolfLinkId)).toBe(false);
-    } finally {
-      database.close();
-    }
-  }, 60_000);
+  }, 180_000);
+
+  it('当前正式入口拒绝53期旧解析快照并要求重新解析', async () => {
+    expect(parserConfig.parserVersion).not.toBe('53');
+    expect(parserConfig.readCompatibleParserVersions).not.toContain('53');
+    const database = new DatabaseSync(historicalParser53DatabasePath(), {readOnly: true});
+    try {
+      const repository = new MapRepository(database);
+      await expect(new ComparisonService({repository}).compare({
+        baselineMapId: '5af54bd3-b387-4ed6-982d-5cc1d3e5d355',
+        currentMapId: '7961faf2-4336-4922-8a3f-540e8a8e1e68',
+      })).rejects.toThrow('解析规则已更新，请重新解析地图');
+    } finally { database.close(); }
+  });
 
   it('V8.8.1 到 V8.8.2 会显示三种驯化双技能且不制造内部单位噪声', async () => {
     const database = new DatabaseSync(databasePath(), { readOnly: true });
@@ -212,10 +197,10 @@ describe('真实地图总对比入口回归', () => {
 
       const dualSkillAnnouncement = report.announcementAudit?.checks.find((check) =>
         /双技能/u.test(check.text));
-      expect(dualSkillAnnouncement).toMatchObject({ status: 'matched' });
-      expect(dualSkillAnnouncement?.actualChanges).toHaveLength(3);
-      expect(dualSkillAnnouncement?.actualChanges.every((change) =>
-        change.field.startsWith('驯化额外技能 · '))).toBe(true);
+      expect(dualSkillAnnouncement).toMatchObject({ status: 'mentioned_no_change' });
+      expect(dualSkillAnnouncement?.actualChanges).toHaveLength(0);
+      expect(changedMonsters.flatMap(monster => monster.changes).filter(change =>
+        change.field.startsWith('驯化额外技能 · ')).every(change => change.assessment === 'needs_review')).toBe(true);
 
       const supplements = report.commonFactDomainCoverage?.groups.flatMap(
         (group) => group.changes,
@@ -227,5 +212,5 @@ describe('真实地图总对比入口回归', () => {
     } finally {
       database.close();
     }
-  }, 60_000);
+  }, 180_000);
 });

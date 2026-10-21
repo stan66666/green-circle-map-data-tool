@@ -33,11 +33,16 @@
 
 @media (max-width: 900px) {
   .app-shell .comparison-page .comparison-search,
-  .app-shell .comparison-page .comparison-change-stepper {
+.app-shell .comparison-page .comparison-change-stepper {
     grid-column: 1 / -1;
   }
 }
-.comparison-readable-value { min-width: 0; font-weight: 400; line-height: 1.6; }
+.comparison-readable-value { min-width: 0; font-weight: 400; line-height: 1.8; }
 .comparison-readable-value p { margin: 0 0 5px; }
-.comparison-readable-value summary { cursor: pointer; font-size: 11px; opacity: .8; }
+.comparison-readable-value summary { cursor: pointer; font-size: 12px; }
 .comparison-readable-value details > div { margin-top: 6px; border-left: 2px solid currentColor; padding-left: 8px; }
+.comparison-complete-value { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
+.comparison-source-distinction { display: block; margin: 5px 0; font-weight: 400; }
+.comparison-old-value, .comparison-new-value, .comparison-uncertain-value, .comparison-uncertain-old-value {
+  white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
+}

@@ -77,6 +77,8 @@ export function prepareScreenshotRuntime(
     const targetArtifacts = path.join(targetMapsRoot, map.id, 'artifacts');
     mkdirSync(path.dirname(targetArtifacts), { recursive: true });
     cpSync(sourceArtifacts, targetArtifacts, { recursive: true, errorOnExist: true });
+    const sourceFacts=path.join(sourceMapsRoot,map.id,'fact-snapshots');
+    if(existsSync(sourceFacts))cpSync(sourceFacts,path.join(targetMapsRoot,map.id,'fact-snapshots'),{recursive:true,errorOnExist:true});
   }
 
   const targetDatabase = new DatabaseSync(targetDatabasePath, { timeout: 5_000 });

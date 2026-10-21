@@ -71,6 +71,19 @@ class StorageLifecycleTests(unittest.TestCase):
         self.manager.cleanup(execute=True)
         self.assertFalse(Path(info["directory"]).exists())
 
+    def test_owned_ready_review_candidate_is_not_a_stale_running_task(self):
+        info = self.manager.begin("retained review candidate", "review-candidate")
+        payload = Path(info["path"]) / "candidate.txt"
+        payload.write_text("required for continuing validation", encoding="utf-8")
+        marker_path = Path(info["directory"]) / ".lifecycle.json"
+        marker = json.loads(marker_path.read_text(encoding="utf-8"))
+        marker.update(state="ready", updatedAt=iso(utc_now() - dt.timedelta(days=30)),
+                      expiresAt=None, owner="data-stage", reviewAfter=iso(utc_now()))
+        marker_path.write_text(json.dumps(marker), encoding="utf-8")
+        self.assertEqual(self.manager._read_marker(Path(info["directory"]), "TEMP")["state"], "ready")
+        self.assertEqual(self.manager.cleanup(execute=True)["removed"], [])
+        self.assertEqual(payload.read_text(encoding="utf-8"), "required for continuing validation")
+
     def test_failed_workspace_retention_is_bounded_to_three(self):
         directories = []
         for index in range(4):

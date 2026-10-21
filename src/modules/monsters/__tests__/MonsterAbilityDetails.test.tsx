@@ -19,3 +19,15 @@ it('未解析实际效果时明确标注，不把说明当作核实结果', () =
   render(<MonsterAbilityDetails abilities={[{ ...ability, actualEffectText: '' }]} />);
   expect(screen.getByText('实际效果尚未核实，请参考原说明。')).toBeVisible();
 });
+
+it('升级关联与真实转换分开，编号只在来源详情中提供', () => {
+  render(<MonsterAbilityDetails abilities={[{
+    ...ability, actualEffectText: '', needsManualReview: true, configurationKind: 'native_upgrade_link',
+    sourceRequirements: 'Rhrt', sourceParameters: { UnitID1: 'hrtt' },
+    reviewReasons: ['研究触发、实际转换及作战用途仍未核实。'],
+  }]} />);
+  expect(screen.getByText('原生升级关联配置，实际转换待核实。')).toBeVisible();
+  expect(screen.getByLabelText('待核实原因')).toHaveTextContent('实际转换及作战用途仍未核实');
+  expect(screen.getByText('hrtt')).not.toBeVisible();
+  expect(screen.getByText('UnitID1').closest('details')).not.toHaveAttribute('open');
+});

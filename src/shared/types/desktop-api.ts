@@ -27,8 +27,13 @@ import type {
   ClassifiedTowerMapOption,
 } from '../../modules/classified-towers/types/classified-tower.js';
 import type { BackupInventory, BackupRecord, BackupRestoreResult } from '../../modules/backup/types/backup.js';
+import type { BeastmasterLockConfiguration, BeastmasterLockState } from '../../modules/beastmaster-skill-lock/types/beastmaster-skill-lock.js';
 
 export interface DesktopApi {
+  beastmasterSkillLock: {
+    getState: () => Promise<SafeIpcResult<BeastmasterLockState>>;
+    configure: (configuration: BeastmasterLockConfiguration) => Promise<SafeIpcResult<BeastmasterLockState>>;
+  };
   windowControls: {
     minimize: () => Promise<void>;
     toggleMaximize: () => Promise<boolean>;
@@ -44,6 +49,7 @@ export interface DesktopApi {
     chooseAndPrepare: () => Promise<MapPreparation | null>;
     confirm: (input: ConfirmMapInput) => Promise<MapRecord>;
     archive: (mapId: string, confirmed: boolean) => Promise<MapRecord>;
+    delete: (mapId: string, confirmed: boolean) => Promise<import('../../modules/maps/services/map-deletion-service.js').MapDeletionResult>;
     restore: (mapId: string) => Promise<MapRecord>;
   };
   growthTowers: {
@@ -56,10 +62,14 @@ export interface DesktopApi {
     get: (input: TowerPlayerProfileRequest) => Promise<TowerPlayerProfile | null>;
   };
   mapArtifacts: {
+    cancel?:(mapId:string)=>Promise<SafeIpcResult<boolean>>;
+    getTaskStatus?:(mapId:string)=>Promise<SafeIpcResult<import('./task-status.js').ComparisonTaskStatus>>;
     listStatuses: () => Promise<SafeIpcResult<MapParseSummary[]>>;
     parse: (mapId: string) => Promise<SafeIpcResult<MapParseSummary>>;
   };
   comparison: {
+    getTaskStatus?:()=>Promise<SafeIpcResult<import('./task-status.js').ComparisonTaskStatus>>;
+    cancel?:()=>Promise<SafeIpcResult<boolean>>;
     listMaps: () => Promise<SafeIpcResult<ComparableMapOption[]>>;
     compare: (
       input: ComparisonRequest,
@@ -74,6 +84,7 @@ export interface DesktopApi {
     getMapData: (mapId: string) => Promise<SafeIpcResult<PetDataView>>;
   };
   classifiedTowers: {
+    getReconstruction: (mapId:string,towerId:string) => Promise<SafeIpcResult<import('./reconstruction-tower-view.js').ReconstructionTowerView|null>>;
     listMaps: () => Promise<SafeIpcResult<ClassifiedTowerMapOption[]>>;
     getMapData: (mapId: string) => Promise<SafeIpcResult<ClassifiedTowerDataView>>;
   };

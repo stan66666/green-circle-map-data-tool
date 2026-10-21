@@ -99,4 +99,40 @@ describe('宠物数据服务', () => {
 
     await expect(service.getMapData(map.id)).rejects.toMatchObject({ code: 'PET_DATA_INVALID' });
   });
+
+  it('分级缺证和说明冲突单列，复核状态向宠物与统计聚合', async () => {
+    const doc = document();
+    const branch = {
+      abilityId: 'A0RN', skillName: '嗜血术', ordinaryTalentEffect: '部分配置已读',
+      candyLevels: [], conditionalEffect: '', needsManualReview: false,
+      configurationStatus: 'partial', missingParameters: ['DataA6', 6, null, 'DataA6'],
+      tooltipConflict: true, reviewReasons: ['  部分等级参数缺证。 ', false, {}, '部分等级参数缺证。'],
+    };
+    await writeFile(path.join(root, 'artifacts', 'pets', 'pet_repository.json'), JSON.stringify({ ...doc, pets: [{ ...doc.pets[0], skillBranches: [branch] }] }), 'utf8');
+    const map = mapRecord(root);
+    const view = await new PetDataService({ listMaps: () => [map], getByIds: () => new Map([[map.id, map]]) }).getMapData(map.id);
+    expect(view.pets[0]?.skillBranches?.[0]).toMatchObject({
+      configurationStatus: 'partial', missingParameters: ['DataA6'], tooltipConflict: true,
+      reviewReasons: ['部分等级参数缺证。'], needsManualReview: true,
+    });
+    expect(view.pets[0]?.needsManualReview).toBe(true);
+    expect(view.summary.manualReviewCount).toBe(1);
+  });
+
+  it('旧资料不自动变为已读，字符串布尔和非数组原因不被强制转换', async () => {
+    const doc = document();
+    const branches = [{ abilityId: 'old', skillName: '旧技能' }, {
+      abilityId: 'bad', configurationStatus: true, tooltipConflict: 'true',
+      missingParameters: 'DataA6', reviewReasons: { reason: '不能作为数组' }, needsManualReview: 'true',
+    }];
+    await writeFile(path.join(root, 'artifacts', 'pets', 'pet_repository.json'), JSON.stringify({ ...doc, pets: [{ ...doc.pets[0], skillBranches: branches }] }), 'utf8');
+    const map = mapRecord(root);
+    const view = await new PetDataService({ listMaps: () => [map], getByIds: () => new Map([[map.id, map]]) }).getMapData(map.id);
+    for (const branch of view.pets[0]?.skillBranches ?? []) {
+      expect(branch.configurationStatus).toBeUndefined();
+      expect(branch.tooltipConflict).toBeUndefined();
+      expect(branch.reviewReasons).toEqual([]);
+      expect(branch.missingParameters).toEqual([]);
+    }
+  });
 });

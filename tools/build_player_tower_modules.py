@@ -29,6 +29,7 @@ from skill_source_decisions import apply_source_decisions
 from mammoth_damage_text import resolve_mammoth_damage
 from reviewed_combat_rules import reviewed_combat_rules
 from verified_tower_damage_text import resolve_verified_tower_damage
+from bounded_combat_review import load_bounded_combat_review
 
 EXCLUDED_HERO_TOWER_IDS = {"h02S"}
 BUILDER_CONTROL_ABILITY_IDS = {"A03C", "A04B", "A04C", "A04D", "A072"}
@@ -4716,7 +4717,13 @@ def _tower_database_module(
         formula_coverage = actual.get("formula_coverage") or {}
         if formula_coverage:
             record["formula_coverage"] = formula_coverage
-        if skill_key in UNRESOLVED_SKILLS or formula_coverage.get("status") == "unsupported":
+        bounded_review = (formula_coverage.get('status') == 'bounded'
+                          and formula_coverage.get('mapSha256') == map_sha256
+                          and formula_coverage.get('towerId') == profile.get('tower_id'))
+        if bounded_review:
+            record['review_notes'].append('已核实此版本局部脚本的伤害调用数值；完整上游状态、原生命中与护甲结算仍需核实。')
+            record['needs_manual_review'] = True
+        if (skill_key in UNRESOLVED_SKILLS and not bounded_review) or formula_coverage.get("status") == "unsupported":
             record["damage_fragments"] = record["actual_data"].get("damage")
             record["formula_coverage"] = {"status": "unsupported", "reason": "complete_local_formula_proof_missing"}
             pending = "无法确认完整伤害公式（证据不足，需人工核对）"
@@ -4892,6 +4899,8 @@ def build_modules(
         else ""
     )
     script_rule_fields = extract_script_rule_fields(script_text)
+    for ability_id, reviewed in load_bounded_combat_review(current_dir / 'raw', hashlib.sha256(Path(map_path).read_bytes()).hexdigest()).items():
+        script_rule_fields.setdefault(ability_id, {}).update(reviewed)
     system_rules = extract_fixed_hero_rules(script_text, ability_texts)
     unit_catalog["skill_mechanisms"] = extract_mechanisms(
         script_text, _jass_functions, split_arguments, _balanced_call_arguments,

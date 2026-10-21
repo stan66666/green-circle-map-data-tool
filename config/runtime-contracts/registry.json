@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "publicationStatus": "ACTUAL_CORE_AND_PACKAGED_OWN_MAP_QA_VERIFIED",
+  "entries": [
+    {
+      "originalMapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "archive": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938.recipe.json.gz",
+      "archiveSha256": "03f9da125d0664dff801fa95e4543171c662f1b893a4ca8b4de6a18769a40bbc",
+      "semanticProof": {
+        "comparableCommon": "17db3b5af0a709632612e0e9acb9054df67f387ca94243e5f87c8bec9e50288e",
+        "mechanics": "43fdbb69fd841b0b9f004236ed270256e094c4520d3b40910cf3dfa9840edf9a",
+        "independentStructures": "1054ed2a8b3cdb95761bb271d0529085d1b315d2fdf7cb9f0e11913d8e6f936b",
+        "issues": "22f9faeaa8366809fccd592dc6469cb28f2d883e0b804fc3a813bd0982a0ef30"
+      },
+      "counts": {
+        "towers": 104,
+        "sourceRules": 1820,
+        "mechanics": 823,
+        "issues": 622,
+        "corrections": 26
+      },
+      "approval": {
+        "file": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938.approval.json",
+        "sha256": "420ef17ce98d5e7661d35e9cc58502032ff997809cbddee28b4894e41f64842d"
+      }
+    }
+  ]
+}

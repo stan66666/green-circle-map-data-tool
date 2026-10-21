@@ -279,6 +279,34 @@ export class MapRepository {
     return this.getById(mapId)!;
   }
 
+  /** The caller owns the data-maintenance lease and has staged the owned files.
+   * One transaction retains all rows on failure, including unexpected FK users. */
+  deleteMap(mapId: string, expectedHash: string): void {
+    this.database.exec('BEGIN IMMEDIATE');
+    try {
+      const map = this.getById(mapId, 'withArchived');
+      if (!map || map.fileHash !== expectedHash || (map.dataRole ?? 'user') !== 'user') {
+        throw new Error('地图记录已变化，或属于受保护的内置数据');
+      }
+      this.database.prepare(`DELETE FROM comparison_results WHERE left_target_id = ? OR right_target_id = ?
+        OR left_target_id IN (SELECT id FROM growth_towers WHERE map_id = ? UNION SELECT id FROM hero_towers WHERE map_id = ?)
+        OR right_target_id IN (SELECT id FROM growth_towers WHERE map_id = ? UNION SELECT id FROM hero_towers WHERE map_id = ?)`)
+        .run(mapId, mapId, mapId, mapId, mapId, mapId);
+      // Battle records owned by other maps are never removed to satisfy a FK.
+      this.database.prepare('DELETE FROM battle_records WHERE map_id = ?').run(mapId);
+      this.database.prepare('DELETE FROM data_snapshots WHERE map_id = ?').run(mapId);
+      this.database.prepare('DELETE FROM growth_towers WHERE map_id = ?').run(mapId);
+      this.database.prepare('DELETE FROM hero_towers WHERE map_id = ?').run(mapId);
+      this.database.prepare('DELETE FROM maps WHERE id = ?').run(mapId);
+      this.database.prepare('DELETE FROM map_series WHERE id = ? AND NOT EXISTS (SELECT 1 FROM maps WHERE series_id = ?)')
+        .run(map.seriesId, map.seriesId);
+      this.database.exec('COMMIT');
+    } catch (error) {
+      this.database.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
   private insertMap(input: CreateMapInput): void {
     this.database
       .prepare(`

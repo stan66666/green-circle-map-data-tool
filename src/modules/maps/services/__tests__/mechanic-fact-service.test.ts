@@ -49,4 +49,14 @@ describe('Phase 3 raw evidence and retained Unknown are the authority',()=>{
     writeFileSync(pointer,'{');expect((await readMechanicSnapshot(directory,canonical)).availability).toBe('source_unavailable');
     rmSync(pointer);expect((await readMechanicSnapshot(directory,canonical)).availability).toBe('legacy_missing');
   });
+  it('rechecks archive bytes after an earlier successful read',async()=>{
+    const canonical=await readCanonicalFactSnapshot(directory,sha);
+    expect((await readMechanicSnapshot(directory,canonical)).availability).toBe('available');
+    const manifest=JSON.parse(readFileSync(path.join(directory,'artifacts/coverage/mechanics/manifest.json'),'utf8'));
+    const file=path.join(directory,'artifacts/coverage/mechanics',manifest.graphFile);
+    const bytes=readFileSync(file);bytes[0]^=1;writeFileSync(file,bytes);
+    const result=await readMechanicSnapshot(directory,canonical);
+    expect(result.availability).toBe('source_unavailable');
+    expect(result.issues).toEqual(['mechanic_archive_integrity_failed']);
+  });
 });

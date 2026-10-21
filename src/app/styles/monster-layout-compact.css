@@ -153,10 +153,6 @@
   display: none !important;
 }
 
-.theme-technology .monster-page-header > .monster-page-identity::after {
-  display: none !important;
-}
-
 .monster-page-identity {
   min-width: 0;
 }
@@ -266,7 +262,7 @@
 
 @media (max-width: 520px) {
   .monster-page-header .monster-tab-control,
-  .monster-data-page .monster-summary {
+.monster-data-page .monster-summary {
     grid-template-columns: 1fr;
   }
 

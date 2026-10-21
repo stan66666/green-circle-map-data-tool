@@ -1,5 +1,10 @@
+import {readReconstructionTower} from '../../maps/services/reconstruction-tower-reader.js';
+import {readCanonicalFactSnapshot,resolveStoredMapEvidence} from '../../maps/services/canonical-coverage-service.js';
+import {readFile as readEvidence} from '../../maps/services/coverage-storage.js';
+import {nativeCriticalConfigurations,readSourceFieldIndex,type NativeCriticalConfiguration} from '../../maps/services/source-field-witness.js';
+import {createHash} from 'node:crypto';
 import { formatGameDataText } from '../../../shared/utils/game-data-text.js';
-import { readFile } from 'node:fs/promises';
+import { readFile, lstat, realpath } from 'node:fs/promises';
 import path from 'node:path';
 
 import type {
@@ -183,6 +188,7 @@ function usefulMapValue(value: unknown): value is string {
   return typeof value === 'string'
     && value.length > 0
     && value !== '未找到'
+    && value !== '未找到可单独确认的实际伤害公式'
     && value !== '按游戏内说明执行';
 }
 
@@ -221,7 +227,10 @@ function structuredMapData(skill: TowerPlayerSkill, actual: Record<string, unkno
 
   for (const field of SHARED_ONLY_MAP_FIELDS) {
     const value = actual[field];
-    if (usefulMapValue(value)) shared.push({ label: MAP_FIELD_LABELS[field], value: mapDataValue(value) });
+    // Aggregated tooltip/configuration text has no per-level binding here.
+    // In a multi-level skill it belongs only to the all-level overview, never
+    // to every selected level (a max-rank bonus may refer to another skill).
+    if (skill.levels.length <= 1 && usefulMapValue(value)) shared.push({ label: MAP_FIELD_LABELS[field], value: mapDataValue(value) });
   }
 
   const allLevelOverview = mapDataRows(actual);
@@ -263,6 +272,19 @@ async function attachMapSkillData(
     const actual = objectValue(source.actual_data);
     skill.mapDataRows = mapDataRows(actual);
     skill.mapData = structuredMapData(skill, actual);
+    const coverage = source.formula_coverage;
+    if (coverage && typeof coverage === 'object' && !Array.isArray(coverage)) {
+      const proof = coverage as Record<string, unknown>;
+      const origins = source.field_origins;
+      if (proof.status === 'bounded' && proof.mapSha256 === input.mapHash.toLowerCase()
+        && proof.towerId === input.towerId && origins && typeof origins === 'object' && !Array.isArray(origins)) {
+        skill.reviewedCalculationRows = Object.entries(MAP_FIELD_LABELS).flatMap(([field, label]) => {
+          const value = actual[field];
+          return (origins as Record<string, unknown>)[field] === 'reviewed_script' && usefulMapValue(value)
+            ? [{ label, value: mapDataValue(value) }] : [];
+        });
+      }
+    }
     const unresolved = source.unresolved_fields === undefined ? [] : stringArray(source.unresolved_fields);
     const notes = source.review_notes === undefined ? [] : stringArray(source.review_notes);
     skill.reviewNotes = [
@@ -277,6 +299,56 @@ async function attachMapSkillData(
 
 export class TowerPlayerProfileReader {
   constructor(private readonly source: ProfileSource) {}
+
+  // Retain only this map's small parameter facts, never its parsed ledger or
+  // source index. This does not reuse/certify the unrelated unknown-fact graph.
+  private criticalCache?: {fingerprint:string; inputs:string[]; facts:Map<string,NativeCriticalConfiguration[]>};
+
+  private async criticalFacts(directory:string,mapHash:string,raw:string,document:Record<string,unknown>):Promise<Map<string,NativeCriticalConfiguration[]>> {
+    const confined=(relative:string)=>{if(path.isAbsolute(relative)||relative.includes(':')||relative.split(/[\\/]/u).includes('..'))throw new Error('profile_source_reuse_path_escape');return path.join(directory,relative);};
+    const collectInputs=async()=>{
+      const manifest=JSON.parse(await readEvidence(confined('artifacts/coverage/facts/manifest.json'),'utf8')),run='artifacts/coverage/runs/'+manifest.coverageRunId;
+      const inventory=JSON.parse(await readEvidence(confined(run+'/source_inventory.json'),'utf8')),records=new Map<string,any>((await readEvidence(confined(run+'/evidence.jsonl'),'utf8')).trim().split(/\r?\n/u).filter(Boolean).map(line=>{const record=JSON.parse(line);return [record.evidenceId,record];}));
+      // Cover every native input used by the shared index, including duplicates,
+      // overrides and the inventory's presence/absence of unit overrides.
+      const names=new Set(['Units\\UnitWeapons.slk','Units\\UnitBalance.slk','Units\\AbilityData.slk','Units\\UnitAbilities.slk','war3map.j','war3map.w3a','Units\\CampaignAbilityStrings.txt','war3mapSkin.txt']);
+      const inputs=new Set(['artifacts/manifest.json','artifacts/coverage/.storage-index.json','artifacts/coverage/facts/manifest.json','artifacts/coverage/facts/'+manifest.graphFile,run+'/manifest.json',run+'/source_inventory.json',run+'/evidence.jsonl']);
+      for(const member of inventory.members.filter((m:any)=>m.sourceKind==='map_root'||m.sourceKind==='archive_member'&&names.has(m.sourceName))){
+        for(const id of member.evidenceIds??[]){const record=records.get(id);if(!record?.rawBytesRef?.path)throw new Error('profile_source_reuse_missing_reference');const file=await resolveStoredMapEvidence(directory,record.rawBytesRef.path,mapHash);inputs.add(path.relative(directory,file));}
+      }
+      return [...inputs].sort();
+    };
+    const fingerprint=async(inputs:string[])=>{
+      const hash=createHash('sha256');hash.update(JSON.stringify([directory,mapHash,raw]));
+      const storage='artifacts/coverage/.storage-index.json';let storageBytes:Buffer|undefined;
+      try{storageBytes=await readFile(confined(storage));}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
+      const index=storageBytes?JSON.parse(storageBytes.toString('utf8')):undefined;
+      if(index&&(index.schemaVersion!==1||index.sourceSha256!==mapHash))throw new Error('profile_source_reuse_storage_identity');
+      for(const relative of inputs){
+        let file=confined(relative),bytes:Buffer,virtual=false;
+        try{const info=await lstat(file);if(info.isSymbolicLink()||!info.isFile())throw new Error('profile_source_reuse_path_escape');bytes=relative===storage?storageBytes!:await readFile(file);}catch(error){
+          if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;
+          if(relative===storage||relative==='artifacts/manifest.json'){hash.update(JSON.stringify([relative,'absent']));continue;}
+          const key=path.relative(confined('artifacts/coverage'),file).replaceAll('\\','/'),entry=index?.files?.[key];
+          if(!entry||!/^\.store\/[a-f0-9]{64}\.gz$/u.test(entry.storedPath)||entry.storedPath!=='.store/'+entry.sha256+'.gz')throw new Error('profile_source_reuse_missing_input');
+          file=confined('artifacts/coverage/'+entry.storedPath);const info=await lstat(file);if(info.isSymbolicLink()||!info.isFile())throw new Error('profile_source_reuse_path_escape');bytes=await readFile(file);virtual=true;
+        }
+        const resolved=await realpath(file);if(resolved.toLowerCase()!==path.resolve(file).toLowerCase())throw new Error('profile_source_reuse_path_escape');
+        hash.update(JSON.stringify([relative,virtual,bytes.length]));hash.update(bytes);
+      }
+      return hash.digest('hex');
+    };
+    try{
+      if(this.criticalCache&&this.criticalCache.fingerprint===await fingerprint(this.criticalCache.inputs))return this.criticalCache.facts;
+      this.criticalCache=undefined;
+      const inputs=await collectInputs(),before=await fingerprint(inputs);
+      const canonical=await readCanonicalFactSnapshot(directory,mapHash),index=await readSourceFieldIndex(directory,mapHash,canonical),facts=new Map<string,NativeCriticalConfiguration[]>();
+      for(const value of [...document.hero_towers as unknown[],...document.growth_towers as unknown[]]){const id=objectValue(value).tower_id;if(typeof id==='string'&&/^[A-Za-z0-9]{4}$/u.test(id)){const configurations=nativeCriticalConfigurations(index,id);if(configurations.length)facts.set(id,configurations);}}
+      // Changed inputs during extraction cannot authorize any retained facts.
+      if(await fingerprint(inputs)!==before)return new Map();
+      this.criticalCache={fingerprint:before,inputs,facts};return facts;
+    }catch{this.criticalCache=undefined;return new Map();}
+  }
 
   private filePath(input: TowerPlayerProfileRequest): string | null {
     if (typeof this.source === 'string') return this.source;
@@ -332,6 +404,16 @@ export class TowerPlayerProfileReader {
     const rawProfile = source.map(objectValue).find((item) => item.tower_id === input.towerId);
     const profile = rawProfile ? parseProfile(rawProfile) : null;
     if (profile && rawProfile) await attachMapSkillData(filePath, input, rawProfile, profile);
+    if(profile&&rawProfile&&/^[A-Za-z0-9]{4}$/u.test(input.towerId)){
+      const directory=path.resolve(path.dirname(filePath),'../..'),facts=(await this.criticalFacts(directory,input.mapHash.toLowerCase(),raw,document)).get(input.towerId)??[];
+      for(const [n,skill]of profile.skills.entries()){
+        const id=objectValue((rawProfile.skills as unknown[])[n]).skill_key,fact=facts.find(f=>f.abilityId===id);if(!fact)continue;
+        const rows=fact.fields.map(field=>({label:'原生'+field.caption,value:field.values.map((w,i)=>`${i+1}级 ${w?String(Number(w.value))+field.unit:'来源缺失，待核实'}`).join('；')}));
+        skill.mapDataRows=[...(skill.mapDataRows??[]),...rows];skill.mapData??={perLevel:[],shared:[],allLevelOverview:[]};skill.mapData.shared.push(...rows);skill.mapData.allLevelOverview.push(...rows);
+        skill.reviewNotes=[...skill.reviewNotes??[],'致命一击参数按原图逐级核对；原生触发、脚本追加伤害和最终结算仍待独立核实。'];
+      }
+    }
+    if(profile){const reconstruction=await readReconstructionTower(path.resolve(path.dirname(filePath),'../..'),input.mapHash.toLowerCase(),input.category,input.towerId);if(reconstruction)profile.reconstruction=reconstruction;}
     return profile ? withoutIdentity(profile) : null;
   }
 }

@@ -1,145 +1,48 @@
-import { InterfaceLayer } from './InterfaceLayer.js';
-import { ThemeEmblem } from './ThemeEmblem.js';
-import { ExperienceContext } from './ExperienceContext.js';
-import { useEffect, useRef, type ReactNode } from 'react';
-import { Activity, Clock3, HardDrive, Maximize2, Minus, X } from 'lucide-react';
+import {useEffect,useRef,type ReactNode} from 'react';
+import {Activity,Database,Maximize2,Minus,X} from 'lucide-react';
+import {appRoutes,type RouteId} from '@/app/routes.js';
+import {useMapsStore} from '@/modules/maps/store/maps-store.js';
+import {useInterfaceSettingsStore} from '@/modules/settings/store/interface-settings-store.js';
+import {InterfaceLayer} from './InterfaceLayer.js';
+import {ThemeEmblem} from './ThemeEmblem.js';
+import {useWorkbenchTasks,WorkbenchTaskTray} from './WorkbenchTasks.js';
 
-import { appRoutes, type RouteId } from '@/app/routes.js';
-import { useMapsStore } from '@/modules/maps/store/maps-store.js';
-import { formatMapModifiedAt } from '@/modules/maps/utils/map-display.js';
-import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
-
-interface AppShellProps {
-  activeRoute: RouteId;
-  onNavigate: (route: RouteId) => void;
-  children: ReactNode;
-}
-
-export function AppShell({ activeRoute, onNavigate, children }: AppShellProps) {
-  const content = useRef<HTMLElement>(null);
-  useEffect(() => { content.current?.scrollTo?.({ top: 0, behavior: 'instant' }); }, [activeRoute]);
-  const theme = useInterfaceSettingsStore((state) => state.theme);
-  const motionPreference = useInterfaceSettingsStore((state) => state.motionPreference);
-  const summary = useMapsStore((state) => state.summary);
-  const loading = useMapsStore((state) => state.loading);
-  const error = useMapsStore((state) => state.error);
-  const latestMap = summary?.recentMaps[0];
-  const activeLabel = appRoutes.find((route) => route.id === activeRoute)?.label ?? '数据仓库';
-  const dataRoutes = appRoutes.slice(0, 8);
-  const utilityRoutes = appRoutes.slice(8);
-
-  const renderRoutes = (routes: typeof appRoutes) =>
-    routes.map((route) => {
-      const Icon = route.icon;
-      return (
-        <button
-          className={activeRoute === route.id ? 'nav-button is-active' : 'nav-button'}
-          data-route={route.id}
-          data-nav-state={activeRoute === route.id ? 'active' : 'idle'}
-          key={route.id}
-          onClick={() => onNavigate(route.id)}
-          type="button"
-          aria-current={activeRoute === route.id ? 'page' : undefined}
-          aria-label={route.label}
-          title={route.label}
-        >
-          <span className="theme-nav-effect" aria-hidden="true" />
-          <Icon size={18} aria-hidden="true" />
-          <span>{route.label}</span>
-          {theme === 'technology' && <span className="terminal-nav-lock" aria-hidden="true"><b /><b /><b /></span>}
-          {activeRoute === route.id && <i aria-hidden="true" />}
-        </button>
-      );
-    });
-
-  return (
-    <div
-      className={`app-shell route-${activeRoute} theme-${theme}`}
-      data-motion={motionPreference}
-      data-theme={theme}
-    >
-      <aside className="sidebar">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            <ThemeEmblem theme={theme} />
-          </span>
-          <span>
-            <strong>绿色循环圈</strong>
-            <small>{theme === 'anime' ? '冒险档案馆 · 藏书与图鉴' : theme === 'technology' ? '本地地图数据终端' : '地图与资料工作区'}</small>
-          </span>
-        </div>
-
-        <nav id="app-primary-nav" className="primary-nav" aria-label="主导航">
-          {theme === 'minimal' ? <>
-          <span className="nav-section-label">数据资料</span>{renderRoutes(dataRoutes)}
-          <span className="nav-section-label nav-section-secondary">系统工具</span>
-          {renderRoutes(utilityRoutes)}
-          </> : theme === 'technology' ? <><section className="tech-nav-module"><header><Activity size={13} />数据系统<span className="terminal-section-circuit" aria-hidden="true"><i /><i /><i /></span></header>{renderRoutes(dataRoutes)}</section><section className="tech-nav-module tech-nav-utilities"><header><HardDrive size={13} />系统工具<span className="terminal-section-circuit" aria-hidden="true"><i /><i /><i /></span></header>{renderRoutes(utilityRoutes)}</section></> : <><section className="fantasy-nav-volume"><header>馆藏卷册</header><div className="fantasy-chapter-tabs">{renderRoutes(dataRoutes)}</div></section><section className="fantasy-nav-volume"><header>附录与管理</header><div className="fantasy-chapter-tabs">{renderRoutes(utilityRoutes)}</div></section></>}
-
-        </nav>
-
-        <div className="sidebar-status">
-          <span className="status-dot" aria-hidden="true" />
-          <span><strong>{theme === 'anime' ? '馆藏' : 'LOCAL'}</strong> 本地数据库</span>
-        </div>
-      </aside>
-
-      <div className="workspace">
-        <header className="system-bar">
-          <div className="system-context">
-            <Activity size={16} aria-hidden="true" />
-            <span>{theme === 'anime' ? '冒险档案馆' : theme === 'technology' ? '系统工作台' : '数据控制台'}</span>
-            <i aria-hidden="true" />
-            <strong>{activeLabel}</strong>
-          </div>
-          <div className="system-statuses">
-            <span className="system-status">
-              <HardDrive size={14} aria-hidden="true" />
-              <small>版本仓库</small>
-              <strong>{loading ? '同步中' : `${summary?.mapCount ?? 0} 个版本`}</strong>
-            </span>
-            <span className="system-status latest-map-status">
-              <Clock3 size={14} aria-hidden="true" />
-              <small>当前最新</small>
-              <strong>{latestMap?.version || '暂无地图'}</strong>
-              <em>{latestMap ? formatMapModifiedAt(latestMap.fileModifiedAt) : '未登记'}</em>
-            </span>
-            <span className="system-online" data-status={error ? 'error' : loading ? 'loading' : 'ready'}><i aria-hidden="true" />{loading ? '读取中' : error ? '需检查' : summary ? '数据就绪' : '待载入'}</span>
-            <span className="window-controls" aria-label="窗口控制">
-              <button
-                aria-label="最小化窗口"
-                onClick={() => void window.desktopApi.windowControls.minimize()}
-                title="最小化"
-                type="button"
-              >
-                <Minus size={15} aria-hidden="true" />
-              </button>
-              <button
-                aria-label="最大化或还原窗口"
-                onClick={() => void window.desktopApi.windowControls.toggleMaximize()}
-                title="最大化或还原"
-                type="button"
-              >
-                <Maximize2 size={13} aria-hidden="true" />
-              </button>
-              <button
-                className="window-close-button"
-                aria-label="关闭窗口"
-                onClick={() => void window.desktopApi.windowControls.close()}
-                title="关闭"
-                type="button"
-              >
-                <X size={16} aria-hidden="true" />
-              </button>
-            </span>
-          </div>
-        </header>
-        <main className="main-content" ref={content}>
-          {activeRoute !== 'home' && <ExperienceContext route={activeRoute} label={activeLabel} number={String(appRoutes.findIndex((route) => route.id === activeRoute) + 1).padStart(2, '0')} theme={theme} onHome={() => onNavigate('home')} />}
-          {children}
-        </main>
-      </div>
-      <InterfaceLayer />
-    </div>
-  );
+const groups:{label:string;routes:RouteId[]}[]=[
+ {label:'工作区',routes:['home','maps','comparison']},
+ {label:'资料库',routes:['growth-towers','hero-towers','classified-towers','monsters','pets']},
+ {label:'工具',routes:['import-export','backup','settings']},
+];
+interface AppShellProps{activeRoute:RouteId;onNavigate:(route:RouteId)=>void;children:ReactNode}
+export function AppShell({activeRoute,onNavigate,children}:AppShellProps){
+ const content=useRef<HTMLElement>(null);
+ const theme=useInterfaceSettingsStore(state=>state.theme),motion=useInterfaceSettingsStore(state=>state.motionPreference);
+ const loading=useMapsStore(state=>state.loading),error=useMapsStore(state=>state.error);
+ const tasks=useWorkbenchTasks();
+ const label=appRoutes.find(route=>route.id===activeRoute)?.label??'地图工作台';
+ useEffect(()=>{content.current?.scrollTo?.({top:0,behavior:'instant'});},[activeRoute]);
+ return <div className={`app-shell workbench route-${activeRoute} theme-${theme}`} data-theme={theme} data-motion={motion}>
+  <header className="workbench-topbar">
+   <div className="workbench-brand" data-window-drag-region>
+    <span className="workbench-emblem" aria-hidden="true">{theme==='technology'?<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="9"/><path d="M20 2v9M20 29v9M2 20h9M29 20h9"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg>:<ThemeEmblem theme={theme}/>}</span>
+    <strong>绿色循环圈</strong>
+   </div>
+   <div className="workbench-location" data-window-drag-region><span>{theme==='anime'?'冒险档案馆':theme==='technology'?'地图工作台':'本地工作区'}</span><i aria-hidden="true"/><strong>{label}</strong></div>
+   <button type="button" className="workbench-task-entry" onClick={()=>onNavigate(tasks.tasks.find(task=>['running','queued'].includes(task.status.state))?.route??'import-export')}><Activity size={15}/>{tasks.activeCount?`${tasks.activeCount} 项后台任务`:loading?'读取地图库':error?'资料需检查':'任务中心'}</button>
+   <div className="workbench-window-controls" aria-label="窗口控制">
+    <button type="button" aria-label="最小化窗口" title="最小化" onClick={()=>void window.desktopApi.windowControls.minimize()}><Minus size={16}/></button>
+    <button type="button" aria-label="最大化或还原窗口" title="最大化或还原" onClick={()=>void window.desktopApi.windowControls.toggleMaximize()}><Maximize2 size={14}/></button>
+    <button type="button" className="workbench-window-close" aria-label="关闭窗口" title="关闭" onClick={()=>void window.desktopApi.windowControls.close()}><X size={17}/></button>
+   </div>
+  </header>
+  <aside className="workbench-sidebar">
+   <nav id="app-primary-nav" className="workbench-nav" aria-label="主导航">{groups.map(group=><section className="workbench-nav-group" key={group.label}><h2>{group.label}</h2>{group.routes.map(id=>{const route=appRoutes.find(route=>route.id===id)!;const Icon=route.icon;return <button type="button" className="workbench-nav-link" key={id} data-route={id} aria-label={route.label} aria-current={activeRoute===id?'page':undefined} title={route.label} onClick={()=>onNavigate(id)}><Icon size={18}/><span>{route.label}</span>{activeRoute===id&&<i aria-hidden="true"/>}</button>;})}</section>)}</nav>
+   <div className="workbench-local"><Database size={14}/><span>本地地图资料</span><i aria-hidden="true"/></div>
+  </aside>
+  <div className="workbench-workspace">
+   {theme==='technology'&&<svg className="workbench-orbits" viewBox="0 0 600 600" fill="none" aria-hidden="true"><g className="workbench-orbit-lines"><circle cx="300" cy="300" r="220"/><circle cx="300" cy="300" r="192" strokeDasharray="2 18"/><path d="M80 300h85M435 300h85M300 80v85M300 435v85"/><ellipse cx="300" cy="300" rx="270" ry="104" transform="rotate(-32 300 300)"/></g></svg>}
+   <main className="workbench-content" ref={content}>{children}</main>
+   <WorkbenchTaskTray tasks={tasks.tasks} error={tasks.error} onNavigate={onNavigate} onCancel={task=>void tasks.cancel(task)} onDismiss={tasks.dismiss}/>
+  </div>
+  <InterfaceLayer/>
+ </div>;
 }

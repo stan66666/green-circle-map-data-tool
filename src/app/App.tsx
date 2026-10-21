@@ -29,8 +29,9 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.activeRoute = activeRoute;
     document.documentElement.dataset.motion = motionPreference;
-  }, [motionPreference, theme]);
+  }, [activeRoute, motionPreference, theme]);
 
   useEffect(() => {
     const screenshotRoute = screenshotRouteFromLocation(

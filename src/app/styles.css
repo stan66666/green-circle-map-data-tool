@@ -16,3 +16,6 @@
 
 @import './styles/theme-art-direction.css';
 @import './styles/theme-final-art-finish.css';
+
+@import './styles/workbench-shell.css';
+@import './styles/technology-workbench.css';

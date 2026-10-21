@@ -1,3 +1,4 @@
+import {captureFieldRead} from '@/shared/capture-rule-coverage.js';
 import type {
   MonsterComparisonReport,
   MonsterDataScope,
@@ -25,12 +26,19 @@ interface ComparableAbility {
   abilityId: string;
   name: string;
   detail: string;
+  levelCount: string;
+  cooldown: string;
+  range: string;
+  area: string;
+  duration: string;
 }
 
 interface ComparableCaptureSkill {
   abilityId: string;
   name: string;
   roleDetails: Map<string, {
+    captureAbilityId: string;
+    declaredFraction: string;
     chanceText: string;
     effectText: string;
     distinctSkillChanceText: string;
@@ -39,6 +47,7 @@ interface ComparableCaptureSkill {
 
 interface ComparableMonster {
   internalId: string;
+  nativeUnitId: string | null;
   name: string;
   modelPath: string;
   sameNameCount: number;
@@ -55,6 +64,25 @@ interface ComparableMonster {
   conditionalCaptureSkills: Map<string, ComparableCaptureSkill>;
   internalVariants: Map<string, ComparableMonster>;
   dataScopes: Set<MonsterDataScope>;
+}
+
+// Producer associations stay local to the exact row until source validation.
+// The ungated player report keeps its existing serialization contract.
+const sourceFieldIdentities=new WeakMap<MonsterFieldChange,NonNullable<MonsterFieldChange['identity']>>();
+export function monsterSourceFieldIdentity(change:MonsterFieldChange){return sourceFieldIdentities.get(change)??null;}
+const ordinaryUnitSources=new WeakMap<PlayerMonsterComparison,string>();
+export function nativeAbilityListCandidate(monster:PlayerMonsterComparison,oldValue:string,newValue:string):MonsterFieldChange|null {
+ const entityId=ordinaryUnitSources.get(monster);if(!entityId)return null;const change:MonsterFieldChange={field:'原始技能名单配置',oldValue,newValue,kind:'modified'};sourceFieldIdentities.set(change,Object.freeze({entityId,fieldId:'unit.ability_list'}));return change;
+}
+export function monsterOrdinaryUnitSource(monster:PlayerMonsterComparison){return ordinaryUnitSources.get(monster)??null;}
+type CaptureSourceAssociation={entityId:string;abilityId:string;captureAbilityId:string;oldProjection:string;newProjection:string};
+const captureSourceAssociations=new WeakMap<PlayerMonsterComparison,{entityId:string;associations:readonly CaptureSourceAssociation[]}>();
+export function monsterCaptureUnitSource(monster:PlayerMonsterComparison){return captureSourceAssociations.get(monster)?.entityId??null;}
+export function nativeCaptureConditionCandidate(monster:PlayerMonsterComparison,captureAbilityId:string,abilityId:string):MonsterFieldChange|null {
+ const entityId=monsterCaptureUnitSource(monster);if(!entityId)return null;const change:MonsterFieldChange={field:'额外技能随机判定配置',oldValue:'原图声明待核对',newValue:'原图声明待核对',kind:'modified'};sourceFieldIdentities.set(change,Object.freeze({entityId,fieldId:`unit.capture:${captureAbilityId}:${abilityId}:random_condition`}));return change;
+}
+export function monsterCaptureSourceCandidates(monster:PlayerMonsterComparison):MonsterFieldChange[] {
+ return (captureSourceAssociations.get(monster)?.associations??[]).map(source=>{const change:MonsterFieldChange={field:'额外技能随机判定配置',oldValue:source.oldProjection,newValue:source.newProjection,kind:'modified'};sourceFieldIdentities.set(change,Object.freeze({entityId:source.entityId,fieldId:`unit.capture:${source.captureAbilityId}:${source.abilityId}:random_condition`}));return change;});
 }
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -119,6 +147,11 @@ function abilities(value: unknown, includeScript = false): Map<string, Comparabl
       abilityId,
       name: stringValue(item.name) || '技能名称未找到',
       detail: abilityDetail(item, includeScript),
+      levelCount: positiveInteger(item.levelCount)?.toString()??'',
+      cooldown: stringValue(item.cooldownText),
+      range: stringValue(item.rangeText),
+      area: stringValue(item.areaText),
+      duration: stringValue(item.durationText),
     });
   }
   return result;
@@ -229,6 +262,7 @@ function addMonster(
 
   const candidate: ComparableMonster = {
     internalId,
+    nativeUnitId: /^[\x20-\x7e]{4}$/u.test(internalId)&&(!stringValue(item.unitId)||stringValue(item.unitId)===internalId)?internalId:null,
     name: stringValue(item.name) || '中文名称未找到',
     modelPath: stringValue(item.modelPath),
     sameNameCount: 1,
@@ -258,6 +292,7 @@ function addMonster(
   if (signature(existing) !== signature(candidate)) {
     throw new Error(`同一怪物身份“${candidate.name}”存在互相冲突的数值`);
   }
+  if(existing.nativeUnitId!==candidate.nativeUnitId)existing.nativeUnitId=null;
   if (existing.dataScopes.has(scope)) {
     const previousIds = [...existing.scopedAbilities.keys()].filter(key => key.startsWith(`${scope}:`)).sort();
     const currentIds = [...candidate.scopedAbilities.keys()].sort();
@@ -272,7 +307,7 @@ function addMonster(
   existing.dataScopes.add(scope);
   for (const [key, ability] of candidate.scopedAbilities) {
     const previous = existing.scopedAbilities.get(key);
-    if (previous && previous.detail !== ability.detail) {
+    if (previous && (previous.detail !== ability.detail || previous.levelCount !== ability.levelCount || previous.cooldown !== ability.cooldown)) {
       throw new Error(`同一场景的技能“${ability.name}”存在互相冲突的数值`);
     }
     existing.scopedAbilities.set(key, ability);
@@ -303,11 +338,14 @@ function addConditionalCaptureSkills(
       const chance = record(item.chance);
       const existing = monster.conditionalCaptureSkills.get(abilityId);
       const detail = {
+        captureAbilityId: stringValue(rule.abilityId),
+        declaredFraction: chance?.numerator===1&&Number.isSafeInteger(chance.denominator)&&Number(chance.denominator)>0?'1/'+chance.denominator:'',
         chanceText: stringValue(chance?.displayText) || '额外技能概率需要核对',
         effectText: stringValue(item.effectText),
         distinctSkillChanceText: stringValue(item.distinctSkillChanceText),
       };
       if (existing) {
+        const previous=existing.roleDetails.get(roleLabel(role));if(previous&&JSON.stringify(previous)!==JSON.stringify(detail))throw new Error('Conflicting conditional capture details for the same unit, ability and role');
         existing.roleDetails.set(roleLabel(role), detail);
         continue;
       }
@@ -428,15 +466,18 @@ function addChange(
   oldValue: string,
   newValue: string,
   kind?: MonsterFieldChange['kind'],
+  identity?: MonsterFieldChange['identity'],
 ): void {
   if (oldValue === newValue) return;
-  changes.push({
+  const change:MonsterFieldChange={
     field,
     oldValue: displayed(oldValue),
     newValue: displayed(newValue),
     ...(kind ? { kind } : {}),
     ...(assessDataChange(oldValue, newValue) === 'confirmed_change' ? {} : { assessment: assessDataChange(oldValue, newValue) }),
-  });
+  };
+  if(identity)sourceFieldIdentities.set(change,Object.freeze({...identity}));
+  changes.push(change);
 }
 
 const attackNumbers: Record<number, string> = {
@@ -600,12 +641,13 @@ function compareMonster(
   current: ComparableMonster,
 ): Omit<PlayerMonsterComparison, 'key'> {
   const changes: MonsterFieldChange[] = [];
+  const attribute=(label:string,before:string,after:string,fieldId:string)=>addChange(changes,label,before,after,undefined,baseline.nativeUnitId&&baseline.nativeUnitId===current.nativeUnitId?{entityId:baseline.nativeUnitId,fieldId}:undefined);
   addChange(changes, '名称', baseline.name, current.name);
-  addChange(changes, '等级', baseline.level, current.level);
-  addChange(changes, '移动速度', baseline.moveSpeed, current.moveSpeed);
-  addChange(changes, '生命', baseline.health, current.health);
-  addChange(changes, '护甲类型', baseline.armorType, current.armorType);
-  addChange(changes, '护甲值', baseline.armorValue, current.armorValue);
+  attribute('等级', baseline.level, current.level,'unit.level');
+  attribute('移动速度', baseline.moveSpeed, current.moveSpeed,'unit.movement');
+  attribute('生命', baseline.health, current.health,'unit.life');
+  attribute('护甲类型', baseline.armorType, current.armorType,'unit.armor_type');
+  attribute('护甲值', baseline.armorValue, current.armorValue,'unit.armor');
   addChange(
     changes,
     '收录位置',
@@ -618,16 +660,18 @@ function compareMonster(
     ...current.attacks.keys(),
   ])].sort((left, right) => left - right);
   for (const slot of slots) {
-    addChange(
-      changes,
+    attribute(
       `攻击方式${attackNumbers[slot] ?? slot}攻击力`,
       baseline.attacks.get(slot)?.damage ?? '',
       current.attacks.get(slot)?.damage ?? '',
+      `unit.weapon:${slot}:damage`,
     );
     const labels: Record<string, string> = { interval: '攻击间隔', attackType: '攻击类型', range: '攻击范围', targetText: '攻击目标', weaponType: '武器类型', enabledState: '启用状态' };
+    const fields:Record<string,string>={interval:'attack_interval',attackType:'attack_type',range:'attack_range',weaponType:'weapon_type'};
     for (const [key, label] of Object.entries(labels)) {
-      addChange(changes, `攻击方式${attackNumbers[slot] ?? slot} · ${label}`,
-        baseline.attacks.get(slot)?.fields[key] ?? '', current.attacks.get(slot)?.fields[key] ?? '');
+      const before=baseline.attacks.get(slot)?.fields[key]??'',after=current.attacks.get(slot)?.fields[key]??'';
+      if(fields[key]&&(slot===1||slot===2))attribute(`攻击方式${attackNumbers[slot]} · ${label}`,before,after,`unit.weapon:${slot}:${fields[key]}`);
+      else addChange(changes,`攻击方式${attackNumbers[slot]??slot} · ${label}`,before,after);
     }
   }
   compareAppearances(changes, baseline, current);
@@ -636,6 +680,11 @@ function compareMonster(
     addChange(changes, `${after?.name || before?.name}`,
       before?.detail || '未携带该技能', after?.detail || '未携带该技能',
       before ? (after ? 'modified' : 'removed') : 'added');
+    if(before&&after&&key.startsWith('波次怪物:')&&before.abilityId===after.abilityId&&/^[\x20-\x7e]{4}$/u.test(after.abilityId)){
+      attribute(`${after.name} · 技能等级数`,before.levelCount,after.levelCount,`unit.ability:${after.abilityId}:levels`);
+      attribute(`${after.name} · 冷却配置`,before.cooldown,after.cooldown,`unit.ability:${after.abilityId}:cooldown`);
+      for(const [field,label] of [['range','施法距离配置'],['area','作用范围配置'],['duration','持续时间配置']] as const)attribute(`${after.name} · ${label}`,before[field],after[field],`unit.ability:${after.abilityId}:${field}`);
+    }
   }
   compareConditionalCaptureSkills(changes, baseline, current);
   addChange(
@@ -686,11 +735,20 @@ export function buildMonsterComparisonReport(
     const newMonster = current.get(internalId);
     if (!oldMonster) return { key: `monster-${identityIndex + 1}`, ...oneSidedMonster(newMonster!, 'added') };
     if (!newMonster) return { key: `monster-${identityIndex + 1}`, ...oneSidedMonster(oldMonster, 'removed') };
-    return { key: `monster-${identityIndex + 1}`, ...compareMonster(oldMonster, newMonster) };
+    const row={ key: `monster-${identityIndex + 1}`, ...compareMonster(oldMonster, newMonster) };
+    if(oldMonster.nativeUnitId&&oldMonster.nativeUnitId===newMonster.nativeUnitId){
+     const captures=new Map<string,CaptureSourceAssociation>();
+     for(const [abilityId,beforeSkill]of oldMonster.conditionalCaptureSkills){const afterSkill=newMonster.conditionalCaptureSkills.get(abilityId);if(!afterSkill)continue;for(const [role,before]of beforeSkill.roleDetails){const after=afterSkill.roleDetails.get(role),captureAbilityId=before.captureAbilityId;if(!after||after.captureAbilityId!==captureAbilityId||!/^[\x20-\x7e]{4}$/u.test(captureAbilityId)||!/^[\x20-\x7e]{4}$/u.test(abilityId))continue;const key=captureAbilityId+':'+abilityId,existing=captures.get(key);captures.set(key,Object.freeze({entityId:oldMonster.nativeUnitId,abilityId,captureAbilityId,oldProjection:existing&&existing.oldProjection!==before.declaredFraction?'冲突投影':before.declaredFraction,newProjection:existing&&existing.newProjection!==after.declaredFraction?'冲突投影':after.declaredFraction}));}}
+     captureSourceAssociations.set(row,{entityId:oldMonster.nativeUnitId,associations:Object.freeze([...captures.values()])});
+    }
+    if(oldMonster.nativeUnitId&&oldMonster.nativeUnitId===newMonster.nativeUnitId&&oldMonster.dataScopes.has('波次怪物')&&newMonster.dataScopes.has('波次怪物'))ordinaryUnitSources.set(row,oldMonster.nativeUnitId);
+    return row;
   });
   for (const [role, label] of [['beastmaster', '兽王宝宝'], ['fumo', '伏魔宝宝']] as const) {
     const rules = [baselineRepository, currentRepository].map(repository => record(record(record(repository)?.captureRules)?.[role]));
+    if(!rules.some(Boolean))continue;
     const additionalRollText = (rule: Record<string, unknown> | null): string => {
+      if(!captureFieldRead(rule,'additionalRandomSkillRolls'))return '额外随机技能判定未完整读取，待核实';
       if (!Array.isArray(rule?.additionalRandomSkillRolls) || rule.additionalRandomSkillRolls.length === 0) {
         return '没有额外随机技能判定';
       }
@@ -723,6 +781,15 @@ export function buildMonsterComparisonReport(
       return result;
     });
     const changes: MonsterFieldChange[] = [];
+    for(const field of ['randomSkillPool','additionalRandomSkillRolls'] as const){
+      const read=rules.map(rule=>captureFieldRead(rule,field));
+      if(!read.every(Boolean))changes.push({field:field==='randomSkillPool'?'随机技能池读取状态':'额外判定读取状态',oldValue:read[0]?'已完整读取':'未完整读取，内容未知',newValue:read[1]?'已完整读取':'未完整读取，内容未知',kind:'modified',assessment:'needs_review',note:'读取缺口不等于空名单、概率为0或技能删除；需补齐双方来源。'});
+    }
+    const declarations=rules.map(rule=>Array.isArray(rule?.randomDeclarations)?rule.randomDeclarations.map(raw=>{const d=record(raw);return {expression:stringValue(d?.expression),text:d?.kind==='dynamic_bound'?'按等级等条件确定抽样边界':`抽样${d?.drawCount??'未知'}次，声明结果范围${d?.lower??'未知'}至${d?.upper??'未知'}`};}):null);
+    if(JSON.stringify(declarations[0]?.map(d=>d.expression))!==JSON.stringify(declarations[1]?.map(d=>d.expression))){
+      const text=declarations.map(rows=>rows?rows.map((d,i)=>`第${i+1}项：${d.text}`).join('；'):'随机声明未读取');
+      changes.push({field:'随机判定声明',oldValue:text[0],newValue:text[1]+(text[0]===text[1]?'（原始声明结构不同）':''),kind:'modified',assessment:'needs_review',note:'原始表达式及调用顺序保留在来源证据中；静态权重相同不能证明游戏随机序列或运行结果等价。'});
+    }
     addChange(
       changes,
       '双技能额外判定',
@@ -732,8 +799,9 @@ export function buildMonsterComparisonReport(
     );
     for (const id of new Set([...pools[0].keys(), ...pools[1].keys()])) {
       const before = pools[0].get(id), after = pools[1].get(id);
+      const read=rules.map(rule=>captureFieldRead(rule,'randomSkillPool'));
       addChange(changes, `随机技能 · ${after?.name || before?.name}`,
-        before?.detail || '未收录', after?.detail || '未收录', before ? (after ? 'modified' : 'removed') : 'added');
+        before?.detail || (read[0]?'已读取池中未列出':'未完整读取，内容未知'), after?.detail || (read[1]?'已读取池中未列出':'未完整读取，内容未知'), 'modified');
     }
     if (changes.length) compared.push({ key: `monster-rule-${role}`, monsterName: `${label}随机技能池`, appearsInWaves: [], dataScopes: [label], status: 'modified', changes });
   }

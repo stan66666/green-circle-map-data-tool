@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import type { MapArtifactManifest } from '@/modules/comparison/types/map-artifact.js';
 import { MapRepository } from '../../repository/map-repository.js';
 import type { MapRecord } from '../../types/map.js';
+import {historicalDatabasePath} from '../../../../test/historical-inputs.js';
 import {
   detectIdentityReplacementAnomalies,
   readArtifactIdentityInventory,
@@ -24,7 +25,7 @@ async function readManifest(map: MapRecord): Promise<MapArtifactManifest | null>
 describe('已发布地图身份清单反向回归', () => {
   it('现有版本之间没有被误判为整体身份替换', async () => {
     const database = new DatabaseSync(
-      path.resolve('app_data', 'database', 'green-circle.db'),
+      historicalDatabasePath(),
       { readOnly: true, timeout: 5_000 },
     );
     try {

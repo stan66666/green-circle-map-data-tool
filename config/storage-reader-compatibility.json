@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "beforeParserBuildSha256": "b40b8002a6ff85e205c1995927d4c9675f4493e0b72d696410dfca23fce267e7",
+  "afterParserBuildSha256": "c0f4e09a034b027ae5a159eded24cc5b628d9876482c9d8a2b119cf0a49e76f0",
+  "scope": "Exact storage reader transition only; extraction, defaults, decisions, schema and source remain guarded. Old identities retained.",
+  "evidenceArchiveSha256": "47ce250d221c85fdcf83460e88eaa6727f6ccb19e3255b4a16d0898b6b95af60",
+  "files": {
+    "tools/build_coverage_facts.py": {
+      "before": "258ddeed6978f4462800e77b63f581e70ab52e4ed59289b4a09f79a7802f110c",
+      "after": "2128e64806f3fc86dfec9a90916a023c1639186fd15982ea442a9d6c235589c2"
+    },
+    "tools/build_mechanic_facts.py": {
+      "before": "9ed580c13c35475ebdb26817d430583a268281ab41b2714a24f1bb0efe7ab6b7",
+      "after": "1517dbec77458616e558c1b2a9418dd1093689eee84ad754253e3c5c0d5e7ad4"
+    },
+    "tools/coverage_ledger.py": {
+      "before": "b2112069b86fdfa026ee4a5f075b942fe59ee72cda310c39a4929abdd864d4e0",
+      "after": "b73f504ef305c0e1b12b59129cdb6400f3022b18e5ed2e845c68e903f4af5fb8"
+    },
+    "tools/coverage_storage.py": {
+      "before": null,
+      "after": "f0352976d9ffc63d995685e12820152c439788a0fe5a39efa311e5cb440bc824"
+    }
+  }
+}

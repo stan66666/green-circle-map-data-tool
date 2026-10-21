@@ -56,6 +56,16 @@ function repository(
 }
 
 describe('怪物数值对比', () => {
+  it.each([false,true])('keeps lost capture coverage pending instead of a removed or zero-probability pool: %s',reverse=>{
+    const known={randomSkillPool:[{name:'已定位技能',chanceText:'1/18'}],additionalRandomSkillRolls:[],extractionCoverage:{randomSkillPool:{status:'read'},additionalRandomSkillRolls:{status:'read'}}};
+    const unread={randomSkillPool:[],additionalRandomSkillRolls:[],extractionCoverage:{randomSkillPool:{status:'unread'},additionalRandomSkillRolls:{status:'unread'}}};
+    const pair=[repository([],[],[],{beastmaster:known}),repository([],[],[],{beastmaster:unread})];
+    const changes=buildMonsterComparisonReport(pair[reverse?1:0],pair[reverse?0:1]).monsters.flatMap(m=>m.changes);
+    expect(changes.some(c=>c.assessment==='needs_review'&&c.field==='随机技能池读取状态')).toBe(true);
+    expect(changes.every(c=>c.kind!=='removed'&&c.kind!=='added')).toBe(true);
+    expect(JSON.stringify(changes)).not.toContain('0%');
+    expect(changes.find(c=>c.field==='双技能额外判定')?.[reverse?'oldValue':'newValue']).toContain('未完整读取');
+  });
   it('同一技能的本体效果和冷却按场景独立比较，不覆盖另一种宝宝', () => {
     const unit = (damage: number, cooldown: number) => monster('u001', '同名怪物', {
       retainedAbilities: [{abilityId:'A001',name:'同名技能',actualEffectText:`伤害${damage}`,cooldownText:`${cooldown}秒`}],
@@ -92,7 +102,7 @@ describe('怪物数值对比', () => {
     const report = buildMonsterComparisonReport(repository([], [], [], pool('等级 × 10')), repository([], [], [], pool('等级 × 20')));
     expect(report.summary).toMatchObject({ baselineTotal: 0, currentTotal: 0, modified: 0, ruleModified: 1 });
     expect(report.monsters[0]).toMatchObject({ monsterName: '兽王宝宝随机技能池', status: 'modified' });
-    expect(report.monsters[0].changes[0].newValue).toContain('等级 × 20');
+    expect(report.monsters[0].changes.find(c=>c.field==='随机技能 · 测试技能')?.newValue).toContain('等级 × 20');
   });
   it('报告生命、护甲、移动速度和各攻击方式的参数变化', () => {
     const baseline = repository([monster('n001', '测试怪物')]);
@@ -297,7 +307,7 @@ describe('怪物数值对比', () => {
       fumo: { conditionalBonusSkills: [{ ...bonus, role: 'fumo' }] },
     });
 
-    const sword = buildMonsterComparisonReport(baseline, current).monsters[0]!;
+    const sword = buildMonsterComparisonReport(baseline, current).monsters.find(m=>m.monsterName==='剑士')!;
 
     expect(sword.monsterName).toBe('剑士');
     expect(sword.changes).toEqual(expect.arrayContaining([
@@ -324,7 +334,7 @@ describe('怪物数值对比', () => {
     expect(captureChange?.newValue.match(/驯化成功后额外获得雷霆一击/u)).toHaveLength(1);
     expect(JSON.stringify(sword.changes)).not.toContain('10-12 / 100-120');
 
-    const reverseSword = buildMonsterComparisonReport(current, baseline).monsters[0]!;
+    const reverseSword = buildMonsterComparisonReport(current, baseline).monsters.find(m=>m.monsterName==='剑士')!;
     for (const field of ['波次怪物 · 雷霆一击', '驯化额外技能 · 雷霆一击']) {
       const forward = sword.changes.find((change) => change.field === field)!;
       const reverse = reverseSword.changes.find((change) => change.field === field)!;

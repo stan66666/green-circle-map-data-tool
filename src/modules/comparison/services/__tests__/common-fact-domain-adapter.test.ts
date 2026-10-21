@@ -296,6 +296,58 @@ describe('公共事实领域适配层', () => {
     expect(report.summary).toMatchObject({ translated: 1, alreadyDisplayed: 1, supplemental: 0 });
   });
 
+  it.each(['forward', 'reverse'] as const)('缺一侧来源的概率在%s主对比仍待核实，补充层不因知识增减单向重复', (direction) => {
+    const tower = entity('unit:h05R', '猛犸', 'unit', ['tower:hero']);
+    const skill = entity('skill:h05R:A0MA', '践踏', 'skill', ['tower_skill']);
+    const graph = document([tower, skill], [relation('relation:stomp', 'tower_has_skill', tower.id, skill.id)]);
+    const [oldValue, newValue] = direction === 'forward' ? ['未提取到', '5%'] : ['5%', '未提取到'];
+    const main = {
+      scope: '技能' as const, skillName: '践踏', field: '概率', oldValue, newValue,
+      kind: 'uncertain' as const, assessment: 'needs_review' as const, direction: 'unknown' as const,
+      note: '双方缺少可独立核验的来源账本。', identity: {entityId: 'h05R', skillId: 'A0MA', fieldId: 'probability'},
+    };
+    const unchanged = structuredClone(main);
+    const towerReport = emptyTowerReport();
+    towerReport.towers.push({towerName: '猛犸', category: '英雄塔', status: 'uncertain', changes: [main]});
+    const report = buildCommonFactDomainCoverage({
+      baseline: graph, current: graph,
+      commonReport: commonReport([valueChange({
+        subjectId: skill.id, fieldPath: 'skill.actual.probability', oldValue: oldValue.replace('未提取到', '未找到'),
+        newValue: newValue.replace('未提取到', '未找到'), certainty: 'uncertain',
+        baselineStatus: direction === 'forward' ? 'unresolved' : 'confirmed',
+        currentStatus: direction === 'forward' ? 'confirmed' : 'unresolved',
+      })]),
+      sourceValidation: {confirmed: 0, pending: 1, blockedCandidates: 0, parserCorrections: 0, corrections: []},
+      towerReport, classifiedTowerReport: emptyClassifiedReport(), monsterReport: emptyMonsterReport(),
+    });
+    expect(report.summary).toMatchObject({translated: 1, alreadyDisplayed: 1, supplemental: 0});
+    expect(report.groups).toEqual([]);
+    expect(main).toEqual(unchanged);
+    expect(main.assessment).toBe('needs_review');
+  });
+
+  it.each(['other-skill', 'other-entity', 'other-value', 'scoped-form'] as const)('知识补充不能被%s的主行吞掉', (mode) => {
+    const tower = entity('unit:h05R', '猛犸', 'unit', ['tower:hero']);
+    const skill = entity('skill:h05R:A0MA', '践踏', 'skill', ['tower_skill']);
+    const graph = document([tower, skill], [relation('relation:stomp', 'tower_has_skill', tower.id, skill.id)]);
+    const identity = {entityId: mode === 'other-entity' ? 'hXXX' : 'h05R',
+      skillId: mode === 'other-skill' ? 'A0XX' : 'A0MA', fieldId: 'probability',
+      ...(mode === 'scoped-form' ? {formId: 'alternate'} : {})};
+    const towerReport = emptyTowerReport();
+    towerReport.towers.push({towerName: '猛犸', category: '英雄塔', status: 'uncertain', changes: [{
+      scope: '技能', skillName: '践踏', field: '概率', oldValue: '未提取到',
+      newValue: mode === 'other-value' ? '50%' : '5%', kind: 'uncertain', assessment: 'needs_review',
+      direction: 'unknown', note: '来源待核实。', identity,
+    }]});
+    const report = buildCommonFactDomainCoverage({baseline: graph, current: graph,
+      commonReport: commonReport([valueChange({subjectId: skill.id, fieldPath: 'skill.actual.probability',
+        oldValue: '未找到', newValue: '5%', certainty: 'uncertain', baselineStatus: 'unresolved', currentStatus: 'confirmed'})]),
+      sourceValidation: {confirmed: 0, pending: 1, blockedCandidates: 0, parserCorrections: 0, corrections: []},
+      towerReport, classifiedTowerReport: emptyClassifiedReport(), monsterReport: emptyMonsterReport()});
+    expect(report.summary).toMatchObject({translated: 1, supplemental: 1});
+    expect(report.groups[0].changes[0].assessment).toBe('data_supplement');
+  });
+
   it('保留怪物页未覆盖的出现概率变化', () => {
     const wave = entity('wave:9', '第9波', 'wave', ['wave']);
     const captain = entity('unit:captain', '船长', 'unit', ['monster']);

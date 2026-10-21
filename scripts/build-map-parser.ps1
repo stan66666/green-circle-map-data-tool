@@ -37,12 +37,15 @@ try {
     if ($runtimeModules.Count -eq 0) { throw "No runtime parser modules were discovered" }
     $runtimeToolNames = @(
         $runtimeModules
+        "random_integer_expression"
+        "runtime_contract_recipe"
         "analyze_w3x"
         "extract_tower_profiles"
         "skill_mechanisms"
         "skill_source_decisions"
         "snapshot_identity"
         "coverage_ledger"
+        "coverage_storage"
         "build_source_inventory"
         "build_coverage_evidence"
         "build_coverage_facts"
@@ -52,6 +55,7 @@ try {
         "mammoth_damage_text"
         "reviewed_combat_rules"
         "verified_tower_damage_text"
+        "bounded_combat_review"
     ) | Sort-Object -Unique
     foreach ($runtimeToolName in $runtimeToolNames) {
         $runtimeToolPath = Join-Path $toolsRoot "$runtimeToolName.py"
@@ -76,6 +80,7 @@ try {
     Copy-Item -LiteralPath (Join-Path $toolsRoot "data/mammoth-damage-blocks.json") -Destination (Join-Path $runtimeToolsRoot "data")
     Copy-Item -LiteralPath (Join-Path $toolsRoot "data/reviewed-combat-rules.json") -Destination (Join-Path $runtimeToolsRoot "data")
     Copy-Item -LiteralPath (Join-Path $toolsRoot "data/comparison-proof-policy.json") -Destination (Join-Path $runtimeToolsRoot "data")
+    Copy-Item -LiteralPath (Join-Path $toolsRoot "data/bounded-combat-reviews.json") -Destination (Join-Path $runtimeToolsRoot "data")
     & python (Join-Path $toolsRoot "snapshot_identity.py") (Join-Path $runtimeToolsRoot "data/snapshot-rule-identity.json")
     if ($LASTEXITCODE -ne 0) { throw "Snapshot rule identity could not be frozen" }
     $pyInstallerArguments = @(
@@ -99,6 +104,7 @@ try {
     $sourceFiles["data/monster-display-rules.json"] = (Get-FileHash -LiteralPath (Join-Path $toolsRoot "data/monster-display-rules.json") -Algorithm SHA256).Hash.ToLowerInvariant()
     $sourceFiles["data/mammoth-damage-blocks.json"] = (Get-FileHash -LiteralPath (Join-Path $toolsRoot "data/mammoth-damage-blocks.json") -Algorithm SHA256).Hash.ToLowerInvariant()
     $sourceFiles["data/reviewed-combat-rules.json"] = (Get-FileHash -LiteralPath (Join-Path $toolsRoot "data/reviewed-combat-rules.json") -Algorithm SHA256).Hash.ToLowerInvariant()
+    $sourceFiles["data/bounded-combat-reviews.json"] = (Get-FileHash -LiteralPath (Join-Path $toolsRoot "data/bounded-combat-reviews.json") -Algorithm SHA256).Hash.ToLowerInvariant()
     foreach ($runtimeToolName in $runtimeToolNames) {
         $runtimeToolPath = Join-Path $toolsRoot "$runtimeToolName.py"
         $sourceFiles["$runtimeToolName.py"] = (Get-FileHash -LiteralPath $runtimeToolPath -Algorithm SHA256).Hash.ToLowerInvariant()

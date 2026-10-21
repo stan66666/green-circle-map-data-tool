@@ -19,6 +19,8 @@ export interface CommonFactSourceArtifact {
 }
 
 export interface CommonFactSource {
+  originalMapSha256?: string;
+  locator?: Record<string, unknown>;
   id: string;
   sourceType: string;
   sourceFile: string;
@@ -55,6 +57,7 @@ export interface ScriptOperandProof {
   rule?: string;
 }
 export interface CommonFactRecord {
+  reconstructionOrigin?: import('./reconstruction.js').ReconstructionOrigin;
   reviewedExecution?: { mapSha256: string; sourceIds: string[] };
   semanticProof?: { ruleVersion: string; sourceSha256: string; evidenceId: string | null; scriptHash: string | null; operands: Record<string, ScriptOperandProof> };
   knowledgeState?: 'known' | 'empty' | 'unknown' | 'not_applicable';
@@ -97,11 +100,13 @@ export interface CommonFactCoverage {
 }
 
 export interface CommonFactLayerDocument {
+  reconstructionNodeMappings?: import('./reconstruction.js').ReconstructionMappingEntry[];
   schemaVersion: 1;
   identityVersion: 1;
   builderVersion: string;
   mapSha256: string;
-  generatedFrom: 'normalized_runtime_artifacts';
+  generatedFrom: 'normalized_runtime_artifacts' | 'tower_reconstruction';
+  reconstructionSnapshot?: {snapshotId:string; originalMapSha256:string; adapterRevision:string; inputManifestSha256:string};
   sourceArtifacts: CommonFactSourceArtifact[];
   sources: CommonFactSource[];
   entities: CommonFactEntity[];

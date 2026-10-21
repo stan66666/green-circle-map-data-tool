@@ -1,6 +1,20 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { copyFile, mkdir, readFile, rename, writeFile, open, stat, readdir, lstat, appendFile } from 'node:fs/promises';
+import { copyFile, mkdir, rename, writeFile, open, readdir, appendFile } from 'node:fs/promises';
+import {readFile,stat,lstat} from './coverage-storage.js';
 import path from 'node:path';
+import {constants,createReadStream} from 'node:fs';
+
+/** Retain the exact root bytes named by parser evidence across transactional publication. */
+export async function retainRootSource(source:string,mapDirectory:string,expectedSha:string){
+  if(!/^[a-f0-9]{64}$/u.test(expectedSha))throw new Error('root_source_hash_invalid');
+  const sha=async(file:string)=>{if((await lstat(file)).isSymbolicLink())throw new Error('root_source_reparse_point');const hash=createHash('sha256');for await(const chunk of createReadStream(path.toNamespacedPath(file)))hash.update(chunk);return hash.digest('hex');};
+  if(await sha(source)!==expectedSha)throw new Error('root_source_hash_mismatch');
+  const target=path.join(mapDirectory,'source',expectedSha+'.w3x');
+  await mkdir(path.toNamespacedPath(path.dirname(target)),{recursive:true});
+  try{await copyFile(path.toNamespacedPath(source),path.toNamespacedPath(target),constants.COPYFILE_EXCL);}catch(error){if((error as NodeJS.ErrnoException).code!=='EEXIST')throw error;}
+  if(await sha(target)!==expectedSha)throw new Error('root_source_recovery_hash_mismatch');
+  return target;
+}
 
 const digest = (data: Buffer | string) => createHash('sha256').update(data).digest('hex');
 export async function validateCoverageRun(mapDirectory: string, run: string) {
@@ -131,6 +145,7 @@ export async function registrationRolledBack(mapsRoot: string, mapId: string) {
 
 /** Minimal cross-language A1 run, committed before starting the child process. */
 export async function ensureRootReceipt(mapDirectory: string, source: string, expectedSha: string) {
+  await retainRootSource(source,mapDirectory,expectedSha);
   const root = path.join(mapDirectory, 'artifacts', 'coverage');
   try {
     const pointer = JSON.parse(await readFile(path.join(root, 'manifest.json'), 'utf8'));

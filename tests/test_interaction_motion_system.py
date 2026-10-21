@@ -81,7 +81,9 @@ class InteractionMotionSystemTests(unittest.TestCase):
         ):
             self.assertIn(selector, content)
         shell = (ROOT / "src/shared/components/AppShell.tsx").read_text(encoding="utf-8")
-        self.assertIn("data-motion={motionPreference}", shell)
+        binding = re.search(r"(?:const\s+|,)\s*(\w+)\s*=\s*useInterfaceSettingsStore\(state\s*=>\s*state\.motionPreference\)", shell)
+        self.assertIsNotNone(binding, 'The motion setting must come from the shared interface store')
+        self.assertRegex(shell, rf"data-motion\s*=\s*\{{\s*{re.escape(binding[1])}\s*\}}")
         accessibility = (STYLES_ROOT / "motion-accessibility.css").read_text(encoding="utf-8")
         self.assertIn("*::before", accessibility)
         self.assertIn("*::after", accessibility)

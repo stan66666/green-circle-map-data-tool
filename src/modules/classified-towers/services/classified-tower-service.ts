@@ -1,3 +1,5 @@
+import {readActiveReconstruction} from '../../maps/services/reconstruction-snapshot-store.js';
+import {projectReconstructionTower} from '../../maps/services/reconstruction-tower-reader.js';
 import { formatGameDataText } from '../../../shared/utils/game-data-text.js';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -650,6 +652,15 @@ export class ClassifiedTowerService {
   }
 
   async getMapData(mapId: string): Promise<ClassifiedTowerDataView> {
+    const map=this.requireMap(mapId),view=await this.getLegacyMapData(mapId),snapshot=await readActiveReconstruction(map.dataDirectory,map.fileHash,'tower');
+    if(snapshot)for(const category of view.categories)for(const tower of category.towers){if(tower.internalId){const reconstruction=projectReconstructionTower(snapshot,'classified',tower.internalId);if(reconstruction)tower.reconstruction={...reconstruction,sourceRuleCount:reconstruction.sourceRules.length,issueCount:reconstruction.issues.length,sourceRules:[],issues:[],relationships:null,supplementaryNodes:{},definitions:{},detailRequest:{mapId,towerId:tower.internalId}};}}
+    return view;
+  }
+  async getReconstruction(mapId:string,towerId:string){
+    const map=this.requireMap(mapId),snapshot=await readActiveReconstruction(map.dataDirectory,map.fileHash,'tower');
+    return snapshot?projectReconstructionTower(snapshot,'classified',towerId):null;
+  }
+  private async getLegacyMapData(mapId: string): Promise<ClassifiedTowerDataView> {
     const map = this.requireMap(mapId);
     const catalogPath = path.join(
       map.dataDirectory,

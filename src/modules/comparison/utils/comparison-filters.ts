@@ -3,6 +3,7 @@ import type { ChangeAssessment } from './change-assessment.js';
 
 export type ChangeFilter = 'all' | 'buff' | 'nerf' | 'structural' | 'content' | 'monsters' | 'pets' | 'review' | 'supplement';
 export interface FilterableChange {
+  sourceProof?: {scope:string};
   evidenceKind?: 'map_description' | 'source_data';
   assessment?: ChangeAssessment;
   field: string;
@@ -15,7 +16,7 @@ export interface FilterableChange {
 export function matchesChange(change: FilterableChange, scope: ChangeFilter): boolean {
   if (scope === 'supplement') return change.assessment === 'data_supplement';
   if (scope === 'review') return change.assessment ? change.assessment === 'needs_review' : change.kind === 'uncertain';
-  if (scope === 'all' && (change.evidenceKind === 'map_description' || change.kind === 'uncertain' || change.assessment && change.assessment !== 'confirmed_change')) return false;
+  if (scope === 'all' && (change.evidenceKind === 'map_description' && change.sourceProof?.scope !== 'map_text' || change.kind === 'uncertain' || change.assessment && change.assessment !== 'confirmed_change')) return false;
   if (change.assessment && change.assessment !== 'confirmed_change' && ['buff', 'nerf', 'structural', 'content'].includes(scope)) return false;
   if (scope === 'buff' || scope === 'nerf') return change.kind !== 'uncertain' && (change.direction === scope || change.direction === 'mixed');
   if (scope === 'structural') return change.kind === 'added' || change.kind === 'removed';

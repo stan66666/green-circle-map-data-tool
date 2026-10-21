@@ -13,22 +13,39 @@ const hash=async p=>createHash('sha256').update(await readFile(p)).digest('hex')
 const sourceHashes=await Promise.all(sources.map(hash));
 assert.notEqual(sourceHashes[0],sourceHashes[1],'two distinct maps');
 await mkdir(out,{recursive:true});
-const appData=path.join(out,`appdata-${Date.now()}`);
+const appData=process.env.GC_QA_APPDATA ? path.resolve(process.env.GC_QA_APPDATA) : path.join(out,`appdata-${Date.now()}`);
+assert(!process.env.GC_QA_APPDATA || appData.startsWith(path.resolve('docs/audits/data-stage-2026-10-11')+path.sep),'resumed QA data must stay inside this audit');
 const result={status:'FAIL',checks:[],errors:[],sourceHashes,parserStatuses:[],comparisons:[]};
 let app;
 try {
-  app=await launchPackagedApp(root,out,appData);
+  app=await launchPackagedApp(root,out,appData,process.env.GC_QA_EXE ? { executableName: process.env.GC_QA_EXE } : {});
   const page=app.page;
+  page.setDefaultTimeout(60000);
   page.on('pageerror',e=>result.errors.push(e.message));
-  await page.waitForFunction(()=>Boolean(window.desktopApi));
-  assert.equal((await page.evaluate(()=>window.desktopApi.maps.list())).length,0);
+  page.on('console',m=>{if(m.type()==='error')console.error('RENDERER',m.text());});
+  console.log(JSON.stringify({event:'isolated-window',url:page.url()}));
+  await page.waitForFunction(()=>Boolean(window.desktopApi),undefined,{timeout:60000});
+  const existing=await page.evaluate(()=>window.desktopApi.maps.list());
+  assert(existing.every(m=>sourceHashes.includes(m.fileHash)),'only the two expected source identities may be reused');
+  assert(process.env.GC_QA_APPDATA || existing.length===0,'fresh QA runtime must be empty');
   const maps=[];
-  for(const source of sources) {
+  for(const [index,source] of sources.entries()) {
+    let map=existing.find(m=>m.fileHash===sourceHashes[index]);
+    if(map) {
+      console.log(JSON.stringify({event:'reuse-confirmed-import',mapId:map.id,sha256:map.fileHash}));
+      const prior=await page.evaluate(()=>window.desktopApi.mapArtifacts.listStatuses());
+      assert(prior.ok,JSON.stringify(prior));
+      if(!['ready','needs_review'].includes(prior.data.find(s=>s.mapId===map.id)?.status)) {
+        const retried=await page.evaluate(id=>window.desktopApi.mapArtifacts.parse(id),map.id);
+        assert(retried.ok,JSON.stringify(retried));
+      }
+    } else {
     await app.evaluate(({dialog},file)=>{globalThis.__pickerOriginal=dialog.showOpenDialog;dialog.showOpenDialog=async()=>({canceled:false,filePaths:[file]});},source);
     const prepared=await page.evaluate(()=>window.desktopApi.maps.chooseAndPrepare());
     await app.evaluate(({dialog})=>{dialog.showOpenDialog=globalThis.__pickerOriginal;});
     assert(prepared && ['new-map','needs-choice'].includes(prepared.status),JSON.stringify(prepared));
-    const map=await page.evaluate(input=>window.desktopApi.maps.confirm(input),{pendingId:prepared.pendingId,mode:prepared.status==='needs-choice'?'new-version':'new-map',version:path.basename(source,'.w3x')});
+    map=await page.evaluate(input=>window.desktopApi.maps.confirm(input),{pendingId:prepared.pendingId,mode:prepared.status==='needs-choice'?'new-version':'new-map',version:path.basename(source,'.w3x')});
+    }
     maps.push(map);
     const end=Date.now()+20*60*1000;
     let parsed;
@@ -96,7 +113,7 @@ try {
   } finally { await writeFile(manifestFile,originalManifest); }
   result.checks.push('stale identity hidden from ready selection and rejected by real worker');
   await app.close(); app=null;
-  app=await launchPackagedApp(root,path.join(out,'restart'),appData);
+  app=await launchPackagedApp(root,path.join(out,'restart'),appData,process.env.GC_QA_EXE ? { executableName: process.env.GC_QA_EXE } : {});
   await app.page.waitForFunction(()=>Boolean(window.desktopApi));
   assert.deepEqual((await app.page.evaluate(()=>window.desktopApi.maps.list())).map(m=>m.id).sort(),maps.map(m=>m.id).sort());
   result.checks.push('restart preserves exactly the two user imports');

@@ -1,0 +1,11 @@
+.hidden-feature-invitation { display: block; margin: 24px 0 0; padding: 14px 0; border: 0; background: transparent; color: var(--polish-muted); font: inherit; cursor: pointer; }
+.hidden-feature-invitation:hover { color: var(--polish-text); }
+.hidden-feature-invitation:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
+.dialog-panel.hidden-feature-dialog { width: min(420px, calc(100vw - 40px)); padding: 28px; }
+.hidden-feature-dialog h2 { margin: 0 0 24px; }
+.hidden-feature-dialog label { display: block; margin-bottom: 10px; color: var(--polish-muted); }
+.hidden-feature-dialog input { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid var(--polish-line); border-radius: 8px; background: var(--polish-cell); color: var(--polish-text); font: inherit; }
+.hidden-feature-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.hidden-feature-actions button { padding: 9px 20px; border: 1px solid var(--polish-line); border-radius: 8px; background: var(--polish-cell); color: var(--polish-text); font: inherit; cursor: pointer; }
+.hidden-feature-actions button[type='submit'] { border-color: var(--accent); }
+.hidden-feature-error { color: var(--danger, #b43440); }

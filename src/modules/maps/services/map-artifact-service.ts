@@ -1,6 +1,6 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { currentSnapshotRules, snapshotIdentityMatches } from '@/modules/comparison/services/snapshot-identity.js';
+import { currentSnapshotRules, snapshotExtractionIdentityMatches } from '@/modules/comparison/services/snapshot-identity.js';
 
 import type {
   MapArtifactManifest,
@@ -25,11 +25,14 @@ interface MapArtifactServiceDependencies {
   profileSchemaVersion: number;
   log: (entry: unknown) => void;
   onArtifactReady?: (map: MapRecord) => Promise<void>;
+  additionalTaskStatus?:(mapId:string)=>import('../../../shared/types/task-status.js').ComparisonTaskStatus|undefined;
+  cancelAdditionalTask?:(mapId:string)=>boolean;
   validateReadyArtifact?: (map: MapRecord) => Promise<void>;
 }
 
 interface PersistedParseStatus {
   status: 'parsing' | 'failed';
+  failureScope?:'parser'|'post_parse_verification';
   message: string;
 }
 
@@ -170,7 +173,10 @@ function manifestMatches(
       manifest.mapSha256 === map.fileHash &&
       manifest.parserVersion === parserVersion &&
       manifest.profileSchemaVersion === profileSchemaVersion &&
-      snapshotIdentityMatches(manifest.snapshotIdentity, map.fileHash, {
+      // Stored facts retain their original full identity. Consumer-only adapter changes
+      // are revalidated by the current comparison reader, as in readReadyArtifact;
+      // every extraction input still has to match exactly.
+      snapshotExtractionIdentityMatches(manifest.snapshotIdentity, map.fileHash, {
         ...currentSnapshotRules(), parserVersion, parserConfigVersion: String(profileSchemaVersion),
       }) &&
       (manifest.status === 'ready' || manifest.status === 'needs_review'),
@@ -218,16 +224,51 @@ function backgroundParsingSummary(map: MapRecord): MapParseSummary {
 }
 
 export class MapArtifactService {
+  private disposed=false;
+  private progress=new Map<string,{started:number;ended?:number;phase:string;state:'running'|'completed'|'cancelled'|'failed'}>();
+  private cancelled=new Set<string>();
   private readonly inFlight = new Map<string, Promise<MapParseSummary>>();
+  private statusListInFlight?: Promise<MapParseSummary[]>;
 
   constructor(private readonly dependencies: MapArtifactServiceDependencies) {}
 
+  /** Called only after admission is closed; retain ownership through status writes,
+   * publication, worker termination, contract preparation and catalog synchronization. */
+  async waitForIdle(): Promise<void> {
+    while (this.inFlight.size || this.statusListInFlight) {
+      await Promise.allSettled([
+        ...this.inFlight.values(),
+        ...(this.statusListInFlight ? [this.statusListInFlight] : []),
+      ]);
+    }
+  }
+
+  /** Session task metadata only; never invokes artifact validation or reads facts. */
+  listTasks():import('../../../shared/workbench-api.js').MapTaskStatus[]{
+    const ids=[...this.progress.keys()].slice(-32),maps=this.dependencies.repository.getByIds(ids,'withArchived');
+    return ids.flatMap(mapId=>{const map=maps.get(mapId),progress=this.progress.get(mapId);return map&&progress?[{mapId,mapVersion:map.version,startedAt:progress.started,status:this.getTaskStatus(mapId)}]:[];});
+  }
+
+  cancel(mapId:string):boolean {this.requireMap(mapId);const runner=this.dependencies.runner.cancel?.(mapId)??false,additional=this.dependencies.cancelAdditionalTask?.(mapId)??false;if(runner||additional)this.cancelled.add(mapId);return runner||additional;}
+  getTaskStatus(mapId:string){this.requireMap(mapId);const additional=this.dependencies.additionalTaskStatus?.(mapId),runner=this.dependencies.runner.getTaskStatus?.(mapId),p=this.progress.get(mapId);if(additional)return additional;if(p&&(!this.inFlight.has(mapId)||runner?.state!=='running'))return {state:p.state,phase:p.phase,elapsedMs:(p.ended??Date.now())-p.started,timeoutMs:runner?.timeoutMs??0,noProgressTimeoutMs:runner?.noProgressTimeoutMs??0,pending:this.inFlight.has(mapId)?1:0};return runner??{state:'idle' as const,phase:'等待解析',elapsedMs:0,timeoutMs:0,noProgressTimeoutMs:0,pending:0};}
+  private finishProgress(mapId:string){const p=this.progress.get(mapId);if(p){p.ended=Date.now();if(p.state==='running'){p.state='completed';p.phase='解析完成';}}this.cancelled.delete(mapId);}
+  async dispose():Promise<void>{
+    this.disposed=true;
+    while(this.inFlight.size){for(const id of this.inFlight.keys())this.cancel(id);await Promise.race([Promise.allSettled([...this.inFlight.values()]),new Promise(resolve=>setTimeout(resolve,50))]);}
+  }
   async listStatuses(): Promise<MapParseSummary[]> {
-    return Promise.all(
-      this.dependencies.repository.listMaps()
-        .filter((map) => (map.dataRole ?? 'user') === 'user')
-        .map((map) => this.readStatus(map)),
-    );
+    if (this.statusListInFlight) return this.statusListInFlight;
+    const task = (async () => {
+      const results: MapParseSummary[] = [];
+      for (const map of this.dependencies.repository.listMaps()
+        .filter((map) => (map.dataRole ?? 'user') === 'user')) {
+        results.push(await this.readStatus(map));
+      }
+      return results;
+    })();
+    this.statusListInFlight = task;
+    try { return await task; }
+    finally { if (this.statusListInFlight === task) this.statusListInFlight = undefined; }
   }
 
   async getStatus(mapId: string): Promise<MapParseSummary> {
@@ -235,11 +276,13 @@ export class MapArtifactService {
   }
 
   async startParsing(mapId: string, force = false): Promise<MapParseSummary> {
+    if(this.disposed)throw new Error('地图解析服务已停止');
     const map = this.requireMap(mapId);
     if (!this.inFlight.has(mapId)) {
       const statusReady = this.writeParsingStatus(map);
       const task = statusReady.then(() => this.ensureMapParsed(map, force, true)).finally(() => {
         this.inFlight.delete(mapId);
+        this.finishProgress(mapId);
       });
       this.inFlight.set(mapId, task);
       void task.catch(() => undefined);
@@ -249,12 +292,14 @@ export class MapArtifactService {
   }
 
   async ensureParsed(mapId: string, force = false): Promise<MapParseSummary> {
+    if(this.disposed)throw new Error('地图解析服务已停止');
     const map = this.requireMap(mapId);
     const active = this.inFlight.get(mapId);
     if (active) return active;
 
     const task = this.ensureMapParsed(map, force).finally(() => {
       this.inFlight.delete(mapId);
+      this.finishProgress(mapId);
     });
     this.inFlight.set(mapId, task);
     return task;
@@ -274,7 +319,8 @@ export class MapArtifactService {
       path.join(map.dataDirectory, 'artifacts', 'manifest.json'),
     );
     const readyManifest = await this.readyArtifact(manifest, map);
-    if (readyManifest) {
+    const persistedFailure=await readJson<PersistedParseStatus>(path.join(map.dataDirectory,'parse-status.json'));
+    if (readyManifest&&!(persistedFailure?.status==='failed'&&persistedFailure.failureScope==='post_parse_verification')) {
       await rm(path.join(map.dataDirectory, 'parse-status.json'), { force: true });
       this.synchronizeMapVersion(map, readyManifest);
       return summaryFromManifest(map, readyManifest, true);
@@ -300,11 +346,17 @@ export class MapArtifactService {
     force: boolean,
     statusPersisted = false,
   ): Promise<MapParseSummary> {
+    this.progress.set(map.id,{started:Date.now(),phase:'核对解析资料',state:'running'});
+    const statusPath = path.join(map.dataDirectory, 'parse-status.json');
+    let postParseVerification=false;
+    const assertActive=()=>{if(this.disposed||this.cancelled.has(map.id))throw Object.assign(new Error('解析已停止'),{code:'MAP_PARSE_CANCELLED'});};
+    try {
     if (!force) {
       const manifest = await readJson<MapArtifactManifest>(
         path.join(map.dataDirectory, 'artifacts', 'manifest.json'),
       );
       const readyManifest = await this.readyArtifact(manifest, map);
+      assertActive();
       if (readyManifest) {
         await this.dependencies.runner.ensureCoverage?.({
           mapId: map.id, mapVersion: map.version, mapPath: map.repositoryFilePath ?? map.filePath,
@@ -313,14 +365,14 @@ export class MapArtifactService {
         });
         await rm(path.join(map.dataDirectory, 'parse-status.json'), { force: true });
         this.synchronizeMapVersion(map, readyManifest);
-        await this.dependencies.onArtifactReady?.(map);
+        assertActive();
+      this.progress.get(map.id)!.phase='同步塔目录与资料';
+      await this.dependencies.onArtifactReady?.(map);
         return summaryFromManifest(map, readyManifest, true);
       }
     }
 
-    const statusPath = path.join(map.dataDirectory, 'parse-status.json');
     if (!statusPersisted) await this.writeParsingStatus(map);
-    try {
       const manifest = await this.dependencies.runner.run({
         mapId: map.id,
         mapVersion: map.version,
@@ -331,6 +383,7 @@ export class MapArtifactService {
         profileSchemaVersion: this.dependencies.profileSchemaVersion,
         force,
       });
+      assertActive();
       const guardedManifest = await this.applyStructuralGuard(map, manifest);
       if (
         !manifestMatches(
@@ -342,13 +395,19 @@ export class MapArtifactService {
       ) {
         throw new Error('解析结果与登记地图不一致');
       }
+      postParseVerification=true;
+      this.progress.get(map.id)!.phase='核对完整来源与解析结果';
       await this.dependencies.validateReadyArtifact?.(map);
       this.synchronizeMapVersion(map, guardedManifest);
+      assertActive();
+      this.progress.get(map.id)!.phase='同步塔目录与资料';
       await this.dependencies.onArtifactReady?.(map);
       await rm(statusPath, { force: true });
       return summaryFromManifest(map, guardedManifest, false);
     } catch (error) {
-      const message = '地图解析失败，请重试';
+      const code=this.cancelled.has(map.id)?'MAP_PARSE_CANCELLED':(error as {code?:string}).code;
+      const progress=this.progress.get(map.id);if(progress){progress.state=code==='MAP_PARSE_CANCELLED'?'cancelled':'failed';progress.phase=code==='MAP_PARSE_CANCELLED'?'解析已取消':'解析失败';}
+      const message=code==='MAP_PARSE_NO_PROGRESS'?'解析持续无进展，后台任务已停止；已有数据与快照保留':code==='MAP_PARSE_CANCELLED'?'地图解析已取消，已有数据与快照保留':code==='MAP_PARSE_TIMEOUT'?'地图解析超时，已有数据与快照保留；可以重试':'地图解析失败，请重试';
       this.dependencies.log({
         mapId: map.id,
         errorMessage: error instanceof Error ? error.message : String(error),
@@ -356,7 +415,7 @@ export class MapArtifactService {
       });
       await writeFile(
         statusPath,
-        JSON.stringify({ status: 'failed', message }),
+        JSON.stringify({ status: 'failed', message,...(postParseVerification?{failureScope:'post_parse_verification'}:{}) }),
         'utf8',
       );
       throw new Error(message);

@@ -1,0 +1,12 @@
+import {describe,it,expect} from 'vitest';
+import {adaptReconstruction} from './reconstruction-input-adapter.js';
+import {attachReconstructionConfigurations} from './reconstruction-configuration-facts.js';
+import type {ReconstructionInputCase} from '@/shared/types/reconstruction.js';
+const sha='a'.repeat(64),member='b'.repeat(64);
+function common(){const cases:ReconstructionInputCase[]=Array.from({length:104},(_,i)=>({category:i<18?'growth':i<53?'hero':'classified',rawcode:'u'+String(i).padStart(3,'0'),name:'fixture',originalMapSha256:sha,reconstructionRevision:'fixture',inputArtifactSha256:member,sourceRules:[{id:'root',status:'CONFIRMED_SOURCE_RULE',value:1,evidence:[{mapSha256:sha,member:'Units/UnitData.slk',memberSha256:member,rowId:'u000',field:'unitID'}]}],issues:[],corrections:[],relationships:[],supplementaryNodes:{}}));return adaptReconstruction(cases,{originalMapSha256:sha,parserRevision:'fixture',inputManifestSha256:member}).common;}
+function definition(value:number,level=1){return {sha256:member,explicitFields:{field:{value,evidence:{mapSha256:sha,member:'Units/AbilityData.slk',memberSha256:member,rowId:'A000',field:'DataA',level}}}};}
+describe('neutral source configuration facts',()=>{
+ it('deduplicates the same coordinate and value across two tower references without inventing private ownership',()=>{const doc=common();expect(attachReconstructionConfigurations(doc,{one:definition(200),two:definition(200)}).facts).toBe(1);const f=doc.facts.at(-1)!;expect(f.subjectId).toBe('source-object:A000');expect(doc.entities.find(e=>e.id===f.subjectId)?.roles).toEqual(['neutral_source_configuration']);expect(f.reconstructionOrigin?.originalMapSha256).toBe(sha);});
+ it('retains conflicting literals and distinct levels without selecting a runtime winner',()=>{const doc=common();expect(attachReconstructionConfigurations(doc,{one:definition(100),two:definition(200),third:definition(200,2)})).toMatchObject({facts:2,conflicts:1});expect(doc.facts.at(-2)).toMatchObject({status:'conflicting',knowledgeState:'unknown',values:[100,200]});});
+ it('rejects cross-map evidence and missing input digest',()=>{const d=definition(200);d.explicitFields.field.evidence.mapSha256=member;expect(()=>attachReconstructionConfigurations(common(),{one:d})).toThrow('configuration_source_cross_map');expect(()=>attachReconstructionConfigurations(common(),{one:{...definition(200),sha256:undefined}})).toThrow('configuration_input_integrity_identity_missing');});
+});

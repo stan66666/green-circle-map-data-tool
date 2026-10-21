@@ -1,9 +1,8 @@
-import { ModuleHeader } from '@/shared/components/ThemePresentation.js';
-import { CatalogSurface } from '@/shared/components/ThemePresentation.js';
+import { ModuleHeader, CatalogSurface } from '@/shared/components/ThemePresentation.js';
 import { PolishSelect } from '@/shared/components/PolishSelect.js';
 import { ReadingStatus } from '@/shared/components/ReadingStatus.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Eye, Search, Shield, Swords } from 'lucide-react';
+import { Search, Shield, Swords } from 'lucide-react';
 import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
 
 import type { MapRecord } from '@/modules/maps/types/map.js';
@@ -12,7 +11,6 @@ import type {
   TowerPlayerProfileRequest,
 } from '@/modules/tower-player-profiles/types/tower-player-profile.js';
 import { TowerPlayerProfileDialog } from './TowerPlayerProfileDialog.js';
-import { getTowerPortraitUrl } from './tower-portraits.js';
 import { TowerModelCard } from './TowerModelCard.js';
 
 export interface TowerDisplayRecord {
@@ -61,7 +59,6 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
   const theme = useInterfaceSettingsStore((state) => state.theme);
   const structuredGrowth = !isHero && theme !== 'minimal';
   const themedHero = isHero && theme !== 'minimal';
-  const useModelCards = true;
   const CatalogIcon = isHero ? Swords : Shield;
   const [search, setSearch] = useState('');
   const [mapId, setMapId] = useState(props.initialMapId ?? '');
@@ -130,42 +127,13 @@ export function TowerManagementPage(props: TowerManagementPageProps) {
             ? <span className="tower-catalog-count"><small>收录</small><b>{props.towers.length}</b><span>座</span></span>
             : <span className="tower-catalog-count"><b>{props.towers.length}</b> 座</span>}
         </header>
-        <CatalogSurface entries={props.towers.map(t => ({ id: t.id, name: displayTowerName(t.name, props.categoryLabel) }))} category={props.categoryLabel}>
-        <div className={`tower-catalog-grid${useModelCards ? ' tower-model-grid' : ''}`} role="list" aria-label={`${props.categoryLabel}目录`}>
+        <CatalogSurface entries={props.towers.map(t => ({ id: t.id, name: displayTowerName(t.name, props.categoryLabel) }))} category={props.categoryLabel}
+          onExpand={(id, button) => { const tower = props.towers.find(t => t.id === id); if (tower) { modelCardOpener.current = button; setDetailTower(tower); } }}
+          renderDetail={id => { const tower = props.towers.find(t => t.id === id); return tower && !detailTower ? <TowerPlayerProfileDialog key={`${tower.mapHash}:${id}`} embedded categoryLabel={props.categoryLabel} category={isHero ? 'hero' : 'growth'} tower={tower} loadProfile={props.loadPlayerProfile} onClose={() => {}} /> : null; }}>
+        <div className="tower-catalog-grid tower-model-grid" role="list" aria-label={`${props.categoryLabel}目录`}>
           {props.towers.map((tower) => {
             const displayName = displayTowerName(tower.name, props.categoryLabel);
-            if (useModelCards) {
               return <TowerModelCard key={tower.id} category={isHero ? 'hero' : 'growth'} presentation={structuredGrowth || themedHero ? theme : 'default'} towerId={tower.internalId} name={displayName} level={tower.level} attack={tower.attack} attackMin={tower.attackMin} attackMax={tower.attackMax} disabled={!tower.mapHash} selected={(structuredGrowth || themedHero) && selectedTowerId === tower.id} onOpen={(button) => { modelCardOpener.current = button; if (structuredGrowth || themedHero) setSelectedTowerId(tower.id); setDetailTower(tower); }} />;
-            }
-            const portraitUrl = getTowerPortraitUrl(tower.internalId);
-            return (
-              <article
-                className="tower-catalog-card"
-                key={tower.id}
-                role="listitem"
-                aria-label={displayName}
-              >
-                <span className="tower-catalog-avatar">
-                  {portraitUrl
-                    ? <img src={portraitUrl} alt={`${displayName}头像`} draggable="false" loading="lazy" />
-                    : <CatalogIcon size={22} aria-label={`${displayName}头像未找到`} />}
-                </span>
-                <div className="tower-catalog-identity">
-                  <strong className="tower-catalog-name">{displayName}</strong>
-                </div>
-                <button
-                  className="button button-secondary tower-profile-button"
-                  type="button"
-                  aria-label={`查看中文技能 ${displayName}`}
-                  title={tower.mapHash ? `查看${displayName}中文技能` : '地图资料正在加载'}
-                  disabled={!tower.mapHash}
-                  onClick={() => setDetailTower(tower)}
-                >
-                  <Eye size={15} aria-hidden="true" />
-                  <span>技能</span>
-                </button>
-              </article>
-            );
           })}
         </div>
         </CatalogSurface>

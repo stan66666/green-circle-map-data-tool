@@ -77,9 +77,9 @@ function statusCounts<T extends { status: string }>(items: T[]): Record<string, 
 }
 
 function checkSummaryConsistency(report: MapComparisonReport, issues: GateIssue[], pair: string): number {
-  const towers = report.towers as AnyRecord[];
-  const classified = report.classifiedTowers as AnyRecord[];
-  const monsters = report.monsters as AnyRecord[];
+  const towers = report.towers;
+  const classified = report.classifiedTowers;
+  const monsters = report.monsters;
   // The service summary intentionally counts creature units only. The two
   // synthetic monster-rule rows are reported separately as ruleModified.
   const monsterUnits = monsters.filter((monster) => !String(monster.key).startsWith('monster-rule-'));
@@ -91,12 +91,12 @@ function checkSummaryConsistency(report: MapComparisonReport, issues: GateIssue[
     if (actual !== expected) issue(issues, 'summary-consistency', `${name}: result=${String(actual)}, rows=${String(expected)}`, pair);
   };
   check(report.summary.total, towers.length, '塔总数');
-  for (const status of ['added', 'removed', 'modified', 'uncertain', 'unchanged']) {
+  for (const status of ['added', 'removed', 'modified', 'uncertain', 'unchanged'] as const) {
     check(report.summary[status], towerCounts[status] ?? 0, `塔 ${status}`);
     check(report.classifiedTowerSummary[status], classifiedCounts[status] ?? 0, `分类塔 ${status}`);
   }
   check(report.classifiedTowerSummary.total, classified.length, '分类塔总数');
-  for (const status of ['added', 'removed', 'modified', 'unchanged']) {
+  for (const status of ['added', 'removed', 'modified', 'unchanged'] as const) {
     check(report.monsterSummary[status], monsterCounts[status] ?? 0, `怪物 ${status}`);
   }
   check(report.monsterSummary.ruleModified ?? 0, monsterRuleRows, '宝宝技能池修改');
@@ -132,6 +132,20 @@ type SemanticEvent = {
   valueSemantics?: 'literal' | 'entity-presence';
 };
 
+function uncertainPresence(change: AnyRecord, isStatusField: boolean): Pick<SemanticEvent, 'oldValue' | 'newValue'> | null {
+  if (!isStatusField || change.kind !== 'uncertain' || change.assessment !== 'needs_review') return null;
+  // These are presence *candidates*, not source-certified additions/removals.
+  // Keep kind=uncertain and use literal inversion; UI's two directional labels
+  // must not create a false asymmetric event in the audit.
+  if (change.oldValue === '未找到' && change.newValue === '新增') {
+    return {oldValue: 'ABSENCE_CANDIDATE', newValue: 'PRESENCE_CANDIDATE'};
+  }
+  if (change.oldValue === '存在' && change.newValue === '已删除') {
+    return {oldValue: 'PRESENCE_CANDIDATE', newValue: 'ABSENCE_CANDIDATE'};
+  }
+  return null;
+}
+
 export function eventsOf(report: MapComparisonReport): SemanticEvent[] {
   const events: SemanticEvent[] = [];
   for (const tower of report.towers as AnyRecord[]) {
@@ -145,16 +159,17 @@ export function eventsOf(report: MapComparisonReport): SemanticEvent[] {
       const fieldId = stableIdentity?.fieldId ?? change.field ?? '';
       const presence = fieldId === '__status__'
         && (change.kind === 'added' || change.kind === 'removed');
+      const candidatePresence = uncertainPresence(change, fieldId === '__status__');
       events.push({
         module: 'tower-field',
         identity: stableIdentity
           ? [tower.category, stableIdentity.entityId, change.scope ?? '', ...skillIds, fieldId]
           : [tower.category, tower.towerName, change.scope ?? '', change.skillName ?? '', change.field ?? ''],
         kind: change.kind,
-        oldValue: presence ? (change.kind === 'added' ? 'ABSENT' : 'PRESENT') : change.oldValue,
-        newValue: presence ? (change.kind === 'added' ? 'PRESENT' : 'ABSENT') : change.newValue,
+        oldValue: candidatePresence?.oldValue ?? (presence ? (change.kind === 'added' ? 'ABSENT' : 'PRESENT') : change.oldValue),
+        newValue: candidatePresence?.newValue ?? (presence ? (change.kind === 'added' ? 'PRESENT' : 'ABSENT') : change.newValue),
         direction: change.direction,
-        ...(presence ? { valueSemantics: 'entity-presence' as const } : {}),
+        ...(candidatePresence ? {valueSemantics: 'literal' as const} : presence ? { valueSemantics: 'entity-presence' as const } : {}),
       });
     }
   }
@@ -166,16 +181,17 @@ export function eventsOf(report: MapComparisonReport): SemanticEvent[] {
       const stableIdentity = change.identity as AnyRecord | undefined;
       const presence = stableIdentity?.fieldId === '__status__'
         && (change.kind === 'added' || change.kind === 'removed');
+      const candidatePresence = uncertainPresence(change, stableIdentity?.fieldId === '__status__');
       events.push({
         module: 'classified-field',
         identity: stableIdentity
           ? [tower.categoryId, stableIdentity.entityId, stableIdentity.fieldId]
           : [tower.categoryId, tower.towerName, tower.subgroup ?? '', change.subjectName ?? '', change.field ?? ''],
         kind: change.kind,
-        oldValue: presence ? (change.kind === 'added' ? 'ABSENT' : 'PRESENT') : change.oldValue,
-        newValue: presence ? (change.kind === 'added' ? 'PRESENT' : 'ABSENT') : change.newValue,
+        oldValue: candidatePresence?.oldValue ?? (presence ? (change.kind === 'added' ? 'ABSENT' : 'PRESENT') : change.oldValue),
+        newValue: candidatePresence?.newValue ?? (presence ? (change.kind === 'added' ? 'PRESENT' : 'ABSENT') : change.newValue),
         direction: change.direction,
-        ...(presence ? { valueSemantics: 'entity-presence' as const } : {}),
+        ...(candidatePresence ? {valueSemantics: 'literal' as const} : presence ? { valueSemantics: 'entity-presence' as const } : {}),
       });
     }
   }
@@ -184,9 +200,11 @@ export function eventsOf(report: MapComparisonReport): SemanticEvent[] {
       events.push({ module: 'monster-object', identity: [monster.key, monster.monsterName], kind: monster.status });
     }
     for (const change of monster.changes as AnyRecord[]) {
+      const stableIdentity = change.identity as AnyRecord | undefined;
       const kind = change.kind ?? monster.status;
       const presence = change.field === '怪物状态' && (kind === 'added' || kind === 'removed');
-      events.push({ module: 'monster-field', identity: [monster.key, change.field ?? ''],
+      events.push({ module: 'monster-field', identity: stableIdentity?.entityId && stableIdentity.fieldId
+        ? [stableIdentity.entityId, stableIdentity.fieldId] : [monster.key, change.field ?? ''],
         kind,
         oldValue: presence ? (kind === 'added' ? 'ABSENT' : 'PRESENT') : change.oldValue,
         newValue: presence ? (kind === 'added' ? 'PRESENT' : 'ABSENT') : change.newValue,
@@ -266,7 +284,9 @@ export function duplicateAudit(report: MapComparisonReport): { duplicateCounts: 
   }
   for (const monster of report.monsters as AnyRecord[]) for (const change of monster.changes as AnyRecord[]) {
     if (!monster.key || !change.field) missingIdentity += 1;
-    add('monster', [monster.key, change.field, stable(change.oldValue), stable(change.newValue), change.kind ?? monster.status]);
+    const identity = change.identity as AnyRecord | undefined;
+    add('monster', [identity?.entityId ?? monster.key, identity?.fieldId ?? change.field,
+      stable(change.oldValue), stable(change.newValue), change.kind ?? monster.status]);
   }
   for (const change of report.commonFactComparison?.changes ?? []) {
     if (!change.factId || !change.subjectId || !change.fieldPath) missingIdentity += 1;
@@ -544,7 +564,7 @@ async function main(): Promise<void> {
     let goldEvolution: AnyRecord | null = null;
     if (gold && goldForwardReport && existsSync(goldReportPath) && existsSync(goldAuditPath)) {
       const historicReport = readJson<AnyRecord>(goldReportPath);
-      goldSemanticExpected = readJson<AnyRecord>(goldAuditPath).after;
+      goldSemanticExpected = readJson<{after: AnyRecord}>(goldAuditPath).after;
       goldHistoricalEquality = stableJson(goldForwardReport) === stableJson(historicReport);
       goldEvolution = goldSourceEvolution(goldForwardReport, historicReport);
       if (!goldEvolution.passed) {

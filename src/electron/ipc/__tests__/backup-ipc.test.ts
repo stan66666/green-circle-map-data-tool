@@ -1,5 +1,6 @@
 import { ipcChannels } from '../channels.js';
 import { registerBackupIpc } from '../backup-ipc.js';
+import { DataMaintenance } from '../../data-maintenance.js';
 
 function harness() {
   const handlers = new Map<string, (event: unknown, ...args: unknown[]) => unknown>();
@@ -19,7 +20,9 @@ function harness() {
   const closeDatabase = vi.fn();
   const restartApplication = vi.fn();
   const log = vi.fn();
-  return { handlers, ipc, service, closeDatabase, restartApplication, log, backup };
+  const maintenance = new DataMaintenance(async () => {});
+  const settleMapDeletions = vi.fn(async () => {});
+  return { handlers, ipc, service, closeDatabase, restartApplication, log, backup, maintenance, settleMapDeletions };
 }
 
 describe('备份恢复 IPC', () => {
@@ -29,7 +32,7 @@ describe('备份恢复 IPC', () => {
     value.closeDatabase.mockImplementation(() => new Promise<void>(resolve => { stopReaders = resolve; }));
     registerBackupIpc(value);
     const task = value.handlers.get(ipcChannels.backupRestore)?.({}, value.backup.id);
-    await Promise.resolve();
+    await vi.waitFor(() => expect(value.closeDatabase).toHaveBeenCalledOnce());
     expect(value.closeDatabase).toHaveBeenCalledOnce();
     expect(value.service.applyStagedRestore).not.toHaveBeenCalled();
     stopReaders();

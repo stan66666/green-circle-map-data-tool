@@ -30,15 +30,15 @@ function harness() {
 }
 
 describe('地图解析 IPC', () => {
-  it('重复注册时替换两个固定白名单通道', () => {
+  it('重复注册时替换五个固定白名单通道', () => {
     const value = harness();
     registerMapArtifactsIpc(value);
     registerMapArtifactsIpc(value);
 
     expect([...value.handlers.keys()].sort()).toEqual(
-      [ipcChannels.mapArtifactsListStatuses, ipcChannels.mapArtifactsParse].sort(),
+      [ipcChannels.mapArtifactsListStatuses, ipcChannels.mapArtifactsParse,ipcChannels.mapArtifactsCancel,ipcChannels.mapArtifactsTaskStatus,ipcChannels.mapArtifactsListTasks].sort(),
     );
-    expect(value.removeHandler).toHaveBeenCalledTimes(4);
+    expect(value.removeHandler).toHaveBeenCalledTimes(10);
   });
 
   it('只接受地图编号，不接受路径或命令对象', async () => {

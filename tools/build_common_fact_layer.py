@@ -1611,22 +1611,24 @@ def load_monsters(builder: GraphBuilder, artifact_root: Path, expected_sha256: s
         source_ids=source_ids,
     )
     capture_rules = repository.get("captureRules") or {}
-    comparable_capture_rules = {
-        role: {
-            key: value
-            for key, value in rule.items()
-            if key != "conditionalBonusSkills"
-        }
-        for role, rule in capture_rules.items()
-        if isinstance(rule, dict)
-    } if isinstance(capture_rules, dict) else {}
-    builder.add_flat_facts(
-        subject_kind="entity",
-        subject_id=root_entity_id,
-        prefix="captureRules",
-        value=comparable_capture_rules,
-        source_ids=source_ids,
-    )
+    # Missing extraction is unresolved, including an empty list from a failed
+    # extractor. A proved read-empty list remains a different observation.
+    capture_fields = ("randomSkillPool", "additionalRandomSkillRolls", "randomTalents", "attackChoicePairs")
+    for role in ("beastmaster", "fumo"):
+        rule = capture_rules.get(role) if isinstance(capture_rules, dict) else None
+        rule = rule if isinstance(rule, dict) else {}
+        coverage = rule.get("extractionCoverage") or {}
+        for key in sorted(set(rule) | set(capture_fields)):
+            if key in {"conditionalBonusSkills", "extractionCoverage", "randomDeclarations", "unreadRandomSourceLines", "actionBinding"}:
+                continue
+            evidence = coverage.get(key) or {}
+            unread = key in capture_fields and evidence.get("status") != "read"
+            builder.add_flat_facts(
+                subject_kind="entity", subject_id=root_entity_id,
+                prefix=f"captureRules.{role}.{key}", value=rule.get(key),
+                source_ids=source_ids, status="unresolved" if unread else None,
+                review_reasons=[evidence.get("reason") or "捕捉规则字段未取得完整读取证明"] if unread else [],
+            )
     builder.add_flat_facts(
         subject_kind="entity",
         subject_id=root_entity_id,

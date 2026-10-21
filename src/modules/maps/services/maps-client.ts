@@ -9,6 +9,7 @@ export const mapsClient = {
   archive: (mapId: string, confirmed: boolean) =>
     window.desktopApi.maps.archive(mapId, confirmed),
   restore: (mapId: string) => window.desktopApi.maps.restore(mapId),
+  delete: (mapId: string, confirmed: boolean) => window.desktopApi.maps.delete(mapId, confirmed),
 };
 
 export const dashboardClient = {

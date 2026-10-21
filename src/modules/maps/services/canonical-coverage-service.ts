@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
-import { readFile, realpath } from 'node:fs/promises';
+import { readdir } from 'node:fs/promises';
+import { readFile, realpath } from './coverage-storage.js';
 import path from 'node:path';
+import {performanceSpan} from './performance-trace.js';
 import type { CanonicalFactSnapshot, DataCoverageFactDocument } from '@/shared/types/data-coverage.js';
 import type { CommonFactLayerDocument } from '@/shared/types/common-fact-layer.js';
 
@@ -58,6 +60,20 @@ export function validateCoverageDocument(value: unknown, sourceSha: string): ass
 }
 
 /** Unified canonical access; the known collection is returned without alteration. */
+
+/** A1 stores the original archive under its SHA name; the map repository may keep
+ * the user's filename instead. Only the same complete SHA can satisfy that ref. */
+export async function resolveStoredMapEvidence(directory:string,ref:string,sourceSha:string):Promise<string> {
+  try {const file=await boundedPath(directory,ref);if(/^source[/\\].+[.]w3[xm]$/iu.test(ref)&&sha(await readFile(file))!==sourceSha)throw new Error('original_map_hash_mismatch');return file;} catch(error) {
+    if((error as NodeJS.ErrnoException).code!=='ENOENT'||!new RegExp('^source/'+sourceSha+'\\.(?:w3x|w3m)$','u').test(ref))throw error;
+    const candidates=await readdir(path.join(directory,'source'),{withFileTypes:true});
+    for(const candidate of candidates){if(!candidate.isFile()||!/[.]w3[xm]$/iu.test(candidate.name))continue;
+      const file=await boundedPath(directory,'source/'+candidate.name);
+      if(sha(await readFile(file))===sourceSha)return file;
+    }
+    throw error;
+  }
+}
 export async function readCanonicalFactSnapshot(
   directory: string,
   sourceSha: string,
@@ -78,10 +94,12 @@ export async function readCanonicalFactSnapshot(
     const coverage = path.join(directory, 'artifacts/coverage');
     const facts = path.join(coverage, 'facts');
     const file = await boundedPath(facts, manifest.graphFile);
+    const endGraph=performanceSpan('canonical.graph_load',{sourceSha});
     const data = await readFile(file);
     if (data.length > 128*1024*1024 || sha(data) !== manifest.sha256) throw new Error('unknown_graph_integrity_failed');
     const doc: unknown = JSON.parse(data.toString('utf8'));
     validateCoverageDocument(doc, sourceSha);
+    endGraph();
     if (doc.coverageRunId !== manifest.coverageRunId) throw new Error('unknown_ledger_run_mismatch');
     const run = await boundedPath(path.join(coverage, 'runs'), manifest.coverageRunId);
     const meta = JSON.parse(await readFile(path.join(run, 'manifest.json'), 'utf8'));
@@ -102,6 +120,9 @@ export async function readCanonicalFactSnapshot(
     if (!rootEvidence||records.get(rootEvidence)?.rawHash!==sourceSha) throw new Error('original_source_unavailable');
     referenced.add(rootEvidence);
     const files = new Map<string,Buffer>();
+    const bufferMetrics={sourceSha,reads:0,cacheHits:0,retainedBytes:0,peakRetainedBytes:0};
+    const endSources=performanceSpan('canonical.evidence_sources',bufferMetrics);
+    const resolvedPaths=new Map<string,string>();
     const identityEvidence:NonNullable<CanonicalFactSnapshot['identityEvidence']>={};
     const decodedEvidenceHashes:Record<string,string>={};
     const scriptIds=new Set(doc.unknownFacts.filter(f=>f.factType==='unknown_script_region'||f.factType==='unknown_binding').flatMap(f=>f.sourceEvidenceIds));
@@ -109,10 +130,11 @@ export async function readCanonicalFactSnapshot(
       const record=records.get(id);if (!record) throw new Error('raw_evidence_missing');
       const ref=record.rawBytesRef;
       let rawPath:string;
-      try {rawPath=await boundedPath(directory,ref.path);}
+      try {rawPath=resolvedPaths.get(ref.path)??await resolveStoredMapEvidence(directory,ref.path,sourceSha);resolvedPaths.set(ref.path,rawPath);}
       catch(error) {if((error as NodeJS.ErrnoException).code==='ENOENT')throw new Error('source_missing: original raw evidence file absent');throw error;}
       let raw=files.get(rawPath);
-      if (!raw) {try {raw=await readFile(rawPath);} catch {throw new Error('source_read_failed: original raw evidence unreadable');}files.set(rawPath,raw);}
+      if (!raw) {try {raw=await readFile(rawPath);} catch {throw new Error('source_read_failed: original raw evidence unreadable');}files.set(rawPath,raw);bufferMetrics.reads++;bufferMetrics.retainedBytes+=raw.length;bufferMetrics.peakRetainedBytes=Math.max(bufferMetrics.peakRetainedBytes,bufferMetrics.retainedBytes);}
+      else bufferMetrics.cacheHits++;
       if (!Number.isSafeInteger(ref.start) || !Number.isSafeInteger(ref.end) || ref.start<0 || ref.end<ref.start
         || ref.end>raw.length || sha(raw.subarray(ref.start,ref.end))!==record.rawHash) throw new Error('raw_evidence_integrity_failed');
       if(record.evidenceKind==='decoded_bytes')decodedEvidenceHashes[id]=record.rawHash;
@@ -123,6 +145,7 @@ export async function readCanonicalFactSnapshot(
         identityEvidence[id]={text,encoding,rawHash:record.rawHash};
       }
     }
+    endSources();
     if (knownLayer && knownLayer.mapSha256 !== sourceSha) throw new Error('known_unknown_snapshot_mismatch');
     const knownIds=new Set(knownLayer?.facts.filter(f=>f.status==='confirmed').map(f=>f.id));
     for (const fact of doc.unknownFacts.filter(f=>f.coverageStatus==='confirmed')) {

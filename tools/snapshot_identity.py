@@ -25,9 +25,9 @@ def rule_identity(root=ROOT):
         'factSchemaVersion': '1',
         'factSchemaSha256': digest_files((root / 'src/shared/types').glob('*.ts'), root),
         'domainAdapterVersion': 'phase1-1',
-        'adapterSha256': digest_files([*(root / 'src/modules/comparison/services').glob('*.ts'), *(root / 'src/modules/comparison/utils').glob('*.ts')], root),
+        'adapterSha256': digest_files([*(root / 'src/modules/comparison/services').glob('*.ts'), *(root / 'src/modules/comparison/utils').glob('*.ts'), root / 'src/shared/source-field-context.ts', root / 'src/shared/capture-rule-coverage.ts'], root),
         'manualDecisionVersion': 'source-scoped-1',
-        'decisionSetSha256': digest_files([root / 'tools/skill_source_decisions.py', root / 'tools/build_monster_repository.py'], root),
+        'decisionSetSha256': digest_files([root / 'tools/skill_source_decisions.py', root / 'tools/build_monster_repository.py', root / 'tools/random_integer_expression.py'], root),
         'defaultsSha256': digest_files((root / 'tools/data').rglob('*'), root),
     }
 

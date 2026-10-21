@@ -2,10 +2,11 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, wr
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { rename, rm } from 'node:fs/promises';
 
 import { BackupService } from '../backup-service.js';
 
-function fixture() {
+function fixture(overrides: Partial<ConstructorParameters<typeof BackupService>[0]> = {}) {
   const root = mkdtempSync(path.join(tmpdir(), 'green-circle-full-backup-'));
   const databasePath = path.join(root, 'database', 'green-circle.db');
   const mapsDirectory = path.join(root, 'maps');
@@ -22,11 +23,55 @@ function fixture() {
     mapsDirectory,
     backupsDirectory,
     now: () => new Date('2026-07-19T03:00:00.000Z'),
+    ...overrides,
   });
   return { root, database, databasePath, mapsDirectory, service };
 }
 
 describe('完整备份恢复服务', () => {
+  it.each(['EPERM', 'EBUSY'])('地图目录持续 %s 时回退数据库且不删除仍在原处的地图', async code => {
+    const value=fixture({restoreRename:async(from,to)=>{
+      if(String(from).endsWith('maps'))throw Object.assign(new Error('locked'),{code});
+      await rename(from,to);
+    }});
+    try {
+      const backup=await value.service.create();
+      value.database.prepare('INSERT INTO inventory VALUES (?, ?)').run('tower-2','before-restore');
+      const staged=await value.service.stageRestore(backup.id);value.database.close();
+      await expect(value.service.applyStagedRestore(staged)).rejects.toThrow('locked');
+      const db=new DatabaseSync(value.databasePath,{readOnly:true});
+      expect(db.prepare('SELECT COUNT(*) AS count FROM inventory').get()).toEqual({count:2});db.close();
+      expect(readFileSync(path.join(value.mapsDirectory,'map-1/artifacts/manifest.json'),'utf8')).toBe('{"version":"original"}');
+      expect(existsSync(staged.stageDirectory)).toBe(true);
+    }finally{rmSync(value.root,{recursive:true,force:true});}
+  });
+  it('暂存地图安装失败时分别回退数据库和已移走的地图',async()=>{
+    const value=fixture({restoreRename:async(from,to)=>{
+      if(String(from).includes('.restore-')&&String(from).endsWith('maps'))throw Object.assign(new Error('install blocked'),{code:'EIO'});
+      await rename(from,to);
+    }});
+    try{
+      const backup=await value.service.create();value.database.prepare('INSERT INTO inventory VALUES (?, ?)').run('tower-2','before-restore');
+      writeFileSync(path.join(value.mapsDirectory,'map-1/artifacts/manifest.json'),'before-restore');
+      const staged=await value.service.stageRestore(backup.id);value.database.close();
+      await expect(value.service.applyStagedRestore(staged)).rejects.toThrow('install blocked');
+      const db=new DatabaseSync(value.databasePath,{readOnly:true});expect(db.prepare('SELECT COUNT(*) AS count FROM inventory').get()).toEqual({count:2});db.close();
+      expect(readFileSync(path.join(value.mapsDirectory,'map-1/artifacts/manifest.json'),'utf8')).toBe('before-restore');
+    }finally{rmSync(value.root,{recursive:true,force:true});}
+  });
+  it('恢复已校验后清理旧资料失败时保留新数据与恢复凭据',async()=>{
+    const value=fixture({restoreRemove:async(target,options)=>{
+      if(String(target).endsWith('maps.before-restore'))throw Object.assign(new Error('cleanup blocked'),{code:'EPERM'});
+      await rm(target,options);
+    }});
+    try{
+      const backup=await value.service.create();writeFileSync(path.join(value.mapsDirectory,'map-1/artifacts/manifest.json'),'changed');
+      const staged=await value.service.stageRestore(backup.id);value.database.close();
+      expect(await value.service.applyStagedRestore(staged)).toMatchObject({restoredBackupId:backup.id});
+      expect(readFileSync(path.join(value.mapsDirectory,'map-1/artifacts/manifest.json'),'utf8')).toBe('{"version":"original"}');
+      expect(existsSync(`${value.mapsDirectory}.before-restore`)).toBe(true);
+    }finally{rmSync(value.root,{recursive:true,force:true});}
+  });
   it('独立保存数据库和解析资料，并可在修改后完整恢复', async () => {
     const value = fixture();
     const backup = await value.service.create();

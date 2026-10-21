@@ -1,4 +1,5 @@
 import importlib.util
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -35,8 +36,11 @@ class BuildMonsterRepositoryTests(unittest.TestCase):
         self.assertIn('0.5', value)
 
     def test_latest_pet_damage_sources_and_role_bindings(self):
-        path = ROOT / 'app_data/maps/017fa366-23ee-4d51-9cfd-d238667d3cf1/artifacts/raw/war3map.j'
+        explicit_script = os.environ.get('GREEN_CIRCLE_TEST_MAP_SCRIPT')
+        path = Path(explicit_script) if explicit_script else ROOT / 'app_data/maps/017fa366-23ee-4d51-9cfd-d238667d3cf1/artifacts/raw/war3map.j'
         if not path.exists():
+            if explicit_script:
+                self.fail('显式指定的原图脚本不存在：' + str(path))
             self.skipTest('本机地图源文件不可用')
         script = path.read_text(encoding='utf-8')
         lines = script.splitlines()
@@ -196,6 +200,8 @@ endfunction
             candidates["n090"]["appearanceChance"],
             {
                 "status": "exact",
+                "scope": "static_uniform_independent_draw_model",
+                "runtimeCertified": False,
                 "numerator": 1,
                 "denominator": 8,
                 "percentText": "12.5%",
@@ -859,7 +865,7 @@ endfunction
         )
 
         self.assertEqual([item["name"] for item in pool], ["技能一", "技能二"])
-        self.assertEqual([item["chanceText"] for item in pool], ["2种结果等概率随机，每种1/2"] * 2)
+        self.assertEqual([item["chanceText"] for item in pool], ["声明随机池共2种；静态均匀独立抽样模型下本项权重1/2"] * 2)
 
     def test_additional_random_roll_is_separate_from_base_pool(self):
         action = {

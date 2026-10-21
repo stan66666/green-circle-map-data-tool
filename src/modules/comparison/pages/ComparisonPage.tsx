@@ -1,3 +1,5 @@
+import {SourceChangeResults,SourceChangePending} from './SourceChangeResults';
+import type {ComparisonTaskStatus} from '../../../shared/types/task-status.js';
 import { ModuleHeader } from '@/shared/components/ThemePresentation.js';
 import { ReviewTable, SupplementReview } from '@/shared/components/ThemePresentation.js';
 import { PolishSelect } from '@/shared/components/PolishSelect.js';
@@ -25,7 +27,6 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useStore } from 'zustand';
-import { DataCoveragePanel } from '../components/DataCoveragePanel.js';
 
 import { comparisonStore } from '../store/comparison-store.js';
 import type {
@@ -188,15 +189,22 @@ function compactMapLabel(map: ComparableMapOption): string {
   return `${map.version || '版本待识别'}${map.isLatest ? '（最新地图）' : ''} · ${map.mapName}${map.isArchived ? ' · 历史保留' : ''}`;
 }
 
-function ReadableComparisonValue({ value, children }: { value: string; children?: ReactNode }) {
-  value = formatGameDataText(value);
+function ReadableComparisonValue({ value: sourceValue, children }: { value: unknown; children?: ReactNode }) {
+  const value = formatGameDataText(sourceValue == null ? '未记录（该侧无说明数据）' : typeof sourceValue === 'string' ? sourceValue : JSON.stringify(sourceValue) ?? '未记录（该侧无说明数据）');
   if (value.length <= 100) return <>{children ?? value}</>;
-  const sentences = value.match(/[^。；\n]+[。；]?/gu) ?? [value];
-  const first = sentences[0] || value;
   return <div className="comparison-readable-value">
-    <p>{first.length > 100 ? `${first.slice(0, 100)}…` : first}</p>
-    <details><summary>展开完整说明</summary><div>{sentences.map((sentence, index) => <p key={index}>{sentence}</p>)}</div></details>
+    <p>{value.slice(0, 100)}…</p>
+    <details><summary>展开完整说明</summary><div className="comparison-complete-value">{children ?? value}</div></details>
   </div>;
+}
+
+// A label collision is not evidence that two independently sourced objects are duplicates.
+function hasDistinctSourceObjects(change: DisplayChange, changes: DisplayChange[]): boolean {
+  const objects = (item: DisplayChange) => item.sourceProof?.baseline.map(w => w.objectId).sort().join('|');
+  const own = objects(change);
+  return Boolean(own && changes.some(other => other !== change && other.field === change.field
+    && ('skillName' in other ? other.skillName : null) === ('skillName' in change ? change.skillName : null)
+    && objects(other) && objects(other) !== own));
 }
 
 function NewComparisonValue({ change }: { change: DisplayChange }) {
@@ -219,6 +227,8 @@ function NewComparisonValue({ change }: { change: DisplayChange }) {
 }
 
 function ChangeMagnitude({ change }: { change: DisplayChange }) {
+  if ('sourceProof' in change && change.sourceProof?.scope==='mechanic_formula') return <span>计算式变化已确认；最终伤害受结算条件影响</span>;
+  if ('sourceProof' in change && change.sourceProof?.scope==='map_text') return <span>说明文本变化；游戏效果未确认</span>;
   const assessment = changeAssessment(change);
   if (assessment !== 'confirmed_change') return <div className="comparison-magnitude-list">
     <ChangeBadge tone={assessment === 'data_supplement' ? 'supplement' : 'uncertain'} />
@@ -249,7 +259,7 @@ function announcementStatusText(status: AnnouncementCheckStatus): string {
   if (status === 'partially_matched') return '公告部分对应，仍有提及对象需要核对';
   if (status === 'carried_over') return '旧版已经写过，属于沿用公告';
   if (status === 'mentioned_no_change') {
-    return '公告提及，但所选版本未发现对应实际改动';
+    return '已提及对象；对应字段变化仍未获证实';
   }
   return '暂未关联到具体塔或怪物';
 }
@@ -343,7 +353,7 @@ function AnnouncementAuditPanel({ audit, onNavigateToChange }: AnnouncementAudit
           <ClipboardCheck size={20} aria-hidden="true" />
           <h2>公告核对</h2>
         </div>
-        <p>公告只作查找线索，地图里的全部实际改动仍会继续对比。</p>
+        <p>公告提供查找线索；变化仍以地图对象与来源核对为准。</p>
       </header>
 
       {!audit.isLikelyAdjacentVersion && (
@@ -472,7 +482,7 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
     element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     element?.focus({ preventScroll: true });
   }, [expanded, targetKey, scope, query]);
-  const groups = filterSupplementalGroups(report.groups, scope, query);
+  const groups = filterSupplementalGroups(report.groups, scope, query).filter(group=>group.domain!=='unassigned'&&!group.ownerId.startsWith('repository:')).map(group=>({...group,changes:group.changes.filter(change=>change.sourceValidation?.classification!=='parser_correction')})).filter(group=>group.changes.length>0);
   if (report.availability !== 'complete') {
     return (
       <section className="common-fact-coverage common-fact-coverage-legacy" aria-label="全量补漏核对">
@@ -489,7 +499,7 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
     );
   }
 
-  const { summary } = report;
+  const visibleChanges=groups.flatMap(group=>group.changes);
   return (
     <section
       className={`common-fact-coverage${report.coverageComplete ? ' is-complete' : ' has-issues'}`}
@@ -499,9 +509,9 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
         <div>
           <Database size={19} aria-hidden="true" />
           <div>
-            <h2>其它数据与核对依据</h2>
+            <h2>其他对象的变化与待核实</h2>
             <p>
-              主对比展示具体数据差异。资料补充和未确认的来源记录可按筛选查看。
+              同一对象的字段变化与待核实候选分别列出；来源记录不计为作者更新。
             </p>
           </div>
         </div>
@@ -509,15 +519,12 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
       </header>
 
       {expanded && <div className="common-fact-coverage-summary">
-        <span>已在主对比展示 <strong>{summary.alreadyDisplayed}</strong></span>
-        <span>底层补充 <strong>{summary.supplemental}</strong></span>
-        <span>资料补充 <strong>{report.groups.flatMap(group => group.changes).filter(change => change.assessment === 'data_supplement').length}</strong></span>
-        <span>需要核对 <strong>{report.groups.flatMap(group => group.changes).filter(change => change.assessment === 'needs_review' || (!change.assessment && change.certainty === 'uncertain')).length}</strong></span>
-        <span>待归属 <strong>{summary.unassigned}</strong></span>
+        <span>已确认字段 <strong>{visibleChanges.filter(change=>change.assessment==='confirmed_change'||(!change.assessment&&change.certainty==='confirmed')).length}</strong></span>
+        <span>需要核对 <strong>{visibleChanges.filter(change=>change.assessment!=='confirmed_change'&&(!!change.assessment||change.certainty==='uncertain')).length}</strong></span>
       </div>}
 
-      {summary.supplemental === 0 ? (
-        <p className="common-fact-coverage-empty">所有业务变化都已被主对比覆盖，没有另外的补充项。</p>
+      {visibleChanges.length === 0 ? (
+        <p className="common-fact-coverage-empty">当前筛选下没有其他对象字段可展示；未闭合的来源差异仍不能据此排除。</p>
       ) : (
         <details
           className="common-fact-supplement"
@@ -541,7 +548,7 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
                       <span>{change.subjectName}</span>
                       <strong>
                         {change.field}
-                        {change.assessment === 'data_supplement' ? <em>资料补充</em> : (change.assessment === 'needs_review' || change.certainty === 'uncertain') && <em>待核对</em>}
+                        {(change.assessment === 'data_supplement'||change.assessment === 'needs_review' || change.certainty === 'uncertain') && <em>待核对</em>}
                       </strong>
                       <div className="common-fact-values">
                         <div className="comparison-old-value"><ReadableComparisonValue value={change.oldValue} /></div>
@@ -569,13 +576,26 @@ const CommonFactCoveragePanel = memo(function CommonFactCoveragePanel({
 
 export function ComparisonPage() {
   const state = useStore(comparisonStore);
+  const [taskStatus,setTaskStatus]=useState<ComparisonTaskStatus|null>(null);
+  const [parseTaskStatus,setParseTaskStatus]=useState<ComparisonTaskStatus|null>(null);
+  const runningParseMap=state.maps.find(m=>m.status==='parsing')?.mapId;
+  useEffect(()=>{if(!runningParseMap){setParseTaskStatus(null);return;}let disposed=false;const poll=async()=>{try{const r=await window.desktopApi?.mapArtifacts.getTaskStatus?.(runningParseMap);if(!disposed&&r?.ok)setParseTaskStatus(r.data);}catch{}};void poll();const timer=window.setInterval(()=>void poll(),1000);return()=>{disposed=true;window.clearInterval(timer);};},[runningParseMap]);
+  useEffect(()=>{
+    if(!state.comparing){setTaskStatus(null);return;}
+    let disposed=false;
+    const poll=async()=>{try{const result=await window.desktopApi?.comparison.getTaskStatus?.();if(!disposed&&result?.ok)setTaskStatus(result.data);}catch{/* The task result remains authoritative. */}};
+    void poll();const timer=window.setInterval(()=>void poll(),1000);
+    return ()=>{disposed=true;window.clearInterval(timer);};
+  },[state.comparing]);
   const [highlightedTargetKey, setHighlightedTargetKey] = useState<string | null>(null);
   const [selectedTargetKey, setSelectedTargetKey] = useState<string | null>(null);
+  const [reviewExpanded,setReviewExpanded]=useState(false);
   const [navigationScope, setNavigationScope] = useState<ChangeNavigationScope>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const comparisonTargetRefs = useRef(new Map<string, HTMLElement>());
   useEffect(() => {
     setNavigationScope('all');
+    setReviewExpanded(false);
     setSearchQuery('');
     setSelectedTargetKey(null);
     setHighlightedTargetKey(null);
@@ -688,7 +708,7 @@ export function ComparisonPage() {
     const target = navigationTargets.find(
       (candidate) => candidate.kind === kind && candidate.name === name,
     );
-    if (target) { setNavigationScope(target.scopes.includes('all') ? 'all' : target.scopes.includes('review') ? 'review' : 'supplement'); setSearchQuery(''); navigateToTarget(target); }
+    if (target) { setReviewExpanded(target.scopes.includes('review')&&!target.scopes.includes('all')); setNavigationScope(target.scopes.includes('all') ? 'all' : target.scopes.includes('review') ? 'review' : 'supplement'); setSearchQuery(''); navigateToTarget(target); }
   }
 
   const registerComparisonTarget = useCallback((key: string, element: HTMLElement | null) => {
@@ -698,6 +718,7 @@ export function ComparisonPage() {
 
   function selectNavigationScope(scope: ChangeNavigationScope) {
     setNavigationScope(scope);
+    setReviewExpanded(scope==='review');
     setSearchQuery('');
     const firstTarget = navigationTargets.find((target) => target.scopes.includes(scope));
     if (firstTarget) navigateToTarget(firstTarget);
@@ -727,7 +748,7 @@ export function ComparisonPage() {
     baseline.mapId !== current.mapId &&
     !state.comparing;
   function filteredEntries<T extends { changes: DisplayChange[]; status: string }>(entries: T[], name: (entry: T) => string): T[] {
-    return entries.map(entry => ({ ...entry, changes: filterChanges(name(entry), entry.changes.map(change => ({ ...change, direction: changeDirection(change) })), navigationScope, searchQuery) }))
+    return entries.map(entry => ({ ...entry, changes: filterChanges(name(entry), entry.changes.filter(isConfirmedChange).map(change => ({ ...change, direction: changeDirection(change) })), navigationScope, searchQuery) }))
       .filter((entry, index) => entry.changes.length > 0 || (entries[index].changes.length === 0 &&
         name(entry).toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase()) &&
         (navigationScope === 'all' || navigationScope === 'monsters' ||
@@ -737,11 +758,11 @@ export function ComparisonPage() {
   const monsters = navigationScope === 'pets' ? [] : filteredEntries(state.visibleMonsters(), t => t.monsterName);
   const classifiedTowers = navigationScope === 'pets' || navigationScope === 'monsters' ? [] : filteredEntries(state.visibleClassifiedTowers(), t => t.towerName);
   const confirmedTowerCount = state.report?.towers.filter((tower) =>
-    tower.changes.some(change => isConfirmedChange(change) && change.evidenceKind !== 'map_description'),
+    tower.changes.some(change => isConfirmedChange(change)),
   ).length ?? 0;
   const confirmedChangeCount = state.report?.towers.reduce(
     (total, tower) =>
-      total + tower.changes.filter(change => isConfirmedChange(change) && change.evidenceKind !== 'map_description').length,
+      total + tower.changes.filter(change => isConfirmedChange(change)).length,
     0,
   ) ?? 0;
   const reviewTowerCount = state.report?.towers.filter((tower) =>
@@ -751,31 +772,37 @@ export function ComparisonPage() {
     tower.changes.some((change) => changeAssessment(change) === 'data_supplement'),
   ).length ?? 0;
   const monsterChangeCount = state.report?.monsters.reduce(
-    (total, monster) => total + monster.changes.length,
+    (total, monster) => total + monster.changes.filter(change=>!state.report?.sourceValidation||isConfirmedChange(change)).length,
     0,
   ) ?? 0;
   const classifiedTowerChangeCount = state.report?.classifiedTowers.reduce(
-    (total, tower) => total + tower.changes.length,
+    (total, tower) => total + tower.changes.filter(change=>!state.report?.sourceValidation||isConfirmedChange(change)).length,
     0,
   ) ?? 0;
   const towerChangeCount = state.report?.towers.reduce(
-    (total, tower) => total + tower.changes.length,
+    (total, tower) => total + tower.changes.filter(change=>!state.report?.sourceValidation||isConfirmedChange(change)).length,
     0,
   ) ?? 0;
   const changedTowerCount = state.report?.towers.filter(
-    (tower) => tower.status !== 'unchanged',
+    (tower) => state.report?.sourceValidation?tower.changes.some(isConfirmedChange):tower.status !== 'unchanged',
   ).length ?? 0;
   const changedClassifiedTowerCount = state.report?.classifiedTowers.filter(
-    (tower) => tower.status !== 'unchanged',
+    (tower) => state.report?.sourceValidation?tower.changes.some(isConfirmedChange):tower.status !== 'unchanged',
   ).length ?? 0;
   const changedMonsterCount = state.report?.monsters.filter(
-    (monster) => monster.status !== 'unchanged',
+    (monster) => state.report?.sourceValidation?monster.changes.some(isConfirmedChange):monster.status !== 'unchanged',
   ).length ?? 0;
+  const confirmedMonsterSummary=state.report?.sourceValidation?{
+    added:state.report.monsters.filter(m=>m.status==='added'&&m.changes.some(isConfirmedChange)).length,
+    removed:state.report.monsters.filter(m=>m.status==='removed'&&m.changes.some(isConfirmedChange)).length,
+    modified:state.report.monsters.filter(m=>m.status==='modified'&&!m.key.startsWith('monster-rule-')&&m.changes.some(isConfirmedChange)).length,
+    ruleModified:state.report.monsters.filter(m=>m.key.startsWith('monster-rule-')&&m.changes.some(isConfirmedChange)).length,
+  }:state.report?.monsterSummary;
   const supplementalCount = state.report?.commonFactDomainCoverage?.groups.reduce((sum, group) => sum + group.changes.length, 0) ?? 0;
-  const totalChangeCount = towerChangeCount + classifiedTowerChangeCount + monsterChangeCount + supplementalCount;
+  const totalChangeCount = towerChangeCount + classifiedTowerChangeCount + monsterChangeCount + (state.report?.sourceValidation?0:supplementalCount);
   // Primary reports have no raw IDs for towers. Only merge a supplemental owner when its domain/name maps unambiguously.
-  const primaryTargets = navigationTargets.filter(t => t.kind !== 'supplement');
-  const supplementalTargets = navigationTargets.filter(t => t.kind === 'supplement');
+  const primaryTargets = navigationTargets.filter(t => t.kind !== 'supplement'&&(!state.report?.sourceValidation||t.scopes.includes('all')));
+  const supplementalTargets = state.report?.sourceValidation?[]:navigationTargets.filter(t => t.kind === 'supplement');
   const totalObjectCount = primaryTargets.length + supplementalTargets.filter(target => {
     const matches = primaryTargets.filter(p => p.domain === target.domain && p.name === target.name &&
       (target.domain !== 'monster' || p.key === `monster:${target.ownerId?.replace(/^unit:/, '')}`));
@@ -791,13 +818,15 @@ export function ComparisonPage() {
   const newValueHeading = `新值 · ${current?.version || '新版本'}`;
 
   return (
-    <section className="page comparison-page">
+    <section className="page comparison-page" data-result-identity={state.report?.resultIdentity}>
       <ModuleHeader chapter="变化审阅 / 修订卷宗" className="page-header">
         <div>
           <p className="page-kicker">地图版本变化</p>
           <h1>地图数据对比</h1>
         </div>
       </ModuleHeader>
+
+      {state.checkingSavedResult&&<p className="state-message" role="status">{state.report?'上次结果 · 正在核对资料是否仍适用':'正在读取已有对比结果'}</p>}
 
       {state.error && (
         <div className="page-error" role="alert">
@@ -828,7 +857,7 @@ export function ComparisonPage() {
             id="baseline-map"
             title={baseline ? buildMapDisplayLabel(baseline) : undefined}
             aria-describedby={baseline ? 'baseline-map-meta' : undefined}
-            disabled={state.loading && state.maps.length === 0}
+            disabled={state.comparing || (state.loading && state.maps.length === 0)}
             value={state.baselineMapId}
             onChange={(event) => state.selectBaseline(event.target.value)}
           >
@@ -856,7 +885,7 @@ export function ComparisonPage() {
           )}
         </div>
 
-        <ArrowRight className="comparison-map-arrow" aria-hidden="true" />
+        <button type="button" className="icon-button comparison-swap" aria-label="交换旧地图与新地图" title="交换对比方向" disabled={state.comparing || !state.baselineMapId || !state.currentMapId} onClick={()=>state.swapMaps()}><ArrowLeftRight className="comparison-map-arrow" size={18}/></button>
 
         <div className="comparison-map-field">
           <label htmlFor="current-map">新地图</label>
@@ -864,7 +893,7 @@ export function ComparisonPage() {
             id="current-map"
             title={current ? buildMapDisplayLabel(current) : undefined}
             aria-describedby={current ? 'current-map-meta' : undefined}
-            disabled={state.loading && state.maps.length === 0}
+            disabled={state.comparing || (state.loading && state.maps.length === 0)}
             value={state.currentMapId}
             onChange={(event) => state.selectCurrent(event.target.value)}
           >
@@ -903,17 +932,22 @@ export function ComparisonPage() {
         </button>
       </section>
 
+      {runningParseMap && <section className="comparison-map-meta" aria-live="polite">
+        <span>{parseTaskStatus?.phase??'后台解析正在运行'} · 已耗时 {Math.floor((parseTaskStatus?.elapsedMs??0)/1000)} 秒</span>
+        <button className="button button-secondary" type="button" disabled={parseTaskStatus?.phase==='安全提交解析结果'} onClick={()=>void window.desktopApi?.mapArtifacts.cancel?.(runningParseMap)}>取消解析</button>
+      </section>}
+      {state.comparing && <section className="comparison-map-meta" aria-live="polite">
+        <span>{taskStatus?.phase??'后台对比正在运行'} · 已耗时 {Math.floor((taskStatus?.elapsedMs??0)/1000)} 秒</span>
+        <button className="button button-secondary" type="button" onClick={()=>void window.desktopApi?.comparison.cancel?.()}>取消对比</button>
+        <p>完整解析与对比可能需要数分钟。耗时取决于地图规模与电脑配置，请保持软件运行。</p>
+      </section>}
       {state.report && (
         <>
-          <AnnouncementAuditPanel
-            audit={state.report.announcementAudit}
-            onNavigateToChange={navigateToAnnouncementChange}
-          />
           <section className="actual-comparison-title">
             <SearchCheck size={20} aria-hidden="true" />
             <div>
-              <h2>地图真实全量对比</h2>
-              <p>以下结果直接来自两张地图的实际数据，不受更新公告限制。</p>
+              <h2>版本变化与来源</h2>
+              <p>按地图对象整理旧→新变化；来源或判定不足的内容保留为需复核。</p>
             </div>
           </section>
           <p className="comparison-version-pair" aria-label="当前对比版本">
@@ -921,15 +955,16 @@ export function ComparisonPage() {
           </p>
           <section className="comparison-total-overview" aria-label="总对比结果">
             <header>
-              <div>
+              <div className="comparison-total-title">
                 <SearchCheck size={19} aria-hidden="true" />
                 <div>
-                  <span>总对比结果</span>
-                  <h2>{`${totalObjectCount} 个变化对象，${totalChangeCount} 项差异`}</h2>
+                  <span>{state.report.sourceValidation ? '主模块已确认变化' : '对比条目总览（含待核对与补充）'}</span>
+                  <h2>{`${totalObjectCount} 个对象，${totalChangeCount} 项字段差异`}</h2>
                 </div>
               </div>
-              <strong>{changedModuleCount === 0 ? '三个主模块均无变化' : `${changedModuleCount} / 3 个模块发现变化`}</strong>
-              <span>{`另含 ${supplementalCount} 项补充变化（包括宠物及待归属数据）`}</span>
+              <strong>{changedModuleCount === 0 ? '主模块暂无已确认变化' : `${changedModuleCount} / 3 个模块发现变化`}</strong>
+              <span>{`另列 ${supplementalCount} 项补充字段记录，确认程度与来源见下方`}</span>
+              {(reviewTowerCount>0||state.report.hasUnresolvedMechanicDifferences||!!state.report.sourceReconciliation?.summary.unresolvedMembers)&&<span className="comparison-source-warning">仍有未闭合的来源或候选，不能据此排除其他变化。</span>}
             </header>
           </section>
           <section className="comparison-module-navigation" aria-label="对比模块分支">
@@ -976,17 +1011,17 @@ export function ComparisonPage() {
           <section className="comparison-change-navigator" aria-label="变化快速导航">
             <header className="comparison-change-navigator-heading">
               <strong>全局变化索引</strong>
-              <span>确认变化才判断加强或削弱；资料补充不代表作者改动；待核对保留原始数据</span>
+              <span>索引按对象计数，一个对象可有多项字段或候选；待核对与资料补充另列，不同入口可重叠。怪物/宠物入口按对象类型查看。</span>
             </header>
             <div className="comparison-change-scope-list">
               {([
-                ['all', '全部', '查看全部变化'],
+                ['all', '已确认变化', '查看已确认变化'],
                 ['buff', '加强', '只看加强'],
                 ['nerf', '削弱', '只看削弱'],
                 ['structural', '新增/删除', '只看新增或删除'],
                 ['content', '内容变化', '只看内容变化'],
-                ['monsters', '怪物', '只看怪物变化'],
-                ['pets', '宠物', '只看宠物变化'],
+                ['monsters', '怪物对象', '查看怪物对象'],
+                ['pets', '宠物对象', '查看宠物对象'],
                 ['review', '待核对', '只看待核对'],
                 ['supplement', '资料补充', '只看资料补充'],
               ] as const).map(([scope, label, accessibleLabel]) => {
@@ -1000,7 +1035,7 @@ export function ComparisonPage() {
                     className={navigationScope === scope ? 'is-active' : ''}
                     data-filter-tone={scope}
                     aria-pressed={navigationScope === scope}
-                    aria-label={`${accessibleLabel}，共${count}项`}
+                    aria-label={`${accessibleLabel}，共${count}个对象`}
                     disabled={count === 0 && scope !== 'all'}
                     onClick={() => selectNavigationScope(scope)}
                   >
@@ -1017,7 +1052,7 @@ export function ComparisonPage() {
             <div className="comparison-change-stepper">
               <span>
                 {scopedNavigationTargets.length === 0
-                  ? '当前类型没有变化'
+                  ? navigationScope === 'all' ? '当前筛选下暂无已确认变化；待核对与资料补充请从对应入口查看。' : navigationScope === 'review' ? '当前筛选下没有待核对对象' : navigationScope === 'supplement' ? '当前筛选下没有资料补充对象' : navigationScope === 'monsters' || navigationScope === 'pets' ? '当前筛选下没有匹配的对象' : '当前筛选下暂无此类已确认变化'
                   : selectedTargetKey && scopedNavigationTargets.some(
                     (target) => target.key === selectedTargetKey,
                   )
@@ -1028,12 +1063,12 @@ export function ComparisonPage() {
                         (target) => target.key === selectedTargetKey,
                       )?.name ?? ''
                     }`
-                    : `共 ${scopedNavigationTargets.length} 处变化位置`}
+                    : `共 ${scopedNavigationTargets.length} 个匹配对象`}
               </span>
               <button
                 type="button"
-                aria-label="上一处变化"
-                title="上一处变化"
+                aria-label="上一个匹配对象"
+                title="上一个匹配对象"
                 disabled={scopedNavigationTargets.length === 0}
                 onClick={() => navigateByOffset(-1)}
               >
@@ -1041,8 +1076,8 @@ export function ComparisonPage() {
               </button>
               <button
                 type="button"
-                aria-label="下一处变化"
-                title="下一处变化"
+                aria-label="下一个匹配对象"
+                title="下一个匹配对象"
                 disabled={scopedNavigationTargets.length === 0}
                 onClick={() => navigateByOffset(1)}
               >
@@ -1050,19 +1085,14 @@ export function ComparisonPage() {
               </button>
             </div>
           </section>
+          <AnnouncementAuditPanel
+            audit={state.report.announcementAudit}
+            onNavigateToChange={navigateToAnnouncementChange}
+          />
+          {state.report.sourceReconciliation&&<p aria-label="完整对比结果">补充配置与说明变化见下表；尚未解释的原图差异保留为待核实。</p>}
+          {state.report.sourceReconciliation&&<SourceChangeResults report={state.report.sourceReconciliation}/>}
           {state.report.commonFactDomainCoverage && (
             <CommonFactCoveragePanel report={state.report.commonFactDomainCoverage} scope={navigationScope} query={searchQuery} targetKey={highlightedTargetKey} registerTarget={registerComparisonTarget} />
-          )}
-          {state.report.dataCoverageComparison && <DataCoveragePanel report={state.report.dataCoverageComparison} />}
-          {state.report.commonFactComparison?.knownCoverage && (
-            <details className="common-fact-coverage has-issues" aria-label="已知覆盖范围">
-              <summary>查看数据核对范围与限制</summary>
-              <h2>已知覆盖范围</h2>
-              <p>当前核对已提取的塔、技能、怪物和宠物工件；尚不代表完整地图覆盖。</p>
-              <p>已知事实 {state.report.commonFactComparison.knownCoverage.knownFacts}；待核实事实 {state.report.commonFactComparison.knownCoverage.uncertainFacts}；解释覆盖退化 {state.report.commonFactComparison.knownCoverage.coverageRegressions}。</p>
-              <p>基线快照：{state.report.commonFactComparison.knownCoverage.baselineSnapshotIdentity === 'verified' ? '身份已核验' : '旧工件，完整身份未核验'}；当前快照：{state.report.commonFactComparison.knownCoverage.currentSnapshotIdentity === 'verified' ? '身份已核验' : '旧工件，完整身份未核验'}。</p>
-              <p>未闭环范围：{state.report.commonFactComparison.knownCoverage.unknownRegions.join('；')}。</p>
-            </details>
           )}
           {!!state.report.commonFactComparison?.descriptionChanges?.length && (
             <details className="comparison-known-coverage">
@@ -1070,12 +1100,35 @@ export function ComparisonPage() {
               {state.report.commonFactComparison.descriptionChanges.map(change => (
                 <article key={change.factId}>
                   <strong>{change.subjectName}</strong>
-                  <div className="comparison-old-value"><ReadableComparisonValue value={typeof change.oldValue === 'string' ? change.oldValue : JSON.stringify(change.oldValue)} /></div>
-                  <div><ReadableComparisonValue value={typeof change.newValue === 'string' ? change.newValue : JSON.stringify(change.newValue)} /></div>
+                  <div className="comparison-old-value"><ReadableComparisonValue value={change.oldValue} /></div>
+                  <div><ReadableComparisonValue value={change.newValue} /></div>
                 </article>
               ))}
             </details>
           )}
+          <details aria-label="待核实" className="comparison-pending-results" open={reviewExpanded} onToggle={event=>setReviewExpanded(event.currentTarget.open)}>
+            <summary>待核实（来源缺口 {state.report.sourceReconciliation?.summary.unresolvedMembers??0} 项；机制候选 {(state.viewMode === 'classified' ? state.visibleClassifiedTowers() : state.visibleTowers()).reduce((count,tower)=>count+tower.changes.filter(change=>changeAssessment(change)==='needs_review').length,0)} 条）</summary>
+            {reviewExpanded && <>
+              {state.report.sourceReconciliation&&<SourceChangePending report={state.report.sourceReconciliation}/>}
+              {state.report.monsters.filter(monster=>monster.changes.some(change=>changeAssessment(change)==='needs_review')).map(monster=><article key={monster.key}><h3>{monster.monsterName}</h3>{monster.changes.filter(change=>changeAssessment(change)==='needs_review').map((change,i)=><div key={i}><strong>{change.field}</strong><p>{change.note??'缺少两侧同一怪物对象字段的独立原图证据。'}</p><details><summary>查看候选值</summary><p>{change.oldValue} → {change.newValue}</p></details></div>)}</article>)}
+              <p>下列是证据尚未闭合的候选，不计为已确认地图变化。</p>
+              {(state.viewMode === 'classified' ? state.visibleClassifiedTowers() : state.visibleTowers()).map(tower=>{
+                const changes=filterChanges(tower.towerName,tower.changes.filter(change=>changeAssessment(change)==='needs_review'),'review',searchQuery);
+                const key='category' in tower?towerTargetKey(tower.category,tower.towerName):classifiedTargetKey(tower.categoryId,tower.subgroup,tower.towerName);
+                return changes.length>0&&<article key={key} className={highlightedTargetKey===key?'is-announcement-target':''} tabIndex={-1} ref={element=>registerComparisonTarget(key,element)}>
+                  <h3>{tower.towerName}</h3>
+                  {changes.map((change,index)=><div key={index}>
+                    <strong>{'skillName' in change?change.skillName:change.subjectName} · {change.field}</strong>
+                    <p>{change.note??'缺少两侧同一对象与字段的独立原图证据。'}</p>
+                    <details><summary>查看候选值</summary><p>{change.oldValue} → {change.newValue}</p></details>
+                  </div>)}
+                </article>;
+              })}
+            </>}
+          </details>
+          {navigationScope==='supplement'&&<details open aria-label="解析知识补充"><summary>解析知识补充（不计为地图变化）</summary>
+            {state.visibleTowers().map(tower=>tower.changes.filter(change=>changeAssessment(change)==='data_supplement').map((change,index)=><article key={`${tower.towerName}:${index}`}><h3>{tower.towerName}</h3><p>资料补充，不能认定地图作者修改了数值。</p><p>{change.oldValue} → {change.newValue}</p></article>))}
+          </details>}
           {state.viewMode === 'towers' ? (
             <>
           <section className="comparison-overview" aria-label="本次对比结果">
@@ -1088,6 +1141,7 @@ export function ComparisonPage() {
               </p>
             )}
             {supplementedTowerCount > 0 && <p className="comparison-overview-review">{`${supplementedTowerCount} 座塔有资料补充，不计为已确认改动`}</p>}
+            {state.report.sourceValidation&&<p>其中 {state.report.towers.flatMap(t=>t.changes).filter(c=>c.sourceProof?.scope==='raw_attribute').length} 项原始属性变化、{state.report.towers.flatMap(t=>t.changes).filter(c=>c.sourceProof?.scope==='map_text').length} 项分级说明文本变化；文本不作为机制变化。</p>}
           </section>
           <section className="comparison-summary" aria-label="变化摘要">
             <span>塔总数 <strong>{state.report.summary.total}</strong></span>
@@ -1120,6 +1174,8 @@ export function ComparisonPage() {
               只看有变化
             </label>
           </section>
+
+          {(state.report.hasUnresolvedMechanicDifferences||!!state.report.mechanicComparison?.events.length)&&<p className="comparison-coverage-note">部分脚本差异尚不能明确关联到具体玩法，未计为已确认的玩法更新。当前结果仍有覆盖边界，不能据此认定整张地图没有变化。</p>}
 
           <section className="tower-comparison-list" aria-label="逐塔变化">
             {towers.map((tower) => (
@@ -1172,6 +1228,11 @@ export function ComparisonPage() {
                             <td>{change.skillName ?? '塔本体'}</td>
                             <td className={isConfirmedChange(change) ? 'comparison-change-field' : undefined}>
                               {change.field}
+                              {hasDistinctSourceObjects(change, tower.changes) && <small className="comparison-source-distinction">不同来源配置对象 · 请展开来源区分</small>}
+                              {change.sourceProof&&<details><summary>{change.sourceProof.scope==='raw_attribute'?'原始属性变化已确认':change.sourceProof.scope==='mechanic_formula'?'计算关系变化已确认':'说明文本变化已确认'} · 查看来源</summary>
+                                <p>确认范围为原图字段；实际最终游戏效果未据此确认。</p>
+                                {(['baseline','current'] as const).map(side=><div key={side}>{side==='baseline'?'旧版':'新版'}：{change.sourceProof?.[side].map((w,index)=><p key={index}>{w.member} · {w.objectId} · {w.field}{w.level?` · ${w.level}级`:''} · {w.byteOffset!==undefined?`偏移 ${w.byteOffset}`:`第${w.line}行`} · {w.value}<br/>地图 SHA-256：{w.mapSha256}<br/>成员 SHA-256：{w.memberSha256}{w.binding&&<><br/>绑定：{w.binding}；脚本行：{w.bindingLines?.join('、')}</>}</p>)}</div>)}
+                              </details>}
                               {change.note && <small>{change.note}</small>}
                             </td>
                             <td>
@@ -1327,7 +1388,7 @@ export function ComparisonPage() {
             <>
               <section className="comparison-overview" aria-label="怪物对比结果">
                 <p className="comparison-overview-main">
-                  {`本次对比发现 ${state.report.monsterSummary.added + state.report.monsterSummary.removed + state.report.monsterSummary.modified} 种怪物有变化${state.report.monsterSummary.ruleModified ? `，另有 ${state.report.monsterSummary.ruleModified} 个宝宝技能池变化` : ''}，共 ${monsterChangeCount} 项差异`}
+                  {`本次对比发现 ${(confirmedMonsterSummary?.added??0) + (confirmedMonsterSummary?.removed??0) + (confirmedMonsterSummary?.modified??0)} 种怪物有变化${confirmedMonsterSummary?.ruleModified ? `，另有 ${confirmedMonsterSummary.ruleModified} 个宝宝技能池变化` : ''}，共 ${monsterChangeCount} 项差异`}
                 </p>
               </section>
 
@@ -1335,8 +1396,8 @@ export function ComparisonPage() {
                 <span>旧版怪物 <strong>{state.report.monsterSummary.baselineTotal}</strong></span>
                 <span>新版怪物 <strong>{state.report.monsterSummary.currentTotal}</strong></span>
                 <span>共同怪物 <strong>{state.report.monsterSummary.comparable}</strong></span>
-                <span>新增 <strong>{state.report.monsterSummary.added}</strong></span>
-                <span>删除 <strong>{state.report.monsterSummary.removed}</strong></span>
+                <span>新增 <strong>{confirmedMonsterSummary?.added??0}</strong></span>
+                <span>删除 <strong>{confirmedMonsterSummary?.removed??0}</strong></span>
                 <span>确认修改 <strong>{state.report.monsters.filter(monster => monster.status === 'modified' && monster.changes.some(isConfirmedChange)).length}</strong></span>
                 <span>资料补充 <strong>{state.report.monsters.filter(monster => monster.changes.some(change => changeAssessment(change) === 'data_supplement')).length}</strong></span>
                 <span>待核对 <strong>{state.report.monsters.filter(monster => monster.changes.some(change => changeAssessment(change) === 'needs_review')).length}</strong></span>

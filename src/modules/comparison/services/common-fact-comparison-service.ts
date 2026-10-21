@@ -1,3 +1,5 @@
+import {performanceSpan} from '../../maps/services/performance-trace.js';
+import {readActiveReconstruction} from '../../maps/services/reconstruction-snapshot-store.js';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -136,6 +138,7 @@ function zeroReport(
     availability,
     coverageComplete: false,
     summary: {
+      gameplaySemanticChanges:0,
       comparableFacts: 0,
       added: 0,
       removed: 0,
@@ -319,6 +322,20 @@ export function buildCommonFactComparisonReport(
     return zeroReport('partial', ['公共事实身份版本不一致，无法稳定配对']);
   }
 
+  if (/^[a-f0-9]{64}$/u.test(baseline.mapSha256) && baseline.mapSha256 === current.mapSha256) {
+    const report=zeroReport('complete', ['原地图哈希相同；解析、证据和解释修订只计知识变化。']);
+    const oldFacts=new Map(baseline.facts.map(f=>[f.id,f]));const newFacts=new Map(current.facts.map(f=>[f.id,f]));
+    report.knowledgeEvents=[];
+    for(const id of new Set([...oldFacts.keys(),...newFacts.keys()])) {
+      const old=oldFacts.get(id),now=newFacts.get(id);
+      if(!sameValue(old?.value,now?.value)||old?.status!==now?.status)report.knowledgeEvents.push({factId:id,type:'KNOWLEDGE_STATUS_CHANGE',baselineState:knowledgeState(old),currentState:knowledgeState(now),gameplayDirection:'unknown',oldValue:old?.value,newValue:now?.value});
+    }
+    return report;
+  }
+  if(Boolean(baseline.reconstructionSnapshot)!==Boolean(current.reconstructionSnapshot)
+    ||baseline.reconstructionSnapshot&&baseline.reconstructionSnapshot.adapterRevision!==current.reconstructionSnapshot?.adapterRevision) {
+    return zeroReport('partial',['两侧塔事实的解释契约不同；缺少独立语义配对证明，不能将纠正或识别能力变化报告成地图变化。']);
+  }
   const { artifacts, sourceToArtifacts } = artifactIndexes(baseline, current);
   const entities = new Map(
     [...baseline.entities, ...current.entities].map((item) => [item.id, item]),
@@ -694,7 +711,10 @@ async function loadCommonFactLayer(
       readFile(path.join(commonRoot, 'common_fact_layer.json.gz')),
     ]);
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      const active=await readActiveReconstruction(path.dirname(artifactRoot),expectedMapSha256,'comparison');
+      return active?.common??null;
+    }
     throw error;
   }
   let manifestValue: unknown;
@@ -716,19 +736,19 @@ async function loadCommonFactLayer(
   if (cached) {
     cache!.delete(cacheKey);
     cache!.set(cacheKey, cached);
-    return cached;
+    return effectiveReconstruction(cached,artifactRoot,expectedMapSha256);
   }
-  const raw = await gunzipAsync(archive, { maxOutputLength: MAX_GRAPH_BYTES });
+  const endDecode=performanceSpan('common.legacy.decompress',{map:expectedMapSha256});const raw = await gunzipAsync(archive, { maxOutputLength: MAX_GRAPH_BYTES });endDecode();
   if (sha256(raw) !== manifest.graphSha256) {
     throw new Error('公共事实图哈希校验失败');
   }
   let value: unknown;
   try {
-    value = JSON.parse(raw.toString('utf8')) as unknown;
+    const endParse=performanceSpan('common.legacy.parse',{map:expectedMapSha256,bytes:raw.length});value = JSON.parse(raw.toString('utf8')) as unknown;endParse();
   } catch {
     throw new Error('公共事实图不是有效 JSON');
   }
-  const document = validateDocument(value, expectedMapSha256);
+  const endValidation=performanceSpan('common.legacy.validate_index',{map:expectedMapSha256});const document = validateDocument(value, expectedMapSha256);endValidation();
   if (manifest.counts.sourceArtifacts !== document.sourceArtifacts.length
     || manifest.counts.entities !== document.entities.length
     || manifest.counts.relations !== document.relations.length
@@ -739,5 +759,20 @@ async function loadCommonFactLayer(
     cache.set(cacheKey, document);
     while (cache.size > 2) cache.delete(cache.keys().next().value!);
   }
-  return document;
+  return effectiveReconstruction(document,artifactRoot,expectedMapSha256);
+}
+
+async function effectiveReconstruction(document:CommonFactLayerDocument,artifactRoot:string,expectedMapSha256:string):Promise<CommonFactLayerDocument>{
+  const reconstruction=await readActiveReconstruction(path.dirname(artifactRoot),expectedMapSha256,'comparison');
+  if(!reconstruction)return document;
+  const endMerge=performanceSpan('common.effective_overlay');const fresh=reconstruction.common;const roots=new Set(fresh.entities.map(e=>e.id));
+  // Follow only the legacy tower presentation relationships. Preserve every old record,
+  // but none of its skill/configuration projections can override new source authority.
+  const projectionRelations=new Set(['tower_has_skill','skill_has_level','skill_binds_ability','unit_has_weapon','unit_has_attack_variant','variant_enables_weapon','unit_retains_ability','unit_gains_capture_ability']);
+  let expanded=true;while(expanded){expanded=false;for(const r of document.relations)if(projectionRelations.has(r.type)&&roots.has(r.fromEntityId)&&!roots.has(r.toEntityId)){roots.add(r.toEntityId);expanded=true;}}
+  for(const a of document.sourceArtifacts)if(a.kind==='tower_module')roots.add(a.id);
+  const oldFacts=document.facts.map(f=>roots.has(f.subjectId)?{...f,comparable:false,comparisonClass:'technical' as const,displayPolicy:'hidden' as const,reviewReasons:[...f.reviewReasons,'历史存储投影；有效事实由本原图的重建快照提供。']}:f);
+  const facts=[...oldFacts,...fresh.facts],entities=[...new Map([...document.entities,...fresh.entities].map(e=>[e.id,e])).values()];
+  const statuses={confirmed:0,inferred:0,conflicting:0,unresolved:0,unsupported:0};for(const f of facts)statuses[f.status]++;
+  endMerge();return {...document,generatedFrom:'tower_reconstruction',reconstructionSnapshot:fresh.reconstructionSnapshot,facts,entities,relations:[...document.relations,...fresh.relations],sources:[...document.sources,...fresh.sources],coverage:{...document.coverage,semanticCoverageStatus:'foundation',sourceCoverageComplete:false,entityCount:entities.length,relationCount:document.relations.length+fresh.relations.length,relationTypeCounts:Object.fromEntries([...new Set([...document.relations,...fresh.relations].map(r=>r.type))].map(type=>[type,[...document.relations,...fresh.relations].filter(r=>r.type===type).length])),factCount:facts.length,factStatusCounts:statuses,comparableFactCount:facts.filter(f=>f.comparable).length,issues:[...document.coverage.issues,'塔事实采用版本隔离的重建快照；旧投影保留审计。']}};
 }

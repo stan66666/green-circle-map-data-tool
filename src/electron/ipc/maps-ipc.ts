@@ -1,5 +1,6 @@
 import type { ConfirmMapInput, DashboardSummary, MapPreparation, MapRecord } from '../../modules/maps/types/map.js';
 import { ipcChannels } from './channels.js';
+import { MapDeletionRecoveryError } from '../../modules/maps/services/map-deletion-service.js';
 
 interface IpcRegistrar {
   handle(
@@ -29,6 +30,13 @@ interface RegisterMapIpcDependencies {
   dialog: MapDialogAdapter;
   mapArtifactService?: { startParsing(mapId: string): Promise<unknown> };
   log?: (entry: Readonly<Record<string, unknown>>) => void;
+  deletion?: {
+    ipc: IpcRegistrar;
+    maintenance: Pick<import('../data-maintenance.js').DataMaintenance, 'acquire'>;
+    service: Pick<import('../../modules/maps/services/map-deletion-service.js').MapDeletionService, 'deleteMap'>;
+    cancelTarget: (mapId: string) => void;
+    forgetMap?: (mapId: string) => void;
+  };
 }
 
 function parseConfirmInput(value: unknown): ConfirmMapInput {
@@ -77,6 +85,7 @@ export function registerMapIpc({
   dialog,
   mapArtifactService,
   log = () => undefined,
+  deletion,
 }: RegisterMapIpcDependencies): void {
   ipc.handle(ipcChannels.dashboardSummary, () => mapService.getDashboardSummary());
   ipc.handle(ipcChannels.mapsList, () => mapService.listMaps());
@@ -106,4 +115,20 @@ export function registerMapIpc({
   ipc.handle(ipcChannels.mapsRestore, async (_event, value) =>
     await mapService.restoreMap(parseMapId(value)),
   );
+  if (deletion) deletion.ipc.handle(ipcChannels.mapsDelete, async (_event, value) => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('删除地图参数无效');
+    const input = value as Record<string, unknown>, mapId = parseMapId(input.mapId);
+    if (input.confirmed !== true) throw new Error('删除地图及其数据需要明确确认');
+    // Register directly on the raw IPC, outside its own admitted-operation set.
+    const lease = await deletion.maintenance.acquire(() => deletion.cancelTarget(mapId));
+    let recoveryRequired = false;
+    try {
+      const result = await deletion.service.deleteMap(mapId, true);
+      deletion.forgetMap?.(mapId);
+      return result;
+    } catch (error) {
+      recoveryRequired = error instanceof MapDeletionRecoveryError;
+      throw error;
+    } finally { lease.release(recoveryRequired); }
+  });
 }

@@ -45,6 +45,7 @@ export interface ClassifiedTowerSkill {
 }
 
 export interface ClassifiedTower {
+  reconstruction?:import('@/shared/types/reconstruction-tower-view.js').ReconstructionTowerView;
   key: string;
   internalId?: string;
   name: string;

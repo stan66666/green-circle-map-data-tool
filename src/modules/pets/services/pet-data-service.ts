@@ -10,6 +10,7 @@ import type {
   PetCommonRulesView,
   PetDataView,
   PetMapOption,
+  PetSkillReviewView,
   PetTowerAssociationDetailView,
   PetTowerAssociationView,
   PetView,
@@ -52,6 +53,29 @@ function record(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value)
     ? value as Record<string, unknown>
     : {};
+}
+
+function stringList(value: unknown): string[] {
+  return Array.isArray(value)
+    ? [...new Set(value.filter((entry): entry is string => typeof entry === 'string')
+      .map((entry) => text(entry)).filter(Boolean))]
+    : [];
+}
+
+function skillReview(row: Record<string, unknown>): PetSkillReviewView {
+  return {
+    configurationStatus: row.configurationStatus === 'read' || row.configurationStatus === 'partial'
+      ? row.configurationStatus : undefined,
+    missingParameters: stringList(row.missingParameters),
+    tooltipConflict: typeof row.tooltipConflict === 'boolean' ? row.tooltipConflict : undefined,
+    reviewReasons: stringList(row.reviewReasons),
+  };
+}
+
+function needsSkillReview(row: Record<string, unknown>, review: PetSkillReviewView): boolean {
+  return row.needsManualReview === true || review.configurationStatus === 'partial'
+    || review.tooltipConflict === true || Boolean(review.missingParameters?.length)
+    || Boolean(review.reviewReasons?.length);
 }
 
 function body(value: unknown): PetBodyView {
@@ -110,6 +134,21 @@ function pet(value: unknown, index: number): PetView {
   const row = record(value);
   const name = text(row.name, `宠物${index + 1}`);
   const sourceType = row.sourceType === '随机宠物' ? '随机宠物' : '宠物商店';
+  const review = skillReview(row);
+  const branches = Array.isArray(row.skillBranches) ? row.skillBranches.map((value) => {
+    const branch = record(value);
+    const branchReview = skillReview(branch);
+    return {
+      abilityId: text(branch.abilityId),
+      skillName: text(branch.skillName, '技能名称未找到'),
+      ordinaryTalentEffect: text(branch.ordinaryTalentEffect, '未找到'),
+      candyLevels: candyLevels(branch.candyLevels),
+      conditionalEffect: text(branch.conditionalEffect),
+      ...branchReview,
+      needsManualReview: needsSkillReview(branch, branchReview),
+    };
+  }) : [];
+  const associations = towerAssociations(row.towerAssociations);
   return {
     key: `${index + 1}-${name}`,
     portraitKey: name,
@@ -120,21 +159,13 @@ function pet(value: unknown, index: number): PetView {
     effectStageLabel: text(row.effectStageLabel, '普通天赋'),
     ordinaryTalentEffect: text(row.ordinaryTalentEffect, '普通天赋效果未找到'),
     candyLevels: candyLevels(row.candyLevels),
-    skillBranches: Array.isArray(row.skillBranches) ? row.skillBranches.map((value) => {
-      const branch = record(value);
-      return {
-        abilityId: text(branch.abilityId),
-        skillName: text(branch.skillName, '技能名称未找到'),
-        ordinaryTalentEffect: text(branch.ordinaryTalentEffect, '未找到'),
-        candyLevels: candyLevels(branch.candyLevels),
-        conditionalEffect: text(branch.conditionalEffect),
-        needsManualReview: branch.needsManualReview === true,
-      };
-    }) : [],
-    towerAssociations: towerAssociations(row.towerAssociations),
+    skillBranches: branches,
+    towerAssociations: associations,
     conditionalEffect: text(row.conditionalEffect),
     candyEnhancesLinkedHero: false,
-    needsManualReview: row.needsManualReview === true,
+    ...review,
+    needsManualReview: needsSkillReview(row, review) || branches.some((branch) => branch.needsManualReview)
+      || associations.some((association) => association.needsManualReview),
   };
 }
 
@@ -201,7 +232,7 @@ function toView(document: InternalPetRepository, expectedHash: string): PetDataV
       petCount: integer(document.audit.petCount) || pets.length,
       merchantPetCount: integer(document.audit.merchantPetCount),
       randomPetCount: integer(document.audit.randomPetCount),
-      manualReviewCount: integer(document.audit.manualReviewCount),
+      manualReviewCount: pets.filter((entry) => entry.needsManualReview).length,
     },
   };
 }

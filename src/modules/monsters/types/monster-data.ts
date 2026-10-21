@@ -66,6 +66,10 @@ export interface MonsterAbilityView {
   targetText: string;
   scriptDamageEffects: MonsterScriptDamageEffect[];
   needsManualReview: boolean;
+  configurationKind?: 'native_upgrade_link' | 'ability_object_parameters';
+  sourceRequirements?: string;
+  sourceParameters?: Record<string, string>;
+  reviewReasons?: string[];
 }
 
 export interface MonsterPetAttackVariant {
@@ -169,8 +173,9 @@ export interface MonsterCaptureRuleView {
   name: string;
   tooltip: string;
   boundTowerNames: string[];
-  maximumTargetLevel: number;
-  maximumPets: number;
+  maximumTargetLevel: number|null;
+  randomPoolRead?: boolean;
+  maximumPets: number|null;
   randomSkills: MonsterRandomSkillView[];
   conditionalBonusSkills: MonsterConditionalBonusSkillView[];
   randomTalents: MonsterRandomTalentView[];

@@ -2,6 +2,7 @@
 import collections
 import gc
 import gzip
+import hashlib
 import json
 import sys
 import time
@@ -12,19 +13,31 @@ sys.path.insert(0,str(ROOT/'tools'))
 from parse_registered_map import parse_registered_map
 from build_coverage_facts import build_coverage_facts
 from coverage_ledger import file_hash,validate_run
+import coverage_storage as storage
 
 WORK=ROOT/'.packaging/work/managed/coverage-hardening/data'
 
 def graph(directory):
     with gzip.open(directory/'artifacts/common_facts/common_fact_layer.json.gz','rt',encoding='utf-8') as stream:return json.load(stream)
 
+def read_unknown_baseline(directory):
+    """Read the prior graph through storage without invoking the rebuild."""
+    root=directory/'artifacts/coverage/facts'
+    pointer=json.loads(storage.read_text(root/'manifest.json'))
+    name=pointer['graphFile']
+    if not isinstance(name,str) or not name or Path(name).is_absolute() or any(c in name for c in '\\:') or any(part in {'','.','..'} for part in name.split('/')):
+        raise ValueError('unsafe_unknown_graph_member')
+    prior_path=root/name
+    data=storage.read_bytes(prior_path)
+    if hashlib.sha256(data).hexdigest()!=pointer['sha256']:
+        raise ValueError('prior_unknown_graph_hash_mismatch')
+    return pointer,prior_path,json.loads(data)
+
 def main(name):
     directory=WORK/name
     manifest=json.loads((directory/'artifacts/manifest.json').read_text(encoding='utf-8'))
     source=directory/'source'/manifest['sourceFile'];digest=file_hash(source)
-    prior_pointer=json.loads((directory/'artifacts/coverage/facts/manifest.json').read_text(encoding='utf-8'))
-    prior_path=directory/'artifacts/coverage/facts'/prior_pointer['graphFile']
-    prior_unknown=json.loads(prior_path.read_text(encoding='utf-8'))
+    prior_pointer,prior_path,prior_unknown=read_unknown_baseline(directory)
     old=graph(directory)
     started=time.perf_counter()
     parse_registered_map(source,directory,digest,manifest['mapId'],force=True)
@@ -39,7 +52,7 @@ def main(name):
     identities_equal=[f['id'] for f in old['facts']]==[f['id'] for f in new['facts']]
     relations_equal=old['relations']==new['relations'];entities_equal=old['entities']==new['entities']
     del old,new;gc.collect()
-    pointer=json.loads((directory/'artifacts/coverage/manifest.json').read_text(encoding='utf-8'))
+    pointer=json.loads(storage.read_text(directory/'artifacts/coverage/manifest.json'))
     run=directory/'artifacts/coverage/runs'/pointer['coverageRunId'];validation=validate_run(directory,run)
     started=time.perf_counter();document=build_coverage_facts(directory,force=True);a2_seconds=time.perf_counter()-started
     started=time.perf_counter();build_coverage_facts(directory);a2_cache_seconds=time.perf_counter()-started
@@ -63,7 +76,7 @@ def main(name):
     result['baselineUnknownGraph']={'graphFile':prior_pointer['graphFile'],'sha256':prior_pointer['sha256']}
     result['unknownFactIdsEqual']=sorted(f['unknownFactId'] for f in prior_unknown['unknownFacts'])==sorted(f['unknownFactId'] for f in document['unknownFacts'])
     result['coverageGapIdsEqual']=sorted(g['gapId'] for g in prior_unknown['coverageGaps'])==sorted(g['gapId'] for g in document['coverageGaps'])
-    result['historicalGraphRetained']=prior_path.is_file() and file_hash(prior_path)==prior_pointer['sha256']
+    result['historicalGraphRetained']=storage.is_file(prior_path) and file_hash(prior_path)==prior_pointer['sha256']
     result['pass']=all([result['unknownFactIdsEqual'],result['coverageGapIdsEqual'],result['historicalGraphRetained'],business_equal,identities_equal,relations_equal,entities_equal,result['cacheHit'],result['cacheKnownBytesUnchanged'],result['cacheUnknownManifestUnchanged'],result['sourceUnchanged'],validation['valid']])
     (WORK/(name+'-hardening-result.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False),flush=True)

@@ -1,0 +1,107 @@
+/* Visible neon architecture, restricted to Technology. Uses the active page's hue. */
+@layer neural-technology {
+  html[data-theme='technology'] {
+    --tech-neon-line: color-mix(in srgb,var(--tech-route-color) 65%,#252832);
+    --tech-neon-soft: color-mix(in srgb,var(--tech-route-color) 14%,#10141c);
+    --tech-neon-glow: color-mix(in srgb,var(--tech-route-color) 32%,transparent);
+    --tech-neon-bright: color-mix(in srgb,var(--tech-route-color) 62%,transparent);
+    --tech-panel-bg: linear-gradient(125deg,var(--tech-neon-soft),#10131b 60%);
+  }
+  html[data-theme='technology'] .workspace { position: relative; isolation: isolate; }
+  html[data-theme='technology'] .tech-neon-backdrop { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; overflow:hidden; }
+  html[data-theme='technology'] .neon-circuit-traces { stroke:var(--tech-route-color); stroke-width:1; opacity:.22; }
+  html[data-theme='technology'] .neon-circuit-signals { stroke:var(--tech-route-color); stroke-width:2; stroke-dasharray:32 968; filter:drop-shadow(0 0 4px var(--tech-route-color)); opacity:.75; }
+  html[data-theme='technology'] .neon-circuit-terminals { fill:var(--tech-route-color); opacity:.6; filter:drop-shadow(0 0 5px var(--tech-route-color)); }
+  html[data-theme='technology'] .app-shell { background:radial-gradient(ellipse at 15% 25%,color-mix(in srgb,var(--tech-route-color) 14%,transparent),transparent 60%),#080b11 !important; }
+  html[data-theme='technology'] .sidebar { border-bottom:1px solid var(--tech-route-color) !important; box-shadow:0 0 18px var(--tech-neon-glow),inset 0 -1px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] .system-bar { background:linear-gradient(90deg,var(--tech-neon-soft),#090c12 65%) !important; border-bottom:1px solid var(--tech-neon-line) !important; }
+  html[data-theme='technology'] .nav-button.is-active { background:var(--tech-neon-soft) !important; border-color:var(--tech-route-color) !important; box-shadow:inset 0 0 18px var(--tech-neon-glow),0 0 18px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] :is(.page-header,.neural-page-intro) {
+    position:relative; padding:18px 22px !important; margin-bottom:24px !important;
+    background:linear-gradient(105deg,var(--tech-neon-soft),#10141be8 66%) !important;
+    border:1px solid var(--tech-neon-line) !important; border-left:3px solid var(--tech-route-color) !important; border-radius:10px !important;
+    box-shadow:inset 0 1px var(--tech-neon-bright),0 0 22px var(--tech-neon-glow) !important;
+  }
+  html[data-theme='technology'] :is(.page-header,.neural-page-intro)::after {
+    content:''; display:block !important; position:absolute; bottom:-1px; right:22px; width:100px; height:3px;
+    background:var(--tech-route-color); border-radius:2px; box-shadow:0 0 10px var(--tech-route-color); pointer-events:none;
+  }
+  html[data-theme='technology'] :is(.page-header h1,.neural-page-intro h1) { text-shadow:0 0 16px var(--tech-neon-bright) !important; }
+  html[data-theme='technology'] :is(.page-kicker,.page-trail,.tower-catalog-heading-icon,.neural-panel-icon,.backup-row-icon) { color:var(--tech-route-color) !important; border-color:var(--tech-neon-line) !important; background:var(--tech-neon-soft) !important; }
+  html[data-theme='technology'] :is(.table-section,.settings-section,.motion-settings-panel,.backup-section,.backup-safety-band,.classified-tower-card,.pet-profile,.wave-monster-card,.pet-monster-card,.comparison-module,.comparison-controls,.comparison-summary,.comparison-map-selector,.comparison-overview,.comparison-change-navigator,.common-fact-coverage,.comparison-known-coverage,.monster-summary,.pet-summary,.classified-tower-summary,.metric-card,.inspection-summary,.inspection-explanation,.inspection-table-section,.backup-card,.neural-home-inspector,.neural-catalog-preview,.monster-rule-band) {
+    background:var(--tech-panel-bg) !important; border:1px solid var(--tech-neon-line) !important; border-radius:12px !important;
+    box-shadow:inset 0 1px var(--tech-neon-bright),inset 0 -1px color-mix(in srgb,var(--tech-route-color) 22%,transparent),0 0 22px var(--tech-neon-glow) !important;
+  }
+  html[data-theme='technology'] :is(.section-heading,.table-heading,.tower-catalog-summary,.wave-group > header,.pet-wave-group > header,.common-fact-coverage-header,.neural-catalog-preview > header) {
+    background:linear-gradient(90deg,color-mix(in srgb,var(--tech-route-color) 20%,#11151e),#11151e 85%) !important;
+    border-bottom:1px solid var(--tech-route-color) !important; box-shadow:0 2px 12px var(--tech-neon-glow) !important;
+  }
+  html[data-theme='technology'] :is(.section-heading,.table-heading,.tower-catalog-summary,.common-fact-coverage-header) svg { color:var(--tech-route-color) !important; filter:drop-shadow(0 0 4px var(--tech-neon-bright)); }
+  html[data-theme='technology'] .button-primary { box-shadow:0 0 10px var(--tech-neon-bright),0 0 24px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] .button-secondary { border-color:var(--tech-neon-line) !important; background:var(--tech-neon-soft) !important; box-shadow:inset 0 0 8px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] :is(input,select,textarea,.search-box input,.search-control input,.polish-select select) { border-color:var(--tech-neon-line) !important; background:#0b1018 !important; box-shadow:inset 0 -1px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] :is(.tower-toolbar,.monster-toolbar,.pet-toolbar) { border-color:var(--tech-neon-line) !important; background:var(--tech-panel-bg) !important; box-shadow:0 0 14px var(--tech-neon-glow) !important; }
+  /* Map archive: luminous timeline, title and metadata bay in the map hue. */
+  html[data-theme='technology'] .tech-asset-registry { border-left:1px solid var(--tech-route-color) !important; background:transparent !important; box-shadow:inset 8px 0 18px -15px var(--tech-route-color) !important; }
+  html[data-theme='technology'] .tech-asset-record { background:var(--tech-panel-bg) !important; border:1px solid var(--tech-neon-line) !important; border-left:3px solid var(--tech-route-color) !important; box-shadow:0 0 16px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] .tech-asset-record::before { display:block !important; background:var(--tech-route-color) !important; box-shadow:0 0 10px var(--tech-route-color) !important; }
+  html[data-theme='technology'] .asset-status-track { border:1px solid var(--tech-neon-line) !important; background:var(--tech-neon-soft) !important; box-shadow:inset 0 0 12px var(--tech-neon-glow) !important; }
+  /* Homepage and tower graphs: glowing mesh, luminous rails, fully recolored inspector. */
+  html[data-theme='technology'] .neural-home-canvas { background:radial-gradient(ellipse at 24% 44%,var(--tech-neon-glow),transparent 40%) !important; }
+  html[data-theme='technology'] .neural-catalog-graph { background:radial-gradient(ellipse at 18% 52%,var(--tech-neon-glow),transparent 40%) !important; border-bottom:1px solid var(--tech-neon-line); }
+  html[data-theme='technology'] :is(.neural-home-links,.neural-catalog-links) { stroke:var(--tech-route-color) !important; opacity:.65 !important; }
+  html[data-theme='technology'] .neural-root-link { stroke:var(--tech-route-color) !important; }
+  html[data-theme='technology'] :is(.neural-home-links,.neural-catalog-links) .is-selected { stroke-width:2 !important; filter:drop-shadow(0 0 5px var(--tech-route-color)); }
+  html[data-theme='technology'] .neural-orb { filter:drop-shadow(0 0 14px var(--tech-neon-glow)); }
+  html[data-theme='technology'] :is(.neural-home-origin > span,.neural-origin-count b,.neural-catalog-origin strong) { color:var(--tech-route-color) !important; text-shadow:0 0 10px var(--tech-neon-glow); }
+  html[data-theme='technology'] .neural-catalog .tower-model-card { border-color:var(--tech-neon-line) !important; background:#10151d !important; box-shadow:0 0 18px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] .neural-catalog :is(.tech-object-rack,.tech-entity-console) { background:var(--tech-neon-soft) !important; border-color:var(--tech-neon-line) !important; }
+  html[data-theme='technology'] .neural-catalog .tech-entity-viewport { background:radial-gradient(ellipse at 50% 65%,var(--tech-neon-glow),#10141d 75%) !important; border-bottom:1px solid var(--tech-neon-line) !important; }
+  html[data-theme='technology'] :is(.tech-open-command,.tech-object-address,.neural-map-context > strong) { color:var(--tech-route-color) !important; }
+  /* Classified, creatures and companions: color the structure surrounding their shared data. */
+  html[data-theme='technology'] :is(.classification-context,.classification-workspace,.creature-node-identity,.companion-identity-node,.companion-ability-node,.companion-relation-node) { background:color-mix(in srgb,var(--tech-route-color) 8%,#10151d) !important; border-color:var(--tech-neon-line) !important; }
+  html[data-theme='technology'] :is(.classified-tower-card,.tech-creature-node,.pet-profile) { border-left:3px solid var(--tech-route-color) !important; }
+  html[data-theme='technology'] :is(.classified-tower-card h2,.creature-node-identity h3,.companion-identity-node h2,.pet-profile h2) { color:var(--tech-route-color) !important; text-shadow:0 0 10px var(--tech-neon-glow); }
+  html[data-theme='technology'] .monster-rule-band { border-left:3px solid var(--tech-route-color) !important; }
+  /* Comparison: the result frame uses the page hue, change semantics retain their own colors. */
+  html[data-theme='technology'] :is(.comparison-controls,.comparison-change-navigator,.comparison-known-coverage,.common-fact-coverage) { border-top:2px solid var(--tech-route-color) !important; }
+  html[data-theme='technology'] .tech-review-stream > article { border-color:var(--tech-neon-line) !important; box-shadow:0 0 12px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] .review-record-caption { background:var(--tech-neon-soft) !important; border-color:var(--tech-neon-line) !important; }
+  /* Inspection: glowing table dividers; backup: gold safety band and archive bays. */
+  html[data-theme='technology'] .inspection-table th { background:var(--tech-neon-soft) !important; color:var(--tech-route-color) !important; border-bottom:1px solid var(--tech-route-color) !important; }
+  html[data-theme='technology'] .inspection-table td { border-bottom-color:var(--tech-neon-line) !important; }
+  html[data-theme='technology'] .inspection-summary > * { border-color:var(--tech-neon-line) !important; background:var(--tech-neon-soft) !important; }
+  html[data-theme='technology'] .backup-safety-band { border-left:3px solid var(--tech-route-color) !important; }
+  html[data-theme='technology'] .backup-row:not(.backup-issue-row) { border-color:var(--tech-neon-line) !important; background:var(--tech-panel-bg) !important; box-shadow:inset 2px 0 var(--tech-route-color),0 0 10px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] .backup-row-icon { filter:drop-shadow(0 0 5px var(--tech-neon-bright)); }
+  /* Settings: illuminated choice frames, motion workspace and focus state. */
+  html[data-theme='technology'] .theme-option { border-color:var(--tech-neon-line) !important; box-shadow:0 0 12px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] .theme-option.is-selected { border-color:var(--tech-route-color) !important; box-shadow:0 0 22px var(--tech-neon-glow),inset 0 -2px var(--tech-route-color) !important; }
+  html[data-theme='technology'] .motion-settings-panel { border-top:2px solid var(--tech-route-color) !important; }
+  html[data-theme='technology'] .motion-preference-option { border-color:var(--tech-neon-line) !important; background:var(--tech-neon-soft) !important; }
+  html[data-theme='technology'] .motion-preference-option.is-selected { border-color:var(--tech-route-color) !important; box-shadow:0 0 14px var(--tech-neon-glow) !important; }
+  /* Portal surfaces follow the current page hue too. */
+  html[data-theme='technology'] :is(.dialog-panel,.polish-select-surface) { border-color:var(--tech-route-color) !important; box-shadow:0 0 26px var(--tech-neon-glow),0 24px 70px #000b !important; }
+  html[data-theme='technology'] :is(.dialog-header,.profile-reading-bar,.tech-parameter-heading,.dossier-slot-label) { background:var(--tech-neon-soft) !important; border-color:var(--tech-neon-line) !important; }
+  html[data-theme='technology'] .player-profile-dialog :is(.profile-overview,.player-skill-section,.profile-description,.profile-description-card,.profile-fact-card,.skill-level-card) { background:var(--tech-panel-bg) !important; border-color:var(--tech-neon-line) !important; }
+  @keyframes neon-circuit-flow { from { stroke-dashoffset:1000; } to { stroke-dashoffset:0; } }
+  html[data-theme='technology'][data-motion='standard'] .neon-circuit-signals { animation:neon-circuit-flow 10s linear infinite; }
+  html[data-theme='technology']:is([data-motion='off'],[data-motion='reduced']) .neon-circuit-signals { display:none; animation:none; }
+  @media(prefers-reduced-motion:reduce) { html[data-theme='technology'][data-motion] .neon-circuit-signals { display:none; animation:none; } }
+}
+@layer neural-technology {
+  html[data-theme='technology'] {
+    --polish-cell: color-mix(in srgb,var(--tech-route-color) 8%,#10151d) !important;
+    --polish-surface: color-mix(in srgb,var(--tech-route-color) 6%,#11151d) !important;
+    --polish-selected: color-mix(in srgb,var(--tech-route-color) 18%,#11151d) !important;
+    --polish-line: var(--tech-neon-line) !important;
+  }
+  html[data-theme='technology'] .app-shell :is(.tower-toolbar,.classified-tower-controls,.monster-filters,.pet-map-controls,.comparison-controls,.comparison-total-overview,.comparison-change-navigator,.inspection-explanation,.backup-safety-band,.motion-settings-panel,.pet-candy-rules,.tech-asset-record) {
+    background:var(--tech-panel-bg) !important; border:1px solid var(--tech-neon-line) !important;
+    box-shadow:inset 0 1px var(--tech-neon-bright),0 0 20px var(--tech-neon-glow) !important;
+  }
+  html[data-theme='technology'] .app-shell :is(.comparison-controls,.backup-safety-band,.inspection-explanation,.motion-settings-panel,.tech-asset-record) { border-left:3px solid var(--tech-route-color) !important; }
+  html[data-theme='technology'] .app-shell :is(.classified-tower-level,.classified-tower-skill,.pet-skill-summary,.pet-upgrade-effects article,.pet-association-list article) { background:var(--tech-neon-soft) !important; border-color:var(--tech-neon-line) !important; box-shadow:inset 2px 0 var(--tech-route-color),0 0 10px var(--tech-neon-glow) !important; }
+  html[data-theme='technology'] .app-shell :is(.classification-context > header,.classified-group-heading,.pet-roster .is-active) { color:var(--tech-route-color) !important; border-color:var(--tech-route-color) !important; }
+  html[data-theme='technology'] .app-shell :is(.tech-dossier-workspace .tech-identity-station,.tech-dossier-workspace .tech-skill-navigation) { border-color:var(--tech-neon-line) !important; }
+}

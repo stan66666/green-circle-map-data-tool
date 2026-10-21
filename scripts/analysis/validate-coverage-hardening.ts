@@ -9,6 +9,7 @@ import {MapRepository} from '../../src/modules/maps/repository/map-repository.js
 import {ComparisonService} from '../../src/modules/comparison/services/comparison-service.js';
 import {BackgroundComparisonService} from '../../src/modules/comparison/services/background-comparison-service.js';
 import {readCanonicalFactSnapshot} from '../../src/modules/maps/services/canonical-coverage-service.js';
+import {readFile as readCoverageFile} from '../../src/modules/maps/services/coverage-storage.js';
 import {persistDataCoverageComparison,selectDataCoverageEvents} from '../../src/modules/comparison/services/data-coverage-comparison-service.js';
 import {expandIdentityFeatures,candidateIds,stable,fingerprint} from '../../src/modules/comparison/services/unknown-identity-matcher.js';
 import type {DataCoverageComparisonReport} from '../../src/shared/types/data-coverage.js';
@@ -112,7 +113,7 @@ try {
     }
     const sourceLabels:Record<string,string>={};
     for(let i=0;i<maps.length;i++) {
-      const inventory=json(path.join(maps[i].dataDirectory,'artifacts/coverage/runs',snapshots[i].unknownLayer!.coverageRunId,'source_inventory.json'));
+      const inventory=JSON.parse(await readCoverageFile(path.join(maps[i].dataDirectory,'artifacts/coverage/runs',snapshots[i].unknownLayer!.coverageRunId,'source_inventory.json'),'utf8'));
       for(const member of inventory.members)if(member.sourceKind==='archive_member') {
         const l=member.archiveLocator,key='mpq:'+['nameHashA','nameHashB','locale','platform'].map(k=>l[k]).join(':');sourceLabels[key]=member.sourceName??'unknown-name member';
       }

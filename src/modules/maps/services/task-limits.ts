@@ -1,0 +1,2 @@
+function bounded(name:string,fallback:number){const value=Number(process.env[name]);return Number.isSafeInteger(value)&&value>=30_000&&value<=3_600_000?value:fallback;}
+export function taskLimits(){const comparisonMs=bounded('GC_COMPARISON_TIMEOUT_MS',15*60_000);return {comparisonMs,noProgressMs:Math.min(comparisonMs,bounded('GC_COMPARISON_STALL_TIMEOUT_MS',5*60_000)),parserMs:bounded('GC_PARSER_TIMEOUT_MS',30*60_000),parserNoProgressMs:bounded('GC_PARSER_STALL_TIMEOUT_MS',10*60_000)};}

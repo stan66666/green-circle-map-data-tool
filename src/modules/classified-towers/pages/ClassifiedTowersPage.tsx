@@ -1,3 +1,4 @@
+import {ReconstructionStructureView,ReconstructionLegacyArchive} from '@/shared/components/towers/ReconstructionStructureView.js';
 import { ClassificationCard } from '@/shared/components/ThemePresentation.js';
 import { ModuleHeader } from '@/shared/components/ThemePresentation.js';
 import { PolishSelect } from '@/shared/components/PolishSelect.js';
@@ -73,6 +74,8 @@ function TowerCard({ tower }: { tower: ClassifiedTower }) {
         <h3>{tower.name}</h3>
         {tower.subgroup !== '主分类' && <span>{tower.subgroup}</span>}
       </header>
+      {tower.reconstruction && <ReconstructionStructureView value={tower.reconstruction}/>}
+      <ReconstructionLegacyArchive active={!!tower.reconstruction}>
       <TowerBody tower={tower} />
       {tower.skills.length > 0 ? (
         <div className="classified-tower-skills">
@@ -81,6 +84,7 @@ function TowerCard({ tower }: { tower: ClassifiedTower }) {
       ) : tower.bodyLevels.length === 0 ? (
         <p className="classified-tower-empty">该地图版本未找到可确认的数据</p>
       ) : null}
+      </ReconstructionLegacyArchive>
     </ClassificationCard>
   );
 }

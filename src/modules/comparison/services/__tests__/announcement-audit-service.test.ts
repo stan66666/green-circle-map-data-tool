@@ -337,3 +337,33 @@ describe('announcement audit service', () => {
     expect(result.checks[2]?.actualChanges[0]?.field).toBe('固定英雄名单');
   });
 });
+
+
+describe('announcement subjects and clause-local topics',()=>{
+ const input=(text:string)=>({
+  announcement:{schemaVersion:1 as const,mapSha256:'a'.repeat(64),sourceFile:'war3map.w3i' as const,sourceField:'loadingScreenText' as const,sourceFileSha256:'b'.repeat(64),w3iFormatVersion:25,noticeFound:true,title:'更新',rawText:text,entries:[{index:1,text}]},
+  towerReport:{...towerReport,towers:[
+   {...towerReport.towers[0],towerName:'鬼',changes:[{...towerReport.towers[0].changes[0],field:'攻击间隔',oldValue:'2',newValue:'1.6'}]},
+   {...towerReport.towers[0],towerName:'巨人',changes:[{...towerReport.towers[0].changes[0],field:'攻击间隔',oldValue:'1.18',newValue:'1.23'},{...towerReport.towers[0].changes[0],field:'伤害计算式',oldValue:'敏捷平方/2',newValue:'敏捷平方/3'}]}
+  ]},
+  monsterReport:{summary:{baselineTotal:0,currentTotal:0,comparable:0,added:0,removed:0,modified:0,unchanged:0},monsters:[]},isLikelyAdjacentVersion:true
+ });
+ it('matches a one-character entity following a change verb and separates slash clauses',()=>{
+  const audit=buildAnnouncementAudit(input('加强鬼的基础攻击速度/削弱巨人部分技能伤害'));
+  expect(audit.checks[0].mentionedEntities).toEqual(['鬼','巨人']);
+  expect(audit.checks[0].actualChanges.map(c=>[c.entityName,c.field])).toEqual([['鬼','攻击间隔'],['巨人','伤害计算式']]);
+  expect(audit.unannouncedTowerNames).toEqual([]);
+ });
+ it('never calls an explicitly mentioned entity unannounced when its announced field is unproven',()=>{
+  const args=input('削弱巨人部分技能伤害');args.towerReport.towers[1].changes=args.towerReport.towers[1].changes.slice(0,1);
+  const audit=buildAnnouncementAudit(args);expect(audit.checks[0].status).toBe('mentioned_no_change');expect(audit.checks[0].actualChanges).toEqual([]);expect(audit.unannouncedTowerNames).toEqual(['鬼']);
+ });
+ it.each(['加强鬼王的攻击速度','调整鬼魂的技能伤害','加强魔鬼的攻击速度'])('does not infer the short entity from another name: %s',text=>{
+  const audit=buildAnnouncementAudit(input(text));expect(audit.checks[0].mentionedEntities).not.toContain('鬼');expect(audit.unannouncedTowerNames).toContain('鬼');
+ });
+ it.each(['needs_review','data_supplement'] as const)('does not promote %s from a tower or common supplement into announcement confirmation',assessment=>{
+  const args=input('削弱巨人部分技能伤害');args.towerReport.towers[1].changes.forEach(c=>Object.assign(c,{assessment}));
+  const result=buildAnnouncementAudit({...args,commonFactDomainCoverage:{availability:'complete',coverageComplete:false,summary:{translated:1,alreadyDisplayed:0,supplemental:1,uncertain:0,unassigned:0,rawChanges:1,byDomain:{hero_tower:1,growth_tower:0,classified_tower:0,monster:0,pet:0,unassigned:0}},groups:[{domain:'hero_tower',ownerId:'unit:h098',ownerName:'巨人',changes:[{id:'derived',domain:'hero_tower',ownerId:'unit:h098',ownerName:'巨人',subjectName:'链接巨人',field:'伤害',sourceFieldPath:'skill.actual.damage',oldValue:'旧知识',newValue:'新知识',kind:'modified',certainty:'confirmed',assessment}]}],issues:[]}});
+  expect(result.checks[0].actualChanges).toEqual([]);expect(result.checks[0].mentionedEntities).toContain('巨人');expect(result.unannouncedTowerNames).not.toContain('巨人');
+ });
+});

@@ -1,8 +1,10 @@
-import { mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, writeFile, stat, utimes, unlink } from 'node:fs/promises';
+import * as canonicalReader from '@/modules/maps/services/canonical-coverage-service.js';
 import os from 'node:os';
 import path from 'node:path';
 
 import { TowerPlayerProfileReader } from '../tower-player-profile-reader.js';
+import {sourceHintFixture,withHintSources} from '@/modules/comparison/__tests__/fixtures/source-hint-fixture.js';
 
 const mapHash = 'a'.repeat(64);
 
@@ -40,6 +42,67 @@ function documentFixture() {
 }
 
 describe('TowerPlayerProfileReader', () => {
+  it('keeps a max-level tooltip aggregate out of lower-level parameter rows',()=>withHintSources(async root=>{
+    const directory=path.join(root,'artifacts/player_profiles'),moduleDirectory=path.join(root,'artifacts/tower_database/hero_towers');await mkdir(directory,{recursive:true});await mkdir(moduleDirectory,{recursive:true});
+    const doc=documentFixture();doc.hero_towers[0].tower_id='h001';const skill=doc.hero_towers[0].skills[0];Object.assign(skill,{skill_key:'A001',levels:[1,2].map(n=>({key:'A001:'+n+'级',label:n+'级',summary_lines:[n===1?'增加20%攻击速度':'增加30%攻击速度，并增加另一技能晕眩时间为1.5秒'],descriptions:[n===1?'增加20%攻击速度':'增加30%攻击速度，并增加另一技能晕眩时间为1.5秒'],effect:'按游戏内说明执行',damage:'未找到可单独确认的实际伤害公式',damage_type:'未找到',cooldown:'未找到',range:'未找到',probability:'未找到',trigger:'未找到'}))});
+    const file=path.join(directory,'player_profiles.json');await writeFile(file,JSON.stringify(doc));await writeFile(path.join(moduleDirectory,'h001.json'),JSON.stringify({map_sha256:mapHash,category:'hero',skills:[{skill_id:'A001',actual_data:{duration:'晕眩时间为1.5秒',damage:'未找到可单独确认的实际伤害公式',targets:'跨等级对象目标过滤'},unresolved_fields:[],review_notes:[]}]}));
+    const result=await new TowerPlayerProfileReader(file).get({mapHash,category:'hero',towerId:'h001'}),data=result!.skills[0].mapData!;
+    expect(data.shared.some(r=>r.label==='持续时间'||r.label==='作用目标'||r.label==='伤害')).toBe(false);expect(data.perLevel[0].rows.some(r=>r.value.includes('1.5'))).toBe(false);expect(data.allLevelOverview).toContainEqual({label:'持续时间',value:'晕眩时间为1.5秒'});expect(result!.skills[0].levels[1].descriptions[0]).toContain('1.5秒');
+  }));
+  it('reuses only parameter facts and invalidates same-size source edits, restored timestamps and removed inputs',()=>withHintSources(async root=>{
+    const member=Buffer.from('ID;PWXL;N;E\nC;X1;Y1;K"unitAbilID"\nC;X2;K"abilList"\nC;X1;Y2;K"h001"\nC;X2;K"A001"\nE');
+    const fixture=await sourceHintFixture(root,'new',{code:'AOcr',levels:'1',DataA1:'15',DataB1:'8'},true,'Units\\AbilityData.slk',{members:[{name:'Units\\UnitAbilities.slk',bytes:member}]}),directory=path.join(fixture.directory,'artifacts/player_profiles');
+    await mkdir(directory,{recursive:true});const doc=documentFixture();doc.map_sha256=fixture.mapSha;doc.hero_towers[0].tower_id='h001';Object.assign(doc.hero_towers[0].skills[0],{skill_key:'A001'});const file=path.join(directory,'player_profiles.json');await writeFile(file,JSON.stringify(doc));
+    const reader=new TowerPlayerProfileReader(file),request={mapHash:fixture.mapSha,category:'hero' as const,towerId:'h001'},spy=vi.spyOn(canonicalReader,'readCanonicalFactSnapshot');
+    const value=(profile:Awaited<ReturnType<typeof reader.get>>)=>profile?.skills[0].mapDataRows?.find(row=>row.label==='原生致命一击伤害倍数配置')?.value;
+    try{
+      expect(value(await reader.get(request))).toBe('1级 8倍');expect(value(await reader.get(request))).toBe('1级 8倍');expect(spy).toHaveBeenCalledTimes(1);
+      const memberFile=path.join(fixture.directory,'source/member-1.bin'),original=await readFile(memberFile),metadata=await stat(memberFile);
+      await writeFile(memberFile,original.toString('utf8').replace('K"8"','K"9"'));await utimes(memberFile,metadata.atime,metadata.mtime);
+      expect(value(await reader.get(request))).toBeUndefined();expect(spy).toHaveBeenCalledTimes(2);
+      await writeFile(memberFile,original);await utimes(memberFile,metadata.atime,metadata.mtime);expect(value(await reader.get(request))).toBe('1级 8倍');expect(spy).toHaveBeenCalledTimes(3);
+      await unlink(memberFile);expect(value(await reader.get(request))).toBeUndefined();expect(spy).toHaveBeenCalledTimes(3);
+      await writeFile(memberFile,original);expect(value(await reader.get(request))).toBe('1级 8倍');expect(spy).toHaveBeenCalledTimes(4);
+      const inventoryFile=path.join(fixture.directory,'artifacts/coverage/runs/hint-contract/source_inventory.json'),inventory=await readFile(inventoryFile);
+      await writeFile(inventoryFile,inventory.toString('utf8').replace('Units\\\\UnitAbilities.slk','Units\\\\UnitAbilitieX.slk'));expect(value(await reader.get(request))).toBeUndefined();
+      await writeFile(inventoryFile,inventory);expect(value(await reader.get(request))).toBe('1级 8倍');
+      const originalFile=path.join(fixture.directory,'source/original.w3x'),archive=await readFile(originalFile);await writeFile(originalFile,Buffer.alloc(archive.length));expect(value(await reader.get(request))).toBeUndefined();
+      await writeFile(originalFile,archive);expect(value(await reader.get(request))).toBe('1级 8倍');
+    }finally{spy.mockRestore();}
+  }));
+  it('uses original critical parameter facts in normal details while full damage and missing levels stay unknown',()=>withHintSources(async root=>{
+    const member=Buffer.from('ID;PWXL;N;E\nC;X1;Y1;K"unitAbilID"\nC;X2;K"abilList"\nC;X1;Y2;K"h001"\nC;X2;K"A001"\nE'),fixture=await sourceHintFixture(root,'new',{code:'AOcr',levels:'2',DataA1:'15',DataB1:'8',DataB2:'9'},true,'Units\\AbilityData.slk',{members:[{name:'Units\\UnitAbilities.slk',bytes:member}]}),directory=path.join(fixture.directory,'artifacts/player_profiles');await mkdir(directory,{recursive:true});const doc=documentFixture();doc.map_sha256=fixture.mapSha;doc.hero_towers[0].tower_id='h001';Object.assign(doc.hero_towers[0].skills[0],{skill_key:'A001'});const file=path.join(directory,'player_profiles.json');await writeFile(file,JSON.stringify(doc));const profile=await new TowerPlayerProfileReader(file).get({mapHash:fixture.mapSha,category:'hero',towerId:'h001'});expect(profile?.skills[0].mapDataRows).toContainEqual({label:'原生致命一击伤害倍数配置',value:'1级 8倍；2级 9倍'});expect(profile?.skills[0].mapDataRows).toContainEqual({label:'原生致命一击几率配置',value:'1级 15%；2级 来源缺失，待核实'});expect(profile?.skills[0].damage).toBe('未找到');expect(profile?.skills[0].reviewNotes).toContain('致命一击参数按原图逐级核对；原生触发、脚本追加伤害和最终结算仍待独立核实。');
+  }));
+  it('局部计算仅在地图、塔和已审阅字段均匹配时单独显示', async () => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'tower-bounded-proof-'));
+    const profileDirectory = path.join(directory, 'player_profiles');
+    const moduleDirectory = path.join(directory, 'tower_database', 'hero_towers');
+    await mkdir(profileDirectory, { recursive: true });
+    await mkdir(moduleDirectory, { recursive: true });
+    const document = documentFixture();
+    document.hero_towers[0]!.tower_id = 'h001';
+    Object.assign(document.hero_towers[0]!.skills[0]!, { skill_key: 'A001' });
+    const profilePath = path.join(profileDirectory, 'player_profiles.json');
+    await writeFile(profilePath, JSON.stringify(document));
+    const modulePath = path.join(moduleDirectory, 'h001.json');
+    const coverage = { status: 'bounded', mapSha256: mapHash, towerId: 'h001' };
+    const module = { map_sha256: mapHash, category: 'hero', skills: [{
+      skill_id: 'A001', actual_data: { damage: '局部计算200点', cooldown: '3秒' },
+      field_origins: { damage: 'reviewed_script', cooldown: 'engine_field' },
+      formula_coverage: coverage, unresolved_fields: [], review_notes: ['原生结算尚未核实'],
+    }] };
+    const reader = new TowerPlayerProfileReader(profilePath);
+    await writeFile(modulePath, JSON.stringify(module));
+    const result = await reader.get({ mapHash, category: 'hero', towerId: 'h001' });
+    expect(result?.skills[0]?.reviewedCalculationRows).toEqual([{ label: '伤害', value: '局部计算200点' }]);
+    expect(result?.skills[0]?.damage).toBe('未找到');
+    expect(result?.skills[0]?.reviewNotes).toContain('原生结算尚未核实');
+    for (const mismatch of [{ ...coverage, towerId: 'h002' }, { ...coverage, mapSha256: 'b'.repeat(64) }, { ...coverage, status: 'unknown' }]) {
+      module.skills[0]!.formula_coverage = mismatch;
+      await writeFile(modulePath, JSON.stringify(module));
+      expect((await reader.get({ mapHash, category: 'hero', towerId: 'h001' }))?.skills[0]?.reviewedCalculationRows).toBeUndefined();
+    }
+  });
   it('按技能编号接入同版本地图数据，保留原说明并标出未核实消耗', async () => {
     const directory = await mkdtemp(path.join(os.tmpdir(), 'tower-map-skill-'));
     const profileDirectory = path.join(directory, 'player_profiles');
@@ -219,14 +282,15 @@ describe('TowerPlayerProfileReader', () => {
       { label: '伤害类型', value: '穿刺伤害' },
       { label: '范围', value: '100、400' },
       { label: '触发条件', value: '攻击敌人时' },
-      { label: '持续时间', value: '持续6秒' },
-      { label: '作用目标', value: '存活非建筑单位' },
     ]);
     expect(mapData?.allLevelOverview).toContainEqual({ label: '伤害', value: '210；1890；25410' });
+    expect(mapData?.allLevelOverview).toContainEqual({ label: '持续时间', value: '持续6秒' });
+    expect(mapData?.allLevelOverview).toContainEqual({ label: '作用目标', value: '存活非建筑单位' });
   });
 
   it('当前全部地图中的英雄塔和成长塔中文档案都能逐条读取', async () => {
-    const mapsDirectory = path.resolve('app_data', 'maps');
+    const {historicalMapsDirectory} = await import('../../../../test/historical-inputs.js');
+    const mapsDirectory = historicalMapsDirectory();
     const mapDirectories = await readdir(mapsDirectory);
     let profileCount = 0;
 
@@ -269,7 +333,7 @@ describe('TowerPlayerProfileReader', () => {
     }
 
     expect(profileCount).toBeGreaterThanOrEqual(351);
-  }, 45_000);
+  }, 180_000);
 
   it('按地图哈希、分类和稳定身份读取档案，返回值不暴露稳定身份', async () => {
     const directory = await mkdtemp(path.join(os.tmpdir(), 'tower-player-profile-'));

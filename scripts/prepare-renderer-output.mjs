@@ -9,7 +9,7 @@ if (packageDocument.name !== 'green-circle-map-manager') {
   throw new Error('拒绝清理：项目身份校验失败');
 }
 
-const distRoot = path.join(projectRoot, 'dist');
+const distRoot = path.join(projectRoot, 'dist', ...(process.env.GREEN_CIRCLE_PRIVATE_BUILD === '1' ? ['private'] : []));
 const rendererRoot = path.join(distRoot, 'renderer');
 if (path.dirname(rendererRoot) !== distRoot || path.basename(rendererRoot) !== 'renderer') {
   throw new Error('拒绝清理：渲染输出目录不安全');

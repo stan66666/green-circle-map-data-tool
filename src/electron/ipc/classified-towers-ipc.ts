@@ -14,6 +14,7 @@ interface IpcRegistrar {
 }
 
 interface ClassifiedTowerServiceAdapter {
+  getReconstruction?(mapId:string,towerId:string):Promise<import('../../shared/types/reconstruction-tower-view.js').ReconstructionTowerView|null>;
   listMaps(): Promise<ClassifiedTowerMapOption[]>;
   getMapData(mapId: string): Promise<ClassifiedTowerDataView>;
 }
@@ -78,6 +79,11 @@ export function registerClassifiedTowersIpc({ ipc, service, log }: Dependencies)
     ipc.removeHandler(channel);
     ipc.handle(channel, listener);
   };
+  register(ipcChannels.classifiedTowersGetReconstruction,(_event,value,tower)=>safely('classifiedTowers.getReconstruction',()=>{
+    if(typeof tower!=='string'||!/^[A-Za-z0-9]{4}$/.test(tower))throw new InputError('塔身份无效');
+    if(!service.getReconstruction)throw new Error('reconstruction_reader_unavailable');
+    return service.getReconstruction(mapId(value),tower);
+  },log));
   register(ipcChannels.classifiedTowersListMaps, () =>
     safely('classifiedTowers.listMaps', () => service.listMaps(), log),
   );

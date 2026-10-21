@@ -297,6 +297,7 @@ export function buildClassifiedTowerComparisonReport(
 ): ClassifiedTowerComparisonReport {
   const comparison = compareTowers(baseline, current);
   const towers = comparison.towers;
+  if(/^[a-f0-9]{64}$/u.test(baseline.mapSha256)&&baseline.mapSha256===current.mapSha256){for(const tower of towers){tower.status='unchanged';tower.changes=[];}comparison.coverageOnly=0;}
   return {
     summary: {
       total: towers.length,

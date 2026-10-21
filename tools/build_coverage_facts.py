@@ -9,8 +9,9 @@ import re
 import struct
 from collections import defaultdict
 from pathlib import Path
+import coverage_storage as storage
 
-from coverage_ledger import atomic_json, file_hash, read_jsonl, safe_path, validate_run, stamp
+from coverage_ledger import atomic_json, file_hash, read_jsonl, safe_path, validate_run, stamp, evidence_path
 
 BUILDER_VERSION = 'a2-1'
 TOKEN = re.compile(r'//[^\r\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\x27[^\x27\r\n]*\x27|[A-Za-z_][A-Za-z0-9_]*|\$[0-9A-Fa-f]+|\d+(?:\.\d+)?|\S')
@@ -102,8 +103,11 @@ def source_key(member):
 
 def evidence_bytes(directory, record):
     ref = record['rawBytesRef']
-    path = safe_path(directory, ref['path'])
-    with path.open('rb') as stream:
+    path = evidence_path(directory, ref['path'], record.get('snapshotId'))
+    with storage.open_binary(path) as stream:
+        size = stream.seek(0, 2)
+        if not 0 <= ref['start'] <= ref['end'] <= size:
+            raise ValueError('byte_reference_out_of_bounds')
         stream.seek(ref['start'])
         value = stream.read(ref['end'] - ref['start'])
     if hashlib.sha256(value).hexdigest() != record['rawHash']:
@@ -240,11 +244,11 @@ def record_resolution(map_directory, fact_id, known_fact_ids, evidence_ids, reas
     """Append an explicit knowledge resolution without altering any known fact."""
     import gzip
     directory=Path(map_directory).resolve();destination=directory/'artifacts/coverage/facts'
-    manifest=json.loads((destination/'manifest.json').read_text(encoding='utf-8'))
+    manifest=json.loads(storage.read_text((destination/'manifest.json')))
     old=safe_path(destination,manifest['graphFile'])
     if file_hash(old)!=manifest['sha256']:raise ValueError('unknown_graph_integrity_failed')
-    document=json.loads(old.read_text(encoding='utf-8'))
-    common=directory/'artifacts/common_facts';known_manifest=json.loads((common/'manifest.json').read_text(encoding='utf-8'))
+    document=json.loads(storage.read_text(old))
+    common=directory/'artifacts/common_facts';known_manifest=json.loads(storage.read_text((common/'manifest.json')))
     known_path=safe_path(common,known_manifest['graphFile'])
     if file_hash(known_path)!=known_manifest['archiveSha256']:raise ValueError('known_graph_integrity_failed')
     known=json.loads(gzip.decompress(known_path.read_bytes()))
@@ -259,26 +263,26 @@ def record_resolution(map_directory, fact_id, known_fact_ids, evidence_ids, reas
 
 def build_coverage_facts(map_directory, *, baseline=None, force=False):
     directory=Path(map_directory).resolve();coverage=directory/'artifacts/coverage'
-    pointer=json.loads((coverage/'manifest.json').read_text(encoding='utf-8'))
+    pointer=json.loads(storage.read_text((coverage/'manifest.json')))
     latest=safe_path(coverage/'runs',pointer['latestRunId'])
-    latest_meta=json.loads((latest/'manifest.json').read_text(encoding='utf-8'))
+    latest_meta=json.loads(storage.read_text((latest/'manifest.json')))
     run_id=pointer['latestRunId'] if latest_meta['mode'] in {'parse','source_only'} and latest_meta['status']!='completed' else pointer.get('coverageRunId',pointer['latestRunId'])
-    run=safe_path(coverage/'runs',run_id);metadata=json.loads((run/'manifest.json').read_text(encoding='utf-8'))
+    run=safe_path(coverage/'runs',run_id);metadata=json.loads(storage.read_text(run/'manifest.json'))
     integrity=validate_run(directory,run)
     if not integrity['valid']:
         raise ValueError('A2_requires_valid_A1_evidence: '+str(integrity['issues']))
     destination=coverage/'facts';manifest_path=destination/'manifest.json'
     previous=baseline
-    if manifest_path.is_file():
-        existing=json.loads(manifest_path.read_text(encoding='utf-8'))
+    if storage.is_file(manifest_path):
+        existing=json.loads(storage.read_text(manifest_path))
         old_path=safe_path(destination,existing['graphFile'])
         if file_hash(old_path)!=existing['sha256']:
             raise ValueError('canonical_unknown_archive_hash_mismatch')
-        previous=previous or json.loads(old_path.read_text(encoding='utf-8'))
+        previous=previous or json.loads(storage.read_text(old_path))
         if not force and existing['coverageRunId']==run_id and existing.get('builderIdentity')==builder_identity():
             return previous
     rows,_=read_jsonl(run/'evidence.jsonl');evidence={r['evidenceId']:r for r in rows}
-    inventory=json.loads((run/'source_inventory.json').read_text(encoding='utf-8'))['members']
+    inventory=json.loads(storage.read_text((run/'source_inventory.json')))['members']
     results,_=read_jsonl(run/'processing_results.jsonl')
     builder=UnknownBuilder(metadata['snapshotId'],metadata['sourceSha256'],metadata['parserIdentity'],previous)
     for member in inventory:

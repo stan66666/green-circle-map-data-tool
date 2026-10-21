@@ -9,6 +9,7 @@ import time
 import uuid
 from collections import Counter, defaultdict
 from pathlib import Path
+import coverage_storage as storage
 
 from coverage_ledger import atomic_json, file_hash, read_jsonl, safe_path, validate_run
 from build_coverage_facts import evidence_bytes, hash_value, source_key
@@ -334,20 +335,20 @@ def interpret_graph(graph, snapshot_id, unknowns, evidence_catalogue, rule=None)
 
 def _build_mechanic_facts(map_directory, force=False):
     directory=Path(map_directory).resolve();coverage=directory/'artifacts/coverage';facts=coverage/'facts'
-    index=json.loads((facts/'manifest.json').read_text(encoding='utf-8'));unknown_path=safe_path(facts,index['graphFile'])
+    index=json.loads(storage.read_text((facts/'manifest.json')));unknown_path=safe_path(facts,index['graphFile'])
     if file_hash(unknown_path)!=index['sha256']:raise ValueError('phase3_unknown_integrity_failed')
-    unknown=json.loads(unknown_path.read_text(encoding='utf-8'));run=safe_path(coverage/'runs',unknown['coverageRunId'])
+    unknown=json.loads(storage.read_text(unknown_path));run=safe_path(coverage/'runs',unknown['coverageRunId'])
     if not validate_run(directory,run)['valid']:raise ValueError('phase3_raw_evidence_integrity_failed')
     destination=coverage/'mechanics';identity=rule_identity()
-    if (destination/'manifest.json').is_file():
-        previous=json.loads((destination/'manifest.json').read_text(encoding='utf-8'))
+    if storage.is_file(destination/'manifest.json'):
+        previous=json.loads(storage.read_text((destination/'manifest.json')))
         if not force and previous['ruleIdentity']==identity and previous['unknownGraphSha256']==index['sha256']:
             archive=safe_path(destination,previous['graphFile'])
             if file_hash(archive)!=previous['sha256']:raise ValueError('phase3_cache_integrity_failed')
-            return json.loads(archive.read_text(encoding='utf-8'))
+            return json.loads(storage.read_text(archive))
     started=time.perf_counter();records,errors=read_jsonl(run/'evidence.jsonl')
     if errors:raise ValueError('phase3_evidence_jsonl_corrupt')
-    evidence={r['evidenceId']:r for r in records};inventory=json.loads((run/'source_inventory.json').read_text(encoding='utf-8'))['members'];sources=[]
+    evidence={r['evidenceId']:r for r in records};inventory=json.loads(storage.read_text((run/'source_inventory.json')))['members'];sources=[]
     for member in inventory:
         if member['sourceKind']!='archive_member' or not (member.get('sourceName') or '').lower().endswith('.j'):continue
         record=next((evidence[i] for i in member.get('evidenceIds',[]) if evidence[i]['evidenceKind']=='decoded_bytes'),None)
@@ -388,8 +389,8 @@ def build_mechanic_facts(map_directory, force=False):
     """Every sidecar attempt is durable, including failed cache/integrity reads."""
     directory=Path(map_directory).resolve();destination=directory/'artifacts/coverage/mechanics'
     previous_pointer=destination/'processing.json'
-    if previous_pointer.is_file():
-        previous=json.loads(previous_pointer.read_text(encoding='utf-8'))
+    if storage.is_file(previous_pointer):
+        previous=json.loads(storage.read_text(previous_pointer))
         if previous['status']=='started':
             previous.update(status='interrupted',reason='previous_attempt_without_terminal_outcome')
             previous_name=previous['attemptId'].split(':')[-1]

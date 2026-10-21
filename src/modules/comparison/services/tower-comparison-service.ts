@@ -23,6 +23,8 @@ import { aggregateSemanticChanges } from '../utils/comparison-semantic-aggregati
 
 const UNKNOWN = '未找到';
 const UNCERTAIN = '当前无法确认';
+const sourceTowerUnits=new WeakMap<object,string>();
+export function sourceTowerUnit(tower:object){return sourceTowerUnits.get(tower)??null;}
 
 interface BuildComparisonInput {
   baselineLabel: string;
@@ -807,13 +809,14 @@ function compareCategory(
       }
     }
     const deduplicatedChanges = aggregation.changes;
-    return {
+    const row:PlayerTowerComparison={
       towerName: cleanText(newTower.tower_name || oldTower.tower_name),
       category,
       status: moduleStatus(deduplicatedChanges),
       changes: deduplicatedChanges,
       ...(aggregation.projections.length ? { rawCandidateCount: changes.length, semanticProjections: aggregation.projections } : {}),
     };
+    sourceTowerUnits.set(row,oldTower.tower_key);return row;
   });
 }
 
@@ -834,6 +837,9 @@ export function buildTowerComparisonReport(input: BuildComparisonInput): TowerCo
       input.currentManifest.completeness,
     ),
   ];
+  if(/^[a-f0-9]{64}$/u.test(input.baselineManifest.mapSha256) && input.baselineManifest.mapSha256===input.currentManifest.mapSha256) {
+    for(const tower of towers){tower.status='unchanged';tower.changes=[];delete tower.semanticProjections;delete tower.rawCandidateCount;}
+  }
   return {
     baselineLabel: cleanText(input.baselineLabel),
     currentLabel: cleanText(input.currentLabel),

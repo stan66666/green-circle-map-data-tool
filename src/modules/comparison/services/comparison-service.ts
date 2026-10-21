@@ -1,3 +1,6 @@
+import {applyLocatedFormulaChanges} from './structure-formula-comparison.js';
+import {readSourceInventory,buildSourceChangeReconciliation} from './source-change-reconciliation.js';
+import {performanceSpan} from '../../maps/services/performance-trace.js';
 import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -30,12 +33,14 @@ import {
   createCommonFactLayerReader,
 } from './common-fact-comparison-service.js';
 import { buildCommonFactDomainCoverage } from './common-fact-domain-adapter.js';
-import { currentSnapshotRules, snapshotIdentityMatches } from './snapshot-identity.js';
+import { currentSnapshotRules, snapshotExtractionIdentityMatches, historicalSourceProjectionReadable } from './snapshot-identity.js';
 import { constrainLegacyEvidence, constrainLegacyFacts } from './legacy-proof-boundary.js';
+import {readSourceFieldIndex} from '@/modules/maps/services/source-field-witness.js';
+import {applySourceFieldValidation,applyMonsterSourceFieldValidation,sourceValidatedTowerStatus} from './source-field-change-classifier.js';
 import { readCanonicalFactSnapshot } from '@/modules/maps/services/canonical-coverage-service.js';
 import { buildDataCoverageComparison } from './data-coverage-comparison-service.js';
 import { readMechanicComparisonSnapshot } from '@/modules/maps/services/mechanic-fact-service.js';
-import { compareMechanics } from './mechanic-comparison-service.js';
+import { compareMechanicNamespaces,attachMechanicSourceEvidence,reconcileNativeMechanicSourceEquivalence } from './mechanic-comparison-service.js';
 
 interface FreshMonsterRepositoryDocument {
   schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
@@ -279,7 +284,7 @@ export class ComparisonService {
       || (this.dependencies.expectedProfileSchemaVersion !== undefined
         && manifest.profileSchemaVersion !== this.dependencies.expectedProfileSchemaVersion)
       || manifest.completeness.towerInventory !== true
-      || (manifest.snapshotIdentity && !snapshotIdentityMatches(manifest.snapshotIdentity, map.fileHash, currentSnapshotRules()))
+      || (manifest.snapshotIdentity && !snapshotExtractionIdentityMatches(manifest.snapshotIdentity, map.fileHash, currentSnapshotRules())&&!historicalSourceProjectionReadable(manifest.snapshotIdentity,map.fileHash,currentSnapshotRules()))
     ) return false;
 
     const databaseRoot = artifactPath(map, 'tower_database');
@@ -343,16 +348,18 @@ export class ComparisonService {
       throw new Error('选择的地图不存在');
     }
 
+    const endStage0=performanceSpan('compare.load_artifacts');
     const [baselineData, currentData] = await Promise.all([
       this.readComparableData(baselineMap),
       this.readComparableData(currentMap),
     ]);
+    endStage0();
     const baselineArtifact = baselineData.artifact;
     const currentArtifact = currentData.artifact;
     const rules = currentSnapshotRules();
     const sourceUnavailableBaselines: MapRecord[] = [];
     for (const [map, artifact] of [[baselineMap, baselineArtifact], [currentMap, currentArtifact]] as const) {
-      if (artifact.manifest.snapshotIdentity && !snapshotIdentityMatches(artifact.manifest.snapshotIdentity, map.fileHash, rules)) {
+      if (artifact.manifest.snapshotIdentity && !snapshotExtractionIdentityMatches(artifact.manifest.snapshotIdentity, map.fileHash, rules)&&!historicalSourceProjectionReadable(artifact.manifest.snapshotIdentity,map.fileHash,rules)) {
         throw new ComparisonDataError(map.id, map.version || map.name, 'Snapshot Identity 已失效：请在隔离环境按当前规则重提取参与比较的一侧');
       }
       if (artifact.manifest.snapshotIdentity) {
@@ -367,13 +374,15 @@ export class ComparisonService {
         if (actualHash !== map.fileHash) throw new ComparisonDataError(map.id, map.version || map.name, '当前源地图与 Snapshot Identity 不一致');
       }
     }
-    if (Boolean(baselineArtifact.manifest.snapshotIdentity) !== Boolean(currentArtifact.manifest.snapshotIdentity)) {
-      throw new ComparisonDataError(baselineMap.id, baselineMap.version || baselineMap.name, '不能混合旧身份工件和新身份工件作为同规则比较');
-    }
-    if (baselineArtifact.manifest.parserVersion !== currentArtifact.manifest.parserVersion) {
+    // A missing legacy identity cannot certify facts or defaults. Permit only
+    // the source-reader path; both original ledgers are required below.
+    const mixedIdentity=Boolean(baselineArtifact.manifest.snapshotIdentity)!==Boolean(currentArtifact.manifest.snapshotIdentity);
+    const sourceOnly=mixedIdentity||historicalSourceProjectionReadable(baselineArtifact.manifest.snapshotIdentity,baselineMap.fileHash,rules)||historicalSourceProjectionReadable(currentArtifact.manifest.snapshotIdentity,currentMap.fileHash,rules);
+    if (!sourceOnly&&baselineArtifact.manifest.parserVersion !== currentArtifact.manifest.parserVersion) {
       throw new ComparisonDataError(baselineMap.id, baselineMap.version || baselineMap.name,
         '两张地图使用的解析规则不同，请按相同规则重新解析后再对比');
     }
+    const endStage1=performanceSpan('compare.traditional_towers');
     const towerReport = buildTowerComparisonReport({
       baselineLabel: `${baselineMap.name} ${baselineMap.version}`.trim(),
       currentLabel: `${currentMap.name} ${currentMap.version}`.trim(),
@@ -384,18 +393,26 @@ export class ComparisonService {
       baselineEvidence: baselineArtifact.evidence,
       currentEvidence: currentArtifact.evidence,
     });
+    endStage1();
+    const endStage2=performanceSpan('compare.monsters');
     const monsterReport = buildMonsterComparisonReport(
       baselineArtifact.monsters,
       currentArtifact.monsters,
     );
+    endStage2();
+    const endStage3=performanceSpan('compare.classified');
     const classifiedTowerReport = buildClassifiedTowerComparisonReport(
       baselineData.classifiedTowers,
       currentData.classifiedTowers,
     );
+    endStage3();
+    const endStage4=performanceSpan('compare.common');
     const commonFactComparison = buildCommonFactComparisonReport(
-      baselineArtifact.commonFacts,
-      currentArtifact.commonFacts,
+      sourceOnly?null:baselineArtifact.commonFacts,
+      sourceOnly?null:currentArtifact.commonFacts,
     );
+    endStage4();
+    if(sourceOnly)commonFactComparison.issues.push('历史提取修订不同；派生事实/默认值比较已关闭。双方字段及脚本均由同一当前原图读取规则重新核对，历史材料保留。');
     for (const map of sourceUnavailableBaselines) {
       commonFactComparison.issues.push(`${map.version || map.name} 内置基座不含原图；已核验快照身份，原始地图运行时覆盖仍未证明。`);
     }
@@ -403,7 +420,32 @@ export class ComparisonService {
       commonFactComparison.knownCoverage.baselineSnapshotIdentity = baselineArtifact.manifest.snapshotIdentity ? 'verified' : 'legacy_unverified';
       commonFactComparison.knownCoverage.currentSnapshotIdentity = currentArtifact.manifest.snapshotIdentity ? 'verified' : 'legacy_unverified';
     }
+    const oldInterpretation=baselineArtifact.commonFacts?.reconstructionSnapshot,newInterpretation=currentArtifact.commonFacts?.reconstructionSnapshot;
+    const [baselineCanonical,currentCanonical]=await Promise.all([
+      readCanonicalFactSnapshot(baselineMap.dataDirectory,baselineMap.fileHash,sourceOnly?baselineArtifact.sourceKnownFacts:baselineArtifact.commonFacts),
+      readCanonicalFactSnapshot(currentMap.dataDirectory,currentMap.fileHash,sourceOnly?currentArtifact.sourceKnownFacts:currentArtifact.commonFacts),
+    ]);
+    if(sourceOnly&&(baselineCanonical.unknownAvailability!=='available'||currentCanonical.unknownAvailability!=='available'))throw new ComparisonDataError(currentMap.id,currentMap.version||currentMap.name,'历史材料仅能在双方原始地图与来源账本可独立核验时比较，当前证据缺失');
+    // Source buffers are scoped to this phase, not retained by the later mechanic phase.
+    const {sourceValidation,sourceReconciliation}=await (async()=>{
+    const [baselineSourceContext,currentSourceContext]=await Promise.all([
+      readSourceInventory(baselineMap.dataDirectory,baselineMap.fileHash,baselineCanonical),
+      readSourceInventory(currentMap.dataDirectory,currentMap.fileHash,currentCanonical),
+    ]);
+    // All comparisons pass through the same source gate. Missing bilateral
+    // ledgers produce visible limits and pending candidates, not certified
+    // projection changes or an unqualified no-change result.
+    const oldFields=await readSourceFieldIndex(baselineMap.dataDirectory,baselineMap.fileHash,baselineCanonical,baselineSourceContext),newFields=await readSourceFieldIndex(currentMap.dataDirectory,currentMap.fileHash,currentCanonical,currentSourceContext);
+    const sourceValidation=applySourceFieldValidation([towerReport,classifiedTowerReport],oldFields,newFields);
+    applyMonsterSourceFieldValidation(monsterReport,oldFields,newFields,sourceValidation);
+    const sourceReconciliation=await buildSourceChangeReconciliation(baselineMap.dataDirectory,currentMap.dataDirectory,baselineMap.fileHash,currentMap.fileHash,baselineCanonical,currentCanonical,{towers:towerReport.towers,classifiedTowers:classifiedTowerReport.towers,monsters:monsterReport.monsters},{baseline:baselineArtifact.evidence,current:currentArtifact.evidence},{baseline:baselineSourceContext,current:currentSourceContext});
+      return {sourceValidation,sourceReconciliation};
+    })();
+    if(sourceOnly&&!sourceReconciliation?.inventoryVerified)throw new ComparisonDataError(currentMap.id,currentMap.version||currentMap.name,'历史版本原图证据核验失败；未使用旧默认值或派生事实');
+    if(sourceReconciliation){applyLocatedFormulaChanges(towerReport.towers,sourceReconciliation,sourceValidation);for(const tower of towerReport.towers)tower.status=sourceValidatedTowerStatus(tower.changes);for(const key of ['added','removed','modified','uncertain','unchanged'] as const)towerReport.summary[key]=towerReport.towers.filter(t=>t.status===key).length;}
+    const endStage5=performanceSpan('compare.domain_adapter');
     const commonFactDomainCoverage = buildCommonFactDomainCoverage({
+      sourceValidation,
       baseline: baselineArtifact.commonFacts,
       current: currentArtifact.commonFacts,
       commonReport: commonFactComparison,
@@ -411,6 +453,7 @@ export class ComparisonService {
       classifiedTowerReport,
       monsterReport,
     });
+    endStage5();
     const announcementAudit = buildAnnouncementAudit({
       announcement: currentArtifact.announcement,
       baselineAnnouncement: baselineArtifact.announcement,
@@ -425,17 +468,29 @@ export class ComparisonService {
         currentMap.id,
       ),
     });
-    const [baselineCanonical,currentCanonical]=await Promise.all([
-      readCanonicalFactSnapshot(baselineMap.dataDirectory,baselineMap.fileHash,baselineArtifact.commonFacts),
-      readCanonicalFactSnapshot(currentMap.dataDirectory,currentMap.fileHash,currentArtifact.commonFacts),
-    ]);
     const dataCoverageComparison=buildDataCoverageComparison(baselineCanonical,currentCanonical,
       baselineMap.fileHash,currentMap.fileHash,commonFactComparison.knowledgeEvents);
-    const baselineMechanics=await readMechanicComparisonSnapshot(baselineMap.dataDirectory,baselineCanonical);
-    const currentMechanics=await readMechanicComparisonSnapshot(currentMap.dataDirectory,currentCanonical);
-    const mechanicComparison=compareMechanics(baselineMechanics,currentMechanics);
+    const endStage7=performanceSpan('compare.mechanic_load');
+    const mechanicsGate={availability:'source_unavailable' as const,document:null,projection:'comparison_facts_only' as const,issues:['历史提取/默认值契约不兼容；仅当前双侧原图定位器可确认源计算变化，旧派生机制未混比。']};
+    const baselineMechanics=sourceOnly?mechanicsGate:await readMechanicComparisonSnapshot(baselineMap.dataDirectory,baselineCanonical);
+    const currentMechanics=sourceOnly?mechanicsGate:await readMechanicComparisonSnapshot(currentMap.dataDirectory,currentCanonical);
+    // Native source interpretation and independent tower reconstruction are different namespaces.
+    // A newly reconstructed tower does not imply removal of the existing native source graph.
+    const reconstructed=Boolean(oldInterpretation||newInterpretation);
+    const baselineNative=!sourceOnly&&reconstructed&&oldInterpretation?await readMechanicComparisonSnapshot(baselineMap.dataDirectory,baselineCanonical,'native'):baselineMechanics;
+    const currentNative=!sourceOnly&&reconstructed&&newInterpretation?await readMechanicComparisonSnapshot(currentMap.dataDirectory,currentCanonical,'native'):currentMechanics;
+    endStage7();
+    const endStage8=performanceSpan('compare.mechanics');
+    const mechanicComparison=sourceOnly?compareMechanicNamespaces(mechanicsGate,mechanicsGate,mechanicsGate,mechanicsGate,{oldReconstructed:false,currentReconstructed:false}):compareMechanicNamespaces(baselineMechanics,currentMechanics,baselineNative,currentNative,{oldReconstructed:Boolean(oldInterpretation),currentReconstructed:Boolean(newInterpretation)});
+    if(!sourceOnly)reconcileNativeMechanicSourceEquivalence(mechanicComparison.nativeSourceComparison??mechanicComparison,baselineNative,currentNative,sourceReconciliation,baselineCanonical,currentCanonical);
+    attachMechanicSourceEvidence(mechanicComparison,baselineCanonical,currentCanonical,sourceReconciliation);
+    if(mechanicComparison.nativeSourceComparison)attachMechanicSourceEvidence(mechanicComparison.nativeSourceComparison,baselineCanonical,currentCanonical,sourceReconciliation);
+    endStage8();
     return {
       ...towerReport,
+      ...(sourceReconciliation?{sourceReconciliation}:{}),
+      ...(sourceOnly?{sourceComparisonMode:{reader:'original-source-1' as const,baselineParser:baselineArtifact.manifest.parserVersion,currentParser:currentArtifact.manifest.parserVersion,derivedFactsDisabled:true as const,historyPreserved:true as const}}:{}),
+      ...(sourceValidation?{sourceValidation}:{}),
       ...(baselineMechanics.availability==='legacy_missing'&&currentMechanics.availability==='legacy_missing'?{}:{mechanicComparison}),
       ...(baselineCanonical.unknownAvailability==='legacy_missing'&&currentCanonical.unknownAvailability==='legacy_missing'
         ? {} : {dataCoverageComparison}),
@@ -456,6 +511,7 @@ export class ComparisonService {
     monsters: FreshMonsterRepositoryDocument;
     announcement: UpdateAnnouncementDocument | null;
     commonFacts: CommonFactLayerDocument | null;
+    sourceKnownFacts: CommonFactLayerDocument | null;
   }> {
     const manifest = asManifest(
       await readJson(artifactPath(map, 'manifest.json')),
@@ -514,7 +570,7 @@ export class ComparisonService {
         '解析工件与登记地图不一致',
       );
     }
-    if (manifest.snapshotIdentity && !snapshotIdentityMatches(manifest.snapshotIdentity, map.fileHash, currentSnapshotRules())) {
+    if (manifest.snapshotIdentity && !snapshotExtractionIdentityMatches(manifest.snapshotIdentity, map.fileHash, currentSnapshotRules())&&!historicalSourceProjectionReadable(manifest.snapshotIdentity,map.fileHash,currentSnapshotRules())) {
       throw new ComparisonDataError(map.id, map.version || map.name, '解析规则已更新，请重新解析地图');
     }
     if (manifest.status !== 'ready' && manifest.status !== 'needs_review') {
@@ -551,6 +607,9 @@ export class ComparisonService {
         '地图声明具备公共事实差异层，但对应工件缺失',
       );
     }
+    // Preserve historical reference integrity separately from the conservative
+    // current interpretation. Source-only validation does not certify old facts.
+    const sourceKnownFacts=commonFacts;
     if (!manifest.snapshotIdentity) {
       constrainLegacyEvidence(evidence);
       if (commonFacts) commonFacts = constrainLegacyFacts(commonFacts);
@@ -571,7 +630,7 @@ export class ComparisonService {
         }
       }
     }
-    return { manifest, profiles, evidence, monsters, announcement, commonFacts };
+    return { manifest, profiles, evidence, monsters, announcement, commonFacts, sourceKnownFacts };
   }
 
   private async readTowerDatabase(

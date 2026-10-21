@@ -55,12 +55,12 @@ function SpecialMonsterBadge({ visible, chanceText = '' }: { visible: boolean; c
   );
 }
 
-function RandomSkillPool({ skills }: { skills: MonsterRandomSkillView[] }) {
+function RandomSkillPool({ skills,read }: { skills: MonsterRandomSkillView[];read?:boolean }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const selectedSkill = skills.find((skill) => skill.key === selectedKey);
   return (
     <details className="monster-rule-details monster-random-pool">
-      <summary>{`查看随机技能池（${skills.length}种）`}</summary>
+      <summary>{`查看随机技能池（${read===false?'未完整读取，待核实':skills.length+'种'}）`}</summary>
       <div className="monster-random-pool-layout">
         <div className="monster-random-skill-list" role="list" aria-label="随机技能列表">
           {skills.map((skill) => {
@@ -103,7 +103,7 @@ function CaptureRule({ title, rule }: { title: string; rule: MonsterCaptureRuleV
       <details><summary>抓取技能原说明（参考）</summary><p>{rule.tooltip || '游戏内中文说明未找到'}</p></details>
       <p>{rule.baseAttackNote}</p>
       <div className="monster-rule-facts">
-        <p><strong>抓取限制</strong><span>{`最多${rule.maximumPets || 3}只，目标等级不超过${rule.maximumTargetLevel || 12}级`}</span></p>
+        <p><strong>抓取限制</strong><span>{`最多${rule.maximumPets ?? '未知'}只，目标等级不超过${rule.maximumTargetLevel ?? '未知'}级`}</span></p>
         <p><strong>抓取消耗</strong><span>{rule.captureCostText || '未找到'}</span></p>
         <p><strong>维持与控制</strong><span>{rule.upkeepText || '未找到'}</span></p>
         <p><strong>成长方式</strong><span>{rule.growthText || '未找到'}</span></p>
@@ -112,7 +112,7 @@ function CaptureRule({ title, rule }: { title: string; rule: MonsterCaptureRuleV
         <p><strong>共同特性</strong><span>{rule.commonTraits.join('、') || '未找到'}</span></p>
         <p><strong>跟随规则</strong><span>{rule.controlText || '未找到'}</span></p>
       </div>
-      <RandomSkillPool skills={rule.randomSkills} />
+      <RandomSkillPool skills={rule.randomSkills} read={rule.randomPoolRead} />
       <details className="monster-rule-details">
         <summary>{`查看额外随机天赋（${rule.randomTalents.length}种）`}</summary>
         <div className="monster-talent-list">

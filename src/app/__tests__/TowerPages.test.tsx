@@ -4,6 +4,44 @@ import userEvent from '@testing-library/user-event';
 import type { DesktopApi } from '@/shared/types/desktop-api.js';
 import type { TowerPlayerProfile } from '@/modules/tower-player-profiles/types/tower-player-profile.js';
 import { App } from '../App.js';
+import { useInterfaceSettingsStore } from '@/modules/settings/store/interface-settings-store.js';
+
+// Shared modal/data behavior uses the model-card reading surface; the technology
+// inline surface is covered independently below and in real Electron acceptance.
+beforeEach(() => useInterfaceSettingsStore.setState({ theme: 'minimal' }));
+afterEach(() => useInterfaceSettingsStore.setState({ theme: 'technology' }));
+
+it('科技目录通过模型卡片打开中文技能，关闭后恢复卡片焦点', async () => {
+  useInterfaceSettingsStore.setState({ theme: 'technology' });
+  installTowerApi({ ...growthProfile, skills: growthProfile.skills.map(skill => ({ ...skill, reviewNotes: ['这个伤害公式需要人工核实'] })) });
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: '成长塔管理' }));
+  expect(document.querySelector('.workbench-catalog')).toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: '成长塔详情' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  const expand = await screen.findByRole('button', { name: '查看中文技能 风行塔' });
+  await user.click(expand);
+  const dialog = await screen.findByRole('dialog', { name: '成长塔详情' });
+  expect(await within(dialog).findByRole('heading', { name: '疯狂箭 · 1级' })).toBeInTheDocument();
+  expect(within(dialog).getByText('这个伤害公式需要人工核实')).toBeInTheDocument();
+  await user.click(within(dialog).getByRole('button', { name: '关闭详情' }));
+  expect(expand).toHaveFocus();
+});
+
+it('逐级说明保留当前等级附加条件，低等级不带入满级加成',async()=>{
+  const low='增加20%的攻击速度；不能与加速光环叠加。';
+  const high='增加300%的攻击速度；不能与加速光环叠加，流星伤害增加至150000，增加流星晕眩时间为1.5秒';
+  const skill=growthProfile.skills[0],base=skill.levels[0];
+  installTowerApi({...growthProfile,skills:[{...skill,name:'急速',levels:[{...base,key:'A04I:1',label:'1级',descriptions:[low],summaryLines:[low]},{...base,key:'A04I:11',label:'11级',descriptions:[high],summaryLines:[high]}],mapData:{perLevel:[],shared:[],allLevelOverview:[{label:'效果说明',value:high}]}}]});
+  const user=userEvent.setup();render(<App />);
+  await user.click(screen.getByRole('button',{name:'成长塔管理'}));await user.click(await screen.findByRole('button',{name:'查看中文技能 风行塔'}));
+  const dialog=await screen.findByRole('dialog',{name:'成长塔详情'});
+  const preview=dialog.querySelector('.skill-mechanism-preview')!;
+  expect(preview).toHaveTextContent('增加20%');expect(preview).not.toHaveTextContent('1.5秒');
+  await user.click(within(dialog).getByRole('button',{name:'查看急速11级数据'}));
+  expect(preview).toHaveTextContent('增加300%');expect(preview).toHaveTextContent('流星伤害增加至150000');expect(preview).toHaveTextContent('1.5秒');expect(preview).toBeVisible();
+});
 
 const mapRecord = {
   id: 'map-1',

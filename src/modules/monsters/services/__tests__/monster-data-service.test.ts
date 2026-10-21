@@ -60,6 +60,44 @@ describe('怪物数据服务', () => {
 
   afterEach(async () => rm(root, { recursive: true, force: true }));
 
+  it('严格读取新增复核元数据，并把升级关联的未知向上聚合', async () => {
+    const doc = repositoryDocument();
+    const linked = {
+      ...doc.beastmasterPets[0].retainedAbilities[0], abilityId: 'Srtt', actualEffectText: '',
+      configurationKind: 'native_upgrade_link', sourceRequirements: 'Rhrt',
+      rawParameters: { UnitID1: 'hrtt', ignoredNumber: 10, ignoredObject: {} },
+      reviewReasons: ['实际转换尚未核实。', null, false, {}, '实际转换尚未核实。'],
+      needsManualReview: false,
+    };
+    await writeFile(path.join(root, 'artifacts', 'monsters', 'monster_repository.json'), JSON.stringify({
+      ...doc, beastmasterPets: [{ ...doc.beastmasterPets[0], retainedAbilities: [linked] }],
+    }), 'utf8');
+    const map = mapRecord(root);
+    const view = await new MonsterDataService({ listMaps: () => [map], getByIds: () => new Map([[map.id, map]]) }).getMapData(map.id);
+    expect(view.beastmasterPets[0].retainedAbilities[0]).toMatchObject({
+      configurationKind: 'native_upgrade_link', sourceRequirements: 'Rhrt',
+      sourceParameters: { UnitID1: 'hrtt' }, reviewReasons: ['实际转换尚未核实。'], needsManualReview: true,
+    });
+    expect(view.beastmasterPets[0].retainedAbilities[0].sourceParameters).toEqual({ UnitID1: 'hrtt' });
+    expect(view.beastmasterPets[0].skills[0].confirmationText).toBe('待确认');
+    expect(view.beastmasterPets[0].needsManualReview).toBe(true);
+    expect(view.fumoPets[0].retainedAbilities[0].configurationKind).toBeUndefined();
+    expect(view.fumoPets[0].retainedAbilities[0].reviewReasons).toEqual([]);
+  });
+
+  it('不把未知分类或非数组原因解释为已核实的能力', async () => {
+    const doc = repositoryDocument();
+    const malformed = { ...doc.beastmasterPets[0].retainedAbilities[0], configurationKind: true,
+      sourceRequirements: {}, rawParameters: ['UnitID1'], reviewReasons: '不是数组', needsManualReview: 'true' };
+    await writeFile(path.join(root, 'artifacts', 'monsters', 'monster_repository.json'), JSON.stringify({
+      ...doc, beastmasterPets: [{ ...doc.beastmasterPets[0], retainedAbilities: [malformed] }],
+    }), 'utf8');
+    const map = mapRecord(root);
+    const view = await new MonsterDataService({ listMaps: () => [map], getByIds: () => new Map([[map.id, map]]) }).getMapData(map.id);
+    expect(view.beastmasterPets[0].retainedAbilities[0]).toMatchObject({ sourceRequirements: '', sourceParameters: {}, reviewReasons: [] });
+    expect(view.beastmasterPets[0].retainedAbilities[0].configurationKind).toBeUndefined();
+  });
+
   it('只向页面返回中文玩家字段，不泄露原始编号和来源行', async () => {
     const map = mapRecord(root);
     const service = new MonsterDataService({

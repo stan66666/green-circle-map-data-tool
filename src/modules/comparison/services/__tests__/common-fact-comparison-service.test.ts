@@ -9,12 +9,15 @@ import type {
   CommonFactRecord,
 } from '@/shared/types/common-fact-layer.js';
 import {
-  buildCommonFactComparisonReport,
+  buildCommonFactComparisonReport as compareFacts,
   createCommonFactLayerReader,
   readCommonFactLayer,
 } from '../common-fact-comparison-service.js';
 
 const MAP_HASH = 'a'.repeat(64);
+// Existing scenarios compare different original maps. Same-map corrections have a separate regression suite.
+function buildCommonFactComparisonReport(old:CommonFactLayerDocument|null,now:CommonFactLayerDocument|null){return compareFacts(old,now?{...now,mapSha256:'b'.repeat(64)}:null);}
+
 
 function hash(value: Uint8Array): string {
   return createHash('sha256').update(value).digest('hex');
@@ -434,6 +437,7 @@ describe('Phase 1 knowledge and lineage contracts', () => {
 
   it('counts a reviewed executed formula only with both map-bound source witnesses', () => {
     const before = document('1'.repeat(64), 100, 100), after = structuredClone(before);
+    after.mapSha256='b'.repeat(64);
     for (const [doc, value] of [[before, '基础敏捷 × 基础敏捷 ÷ 2'], [after, '基础敏捷 × 基础敏捷 ÷ 3']] as const) {
       const f = fact('fact:damage', 'unit:h001', 'skill.actual.damage', value);
       doc.sources.push({id:'source:reviewed', sourceType:'reviewed_script_calculation', sourceFile:'war3map.j', sourceLine:'100', rawField:'damage', evidenceId:''});

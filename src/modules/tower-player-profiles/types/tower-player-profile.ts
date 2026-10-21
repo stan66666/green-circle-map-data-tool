@@ -20,6 +20,7 @@ export interface TowerPlayerStats {
 }
 
 export interface TowerPlayerSkill {
+  reviewedCalculationRows?: TowerPlayerSkillDetailRow[];
   mapDataRows?: TowerPlayerSkillDetailRow[];
   mapData?: TowerPlayerSkillMapData;
   reviewNotes?: string[];
@@ -79,6 +80,7 @@ export interface TowerPlayerSkillLevel {
 }
 
 export interface TowerPlayerProfile {
+  reconstruction?:import('@/shared/types/reconstruction-tower-view.js').ReconstructionTowerView;
   towerName: string;
   towerType: string;
   directOnly: boolean;

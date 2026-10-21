@@ -21,7 +21,7 @@ export const interfaceThemeOptions: InterfaceThemeOption[] = [
   {
     id: 'technology',
     name: '科技风',
-    description: '精密结构、命令阵列与克制的冰蓝数据终端。',
+    description: '深海画布、清晰目录与青绿信号的地图工作台。',
   },
 ];
 

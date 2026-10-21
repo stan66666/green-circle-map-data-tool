@@ -1,3 +1,6 @@
+import type {} from '../shared/private-build.js';
+import {MapReadinessCache} from '../modules/maps/services/map-readiness-cache.js';
+import {RuntimeContractService} from '../modules/maps/services/runtime-contract-service.js';
 import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import os from 'node:os';
@@ -6,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { app, BrowserWindow, dialog, ipcMain, type IpcMainInvokeEvent } from 'electron';
 
 import parserConfig from '../../config/map-parser.json' with { type: 'json' };
+import type { BeastmasterLockService } from '../modules/beastmaster-skill-lock/services/beastmaster-lock-service.js';
 
 import { openDatabase } from '../database/connection/database.js';
 import { MapRepository } from '../modules/maps/repository/map-repository.js';
@@ -18,7 +22,10 @@ import { GrowthTowerRepository } from '../modules/growth-towers/repository/growt
 import { GrowthTowerService } from '../modules/growth-towers/services/growth-tower-service.js';
 import { HeroTowerRepository } from '../modules/hero-towers/repository/hero-tower-repository.js';
 import { HeroTowerService } from '../modules/hero-towers/services/hero-tower-service.js';
-import { TowerPlayerProfileReader } from '../modules/tower-player-profiles/services/tower-player-profile-reader.js';
+import {BackgroundProfileReader} from './background-profile-reader.js';
+import {createTaskProcess} from './task-process.js';
+import {artifactMaintenance} from './artifact-maintenance.js';
+import {flushPerformanceEvents,performanceSpan} from '../modules/maps/services/performance-trace.js';
 import { MapArtifactService } from '../modules/maps/services/map-artifact-service.js';
 import { PythonMapArtifactRunner } from '../modules/maps/services/map-artifact-runner.js';
 import { BackgroundComparisonService } from '../modules/comparison/services/background-comparison-service.js';
@@ -37,8 +44,12 @@ import { registerPetsIpc } from './ipc/pets-ipc.js';
 import { registerClassifiedTowersIpc } from './ipc/classified-towers-ipc.js';
 import { registerWindowControlsIpc } from './ipc/window-controls-ipc.js';
 import { registerBackupIpc } from './ipc/backup-ipc.js';
+import { DataMaintenance } from './data-maintenance.js';
+import { MapDeletionService } from '../modules/maps/services/map-deletion-service.js';
+import { drainValidationFingerprintWorkers } from '../modules/maps/services/validation-fingerprint.js';
 import { createMapDialog } from './map-dialog.js';
 import { createWindowOptions } from './window-options.js';
+import { ensureAdministratorStartup } from './administrator-startup.js';
 import { createRuntimeJsonlLogger } from './runtime-jsonl-logger.js';
 import { prepareScreenshotRuntime } from './screenshot-runtime.js';
 import { packagedUserProfile } from './runtime-profile.js';
@@ -50,12 +61,29 @@ import {
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 let mainWindow: BrowserWindow | null = null;
+let backgroundProfileReader:BackgroundProfileReader|null=null;
 let database: ReturnType<typeof openDatabase> | null = null;
+let parsingService:MapArtifactService|null=null;
+let dataMaintenance:DataMaintenance|null=null;
+let dataQuitPending=false;let dataQuitReady=false;
 let comparisonService: BackgroundComparisonService | null = null;
+let beastmasterLockService: BeastmasterLockService | null = null;
+let beastmasterQuitPending = false;
+let beastmasterQuitReady = false;
+let drainBeastmasterLogs = async (): Promise<void> => {};
 const screenshotMode = process.argv.includes('--capture-screenshot');
 const screenshotProfile = screenshotMode
   ? path.join(os.tmpdir(), `green-circle-screenshot-${process.pid}`)
   : null;
+// Opt-in local reader audit: use the existing QA profile before any database
+// service starts, including when no main-process Inspector is attached.
+const readerAuditProfile=process.argv.includes('--reader-audit')?process.env.GC_READER_AUDIT_PROFILE:undefined;
+if(process.argv.includes('--reader-audit')) {
+  if(!readerAuditProfile||!path.isAbsolute(readerAuditProfile)||path.basename(readerAuditProfile)!=='green-circle-map-manager-user-v1'
+    ||!existsSync(path.join(readerAuditProfile,'app_data/database/green-circle.db')))throw new Error('Reader audit requires an existing isolated QA profile');
+  app.setPath('userData',readerAuditProfile);app.setPath('sessionData',readerAuditProfile);
+  void app.whenReady().then(()=>console.info('READER_AUDIT_RUNTIME '+JSON.stringify({versions:process.versions,userData:app.getPath('userData'),gpu:app.getGPUFeatureStatus()})));
+}
 
 if (screenshotMode) {
   app.disableHardwareAcceleration();
@@ -64,7 +92,7 @@ if (screenshotMode) {
   app.commandLine.appendSwitch('in-process-gpu');
 }
 
-if (app.isPackaged && !screenshotProfile) {
+if (app.isPackaged && !screenshotProfile && !readerAuditProfile) {
   const profile = packagedUserProfile(app.getPath('appData'));
   mkdirSync(profile, { recursive: true });
   app.setPath('userData', profile);
@@ -153,15 +181,31 @@ async function createMainWindow(
 
 app.whenReady().then(async () => {
   try {
+    if (!screenshotMode) {
+      if (__GREEN_CIRCLE_PRIVATE_BUILD__ && !await ensureAdministratorStartup(app.isPackaged, app.getAppPath())) { app.quit(); return; }
+      if (!app.requestSingleInstanceLock()) { app.quit(); return; }
+      app.on('second-instance', () => {
+        if (mainWindow?.isMinimized()) mainWindow.restore();
+        mainWindow?.show(); mainWindow?.focus();
+      });
+    }
     const screenshotRequest = parseScreenshotRequest(process.argv, process.cwd());
     const runtimeRoot = getRuntimeRoot();
-    if (screenshotProfile) {
+    if (screenshotProfile && !process.argv.includes('--capture-empty-runtime')) {
       prepareScreenshotRuntime(path.join(process.cwd(), 'app_data'), runtimeRoot);
     }
     database = openDatabase(path.join(runtimeRoot, 'database', 'green-circle.db'));
     const databasePath = path.join(runtimeRoot, 'database', 'green-circle.db');
     const repository = new MapRepository(database);
     rebasePackagedMapPaths(repository, runtimeRoot);
+    const mapDeletionService = new MapDeletionService({ repository,
+      mapsDirectory: path.join(runtimeRoot, 'maps'),
+      comparisonCacheDirectory: path.join(runtimeRoot, 'cache', 'comparisons'),
+      journalDirectory: path.join(runtimeRoot, '.map-deletions'),
+      log: entry => console.error('[maps-delete]', entry),
+    });
+    // Resolve interrupted file moves before backfills or catalog sync can write.
+    await mapDeletionService.recover();
     const fileService = new MapFileService(path.join(runtimeRoot, 'maps'));
     const fileTimeBackfill = await new MapFileTimeBackfillService({
       repository,
@@ -197,9 +241,39 @@ app.whenReady().then(async () => {
       createId: randomUUID,
       now: () => new Date().toISOString(),
     });
+    if (__GREEN_CIRCLE_PRIVATE_BUILD__) {
+    const { default: beastmasterProfiles } = await import('../../config/beastmaster-verified-profiles.json', { with: { type: 'json' } });
+    const { BeastmasterLockService } = await import('../modules/beastmaster-skill-lock/services/beastmaster-lock-service.js');
+    const { registerBeastmasterSkillLockIpc } = await import('./ipc/beastmaster-skill-lock-ipc.js');
+    const writeBeastmasterLog = createRuntimeJsonlLogger(
+      path.join(runtimeRoot, 'logs', 'beastmaster-skill-lock.jsonl'), 'beastmaster-skill-lock');
+    const pendingBeastmasterLogs = new Set<Promise<void>>();
+    drainBeastmasterLogs = async () => { await Promise.all([...pendingBeastmasterLogs]); };
+    const localTestMap = beastmasterProfiles.maps.find((map) => map.name === 'CURRENT_PLATFORM_TEST')!;
+    const supportedMap = repository.listMaps('withArchived').find((map) => beastmasterProfiles.maps.some((profile) => profile.mapSha256 === map.fileHash));
+    // Screenshot snapshots intentionally omit map archives and erase their paths.
+    // Read the existing source only for version detection; config/logs stay isolated.
+    const screenshotSourceDirectory = screenshotMode && supportedMap
+      ? path.join(process.cwd(), 'app_data', 'maps', supportedMap.id, 'source') : null;
+    const screenshotSourceName = screenshotSourceDirectory && existsSync(screenshotSourceDirectory)
+      ? readdirSync(screenshotSourceDirectory).find((name) => /\.(w3x|w3m)$/i.test(name)) : null;
+    beastmasterLockService = new BeastmasterLockService({
+      runtimeRoot, programVersion: app.getVersion(),
+      nativeDirectory: app.isPackaged ? path.join(process.resourcesPath, 'beastmaster') : path.join(process.cwd(), 'dist/native/beastmaster'),
+      mapPath: existsSync(localTestMap.mapPath) ? localTestMap.mapPath : screenshotSourceDirectory && screenshotSourceName ? path.join(screenshotSourceDirectory, screenshotSourceName)
+        : supportedMap ? supportedMap.repositoryFilePath ?? supportedMap.filePath : null,
+      log: (entry) => {
+        const pending = writeBeastmasterLog(entry).catch((error: unknown) => console.error('[beastmaster-log]', error));
+        pendingBeastmasterLogs.add(pending);
+        void pending.finally(() => pendingBeastmasterLogs.delete(pending));
+      },
+    });
+    await beastmasterLockService.initialize();
+    registerBeastmasterSkillLockIpc(ipcMain, beastmasterLockService);
+    }
     const parserScriptPath = app.isPackaged
       ? undefined
-      : path.join(process.cwd(), 'tools', 'parse_registered_map.py');
+      : path.join(screenshotMode&&process.env.GC_PROJECT_ROOT?process.env.GC_PROJECT_ROOT:process.cwd(), 'tools', 'parse_registered_map.py');
     const parserExecutable = app.isPackaged
       ? path.join(process.resourcesPath, 'parser', 'green-circle-parser.exe')
       : process.env.GREEN_CIRCLE_PYTHON ?? 'python';
@@ -211,6 +285,8 @@ app.whenReady().then(async () => {
       void writeComparisonLog(entry).catch((error: unknown) => console.error('[comparison-log]', error));
     };
     const backgroundComparison = new BackgroundComparisonService({
+      createWorker:createTaskProcess,
+      resultCacheDirectory:path.join(runtimeRoot,'cache','comparisons'),
       repository,
       expectedParserVersion: parserConfig.parserVersion,
       expectedProfileSchemaVersion: parserConfig.profileSchemaVersion,
@@ -218,6 +294,8 @@ app.whenReady().then(async () => {
       log: logComparison,
     });
     comparisonService = backgroundComparison;
+    const readinessCache=new MapReadinessCache(pathToFileURL(path.join(currentDirectory,'comparison-worker.js')),{parserVersion:parserConfig.parserVersion,profileSchemaVersion:parserConfig.profileSchemaVersion},logComparison);
+    const readinessControllers=new Map<string,Set<AbortController>>();
     const writeMapArtifactLog = createRuntimeJsonlLogger(
       path.join(runtimeRoot, 'logs', 'map-artifacts.jsonl'),
       'map-artifacts',
@@ -248,19 +326,28 @@ app.whenReady().then(async () => {
       profileSchemaVersion: parserConfig.profileSchemaVersion,
       parserExecutable,
     });
+    const runtimeContractService=new RuntimeContractService({createWorker:createTaskProcess,registryRoot:app.isPackaged?path.join(process.resourcesPath,'runtime-contracts'):path.join(screenshotMode&&process.env.GC_PROJECT_ROOT?process.env.GC_PROJECT_ROOT:process.cwd(),'config/runtime-contracts'),workerUrl:pathToFileURL(path.join(currentDirectory,'runtime-contract-worker.js'))});
     const mapArtifactService = new MapArtifactService({
       repository,
       runner: new PythonMapArtifactRunner({
+        runMaintenance:(request,signal)=>artifactMaintenance(pathToFileURL(path.join(currentDirectory,'artifact-maintenance-worker.js')),request,signal),
         pythonExecutable: parserExecutable,
         scriptPath: parserScriptPath,
+        runtimeRecipe:(sha)=>runtimeContractService.recipe(sha),
       }),
       parserVersion: parserConfig.parserVersion,
       profileSchemaVersion: parserConfig.profileSchemaVersion,
       log: logMapArtifact,
-      onArtifactReady: (map) => towerCatalogSyncService.syncMap(map).then(() => undefined),
-      validateReadyArtifact: (map) =>
-        backgroundComparison.assertMapReadyForComparison(map),
+      onArtifactReady: async(map)=>{const endPrepare=performanceSpan('parser.runtime_contract');await runtimeContractService.prepare(map);endPrepare();const endSync=performanceSpan('parser.catalog_sync');await towerCatalogSyncService.syncMap(map);endSync();},
+      additionalTaskStatus:(mapId)=>runtimeContractService.getTaskStatus(mapId),
+      cancelAdditionalTask:(mapId)=>{const runtime=runtimeContractService.cancel(mapId),controllers=readinessControllers.get(mapId);for(const controller of controllers??[])controller.abort();return runtime||Boolean(controllers?.size);},
+      validateReadyArtifact: async(map) => {
+        const controller=new AbortController(),controllers=readinessControllers.get(map.id)??new Set<AbortController>();controllers.add(controller);readinessControllers.set(map.id,controllers);
+        try{await readinessCache.validate(map,()=>backgroundComparison.assertMapReadyForComparison(map,controller.signal),controller.signal);}
+        finally{controllers.delete(controller);if(!controllers.size)readinessControllers.delete(map.id);}
+      },
     });
+    parsingService=mapArtifactService;
     const monsterDataService = new MonsterDataService(repository);
     const petDataService = new PetDataService(repository);
     const classifiedTowerService = new ClassifiedTowerService(repository);
@@ -280,43 +367,61 @@ app.whenReady().then(async () => {
       createId: randomUUID,
       now: () => new Date().toISOString(),
     });
+    dataMaintenance = new DataMaintenance(async () => {
+      await mapArtifactService.waitForIdle();
+      await backgroundComparison.waitForIdle();
+      await drainValidationFingerprintWorkers();
+    });
+    const dataIpc = dataMaintenance.guardIpc(ipcMain);
     registerMapIpc({
-      ipc: ipcMain,
+      ipc: dataIpc,
       mapService,
       dialog: createMapDialog(),
       mapArtifactService,
+      deletion: {
+        ipc: ipcMain, maintenance: dataMaintenance, service: mapDeletionService,
+        cancelTarget: mapId => {
+          if (repository.getById(mapId, 'withArchived')) mapArtifactService.cancel(mapId);
+          backgroundComparison.cancelForMap(mapId);
+          for (const controller of readinessControllers.get(mapId) ?? []) controller.abort();
+        },
+        forgetMap: mapId => mapService.forgetDeletedMap(mapId),
+      },
       log: (entry) => logMapArtifact({ source: 'maps', ...entry }),
     });
     registerMapArtifactsIpc({
-      ipc: ipcMain,
+      ipc: dataIpc,
       service: mapArtifactService,
       log: (entry) => logMapArtifact({ source: 'map-artifacts-ipc', ...entry }),
     });
     registerComparisonIpc({
-      ipc: ipcMain,
+      ipc: dataIpc,
       service: backgroundComparison,
       log: logComparison,
     });
     registerMonsterIpc({
-      ipc: ipcMain,
+      ipc: dataIpc,
       service: monsterDataService,
       log: (entry) => console.error('[monsters-ipc]', entry),
     });
     registerPetsIpc({
-      ipc: ipcMain,
+      ipc: dataIpc,
       service: petDataService,
       log: (entry) => console.error('[pets-ipc]', entry),
     });
     registerClassifiedTowersIpc({
-      ipc: ipcMain,
+      ipc: dataIpc,
       service: classifiedTowerService,
       log: (entry) => console.error('[classified-towers-ipc]', entry),
     });
     registerBackupIpc({
       ipc: ipcMain,
       service: backupService,
+      maintenance: dataMaintenance,
+      settleMapDeletions: () => mapDeletionService.recover(),
       closeDatabase: async () => {
         await backgroundComparison.dispose();
+        await backgroundProfileReader?.dispose();
         database?.exec('PRAGMA wal_checkpoint(TRUNCATE);');
         database?.close();
         database = null;
@@ -334,11 +439,11 @@ app.whenReady().then(async () => {
       resolveWindow: (event) =>
         BrowserWindow.fromWebContents((event as IpcMainInvokeEvent).sender),
     });
-    registerGrowthTowerIpc({ ipc: ipcMain, service: growthTowerService });
-    registerHeroTowerIpc({ ipc: ipcMain, service: heroTowerService });
+    registerGrowthTowerIpc({ ipc: dataIpc, service: growthTowerService });
+    registerHeroTowerIpc({ ipc: dataIpc, service: heroTowerService });
     registerTowerPlayerProfilesIpc({
-      ipc: ipcMain,
-      reader: new TowerPlayerProfileReader(repository),
+      ipc: dataIpc,
+      reader: backgroundProfileReader=new BackgroundProfileReader(repository,pathToFileURL(path.join(currentDirectory,'tower-profile-worker.js'))),
       log: (entry) => console.error('[tower-player-profiles]', entry),
     });
     await createMainWindow(screenshotRequest);
@@ -350,7 +455,7 @@ app.whenReady().then(async () => {
     if (screenshotRequest && mainWindow) {
       const result = await captureAppScreenshot(mainWindow, screenshotRequest);
       console.log(JSON.stringify({ screenshot: screenshotRequest.outputPath, ...result }));
-      app.quit();
+      if(!process.argv.includes('--capture-keep-open'))app.quit();
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -379,8 +484,26 @@ app.on('window-all-closed', () => {
   }
 });
 
-app.on('before-quit', () => {
-  void comparisonService?.dispose();
+app.on('before-quit', (event) => {
+  if (beastmasterLockService && !beastmasterQuitReady) {
+    event.preventDefault();
+    if (!beastmasterQuitPending) {
+      beastmasterQuitPending = true;
+      void beastmasterLockService.dispose().then(() => drainBeastmasterLogs()).finally(() => { beastmasterQuitReady = true; app.quit(); });
+    }
+    return;
+  }
+  if(!dataQuitReady&&(parsingService||comparisonService)){
+    event.preventDefault();
+    if(!dataQuitPending){
+      dataQuitPending=true;
+      const stopTasks=async()=>{await Promise.allSettled([parsingService?.dispose(),comparisonService?.dispose(),backgroundProfileReader?.dispose()]);};
+      void (dataMaintenance ? dataMaintenance.shutdown(stopTasks) : stopTasks()).then(async()=>{
+        await flushPerformanceEvents();parsingService=null;comparisonService=null;backgroundProfileReader=null;dataQuitReady=true;app.quit();
+      }).catch(error=>{dataQuitPending=false;console.error('[data-shutdown]',error);});
+    }
+    return;
+  }
   comparisonService = null;
   database?.close();
   database = null;

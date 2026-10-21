@@ -138,7 +138,7 @@ function compare(
     baselineLabel: '旧地图 1.0',
     currentLabel: '新地图 2.0',
     baselineManifest: manifest(),
-    currentManifest,
+    currentManifest: {...currentManifest,mapSha256:'b'.repeat(64)},
     baselineProfiles: baseline,
     currentProfiles: current,
     baselineEvidence,

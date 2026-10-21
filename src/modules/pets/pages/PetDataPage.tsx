@@ -128,22 +128,6 @@ export function PetDataPage() {
 
       {state.data && (
         <>
-          <section className="pet-candy-rules" aria-label="糖果升级规则">
-            <header>
-              <span><Candy size={18} aria-hidden="true" /></span>
-              <div><strong>糖果升级</strong><p>{state.data.commonRules.heroEffectNote}</p></div>
-            </header>
-            <div className="pet-rule-notes">
-              <span>{state.data.commonRules.targetDeathChanceText}</span>
-              <span>{state.data.commonRules.extraLevelChanceText}</span>
-            </div>
-            <div className="pet-candy-stages">
-              {state.data.commonRules.stages.map((stage) => (
-                <div key={stage.level}><strong>{stage.level}</strong><span>{stage.randomChance}</span><small>{stage.pity}</small></div>
-              ))}
-            </div>
-          </section>
-
           <div className="pet-filter-control" role="group" aria-label="宠物来源">
             {filters.map((filter) => (
               <button
@@ -208,6 +192,14 @@ export function PetDataPage() {
                   <h3>{selectedSkill?.skillName}</h3>
                   <p>{selectedSkill?.ordinaryTalentEffect}</p>
                   {selectedSkill?.conditionalEffect && <aside>{selectedSkill.conditionalEffect}</aside>}
+                  {(selectedSkill?.configurationStatus === 'partial' || Boolean(selectedSkill?.missingParameters?.length)) && <aside>部分等级参数待核实</aside>}
+                  {selectedSkill?.tooltipConflict === true && <aside>旧说明与配置不一致</aside>}
+                  {Boolean(selectedSkill?.reviewReasons?.length) && (
+                    <aside aria-label="待核实原因"><ul>{selectedSkill?.reviewReasons?.map((reason) => <li key={reason}>{reason}</li>)}</ul></aside>
+                  )}
+                  {Boolean(selectedSkill?.missingParameters?.length) && (
+                    <details><summary>配置来源详情</summary><p>缺少显式值的字段：{selectedSkill?.missingParameters?.join('、')}</p></details>
+                  )}
                 </section>
 
                 <section className="pet-tower-associations">
@@ -254,6 +246,22 @@ export function PetDataPage() {
               </CompanionLayout>
             )}
           </div>
+          <section className="pet-candy-rules" aria-label="糖果升级规则">
+            <header>
+              <span><Candy size={18} aria-hidden="true" /></span>
+              <div><strong>糖果升级</strong><p>{state.data.commonRules.heroEffectNote}</p></div>
+            </header>
+            <div className="pet-rule-notes">
+              <span>{state.data.commonRules.targetDeathChanceText}</span>
+              <span>{state.data.commonRules.extraLevelChanceText}</span>
+            </div>
+            <div className="pet-candy-stages">
+              {state.data.commonRules.stages.map((stage) => (
+                <div key={stage.level}><strong>{stage.level}</strong><span>{stage.randomChance}</span><small>{stage.pity}</small></div>
+              ))}
+            </div>
+          </section>
+
         </>
       )}
     </section>

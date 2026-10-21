@@ -1,0 +1,374 @@
+/* Technology presentation owner. Replaces retired neural/neon and legacy branches. */
+html[data-theme='technology'] {
+ color-scheme:dark;--polish-bg:#080f18;--polish-surface:#101b25;--polish-cell:#14232d;
+ --polish-text:#e8f4fa;--polish-secondary:#c5d3e3;--polish-muted:#a7b7c8;--polish-line:#243441;
+ --spectrum:linear-gradient(105deg,#41e9ff,#647cff 30%,#a979ff 55%,#ff70cd 80%,#ffd77d);
+ --polish-accent:#5be4d8;--polish-selected:#112c31;--polish-on-accent:#062321;
+ --polish-danger:#ff9ba5;--polish-success:#7fdfb4;--polish-warning:#f3bd67;--polish-radius:8px;
+ --polish-shadow:0 18px 60px #0007;--polish-display:'Segoe UI Variable','Microsoft YaHei UI',sans-serif;
+ --polish-ui:'Segoe UI Variable','Microsoft YaHei UI',sans-serif;--polish-mono:Consolas,'Microsoft YaHei UI',monospace;
+ --polish-enter:180ms;--polish-distance:4px;--polish-scale:1;
+ --accent:#41e9ff;--accent-secondary:#a979ff;--text-primary:#e8f4fa;--text-secondary:#c5d3e3;--text-muted:#a7b7c8;
+ --surface:#101b25;--surface-raised:#14232d;--border:#243441;--border-subtle:#243441;--border-strong:#314652;--warning:#f3bd67;
+}
+html[data-theme='technology'] body {color:var(--polish-text);background:var(--polish-bg);}
+.theme-technology.workbench {--accent-secondary:#a979ff;--border-strong:#314652;--text-primary:#e8f4fa;--text-secondary:#c5d3e3;--text-muted:#a7b7c8;}
+.theme-technology .workbench-sidebar,.theme-technology .workbench-topbar {background:#0b141e;}
+.theme-technology .workbench-topbar {position:relative;}
+.theme-technology .workbench-topbar::before {content:'';position:absolute;inset:auto 0 -1px;height:2px;background:var(--spectrum);pointer-events:none;}
+.theme-technology .workbench-brand {background:radial-gradient(ellipse at 18% 50%,#41e9ff18,transparent 70%);}
+.theme-technology .workbench-emblem {position:relative;color:#b7f7ff;}
+.theme-technology .workbench-emblem::before {content:'';position:absolute;inset:-3px;border:1px solid #647cff;border-top-color:#41e9ff;border-right-color:#ff70cd;border-radius:50%;box-shadow:0 0 12px #647cff60;animation:workbench-emblem-orbit 18s linear infinite;pointer-events:none;}
+.theme-technology .workbench-location {position:relative;overflow:hidden;}
+.theme-technology .workbench-location::after {content:'';position:absolute;bottom:0;left:-120px;width:120px;height:2px;background:linear-gradient(90deg,transparent,#e3faff,transparent);animation:workbench-signal 16s ease-in-out infinite;pointer-events:none;}
+.theme-technology .workbench-content {background:radial-gradient(ellipse 480px 280px at 95% 0%,#647cff16,transparent),radial-gradient(ellipse 380px 260px at 0% 70%,#41e9ff0b,transparent),var(--polish-bg);}
+.theme-technology .workbench-nav-link[aria-current='page'] {color:#b7f7ff;border-color:transparent;background:linear-gradient(100deg,#12333e,#19223b 62%,#2c1e3a) padding-box,var(--spectrum) border-box;box-shadow:0 0 14px #647cff15;}
+.theme-technology .workbench-nav-link[aria-current='page']::before {background:var(--spectrum);}
+.theme-technology .workbench-nav-link[aria-current='page'] i {background:#b99aff;box-shadow:0 0 8px #a979ff;}
+.theme-technology .workbench-content>.page {animation:workbench-arrive 180ms ease-out both;}
+.theme-technology .workbench-nav-link[aria-current='page'] i {animation:workbench-beacon 3s ease-in-out infinite;}
+html[data-theme='technology'] :is(h1,h2,h3,h4,strong,dt,dd) {color:inherit;}
+html[data-theme='technology'] :is(.page h1,.page h2,.dialog-panel h2) {color:var(--text-primary);}
+html[data-theme='technology'] .page h1 {font-size:28px;line-height:1.4;letter-spacing:.2px;}
+html[data-theme='technology'] .page-header {position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 20px;margin-bottom:0;border:0;background:none;box-shadow:none;}
+html[data-theme='technology'] .page-header::after {content:'';position:absolute;left:0;bottom:8px;width:112px;height:3px;border-radius:2px;background:var(--spectrum);box-shadow:0 0 12px #647cff45;pointer-events:none;}
+html[data-theme='technology'] .terminal-module-title {display:block;min-width:0;}
+html[data-theme='technology'] .terminal-module-label {display:none;}
+html[data-theme='technology'] .terminal-module-commands {display:flex;align-items:center;gap:12px;min-width:0;}
+html[data-theme='technology'] :is(.page-kicker,.tower-page-subtitle,.page-header p,.table-section-description) {color:var(--text-muted);}
+html[data-theme='technology'] .page-kicker {font-size:11px;margin:0 0 4px;letter-spacing:1px;}
+html[data-theme='technology'] .page-header p:last-child {margin:5px 0 0;font-size:12px;}
+html[data-theme='technology'] :is(.button,.icon-button) {min-height:38px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text-primary);font:600 13px/1.4 var(--polish-ui);box-shadow:none;}
+html[data-theme='technology'] .button {padding:9px 14px;}
+html[data-theme='technology'] .button-primary {background:var(--accent);border-color:var(--accent);color:var(--polish-on-accent);}
+html[data-theme='technology'] :is(.button-secondary,.button-ghost):hover {background:var(--surface-raised);border-color:#42606d;}
+html[data-theme='technology'] .button-danger {color:var(--polish-danger);}
+html[data-theme='technology'] .icon-button {display:inline-grid;place-items:center;width:36px;min-height:36px;padding:0;}
+html[data-theme='technology'] :is(input,select,textarea) {min-height:38px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text-primary);font:13px/1.5 var(--polish-ui);box-shadow:none;}
+html[data-theme='technology'] input::placeholder {color:var(--text-muted);opacity:1;}
+html[data-theme='technology'] :is(.pet-search,.search-control,.monster-search) input {padding-left:38px;}
+html[data-theme='technology'] :is(input,select,textarea,button,summary):focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+html[data-theme='technology'] .polish-select {display:inline-grid;position:relative;min-width:0;width:100%;}
+html[data-theme='technology'] .polish-select select {appearance:none;width:100%;max-width:100%;padding-right:34px;text-overflow:ellipsis;cursor:pointer;}
+html[data-theme='technology'] .polish-select-chevron {position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--text-muted);}
+html[data-theme='technology'] .polish-select-surface {position:fixed;z-index:10000;overflow-y:auto;overscroll-behavior:contain;padding:6px;background:var(--surface);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:8px;box-shadow:var(--polish-shadow);}
+html[data-theme='technology'] .polish-select-surface [role='option'] {display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:4px;cursor:pointer;font-size:13px;}
+html[data-theme='technology'] .polish-select-surface [role='option'][data-active='true'] {background:var(--surface-raised);}
+html[data-theme='technology'] .polish-select-surface [aria-selected='true'] {color:var(--accent);background:var(--polish-selected);}
+html[data-theme='technology'] .polish-select-surface [aria-disabled='true'] {opacity:.5;cursor:not-allowed;}
+html[data-theme='technology'] .polish-select-surface small {margin-left:auto;color:var(--text-muted);font-size:10px;}
+html[data-theme='technology'] :is(.tech-parameter-heading,.polish-select-caption) {padding:6px 12px;color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .tech-parameter-heading {display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);}
+html[data-theme='technology'] :is(.tower-toolbar,.classified-tower-controls,.monster-filters,.pet-map-controls) {gap:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:none;}
+html[data-theme='technology'] :is(.tower-toolbar,.classified-tower-controls,.monster-filters,.pet-map-controls) label {color:var(--text-muted);min-width:0;}
+html[data-theme='technology'] :is(.table-section,.summary-card,.stat-card,.settings-section,.backup-panel,.inspection-summary,.classified-tower-card,.monster-wave-card,.monster-wave-group,.monster-boss-card) {background:var(--surface);border-color:var(--border);color:var(--text-primary);box-shadow:none;border-radius:8px;}
+html[data-theme='technology'] :is(table,.table-section) {color:var(--text-primary);}
+html[data-theme='technology'] :is(th,td) {border-color:var(--border);}
+html[data-theme='technology'] th {color:var(--text-muted);background:var(--surface-raised);}
+html[data-theme='technology'] td {background:transparent;}
+html[data-theme='technology'] tbody tr:hover {background:var(--surface-raised);}
+html[data-theme='technology'] :is(.primary-cell,.primary-cell>strong) {color:var(--text-primary);}
+html[data-theme='technology'] :is(.empty-state,.archive-empty,.page-error,.profile-error) {color:var(--text-secondary);border-color:var(--border);background:var(--surface);border-radius:8px;}
+html[data-theme='technology'] .page-error {color:var(--polish-danger);}
+html[data-theme='technology'] :is(.parse-status,.status-badge) {border-radius:4px;background:var(--surface-raised);color:var(--text-secondary);}
+html[data-theme='technology'] .parse-status-needs_review {color:var(--warning);}
+/* Dense creature records retain every attack form and rule with readable contrast. */
+html[data-theme='technology'] .monster-data-page .monster-summary {background:var(--surface);border-color:var(--border);border-radius:6px;}
+html[data-theme='technology'] .monster-summary span {color:var(--text-muted);border-color:var(--border);}
+html[data-theme='technology'] .monster-summary strong {color:var(--text-primary);}
+html[data-theme='technology'] .monster-tab-control {background:var(--surface);border-color:var(--border);padding:3px;border-radius:6px;}
+html[data-theme='technology'] .monster-tab-control button {color:var(--text-muted);background:none;border:0;border-radius:4px;min-height:34px;}
+html[data-theme='technology'] .monster-tab-control button.is-active {color:var(--accent);background:var(--polish-selected);}
+html[data-theme='technology'] .pet-wave-scroll {background:var(--surface);border-color:var(--border);border-radius:8px;}
+html[data-theme='technology'] .pet-wave-group {border-color:var(--border);}
+html[data-theme='technology'] .pet-wave-heading {background:var(--surface-raised);color:var(--text-primary);border-color:var(--border);padding:10px 14px;}
+html[data-theme='technology'] .monster-data-page .pet-wave-grid {display:grid;columns:initial;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px;align-items:start;}
+html[data-theme='technology'] .monster-data-page .pet-wave-grid>.pet-monster-card {display:block;margin:0;padding:14px;border:1px solid var(--border);border-radius:6px;background:var(--polish-bg);color:var(--text-primary);}
+html[data-theme='technology'] .monster-data-page :is(.monster-attack-list>div,.monster-pet-variants>section,.monster-ability-list>article,.monster-rule-band,.monster-rule-facts>p,.monster-script-damage,.monster-pet-skill-list>section) {background:var(--surface);border-color:var(--border);color:var(--text-primary);}
+html[data-theme='technology'] .monster-data-page .monster-attack-list :is(strong,span) {color:var(--text-primary);}
+html[data-theme='technology'] .monster-data-page :is(.monster-attack-list small,.pet-monster-card-heading small,.monster-rule-facts span,.monster-ability-list p,.monster-rule-details small,.monster-pet-skill-list small) {color:var(--text-secondary);}
+html[data-theme='technology'] .monster-data-page .monster-attack-list>div {padding:9px 10px;border-left:2px solid var(--border-strong);}
+html[data-theme='technology'] .monster-data-page .wave-monster-capture {border-color:var(--border);color:var(--text-muted);}
+html[data-theme='technology'] .monster-data-page .wave-monster-capture.is-capturable {color:var(--accent);}
+html[data-theme='technology'] :is(.monster-special-overview,.inspection-explanation,.backup-safety-band) {background:var(--surface);color:var(--text-secondary);border-color:var(--border);border-left-color:var(--accent);}
+html[data-theme='technology'] .inspection-summary article {background:var(--surface);border-color:var(--border);border-radius:8px;}
+html[data-theme='technology'] :is(.inspection-explanation strong,.backup-safety-band strong) {color:var(--text-primary);}
+/* Theme previews are decorative geometry; settings still call the shared store. */
+html[data-theme='technology'] .theme-option {background:var(--surface);border-color:var(--border);border-radius:9px;grid-template-rows:130px minmax(96px,auto) 38px;color:var(--text-primary);}
+html[data-theme='technology'] .theme-option-title {color:var(--text-primary);}
+html[data-theme='technology'] .theme-option-copy>span:last-child {color:var(--text-muted);font-size:12px;}
+html[data-theme='technology'] .theme-selected-state {background:var(--surface-raised);border-color:var(--border);color:var(--text-muted);font-size:12px;}
+html[data-theme='technology'] .fresh-theme-preview {display:block;position:relative;overflow:hidden;background:#080f18;border-bottom:1px solid var(--border);}
+html[data-theme='technology'] .fresh-theme-preview i {position:absolute;display:block;border:1px solid #314652;border-radius:3px;background:#14232d;}
+html[data-theme='technology'] .fresh-theme-preview i:nth-child(1) {left:8%;top:12%;bottom:12%;width:18%;}
+html[data-theme='technology'] .fresh-theme-preview i:nth-child(2) {left:31%;right:8%;top:12%;height:13%;border-color:#438b8c;}
+html[data-theme='technology'] .fresh-theme-preview i:nth-child(3) {left:31%;width:27%;top:35%;bottom:12%;}
+html[data-theme='technology'] .fresh-theme-preview i:nth-child(4) {left:64%;right:8%;top:35%;bottom:12%;}
+html[data-theme='technology'] .theme-option-minimal .fresh-theme-preview {background:#f3f6f4;}
+html[data-theme='technology'] .theme-option-minimal .fresh-theme-preview i {background:#fff;border-color:#c5d4cd;}
+html[data-theme='technology'] .theme-option-anime .fresh-theme-preview {background:#dae6dc;}
+html[data-theme='technology'] .theme-option-anime .fresh-theme-preview i {background:#fffcf1;border-color:#afc5ac;border-radius:9px 2px;}
+html[data-theme='technology'] .motion-settings-panel {padding:20px;margin-top:22px;border:1px solid var(--border);border-radius:9px;background:var(--surface);}
+html[data-theme='technology'] .motion-settings-heading {display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+html[data-theme='technology'] .motion-settings-heading>span:last-child {display:grid;gap:2px;}
+html[data-theme='technology'] .motion-settings-heading small {font-size:10px;color:var(--text-muted);}
+html[data-theme='technology'] .motion-settings-icon {color:var(--accent);}
+html[data-theme='technology'] .motion-preference-control {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+html[data-theme='technology'] .motion-preference-option {display:grid;grid-template-columns:18px minmax(0,1fr) 16px;align-items:start;gap:10px;padding:14px;text-align:left;background:var(--surface-raised);border:1px solid var(--border);border-radius:6px;color:var(--text-primary);}
+html[data-theme='technology'] .motion-preference-option span {display:grid;gap:6px;}
+html[data-theme='technology'] .motion-preference-option small {color:var(--text-muted);line-height:1.65;font-size:11px;}
+html[data-theme='technology'] .motion-preference-option.is-selected {border-color:var(--accent);}
+html[data-theme='technology'] .settings-note {color:var(--text-muted);font-size:12px;}
+html[data-theme='technology'] .classified-tower-level {grid-template-columns:64px minmax(0,1fr);align-items:start;gap:12px;padding:12px;border-left:2px solid var(--border-strong);border-radius:4px;}
+html[data-theme='technology'] .classified-tower-level>header {display:grid;gap:5px;}
+html[data-theme='technology'] .classified-level-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;min-width:0;}
+html[data-theme='technology'] .classified-level-facts>span {display:grid;gap:4px;min-width:0;overflow-wrap:anywhere;}
+html[data-theme='technology'] .classified-level-facts small {color:var(--text-muted);font-size:10px;}
+html[data-theme='technology'] .classified-level-facts b {color:var(--text-primary);font-weight:500;font-size:13px;line-height:1.5;}
+html[data-theme='technology'] .classified-tower-skill p {font-size:13px;line-height:1.8;}
+/* Catalogs show the actual model cards; detailed reading stays in the existing dialog. */
+html[data-theme='technology'] .tower-page-context {display:grid;gap:2px;text-align:right;color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .tower-page-context>strong {color:var(--text-primary);font-size:12px;}
+html[data-theme='technology'] .tower-catalog-section {margin-top:18px;border:0;background:transparent;overflow:visible;}
+html[data-theme='technology'] .tower-catalog-summary {padding:0 0 14px;border:0;background:none;min-height:42px;}
+html[data-theme='technology'] .tower-catalog-heading small,html[data-theme='technology'] .tower-catalog-description {display:none;}
+html[data-theme='technology'] .tower-catalog-heading strong {color:var(--text-primary);font-size:15px;}
+html[data-theme='technology'] .tower-catalog-summary small,.theme-technology .tower-catalog-description {color:var(--text-muted);}
+html[data-theme='technology'] .tower-catalog-heading-icon {color:var(--accent);background:var(--surface);border:1px solid var(--border);border-radius:6px;}
+html[data-theme='technology'] .tower-catalog-count {background:none;border:0;color:var(--text-muted);}
+html[data-theme='technology'] .tower-model-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0;}
+html[data-theme='technology'] .tower-model-item {min-width:0;}
+html[data-theme='technology'] .tower-model-card {display:flex;flex-direction:column;width:100%;height:100%;min-height:0;padding:0;border:1px solid var(--border);border-radius:9px;overflow:hidden;color:var(--text-primary);background:var(--surface);box-shadow:none;text-align:left;transition:border-color 180ms,transform 180ms;}
+html[data-theme='technology'] .tower-model-card:hover {transform:translateY(-3px);border-color:#a979ff;box-shadow:0 8px 22px #647cff20;}
+html[data-theme='technology'] .tower-model-card[data-selected='true'] {border-color:var(--accent);}
+html[data-theme='technology'] .tech-object-rack {display:flex;align-items:center;justify-content:space-between;padding:11px 14px;color:var(--text-muted);font-size:10px;letter-spacing:.5px;}
+html[data-theme='technology'] .tech-object-address {display:flex;align-items:center;gap:6px;}
+html[data-theme='technology'] .tech-object-signal {color:var(--accent);}
+html[data-theme='technology'] .tech-entity-body {display:flex;flex-direction:column;flex:1;min-width:0;width:100%;}
+html[data-theme='technology'] .tech-entity-viewport {display:grid;place-items:center;height:230px;background:radial-gradient(ellipse at 50% 65%,#18313c,transparent 70%);}
+html[data-theme='technology'] .tower-model-art {display:grid;place-items:center;width:100%;height:100%;}
+html[data-theme='technology'] .tower-model-image {width:100%;height:100%;max-height:230px;object-fit:contain;mix-blend-mode:normal;filter:none;}
+html[data-theme='technology'] .tower-model-unavailable {display:grid;place-items:center;gap:12px;color:var(--text-muted);}
+html[data-theme='technology'] .tech-entity-console {display:grid;gap:10px;width:100%;padding:16px;border-top:1px solid var(--border);}
+html[data-theme='technology'] .tower-model-name {font-size:18px;color:var(--text-primary);white-space:normal;line-height:1.5;}
+html[data-theme='technology'] .tech-object-data {display:flex;gap:18px;color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .tech-object-data b {font-weight:500;color:var(--text-secondary);margin-left:4px;}
+html[data-theme='technology'] .tech-open-command {color:var(--accent);font-size:11px;}
+/* One continuous companion dossier; every original rule remains in normal flow. */
+html[data-theme='technology'] .pet-header-summary {border:0;grid-template-columns:repeat(3,64px);}
+html[data-theme='technology'] .pet-header-summary div {padding:3px 12px;}
+html[data-theme='technology'] .pet-header-summary dd {font-size:22px;}
+html[data-theme='technology'] .pet-map-controls {grid-template-columns:minmax(0,1fr) 260px;}
+html[data-theme='technology'] .pet-candy-rules {grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+html[data-theme='technology'] .pet-candy-stages {grid-template-columns:repeat(4,minmax(0,1fr));}
+html[data-theme='technology'] .pet-candy-stages div {display:grid;grid-template-columns:auto 1fr;gap:3px 8px;padding:10px 14px;}
+html[data-theme='technology'] .pet-candy-stages small {grid-column:2;line-height:1.5;}
+html[data-theme='technology'] .pet-filter-control {gap:16px;}
+html[data-theme='technology'] .pet-filter-control button {min-width:0;padding:9px 6px;display:flex;gap:10px;}
+html[data-theme='technology'] .pet-browser {grid-template-columns:210px minmax(0,1fr);background:var(--surface);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
+html[data-theme='technology'] .pet-roster {max-height:820px;}
+html[data-theme='technology'] .pet-roster button {border-radius:6px;padding:9px;min-height:66px;}
+html[data-theme='technology'] .pet-roster img {object-fit:contain;border-radius:6px;}
+html[data-theme='technology'] .workbench-companion {padding:22px;}
+html[data-theme='technology'] .pet-profile-heading img {width:76px;height:76px;object-fit:contain;border-radius:9px;}
+html[data-theme='technology'] .pet-profile-heading h2 {font-size:25px;}
+html[data-theme='technology'] .pet-body-facts {border:0;border-bottom:1px solid var(--border);}
+html[data-theme='technology'] .pet-body-facts div {border:0;padding:10px 0;}
+html[data-theme='technology'] .pet-association-list {grid-template-columns:1fr;}
+html[data-theme='technology'] .pet-upgrade-effects>div {grid-template-columns:1fr;gap:0;}
+html[data-theme='technology'] .pet-upgrade-effects article {display:grid;grid-template-columns:90px 1fr;gap:16px;min-height:0;padding:14px 0;border:0;border-top:1px solid var(--border);background:none;}
+html[data-theme='technology'] .pet-upgrade-effects article p {margin:0;}
+/* Comparison controls keep the directional pair and existing evidence views. */
+html[data-theme='technology'] .comparison-page {display:grid;gap:16px;}
+html[data-theme='technology'] .comparison-page>.page-header {padding-bottom:18px;}
+html[data-theme='technology'] .comparison-controls {display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:9px;}
+html[data-theme='technology'] .comparison-map-field {min-width:0;}
+html[data-theme='technology'] .comparison-map-arrow {color:var(--accent);}
+html[data-theme='technology'] .comparison-map-field>label {color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .comparison-map-meta {color:var(--text-muted);}
+html[data-theme='technology'] :is(.comparison-overview,.announcement-audit,.comparison-tabs,.comparison-filters,.actual-comparison-title,.change-location-panel,.source-change-card) {border-color:var(--border);background:var(--surface);color:var(--text-primary);border-radius:8px;box-shadow:none;}
+html[data-theme='technology'] .comparison-page>.comparison-controls {position:static;top:auto;margin:0;backdrop-filter:none;}
+html[data-theme='technology'] .comparison-version-pair {margin:0;font-size:12px;color:var(--text-muted);}
+html[data-theme='technology'] :is(.announcement-audit,.comparison-total-overview,.comparison-module-navigation,.comparison-change-navigator,.comparison-overview,.comparison-filters,.tower-comparison-module) {margin:0;padding:18px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-primary);}
+html[data-theme='technology'] .actual-comparison-title {display:flex;align-items:center;gap:10px;padding:0;border:0;background:transparent;}
+html[data-theme='technology'] .actual-comparison-title>svg {color:var(--accent);flex:none;}
+html[data-theme='technology'] .actual-comparison-title h2 {margin:0;font-size:17px;}
+html[data-theme='technology'] .actual-comparison-title p {margin:4px 0 0;font-size:12px;color:var(--text-muted);}
+html[data-theme='technology'] .comparison-total-overview>header {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;}
+html[data-theme='technology'] .comparison-total-title {display:flex;align-items:center;gap:12px;}
+html[data-theme='technology'] .comparison-total-title svg {color:var(--accent);}
+html[data-theme='technology'] .comparison-total-title span {font-size:11px;color:var(--text-muted);}
+html[data-theme='technology'] .comparison-total-title h2 {font-size:22px;margin:3px 0 0;}
+html[data-theme='technology'] .comparison-total-overview header>strong {padding:7px 10px;border-radius:5px;background:var(--surface-raised);font-size:11px;font-weight:500;color:var(--text-secondary);}
+html[data-theme='technology'] .comparison-total-overview header>span {grid-column:1/-1;font-size:12px;color:var(--text-muted);}
+html[data-theme='technology'] .comparison-total-overview .comparison-source-warning {padding-left:10px;border-left:2px solid var(--warning);color:var(--warning);}
+html[data-theme='technology'] .comparison-module-navigation>header {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;}
+html[data-theme='technology'] .comparison-module-navigation header>div {display:flex;gap:14px;align-items:baseline;}
+html[data-theme='technology'] .comparison-module-navigation header :is(span,small) {font-size:11px;color:var(--text-muted);}
+html[data-theme='technology'] .comparison-module-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin:0;padding:0;border:0;background:transparent;}
+html[data-theme='technology'] .comparison-module-tabs button {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;min-height:46px;padding:10px 12px;background:var(--surface-raised);color:var(--text-secondary);border:1px solid var(--border);border-radius:6px;text-align:left;}
+html[data-theme='technology'] .comparison-module-tabs button.is-active {color:var(--accent);border-color:var(--accent);background:var(--polish-selected);}
+html[data-theme='technology'] .comparison-module-tabs small {color:var(--text-muted);font-size:10px;}
+html[data-theme='technology'] .comparison-page .comparison-change-navigator {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;}
+html[data-theme='technology'] .comparison-change-navigator-heading {grid-column:1/-1;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;}
+html[data-theme='technology'] .comparison-change-navigator-heading span {font-size:11px;color:var(--text-muted);}
+html[data-theme='technology'] .comparison-change-scope-list {display:flex;gap:6px;grid-column:1/-1;}
+html[data-theme='technology'] .comparison-change-scope-list button {padding:7px 10px;border:1px solid var(--border);border-radius:5px;background:var(--surface-raised);color:var(--text-secondary);font-size:12px;}
+html[data-theme='technology'] .comparison-change-scope-list button.is-active {border-color:var(--accent);color:var(--accent);background:var(--polish-selected);}
+html[data-theme='technology'] .comparison-change-scope-list strong {margin-left:5px;font-weight:500;}
+html[data-theme='technology'] .comparison-change-stepper {display:flex;align-items:center;gap:8px;color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .comparison-change-stepper button {display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--border);border-radius:4px;background:var(--surface-raised);color:var(--text-primary);}
+html[data-theme='technology'] .announcement-audit-header>div {display:flex;align-items:center;gap:9px;}
+html[data-theme='technology'] .announcement-audit-header h2 {margin:0;font-size:16px;}
+html[data-theme='technology'] .announcement-audit-header p {margin:7px 0 0;color:var(--text-muted);font-size:12px;}
+html[data-theme='technology'] .announcement-check-list {display:grid;gap:0;list-style:none;padding:0;margin:14px 0;}
+html[data-theme='technology'] .announcement-check {padding:10px 0;border-top:1px solid var(--border);}
+html[data-theme='technology'] .announcement-check-main {display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;}
+html[data-theme='technology'] .announcement-check-index {color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .announcement-check-main>div {display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 14px;}
+html[data-theme='technology'] .announcement-check-main strong {font-size:13px;font-weight:500;line-height:1.7;}
+html[data-theme='technology'] .announcement-check-status {display:inline-flex;align-items:center;gap:5px;color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .unannounced-changes {display:flex;gap:18px;align-items:baseline;padding-top:12px;border-top:1px solid var(--border);}
+html[data-theme='technology'] .unannounced-changes h3 {margin:0;font-size:12px;}
+html[data-theme='technology'] .unannounced-changes p {margin:0;font-size:12px;color:var(--text-muted);}
+html[data-theme='technology'] .comparison-overview-main {margin:0;font-size:15px;font-weight:600;}
+html[data-theme='technology'] .comparison-overview-review {margin:8px 0 0;font-size:12px;color:var(--warning);}
+html[data-theme='technology'] .comparison-summary {display:flex;flex-wrap:wrap;gap:12px 20px;padding:12px 2px;color:var(--text-muted);font-size:12px;border-bottom:1px solid var(--border);}
+html[data-theme='technology'] .comparison-summary strong {margin-left:6px;color:var(--text-primary);}
+html[data-theme='technology'] .comparison-filters {display:flex;gap:8px;flex-wrap:wrap;}
+html[data-theme='technology'] .comparison-filters button {padding:8px 12px;border:1px solid var(--border);border-radius:5px;background:var(--surface-raised);color:var(--text-secondary);}
+html[data-theme='technology'] .comparison-filters button.is-active {color:#b7f7ff;border-color:#647cff;background:var(--polish-selected);}
+html[data-theme='technology'] :is(.comparison-filters label,.comparison-scope-note,.tower-comparison-identity span) {color:var(--text-secondary);}
+html[data-theme='technology'] .tower-comparison-module>header {background:var(--surface-raised);border-color:var(--border);border-radius:5px;padding:12px 14px;}
+html[data-theme='technology'] .tower-comparison-module h2 {color:var(--text-primary);}
+html[data-theme='technology'] .tower-comparison-module .tower-change-status :is(strong,span) {color:var(--change-color,var(--text-secondary));}
+html[data-theme='technology'] .comparison-pending-results {padding:16px 18px;border:1px solid var(--border-strong);border-left:2px solid var(--warning);border-radius:7px;background:var(--surface);}
+html[data-theme='technology'] .comparison-pending-results>summary {color:var(--warning);font-size:13px;font-weight:600;}
+html[data-theme='technology'] .comparison-pending-results article {padding-top:12px;margin-top:14px;border-top:1px solid var(--border);}
+html[data-theme='technology'] .comparison-pending-results h3 {font-size:16px;margin:0 0 12px;}
+html[data-theme='technology'] .comparison-pending-results article>div {padding:10px 0;border-top:1px solid var(--border);}
+html[data-theme='technology'] .comparison-pending-results p {font-size:13px;line-height:1.75;color:var(--text-secondary);overflow-wrap:anywhere;}
+html[data-theme='technology'] .comparison-pending-results details p {white-space:pre-wrap;}
+html[data-theme='technology'] .source-field-table {min-width:720px;border-collapse:collapse;width:100%;}
+html[data-theme='technology'] .source-field-table :is(th,td) {padding:12px;text-align:left;vertical-align:top;font-size:12px;border:1px solid var(--border);overflow-wrap:anywhere;white-space:pre-wrap;}
+html[data-theme='technology'] .source-field-table td:nth-child(3) {color:var(--text-secondary);}
+html[data-theme='technology'] .source-field-table td:nth-child(4) {color:var(--accent);}
+html[data-theme='technology'] .tech-review-stream {display:grid;gap:12px;}
+html[data-theme='technology'] .tech-review-stream>article {border:1px solid var(--border);border-radius:6px;background:var(--surface);overflow:hidden;}
+html[data-theme='technology'] .review-record-caption {display:flex;justify-content:space-between;gap:12px;padding:8px 14px;background:var(--surface-raised);color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .tech-review-stream dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;}
+html[data-theme='technology'] .review-field {padding:12px 14px;min-width:0;border-top:1px solid var(--border);}
+html[data-theme='technology'] .review-field dt {font-size:11px;color:var(--text-muted);}
+html[data-theme='technology'] .review-field dd {margin:6px 0 0;overflow-wrap:anywhere;}
+html[data-theme='technology'] [data-review-role='old'] {color:var(--text-secondary);}
+html[data-theme='technology'] [data-review-role='new'] {color:var(--text-primary);}
+/* Comparison text and semantic highlights own their colors independently of decoration. */
+html[data-theme='technology'] [data-change-tone] {--change-color:#a9f1fa;--comparison-fragment-bg:#17383f;}
+html[data-theme='technology'] :is([data-change-tone='nerf'],[data-change-tone='removed']) {--change-color:#ffb0bd;--comparison-fragment-bg:#3a2332;}
+html[data-theme='technology'] :is([data-change-tone='buff'],[data-change-tone='added']) {--change-color:#9cebc7;--comparison-fragment-bg:#16392f;}
+html[data-theme='technology'] :is([data-change-tone='uncertain'],[data-change-tone='unknown'],[data-change-tone='mixed']) {--change-color:#ffd591;--comparison-fragment-bg:#3a3021;}
+html[data-theme='technology'] .comparison-old-value {color:#c5d3e3;font-weight:500;opacity:1;}
+html[data-theme='technology'] :is(.comparison-new-value,.comparison-readable-value) {color:inherit;}
+html[data-theme='technology'] .comparison-new-value {color:#e8f4fa;}
+html[data-theme='technology'] .comparison-new-fragment {color:var(--change-color,#a9f1fa);background:var(--comparison-fragment-bg,#17383f);border-bottom:1px solid currentColor;}
+html[data-theme='technology'] :is(.comparison-change-field,.comparison-change-badge,.comparison-magnitude-list span,.comparison-magnitude-state,.comparison-uncertain-value,.comparison-uncertain-old-value) {color:var(--change-color,var(--text-primary));}
+html[data-theme='technology'] .comparison-change-badge {background:var(--comparison-fragment-bg,var(--surface-raised));border-color:var(--border-strong);}
+html[data-theme='technology'] .comparison-table :is(small,summary),html[data-theme='technology'] .comparison-source-distinction {color:var(--text-secondary);}
+html[data-theme='technology'] .comparison-readable-value :is(p,summary) {color:inherit;}
+/* A small number of main surfaces carry the spectrum; nested records keep quiet borders. */
+html[data-theme='technology'] :is(.comparison-total-overview,.comparison-controls,.pet-candy-rules,.pet-browser,.motion-settings-panel,.archive-latest,.backup-panel,.inspection-summary) {border-color:transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(115deg,#41e9ff80,#647cff55 28%,#a979ff60 62%,#ff70cd60 85%,#ffd77d55) border-box;}
+html[data-theme='technology'] :is(.tech-entity-viewport,.fresh-theme-preview-technology) {background:radial-gradient(ellipse at 25% 30%,#41e9ff1c,transparent 60%),radial-gradient(ellipse at 85% 65%,#a979ff2c,transparent 65%),repeating-linear-gradient(0deg,transparent 0 31px,#647cff12 32px),repeating-linear-gradient(90deg,transparent 0 31px,#647cff12 32px),#0b1522;}
+html[data-theme='technology'] :is(.tower-model-card,.archive-module,.theme-option-technology):focus-visible {outline-color:#c1a0ff;box-shadow:0 0 18px #a979ff40;}
+/* Reading dialogs preserve all levels, long descriptions, mechanisms and sources. */
+html[data-theme='technology'] .dialog-backdrop {background:#03080dbb;backdrop-filter:none;padding:28px;}
+html[data-theme='technology'] .dialog-panel {color:var(--text-primary);background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--spectrum) border-box;border:1px solid transparent;border-radius:12px;box-shadow:var(--polish-shadow);}
+html[data-theme='technology'] .player-profile-dialog {width:min(1180px,calc(100vw - 56px));max-height:calc(100dvh - 56px);display:flex;flex-direction:column;overflow:hidden;}
+html[data-theme='technology'] :is(.dialog-header,.dialog-actions,.profile-reading-bar) {background:var(--surface);border-color:var(--border);flex:none;}
+html[data-theme='technology'] .player-profile-header {position:relative;padding:18px 24px;background:radial-gradient(ellipse at 95% 0%,#a979ff1a,transparent 60%),var(--surface);}
+html[data-theme='technology'] .player-profile-header::after {content:'';position:absolute;left:24px;bottom:-1px;width:136px;height:2px;background:var(--spectrum);pointer-events:none;}
+html[data-theme='technology'] .player-profile-identity {display:flex;gap:14px;align-items:center;}
+html[data-theme='technology'] .player-profile-portrait {width:60px;height:64px;background:var(--surface-raised);border-radius:8px;overflow:hidden;}
+html[data-theme='technology'] .player-profile-portrait img {width:100%;height:100%;object-fit:contain;}
+html[data-theme='technology'] .player-profile-header h2 {margin:2px 0;font-size:24px;}
+html[data-theme='technology'] .player-profile-header p {margin:0;color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .player-profile-meta {display:flex;gap:10px;color:var(--text-muted);font-size:10px;}
+html[data-theme='technology'] .profile-theme-art {display:none;}
+html[data-theme='technology'] .profile-reading-bar {display:flex;gap:8px;align-items:center;padding:8px 24px;border-bottom:1px solid var(--border);}
+html[data-theme='technology'] .profile-reading-bar button {min-height:32px;padding:5px 10px;border:1px solid var(--border);border-radius:5px;background:var(--surface-raised);color:var(--text-secondary);}
+html[data-theme='technology'] .profile-reading-bar>span {margin-left:auto;color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .player-profile-body {min-height:0;overflow:auto;padding:22px 24px;background:var(--polish-bg);color:var(--text-primary);}
+html[data-theme='technology'] :is(.profile-mechanism,.profile-evidence-note,.profile-overview,.player-skill,.reconstruction-structure) {background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);box-shadow:none;}
+html[data-theme='technology'] .profile-mechanism {padding:14px 18px;margin-bottom:18px;}
+html[data-theme='technology'] .profile-mechanism p {color:var(--text-secondary);}
+html[data-theme='technology'] .tech-dossier-workspace {display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start;}
+html[data-theme='technology'] .tech-identity-station {min-width:0;}
+html[data-theme='technology'] .tech-skill-station {min-width:0;}
+html[data-theme='technology'] .tech-skill-navigation {grid-column:1/-1;}
+html[data-theme='technology'] .dossier-slot-label {margin-bottom:8px;font-size:10px;color:var(--text-muted);}
+html[data-theme='technology'] .profile-overview {padding:16px;}
+html[data-theme='technology'] :is(.profile-stat-grid,.profile-primary-stats,.profile-stat-grid-secondary) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;}
+html[data-theme='technology'] :is(.profile-stat-grid,.profile-primary-stats) div {min-width:0;padding:9px 4px;border-color:var(--border);background:none;}
+html[data-theme='technology'] :is(.profile-stat-grid,.profile-primary-stats,.profile-source-status) dt {color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] :is(.profile-stat-grid,.profile-primary-stats,.profile-source-status) dd {color:var(--text-primary);margin:5px 0 0;}
+html[data-theme='technology'] .profile-skill-outline {display:flex;flex-wrap:wrap;gap:8px;}
+html[data-theme='technology'] .profile-skill-outline button {background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);border-radius:5px;padding:7px 10px;}
+html[data-theme='technology'] .profile-skills {min-width:0;}
+html[data-theme='technology'] .player-skill {padding:18px;margin:0 0 14px;}
+html[data-theme='technology'] :is(.skill-mechanism-preview,.skill-description,.skill-detail-grid,.skill-fact-grid,.skill-source-appendix,.skill-mechanic-appendix) {background:transparent;border-color:var(--border);color:var(--text-secondary);}
+html[data-theme='technology'] :is(.skill-level-switch button,.skill-level-select select) {color:var(--text-secondary);background:var(--surface-raised);border:1px solid var(--border);border-radius:4px;}
+html[data-theme='technology'] .skill-level-switch button.is-active {color:var(--accent);border-color:var(--accent);}
+html[data-theme='technology'] :is(.skill-synopsis,.skill-summary-list,.skill-detail-grid dd,.reconstruction-structure p) {color:var(--text-primary);line-height:1.8;overflow-wrap:anywhere;}
+html[data-theme='technology'] :is(.skill-detail-grid dt,.skill-fact-grid dt,.profile-footer-hint) {color:var(--text-muted);}
+html[data-theme='technology'] details>summary {color:var(--text-secondary);cursor:pointer;}
+/* Home uses direct entries and real recent maps instead of a separate animated scene. */
+html[data-theme='technology'] .archive-home {display:grid;gap:22px;}
+html[data-theme='technology'] .workbench-home-intro {display:flex;justify-content:space-between;gap:24px;padding:22px 0;border:0;border-bottom:1px solid var(--border);background:none;}
+html[data-theme='technology'] .archive-cover h1 {display:grid;gap:8px;}
+html[data-theme='technology'] .archive-cover-subtitle {font-size:18px;font-weight:400;color:var(--text-secondary);}
+html[data-theme='technology'] .archive-cover-edition {display:none;}
+html[data-theme='technology'] .archive-eyebrow {display:flex;gap:8px;align-items:center;color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .cover-actions {display:flex;gap:10px;margin-top:22px;}
+html[data-theme='technology'] .archive-cover-meta {display:flex;gap:24px;align-items:center;color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .archive-cover-meta span {display:grid;gap:8px;}
+html[data-theme='technology'] .archive-cover-meta strong {font-size:18px;color:var(--text-primary);font-weight:500;}
+html[data-theme='technology'] .archive-workspace {display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px;}
+html[data-theme='technology'] .archive-section-heading {display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;}
+html[data-theme='technology'] .archive-section-heading h2 {display:flex;align-items:center;gap:8px;font-size:16px;margin:0;}
+html[data-theme='technology'] .archive-section-heading>span {color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .archive-module-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+html[data-theme='technology'] .archive-module {position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:155px;padding:18px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-primary);text-align:left;transition:transform 180ms,border-color 180ms;}
+html[data-theme='technology'] .archive-module:hover {transform:translateY(-3px);border-color:#4b7b82;}
+html[data-theme='technology'] .archive-module-icon {color:var(--accent);}
+html[data-theme='technology'] .archive-module-copy {display:grid;gap:4px;}
+html[data-theme='technology'] .archive-module-copy strong {font-size:15px;}
+html[data-theme='technology'] .archive-module-copy small,.theme-technology .archive-module-caption {color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .archive-module-caption {display:none;}
+html[data-theme='technology'] .archive-module-arrow {position:absolute;right:16px;top:18px;color:var(--text-muted);}
+html[data-theme='technology'] .archive-latest {padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:8px;}
+html[data-theme='technology'] .archive-current-version {display:grid;gap:6px;}
+html[data-theme='technology'] .archive-current-version strong {font-size:28px;color:var(--accent);}
+html[data-theme='technology'] :is(.archive-current-version small,.archive-current-version>span) {color:var(--text-muted);font-size:11px;overflow-wrap:anywhere;}
+html[data-theme='technology'] .archive-counts {display:flex;gap:18px;margin:18px 0;}
+html[data-theme='technology'] .archive-counts dt {color:var(--text-muted);font-size:10px;}
+html[data-theme='technology'] .archive-counts dd {margin:6px 0;font-size:20px;}
+html[data-theme='technology'] .archive-primary-command {display:flex;gap:6px;}
+html[data-theme='technology'] .archive-version-table {border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface);}
+html[data-theme='technology'] .archive-version-row {display:grid;grid-template-columns:180px minmax(0,1fr) 190px;gap:16px;padding:14px 18px;border-bottom:1px solid var(--border);font-size:12px;}
+html[data-theme='technology'] .archive-version-head {background:var(--surface-raised);color:var(--text-muted);font-size:11px;}
+html[data-theme='technology'] .archive-version-row:last-child {border:0;}
+html[data-theme='technology'] .archive-version-number small {margin-left:12px;color:var(--accent);}
+html[data-theme='technology'] .archive-about {display:flex;gap:24px;justify-content:space-between;padding:18px 0;border-top:1px solid var(--border);color:var(--text-muted);font-size:12px;}
+html[data-theme='technology'] .archive-about-copy {max-width:750px;}
+html[data-theme='technology'] .archive-signature {display:flex;align-items:center;gap:6px;font-size:11px;}
+html[data-theme='technology'] .archive-game-entry {display:flex;align-items:center;gap:12px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);}
+html[data-theme='technology'] .archive-game-entry span {display:grid;gap:4px;}
+html[data-theme='technology'] .theme-effect {display:none;}
+html[data-theme='technology'] .polish-tooltip {position:fixed;z-index:20000;max-width:320px;pointer-events:none;color:var(--text-primary);background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:5px;padding:8px 12px;font-size:12px;box-shadow:var(--polish-shadow);}
+@keyframes workbench-beacon {0%,100%{opacity:.6;}50%{opacity:1;}}
+@keyframes workbench-emblem-orbit {to{transform:rotate(360deg);}}
+@keyframes workbench-signal {0%,15%{transform:translateX(0);opacity:0;}25%{opacity:.9;}75%{opacity:.9;}90%,100%{transform:translateX(920px);opacity:0;}}
+@keyframes workbench-arrive {from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+@media(min-width:1600px){html[data-theme='technology'] .tower-model-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:1250px){html[data-theme='technology'] .tower-model-grid{grid-template-columns:repeat(2,minmax(0,1fr));}html[data-theme='technology'] .pet-candy-stages{grid-template-columns:repeat(2,minmax(0,1fr));}html[data-theme='technology'] .pet-candy-stages div:nth-child(n+3){border-top:1px solid var(--border);}html[data-theme='technology'] .archive-module-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:1000px){html[data-theme='technology'] .pet-map-controls{grid-template-columns:minmax(0,1fr) 210px;}html[data-theme='technology'] .pet-browser{grid-template-columns:170px minmax(0,1fr);}html[data-theme='technology'] .pet-body-facts{grid-template-columns:repeat(2,minmax(0,1fr));}html[data-theme='technology'] .tech-dossier-workspace{grid-template-columns:210px minmax(0,1fr);}html[data-theme='technology'] .archive-workspace{grid-template-columns:1fr;}html[data-theme='technology'] .archive-latest{display:grid;grid-template-columns:1fr 1fr;gap:16px;}html[data-theme='technology'] .comparison-controls{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);}html[data-theme='technology'] .comparison-run{grid-column:1/-1;}html[data-theme='technology'] .tech-review-stream dl{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:800px){html[data-theme='technology'] .page-header{flex-wrap:wrap;}html[data-theme='technology'] .pet-map-controls,html[data-theme='technology'] .pet-candy-rules{grid-template-columns:1fr;}html[data-theme='technology'] .pet-candy-rules>header{border-right:0;}html[data-theme='technology'] .pet-browser{grid-template-columns:150px minmax(0,1fr);}html[data-theme='technology'] .pet-roster{display:block;max-height:700px;}html[data-theme='technology'] .workbench-companion{padding:14px;}html[data-theme='technology'] .pet-profile-heading{flex-wrap:wrap;}html[data-theme='technology'] .pet-upgrade-effects article{grid-template-columns:64px 1fr;}html[data-theme='technology'] .tech-dossier-workspace{grid-template-columns:1fr;}html[data-theme='technology'] .profile-reading-bar>span{display:none;}html[data-theme='technology'] .archive-cover-meta{display:none;}html[data-theme='technology'] .archive-version-row{grid-template-columns:110px minmax(0,1fr);}.theme-technology .archive-version-row>:last-child{grid-column:2;}html[data-theme='technology'] .archive-about{flex-direction:column;}html[data-theme='technology'] .dialog-backdrop{padding:14px;}html[data-theme='technology'] .player-profile-dialog{width:calc(100vw - 28px);max-height:calc(100dvh - 28px);}}

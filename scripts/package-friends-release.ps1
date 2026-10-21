@@ -1,6 +1,6 @@
-﻿param(
+param(
     [string]$Version = "",
-    [string]$OutputRoot = ".packaging\release",
+    [string]$OutputRoot = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'AI测试分享包'),
     [switch]$AllowDirtyWorktree,
     [string]$StableFinalReceipt = "",
     [string]$FinalCloseoutReceipt = "",
@@ -99,7 +99,8 @@ $gitDirty = $gitChanges.Count -gt 0
 if ($gitDirty) { throw "普通分享包只允许干净的已提交源码；AllowDirtyWorktree 不能绕过此规则" }
 $remoteCommit = (& git -C $projectRoot ls-remote origin ("refs/heads/" + $gitBranch))
 if ($LASTEXITCODE -ne 0 -or -not $remoteCommit -or ($remoteCommit -split "\s+")[0] -ne $gitCommit) { throw "分享包来源必须已 push，且 origin 当前分支与 HEAD 一致" }
-$outputBase = [System.IO.Path]::GetFullPath((Join-Path $projectRoot $OutputRoot))
+$outputBase = [System.IO.Path]::GetFullPath($(if ([System.IO.Path]::IsPathRooted($OutputRoot)) { $OutputRoot } else { Join-Path $projectRoot $OutputRoot }))
+$deliveryRoot = [System.IO.Path]::GetFullPath((Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'AI测试分享包'))
 $packagingRoot = [System.IO.Path]::GetFullPath((Join-Path $projectRoot ".packaging"))
 $productName = "无聊的小工具"
 $portableName = "$productName-v$Version-Windows-x64"
@@ -112,8 +113,8 @@ $parserConfig = Get-Content -LiteralPath (Join-Path $projectRoot "config\map-par
 $parserVersion = [string]$parserConfig.parserVersion
 $profileSchemaVersion = [int]$parserConfig.profileSchemaVersion
 
-if (-not $outputBase.StartsWith($packagingRoot.TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
-    throw "输出目录必须位于项目 .packaging 目录内"
+if (-not ($outputBase.Equals($deliveryRoot, [System.StringComparison]::OrdinalIgnoreCase) -or $outputBase.StartsWith($deliveryRoot.TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase))) {
+    throw "交付的测试包、文件夹和分享包必须位于文档中的 AI测试分享包目录内"
 }
 if ((Test-Path -LiteralPath $archivePath) -or (Test-Path -LiteralPath "$archivePath.sha256.txt") -or (Test-Path -LiteralPath $releaseMetadataPath)) {
     throw "此版本的 ZIP、SHA 或 metadata 已存在；发布脚本不会覆盖正式 release 工件：$archivePath"
@@ -227,6 +228,10 @@ Get-ChildItem -LiteralPath $electronBuildRoot -Filter "comparison-service-*.js" 
 } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $appRoot "package.json") -Encoding UTF8
 
 Copy-Item -LiteralPath $parserRoot -Destination (Join-Path $resourcesRoot "parser") -Recurse -Force
+& node (Join-Path $PSScriptRoot 'verify-public-boundary.mjs')
+if ($LASTEXITCODE -ne 0) { throw 'Public build boundary verification failed' }
+& node (Join-Path $PSScriptRoot 'package-runtime-contracts.mjs') (Join-Path $resourcesRoot 'runtime-contracts')
+if ($LASTEXITCODE -ne 0) { throw 'Runtime dependency packaging failed' }
 
 # No seed-app-data, DB, maps, backups, evidence or development archives.
 $mapCount = 0

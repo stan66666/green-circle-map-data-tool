@@ -27,7 +27,7 @@ export function ArchiveMapDialog({
         <header className="dialog-header">
           <div className="dialog-title-row">
             <ArchiveX size={20} aria-hidden="true" />
-            <h2 id="archive-map-dialog-title">从地图库移除地图</h2>
+            <h2 id="archive-map-dialog-title">删除地图及其数据</h2>
           </div>
           <button
             className="icon-button"
@@ -48,11 +48,13 @@ export function ArchiveMapDialog({
         <div className="notice notice-warning archive-map-warning">
           <ArchiveX size={18} aria-hidden="true" />
           <div>
-            <strong>这里只会移除地图库中的显示。</strong>
-            <span>塔、技能、怪物和对比数据都会继续保留。</span>
-            <span>地图仓库副本和已经解包的原始文件也不会删除。</span>
+            <strong>确认后将删除这张地图在工具中的数据。</strong>
+            <span>包含地图仓库副本、解析资料、重建快照、该图战绩，以及涉及该图的对比结果。</span>
+            <span>电脑上的原始地图、其他地图和你已创建的备份会保留。</span>
           </div>
         </div>
+
+        <p>相关任务会先安全结束。删除后无法在“旧版隐藏地图”中恢复；如需保留副本，请先到备份页创建备份。</p>
 
         <footer className="dialog-actions">
           <button
@@ -70,7 +72,7 @@ export function ArchiveMapDialog({
             disabled={saving}
           >
             {saving && <LoaderCircle className="spin" size={17} aria-hidden="true" />}
-            确认移出
+            确认删除
           </button>
         </footer>
       </section>

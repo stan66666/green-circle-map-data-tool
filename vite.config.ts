@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const rootDirectory = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  define: { __GREEN_CIRCLE_PRIVATE_BUILD__: process.env.GREEN_CIRCLE_PRIVATE_BUILD === '1' },
   base: './',
   plugins: [react()],
   resolve: {
@@ -14,7 +15,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: 'dist/renderer',
+    outDir: process.env.GREEN_CIRCLE_PRIVATE_BUILD === '1' ? 'dist/private/renderer' : 'dist/renderer',
     emptyOutDir: true,
   },
 });

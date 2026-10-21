@@ -23,13 +23,10 @@ export function ClassificationCard({ children }: { children: ReactNode }) {
 }
 
 /** Presentation slots only: the caller retains filtering, values and handlers. */
-export function CatalogSurface({ children, entries, category }: { children: ReactNode; entries: { id: string; name: string }[]; category: string }) {
+export function CatalogSurface({ children, entries, category, renderDetail, onExpand }: { children: ReactNode; entries: { id: string; name: string }[]; category: string; renderDetail?: (id: string) => ReactNode; onExpand?: (id: string, opener: HTMLButtonElement) => void }) {
   const theme = useInterfaceSettingsStore(s => s.theme);
   if (theme === 'minimal') return <>{children}</>;
-  if (theme === 'technology') return <div className="tech-catalog-console">
-    <aside className="tech-object-index"><header>对象索引 <b>{entries.length}</b></header><nav aria-label={`${category}对象索引`}>{entries.map((entry, i) => <button type="button" key={entry.id} onClick={() => document.querySelectorAll<HTMLElement>('.tower-model-item')[i]?.querySelector('button')?.focus()}>{entry.name}</button>)}</nav></aside>
-    <div className="tech-object-array"><header><strong>{category === '英雄塔' ? '角色实体阵列' : '成长对象阵列'}</strong><span>选择对象以读取属性与技能</span></header>{children}</div>
-  </div>;
+  if (theme === 'technology') return <div className="workbench-catalog">{children}</div>;
   return <div className={`fantasy-catalog-book fantasy-catalog-${category === '英雄塔' ? 'hero' : 'growth'}`}>
     <aside className="fantasy-volume-cover"><span>绿色循环圈 · 图鉴馆</span><h2>{category === '英雄塔' ? '角色档案卷' : '实体图鉴册'}</h2><p>按形象寻访，打开条目阅读技能与来源。</p><strong>{entries.length} 座收录</strong></aside>
     <div className="fantasy-volume-pages">{children}</div>
@@ -94,6 +91,6 @@ export function CompanionLayout({ children }: { children: ReactNode }) {
   const theme = useInterfaceSettingsStore(s => s.theme);
   const slots = Children.toArray(children);
   if (theme === 'minimal') return <article className="pet-profile">{children}</article>;
-  if (theme === 'technology') return <article className="pet-profile tech-companion-network"><div className="companion-identity-node">{slots[0]}{slots[1]}</div><div className="companion-ability-node">{slots[2]}{slots[4]}</div><div className="companion-relation-node">{slots[3]}</div></article>;
+  if (theme === 'technology') return <article className="pet-profile workbench-companion">{children}</article>;
   return <article className="pet-profile fantasy-companion-dossier"><div className="companion-identity-leaf">{slots[0]}{slots[1]}</div><div className="companion-story-leaf">{slots.slice(2)}</div></article>;
 }

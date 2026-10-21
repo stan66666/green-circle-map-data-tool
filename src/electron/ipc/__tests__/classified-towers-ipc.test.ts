@@ -4,6 +4,7 @@ import { registerClassifiedTowersIpc } from '../classified-towers-ipc.js';
 function harness() {
   const handlers = new Map<string, (event: unknown, ...args: unknown[]) => unknown>();
   const service = {
+    getReconstruction: vi.fn(async()=>null),
     listMaps: vi.fn(async () => []),
     getMapData: vi.fn(async () => ({
       mapSha256: 'a'.repeat(64),
@@ -27,6 +28,7 @@ function harness() {
 }
 
 describe('分类塔 IPC', () => {
+  it('完整重建结构仅按有效地图和原始塔身份读取',async()=>{const value=harness();registerClassifiedTowersIpc(value);const h=value.handlers.get(ipcChannels.classifiedTowersGetReconstruction)!;expect(await h({},'map-1','n02S')).toEqual({ok:true,data:null});expect(value.service.getReconstruction).toHaveBeenCalledWith('map-1','n02S');expect(await h({},'map-1','../x')).toMatchObject({ok:false,error:{code:'VALIDATION_FAILED'}});expect(value.service.getReconstruction).toHaveBeenCalledTimes(1);});
   it('校验地图编号并只调用分类塔服务', async () => {
     const value = harness();
     registerClassifiedTowersIpc(value);

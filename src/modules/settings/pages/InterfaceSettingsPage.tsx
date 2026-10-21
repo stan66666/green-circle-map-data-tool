@@ -1,4 +1,7 @@
 import { Activity, Check, Cpu, Feather, Pause, Sparkles } from 'lucide-react';
+import { lazy, Suspense } from 'react';
+const PrivateSettingsEntry = __GREEN_CIRCLE_PRIVATE_BUILD__
+  ? lazy(() => import('../components/PrivateSettingsEntry.js')) : null;
 
 import { useInterfaceSettingsStore } from '../store/interface-settings-store.js';
 import {
@@ -89,6 +92,7 @@ export function InterfaceSettingsPage() {
         </div>
       </section>
       <p className="settings-note">界面风格和动效强度会立即应用到所有页面，并在下次启动时保留。</p>
+      {PrivateSettingsEntry && <Suspense fallback={null}><PrivateSettingsEntry /></Suspense>}
     </section>
   );
 }

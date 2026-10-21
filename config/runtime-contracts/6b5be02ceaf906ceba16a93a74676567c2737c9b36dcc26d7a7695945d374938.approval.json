@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "originalMapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+  "archiveSha256": "03f9da125d0664dff801fa95e4543171c662f1b893a4ca8b4de6a18769a40bbc",
+  "adapterRevision": "reconstruction-input-3",
+  "parserBuildSha256": "abc133ee319f313b42bcff6e521d7f1cc3097bdb4660abe57d77d8fb5b42ad7b",
+  "semanticProof": {
+    "comparableCommon": "17db3b5af0a709632612e0e9acb9054df67f387ca94243e5f87c8bec9e50288e",
+    "mechanics": "43fdbb69fd841b0b9f004236ed270256e094c4520d3b40910cf3dfa9840edf9a",
+    "independentStructures": "1054ed2a8b3cdb95761bb271d0529085d1b315d2fdf7cb9f0e11913d8e6f936b",
+    "issues": "22f9faeaa8366809fccd592dc6469cb28f2d883e0b804fc3a813bd0982a0ef30"
+  },
+  "gates": {
+    "inventory": {
+      "status": "PASS",
+      "evidenceSha256": "e15898e749f3bbe7c7ee447ea01c0a20cad942d16cd2d87af459dc93ce048377",
+      "scope": "104_INDEPENDENT_TOWER_SERVICE_PROJECTIONS"
+    },
+    "mapping": {
+      "status": "PASS",
+      "evidenceSha256": "4cfeb80e3a3bc8b9d6ecb308d22837824ba63ff1747e5819bdbb02dc2dc61022",
+      "scope": "175_ADDITIONAL_NODE_DISPOSITIONS_WITH_SOURCE_BOUNDED_SEMANTICS"
+    },
+    "sourceLineage": {
+      "status": "PASS",
+      "evidenceSha256": "8511fba155d358fd7a41fd04cb62a166b01b78e0b7d8aa4ca44378761606033e",
+      "scope": "OWN_MAP_GENERATED_SNAPSHOT_FULL_LINEAGE_RELOAD"
+    },
+    "versionIsolation": {
+      "status": "PASS",
+      "evidenceSha256": "8511fba155d358fd7a41fd04cb62a166b01b78e0b7d8aa4ca44378761606033e",
+      "scope": "CROSS_MAP_REJECTION_AND_ACTUAL_HISTORY_SWITCH"
+    },
+    "correctionSeparation": {
+      "status": "PASS",
+      "evidenceSha256": "29d96adcc21eebdbc0d31b29d6c33d522cecb5d887c6fb7a0b52a6bdf7234e30",
+      "scope": "823_RECONSTRUCTION_KNOWLEDGE_GAINS_ZERO_FALSE_SOURCE_CHANGES_AND_NATIVE_GRAPH_PRESERVED"
+    },
+    "comparison": {
+      "status": "PASS",
+      "evidenceSha256": "29d96adcc21eebdbc0d31b29d6c33d522cecb5d887c6fb7a0b52a6bdf7234e30",
+      "scope": "REAL_PACKAGED_FULL_OWN_MAP_NATIVE_AND_RECONSTRUCTED_NAMESPACES"
+    },
+    "historicalCompatibility": {
+      "status": "PASS",
+      "evidenceSha256": "e15898e749f3bbe7c7ee447ea01c0a20cad942d16cd2d87af459dc93ce048377",
+      "scope": "NORMAL_PACKAGED_OWN_HISTORICAL_IMPORT_NATIVE_PATH_NO_CURRENT_RECIPE_LEAK"
+    },
+    "rollback": {
+      "status": "PASS",
+      "evidenceSha256": "8511fba155d358fd7a41fd04cb62a166b01b78e0b7d8aa4ca44378761606033e",
+      "scope": "ISOLATED_ATOMIC_ACTIVATION_FAILED_GATE_NO_CHANGE_AND_ROLLBACK"
+    },
+    "runtimeReaders": {
+      "status": "PASS",
+      "evidenceSha256": "e15898e749f3bbe7c7ee447ea01c0a20cad942d16cd2d87af459dc93ce048377",
+      "scope": "ACTUAL_PACKAGED_IPC_ALL_18_35_51_TOWERS_AND_ACCEPTED_RESULT_RETENTION"
+    }
+  },
+  "cleanOwnMapImport": {
+    "status": "PASS",
+    "evidenceSha256": "ef25acfd1fbf2c1a0fcce2ab65375f3333bf17349f9fa1f1585ce0a412377741",
+    "membersVerified": 16,
+    "sourceNodesVerified": 32342
+  }
+}

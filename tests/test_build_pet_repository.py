@@ -3,6 +3,8 @@ import sys
 import unittest
 from pathlib import Path
 
+from exact_map_test_inputs import exact_raw
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_PATH = ROOT / "tools" / "build_pet_repository.py"
@@ -256,8 +258,11 @@ endif
 
     def test_latest_map_all_tower_links_have_specific_details(self):
         builder = load_builder()
-        version_dir = ROOT / "app_data" / "maps" / "5af54bd3-b387-4ed6-982d-5cc1d3e5d355" / "artifacts"
-        raw_dir = version_dir / "raw"
+        raw_dir = exact_raw("V8.7.9", (
+            "war3map.j", "war3map.w3a", "Units__ItemStrings.txt",
+            "Units__CampaignAbilityStrings.txt", "Units__CampaignUnitStrings.txt",
+            "Units__AbilityData.slk", "Units__UpgradeData.slk",
+        ))
         script = (raw_dir / "war3map.j").read_text(encoding="utf-8", errors="replace")
         items = builder.parse_string_sections(raw_dir / "Units__ItemStrings.txt")
         auxiliary = "\n".join(

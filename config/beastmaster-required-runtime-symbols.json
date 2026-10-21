@@ -1,0 +1,293 @@
+{
+  "mode": "GAME_INTERNAL_PRECOMPILE",
+  "profile": "CURRENT_LOCAL_TEST",
+  "symbols": [
+    {
+      "symbol": "jassLoader",
+      "module": "Game.dll",
+      "rva": 3876016,
+      "signatureSha256": "13a46fec5ae800f71d039324928135393134b680ad97c276f71462c7b41c9bad",
+      "relocations": [
+        7,
+        76
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/jassLoader"
+    },
+    {
+      "symbol": "fileReader",
+      "module": "Game.dll",
+      "rva": 4989008,
+      "signatureSha256": "c85576c1070dd97f06e9bfef731c7c26a716322e9b8d3e492dccdb8077465435",
+      "relocations": [
+        30,
+        41,
+        62,
+        91,
+        107,
+        124,
+        155,
+        234,
+        272
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/fileReader"
+    },
+    {
+      "symbol": "mapLoaderA",
+      "module": "Game.dll",
+      "rva": 3876192,
+      "signatureSha256": "6a803d325072dfd002f09a0bacde0a2453a3780ccf6a67439f82484bb9bb14f2",
+      "relocations": [
+        92,
+        148
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/mapLoaderA"
+    },
+    {
+      "symbol": "mapLoaderB",
+      "module": "Game.dll",
+      "rva": 3876928,
+      "signatureSha256": "5de8e7db161131d75530dd878b241970a0afd87e2fea2f9e3619211796cb72c4",
+      "relocations": [
+        79,
+        131
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/mapLoaderB"
+    },
+    {
+      "symbol": "registerNative",
+      "module": "Game.dll",
+      "rva": 4545568,
+      "signatureSha256": "52cbc50c176cf65022d48af8cfb6420be5e2c547ebf3097c28190d73ecad75af",
+      "relocations": [
+        7,
+        138,
+        145,
+        151,
+        264,
+        268,
+        272,
+        276,
+        280,
+        284,
+        288,
+        292
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/registerNative"
+    },
+    {
+      "symbol": "nativeTlsBridge",
+      "module": "Game.dll",
+      "rva": 4545488,
+      "signatureSha256": "8ddfa4b072b1d133c9f1926a6fbc9bdd8c71ade001ca43d852507597a3e0e533",
+      "relocations": [],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/nativeTlsBridge"
+    },
+    {
+      "symbol": "nativeRecordWriter",
+      "module": "Game.dll",
+      "rva": 4544832,
+      "signatureSha256": "a7f9747046c28fc6ebc97c6e9c13b7d88e8a43f7f13b0fdaf17a4626836a057a",
+      "relocations": [
+        75,
+        91
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/nativeRecordWriter"
+    },
+    {
+      "symbol": "getTls",
+      "module": "Game.dll",
+      "rva": 4997072,
+      "signatureSha256": "1dfa7a19ef6c20a7c39412a4e08e112c7ca06e694dcdba2147df6b3db070185e",
+      "relocations": [
+        5
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/getTls"
+    },
+    {
+      "symbol": "findNative",
+      "module": "Game.dll",
+      "rva": 4511920,
+      "signatureSha256": "e9a3cca6673b7fccd9d927f5bdc29f189806e879c401ae1a5942f7ee8ee462af",
+      "relocations": [],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/findNative"
+    },
+    {
+      "symbol": "GetSpellAbilityId",
+      "module": "Game.dll",
+      "rva": 3948000,
+      "signatureSha256": "f7d532fde0c8dc944a77c03e436dfabcba6323ac840c733a65208f9343ed1544",
+      "relocations": [
+        23,
+        30,
+        72,
+        76,
+        80
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/GetSpellAbilityId"
+    },
+    {
+      "symbol": "GetTriggerUnit",
+      "module": "Game.dll",
+      "rva": 3915136,
+      "signatureSha256": "800698aa29fda2012b8dd219b77ca5860ee76dd66d098485e6ebc89f91b6a45d",
+      "relocations": [
+        2
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/GetTriggerUnit"
+    },
+    {
+      "symbol": "GetUnitTypeId",
+      "module": "Game.dll",
+      "rva": 3957840,
+      "signatureSha256": "f09f52d038ee4ae572fcecc63e4ef196a67221693955a58d52103eb80eeb2eb2",
+      "relocations": [],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/GetUnitTypeId"
+    },
+    {
+      "symbol": "GetSpellTargetUnit",
+      "module": "Game.dll",
+      "rva": 3950016,
+      "signatureSha256": "431617907280cf513a752432f49ac3b7c2bef6b239da1ed4ee75aa9f92a5c87b",
+      "relocations": [
+        3,
+        19,
+        176
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/GetSpellTargetUnit"
+    },
+    {
+      "symbol": "GetUnitAbilityLevel",
+      "module": "Game.dll",
+      "rva": 3964368,
+      "signatureSha256": "313b3ad1226cf8d5ff680fdc84be36ebf7ebe7709ec7d3213a2818b6848109c7",
+      "relocations": [],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/GetUnitAbilityLevel"
+    },
+    {
+      "symbol": "RegistrationGetSpellAbilityId",
+      "module": "Game.dll",
+      "rva": 4021917,
+      "signatureSha256": "9560dadbfd0b9ec0bd9a9d526eb6eb8616f0e5f95abc55cbc32d10ad9f16a98f",
+      "relocations": [
+        1,
+        6,
+        11
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/RegistrationGetSpellAbilityId"
+    },
+    {
+      "symbol": "RegistrationGetTriggerUnit",
+      "module": "Game.dll",
+      "rva": 4022997,
+      "signatureSha256": "83b8e40669e4b31b429a0623d8525b050c66875b0e628ab9cbe6c683dc1e1e8a",
+      "relocations": [
+        1,
+        6,
+        11
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/RegistrationGetTriggerUnit"
+    },
+    {
+      "symbol": "RegistrationGetUnitTypeId",
+      "module": "Game.dll",
+      "rva": 4024937,
+      "signatureSha256": "99e798ad5644b69dcd42d4e573c5b2e48f84cc2516e4cbab4145482d16db578e",
+      "relocations": [
+        1,
+        6,
+        11
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/RegistrationGetUnitTypeId"
+    },
+    {
+      "symbol": "RegistrationGetSpellTargetUnit",
+      "module": "Game.dll",
+      "rva": 4022057,
+      "signatureSha256": "9a76963e7937c5306bf8da0eb0c2cc62100faa3740df6dc814df88743a56f589",
+      "relocations": [
+        1,
+        6,
+        11
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/RegistrationGetSpellTargetUnit"
+    },
+    {
+      "symbol": "RegistrationGetUnitAbilityLevel",
+      "module": "Game.dll",
+      "rva": 4026157,
+      "signatureSha256": "d4925f48bbc089b8405603224703b3f62039c67721ad2bd1d5d015a44d8b83e0",
+      "relocations": [
+        1,
+        6,
+        11
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/RegistrationGetUnitAbilityLevel"
+    },
+    {
+      "symbol": "MapCompilationCaller",
+      "module": "Game.dll",
+      "rva": 3876720,
+      "signatureSha256": "402c1cb4e2ee958943005ee1ea466b2c9825f6b4a96eb5ed1bd78977de92127d",
+      "relocations": [
+        81,
+        93,
+        105
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/MapCompilationCaller"
+    },
+    {
+      "symbol": "CompilationEntry",
+      "module": "Game.dll",
+      "rva": 4559888,
+      "signatureSha256": "b1a2d5bbb1bdc60e8ce09166c3286246fdd616ee9b999d2df0ecc58fead7e1e4",
+      "relocations": [
+        3,
+        22,
+        117
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/CompilationEntry"
+    },
+    {
+      "symbol": "CompilationInput",
+      "module": "Game.dll",
+      "rva": 4559744,
+      "signatureSha256": "7676097313c6b6b20c5090da78cf88a19946e4de7f5fdf84923aee0c3aecd801",
+      "relocations": [
+        3,
+        20,
+        48
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/CompilationInput"
+    },
+    {
+      "symbol": "ParserDispatch",
+      "module": "Game.dll",
+      "rva": 4558880,
+      "signatureSha256": "2695c39449ee955ec7ef263e5570bdca2052398e475b24203d8b51f3d97a3abe",
+      "relocations": [
+        3,
+        21,
+        39,
+        258,
+        297,
+        313,
+        318
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/ParserDispatch"
+    },
+    {
+      "symbol": "LexerSourceConstructor",
+      "module": "Game.dll",
+      "rva": 4591744,
+      "signatureSha256": "ac6ba65578d39c86ec0286a28b98485df51b0d00847e3b165859ce85fa0f34a1",
+      "relocations": [
+        39,
+        71,
+        94,
+        125,
+        236
+      ],
+      "signatureReference": "config/beastmaster-verified-profiles.json:CURRENT_LOCAL_TEST/LexerSourceConstructor"
+    }
+  ]
+}

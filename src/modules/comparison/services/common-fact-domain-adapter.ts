@@ -13,6 +13,8 @@ import type {
   CommonFactDomainCoverageReport,
   CommonFactDomainId,
   MonsterComparisonReport,
+  SourceValidationSummary,
+  SourceChangeProof,
   TowerComparisonReport,
 } from '../types/comparison.js';
 
@@ -23,6 +25,8 @@ interface DomainOwner {
 }
 
 interface DisplayedChange {
+  sourceProof?:SourceChangeProof;
+  scopedIdentity?:boolean;
   stableBindings?: string[];
   assessment?: CommonFactDomainChange['assessment'];
   domain: CommonFactDomainId;
@@ -36,6 +40,7 @@ interface DisplayedChange {
 }
 
 interface BuildDomainCoverageInput {
+  sourceValidation?:SourceValidationSummary;
   baseline: CommonFactLayerDocument | null;
   current: CommonFactLayerDocument | null;
   commonReport: CommonFactComparisonReport;
@@ -431,12 +436,14 @@ function isMonsterVariantDetail(
   return candidate.kind === 'added' || candidate.kind === 'removed';
 }
 
-function collectDisplayed(input: BuildDomainCoverageInput): DisplayedChange[] {
+function collectDisplayed(input: Pick<BuildDomainCoverageInput,'towerReport'|'classifiedTowerReport'|'monsterReport'>): DisplayedChange[] {
   const result: DisplayedChange[] = [];
   for (const tower of input.towerReport.towers) {
     const domain = tower.category === '英雄塔' ? 'hero_tower' : 'growth_tower';
     for (const change of [...tower.changes, ...tower.semanticProjections ?? []]) {
       result.push({
+        sourceProof:change.sourceProof,
+        scopedIdentity:Boolean(change.identity?.formId||change.identity?.levelId||change.identity?.variantId),
         stableBindings: change.identity ? [...new Set([change.identity.skillId, ...change.identity.skillIds ?? []])].map(skillId => JSON.stringify([change.identity!.entityId, skillId, change.identity!.fieldId])) : undefined,
         assessment: change.assessment ?? assessDataChange(change.oldValue, change.newValue, change.kind === 'uncertain'),
         domain,
@@ -453,6 +460,10 @@ function collectDisplayed(input: BuildDomainCoverageInput): DisplayedChange[] {
   for (const tower of input.classifiedTowerReport.towers) {
     for (const change of tower.changes) {
       result.push({
+        sourceProof:change.sourceProof,
+        scopedIdentity:false,
+        stableBindings:change.identity?[JSON.stringify([change.identity.entityId,null,change.identity.fieldId])]:undefined,
+        assessment:change.assessment,
         domain: 'classified_tower',
         ownerId: '',
         ownerName: tower.towerName,
@@ -466,9 +477,17 @@ function collectDisplayed(input: BuildDomainCoverageInput): DisplayedChange[] {
   }
   for (const monster of input.monsterReport.monsters) {
     for (const change of monster.changes) {
-      result.push({
-        domain: 'monster',
-        ownerId: `unit:${monster.key}`,
+      const domains:CommonFactDomainId[]=[];
+      if(monster.dataScopes.includes('波次怪物'))domains.push('monster');
+      if(monster.dataScopes.some(scope=>scope==='兽王宝宝'||scope==='伏魔宝宝'))domains.push('pet');
+      if(!domains.length)domains.push('monster');
+      for(const domain of domains)result.push({
+        sourceProof:change.sourceProof,
+        assessment:change.assessment,
+        scopedIdentity:false,
+        stableBindings:change.identity?[JSON.stringify([change.identity.entityId,null,change.identity.fieldId])]:undefined,
+        domain,
+        ownerId: `unit:${change.identity?.entityId??monster.key}`,
         ownerName: monster.monsterName,
         subjectName: monster.monsterName,
         field: change.field,
@@ -481,6 +500,39 @@ function collectDisplayed(input: BuildDomainCoverageInput): DisplayedChange[] {
   return result;
 }
 
+/** Carry the independent paired-field verdict through the supplemental path.
+ * A readable old/new projection cannot override a pending or correction verdict. */
+export function reconcileCommonFactSourceValidation(changes:CommonFactDomainChange[],input:Pick<BuildDomainCoverageInput,'towerReport'|'classifiedTowerReport'|'monsterReport'|'sourceValidation'>):void {
+  if(!input.sourceValidation)return;
+  const displayed=collectDisplayed(input);
+  const sameValues=(a:{oldValue:string;newValue:string},b:{oldValue:string;newValue:string})=>normalizeValue(a.oldValue)===normalizeValue(b.oldValue)&&normalizeValue(a.newValue)===normalizeValue(b.newValue);
+  const sourceHashesValid=(p:Pick<SourceChangeProof,'baseline'|'current'>)=>p.baseline.length>0&&p.current.length>0&&[...p.baseline,...p.current].every(w=>/^[a-f0-9]{64}$/u.test(w.mapSha256)&&/^[a-f0-9]{64}$/u.test(w.memberSha256))&&p.baseline.every(a=>p.current.every(b=>a.mapSha256!==b.mapSha256));
+  for(const candidate of changes){
+    if(!['hero_tower','growth_tower','classified_tower','monster','pet','unassigned'].includes(candidate.domain))continue;
+    // Existing knowledge gains remain knowledge gains, never author updates.
+    if(candidate.assessment==='data_supplement')continue;
+    const original=candidate.sourceValidation?{originalAssessment:candidate.sourceValidation.originalAssessment,originalCertainty:candidate.sourceValidation.originalCertainty}:{originalAssessment:candidate.assessment,originalCertainty:candidate.certainty};
+    const corrections=input.sourceValidation.corrections.filter(c=>{
+      const i=c.identity;
+      return i&&!i.formId&&!i.levelId&&!i.variantId&&candidate.ownerId==='unit:'+i.entityId
+        &&candidate.stableBinding===JSON.stringify([i.entityId,i.skillId,i.fieldId])&&sameValues(candidate,c)
+        &&sourceHashesValid(c)&&c.baseline.length===c.current.length&&c.baseline.every((a,n)=>{const b=c.current[n];return a.objectId===b.objectId&&a.field===b.field&&a.level===b.level&&a.value===b.value;});
+    });
+    if(corrections.length===1){
+      candidate.assessment='data_supplement';candidate.certainty='uncertain';
+      candidate.sourceValidation={...original,classification:'parser_correction',reason:corrections[0].reason};continue;
+    }
+    const matches=displayed.filter(c=>c.domain===candidate.domain&&!c.scopedIdentity&&c.stableBindings?.includes(candidate.stableBinding??'')&&sameValues(candidate,c));
+    if(matches.length===1&&matches[0].assessment==='confirmed_change'&&matches[0].sourceProof&&sourceHashesValid(matches[0].sourceProof)){
+      candidate.assessment='confirmed_change';candidate.certainty='confirmed';
+      candidate.sourceValidation={...original,classification:'confirmed_change',reason:'同一对象、技能及字段沿用主对比的双侧原图证明。'};
+    }else{
+      candidate.assessment='needs_review';candidate.certainty='uncertain';
+      candidate.sourceValidation={...original,classification:'needs_review',reason:'补充投影未取得同一对象、技能、字段与数值的唯一双侧来源判定；不能替代主对比的待核实结论。'};
+    }
+  }
+}
+
 function isAlreadyDisplayed(
   candidate: CommonFactDomainChange,
   displayed: DisplayedChange[],
@@ -490,8 +542,19 @@ function isAlreadyDisplayed(
     const sameOwner = change.ownerId === candidate.ownerId
       || change.ownerName === candidate.ownerName;
     if (!sameOwner) return false;
+    // A knowledge gain can already be visible as a more conservative pending
+    // primary row. The exact same bound missing->known pair adds no new value
+    // evidence; keeping it only forward duplicates the field asymmetrically.
+    // Never merge a different field/known value or a scoped form/level here,
+    // and never change the primary verdict into a confirmed author update.
+    const missing = /^(?:未找到|未提取到|旧值缺失|新值缺失)$/u;
+    const pendingPrimaryCoversGain = candidate.assessment === 'data_supplement'
+      && change.assessment === 'needs_review' && !change.scopedIdentity
+      && missing.test(candidate.oldValue) && missing.test(change.oldValue)
+      && !missing.test(candidate.newValue)
+      && normalizeValue(candidate.newValue) === normalizeValue(change.newValue);
     if (candidate.stableBinding && change.stableBindings) return change.stableBindings.includes(candidate.stableBinding)
-      && candidate.assessment === change.assessment
+      && (candidate.assessment === change.assessment || pendingPrimaryCoversGain)
       && (candidate.assessment === 'confirmed_change'
         || valueMatches(candidate.oldValue, change.oldValue) && valueMatches(candidate.newValue, change.newValue));
     const candidateConcept = fieldConcept(candidate.field);
@@ -736,6 +799,7 @@ export function buildCommonFactDomainCoverage(
     || left.subjectName.localeCompare(right.subjectName, 'zh-CN')
     || left.field.localeCompare(right.field, 'zh-CN'));
   const displayed = collectDisplayed(input);
+  reconcileCommonFactSourceValidation(translated,input);
   const supplemental = translated.filter(
     (candidate) => !isAlreadyDisplayed(candidate, displayed)
       && !isMonsterVariantDetail(candidate, displayed),

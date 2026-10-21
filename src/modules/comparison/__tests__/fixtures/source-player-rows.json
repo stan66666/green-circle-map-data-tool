@@ -1,0 +1,169 @@
+{
+  "V8.7.1-V8.7.2": {
+    "sourceReport": "comparisons-after-all-pairs-7-12\\V8.7.1-V8.7.2.json",
+    "sourceReportSha256": "7561bfba86ce17930e61619b9e7d7b1ff105a86715bd34e33242b642af017b2d",
+    "report": {
+      "baselineSha256": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+      "currentSha256": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
+      "inventoryVerified": true,
+      "fieldCoverageComplete": false,
+      "gameplayCoverageComplete": false,
+      "summary": {
+        "membersCompared": 87,
+        "unchangedMembers": 82,
+        "changedMembers": 5,
+        "unresolvedMembers": 1,
+        "fieldDifferences": 20,
+        "confirmedFields": 19,
+        "pendingFields": 0,
+        "alreadyDisplayed": 1,
+        "additionalConfirmed": 18,
+        "technicalEquivalent": 0,
+        "technicalRecords": 1,
+        "unknownEffectiveValues": 0
+      },
+      "members": [],
+      "issues": [],
+      "fields": [
+        {
+          "id": "source-field:24badba8bc49dbf7b87b7681983f8afb3a81c1317a8834a7b369496621de83c3",
+          "member": "Units\\UnitWeapons.slk",
+          "objectId": "h000",
+          "objectName": "腐蚀塔MAX",
+          "field": "dmgplus1",
+          "oldValue": "319",
+          "newValue": "719",
+          "assessment": "confirmed_change",
+          "reason": "同一原始对象字段值变化；不据此推断实际游戏效果",
+          "baseline": {
+            "mapSha256": "619695781a68d987f9fd61da7d0ce7af56c3c732ba0e1cbee37b4a2c8f877996",
+            "member": "Units\\UnitWeapons.slk",
+            "memberSha256": "99aae12bd1faeb90a77fa82f2504da5c50e5455345160c715a4aa831eb5986ab",
+            "objectId": "h000",
+            "field": "dmgplus1",
+            "value": "319",
+            "line": 8948
+          },
+          "current": {
+            "mapSha256": "b78fe905a418b054fcad014d7ce01a2aab487cb293403f0d686b4c00ddffab09",
+            "member": "Units\\UnitWeapons.slk",
+            "memberSha256": "455945d90a80b8d23471d109fb3caa44eefebb51cc207d946d12202363eecb66",
+            "objectId": "h000",
+            "field": "dmgplus1",
+            "value": "719",
+            "line": 8948
+          },
+          "alreadyDisplayed": false
+        }
+      ]
+    }
+  },
+  "V8.8.2-V9.0.1": {
+    "sourceReport": "comparisons-after-all-pairs-13-19\\V8.8.2-V9.0.1.json",
+    "sourceReportSha256": "dd48c32090cd94ab3ab096479a86096c9e0d6531d84888e2eda97f0bd79835e4",
+    "report": {
+      "baselineSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+      "currentSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "inventoryVerified": true,
+      "fieldCoverageComplete": false,
+      "gameplayCoverageComplete": false,
+      "summary": {
+        "membersCompared": 103,
+        "unchangedMembers": 73,
+        "changedMembers": 14,
+        "unresolvedMembers": 18,
+        "fieldDifferences": 1057,
+        "confirmedFields": 38,
+        "pendingFields": 1018,
+        "alreadyDisplayed": 0,
+        "additionalConfirmed": 38,
+        "technicalEquivalent": 0,
+        "technicalRecords": 1,
+        "unknownEffectiveValues": 19
+      },
+      "members": [],
+      "issues": [],
+      "fields": [
+        {
+          "explicitPresenceChange": true,
+          "effectiveOldValueUnknown": false,
+          "effectiveNewValueUnknown": true,
+          "id": "source-field:ad0ec0ee173b1517693ab4749ef4ad66fd808221ae60174d443c821bf74e658a",
+          "member": "Units\\AbilityData.slk",
+          "objectId": "A0AO",
+          "objectName": "龙鹰",
+          "field": "DataA1",
+          "oldValue": "1",
+          "newValue": "未显式配置",
+          "assessment": "confirmed_change",
+          "reason": "双方同一对象及字段列均已读取；原图显式配置有变。未配置侧的默认或继承值仍 UNKNOWN，不把它当作0或实际效果新增",
+          "baseline": {
+            "mapSha256": "7bb05beb48a779156d2b7ad3239905afb7d92335d3153f9e8a883456c3287689",
+            "member": "Units\\AbilityData.slk",
+            "memberSha256": "41ac6e1f87eed26534f87097e8a7226899a06d900a41bc047a3867492010a3a0",
+            "objectId": "A0AO",
+            "field": "DataA1",
+            "value": "1",
+            "line": 7328
+          },
+          "current": null,
+          "alreadyDisplayed": false
+        }
+      ]
+    }
+  },
+  "V9.0.1-V9.0.2": {
+    "sourceReport": "comparisons-after-all-pairs-13-19\\V9.0.1-V9.0.2.json",
+    "sourceReportSha256": "ab1841a1db45200fb3f44d815a8d444c01331253a883a159e98fec50132ae436",
+    "report": {
+      "baselineSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "currentSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "inventoryVerified": true,
+      "fieldCoverageComplete": false,
+      "gameplayCoverageComplete": false,
+      "summary": {
+        "membersCompared": 103,
+        "unchangedMembers": 96,
+        "changedMembers": 7,
+        "unresolvedMembers": 1,
+        "fieldDifferences": 45,
+        "confirmedFields": 39,
+        "pendingFields": 0,
+        "alreadyDisplayed": 13,
+        "additionalConfirmed": 26,
+        "technicalEquivalent": 5,
+        "technicalRecords": 1,
+        "unknownEffectiveValues": 15
+      },
+      "members": [],
+      "issues": [],
+      "fields": [
+        {
+          "explicitPresenceChange": true,
+          "effectiveOldValueUnknown": true,
+          "effectiveNewValueUnknown": false,
+          "id": "source-field:52e83c4d514e5a04e8c95b655c929d68fc8ee570885ae4a39da239e498af85b4",
+          "member": "Units\\UnitWeapons.slk",
+          "objectId": "hID1",
+          "objectName": "冰龙塔 · 冰龙塔1级",
+          "field": "Farea1",
+          "oldValue": "未显式配置",
+          "newValue": "400",
+          "assessment": "confirmed_change",
+          "reason": "双方同一对象及字段列均已读取；原图显式配置有变。未配置侧的默认或继承值仍 UNKNOWN，不把它当作0或实际效果新增",
+          "baseline": null,
+          "current": {
+            "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+            "member": "Units\\UnitWeapons.slk",
+            "memberSha256": "061ed6009f629135bd69192bab19458ecf8240d618c8990eea17f5b43497e50b",
+            "objectId": "hID1",
+            "field": "Farea1",
+            "value": "400",
+            "line": 16236
+          },
+          "alreadyDisplayed": false
+        }
+      ]
+    }
+  }
+}

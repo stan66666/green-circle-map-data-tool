@@ -10,13 +10,13 @@ def damage_block(script):
                  if 'bj_HEROSTAT_AGI' in m.group() and 'GetSpellAbilityId()==$41304D44' in m.group()), None)
 
 
-def resolve_mammoth_damage(script):
+def resolve_mammoth_damage(script, *, additional_reviewed_blocks=()):
     match = damage_block(script)
     if not match:
         return {}
     raw = match.group()
     reviewed = json.loads(Path(__file__).with_name('data').joinpath('mammoth-damage-blocks.json').read_text(encoding='utf-8'))
-    if hashlib.sha256(raw.encode()).hexdigest() not in reviewed:
+    if hashlib.sha256(raw.encode()).hexdigest() not in reviewed and hashlib.sha256(raw.encode()).hexdigest() not in additional_reviewed_blocks:
         return {}  # A changed branch requires a new source review, never stale text.
     block = re.sub(r'\[GetConvertedPlayerId\(GetTriggerPlayer\(\)\)\]', '', raw)
     number = r'([0-9.]+)'
@@ -58,5 +58,9 @@ def resolve_mammoth_damage(script):
         assert f'set {strength}=GetHeroStatBJ(bj_HEROSTAT_STR,GetTriggerUnit(),false)' in block
         lines += ['基础属性不含额外加成。附加力量初始为0；拥有对应强化时，每次施法结算后记录基础力量，供后续施法使用。元神使用本体最近记录的伤害值。以上为护甲结算前伤害。']
         first_line = script[:match.start()].count('\n') + 1
-        result[skill] = {'text': '\n'.join(lines), 'source_lines': [first_line + i for i, line in enumerate(raw.splitlines()) if line.startswith(('if ', 'set ')) or 'UnitDamagePointLoc(' in line]}
+        result[skill] = {'text': '\n'.join(lines), 'source_lines': [first_line + i for i, line in enumerate(raw.splitlines()) if line.startswith(('if ', 'set ')) or 'UnitDamagePointLoc(' in line],
+                        'formula_model': {'scope': 'local_damage_call_arguments_only', 'attribute': stat, 'attributeIncludesBonuses': False,
+                                          'factor': float(factor), 'additive': float(additive), 'countCap': float(cap.group(1)),
+                                          'randomArguments': random.group(2) if stat == 'AGI' else '1,'+value,
+                                          'callAmounts': amounts, 'chanceThresholds': [float(c) for c in chances], 'distanceThreshold': float(distance.group(1))}}
     return result

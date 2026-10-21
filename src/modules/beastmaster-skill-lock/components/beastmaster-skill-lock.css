@@ -1,0 +1,17 @@
+.beastmaster-lock-panel { display: block; margin-top: 24px; }
+.beastmaster-lock-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; margin-top: 20px; }
+.beastmaster-lock-switch, .beastmaster-lock-skill { display: flex; align-items: center; gap: 10px; color: var(--polish-text); }
+.beastmaster-lock-switch input { width: 18px; height: 18px; accent-color: var(--accent); }
+.beastmaster-lock-skill select { min-width: 160px; }
+.beastmaster-lock-skill > span:first-child { white-space: nowrap; flex-shrink: 0; }
+.beastmaster-lock-skill .polish-select { width: 165px; flex: 0 0 165px; }
+.beastmaster-lock-status { margin: 18px 0 8px; line-height: 1.6; }
+.beastmaster-lock-note, .beastmaster-lock-details { color: var(--polish-muted); font-size: 13px; line-height: 1.7; }
+.beastmaster-lock-hash { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 14px 0; padding: 12px 14px; border: 1px solid var(--polish-line); border-radius: 8px; background: var(--polish-cell); }
+.beastmaster-lock-hash strong { font-size: 12px; white-space: nowrap; }
+.beastmaster-lock-panel code { overflow-wrap: anywhere; user-select: text; font-size: 12px; }
+.beastmaster-lock-details summary { cursor: pointer; }
+.beastmaster-lock-details p { margin: 8px 0; }
+.beastmaster-lock-error { color: var(--danger, #b43440); line-height: 1.6; }
+.beastmaster-lock-compatibility { display: grid; gap: 7px; margin: 14px 0; padding: 13px 15px; border: 1px solid var(--polish-line); border-radius: 8px; background: var(--polish-cell); font-size: 13px; line-height: 1.6; }
+.beastmaster-lock-compatibility p { margin: 0; overflow-wrap: anywhere; }

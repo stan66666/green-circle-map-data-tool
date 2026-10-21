@@ -20,6 +20,7 @@ export interface MechanicFact {
   identityStatus:'structurally_unique'|'ambiguous';comparisonAnchor:string;structuralContext:string;functionName:string;sourceMember:string;
 }
 export interface MechanicFactDocument {
+  reconstructionInput?: {snapshotId:string;originalMapSha256:string;inputManifestSha256:string;adapterRevision:string};
   schemaVersion:1;snapshotId:string;sourceSha256:string;sourceParserIdentity:SnapshotIdentity|null;
   ruleIdentity:MechanicRuleIdentity;unknownGraphSha256:string;coverageRunId:string;sourceEvidenceIds:string[];
   staticGraph:{functions:Array<Record<string,unknown>>;callEdges:Array<Record<string,unknown>>;triggerRelations:Array<Record<string,unknown>>;triggerNodes:Array<Record<string,unknown>>;globals:Array<Record<string,unknown>>;unknownFacts:Array<Record<string,unknown>>;[key:string]:unknown};

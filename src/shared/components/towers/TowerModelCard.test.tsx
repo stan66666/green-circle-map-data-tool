@@ -77,11 +77,19 @@ it.each([
   ['anime', '英雄塔', true],
   ['minimal', '成长塔', true],
   ['minimal', '英雄塔', true],
-] as const)('uses the shared model card in %s/%s', (theme, categoryLabel, expected) => {
+] as const)('uses the selected reading surface in %s/%s', (theme, categoryLabel, expected) => {
   useInterfaceSettingsStore.setState({ theme });
   const isHero = categoryLabel === '英雄塔';
   const tower = { id: 'tower-1', internalId: isHero ? 'h08O' : 'n03I', name: isHero ? '地狱火' : '五行塔', mapHash: 'hash' } as TowerDisplayRecord;
   const { container } = render(<TowerManagementPage categoryLabel={categoryLabel} towers={[tower]} maps={[]} loading={false} error={null} onLoad={vi.fn(async () => undefined)} loadPlayerProfile={vi.fn(async () => null)} />);
   expect(Boolean(container.querySelector('.tower-model-card'))).toBe(expected);
-  expect(Boolean(container.querySelector('.tower-profile-button'))).toBe(!expected);
+  expect(container.querySelector('.tower-profile-button')).toBeNull();
+  if(theme === 'technology') {
+    expect(container.querySelector('.workbench-catalog')).toBeInTheDocument();
+    const card=screen.getByRole('button',{name:`查看中文技能 ${tower.name}`});
+    expect(card).toHaveAttribute('data-tower-id',tower.internalId);
+    expect(card.querySelector('.tech-object-address')).toHaveTextContent(categoryLabel);
+    expect(screen.queryByRole('region', { name: `${categoryLabel}详情` })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  }
 });

@@ -1285,6 +1285,7 @@ def write_analysis_outputs(out_dir: Path) -> None:
 
 
 KNOWN_FILES = [
+    "Units\\AbilityBuffData.slk",
     "(listfile)",
     "war3map.w3i",
     "war3map.wts",

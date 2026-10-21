@@ -46,15 +46,18 @@
 .inspection-explanation span,
 .backup-safety-band span { display: block; margin-top: 3px; }
 
-.inspection-table { min-width: 1040px; }
-.inspection-table th:nth-child(1) { width: 17%; }
-.inspection-table th:nth-child(2) { width: 12%; }
+.inspection-table { width: 100%; min-width: 0; table-layout: fixed; }
+.inspection-table :is(th,td) { white-space: normal; overflow-wrap: anywhere; }
+.inspection-table th:nth-child(1) { width: 20%; }
+.inspection-table th:nth-child(2) { width: 16%; }
 .inspection-table th:nth-child(3),
 .inspection-table th:nth-child(4),
 .inspection-table th:nth-child(5),
-.inspection-table th:nth-child(6) { width: 8%; }
-.inspection-table th:nth-child(7) { width: 30%; }
-.inspection-table th:nth-child(8) { width: 9%; }
+.inspection-table th:nth-child(6) { width: 7.5%; }
+.inspection-table th:nth-child(7) { width: 24%; }
+.inspection-table th:nth-child(8) { width: 10%; }
+.inspection-table .inspection-status { max-width: 100%; white-space: normal; }
+.inspection-table .inspection-status svg { flex: none; }
 .inspection-table .primary-cell small { display: block; margin-top: 3px; color: #899890; }
 
 .inspection-status {
@@ -74,8 +77,8 @@
 .inspection-status-failed,
 .inspection-status-not_parsed { color: #e58a84; background: #281513; border-color: #6c3531; }
 .inspection-review-summary { display: block; margin-top: 6px; color: #dfbd77; line-height: 1.45; white-space: normal; }
-.inspection-deltas { display: flex; flex-wrap: wrap; gap: 5px 10px; }
-.inspection-deltas > span { color: #8d9b94; white-space: nowrap; }
+.inspection-deltas { display: table-cell; }
+.inspection-deltas > span { display: inline-block; max-width: 100%; margin: 2px 8px 2px 0; color: #8d9b94; white-space: normal; }
 .inspection-deltas > span > span { color: #8d9b94; }
 .inspection-delta-up { color: #6ed0a0; }
 .inspection-delta-down { color: #87bff0; }
@@ -171,17 +174,7 @@ html[data-theme='minimal'],
 html[data-theme='minimal'] body,
 html[data-theme='minimal'] #root { background: #141715; }
 .theme-minimal { grid-template-columns: 208px minmax(0, 1fr); --route-accent: #a7b2ac; --route-accent-soft: #303632; }
-.theme-minimal .sidebar { padding-inline: 10px; background: #0e110f; border-right-color: #292e2b; }
-.theme-minimal .brand { min-height: 56px; padding-inline: 8px; }
-.theme-minimal .brand-mark { width: 32px; height: 32px; color: #b8c1bc; background: transparent; border-color: #454c48; }
-.theme-minimal .brand-mark::after,
-.theme-minimal .nav-button > i,
-.theme-minimal .page-header::after,
-.theme-minimal .main-content::before { display: none; }
-.theme-minimal .nav-button { min-height: 35px; border: 0; }
-.theme-minimal .nav-button.is-active { background: #252a27; box-shadow: inset 2px 0 #9ca8a2; }
-.theme-minimal .system-bar { min-height: 46px; padding-inline: 20px; background: #111412; border-color: #303532; }
-.theme-minimal .main-content { padding: 22px 26px 34px; background: #171b19; background-image: none; box-shadow: none; }
+.theme-minimal .page-header::after { display: none; }
 .theme-minimal .page { max-width: 1320px; }
 .theme-minimal .page-header { min-height: 58px; margin-bottom: 18px; padding: 14px 17px; background: #1e2320; border: 1px solid #303733; border-left: 1px solid #303733; box-shadow: none; }
 .theme-minimal .content-section,
@@ -201,20 +194,6 @@ html[data-theme='anime'],
 html[data-theme='anime'] body,
 html[data-theme='anime'] #root { background: #0d0a12; }
 .theme-anime { grid-template-columns: 258px minmax(0, 1fr); --route-accent: #ea88aa; --route-accent-soft: #422739; }
-.theme-anime .sidebar { background: #100c17; border-right-color: #463347; box-shadow: 8px 0 30px rgb(5 2 9 / 35%); }
-.theme-anime .brand { border-color: #402d42; }
-.theme-anime .brand-mark { color: #85dfdd; background: #24182d; border-color: #70485f; }
-.theme-anime .brand-mark::after { background: #ef85a8; }
-.theme-anime .brand small,
-.theme-anime .nav-section-label { color: #9a7897; }
-.theme-anime .nav-button { color: #c7b7c8; }
-.theme-anime .nav-button svg { color: #78c8c8; }
-.theme-anime .nav-button:hover { background: #231827; border-color: #57384e; }
-.theme-anime .nav-button.is-active { background: #352136; border-color: #e181a3; box-shadow: inset 3px 0 #79d7d4; }
-.theme-anime .nav-button.is-active svg { color: #8ce4df; }
-.theme-anime .system-bar { background: rgb(18 13 24 / 96%); border-color: #49334a; }
-.theme-anime .main-content { position: relative; background: #0d0a12; background-image: none; overflow: hidden; }
-.theme-anime .main-content::after { display: none; }
 .theme-anime .page { position: relative; z-index: 1; }
 .theme-anime .page-header { background: rgb(28 20 33 / 88%); border-color: #60415a; border-left-color: #ef88aa; box-shadow: inset 3px 0 #ef88aa, inset 0 1px rgb(126 221 216 / 25%); backdrop-filter: blur(10px); }
 .theme-anime .page-header::after { background: #80d8d4; }
@@ -243,14 +222,6 @@ html[data-theme='anime'] #root { background: #0d0a12; }
 .theme-anime .backup-safety-band { background: rgb(18 24 29 / 88%); border-color: #3e6265; border-left-color: #7ed8d4; }
 
 /* Technology theme keeps the black grid and sharper instrumentation. */
-.theme-technology .content-section,
-.theme-technology .table-section,
-.theme-technology .comparison-controls,
-.theme-technology .monster-controls { border-radius: 3px; }
-.theme-technology .page-header { border-radius: 3px; }
-.theme-technology .button,
-.theme-technology .inspection-status { border-radius: 3px; }
-.theme-technology .inspection-summary article { border-radius: 3px; box-shadow: inset 0 1px color-mix(in srgb, var(--route-accent) 18%, transparent); }
 
 @media (max-width: 980px) {
   .theme-picker { grid-template-columns: 1fr; }
@@ -269,7 +240,6 @@ html[data-theme='anime'] #root { background: #0d0a12; }
   .backup-row { grid-template-columns: 36px minmax(0, 1fr); }
   .backup-row > span:not(.backup-row-icon):not(.backup-row-main):not(.backup-row-actions) { display: none; }
   .backup-row-actions { grid-column: 2; }
-  .theme-anime .main-content::after { inset-left: 0; }
 }
 
 /* 地图库仅隐藏记录，数据仓库与历史对比始终保留。 */
@@ -489,12 +459,6 @@ html[data-theme='minimal'] .player-profile-dialog .skill-value-highlight {
 html[data-theme='anime'] .player-profile-dialog .skill-value-highlight {
   color: #18233b;
   background: #ffd35c;
-}
-
-html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
-  color: #02101a;
-  background: #38d8ff;
-  box-shadow: 0 0 10px rgb(56 216 255 / 28%);
 }
 
 .five-element-summary {
@@ -1179,7 +1143,7 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
 
 @media (max-width: 620px) {
   .tower-toolbar,
-  .tower-form-grid {
+.tower-form-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1201,7 +1165,7 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   }
 
   .profile-stat-grid,
-  .skill-fact-grid {
+.skill-fact-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1480,12 +1444,12 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
 
 @media (max-width: 700px) {
   .battle-basic-grid,
-  .battle-tower-selector {
+.battle-tower-selector {
     grid-template-columns: 1fr;
   }
 
   .battle-notes-field,
-  .battle-add-tower {
+.battle-add-tower {
     grid-column: auto;
   }
 
@@ -1499,7 +1463,7 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   }
 
   .battle-form-actions .button,
-  .battle-add-tower {
+.battle-add-tower {
     width: 100%;
   }
 }
@@ -1966,15 +1930,6 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   box-shadow: 0 3px 0 #264f7b, 0 0 15px rgb(114 216 255 / 22%);
 }
 
-.theme-technology .tower-comparison-avatar {
-  color: #7fe7ff;
-  background: rgb(1 14 28 / 86%);
-  border-color: #27d6ff;
-  border-radius: 0;
-  clip-path: polygon(0 7px, 7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
-  box-shadow: inset 0 0 16px rgb(23 203 255 / 24%), 0 0 12px rgb(23 203 255 / 18%);
-}
-
 .tower-comparison-identity > div > span {
   color: #6a756d;
   font-size: 11px;
@@ -2078,18 +2033,20 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
 }
 
 .comparison-old-value {
-  color: #263129;
+  color: var(--polish-secondary, #263129);
   font-weight: 600;
 }
 
 .comparison-new-value {
-  color: #263129;
+  color: var(--polish-text, #263129);
 }
 
 .comparison-new-fragment {
   padding: 0 2px;
-  color: #b42318;
-  background: #fff0ee;
+  color: var(--change-color, var(--polish-accent, #b42318));
+  background: var(--comparison-fragment-bg, var(--polish-selected, #fff0ee));
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
   border-radius: 2px;
   font-weight: 800;
 }
@@ -2153,12 +2110,12 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
 
 @media (max-width: 650px) {
   .comparison-controls,
-  .comparison-summary {
+.comparison-summary {
     grid-template-columns: 1fr;
   }
 
   .comparison-run,
-  .comparison-map-field .button {
+.comparison-map-field .button {
     width: 100%;
   }
 
@@ -2916,8 +2873,8 @@ html[data-theme='technology'] .player-profile-dialog .skill-value-highlight {
   }
 
   .monster-rule-facts,
-  .monster-random-skill-list,
-  .monster-talent-list {
+.monster-random-skill-list,
+.monster-talent-list {
     grid-template-columns: 1fr;
   }
 

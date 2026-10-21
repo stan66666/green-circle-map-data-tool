@@ -59,7 +59,10 @@ function monsterAliases(name: string): string[] {
 
 function mentionsAlias(text: string, alias: string): boolean {
   if (alias.length > 1) return text.includes(alias);
-  return text.startsWith(alias) || text.includes(`${alias}塔`);
+  // A single character may also be part of another entity's name. Require
+  // an explicit subject/action position and a tower/property suffix.
+  const escaped=alias.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&');
+  return new RegExp(`(?:^|加强|增强|削弱|调整|优化|修复|提高|降低|增加|减少)${escaped}(?=的|塔|基础|技能|攻击|伤害|冷却|攻速|加强|削弱|调整|$)`,'u').test(text);
 }
 
 function deduplicateActualChanges(
@@ -77,7 +80,7 @@ function deduplicateActualChanges(
 
 function towerActualChanges(tower: PlayerTowerComparison): AnnouncementActualChange[] {
   return deduplicateActualChanges(tower.changes
-    .filter((change) => change.kind !== 'uncertain')
+    .filter((change) => change.kind !== 'uncertain'&&(!change.assessment||change.assessment==='confirmed_change'))
     .map((change) => ({
       entityType: tower.category,
       entityName: tower.towerName,
@@ -110,9 +113,11 @@ function announcementRelevantChanges(
   if (/双技能|两个技能/u.test(entryText)) {
     return changes.filter((change) => /驯化额外技能|双技能/u.test(change.field));
   }
-  if (/攻击速度|攻速/u.test(entryText)) {
-    return changes.filter((change) => /攻击速度|攻速|攻击间隔/u.test(change.field));
-  }
+  const speed=/攻击速度|攻速/u.test(entryText),damage=/伤害/u.test(entryText);
+  if(speed||damage)return changes.filter(change=>
+    (speed&&/攻击速度|攻速|攻击间隔/u.test(change.field))||
+    (damage&&/伤害|计算式/u.test(change.field)));
+
   return changes;
 }
 
@@ -148,7 +153,7 @@ function entitiesFromReports(
     name: tower.towerName,
     aliases: towerAliases(tower.towerName),
     actualChanges: deduplicateActualChanges(tower.changes
-      .filter((change) => change.kind !== 'uncertain')
+      .filter((change) => change.kind !== 'uncertain'&&(!change.assessment||change.assessment==='confirmed_change'))
       .map((change) => ({
         entityType: '分类塔' as const,
         entityName: tower.towerName,
@@ -160,7 +165,7 @@ function entitiesFromReports(
   }));
   const common = (commonFactDomainCoverage?.groups ?? []).flatMap((group) =>
     group.changes
-      .filter((change) => change.certainty === 'confirmed')
+      .filter((change) => change.certainty === 'confirmed'&&(!change.assessment||change.assessment==='confirmed_change'))
       .map((change) => ({
         identity: `公共事实:${change.id}`,
         name: change.subjectName || group.ownerName,
@@ -190,7 +195,7 @@ export function buildAnnouncementAudit(
     input.classifiedTowerReport,
     input.commonFactDomainCoverage,
   );
-  const coveredEntityIds = new Set<string>();
+  const mentionedEntityIds = new Set<string>();
   const announcement = input.announcement;
   const baselineEntries = new Set(
     (input.baselineAnnouncement?.entries ?? []).map((entry) => compactText(entry.text)),
@@ -199,17 +204,17 @@ export function buildAnnouncementAudit(
   const checks = announcement?.noticeFound
     ? announcement.entries.map((entry) => {
         const entryText = compactText(entry.text);
-        const matchedEntities = entities.filter((entity) =>
-          entity.aliases.some((alias) => mentionsAlias(entryText, alias)),
-        );
-        const entitiesWithRelevantChanges = matchedEntities.filter((entity) =>
-          announcementRelevantChanges(entryText, entity.actualChanges).length > 0);
-        const actualChanges = deduplicateActualChanges(
-          entitiesWithRelevantChanges.flatMap((entity) => {
-            coveredEntityIds.add(entity.identity);
-            return announcementRelevantChanges(entryText, entity.actualChanges);
-          }),
-        );
+        // Apply each clause's topic only to its own entities. A speed change
+        // for one hero must not claim another hero's damage announcement.
+        const clauses=entry.text.split(/[/／;；,，\n]/u).map(compactText).filter(Boolean);
+        const matchedEntities=entities.filter(entity=>clauses.some(clause=>
+          entity.aliases.some(alias=>mentionsAlias(clause,alias))));
+        matchedEntities.forEach(entity=>mentionedEntityIds.add(entity.identity));
+        const relevantByEntity=new Map(matchedEntities.map(entity=>[entity.identity,
+          deduplicateActualChanges(clauses.filter(clause=>entity.aliases.some(alias=>mentionsAlias(clause,alias)))
+            .flatMap(clause=>announcementRelevantChanges(clause,entity.actualChanges)))]));
+        const entitiesWithRelevantChanges=matchedEntities.filter(entity=>relevantByEntity.get(entity.identity)!.length>0);
+        const actualChanges=deduplicateActualChanges(entitiesWithRelevantChanges.flatMap(entity=>relevantByEntity.get(entity.identity)!));
         return {
           index: entry.index,
           text: entry.text,
@@ -234,7 +239,7 @@ export function buildAnnouncementAudit(
       (entity) =>
         !entity.identity.startsWith('怪物:') &&
         entity.actualChanges.length > 0 &&
-        !coveredEntityIds.has(entity.identity),
+        !mentionedEntityIds.has(entity.identity),
     )
     .map((entity) => entity.name);
   const unannouncedMonsterNames = entities
@@ -242,7 +247,7 @@ export function buildAnnouncementAudit(
       (entity) =>
         entity.identity.startsWith('怪物:') &&
         entity.actualChanges.length > 0 &&
-        !coveredEntityIds.has(entity.identity),
+        !mentionedEntityIds.has(entity.identity),
     )
     .map((entity) => entity.name);
 

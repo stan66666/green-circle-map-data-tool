@@ -6,6 +6,8 @@ import type { MapArtifactManifest } from '@/modules/comparison/types/map-artifac
 import type { MapRecord } from '../../types/map.js';
 import { MapArtifactService } from '../map-artifact-service.js';
 import { currentSnapshotRules } from '@/modules/comparison/services/snapshot-identity.js';
+import * as snapshotIdentity from '@/modules/comparison/services/snapshot-identity.js';
+import storageReaderCompatibility from '../../../../../config/storage-reader-compatibility.json' with {type:'json'};
 
 function mapRecord(dataDirectory: string): MapRecord {
   return {
@@ -94,6 +96,17 @@ async function writeIdentityArtifacts(
 }
 
 describe('地图解析工件服务', () => {
+  it('keeps post-parser verification running and cancellable without publishing a completed status',async()=>{
+    const map=mapRecord(directory),ready=vi.fn();let rejectValidation!:(e:Error)=>void;
+    const service=new MapArtifactService({repository:{listMaps:()=>[map],getByIds:()=>new Map([[map.id,map]])},runner:{run:vi.fn(async()=>manifest()),getTaskStatus:()=>({state:'completed',phase:'安全提交解析结果',elapsedMs:10,timeoutMs:30000,noProgressTimeoutMs:30000,pending:0}),cancel:()=>false},parserVersion:'parser-1',profileSchemaVersion:2,log:()=>{},validateReadyArtifact:()=>new Promise<void>((_resolve,reject)=>{rejectValidation=reject;}),cancelAdditionalTask:()=>{rejectValidation(new Error('validation cancelled'));return true;},onArtifactReady:ready});
+    await service.startParsing(map.id,true);await vi.waitFor(()=>expect(service.getTaskStatus(map.id)).toMatchObject({state:'running',phase:'核对完整来源与解析结果',pending:1}));
+    expect(service.cancel(map.id)).toBe(true);await vi.waitFor(()=>expect(service.getTaskStatus(map.id)).toMatchObject({state:'cancelled',pending:0}));expect(ready).not.toHaveBeenCalled();expect(JSON.parse(await readFile(path.join(directory,'parse-status.json'),'utf8')).message).toContain('取消');
+  });
+  it('tracks the real catalog-sync phase through completion',async()=>{
+    const map=mapRecord(directory);let finish!:()=>void;
+    const service=new MapArtifactService({repository:{listMaps:()=>[map],getByIds:()=>new Map([[map.id,map]])},runner:{run:vi.fn(async()=>manifest()),getTaskStatus:()=>({state:'completed',phase:'安全提交解析结果',elapsedMs:10,timeoutMs:30000,noProgressTimeoutMs:30000,pending:0})},parserVersion:'parser-1',profileSchemaVersion:2,log:()=>{},onArtifactReady:()=>new Promise<void>(resolve=>{finish=resolve;})});
+    const task=service.ensureParsed(map.id,true);await vi.waitFor(()=>expect(service.getTaskStatus(map.id)).toMatchObject({state:'running',phase:'同步塔目录与资料'}));finish();await task;expect(service.getTaskStatus(map.id)).toMatchObject({state:'completed',phase:'解析完成',pending:0});
+  });
   let directory: string;
 
   beforeEach(async () => {
@@ -128,6 +141,22 @@ describe('地图解析工件服务', () => {
 
     await expect(service.ensureParsed('missing-map')).rejects.toThrow('地图不存在');
     expect(run).not.toHaveBeenCalled();
+  });
+
+  it('coalesces simultaneous status lists and keeps validation within the worker queue bound', async () => {
+    const maps = await Promise.all(Array.from({length:7}, async (_, index) => {
+      const map = {...mapRecord(path.join(directory,String(index))),id:`map-${index}`};
+      await writeManifest(map.dataDirectory,manifest({mapId:map.id}));
+      return map;
+    }));
+    let active=0,maximum=0;
+    const validate=vi.fn(async()=>{active++;maximum=Math.max(maximum,active);await new Promise(resolve=>setImmediate(resolve));active--;});
+    const service=new MapArtifactService({repository:{listMaps:()=>maps,getByIds:()=>new Map(maps.map(map=>[map.id,map]))},
+      runner:{run:vi.fn()},parserVersion:'parser-1',profileSchemaVersion:2,log:()=>undefined,validateReadyArtifact:validate});
+    const [first,second]=await Promise.all([service.listStatuses(),service.listStatuses()]);
+    expect(first).toBe(second);expect(first).toHaveLength(7);
+    expect(first.every(status=>status.status==='ready')).toBe(true);
+    expect(validate).toHaveBeenCalledTimes(7);expect(maximum).toBe(1);
   });
 
   it('允许读取和重新解析已经从地图库移除的历史地图', async () => {
@@ -175,6 +204,42 @@ describe('地图解析工件服务', () => {
     await service.listStatuses();
 
     await expect(readFile(statusPath, 'utf8')).rejects.toMatchObject({ code: 'ENOENT' });
+  });
+
+  it('retains original extraction identity when only the current read adapter changes', async () => {
+    const value = manifest(); value.snapshotIdentity!.adapterSha256 = 'b'.repeat(64);
+    await writeManifest(directory, value);
+    const { service, run } = createService();
+    expect(await service.ensureParsed('map-1')).toMatchObject({ cacheHit: true });
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it('reuses the explicitly frozen old reader transition without reparsing or relabeling (synthetic sample)', async () => {
+    const rules = { ...currentSnapshotRules(), parserBuildSha256: storageReaderCompatibility.afterParserBuildSha256 };
+    const frozenRules = vi.spyOn(snapshotIdentity, 'currentSnapshotRules').mockReturnValue(rules);
+    try {
+    const value = manifest();
+    value.snapshotIdentity!.parserBuildSha256 = storageReaderCompatibility.beforeParserBuildSha256;
+    await writeManifest(directory, value);
+    const { service, run, ensureCoverage } = createService();
+    expect(await service.getStatus('map-1')).toMatchObject({status:'ready',cacheHit:true});
+    expect(await service.ensureParsed('map-1')).toMatchObject({status:'ready',cacheHit:true});
+    expect(ensureCoverage).toHaveBeenCalledWith(expect.objectContaining({force:false}));
+    expect(run).not.toHaveBeenCalled();
+    expect(JSON.parse(await readFile(path.join(directory,'artifacts','manifest.json'),'utf8'))).toEqual(value);
+    } finally { frozenRules.mockRestore(); }
+  });
+
+  it('still refuses an extraction build mismatch even when a read adapter is compatible', async () => {
+    const value = manifest(); value.snapshotIdentity!.parserBuildSha256 = 'b'.repeat(64);
+    await writeManifest(directory, value);
+    const { service, run } = createService();
+    await service.ensureParsed('map-1'); expect(run).toHaveBeenCalledOnce();
+  });
+
+  it('does not hide a failed post-parse runtime verification behind valid legacy artifacts',async()=>{
+    await writeManifest(directory,manifest());const statusPath=path.join(directory,'parse-status.json');await writeFile(statusPath,JSON.stringify({status:'failed',message:'运行契约验证失败',failureScope:'post_parse_verification'}));
+    const {service}=createService();const statuses=await service.listStatuses();expect(statuses[0]).toMatchObject({status:'failed',message:'运行契约验证失败'});expect(await readFile(statusPath,'utf8')).toContain('post_parse_verification');
   });
 
   it('已发布工件和新解析工件都会触发塔目录同步', async () => {

@@ -26,13 +26,13 @@ export function MapsPage() {
   const error = useMapsStore((state) => state.error);
   const refresh = useMapsStore((state) => state.refresh);
   const acceptMap = useMapsStore((state) => state.acceptMap);
-  const archiveMap = useMapsStore((state) => state.archiveMap);
+  const deleteMap = useMapsStore((state) => state.deleteMap);
   const restoreMap = useMapsStore((state) => state.restoreMap);
 
   async function confirmArchive() {
     if (!mapToArchive) return;
     try {
-      await archiveMap(mapToArchive.id);
+      await deleteMap(mapToArchive.id);
       setMapToArchive(null);
     } catch {
       // Store 已保留错误信息，确认框保持打开方便用户重试。
@@ -69,11 +69,11 @@ export function MapsPage() {
             aria-expanded={showArchived}
           >
             <History size={16} aria-hidden="true" />
-            已移除地图（{archivedMaps.length}）
+            旧版隐藏地图（{archivedMaps.length}）
             {showArchived ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
           </button>
         </div>
-        {maps.length && theme !== 'minimal' ? <MapCollection maps={maps} changingMapId={changingMapId} onArchive={setMapToArchive} /> : maps.length ? (
+        {maps.length && theme !== 'minimal' ? <MapCollection maps={maps} changingMapId={changingMapId} onDelete={setMapToArchive} /> : maps.length ? (
           <div className="table-scroll">
             <table className="maps-table maps-library-table">
               <thead>
@@ -99,13 +99,13 @@ export function MapsPage() {
                       <button
                         className="button button-secondary map-archive-button"
                         type="button"
-                        aria-label={`移出地图库：${mapRecord.name}`}
-                        title="从地图库移除（保留解析数据）"
-                        disabled={changingMapId === mapRecord.id}
+                        aria-label={`删除地图：${mapRecord.name}`}
+                        title="删除该地图及其工具内数据"
+                        disabled={changingMapId !== null}
                         onClick={() => setMapToArchive(mapRecord)}
                       >
                         <ArchiveX size={16} aria-hidden="true" />
-                        移出
+                        删除
                       </button>
                     </td>
                     <td className="version-cell" title={mapRecord.version}>{mapRecord.version || '未填写'}</td>
@@ -132,14 +132,14 @@ export function MapsPage() {
       </section>
 
       {showArchived && (
-        <section className="table-section archived-map-section" aria-label="已移除地图">
+        <section className="table-section archived-map-section" aria-label="旧版隐藏地图">
           <div className="section-heading table-heading">
             <div>
-              <h2>已移除地图</h2>
-              <p>仅从地图库隐藏，解析数据和历史对比仍然保留</p>
+              <h2>旧版隐藏地图</h2>
+              <p>旧版移出仅隐藏了显示。可以恢复继续使用，或删除地图及其工具内数据。</p>
             </div>
           </div>
-          {archivedMaps.length && theme !== 'minimal' ? <MapCollection maps={archivedMaps} changingMapId={changingMapId} onRestore={map => void restoreMap(map.id)} /> : archivedMaps.length ? (
+          {archivedMaps.length && theme !== 'minimal' ? <MapCollection maps={archivedMaps} changingMapId={changingMapId} onRestore={map => void restoreMap(map.id)} onDelete={setMapToArchive} /> : archivedMaps.length ? (
             <div className="table-scroll">
               <table className="maps-table archived-maps-table">
                 <thead>
@@ -163,12 +163,15 @@ export function MapsPage() {
                           className="button button-secondary map-restore-button"
                           type="button"
                           aria-label={`恢复到地图库：${mapRecord.name}`}
-                          disabled={changingMapId === mapRecord.id}
+                          disabled={changingMapId !== null}
                           onClick={() => void restoreMap(mapRecord.id)}
                         >
                           <RotateCcw size={16} aria-hidden="true" />
                           恢复
                         </button>
+                        <button className="button button-danger map-archive-button" type="button"
+                          aria-label={`删除地图：${mapRecord.name}`} disabled={changingMapId !== null}
+                          onClick={() => setMapToArchive(mapRecord)}>删除</button>
                       </td>
                     </tr>
                   ))}
@@ -177,7 +180,7 @@ export function MapsPage() {
             </div>
           ) : (
             <div className="empty-state compact-empty-state">
-              <span>没有已移除的地图。</span>
+              <span>没有旧版隐藏的地图。</span>
             </div>
           )}
         </section>

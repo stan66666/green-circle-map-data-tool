@@ -1,3 +1,5 @@
+import {mkdtemp,writeFile,mkdir,readFile,rm,readdir,rename} from 'node:fs/promises';
+import os from 'node:os';
 vi.mock('../coverage-ledger-service.js', () => ({ensureRootReceipt: vi.fn(), beginProcess: vi.fn(async () => ({})), finishProcess: vi.fn()}));
 import type { MapArtifactManifest } from '@/modules/comparison/types/map-artifact.js';
 import { PythonMapArtifactRunner } from '../map-artifact-runner.js';
@@ -17,6 +19,35 @@ const manifest: MapArtifactManifest = {
 };
 
 describe('固定 Python 地图解析入口', () => {
+  it.each(['temporary-lock','permanent-lock','staged-move-failure'])('publication %s preserves accepted data and handles the owned candidate',async(mode)=>{
+    const root=await mkdtemp(path.join(os.tmpdir(),'gc-parser-publication-'));
+    try {
+      const out=path.join(root,'map');await mkdir(path.join(out,'artifacts'),{recursive:true});
+      await writeFile(path.join(out,'artifacts','manifest.json'),'OLD_ACCEPTED');
+      let blocked=0;
+      const move:typeof rename=async(from,to)=>{
+        const source=String(from);
+        if((mode==='temporary-lock'&&blocked++<2)||(mode==='permanent-lock'&&!source.includes('.parse-task-'))||(mode==='staged-move-failure'&&source.includes('.parse-task-')))throw Object.assign(new Error('directory locked'),{code:'EPERM'});
+        return rename(from,to);
+      };
+      const runner=new PythonMapArtifactRunner({pythonExecutable:'python',publicationRename:move,runProcess:async(_command,args)=>{
+        const target=args[args.indexOf('--output-directory')+1]!;await mkdir(path.join(target,'artifacts'),{recursive:true});
+        await writeFile(path.join(target,'artifacts','manifest.json'),'NEW_ACCEPTED');
+        return {stdout:JSON.stringify({manifest}),stderr:''};
+      }});
+      const pending=runner.run({mapId:'map-1',mapVersion:'V1',mapPath:path.join(root,'source.w3x'),outputDirectory:out,expectedSha256:'a'.repeat(64),parserVersion:'parser-1',profileSchemaVersion:2,force:true});
+      if(mode==='temporary-lock') {
+        await expect(pending).resolves.toEqual(manifest);
+        expect(await readFile(path.join(out,'artifacts','manifest.json'),'utf8')).toBe('NEW_ACCEPTED');
+      } else {
+        await expect(pending).rejects.toThrow('directory locked');
+        expect(await readFile(path.join(out,'artifacts','manifest.json'),'utf8')).toBe('OLD_ACCEPTED');
+        const candidates=(await readdir(out)).filter(n=>n.startsWith('.parse-task-'));expect(candidates).toHaveLength(1);
+        expect(await readFile(path.join(out,candidates[0]!,'artifacts','manifest.json'),'utf8')).toBe('NEW_ACCEPTED');
+        expect(JSON.parse(await readFile(path.join(out,candidates[0]!,'publication-failure.json'),'utf8')).scope).toContain('not applied');
+      }
+    } finally {await rm(root,{recursive:true,force:true});}
+  },10000);
   it('使用固定脚本和参数数组执行且不启用 shell', async () => {
     const runProcess = vi.fn(async (_command: string, _args: string[], _options: unknown) => ({
       stdout: JSON.stringify({ cache_hit: false, manifest }),
@@ -26,6 +57,7 @@ describe('固定 Python 地图解析入口', () => {
       pythonExecutable: 'python',
       scriptPath: 'C:\\app\\tools\\parse_registered_map.py',
       runProcess,
+      transactionalPublication:false,
     });
 
     const result = await runner.run({
@@ -45,9 +77,9 @@ describe('固定 Python 地图解析入口', () => {
       [
         'C:\\app\\tools\\parse_registered_map.py',
         '--map-path',
-        'C:\\maps\\new map.w3x',
+        path.toNamespacedPath('C:\\maps\\new map.w3x'),
         '--output-directory',
-        'C:\\data\\map-1',
+        path.toNamespacedPath('C:\\data\\map-1'),
         '--expected-sha256',
         'a'.repeat(64),
         '--map-id',
@@ -62,7 +94,7 @@ describe('固定 Python 地图解析入口', () => {
       ],
       expect.objectContaining({ shell: false, windowsHide: true }),
     );
-    const frozenRunner = new PythonMapArtifactRunner({ pythonExecutable: 'C:\\app\\parser.exe', runProcess });
+    const frozenRunner = new PythonMapArtifactRunner({ pythonExecutable: 'C:\\app\\parser.exe', runProcess,transactionalPublication:false });
     const deepOutput = 'C:\\data' + '\\nested'.repeat(50);
     const frozenInput = { mapId: 'map-1', mapVersion: 'V8.8.2', mapPath: 'C:\\maps\\new map.w3x',
       outputDirectory: deepOutput, expectedSha256: 'a'.repeat(64), parserVersion: 'parser-1', profileSchemaVersion: 2, force: true };
@@ -79,6 +111,7 @@ describe('固定 Python 地图解析入口', () => {
     const runner = new PythonMapArtifactRunner({
       pythonExecutable: 'python',
       scriptPath: 'C:\\app\\tools\\parse_registered_map.py',
+      transactionalPublication:false,
       runProcess: async () => ({ stdout: 'not-json', stderr: 'internal path' }),
     });
 
@@ -95,4 +128,28 @@ describe('固定 Python 地图解析入口', () => {
       }),
     ).rejects.toThrow('地图解析进程没有返回有效结果');
   });
+  it('keeps prior artifacts and snapshots intact when a real owned subprocess is cancelled',async()=>{
+    const root=await mkdtemp(path.join(os.tmpdir(),'gc-parser-cancel-'));
+    try{
+      const out=path.join(root,'map');await mkdir(path.join(out,'artifacts'),{recursive:true});await mkdir(path.join(out,'fact-snapshots'),{recursive:true});
+      await writeFile(path.join(out,'artifacts','manifest.json'),'PREVIOUS_ACCEPTED');await writeFile(path.join(out,'fact-snapshots','active.json'),'PREVIOUS_SNAPSHOT');
+      const script=path.join(root,'slow.cjs');await writeFile(script,"setInterval(()=>{},1000);console.log('started');");
+      const runner=new PythonMapArtifactRunner({pythonExecutable:process.execPath,scriptPath:script});
+      const input={mapId:'cancel-map',mapVersion:'V1',mapPath:path.join(root,'source.w3x'),outputDirectory:out,expectedSha256:'a'.repeat(64),parserVersion:'parser-1',profileSchemaVersion:2,force:true};
+      const task=runner.run(input);const rejected=expect(task).rejects.toMatchObject({code:'MAP_PARSE_CANCELLED'});
+      for(let i=0;i<100&&runner.getTaskStatus(input.mapId).state!=='running';i++)await new Promise(r=>setTimeout(r,10));
+      expect(runner.cancel(input.mapId)).toBe(true);await rejected;
+      expect(await readFile(path.join(out,'artifacts','manifest.json'),'utf8')).toBe('PREVIOUS_ACCEPTED');
+      expect(await readFile(path.join(out,'fact-snapshots','active.json'),'utf8')).toBe('PREVIOUS_SNAPSHOT');
+      expect((await readdir(out)).filter(n=>n.startsWith('.parse-task-'))).toEqual([]);
+      expect(runner.getTaskStatus(input.mapId).state).toBe('cancelled');
+      await writeFile(script,`const fs=require('node:fs'),path=require('node:path');const a=process.argv.slice(2);const out=a[a.indexOf('--output-directory')+1];fs.mkdirSync(path.join(out,'artifacts'),{recursive:true});fs.writeFileSync(path.join(out,'artifacts','manifest.json'),'NEW_ACCEPTED');console.log(${JSON.stringify(JSON.stringify({manifest}))});`);
+      await expect(runner.run(input)).resolves.toEqual(manifest);
+      expect(await readFile(path.join(out,'artifacts','manifest.json'),'utf8')).toBe('NEW_ACCEPTED');
+      expect(await readFile(path.join(out,'fact-snapshots','active.json'),'utf8')).toBe('PREVIOUS_SNAPSHOT');
+      const previous=(await readdir(out)).find(n=>n.startsWith('.parse-previous-'))!;
+      expect(await readFile(path.join(out,previous,'manifest.json'),'utf8')).toBe('PREVIOUS_ACCEPTED');
+    }finally{await rm(root,{recursive:true,force:true});}
+  },15000);
+
 });

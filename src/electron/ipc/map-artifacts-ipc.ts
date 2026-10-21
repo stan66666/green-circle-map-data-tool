@@ -8,6 +8,9 @@ interface IpcRegistrar {
 }
 
 interface MapArtifactServiceAdapter {
+  listTasks?():import('../../shared/workbench-api.js').MapTaskStatus[];
+  cancel?(mapId:string):boolean;
+  getTaskStatus?(mapId:string):import('../../shared/types/task-status.js').ComparisonTaskStatus;
   listStatuses(): Promise<MapParseSummary[]>;
   startParsing(mapId: string, force?: boolean): Promise<MapParseSummary>;
 }
@@ -65,6 +68,9 @@ export function registerMapArtifactsIpc({ ipc, service, log }: Dependencies): vo
     ipc.handle(channel, listener);
   };
 
+  register(ipcChannels.mapArtifactsCancel,(_event,value)=>safely('mapArtifacts.cancel',async()=>service.cancel?.(mapId(value))??false,log));
+  register(ipcChannels.mapArtifactsListTasks,()=>safely('mapArtifacts.listTasks',async()=>service.listTasks?.()??[],log));
+  register(ipcChannels.mapArtifactsTaskStatus,(_event,value)=>safely('mapArtifacts.taskStatus',async()=>{const status=service.getTaskStatus?.(mapId(value));if(!status)throw new Error('task_status_unavailable');return status;},log));
   register(ipcChannels.mapArtifactsListStatuses, () =>
     safely('mapArtifacts.listStatuses', () => service.listStatuses(), log),
   );

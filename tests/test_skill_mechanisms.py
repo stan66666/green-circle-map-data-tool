@@ -12,6 +12,7 @@ import build_player_tower_modules as towers
 import build_common_fact_layer as common
 import skill_mechanisms as mechanisms
 import skill_source_decisions as decisions
+from historical_artifact_inputs import historical_artifacts
 
 
 def extract(script):
@@ -122,7 +123,7 @@ endfunction
     def test_real_early_potion_variable_rename_is_not_a_configuration_change(self):
         values = []
         for map_id in ("b47f4674-19ce-44df-9579-f77b41bcd284", "a8b28dcf-8d49-4986-bc8d-5fb002209a40"):
-            script = (ROOT / "app_data/maps" / map_id / "artifacts/raw/war3map.j").read_text(encoding="utf-8-sig")
+            script = (historical_artifacts(map_id) / 'raw/war3map.j').read_text(encoding='utf-8-sig')
             values.append({ability: [row["semantic"] for row in extract(script)[ability]] for ability in ("A0PZ", "A0K7", "A0K8")})
         self.assertEqual(values[0], values[1])
 
@@ -155,7 +156,7 @@ endfunction
         self.assertNotIn("A001", extract(fixture("call SetPlayerStateBJ(p,PLAYER_STATE_RESOURCE_GOLD,GetPlayerState(p,PLAYER_STATE_RESOURCE_GOLD)+100)")))
 
     def test_real_latest_dog_learning_cost_has_conditional_formula(self):
-        script = (ROOT / "app_data/maps/7961faf2-4336-4922-8a3f-540e8a8e1e68/artifacts/raw/war3map.j").read_text(encoding="utf-8-sig")
+        script = (historical_artifacts('7961faf2-4336-4922-8a3f-540e8a8e1e68') / 'raw/war3map.j').read_text(encoding='utf-8-sig')
         rows = extract(script)["A0WN"]
         costs = [row for row in rows if row["role"] == "resource_cost"]
         self.assertTrue(any("*18" in row["operations"][0]["expression"] for row in costs))
@@ -223,7 +224,7 @@ endfunction
         self.assertEqual(record, original)
 
     def test_shared_phoenix_runtime_keeps_all_eighteen_damage_calls(self):
-        script = (ROOT / "app_data/maps/7961faf2-4336-4922-8a3f-540e8a8e1e68/artifacts/raw/war3map.j").read_text(encoding="utf-8-sig")
+        script = (historical_artifacts('7961faf2-4336-4922-8a3f-540e8a8e1e68') / 'raw/war3map.j').read_text(encoding='utf-8-sig')
         rules = towers._dynamic_attack_type_rules(script)
         functions = {name for value in rules.values() for name in value["_execution_functions"]}
         index = mechanisms.extract_mechanisms(script, towers._jass_functions, towers.split_arguments, towers._balanced_call_arguments, shared_functions=functions)

@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from historical_artifact_inputs import historical_artifacts, historical_rule_config, registered_maps
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,15 +10,7 @@ LATEST_MAP_ID = "5af54bd3-b387-4ed6-982d-5cc1d3e5d355"
 
 class MonsterBasicAttackArtifactTests(unittest.TestCase):
     def load_repository(self, map_id: str) -> dict:
-        path = (
-            ROOT
-            / "app_data"
-            / "maps"
-            / map_id
-            / "artifacts"
-            / "monsters"
-            / "monster_repository.json"
-        )
+        path = historical_artifacts(map_id) / 'monsters/monster_repository.json'
         return json.loads(path.read_text(encoding="utf-8"))
 
     def test_latest_map_keeps_approved_pet_basic_attack_results(self):
@@ -43,14 +36,27 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
         self.assertEqual(repository["schemaVersion"], 10)
         self.assertEqual(
             repository["audit"]["petBasicAttackStatusCounts"],
-            {"attacks": 122, "wandering": 47, "chance_wandering": 13},
+            {"attacks": 121, "wandering": 44, "chance_wandering": 13},
         )
-        self.assertEqual(len(beastmaster), 182)
-        self.assertEqual(len(fumo), 182)
+        self.assertEqual(len(beastmaster), 178)
+        self.assertEqual(len(fumo), 178)
+        waves = {row['monsterId']: row for wave in repository['waves'] for row in wave['candidates']}
+        pending = {'nder', 'e004', 'enec', 'nalb'}
+        for unit_id in pending:
+            # Old decisions lack verified exact-map capture scope. Keep each
+            # original source record unresolved when its effective level is missing.
+            self.assertNotIn(unit_id, beastmaster)
+            self.assertNotIn(unit_id, fumo)
+            self.assertIsNone(waves[unit_id]['captureEligibility']['eligible'])
+            self.assertEqual(waves[unit_id]['captureEligibility']['manualDecisionStatus'], 'pending_scope_verification')
+            self.assertEqual(waves[unit_id]['basicAttackAudit']['historicalManualStatus'], expected[unit_id])
+            self.assertFalse(waves[unit_id]['basicAttackAudit']['manualConfirmed'])
         for unit_id, status in expected.items():
+            if unit_id in pending:
+                continue
             self.assertEqual(beastmaster[unit_id]["status"], status)
             self.assertEqual(fumo[unit_id]["status"], status)
-        self.assertEqual(beastmaster["nalb"]["label"], "")
+        self.assertEqual(waves["nalb"]["basicAttackAudit"]["label"], "")
 
         pets = {row["monsterId"]: row for row in repository["beastmasterPets"]}
         odoc = pets["odoc"]
@@ -222,14 +228,14 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
                         self.assertIn("levelDamageText", effect, skill["name"])
 
     def test_every_registered_map_has_readable_monster_audit(self):
-        parser_config = json.loads((ROOT / "config/map-parser.json").read_text(encoding="utf-8"))
+        parser_config = historical_rule_config()
         readable_versions = {
             parser_config["parserVersion"],
             *parser_config.get("readCompatibleParserVersions", []),
         }
-        for map_directory in (ROOT / "app_data" / "maps").iterdir():
-            if not map_directory.is_dir():
-                continue
+        registered_ids = [row['id'] for row in registered_maps()]
+        for map_id in registered_ids:
+            map_directory = historical_artifacts(map_id).parent
             manifest = json.loads(
                 (map_directory / "artifacts" / "manifest.json").read_text(
                     encoding="utf-8"
@@ -250,8 +256,9 @@ class MonsterBasicAttackArtifactTests(unittest.TestCase):
                 and (monster.get("appearanceChance") or {}).get("status") != "exact"
             ]
 
-            # Historical reads follow the explicit compatibility contract; this
-            # does not mark an old import cache fresh for the current parser.
+            # This checks the archived fixture against its original rule epoch.
+            # Current application compatibility is tested separately; these
+            # artifacts are not relabelled as fresh current-parser output.
             self.assertIn(manifest["parserVersion"], readable_versions, map_directory.name)
             self.assertEqual(repository["schemaVersion"], 10)
             self.assertEqual(repository["mapSha256"], manifest["mapSha256"])

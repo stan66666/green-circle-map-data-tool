@@ -26,6 +26,8 @@
     "scripts/maps/**/*.ts",
     "scripts/analysis/verify-packaged-add-and-compare.ts",
     "vitest.config.ts",
+    "vitest.private.config.ts",
+    "vitest.private.environment.config.ts",
     "vite.config.ts",
     "vite.main.config.ts",
     "vite.preload.config.ts"

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from random_integer_expression import integer_random_expression, integer_random_condition, outcome_probability
+
 import argparse
 import json
 import re
@@ -671,6 +673,8 @@ def _format_appearance_chance(event: dict[str, Any] | None) -> dict[str, Any]:
     )
     return {
         "status": "exact",
+                "scope": "static_uniform_independent_draw_model",
+                "runtimeCertified": False,
         "numerator": probability.numerator,
         "denominator": probability.denominator,
         "percentText": percent_text,
@@ -970,6 +974,8 @@ def _merge_ability_rows(
     ability_data: dict[str, dict[str, str]],
     base_defaults: dict[str, dict[str, str]],
     w3a_mods: dict[str, dict[str, list[dict[str, str]]]],
+    *,
+    inherit_level_five: bool = True,
 ) -> dict[str, dict[str, str]]:
     native_document = json.loads((TOOLS_DIR / "data" / "native-ability-defaults.json").read_text(encoding="utf-8"))
     native = native_document["abilities"]
@@ -1002,7 +1008,7 @@ def _merge_ability_rows(
             level_count = 1
         # The optimized SLK stores levels 1-4, while level 5 changes live in W3A.
         # Unchanged level-5 fields keep level 4. Do not fill holes in levels 1-4.
-        if level_count >= 5:
+        if inherit_level_five and level_count >= 5:
             prefixes = {
                 match.group(1)
                 for key in row
@@ -1383,11 +1389,28 @@ def _ability_detail(
         value = _target_text(data.get(f"targs{level}", ""))
         if value and value not in target_values:
             target_values.append(value)
+    upgrade_link = data.get("code") == "Acha" and bool(data.get("UnitID1"))
+    review_reasons = []
+    if not name:
+        review_reasons.append("该对象缺少游戏内中文名称。")
+    if not description:
+        review_reasons.append("该对象缺少游戏内中文效果说明。")
+    if not actual_effect:
+        review_reasons.append("尚未建立可证明的效果字段解释。")
+    if any(marker in actual_effect for marker in ("未找到", "未解析")):
+        review_reasons.append("部分效果参数缺少本图显式值；默认或继承后的有效值尚未确认。")
+    if any('未确认' in item.get('centerText', '') or '核对' in item.get('formula', '') for item in damage_effects):
+        review_reasons.append("追加伤害调用仍有目标中心或公式绑定待核实。")
+    if upgrade_link:
+        review_reasons.append("该对象包含原生升级关联单位配置；研究触发、实际转换及作战用途仍未核实。")
     return {
         "abilityId": ability_id,
         "name": name or "中文名称未找到",
         "rawParameters": {key: value for key, value in data.items()
-                          if key in ('code', 'levels') or re.match(r'^(Data[A-I]|Cool|Dur|HeroDur|Rng|Area|targs)\d+$', key)},
+                          if key in ('code', 'levels') or re.match(r'^(Data[A-I]|Cool|Dur|HeroDur|Rng|Area|targs|UnitID)\d+$', key)},
+        "configurationKind": "native_upgrade_link" if upgrade_link else "ability_object_parameters",
+        "sourceRequirements": strings.get("Requires", ""),
+        "reviewReasons": review_reasons,
         "description": description or "游戏内中文说明未找到",
         "actualEffectText": actual_effect,
         "tooltipNote": (
@@ -1406,9 +1429,7 @@ def _ability_detail(
         "durationText": _level_series(data, "Dur", "秒"),
         "targetText": "；".join(target_values),
         "scriptDamageEffects": damage_effects,
-        "needsManualReview": not bool(name and description and actual_effect) or any(
-            marker in actual_effect for marker in ("未找到", "未解析")
-        ) or any('未确认' in item.get('centerText', '') or '核对' in item.get('formula', '') for item in damage_effects),
+        "needsManualReview": bool(review_reasons),
         "sourceFile": (
             "Warcraft base ability defaults / Units__AbilityData.slk / "
             "war3map.w3a / war3map.j / Units__*AbilityStrings.txt"
@@ -1694,7 +1715,8 @@ def _upgrade_choice_pairs(action: dict[str, Any] | None) -> list[tuple[str, str]
     result: list[tuple[str, str]] = []
     lines = action["lines"]
     for index, line in enumerate(lines):
-        if line.strip() != "if GetRandomInt(1,2)==1 then":
+        choice = integer_random_condition(line)
+        if not choice or choice[0]["lower"] != 1 or choice[0]["upper"] != 2 or choice[1] != 1:
             continue
         literals = []
         for branch_line in lines[index + 1 : index + 5]:
@@ -2092,15 +2114,14 @@ def _skill_pool_from_segment(
     ability_data: dict[str, dict[str, str]],
     ability_txt: dict[str, dict[str, str]],
     damage_effects: dict[str, list[dict[str, str]]],
+    random_model: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    index_pattern = re.compile(
-        rf"\bif\s+{re.escape(roll_variable)}\s*==\s*(\d+)\s+then\b"
-    )
+    index_pattern = _roll_branch_pattern(roll_variable)
     entries: list[tuple[int, str, list[str]]] = []
     current_index: int | None = None
     granted: list[str] = []
     for line in lines:
-        index_match = index_pattern.search(line)
+        index_match = index_pattern.fullmatch(line.split("//", 1)[0])
         if index_match:
             current_index = int(index_match.group(1))
             granted = []
@@ -2139,7 +2160,7 @@ def _skill_pool_from_segment(
             {
                 "roll": index,
                 "name": name,
-                "chanceText": f"{pool_size}种结果等概率随机，每种1/{pool_size}",
+                "chanceText": (f"声明随机池共{pool_size}种；静态均匀独立抽样模型下本项权重{outcome_probability(random_model, index)}" if random_model else "随机表达式未读取，概率待核对"),
                 "description": "；".join(descriptions) or "游戏内中文说明未找到",
                 "abilities": abilities,
                 "needsManualReview": not abilities or any(
@@ -2150,33 +2171,61 @@ def _skill_pool_from_segment(
     return result
 
 
+def _roll_branch_pattern(variable: str) -> re.Pattern:
+    return re.compile(rf"\s*(?:if|elseif)\s+{re.escape(variable)}\s*==\s*([0-9]{{1,10}})\s+then\s*")
+
+
+def _integer_assignment(line: str) -> tuple[str, str] | None:
+    """Read one whole scalar integer assignment, including local initializers.
+
+    Unknown RHS values still delimit the preceding roll. A local declaration
+    without an initializer also delimits it; it never creates a random model.
+    Arrays, other local types and multiline/statements after the RHS are outside
+    this bounded entry point.
+    """
+    if "\n" in line or "\r" in line:
+        return None
+    text = line.split("//", 1)[0].strip()
+    identifier = r"([A-Za-z_][A-Za-z0-9_]*)"
+    assignment = re.fullmatch(rf"set\s+{identifier}\s*=\s*(.+)", text)
+    local = re.fullmatch(rf"local\s+integer\s+{identifier}(?:\s*=\s*(.+))?", text)
+    match = assignment or local
+    return (match.group(1), match.group(2) or "") if match else None
+
+
 def _random_roll_segments(action: dict[str, Any] | None) -> list[dict[str, Any]]:
     if not action:
         return []
     lines = action["lines"]
-    assignments: list[tuple[int, str, int]] = []
-    pattern = re.compile(
-        r"\b([A-Za-z_]\w*)\s*=\s*GetRandomInt\(\s*1\s*,\s*(\d+)\s*\)"
-    )
+    assignments = []
     for index, line in enumerate(lines):
-        match = pattern.search(line)
-        if match:
-            assignments.append((index, match.group(1), int(match.group(2))))
+        assignment = _integer_assignment(line)
+        if assignment:
+            variable, expression = assignment
+            assignments.append((index, variable, integer_random_expression(expression)))
     result: list[dict[str, Any]] = []
-    for assignment_index, (start, variable, upper) in enumerate(assignments):
+    for assignment_index, (start, variable, model) in enumerate(assignments):
+        if not model or model["lower"] != 1:
+            continue
+        upper = model["upper"]
+        function_end = next(
+            (index for index in range(start + 1, len(lines))
+             if re.match(r"\s*(?:endfunction\b|function\s)", lines[index])),
+            len(lines),
+        )
         end = next(
             (
                 next_start
                 for next_start, next_variable, _next_upper in assignments[assignment_index + 1 :]
                 if next_variable == variable
             ),
-            len(lines),
+            function_end,
         )
+        end = min(end, function_end)
         segment = lines[start:end]
-        branch_count = len(re.findall(
-            rf"\bif\s+{re.escape(variable)}\s*==\s*\d+\s+then\b",
-            "\n".join(segment),
-        ))
+        branch_pattern = _roll_branch_pattern(variable)
+        branch_count = sum(bool(branch_pattern.fullmatch(line.split("//", 1)[0]))
+                           for line in segment)
         if branch_count:
             result.append({
                 "start": start,
@@ -2184,6 +2233,7 @@ def _random_roll_segments(action: dict[str, Any] | None) -> list[dict[str, Any]]
                 "variable": variable,
                 "upper": upper,
                 "branchCount": branch_count,
+                "randomModel": model,
                 "lines": segment,
             })
     return result
@@ -2209,6 +2259,7 @@ def _random_skill_pool(
         ability_data,
         ability_txt,
         damage_effects,
+        base["randomModel"],
     )
 
 
@@ -2225,15 +2276,10 @@ def _additional_random_skill_rolls(
     segments = _random_roll_segments(action)
     result: list[dict[str, Any]] = []
     for index, line in enumerate(lines):
-        chance = re.search(
-            r"GetRandomInt\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)\s*==\s*(-?\d+)",
-            line,
-        )
+        chance = integer_random_condition(line)
         if not chance or "GetUnitTypeId(GetSpellTargetUnit())" in line:
             continue
-        lower, upper, expected = (int(value) for value in chance.groups())
-        if upper < lower or not lower <= expected <= upper:
-            continue
+        model, expected = chance
         candidates = [item for item in segments if item["start"] > index]
         if not candidates:
             continue
@@ -2253,7 +2299,7 @@ def _additional_random_skill_rolls(
                     break
         if segment["start"] >= block_end:
             continue
-        probability = Fraction(1, upper - lower + 1)
+        probability = outcome_probability(model, expected)
         pool = _skill_pool_from_segment(
             role,
             lines[segment["start"] : min(segment["end"], block_end)],
@@ -2262,6 +2308,7 @@ def _additional_random_skill_rolls(
             ability_data,
             ability_txt,
             damage_effects,
+            segment["randomModel"],
         )
         if not pool:
             continue
@@ -2270,6 +2317,8 @@ def _additional_random_skill_rolls(
         result.append({
             "chance": {
                 "status": "exact",
+                "scope": "static_uniform_independent_draw_model",
+                "runtimeCertified": False,
                 "numerator": probability.numerator,
                 "denominator": probability.denominator,
                 "percentText": percent_text,
@@ -2281,8 +2330,26 @@ def _additional_random_skill_rolls(
             "effectText": "驯化成功并获得常规随机技能后，再独立随机获得一个技能。",
             "randomSkillPool": pool,
             "sourceLine": action["startLine"] + index,
+            "randomDeclaration": model,
         })
     return result
+
+
+def _targeted_random_condition(line):
+    # This consumer has one explicit compound contract: a random equality AND
+    # a literal spell-target unit type. Its probability is conditional on that
+    # target type. Validate the entire wrapper before isolating the RNG term.
+    match = re.fullmatch(
+        r"\s*if\s+(.+?)\s+and\s+GetUnitTypeId\(GetSpellTargetUnit\(\)\)\s*==\s*(\$[0-9A-Fa-f]{8})\s+then\s*",
+        line,
+    )
+    condition = integer_random_condition(match.group(1)) if match else None
+    if not condition:
+        return None
+    model, expected = condition
+    return ({**model, "conditionExpression": line.strip(),
+             "conditionScope": "given_literal_spell_target_unit_type",
+             "targetUnitLiteral": match.group(2)}, expected)
 
 
 def _conditional_bonus_skills(
@@ -2317,19 +2384,14 @@ def _conditional_bonus_skills(
     for index, line in enumerate(action["lines"]):
         if "GetRandomInt" not in line or "GetUnitTypeId(GetSpellTargetUnit())" not in line:
             continue
-        chance_match = re.search(
-            r"GetRandomInt\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)\s*==\s*(-?\d+)",
-            line,
-        )
+        chance_match = _targeted_random_condition(line)
         unit_match = re.search(
             r"GetUnitTypeId\(GetSpellTargetUnit\(\)\)\s*==\s*(\$[0-9A-Fa-f]{8})",
             line,
         )
         if not chance_match or not unit_match:
             continue
-        lower, upper, expected = (int(value) for value in chance_match.groups())
-        if upper < lower or not lower <= expected <= upper:
-            continue
+        model, expected = chance_match
         ability_match = None
         ability_line = None
         for next_index in range(index + 1, min(index + 5, len(action["lines"]))):
@@ -2352,7 +2414,7 @@ def _conditional_bonus_skills(
         if identity in seen:
             continue
         seen.add(identity)
-        probability = Fraction(1, upper - lower + 1)
+        probability = outcome_probability(model, expected)
         percent = float(probability * 100)
         percent_text = f"{percent:.2f}".rstrip("0").rstrip(".") + "%"
         fraction_text = f"{probability.numerator}/{probability.denominator}"
@@ -2388,6 +2450,8 @@ def _conditional_bonus_skills(
                 "abilityName": ability["name"],
                 "chance": {
                     "status": "exact",
+                "scope": "static_uniform_independent_draw_model",
+                "runtimeCertified": False,
                     "numerator": probability.numerator,
                     "denominator": probability.denominator,
                     "percentText": percent_text,
@@ -2398,7 +2462,7 @@ def _conditional_bonus_skills(
                 ),
                 "mayDuplicateRandomSkill": may_duplicate,
                 "distinctSkillChanceText": (
-                    f"获得两个不同技能的实际概率为{distinct_percent_text}（{distinct_fraction_text}）；"
+                    f"获得两个不同技能的静态独立抽样模型下概率为{distinct_percent_text}（{distinct_fraction_text}）；"
                     f"若常规随机技能已经是“{ability['name']}”，重复添加不会形成第二个不同技能。"
                     if may_duplicate and pool_size > 0
                     else f"获得两个不同技能的概率为{percent_text}（{fraction_text}）。"
@@ -2406,6 +2470,7 @@ def _conditional_bonus_skills(
                 "ability": ability,
                 "sourceFile": "war3map.j",
                 "sourceLine": action["startLine"] + index,
+            "randomDeclaration": model,
                 "abilitySourceLine": ability_line,
                 "needsManualReview": ability["needsManualReview"],
             }
@@ -2416,14 +2481,13 @@ def _conditional_bonus_skills(
 def _talent_chance_text(role: str, condition: str, nested: bool) -> str:
     if role == "beastmaster" and "GetPlayerTechCountSimple" in condition:
         return "概率随训兽等级变化"
-    match = re.search(r"GetRandomInt\((\d+),(\d+)\)==(\d+)", condition)
+    match = integer_random_condition(condition)
     if not match:
-        return "概率条件需要人工核对"
-    lower, upper, expected = match.groups()
-    if lower.isdigit():
-        base = f"1/{int(upper) - int(lower) + 1}"
-        return f"前一种天赋未获得时再判定，{base}" if nested else base
-    return "概率条件需要人工核对"
+        return "随机条件需要人工核对"
+    model, expected = match
+    probability = outcome_probability(model, expected)
+    base = f"{probability.numerator}/{probability.denominator}（静态抽样模型）"
+    return f"前一条天赋未获得时再判定：{base}" if nested else base
 
 
 def _random_talents(
@@ -2442,6 +2506,7 @@ def _random_talents(
             continue
         ability_id = ""
         condition = ""
+        condition_line = None
         search_indexes: list[int] = []
         for distance in range(1, 11):
             if index - distance >= 0:
@@ -2456,9 +2521,11 @@ def _random_talents(
             if ability_match:
                 ability_id = analyzer.rawcode_from_int_literal(ability_match.group(1))
                 break
-        for previous in reversed(lines[max(0, index - 10) : index]):
+        for previous_index in reversed(range(max(0, index - 10), index)):
+            previous = lines[previous_index]
             if "GetRandomInt(" in previous and previous.strip().startswith("if "):
                 condition = previous
+                condition_line = action["startLine"] + previous_index
                 break
         nested = (
             (role == "beastmaster" and name_match.group(1).startswith("1级"))
@@ -2468,15 +2535,49 @@ def _random_talents(
             continue
         seen.add(ability_id)
         data = ability_data.get(ability_id, {})
+        random_condition = integer_random_condition(condition)
         result.append(
             {
                 "name": name_match.group(1),
                 "effect": _passive_value_description(data) or "效果数值需要人工核对",
                 "chanceText": _talent_chance_text(role, condition, nested),
-                "needsManualReview": not bool(_passive_value_description(data)),
+                "conditionExpression": condition,
+                "randomDeclaration": random_condition[0] if random_condition else None,
+                "sourceFile": "war3map.j",
+                "sourceLine": condition_line,
+                "needsManualReview": not bool(_passive_value_description(data)) or random_condition is None,
             }
         )
     return result
+
+
+def _capture_extraction_coverage(action, pool, choices):
+    declarations = []
+    unread = []
+    for index, line in enumerate(action["lines"] if action else []):
+        if "GetRandomInt" not in line:
+            continue
+        assignment = _integer_assignment(line)
+        condition = integer_random_condition(line) or _targeted_random_condition(line)
+        model = integer_random_expression(assignment[1]) if assignment else condition[0] if condition else None
+        if model:
+            provenance = ({"variable": assignment[0], "assignmentExpression": line.strip()}
+                          if assignment else {})
+            declarations.append({**model, **provenance, "sourceFile": "war3map.j", "sourceLine": action["startLine"]+index})
+        elif "GetRandomInt(GetPlayerTechCountSimple(" in line:
+            declarations.append({"expression":line.strip(), "kind":"dynamic_bound", "drawCount":1,
+                                 "sourceLine":action["startLine"]+index, "runtimeCertified":False})
+        else:
+            unread.append(action["startLine"]+index)
+    segments = _random_roll_segments(action)
+    complete = any(s["branchCount"] == s["upper"] and len(pool) == s["upper"] and
+                   sorted(p["roll"] for p in pool) == list(range(1,s["upper"]+1)) for s in segments)
+    state = "unread" if not action else "partial" if unread else "read"
+    coverage = {key:{"status":state, "reason":"未识别随机表达式" if unread else "已读取绑定动作及随机声明；仅静态提取" if action else "未读取绑定动作"}
+                for key in ("randomSkillPool","additionalRandomSkillRolls","conditionalBonusSkills","randomTalents","attackChoicePairs")}
+    if not complete:
+        coverage["randomSkillPool"]={"status":"partial" if action else "unread", "reason":"随机池分支未完整配对"}
+    return coverage, declarations, unread
 
 
 def _capture_rule(
@@ -2513,6 +2614,7 @@ def _capture_rule(
     random_talents = _random_talents(role, action, ability_data)
     choice_pairs = _upgrade_choice_pairs(action)
     fixed_upgrades = _fixed_weapon_upgrades(action, upgrade_rows, choice_pairs)
+    extraction_coverage, random_declarations, unread_random_lines = _capture_extraction_coverage(action, random_skill_pool, choice_pairs)
     bound_unit_ids = [
         unit_id
         for unit_id, row in unit_abilities.items()
@@ -2533,6 +2635,10 @@ def _capture_rule(
     return {
         "role": role,
         "abilityId": ability_id,
+        "extractionCoverage": extraction_coverage,
+        "randomDeclarations": random_declarations,
+        "unreadRandomSourceLines": unread_random_lines,
+        "actionBinding": {"conditionFunction": condition["name"] if condition else None, "actionFunction": action["name"] if action else None, "actionSourceLine": action["startLine"] if action else None},
         "scriptDamageByAbility": damage_effects,
         "name": analyzer.strip_war3_color(tooltip_row.get("Tip", "")),
         "tooltip": tooltip,
@@ -2587,6 +2693,7 @@ def _capture_rule(
             and tooltip
             and bound_names
             and random_skill_pool
+            and all(item["status"] == "read" for item in extraction_coverage.values())
             and upgrade_rows
         ),
     }

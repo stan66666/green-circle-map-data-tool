@@ -50,11 +50,7 @@ export function ArchiveStage({ theme, identity, actions, status }: {
   theme: 'minimal' | 'technology' | 'anime'; identity: ReactNode; actions: ReactNode; status: ReactNode;
 }) {
   if (theme === 'minimal') return <header className="archive-cover"><span className="cover-chapter" aria-hidden="true">WORKSPACE / 本地资料索引</span>{identity}{actions}{status}</header>;
-  if (theme === 'technology') return <header className="archive-cover command-observatory">
-    <div className="observatory-field"><ArchiveGeometry /><span className="observatory-projection projection-archive" aria-hidden="true"><i />MAP ARCHIVE<span>地图馆藏</span></span><span className="observatory-projection projection-records" aria-hidden="true"><i />OBJECT RECORDS<span>对象档案</span></span><span className="observatory-axis" aria-hidden="true">MAP / OBJECT / REVISION</span></div>
-    <div className="observatory-introduction"><span className="cover-chapter" aria-hidden="true">GREEN CIRCLE / LOCAL ARCHIVE</span>{identity}{actions}</div>
-    <div className="observatory-status-dock">{status}</div>
-  </header>;
+  if (theme === 'technology') return <header className="archive-cover workbench-home-intro"><div>{identity}{actions}</div>{status}</header>;
   return <header className="archive-cover atlas-gateway">
     <div className="atlas-landscape"><img className="fresh-hero-art" src={new URL('../../assets/theme/fresh/atlas-observatory.webp', import.meta.url).href} alt="世界图鉴馆中的环形地图台、观测仪与远方浮岛" /><span className="atlas-landscape-caption" aria-hidden="true">THE ATLAS OF GREEN CIRCLE</span></div>
     <div className="atlas-title-page"><span className="cover-chapter" aria-hidden="true">世界图鉴 · 序章</span>{identity}{actions}{status}<span className="atlas-title-ornament" aria-hidden="true">✧</span></div>
