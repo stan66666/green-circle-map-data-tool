@@ -1,0 +1,10 @@
+# These four readers have immutable byte hashes in the archived storage receipt.
+# Preserve those bytes across Windows checkouts without normalizing audit inputs.
+tools/build_coverage_facts.py text eol=lf
+tools/build_mechanic_facts.py text eol=lf
+tools/coverage_ledger.py text eol=lf
+tools/coverage_storage.py text eol=lf
+
+# The public runtime registry authenticates these files by their exact bytes.
+config/runtime-contracts/*.approval.json text eol=lf
+config/runtime-contracts/*.recipe.json.gz binary

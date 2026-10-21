@@ -30,9 +30,20 @@ try {
 } finally {database.close();}
 `;
 
+/** Host bytes belong to a distinct closure, even when only line endings differ. */
+export function historical53ClosureIdentity(archivedSources:Record<string,string>,hostSources:Record<string,{sha256:string}>,entrySha256:string,tsconfigSha256:string):string {
+ const sorted=(values:Record<string,string>)=>Object.fromEntries(Object.entries(values).sort(([a],[b])=>a.localeCompare(b)));
+ return sha(Buffer.from(JSON.stringify({archivedSources:sorted(archivedSources),hostSources:sorted(Object.fromEntries(Object.entries(hostSources).map(([name,record])=>[name,record.sha256]))),entrySha256,tsconfigSha256})));
+}
+/** Never repair a previously prepared capsule by overwriting its contents. */
+export function writePinnedReplayFile(file:string,bytes:Uint8Array):void {
+ if(existsSync(file)){if(sha(readFileSync(file))!==sha(bytes))throw new Error(`Replay capsule file changed: ${file}`);return;}
+ mkdirSync(path.dirname(file),{recursive:true});writeFileSync(file,bytes,{flag:'wx'});
+}
+
 function prepare(descriptorPath:string) {
  const descriptor=readJson<Descriptor>(descriptorPath);
- const workspace=path.resolve(descriptor.workspacePath),archivedRoot=path.resolve(descriptor.runtime53),capsule=path.join(workspace,'runtime53-replay-entry');
+ const workspace=path.resolve(descriptor.workspacePath),archivedRoot=path.resolve(descriptor.runtime53);
  const workspaceId=path.basename(path.dirname(workspace));
  const marker=readJson<{schemaVersion:number;kind:string;workspaceId:string;state:string}>(path.join(path.dirname(workspace),'.lifecycle.json'));
  if(!archivedRoot.startsWith(workspace+path.sep)||workspace!==path.join(ownerRoot,'.packaging/work/managed',workspaceId,'data')
@@ -40,36 +51,31 @@ function prepare(descriptorPath:string) {
  const archive=readJson<{files:Record<string,{sha256:string}>}>(path.join(ownerRoot,'docs/audits/data-stage-2026-10-11/space/staged-archive.json'));
  const frozen=new Map(Object.entries(archive.files).filter(([name])=>name.startsWith('rule-sources/')).map(([name,value])=>[name.slice('rule-sources/'.length),value.sha256]));
  if(frozen.size!==99)throw new Error('Complete archived 99-source inventory required');
- for(const [name,expected] of frozen){
-  const bytes=readFileSync(path.join(archivedRoot,name));if(sha(bytes)!==expected)throw new Error(`Archived rule source changed: ${name}`);
-  const file=path.join(capsule,name);if(!existsSync(file)){mkdirSync(path.dirname(file),{recursive:true});writeFileSync(file,bytes,{flag:'wx'});}
-  if(sha(readFileSync(file))!==expected)throw new Error(`Replay rule source changed: ${name}`);
- }
+ const sources=new Map<string,Buffer>();
+ for(const [name,expected] of frozen){const bytes=readFileSync(path.join(archivedRoot,name));if(sha(bytes)!==expected)throw new Error(`Archived rule source changed: ${name}`);sources.set(name,bytes);}
  const recovered=readJson<{files:Record<string,{sha256:string}>}>(path.join(workspace,'host53/sources.json'));
  const host:Record<string,{sha256:string;origin:string}>={};
  const queue=['src/modules/comparison/services/comparison-service.ts','src/modules/maps/repository/map-repository.ts'];
  const seen=new Set<string>();
  const resolve=(name:string)=>{
   const candidates=name.endsWith('.js')?[name.slice(0,-3)+'.ts']:path.extname(name)?[name]:[name+'.ts',name+'.json'];
-  const found=candidates.find(file=>existsSync(path.join(capsule,file))||existsSync(path.join(root,file)));
+  const found=candidates.find(file=>frozen.has(file)||Boolean(recovered.files[file])||existsSync(path.join(root,file)));
   if(!found)throw new Error(`Missing historical runtime import: ${name}`);
   return found;
  };
  while(queue.length){
   const name=queue.shift()!;if(seen.has(name))continue;seen.add(name);
-  const file=path.join(capsule,name);
   if(!frozen.has(name)){
    // Adding runtime code to a rule-identity directory changes its fingerprint.
    if(/^src\/modules\/comparison\/(?:services|utils)\/[^/]+\.ts$/.test(name)||/^src\/shared\/types\/[^/]+\.ts$/.test(name))throw new Error(`Archived identity closure lacks ${name}`);
    const origin=recovered.files[name]?path.join(workspace,'host53',name):path.join(root,name),bytes=readFileSync(origin);
    if(recovered.files[name]&&sha(bytes)!==recovered.files[name].sha256)throw new Error(`Recovered historical host changed: ${name}`);
-   if(existsSync(file)&&sha(readFileSync(file))!==sha(bytes))throw new Error(`Historical host changed since prior preparation: ${name}`);
-   if(!existsSync(file)){mkdirSync(path.dirname(file),{recursive:true});writeFileSync(file,bytes,{flag:'wx'});}
+   sources.set(name,bytes);
    host[name]={sha256:sha(bytes),origin};
   }
   if(!name.endsWith('.ts'))continue;
   // Parse the executable imports after TypeScript-only declarations are erased.
-  const source=transformSync(readFileSync(file,'utf8'),{loader:'ts',format:'esm',target:'es2022'}).code;
+  const source=transformSync(sources.get(name)!.toString('utf8'),{loader:'ts',format:'esm',target:'es2022'}).code;
   for(const imported of parse(source)[0]){
    const specifier=imported.n;
    if(!specifier||(!specifier.startsWith('.')&&!specifier.startsWith('@/')))continue;
@@ -80,23 +86,26 @@ function prepare(descriptorPath:string) {
  }
  const baseline='config/snapshot-rule-identity.json';
  if(!seen.has(baseline))throw new Error('Snapshot fallback dependency was not inventoried');
- const config=path.join(capsule,'historical53-tsconfig.json');
  const configText=JSON.stringify({compilerOptions:{target:'ES2022',module:'NodeNext',moduleResolution:'NodeNext',paths:{'@/*':['./src/*']},esModuleInterop:true,resolveJsonModule:true}});
+ // Discover and attest the entire closure before selecting a destination.
+ // The old unkeyed capsule stays untouched; byte-distinct hosts cannot share it.
+ const archivedSources=Object.fromEntries(frozen),entrySha256=sha(Buffer.from(entry)),tsconfigSha256=sha(Buffer.from(configText));
+ const closureSha256=historical53ClosureIdentity(archivedSources,host,entrySha256,tsconfigSha256);
+ const capsule=path.join(workspace,`runtime53-replay-entry-${closureSha256.slice(0,20)}`);
+ const config=path.join(capsule,'historical53-tsconfig.json');
  const entryFile=path.join(capsule,'historical53-entry.ts');
- for(const [file,contents] of [[config,configText],[entryFile,entry]]){
-  if(existsSync(file)&&readFileSync(file,'utf8')!==contents)throw new Error('Replay driver changed since preparation');
-  if(!existsSync(file))writeFileSync(file,contents,{flag:'wx'});
- }
- const receipt={scope:'Exact 99 archived rules plus separately sourced read-only host closure; bounded historical entry contract, not a complete historical project',archivedSources:Object.fromEntries(frozen),hostSources:host,entrySha256:sha(Buffer.from(entry)),tsconfigSha256:sha(Buffer.from(configText))};
- // A clean checkout verifies identical host bytes from a different source path.
- // Retain separate provenance instead of overwriting the earlier owner's receipt.
- const receiptPath=path.join(workspace,root===ownerRoot?'historical53-replay-entry-host.json':`historical53-replay-entry-host-${sha(Buffer.from(root)).slice(0,12)}.json`);
+ for(const [name,bytes] of sources)writePinnedReplayFile(path.join(capsule,name),bytes);
+ for(const [file,contents] of [[config,configText],[entryFile,entry]])writePinnedReplayFile(file,Buffer.from(contents));
+ const receipt={scope:'Exact 99 archived rules plus separately sourced read-only host closure; bounded historical entry contract, not a complete historical project',closureSha256,capsule,archivedSources,hostSources:host,entrySha256,tsconfigSha256};
+ // Bytes choose the capsule; source root separately distinguishes provenance.
+ const receiptPath=path.join(workspace,`historical53-replay-entry-host-${closureSha256.slice(0,20)}-${sha(Buffer.from(root)).slice(0,12)}.json`);
  if(existsSync(receiptPath)&&JSON.stringify(readJson(receiptPath))!==JSON.stringify(receipt))throw new Error('Replay host receipt changed');
  if(!existsSync(receiptPath))writeFileSync(receiptPath,JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
  return {descriptor,capsule,config,entryFile,receiptPath};
 }
 
-const [descriptorPath,output]=process.argv.slice(2);
+export async function runHistorical53Replay(args=process.argv.slice(2)):Promise<void> {
+const [descriptorPath,output]=args;
 if(!descriptorPath||!output)throw new Error('Usage: historical53-replay.ts <managed inputs.json> <new output.json>');
 if(existsSync(output))throw new Error('Do not overwrite earlier replay evidence');
 await init;
@@ -104,3 +113,5 @@ const prepared=prepare(path.resolve(descriptorPath));
 const result=spawnSync(process.execPath,[path.join(root,'node_modules/tsx/dist/cli.mjs'),'--tsconfig',prepared.config,prepared.entryFile,prepared.descriptor.databasePath,path.resolve(output)],{cwd:prepared.capsule,env:{...process.env,TSX_TSCONFIG_PATH:prepared.config},encoding:'utf8',timeout:180_000,maxBuffer:4*1024*1024});
 if(result.status!==0)throw new Error(`Historical replay failed (${result.status}): ${result.stderr||result.error?.message||result.stdout}`);
 console.log(JSON.stringify({status:'REPLAYED_NOT_YET_GOLD_VALIDATED',output:path.resolve(output),runtimeReceipt:prepared.receiptPath}));
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await runHistorical53Replay();
