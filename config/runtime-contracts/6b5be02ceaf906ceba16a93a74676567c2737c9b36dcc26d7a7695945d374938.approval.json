@@ -3,7 +3,7 @@
   "originalMapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
   "archiveSha256": "03f9da125d0664dff801fa95e4543171c662f1b893a4ca8b4de6a18769a40bbc",
   "adapterRevision": "reconstruction-input-3",
-  "parserBuildSha256": "abc133ee319f313b42bcff6e521d7f1cc3097bdb4660abe57d77d8fb5b42ad7b",
+  "parserBuildSha256": "27ab1d37c395a4f00f4536ebcadaa0e5203ab308979de9fd3dfa5dda47de5bbf",
   "semanticProof": {
     "comparableCommon": "17db3b5af0a709632612e0e9acb9054df67f387ca94243e5f87c8bec9e50288e",
     "mechanics": "43fdbb69fd841b0b9f004236ed270256e094c4520d3b40910cf3dfa9840edf9a",
@@ -13,53 +13,53 @@
   "gates": {
     "inventory": {
       "status": "PASS",
-      "evidenceSha256": "e15898e749f3bbe7c7ee447ea01c0a20cad942d16cd2d87af459dc93ce048377",
-      "scope": "104_INDEPENDENT_TOWER_SERVICE_PROJECTIONS"
+      "evidenceSha256": "1ca25a87a3d9604e2db42b94d83b214170911fdae0c41d4266da62d7bdd70e25",
+      "scope": "CURRENT_55_ACTUAL_PACKAGED_18_GROWTH_35_HERO_51_CLASSIFIED_SERVICE_PROJECTIONS"
     },
     "mapping": {
       "status": "PASS",
-      "evidenceSha256": "4cfeb80e3a3bc8b9d6ecb308d22837824ba63ff1747e5819bdbb02dc2dc61022",
-      "scope": "175_ADDITIONAL_NODE_DISPOSITIONS_WITH_SOURCE_BOUNDED_SEMANTICS"
+      "evidenceSha256": "0c8900c1c39f402e0206310fbee07acd0968011e2e35e11a5deceb33aea378d1",
+      "scope": "CURRENT_55_175_OWN_SOURCE_BOUNDED_SEMANTIC_NODE_DISPOSITIONS"
     },
     "sourceLineage": {
       "status": "PASS",
-      "evidenceSha256": "8511fba155d358fd7a41fd04cb62a166b01b78e0b7d8aa4ca44378761606033e",
-      "scope": "OWN_MAP_GENERATED_SNAPSHOT_FULL_LINEAGE_RELOAD"
+      "evidenceSha256": "64eaefebde81a57a6983f679f65eca09f3e4d2124c1bd29ffdb62e675bc7ae38",
+      "scope": "CURRENT_55_OWN_IMPORT_FULL_RELOAD_FOUR_SEMANTIC_HASHES_AND_SOURCE_BINDING"
     },
     "versionIsolation": {
       "status": "PASS",
-      "evidenceSha256": "8511fba155d358fd7a41fd04cb62a166b01b78e0b7d8aa4ca44378761606033e",
-      "scope": "CROSS_MAP_REJECTION_AND_ACTUAL_HISTORY_SWITCH"
+      "evidenceSha256": "1ca25a87a3d9604e2db42b94d83b214170911fdae0c41d4266da62d7bdd70e25",
+      "scope": "CURRENT_55_V901_V902_OWN_VERSION_SWITCH_AND_NONRECIPE_NATIVE_PATH_NO_RECONSTRUCTION_LEAK"
     },
     "correctionSeparation": {
       "status": "PASS",
-      "evidenceSha256": "29d96adcc21eebdbc0d31b29d6c33d522cecb5d887c6fb7a0b52a6bdf7234e30",
-      "scope": "823_RECONSTRUCTION_KNOWLEDGE_GAINS_ZERO_FALSE_SOURCE_CHANGES_AND_NATIVE_GRAPH_PRESERVED"
+      "evidenceSha256": "91874f08ba382cfe01aee0ec1a406b6863df85758d48f9b54b88019d18f860bf",
+      "scope": "CURRENT_55_SAME_ORIGINAL_NATIVE_VS_RECONSTRUCTED_823_KNOWLEDGE_GAINS_ZERO_FALSE_SOURCE_OR_GAMEPLAY_CHANGES"
     },
     "comparison": {
       "status": "PASS",
-      "evidenceSha256": "29d96adcc21eebdbc0d31b29d6c33d522cecb5d887c6fb7a0b52a6bdf7234e30",
-      "scope": "REAL_PACKAGED_FULL_OWN_MAP_NATIVE_AND_RECONSTRUCTED_NAMESPACES"
+      "evidenceSha256": "1ca25a87a3d9604e2db42b94d83b214170911fdae0c41d4266da62d7bdd70e25",
+      "scope": "CURRENT_55_ACTUAL_PACKAGED_V902_NATIVE_VS_V901_RECONSTRUCTED_AND_NATIVE_NAMESPACES"
     },
     "historicalCompatibility": {
       "status": "PASS",
-      "evidenceSha256": "e15898e749f3bbe7c7ee447ea01c0a20cad942d16cd2d87af459dc93ce048377",
-      "scope": "NORMAL_PACKAGED_OWN_HISTORICAL_IMPORT_NATIVE_PATH_NO_CURRENT_RECIPE_LEAK"
+      "evidenceSha256": "1ca25a87a3d9604e2db42b94d83b214170911fdae0c41d4266da62d7bdd70e25",
+      "scope": "CURRENT_55_TWO_OWN_V901_V902_VERSIONS_NONRECIPE_NATIVE_PATH_ONLY_NOT_52_53_RUNTIME_CERTIFICATION"
     },
     "rollback": {
       "status": "PASS",
-      "evidenceSha256": "8511fba155d358fd7a41fd04cb62a166b01b78e0b7d8aa4ca44378761606033e",
-      "scope": "ISOLATED_ATOMIC_ACTIVATION_FAILED_GATE_NO_CHANGE_AND_ROLLBACK"
+      "evidenceSha256": "64eaefebde81a57a6983f679f65eca09f3e4d2124c1bd29ffdb62e675bc7ae38",
+      "scope": "CURRENT_55_OWN_TEMP_ATOMIC_FAILED_GATE_UNCHANGED_AND_ROLLBACK"
     },
     "runtimeReaders": {
       "status": "PASS",
-      "evidenceSha256": "e15898e749f3bbe7c7ee447ea01c0a20cad942d16cd2d87af459dc93ce048377",
-      "scope": "ACTUAL_PACKAGED_IPC_ALL_18_35_51_TOWERS_AND_ACCEPTED_RESULT_RETENTION"
+      "evidenceSha256": "1ca25a87a3d9604e2db42b94d83b214170911fdae0c41d4266da62d7bdd70e25",
+      "scope": "CURRENT_55_ACTUAL_PACKAGED_ALL_104_TOWERS_COMPLEX_H00Z_AND_ACCEPTED_RESULT_PRESERVED_AFTER_CANCEL"
     }
   },
   "cleanOwnMapImport": {
     "status": "PASS",
-    "evidenceSha256": "ef25acfd1fbf2c1a0fcce2ab65375f3333bf17349f9fa1f1585ce0a412377741",
+    "evidenceSha256": "6d93ecdfcaec7af46ef2c0a75d2d8ede5887cb0f3ab6c2f9f657ca1205f3cc9a",
     "membersVerified": 16,
     "sourceNodesVerified": 32342
   }
