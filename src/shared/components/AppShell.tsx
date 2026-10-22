@@ -39,7 +39,7 @@ export function AppShell({activeRoute,onNavigate,children}:AppShellProps){
    <div className="workbench-local"><Database size={14}/><span>本地地图资料</span><i aria-hidden="true"/></div>
   </aside>
   <div className="workbench-workspace">
-   {theme==='technology'&&<svg className="workbench-orbits" viewBox="0 0 600 600" fill="none" aria-hidden="true"><g className="workbench-orbit-lines"><circle cx="300" cy="300" r="220"/><circle cx="300" cy="300" r="192" strokeDasharray="2 18"/><path d="M80 300h85M435 300h85M300 80v85M300 435v85"/><ellipse cx="300" cy="300" rx="270" ry="104" transform="rotate(-32 300 300)"/></g></svg>}
+   {theme==='technology'&&<div className="workbench-decoration" aria-hidden="true"><svg className="workbench-orbits" viewBox="0 0 600 600" fill="none" aria-hidden="true"><g className="workbench-orbit-lines"><circle cx="300" cy="300" r="220"/><circle cx="300" cy="300" r="192" strokeDasharray="2 18"/><path d="M80 300h85M435 300h85M300 80v85M300 435v85"/><ellipse cx="300" cy="300" rx="270" ry="104" transform="rotate(-32 300 300)"/></g></svg></div>}
    <main className="workbench-content" ref={content}>{children}</main>
    <WorkbenchTaskTray tasks={tasks.tasks} error={tasks.error} onNavigate={onNavigate} onCancel={task=>void tasks.cancel(task)} onDismiss={tasks.dismiss}/>
   </div>
