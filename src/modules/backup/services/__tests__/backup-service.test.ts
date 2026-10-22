@@ -1,4 +1,5 @@
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -6,8 +7,8 @@ import { rename, rm } from 'node:fs/promises';
 
 import { BackupService } from '../backup-service.js';
 
-function fixture(overrides: Partial<ConstructorParameters<typeof BackupService>[0]> = {}) {
-  const root = mkdtempSync(path.join(tmpdir(), 'green-circle-full-backup-'));
+function fixture(overrides: Partial<ConstructorParameters<typeof BackupService>[0]> = {}, rootOverride?: string) {
+  const root = rootOverride ?? mkdtempSync(path.join(tmpdir(), 'green-circle-full-backup-'));
   const databasePath = path.join(root, 'database', 'green-circle.db');
   const mapsDirectory = path.join(root, 'maps');
   const backupsDirectory = path.join(root, 'backups');
@@ -29,6 +30,57 @@ function fixture(overrides: Partial<ConstructorParameters<typeof BackupService>[
 }
 
 describe('完整备份恢复服务', () => {
+  it.each([188, 205])('长路径和带引号的资料根（%i字符）可备份WAL提交、校验并完整恢复', async rootLength => {
+    const temporary = mkdtempSync(path.join(tmpdir(), 'green-circle-long-backup-'));
+    const prefix = path.join(temporary, "地图资料'归档");
+    const profileRoot = path.join(prefix, 'x'.repeat(rootLength - prefix.length - path.sep.length));
+    const value = fixture({}, profileRoot);
+    let sourceClosed = false;
+    try {
+      value.database.exec('PRAGMA wal_autocheckpoint = 0;');
+      const sourceHash = () => createHash('sha256').update(readFileSync(value.databasePath)).digest('hex');
+      const beforeCommit = sourceHash();
+      value.database.prepare('INSERT INTO inventory VALUES (?, ?)').run('wal-row', 'committed-in-wal');
+      expect(sourceHash()).toBe(beforeCommit);
+      expect(statSync(`${value.databasePath}-wal`).size).toBeGreaterThan(0);
+
+      const backup = await value.service.create();
+      const backedUpDatabase = path.join(profileRoot, 'backups', backup.id, 'green-circle.db');
+      const partialDatabase = path.join(profileRoot, 'backups', `.${backup.id}.partial`, 'green-circle.db');
+      expect(partialDatabase.length).toBeGreaterThan(250);
+      if (rootLength === 188) expect(partialDatabase.length).toBe(258);
+      else expect(backedUpDatabase.length).toBeGreaterThan(260);
+      expect(await value.service.verify(backup.id)).toEqual(backup);
+      const copy = new DatabaseSync(path.toNamespacedPath(backedUpDatabase), { readOnly: true });
+      try {
+        expect(copy.prepare('SELECT * FROM inventory ORDER BY id').all()).toEqual([
+          { id: 'tower-1', value: 'original' }, { id: 'wal-row', value: 'committed-in-wal' },
+        ]);
+        expect(copy.prepare('PRAGMA integrity_check').get()).toEqual({ integrity_check: 'ok' });
+      } finally { copy.close(); }
+      value.database.prepare('INSERT INTO inventory VALUES (?, ?)').run('after-backup', 'later');
+      writeFileSync(path.join(value.mapsDirectory, 'map-1/artifacts/manifest.json'), 'changed');
+      const staged = await value.service.stageRestore(backup.id);
+      expect(await value.service.verify(staged.rescueBackup.id)).toEqual(staged.rescueBackup);
+      value.database.close(); sourceClosed = true;
+      expect(await value.service.applyStagedRestore(staged)).toMatchObject({ restoredBackupId: backup.id, restartRequired: true });
+      const restored = new DatabaseSync(value.databasePath, { readOnly: true });
+      try {
+        expect(restored.prepare('SELECT * FROM inventory ORDER BY id').all()).toEqual([
+          { id: 'tower-1', value: 'original' }, { id: 'wal-row', value: 'committed-in-wal' },
+        ]);
+        expect(restored.prepare('PRAGMA integrity_check').get()).toEqual({ integrity_check: 'ok' });
+      } finally { restored.close(); }
+      expect(readFileSync(path.join(value.mapsDirectory, 'map-1/artifacts/manifest.json'), 'utf8')).toBe('{"version":"original"}');
+      await value.service.delete(staged.rescueBackup.id);
+      expect((await value.service.list()).backups.map(item => item.id)).toEqual([backup.id]);
+      expect(existsSync(`${value.databasePath}-wal`)).toBe(false);
+    } finally {
+      if (!sourceClosed) value.database.close();
+      rmSync(temporary, { recursive: true, force: true });
+    }
+  });
+
   it.each(['EPERM', 'EBUSY'])('地图目录持续 %s 时回退数据库且不删除仍在原处的地图', async code => {
     const value=fixture({restoreRename:async(from,to)=>{
       if(String(from).endsWith('maps'))throw Object.assign(new Error('locked'),{code});

@@ -204,7 +204,8 @@ export class BackupService {
     try {
       const databaseFile = path.join(partialDirectory, 'green-circle.db');
       this.options.database.exec('PRAGMA wal_checkpoint(PASSIVE);');
-      this.options.database.exec(`VACUUM INTO '${escapeSqlString(databaseFile)}'`);
+      // SQLite opens the target itself; Windows needs its extended path form.
+      this.options.database.exec(`VACUUM INTO '${escapeSqlString(path.toNamespacedPath(databaseFile))}'`);
       const mapsTarget = path.join(partialDirectory, 'maps');
       if (existsSync(this.options.mapsDirectory)) {
         await cp(this.options.mapsDirectory, mapsTarget, { recursive: true, errorOnExist: true });
@@ -257,7 +258,7 @@ export class BackupService {
     if (!existsSync(databaseFile) || await sha256(databaseFile) !== manifest.databaseSha256) {
       throw new Error('备份数据库校验失败');
     }
-    const database = new DatabaseSync(databaseFile, { readOnly: true });
+    const database = new DatabaseSync(path.toNamespacedPath(databaseFile), { readOnly: true });
     try {
       const integrity = database.prepare('PRAGMA integrity_check').get() as { integrity_check?: string };
       if (integrity.integrity_check !== 'ok') throw new Error('备份数据库完整性检查失败');
