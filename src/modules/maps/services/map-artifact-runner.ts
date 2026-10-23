@@ -174,7 +174,7 @@ export class PythonMapArtifactRunner implements MapArtifactRunner {
       String(input.profileSchemaVersion),
     ];
     if (input.force) args.push('--force');
-    const recipe=await this.dependencies.runtimeRecipe?.(input.expectedSha256);if(recipe)args.push('--runtime-recipe',recipe.path,'--runtime-recipe-sha256',recipe.sha256);
+    const recipe=await this.dependencies.runtimeRecipe?.(input.expectedSha256);if(recipe)args.push('--runtime-recipe',parserPath(recipe.path,this.dependencies.scriptPath),'--runtime-recipe-sha256',recipe.sha256);
     let lastProgress=Date.now(),lastObserved=0,probing=false,parserFinished=false;
     let progressProbe: Promise<void> | undefined;
     const progressTimer=setInterval(()=>{if(probing||parserFinished||task.state!=='running')return;probing=true;

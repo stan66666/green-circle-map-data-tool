@@ -1,4 +1,7 @@
 import {mkdtemp,writeFile,mkdir,readFile,rm,readdir,rename} from 'node:fs/promises';
+import {execFile} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {promisify} from 'node:util';
 import os from 'node:os';
 vi.mock('../coverage-ledger-service.js', () => ({ensureRootReceipt: vi.fn(), beginProcess: vi.fn(async () => ({})), finishProcess: vi.fn()}));
 import type { MapArtifactManifest } from '@/modules/comparison/types/map-artifact.js';
@@ -105,6 +108,63 @@ describe('固定 Python 地图解析入口', () => {
     const coverageProcess = vi.fn(async (_command: string, _args: string[], _options: unknown) => ({ stdout: JSON.stringify({ coverage_only: true }), stderr: '' }));
     await new PythonMapArtifactRunner({ pythonExecutable: 'C:\\app\\parser.exe', runProcess: coverageProcess }).ensureCoverage(frozenInput);
     expect(coverageProcess.mock.lastCall?.[1]).toEqual(expect.arrayContaining(['--output-directory', path.toNamespacedPath(deepOutput)]));
+  });
+
+  it.each(['frozen', 'script'] as const)('passes a deep runtime recipe to a real CLI reader in %s mode', async (mode) => {
+    const root = await mkdtemp(path.join(os.tmpdir(), 'gc-parser-recipe-cli-'));
+    try {
+      const recipeBytes = Buffer.from('recipe CLI boundary: 地图资料完整', 'utf8');
+      const recipeSha256 = createHash('sha256').update(recipeBytes).digest('hex');
+      const recipeName = `${'a'.repeat(64)}.recipe.json.gz`;
+      let releaseRoot = path.join(root, '解压 分享包');
+      while (path.join(releaseRoot, 'resources', 'runtime-contracts', recipeName).length < 275) {
+        releaseRoot = path.join(releaseRoot, 'nested-release-path');
+      }
+      const recipePath = path.join(releaseRoot, 'resources', 'runtime-contracts', recipeName);
+      await mkdir(path.dirname(recipePath), {recursive: true});
+      await writeFile(recipePath, recipeBytes);
+      expect(recipePath.length).toBeGreaterThan(260);
+      const exec = promisify(execFile);
+      // The child consumes the actual argv path and bytes. Windows consumers
+      // without a longPathAware manifest require this explicit namespace.
+      const reader = `
+        const assert = require('node:assert/strict');
+        const fs = require('node:fs');
+        const crypto = require('node:crypto');
+        const args = process.argv.slice(1);
+        assert.equal(args.filter(value => value === '--runtime-recipe').length, 1);
+        assert.equal(args.filter(value => value === '--runtime-recipe-sha256').length, 1);
+        const recipe = args[args.indexOf('--runtime-recipe') + 1];
+        const expected = args[args.indexOf('--runtime-recipe-sha256') + 1];
+        assert.ok(recipe && expected, 'recipe and pinned SHA must reach the child');
+        if (process.platform === 'win32') {
+          assert.ok(recipe.startsWith(String.fromCharCode(92, 92, 63, 92)), 'deep recipe path must have the Windows namespace');
+        }
+        assert.equal(crypto.createHash('sha256').update(fs.readFileSync(recipe)).digest('hex'), expected);
+        console.log(${JSON.stringify(JSON.stringify({manifest}))});
+      `;
+      const runtimeRecipe = vi.fn(async () => ({path: recipePath, sha256: recipeSha256}));
+      const runner = new PythonMapArtifactRunner({
+        pythonExecutable: process.execPath,
+        scriptPath: mode === 'script' ? path.join(root, 'parse_registered_map.py') : undefined,
+        transactionalPublication: false,
+        runtimeRecipe,
+        runProcess: async (command, args, options) => {
+          expect(options).toMatchObject({shell: false, windowsHide: true});
+          const output = await exec(command, ['-e', reader, '--', ...args], options);
+          return {stdout: String(output.stdout), stderr: String(output.stderr)};
+        },
+      });
+      await expect(runner.run({
+        mapId: 'map-1', mapVersion: 'V8.8.2', mapPath: path.join(root, 'source.w3x'),
+        outputDirectory: path.join(root, 'map-output'), expectedSha256: 'a'.repeat(64),
+        parserVersion: 'parser-1', profileSchemaVersion: 2, force: false,
+      })).resolves.toEqual(manifest);
+      expect(runtimeRecipe).toHaveBeenCalledTimes(1);
+      expect(runtimeRecipe).toHaveBeenCalledWith('a'.repeat(64));
+    } finally {
+      await rm(root, {recursive: true, force: true});
+    }
   });
 
   it('拒绝没有合法清单的进程输出', async () => {
