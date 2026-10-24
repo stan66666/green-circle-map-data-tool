@@ -2,8 +2,11 @@ import path from 'node:path';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import { launchPackagedApp } from './packaged-app-driver.mjs';
-import { reviewedPairHashes, verifyRepairedComparison } from './comparison-semantic-repair-gate.mjs';
+import { reviewedPairHashes, readCurrentComparisonInputs, verifyCurrentComparisonPair } from './comparison-semantic-repair-gate.mjs';
 
 const [rootArg, outArg, baselineArg, currentArg] = process.argv.slice(2);
 assert(rootArg && outArg && baselineArg && currentArg, 'requires packaged root, evidence directory and two real maps');
@@ -11,6 +14,7 @@ const root=path.resolve(rootArg), out=path.resolve(outArg);
 const sources=[path.resolve(baselineArg),path.resolve(currentArg)];
 const hash=async p=>createHash('sha256').update(await readFile(p)).digest('hex');
 const sourceHashes=await Promise.all(sources.map(hash));
+const isReviewedPair=JSON.stringify(sourceHashes)===JSON.stringify(reviewedPairHashes);
 assert.notEqual(sourceHashes[0],sourceHashes[1],'two distinct maps');
 await mkdir(out,{recursive:true});
 const appData=process.env.GC_QA_APPDATA ? path.resolve(process.env.GC_QA_APPDATA) : path.join(out,`appdata-${Date.now()}`);
@@ -75,7 +79,7 @@ try {
   await page.locator('.comparison-overview').first().waitFor({timeout:240000});
   assert(!(await page.locator('body').innerText()).includes('解析数据不完整'));
   await page.screenshot({path:path.join(out,'real-comparison.png')});
-  if (JSON.stringify(sourceHashes) === JSON.stringify(reviewedPairHashes)) {
+  if (isReviewedPair) {
     for (const [name,file] of [['冰龙塔','real-ice-dragon.png'],['巨人','real-giant.png']]) {
       const module=page.locator('.tower-comparison-module').filter({has:page.getByRole('heading',{name,exact:true})});
       await module.scrollIntoViewIfNeeded();
@@ -83,24 +87,44 @@ try {
     }
   }
   result.checks.push('visible Start Comparison button rendered a real comparison report');
+  const inputProof=isReviewedPair?await readCurrentComparisonInputs(root,maps):null;
+  if(inputProof) await writeFile(path.join(out,'comparison-input-boundaries.json'),JSON.stringify(inputProof,null,2));
+  const reports=[];
   for(const [baseline,current] of [[maps[0],maps[1]],[maps[1],maps[0]]]) {
     const response=await page.evaluate(input=>window.desktopApi.comparison.compare(input),{baselineMapId:baseline.id,currentMapId:current.id});
     assert(response.ok,JSON.stringify(response));
     const report=response.data;
-    assert.equal(report.commonFactComparison.knownCoverage.baselineSnapshotIdentity,'verified');
-    assert.equal(report.commonFactComparison.knownCoverage.currentSnapshotIdentity,'verified');
-    assert.equal(report.commonFactComparison.knownCoverage.originalMapCoverageComplete,false);
+    // The reviewed current pair deliberately has reconstructed/native effective
+    // namespaces. Its identity comes from complete shipped input manifests;
+    // absence of common knownCoverage must not become an optional assertion.
+    if(!isReviewedPair) {
+      assert.equal(report.commonFactComparison.knownCoverage.baselineSnapshotIdentity,'verified');
+      assert.equal(report.commonFactComparison.knownCoverage.currentSnapshotIdentity,'verified');
+      assert.equal(report.commonFactComparison.knownCoverage.originalMapCoverageComplete,false);
+    }
     await writeFile(path.join(out,`comparison-${result.comparisons.length}.json`),JSON.stringify(report));
-    result.comparisons.push({baseline:baseline.version,current:current.version,summary:report.summary,identity:report.commonFactComparison.knownCoverage});
+    reports.push(report);
+    result.comparisons.push({baseline:baseline.version,current:current.version,baselineMapId:baseline.id,currentMapId:current.id,summary:report.summary,resultIdentity:report.resultIdentity,identity:isReviewedPair?inputProof.maps.map(m=>({mapId:m.id,mapSha256:m.fileHash,inputManifestSha256:m.manifestSha256,snapshotIdentity:m.manifest.snapshotIdentity})):report.commonFactComparison.knownCoverage});
   }
-  result.checks.push('forward and reverse comparisons passed current snapshot identity; full-map coverage remains unclaimed');
-  if (JSON.stringify(sourceHashes) === JSON.stringify(reviewedPairHashes)) {
-    const forward=JSON.parse(await readFile(path.join(out,'comparison-0.json'),'utf8'));
-    const reverse=JSON.parse(await readFile(path.join(out,'comparison-1.json'),'utf8'));
-    const semanticGate=verifyRepairedComparison(forward,reverse);
+  if (isReviewedPair) {
+    const semanticGate=verifyCurrentComparisonPair(reports[0],reports[1],inputProof);
+    const auditInput=path.join(out,'native-source-audit-input.json'), auditOutput=path.join(out,'native-source-audit.json');
+    await writeFile(auditInput,JSON.stringify({maps:maps.map(m=>({id:m.id,fileHash:m.fileHash,dataDirectory:m.dataDirectory}))},null,2));
+    const auditScript=fileURLToPath(new URL('./comparison-native-source-audit.mjs',import.meta.url));
+    await promisify(execFile)(process.execPath,['--max-old-space-size=6144','--import','tsx',auditScript,auditInput,auditOutput],{
+      cwd:fileURLToPath(new URL('../..',import.meta.url)),env:{...process.env,TSX_TSCONFIG_PATH:fileURLToPath(new URL('../../tsconfig.electron.json',import.meta.url))},timeout:240000,maxBuffer:1024*1024,
+    });
+    const nativeAudit=JSON.parse(await readFile(auditOutput,'utf8'));
+    assert.equal(nativeAudit.status,'VERIFIED'); assert.equal(nativeAudit.runtimeCertified,false);
+    assert.equal(nativeAudit.fullMapCoverageComplete,false);
+    assert.deepEqual(nativeAudit.inputs.map(m=>({mapId:m.id,mapSha256:m.fileHash,manifestSha256:m.inputManifestSha256,snapshotIdentity:m.snapshotIdentity})),
+      inputProof.maps.map(m=>({mapId:m.id,mapSha256:m.fileHash,manifestSha256:m.manifestSha256,snapshotIdentity:m.manifest.snapshotIdentity})),
+      'independent native audit uses the same exact current inputs as the public result gate');
+    semanticGate.nativeSourceAudit={file:'native-source-audit.json',sha256:await hash(auditOutput),scope:nativeAudit.scope};
     await writeFile(path.join(out,'comparison-semantic-gate.json'),JSON.stringify(semanticGate,null,2));
-    result.checks.push('source-bounded Comparison semantic repair gate passed independently of UI filtering');
+    result.checks.push('current exact-pair source gate: eleven candidates retained, five bounded source proofs and six pending runtime relations; independent native fact audit verified');
   }
+  result.checks.push('forward and reverse comparisons passed complete current input identity; incompatible effective namespaces remain partial and full-map coverage remains unclaimed');
   const manifestFile=path.join(maps[1].dataDirectory,'artifacts/manifest.json');
   const originalManifest=await readFile(manifestFile,'utf8');
   try {
@@ -116,6 +140,18 @@ try {
   app=await launchPackagedApp(root,path.join(out,'restart'),appData,process.env.GC_QA_EXE ? { executableName: process.env.GC_QA_EXE } : {});
   await app.page.waitForFunction(()=>Boolean(window.desktopApi));
   assert.deepEqual((await app.page.evaluate(()=>window.desktopApi.maps.list())).map(m=>m.id).sort(),maps.map(m=>m.id).sort());
+  if(isReviewedPair) {
+    const restarted=[];
+    for(const [baseline,current] of [[maps[0],maps[1]],[maps[1],maps[0]]]) {
+      const response=await app.page.evaluate(input=>window.desktopApi.comparison.compare(input),{baselineMapId:baseline.id,currentMapId:current.id});
+      assert(response.ok,JSON.stringify(response)); restarted.push(response.data);
+    }
+    assert.deepEqual(restarted.map(r=>r.resultIdentity),reports.map(r=>r.resultIdentity),'restart preserves the same source-bound result identities');
+    const restartedProof=await readCurrentComparisonInputs(root,maps);
+    const restartGate=verifyCurrentComparisonPair(restarted[0],restarted[1],restartedProof);
+    await writeFile(path.join(out,'comparison-restart-gate.json'),JSON.stringify(restartGate,null,2));
+    result.checks.push('restart preserves forward/reverse result identities and the current exact-pair source contract');
+  }
   result.checks.push('restart preserves exactly the two user imports');
   assert.equal(result.errors.length,0);
   result.status='PASS';

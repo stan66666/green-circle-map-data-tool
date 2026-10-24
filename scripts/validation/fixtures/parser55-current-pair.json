@@ -1,0 +1,849 @@
+{
+  "provenance": {
+    "scope": "Curated actual public parser-55 report slice and parsed inputs; reverse fixture in tests is synthetic and does not claim EXE verification. Expectations independently reviewed against original members in the two ignored audit receipts.",
+    "reportSha256": "2bb1f5e98c54d594ac5650a886539d566ff43367136299ce26dd89dcc027f85e",
+    "effectiveBoundaryAuditSha256": "47865acd39c6774d61d7bfef6353be79aed16adfadf3d2086a4819b7c09c75cb",
+    "rawMetadataAuditSha256": "dd8dddc7de19b82ddbae522ff44f254d4cc84b6aec75f0c3f2b8292aa6d00181",
+    "originalHistoricalHelperSha256": "cfe822fdc031d871926c5452373b7515cfd622b909f8646a852c87dfa709fbde"
+  },
+  "forward": {
+    "resultIdentity": "30d4165626be309cf6d1da9d85733d11cd445221cf6a40bf2720a67ba9da37c1",
+    "commonFactComparison": {
+      "availability": "partial",
+      "coverageComplete": false,
+      "summary": {
+        "gameplaySemanticChanges": 0,
+        "comparableFacts": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "uncertain": 0,
+        "rawChanges": 0,
+        "semanticChanges": 0,
+        "structureChanges": 0,
+        "changedArtifacts": 0,
+        "unresolvedArtifacts": 0
+      },
+      "changes": [],
+      "rawChanges": [],
+      "structureChanges": [],
+      "artifacts": [],
+      "issues": [
+        "两侧塔事实的解释契约不同；缺少独立语义配对证明，不能将纠正或识别能力变化报告成地图变化。"
+      ]
+    },
+    "sourceReconciliation": {
+      "baselineSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+      "currentSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+      "inventoryVerified": true,
+      "fieldCoverageComplete": false,
+      "gameplayCoverageComplete": false,
+      "members": [
+        {
+          "key": "1101748745:1610530676:0:65280",
+          "member": "Units\\UnitWeapons.slk",
+          "status": "field_changes",
+          "oldHash": "5254aaefb5f994e96f805337aab6cf23ff6757fa37fa2bf85fc742777cab0190",
+          "newHash": "061ed6009f629135bd69192bab19458ecf8240d618c8990eea17f5b43497e50b",
+          "reason": "逐原始对象与字段核对；确认字段值，不推断最终游戏效果",
+          "fieldCount": 28
+        },
+        {
+          "key": "3382118375:2511869006:0:65280",
+          "member": "war3map.j",
+          "status": "unresolved",
+          "oldHash": "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb",
+          "newHash": "45da7e3836e9d07a494dee60aaa753b0be2a70497ae98356e83e9f7c714bdd30",
+          "reason": "原始成员内容已变，但尚无完整字段或脚本语义配对；不能当作无变化或确定玩法变化",
+          "fieldCount": 0
+        },
+        {
+          "key": "3598696640:1421099723:0:65280",
+          "member": "Units\\AbilityData.slk",
+          "status": "field_changes",
+          "oldHash": "98ac217daf0930e4954d4de27fe3bfb8923bf348ccf665c5929b452c5c24737f",
+          "newHash": "3a713cdfb414083508ec88b35cabbc8df63216f1b1872d0f0a995d0d96bb0bbf",
+          "reason": "逐原始对象与字段核对；确认字段值，不推断最终游戏效果",
+          "fieldCount": 5
+        }
+      ]
+    },
+    "towers": [
+      {
+        "towerName": "猛犸",
+        "changes": []
+      },
+      {
+        "towerName": "鬼",
+        "changes": [
+          {
+            "scope": "塔",
+            "skillName": null,
+            "field": "攻击间隔",
+            "evidenceKind": "source_data",
+            "oldValue": "2",
+            "newValue": "1.6",
+            "kind": "uncertain",
+            "assessment": "needs_review",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "scalar_field_known",
+            "semanticEventId": "[\"h075\",null,\"unit.attack_interval\"]",
+            "direction": "unknown",
+            "note": "旧版缺少该对象字段或英雄战斗本体绑定的原始证据。",
+            "identity": {
+              "entityId": "h075",
+              "skillId": null,
+              "fieldId": "unit.attack_interval",
+              "mechanicId": "[\"h075\",null,\"h075\",null,\"unit.attack_interval\"]"
+            }
+          }
+        ]
+      },
+      {
+        "towerName": "巨人",
+        "changes": [
+          {
+            "scope": "塔",
+            "skillName": null,
+            "field": "攻击间隔",
+            "evidenceKind": "source_data",
+            "oldValue": "1.18",
+            "newValue": "1.23",
+            "kind": "uncertain",
+            "assessment": "needs_review",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "scalar_field_known",
+            "semanticEventId": "[\"h098\",null,\"unit.attack_interval\"]",
+            "direction": "unknown",
+            "note": "旧版缺少该对象字段或英雄战斗本体绑定的原始证据。",
+            "identity": {
+              "entityId": "h098",
+              "skillId": null,
+              "fieldId": "unit.attack_interval",
+              "mechanicId": "[\"h098\",null,\"h098\",null,\"unit.attack_interval\"]"
+            }
+          },
+          {
+            "scope": "塔",
+            "skillName": null,
+            "field": "前进！把他们全部都给我宰了！攻击间隔",
+            "evidenceKind": "source_data",
+            "oldValue": "1.16",
+            "newValue": "1.21",
+            "kind": "uncertain",
+            "assessment": "needs_review",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "scalar_field_known",
+            "semanticEventId": "[\"h098\",null,\"unit.form:H09D:attack_interval\"]",
+            "direction": "unknown",
+            "note": "旧版缺少该对象字段或英雄战斗本体绑定的原始证据。",
+            "identity": {
+              "entityId": "h098",
+              "skillId": null,
+              "fieldId": "unit.form:H09D:attack_interval",
+              "mechanicId": "[\"h098\",null,\"H09D\",null,\"unit.attack_interval\"]",
+              "formId": "H09D"
+            }
+          },
+          {
+            "scope": "技能",
+            "skillName": "链接巨人",
+            "field": "伤害计算式（护甲结算前）",
+            "evidenceKind": "source_data",
+            "oldValue": "(基础敏捷 × 基础敏捷) ÷ 2",
+            "newValue": "(基础敏捷 × 基础敏捷) ÷ 3",
+            "kind": "modified",
+            "assessment": "confirmed_change",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "scalar_field_known",
+            "semanticEventId": "[\"h098\",\"A0WE\",\"damage\"]",
+            "direction": "unknown",
+            "note": "双方实际脚本的计算式已核实；函数及符号配对、调用位置保留。最终游戏伤害仍受条件和结算影响。",
+            "sourceProof": {
+              "scope": "mechanic_formula",
+              "baseline": [
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "war3map.j",
+                  "memberSha256": "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb",
+                  "objectId": "A0WE",
+                  "field": "native_damage_operand",
+                  "value": "(基础敏捷 × 基础敏捷) ÷ 2",
+                  "line": 48866,
+                  "binding": "Bfh→Bgz"
+                },
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "war3map.j",
+                  "memberSha256": "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb",
+                  "objectId": "A0WE",
+                  "field": "native_damage_operand",
+                  "value": "(基础敏捷 × 基础敏捷) ÷ 2",
+                  "line": 48867,
+                  "binding": "Bfh→Bgz"
+                },
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "war3map.j",
+                  "memberSha256": "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb",
+                  "objectId": "A0WE",
+                  "field": "native_damage_operand",
+                  "value": "(基础敏捷 × 基础敏捷) ÷ 2",
+                  "line": 48876,
+                  "binding": "Bfh→Bgz"
+                },
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "war3map.j",
+                  "memberSha256": "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb",
+                  "objectId": "A0WE",
+                  "field": "native_damage_operand",
+                  "value": "(基础敏捷 × 基础敏捷) ÷ 2",
+                  "line": 48886,
+                  "binding": "Bfh→Bgz"
+                },
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "war3map.j",
+                  "memberSha256": "b27513c4610393554133e2346fa80cd799ca274a47950353369b1af2dbad8fcb",
+                  "objectId": "A0WE",
+                  "field": "native_damage_operand",
+                  "value": "(基础敏捷 × 基础敏捷) ÷ 2",
+                  "line": 48908,
+                  "binding": "Bfh→Bgz"
+                }
+              ],
+              "current": [
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "war3map.j",
+                  "memberSha256": "45da7e3836e9d07a494dee60aaa753b0be2a70497ae98356e83e9f7c714bdd30",
+                  "objectId": "A0WE",
+                  "field": "native_damage_operand",
+                  "value": "(基础敏捷 × 基础敏捷) ÷ 3",
+                  "line": 49987,
+                  "binding": "Bfh→Bgz"
+                },
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "war3map.j",
+                  "memberSha256": "45da7e3836e9d07a494dee60aaa753b0be2a70497ae98356e83e9f7c714bdd30",
+                  "objectId": "A0WE",
+                  "field": "native_damage_operand",
+                  "value": "(基础敏捷 × 基础敏捷) ÷ 3",
+                  "line": 49988,
+                  "binding": "Bfh→Bgz"
+                },
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "war3map.j",
+                  "memberSha256": "45da7e3836e9d07a494dee60aaa753b0be2a70497ae98356e83e9f7c714bdd30",
+                  "objectId": "A0WE",
+                  "field": "native_damage_operand",
+                  "value": "(基础敏捷 × 基础敏捷) ÷ 3",
+                  "line": 49997,
+                  "binding": "Bfh→Bgz"
+                },
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "war3map.j",
+                  "memberSha256": "45da7e3836e9d07a494dee60aaa753b0be2a70497ae98356e83e9f7c714bdd30",
+                  "objectId": "A0WE",
+                  "field": "native_damage_operand",
+                  "value": "(基础敏捷 × 基础敏捷) ÷ 3",
+                  "line": 50007,
+                  "binding": "Bfh→Bgz"
+                },
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "war3map.j",
+                  "memberSha256": "45da7e3836e9d07a494dee60aaa753b0be2a70497ae98356e83e9f7c714bdd30",
+                  "objectId": "A0WE",
+                  "field": "native_damage_operand",
+                  "value": "(基础敏捷 × 基础敏捷) ÷ 3",
+                  "line": 50029,
+                  "binding": "Bfh→Bgz"
+                }
+              ],
+              "runtimeEffect": "unknown"
+            },
+            "identity": {
+              "entityId": "h098",
+              "skillId": "A0WE",
+              "fieldId": "damage",
+              "mechanicId": "[\"h098\",\"A0WE\",\"h098\",null,\"A0WE\"]"
+            }
+          },
+          {
+            "scope": "技能",
+            "skillName": "腐蚀之雨",
+            "field": "冷却",
+            "evidenceKind": "source_data",
+            "oldValue": "12秒",
+            "newValue": "14秒",
+            "kind": "modified",
+            "assessment": "confirmed_change",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "unknown",
+            "semanticEventId": "[\"h098\",\"A0WH\",\"cooldown\"]",
+            "direction": "nerf",
+            "note": null,
+            "engineBinding": {
+              "abilityId": "A0SI",
+              "engineFields": [
+                "Cool1",
+                "Cool2"
+              ]
+            },
+            "sourceProof": {
+              "scope": "raw_attribute",
+              "baseline": [
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "Units\\AbilityData.slk",
+                  "memberSha256": "98ac217daf0930e4954d4de27fe3bfb8923bf348ccf665c5929b452c5c24737f",
+                  "objectId": "A0SI",
+                  "field": "Cool1",
+                  "value": "12.0",
+                  "line": 16934,
+                  "level": 1
+                },
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "Units\\AbilityData.slk",
+                  "memberSha256": "98ac217daf0930e4954d4de27fe3bfb8923bf348ccf665c5929b452c5c24737f",
+                  "objectId": "A0SI",
+                  "field": "Cool2",
+                  "value": "12.0",
+                  "line": 16935,
+                  "level": 2
+                }
+              ],
+              "current": [
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "Units\\AbilityData.slk",
+                  "memberSha256": "3a713cdfb414083508ec88b35cabbc8df63216f1b1872d0f0a995d0d96bb0bbf",
+                  "objectId": "A0SI",
+                  "field": "Cool1",
+                  "value": "14.0",
+                  "line": 16934,
+                  "level": 1
+                },
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "Units\\AbilityData.slk",
+                  "memberSha256": "3a713cdfb414083508ec88b35cabbc8df63216f1b1872d0f0a995d0d96bb0bbf",
+                  "objectId": "A0SI",
+                  "field": "Cool2",
+                  "value": "14.0",
+                  "line": 16935,
+                  "level": 2
+                }
+              ],
+              "runtimeEffect": "unknown"
+            },
+            "identity": {
+              "entityId": "h098",
+              "skillId": "A0WH",
+              "fieldId": "cooldown",
+              "mechanicId": "[\"h098\",\"A0WH\",\"h098\",null,\"A0WH\"]"
+            }
+          }
+        ]
+      },
+      {
+        "towerName": "冰龙塔",
+        "changes": [
+          {
+            "scope": "塔",
+            "skillName": null,
+            "field": "武器配置（攻击1）",
+            "evidenceKind": "source_data",
+            "oldValue": "投射配置",
+            "newValue": "溅射配置",
+            "kind": "modified",
+            "assessment": "confirmed_change",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "unknown",
+            "semanticEventId": "[\"hID1\",null,\"unit.form:hID5:weapon_type\"]",
+            "direction": "neutral",
+            "note": "原始武器配置发生变化；实际单体或范围攻击取决于攻击槽位、技能激活与脚本条件，不能据此认定常态攻击方式变化。",
+            "sourceProof": {
+              "scope": "raw_attribute",
+              "baseline": [
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "Units\\UnitWeapons.slk",
+                  "memberSha256": "5254aaefb5f994e96f805337aab6cf23ff6757fa37fa2bf85fc742777cab0190",
+                  "objectId": "hID5",
+                  "field": "weapTp1",
+                  "value": "missile",
+                  "line": 16377
+                }
+              ],
+              "current": [
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "Units\\UnitWeapons.slk",
+                  "memberSha256": "061ed6009f629135bd69192bab19458ecf8240d618c8990eea17f5b43497e50b",
+                  "objectId": "hID5",
+                  "field": "weapTp1",
+                  "value": "msplash",
+                  "line": 16392
+                }
+              ],
+              "runtimeEffect": "unknown"
+            },
+            "identity": {
+              "entityId": "hID1",
+              "skillId": null,
+              "fieldId": "unit.form:hID5:weapon_type",
+              "mechanicId": "[\"hID1\",null,\"hID5\",null,\"unit.weapon_type\"]",
+              "formId": "hID5"
+            }
+          },
+          {
+            "scope": "塔",
+            "skillName": null,
+            "field": "武器配置（攻击1）",
+            "evidenceKind": "source_data",
+            "oldValue": "投射配置",
+            "newValue": "溅射配置",
+            "kind": "modified",
+            "assessment": "confirmed_change",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "unknown",
+            "semanticEventId": "[\"hID1\",null,\"unit.weapon_type\"]",
+            "direction": "neutral",
+            "note": "原始武器配置发生变化；实际单体或范围攻击取决于攻击槽位、技能激活与脚本条件，不能据此认定常态攻击方式变化。",
+            "sourceProof": {
+              "scope": "raw_attribute",
+              "baseline": [
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "Units\\UnitWeapons.slk",
+                  "memberSha256": "5254aaefb5f994e96f805337aab6cf23ff6757fa37fa2bf85fc742777cab0190",
+                  "objectId": "hID1",
+                  "field": "weapTp1",
+                  "value": "missile",
+                  "line": 16253
+                }
+              ],
+              "current": [
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "Units\\UnitWeapons.slk",
+                  "memberSha256": "061ed6009f629135bd69192bab19458ecf8240d618c8990eea17f5b43497e50b",
+                  "objectId": "hID1",
+                  "field": "weapTp1",
+                  "value": "msplash",
+                  "line": 16256
+                }
+              ],
+              "runtimeEffect": "unknown"
+            },
+            "identity": {
+              "entityId": "hID1",
+              "skillId": null,
+              "fieldId": "unit.weapon_type",
+              "mechanicId": "[\"hID1\",null,\"hID1\",null,\"unit.weapon_type\"]"
+            }
+          },
+          {
+            "scope": "技能",
+            "skillName": "吐息[1级]",
+            "field": "吐息减甲恢复条件",
+            "evidenceKind": "source_data",
+            "oldValue": "20秒计时恢复（重复命中刷新）",
+            "newValue": "20秒自动恢复已移除（减甲记录在目标死亡或移除时清理）",
+            "kind": "uncertain",
+            "assessment": "needs_review",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "scalar_field_known",
+            "semanticEventId": "[\"hID1\",\"A9IB\",\"reviewed.armor_restore\"]",
+            "direction": "unknown",
+            "note": "双方字段投影可读，但缺少同一技能与等级的完整计算关系证明；说明文字不能替代机制证据。",
+            "identity": {
+              "entityId": "hID1",
+              "skillId": "A9IB",
+              "fieldId": "reviewed.armor_restore",
+              "mechanicId": "[\"hID1\",\"A9IB\",\"hID1\",null,\"A9IB\"]"
+            }
+          },
+          {
+            "scope": "技能",
+            "skillName": "吐息[1级]",
+            "field": "吐息路径附加减速（1～11级）",
+            "evidenceKind": "source_data",
+            "oldValue": "20%（20秒）",
+            "newValue": "无附加减速",
+            "kind": "uncertain",
+            "assessment": "needs_review",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "scalar_field_known",
+            "semanticEventId": "[\"hID1\",\"A9IB\",\"reviewed.breath_path_slow\"]",
+            "direction": "unknown",
+            "note": "双方字段投影可读，但缺少同一技能与等级的完整计算关系证明；说明文字不能替代机制证据。",
+            "identity": {
+              "entityId": "hID1",
+              "skillId": "A9IB",
+              "fieldId": "reviewed.breath_path_slow",
+              "mechanicId": "[\"hID1\",\"A9IB\",\"hID1\",null,\"A9IB\"]"
+            }
+          },
+          {
+            "scope": "技能",
+            "skillName": "冰封[1级]",
+            "field": "冰封范围伤害减速（1～11级）",
+            "evidenceKind": "source_data",
+            "oldValue": "20%",
+            "newValue": "30%",
+            "kind": "uncertain",
+            "assessment": "needs_review",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "scalar_field_known",
+            "semanticEventId": "[\"hID1\",\"A9IF\",\"reviewed.ice_slow\"]",
+            "direction": "unknown",
+            "note": "双方字段投影可读，但缺少同一技能与等级的完整计算关系证明；说明文字不能替代机制证据。",
+            "identity": {
+              "entityId": "hID1",
+              "skillId": "A9IF",
+              "fieldId": "reviewed.ice_slow",
+              "mechanicId": "[\"hID1\",\"A9IF\",\"hID1\",null,\"A9IF\"]"
+            }
+          },
+          {
+            "scope": "技能",
+            "skillName": "成长技能切换（冰封／吐息／狂龙）",
+            "field": "冷却",
+            "evidenceKind": "source_data",
+            "oldValue": "1秒",
+            "newValue": "5秒",
+            "kind": "modified",
+            "assessment": "confirmed_change",
+            "sourceTextChange": "observed",
+            "runtimeEffectState": "unknown",
+            "semanticEventId": "[\"hID1\",\"A9IS\",\"cooldown\"]",
+            "direction": "nerf",
+            "note": null,
+            "engineBinding": {
+              "abilityId": "A9IS",
+              "engineFields": [
+                "Cool1",
+                "Cool2",
+                "Cool3"
+              ]
+            },
+            "sourceProof": {
+              "scope": "raw_attribute",
+              "baseline": [
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "Units\\AbilityData.slk",
+                  "memberSha256": "98ac217daf0930e4954d4de27fe3bfb8923bf348ccf665c5929b452c5c24737f",
+                  "objectId": "A9IS",
+                  "field": "Cool1",
+                  "value": "1.0",
+                  "line": 19208,
+                  "level": 1
+                },
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "Units\\AbilityData.slk",
+                  "memberSha256": "98ac217daf0930e4954d4de27fe3bfb8923bf348ccf665c5929b452c5c24737f",
+                  "objectId": "A9IS",
+                  "field": "Cool2",
+                  "value": "1.0",
+                  "line": 19209,
+                  "level": 2
+                },
+                {
+                  "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+                  "member": "Units\\AbilityData.slk",
+                  "memberSha256": "98ac217daf0930e4954d4de27fe3bfb8923bf348ccf665c5929b452c5c24737f",
+                  "objectId": "A9IS",
+                  "field": "Cool3",
+                  "value": "1.0",
+                  "line": 19210,
+                  "level": 3
+                }
+              ],
+              "current": [
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "Units\\AbilityData.slk",
+                  "memberSha256": "3a713cdfb414083508ec88b35cabbc8df63216f1b1872d0f0a995d0d96bb0bbf",
+                  "objectId": "A9IS",
+                  "field": "Cool1",
+                  "value": "5.0",
+                  "line": 19208,
+                  "level": 1
+                },
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "Units\\AbilityData.slk",
+                  "memberSha256": "3a713cdfb414083508ec88b35cabbc8df63216f1b1872d0f0a995d0d96bb0bbf",
+                  "objectId": "A9IS",
+                  "field": "Cool2",
+                  "value": "5.0",
+                  "line": 19209,
+                  "level": 2
+                },
+                {
+                  "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+                  "member": "Units\\AbilityData.slk",
+                  "memberSha256": "3a713cdfb414083508ec88b35cabbc8df63216f1b1872d0f0a995d0d96bb0bbf",
+                  "objectId": "A9IS",
+                  "field": "Cool3",
+                  "value": "5.0",
+                  "line": 19210,
+                  "level": 3
+                }
+              ],
+              "runtimeEffect": "unknown"
+            },
+            "identity": {
+              "entityId": "hID1",
+              "skillId": "A9IS",
+              "fieldId": "cooldown",
+              "mechanicId": "[\"hID1\",\"A9IS\",\"hID1\",null,\"A9IS\"]"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "inputProof": {
+    "epoch": "original-pair-parser55-source-proof-20261024",
+    "frozenRules": {
+      "identitySchemaVersion": 1,
+      "parserVersion": "55",
+      "parserBuildSha256": "27ab1d37c395a4f00f4536ebcadaa0e5203ab308979de9fd3dfa5dda47de5bbf",
+      "parserConfigVersion": "4",
+      "configSha256": "471c576deafd64d2f963a3db0adde26bbcfc7a54bd9edee28df3e0e52be1967b",
+      "factSchemaVersion": "1",
+      "factSchemaSha256": "98a59e7f5a74cbbd79055e56c4a27c54179dc8946f0a152f7623d50140bb7934",
+      "domainAdapterVersion": "phase1-1",
+      "adapterSha256": "0ceb265294039e58d2601895358e463907d379e1a8b4d34b8e77cd9f825983e4",
+      "manualDecisionVersion": "source-scoped-1",
+      "decisionSetSha256": "ea122d01b8a3060bcf39d16485d35d192df93faa51b39cb3ba3ea7a2206532c9",
+      "defaultsSha256": "03677c6ea858034146955f43dc4d61d098c39da9afff7240791c15a3401a932a"
+    },
+    "frozenRulesSha256": "844156b1e739fdb0ee6fa36f93578a7a97379679cd752f38ab9d284b116bc903",
+    "maps": [
+      {
+        "id": "e8138f9d-647e-4cd0-99fe-8678c5dabbfd",
+        "fileHash": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+        "manifest": {
+          "versionIdentityStatus": "source_verified",
+          "registeredMapVersion": "qcloud_20196412",
+          "detectedMapVersion": "V9.0.1",
+          "snapshotIdentity": {
+            "sourceSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "identitySchemaVersion": 1,
+            "parserVersion": "55",
+            "parserBuildSha256": "27ab1d37c395a4f00f4536ebcadaa0e5203ab308979de9fd3dfa5dda47de5bbf",
+            "parserConfigVersion": "4",
+            "configSha256": "471c576deafd64d2f963a3db0adde26bbcfc7a54bd9edee28df3e0e52be1967b",
+            "factSchemaVersion": "1",
+            "factSchemaSha256": "98a59e7f5a74cbbd79055e56c4a27c54179dc8946f0a152f7623d50140bb7934",
+            "domainAdapterVersion": "phase1-1",
+            "adapterSha256": "0ceb265294039e58d2601895358e463907d379e1a8b4d34b8e77cd9f825983e4",
+            "manualDecisionVersion": "source-scoped-1",
+            "decisionSetSha256": "ea122d01b8a3060bcf39d16485d35d192df93faa51b39cb3ba3ea7a2206532c9",
+            "defaultsSha256": "03677c6ea858034146955f43dc4d61d098c39da9afff7240791c15a3401a932a"
+          },
+          "schemaVersion": 1,
+          "profileSchemaVersion": 4,
+          "parserVersion": "55",
+          "mapId": "e8138f9d-647e-4cd0-99fe-8678c5dabbfd",
+          "mapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+          "sourceFile": "qcloud_20196412.w3x",
+          "parsedAt": "2026-10-23T17:04:46+00:00",
+          "status": "ready",
+          "counts": {
+            "heroTowers": 35,
+            "growthTowers": 18,
+            "classifiedTowers": 51,
+            "skills": 281,
+            "monsters": 207,
+            "waves": 48,
+            "announcementEntries": 5,
+            "commonFactEntities": 2844,
+            "commonFactRelations": 3516,
+            "commonFacts": 333230
+          },
+          "completeness": {
+            "towerInventory": true,
+            "skillText": true,
+            "skillValues": true,
+            "monsterData": true,
+            "factCoverage": true
+          },
+          "review": {
+            "potentialTowerCount": 0,
+            "unresolvedMonsterCount": 0,
+            "unresolvedAbilityCount": 0
+          },
+          "commonFactBuilderVersion": "9",
+          "mapVersion": "V9.0.1"
+        },
+        "manifestSha256": "fdc577ca7c764850895df9abe804b088b8349f0b69ff94bcc43128e8761b3455",
+        "active": {
+          "pointer": {
+            "schemaVersion": 1,
+            "originalMapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "snapshotDirectory": "3173b8c85394f130e08e2750f6440bf555d3c51aabc544822ba72038bf0f989b",
+            "manifestSha256": "3173b8c85394f130e08e2750f6440bf555d3c51aabc544822ba72038bf0f989b",
+            "previous": null,
+            "gates": {
+              "inventory": true,
+              "mapping": true,
+              "sourceLineage": true,
+              "versionIsolation": true,
+              "correctionSeparation": true,
+              "comparison": true,
+              "historicalCompatibility": true,
+              "rollback": true,
+              "runtimeReaders": true
+            }
+          },
+          "manifest": {
+            "schemaVersion": 1,
+            "snapshotId": "reconstruction:6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938:422ed092c2d24b280c6c7a969f59c34acc50611e58e0f6c3a16fcd60b7b187e7",
+            "originalMapSha256": "6b5be02ceaf906ceba16a93a74676567c2737c9b36dcc26d7a7695945d374938",
+            "adapterRevision": "reconstruction-input-3",
+            "inputManifestSha256": "db45ea4bb08d949fcd78c32db0a325eb772ac880fd19068220c6a86559b18290",
+            "files": {
+              "common": {
+                "sha256": "0c138a96badfa247d34fd4aec51aeeca1c506499fd0aa307086cfcce8b40c227",
+                "decodedSha256": "d6209c3c4dc2e6247e8be242c28459687a03b3c614eda8c35a69de9e92e04d01",
+                "semanticSha256": "3ea12475696fbb9f547b44de1d3246701eb854a4fd2d9adc9373afb27fe7ef06",
+                "bytes": 29003250
+              },
+              "mechanics": {
+                "sha256": "28ed9cc38fd65a50567ec86e261c4ce9818dd8a98cc654f61ce95675d86efad5",
+                "decodedSha256": "9feb9cd4f774c05ec70c01098a5f1f899d46e67cf40d8f78944a773c96da5796",
+                "semanticSha256": "b6c9424ae55d0ec8cd3b2b4f241d1f263afda018a392d337c7a2a5c26d8ff89b",
+                "bytes": 12602775
+              },
+              "mapping": {
+                "sha256": "560dac7f9ac109e39208834c6f1318c8bfd3a961ae9adac2c7af5c853c642aef",
+                "decodedSha256": "1bb16e06b5593d3f7b59f7baebe18997771277c055771c444827b340a48a1b88",
+                "semanticSha256": "19517ae0a74f674e084ac52d30247a0a3ec424d43203e8c07c56b06755e3bc74",
+                "bytes": 868777
+              },
+              "corrections": {
+                "sha256": "aa747ab7af81d2263c47a802d07103877472eae86b1a9080ac36c755863771d8",
+                "decodedSha256": "468fa15ecd624403d7854488706f744b0664f89b6ed2d1dad689f358633bedd7",
+                "semanticSha256": "0bd0fe084946e748bd10ee1c25ede381c08143c9c005443be567961e770885e3",
+                "bytes": 59372
+              },
+              "structures": {
+                "sha256": "5b81ef17a142c4f58e36011586dcacf741a59504227755230fc0689768f10a0e",
+                "decodedSha256": "125f86f1e5150cab1164cfc8254f8bf3968709f541695ea844dd82689aefd3e8",
+                "semanticSha256": "fd5b51d0a0519e7f177a4d66f55387500eb67aadbc09e008184189491799a378",
+                "bytes": 10259024
+              }
+            },
+            "activationEligible": true,
+            "counts": {
+              "towers": 104,
+              "sourceRules": 1820,
+              "commonFacts": 47670,
+              "mechanics": 823,
+              "corrections": 26,
+              "sharedDefinitions": 796
+            },
+            "gate": "ACTUAL_QA_RECEIPT_VERIFIED",
+            "activationReceiptSha256": "2aedfca0c1912ad6ae7241c743409c8c6fddbfa113918cbe11856edb4ee2d12c"
+          },
+          "manifestSha256": "3173b8c85394f130e08e2750f6440bf555d3c51aabc544822ba72038bf0f989b",
+          "members": {
+            "common": {
+              "sha256": "0c138a96badfa247d34fd4aec51aeeca1c506499fd0aa307086cfcce8b40c227",
+              "bytes": 29003250
+            },
+            "mechanics": {
+              "sha256": "28ed9cc38fd65a50567ec86e261c4ce9818dd8a98cc654f61ce95675d86efad5",
+              "bytes": 12602775
+            },
+            "mapping": {
+              "sha256": "560dac7f9ac109e39208834c6f1318c8bfd3a961ae9adac2c7af5c853c642aef",
+              "bytes": 868777
+            },
+            "corrections": {
+              "sha256": "aa747ab7af81d2263c47a802d07103877472eae86b1a9080ac36c755863771d8",
+              "bytes": 59372
+            },
+            "structures": {
+              "sha256": "5b81ef17a142c4f58e36011586dcacf741a59504227755230fc0689768f10a0e",
+              "bytes": 10259024
+            }
+          }
+        }
+      },
+      {
+        "id": "9c5e98ea-f924-4a08-85c5-e368350abc14",
+        "fileHash": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+        "manifest": {
+          "versionIdentityStatus": "source_verified",
+          "registeredMapVersion": "qcloud_20197228",
+          "detectedMapVersion": "V9.0.2",
+          "snapshotIdentity": {
+            "sourceSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+            "identitySchemaVersion": 1,
+            "parserVersion": "55",
+            "parserBuildSha256": "27ab1d37c395a4f00f4536ebcadaa0e5203ab308979de9fd3dfa5dda47de5bbf",
+            "parserConfigVersion": "4",
+            "configSha256": "471c576deafd64d2f963a3db0adde26bbcfc7a54bd9edee28df3e0e52be1967b",
+            "factSchemaVersion": "1",
+            "factSchemaSha256": "98a59e7f5a74cbbd79055e56c4a27c54179dc8946f0a152f7623d50140bb7934",
+            "domainAdapterVersion": "phase1-1",
+            "adapterSha256": "0ceb265294039e58d2601895358e463907d379e1a8b4d34b8e77cd9f825983e4",
+            "manualDecisionVersion": "source-scoped-1",
+            "decisionSetSha256": "ea122d01b8a3060bcf39d16485d35d192df93faa51b39cb3ba3ea7a2206532c9",
+            "defaultsSha256": "03677c6ea858034146955f43dc4d61d098c39da9afff7240791c15a3401a932a"
+          },
+          "schemaVersion": 1,
+          "profileSchemaVersion": 4,
+          "parserVersion": "55",
+          "mapId": "9c5e98ea-f924-4a08-85c5-e368350abc14",
+          "mapSha256": "5f05d0a0ba3c20e730e9b0a0b5c09a580da0447941a7cb8c602c91d9086a0417",
+          "sourceFile": "qcloud_20197228.w3x",
+          "parsedAt": "2026-10-23T17:17:53+00:00",
+          "status": "ready",
+          "counts": {
+            "heroTowers": 35,
+            "growthTowers": 18,
+            "classifiedTowers": 51,
+            "skills": 281,
+            "monsters": 207,
+            "waves": 48,
+            "announcementEntries": 4,
+            "commonFactEntities": 2844,
+            "commonFactRelations": 3516,
+            "commonFacts": 333230
+          },
+          "completeness": {
+            "towerInventory": true,
+            "skillText": true,
+            "skillValues": true,
+            "monsterData": true,
+            "factCoverage": true
+          },
+          "review": {
+            "potentialTowerCount": 0,
+            "unresolvedMonsterCount": 0,
+            "unresolvedAbilityCount": 0
+          },
+          "commonFactBuilderVersion": "9",
+          "mapVersion": "V9.0.2"
+        },
+        "manifestSha256": "cec0adc90a23db6ccf46dcd3b14cf5d6c84f32a6d984e1515c7348970e6dee45",
+        "active": null
+      }
+    ]
+  }
+}
