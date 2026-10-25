@@ -7,6 +7,31 @@ import { rename, rm } from 'node:fs/promises';
 
 import { BackupService } from '../backup-service.js';
 
+const inventoryIo = vi.hoisted(() => ({
+  beforeStat: undefined as ((file: string) => Promise<void>) | undefined,
+  beforeLstat: undefined as ((file: string) => Promise<void>) | undefined,
+}));
+
+vi.mock('node:fs/promises', async importOriginal => {
+  const actual = await importOriginal<typeof import('node:fs/promises')>();
+  return {
+    ...actual,
+    stat: async (...args: Parameters<typeof actual.stat>) => {
+      await inventoryIo.beforeStat?.(String(args[0]));
+      return actual.stat(...args);
+    },
+    lstat: async (...args: Parameters<typeof actual.lstat>) => {
+      await inventoryIo.beforeLstat?.(String(args[0]));
+      return actual.lstat(...args);
+    },
+  };
+});
+
+afterEach(() => {
+  inventoryIo.beforeStat = undefined;
+  inventoryIo.beforeLstat = undefined;
+});
+
 function fixture(overrides: Partial<ConstructorParameters<typeof BackupService>[0]> = {}, rootOverride?: string) {
   const root = rootOverride ?? mkdtempSync(path.join(tmpdir(), 'green-circle-full-backup-'));
   const databasePath = path.join(root, 'database', 'green-circle.db');
@@ -30,6 +55,125 @@ function fixture(overrides: Partial<ConstructorParameters<typeof BackupService>[
 }
 
 describe('完整备份恢复服务', () => {
+  it('扫描partial成员时目录已发布为正式备份，忽略过期项且下一次列出并校验正式备份', async () => {
+    const value = fixture();
+    try {
+      const backup = await value.service.create();
+      const final = path.join(value.root, 'backups', backup.id);
+      const partial = path.join(value.root, 'backups', `.${backup.id}.partial`);
+      const member = path.join(partial, 'maps/map-1/artifacts/manifest.json');
+      await rename(final, partial);
+      let published = false;
+      inventoryIo.beforeStat = async file => {
+        if (file !== member || published) return;
+        published = true;
+        await rename(partial, final);
+      };
+
+      const duringPublish = await value.service.list();
+      expect(published).toBe(true);
+      expect(duringPublish).toEqual({ backups: [], issues: [] });
+      expect(existsSync(partial)).toBe(false);
+      expect((await value.service.list()).backups).toEqual([backup]);
+      expect(await value.service.verify(backup.id)).toEqual(backup);
+    } finally {
+      value.database.close();
+      rmSync(value.root, { recursive: true, force: true });
+    }
+  });
+
+  it.each(['incomplete', 'deleting', 'invalid'])('扫描%s问题目录的成员时整目录已移除，忽略过期项', async kind => {
+    const value = fixture();
+    try {
+      const names = {
+        incomplete: '.full-backup-2026-07-18T03-00-00-000Z.partial',
+        deleting: '.full-backup-2026-07-18T03-00-00-000Z.deleting-test',
+        invalid: 'full-backup-2026-07-18T03-00-00-000Z',
+      };
+      const directory = path.join(value.root, 'backups', names[kind as keyof typeof names]);
+      const member = path.join(directory, 'maps/map-1/artifacts/value.json.gz');
+      mkdirSync(path.dirname(member), { recursive: true });
+      writeFileSync(member, 'retained payload');
+      let removed = false;
+      inventoryIo.beforeStat = async file => {
+        if (file !== member || removed) return;
+        removed = true;
+        await rm(directory, { recursive: true });
+      };
+
+      expect(await value.service.list()).toEqual({ backups: [], issues: [] });
+      expect(removed).toBe(true);
+      expect(existsSync(directory)).toBe(false);
+    } finally {
+      value.database.close();
+      rmSync(value.root, { recursive: true, force: true });
+    }
+  });
+
+  it('扫描成员ENOENT但问题根仍存在时保留原错误，不静默隐藏残留', async () => {
+    const value = fixture();
+    try {
+      const directory = path.join(value.root, 'backups', '.full-backup-2026-07-18T03-00-00-000Z.partial');
+      const member = path.join(directory, 'maps/value.json.gz');
+      mkdirSync(path.dirname(member), { recursive: true });
+      writeFileSync(member, 'moving member');
+      writeFileSync(path.join(directory, 'green-circle.db'), 'retained incomplete database');
+      let removed = false;
+      inventoryIo.beforeStat = async file => {
+        if (file !== member || removed) return;
+        removed = true;
+        await rm(member);
+      };
+
+      await expect(value.service.list()).rejects.toMatchObject({ code: 'ENOENT', path: member });
+      expect(existsSync(directory)).toBe(true);
+      expect((await value.service.list()).issues).toEqual([
+        expect.objectContaining({ id: path.basename(directory), kind: 'incomplete', totalBytes: 28 }),
+      ]);
+    } finally {
+      value.database.close();
+      rmSync(value.root, { recursive: true, force: true });
+    }
+  });
+
+  it.each(['EACCES', 'EIO'])('扫描问题目录遇%s仍拒绝并保留目录', async code => {
+    const value = fixture();
+    try {
+      const directory = path.join(value.root, 'backups', '.full-backup-2026-07-18T03-00-00-000Z.partial');
+      const member = path.join(directory, 'value.json.gz');
+      mkdirSync(directory, { recursive: true });
+      writeFileSync(member, 'retained payload');
+      const failure = Object.assign(new Error('inventory IO blocked'), { code, path: member });
+      inventoryIo.beforeStat = async file => { if (file === member) throw failure; };
+
+      await expect(value.service.list()).rejects.toBe(failure);
+      expect(readFileSync(member, 'utf8')).toBe('retained payload');
+    } finally {
+      value.database.close();
+      rmSync(value.root, { recursive: true, force: true });
+    }
+  });
+
+  it('成员ENOENT后根复核遇权限错误时仍拒绝，不当作根已消失', async () => {
+    const value = fixture();
+    try {
+      const directory = path.join(value.root, 'backups', '.full-backup-2026-07-18T03-00-00-000Z.partial');
+      const member = path.join(directory, 'value.json.gz');
+      mkdirSync(directory, { recursive: true });
+      writeFileSync(member, 'retained payload');
+      const missing = Object.assign(new Error('member disappeared'), { code: 'ENOENT', path: member });
+      const blocked = Object.assign(new Error('root inspection blocked'), { code: 'EACCES', path: directory });
+      inventoryIo.beforeStat = async file => { if (file === member) throw missing; };
+      inventoryIo.beforeLstat = async file => { if (file === directory) throw blocked; };
+
+      await expect(value.service.list()).rejects.toBe(blocked);
+      expect(readFileSync(member, 'utf8')).toBe('retained payload');
+    } finally {
+      value.database.close();
+      rmSync(value.root, { recursive: true, force: true });
+    }
+  });
+
   it.each([188, 205])('长路径和带引号的资料根（%i字符）可备份WAL提交、校验并完整恢复', async rootLength => {
     const temporary = mkdtempSync(path.join(tmpdir(), 'green-circle-long-backup-'));
     const prefix = path.join(temporary, "地图资料'归档");
@@ -181,14 +325,17 @@ describe('完整备份恢复服务', () => {
     const value = fixture();
     const partial = path.join(value.root, 'backups', '.full-backup-2026-07-18T03-00-00-000Z.partial');
     const invalid = path.join(value.root, 'backups', 'full-backup-2026-07-17T03-00-00-000Z');
+    const deleting = path.join(value.root, 'backups', '.full-backup-2026-07-16T03-00-00-000Z.deleting-test');
     mkdirSync(partial, { recursive: true });
     mkdirSync(invalid, { recursive: true });
+    mkdirSync(deleting, { recursive: true });
     writeFileSync(path.join(partial, 'green-circle.db'), 'partial', 'utf8');
     writeFileSync(path.join(invalid, 'manifest.json'), '{}', 'utf8');
+    writeFileSync(path.join(deleting, 'green-circle.db'), 'deleting retained', 'utf8');
 
     const inventory = await value.service.list();
     expect(inventory.backups).toEqual([]);
-    expect(inventory.issues.map((issue) => issue.kind).sort()).toEqual(['incomplete', 'invalid']);
+    expect(inventory.issues.map((issue) => issue.kind).sort()).toEqual(['deleting', 'incomplete', 'invalid']);
     expect(inventory.issues.every((issue) => issue.totalBytes > 0)).toBe(true);
 
     value.database.close();

@@ -175,14 +175,27 @@ export class BackupService {
       }
       const kind = issueKind(entry.name);
       if (!kind) continue;
-      const directoryStat = await stat(directory);
-      issues.push({
-        id: entry.name,
-        kind,
-        modifiedAt: directoryStat.mtime.toISOString(),
-        totalBytes: await directoryBytes(directory),
-        message: issueMessage(kind),
-      });
+      try {
+        const directoryStat = await stat(directory);
+        issues.push({
+          id: entry.name,
+          kind,
+          modifiedAt: directoryStat.mtime.toISOString(),
+          totalBytes: await directoryBytes(directory),
+          message: issueMessage(kind),
+        });
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+        try {
+          await lstat(directory);
+        } catch (rootError) {
+          // A publish/delete can retire a directory after readdir captured it.
+          if ((rootError as NodeJS.ErrnoException).code === 'ENOENT') continue;
+          throw rootError;
+        }
+        // Missing members in a still-present issue directory remain errors.
+        throw error;
+      }
     }
     backups.sort((left, right) => right.createdAt.localeCompare(left.createdAt));
     issues.sort((left, right) => right.modifiedAt.localeCompare(left.modifiedAt));
